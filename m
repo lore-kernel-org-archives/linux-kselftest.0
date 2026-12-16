@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.100.38.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412638;
-	b=KZ8ippxxdNMk/JE1I05jBbblcubJh3BcWIHZnqDwF/qgiYs+HFniRzGg/arDGAGQGozy
-	 cnDy51MBblT6fCMqIiyVf1VCtwuVK7KmJBolEavvmPluEprX0RQy/CEDRburpF6sPlZOa
-	 dW+6Yy/uMaLxZKGfOo5pA+JelM6ICQnQK6II7S/BC13F6a9pVXGVUOjvJrfFaEV3+N22v
-	 iP3qkhglfiQUm9rKb6cmlvmDOC1datBaiej/4JycIHsnbCKJeKUuadXCrArpWlqnJfkzV
-	 DKG5j+p8BDapyiJQlY68OF7IjbHGnznXC9LZzNFFlmSc2QdETrR2bLwCyi3cCbw2BtA==
+	t=1797412778;
+	b=TveU+98e59Hk1+gHZ9Lg+I/uMcY/VMz1cSn+OFmGpjUpViKEX0Gzl9idB5+BpmBrj0o9
+	 PUlk16DMBrySS+3eBAF3X5uJZoP+lXn9eNopQKKaK1QMZFPQMdGnoNgge2OOZvPKpK3af
+	 SMWqYIUkVQ6AfPC/2t9o3mnktM4XyQw0I336oz5fLTiOTKjpry9LrvelyOVCX7JWQvFoG
+	 R2R91MLRC+vaSoU6VxN3cUeCnoXsuSXihSi/mlW6ACJM0WNub8L/x9Wwshna6Os7T3PEm
+	 YNiHjnQigk8xCvdPQXJxbSrSrPB5StVxajWFezn+MRVkgxi/BBheOVjFKcQVIJWgi0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412638;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
-	b=4O2QY9ngC5FO9Sp3LBOgXCeUyefMzzBssGM3oYk9WrJCE9L1LnCPh64YSLeJvNBSdW6X
-	 fbmgFW7zoLHsrdE6L5Rmxg1OhhdgtD3Ou+IN3q4nMVzu0lYan6Oe0g35EkGvSADK8x4La
-	 N240IKsiBSa+jtLwZSk1FY6k9OdKVien6DlmsWV/p5zF7N0ZMjRVhFhwQtuQVsnSj5x2z
-	 DbnJTnA2HqIFpBrf9Y4jHB+wYfz+M+NC0KWX26f+H1ReUN1gN8i6FQ6e16IxV9YjweAmK
-	 xij0dqp1w8kjW99OV4msSbnyIdpY/BJTAyfBRZiLdzmu6us6K16cRIerITnDBJyOQgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412778;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Rspamd-UID:X-Rspamd-UID;
+	bh=0DN4H2/eudhGZ1eDP1mPpDQVSjqNERQXF5DFzlCkrcE=;
+	b=uiy4aO3oX/eAj4s7jZKEaDfwmm4Fgy915hk6/quDRGXyM2vgV+/3HRTYDp/9HkWOwdG8
+	 9bOEuKZZoxHAvGJ2fbSdTH1N1OHL//w+JODvbXBbwpAzNKJl8uhQU603cA74RKa/kv19D
+	 KgJV7exEccWdjUxkMbASShSxtDC7wXU0wWvqVSi7m9zqfpwmyreq6iFrSSuIPuvuqnivk
+	 vY3xrfhN5ULkHjLNTFy5QMKfIFJoOqrXFyrFbftIUVgrRT27t6raPvVkN5SxabVMg8/Eg
+	 /mrL3rEZ40ge9Qp1Rmd7lt1qr4bOm9Tmd0I9LlY4JptiyVfDzkTj0BmVNO5yFlGMzbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=uni-hamburg.de;
+	spf=pass smtp.mailfrom=uni-hamburg.de;
+	dkim=pass header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=hNGh5alf;
+	arc=none smtp.remote-ip=134.100.38.114
+Received: from mailout.rrz.uni-hamburg.de (mxchg04.rrz.uni-hamburg.de [134.100.38.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D9606A326;
-	Wed, 16 Dec 2026 09:17:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8D9606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A5D606A320;
+	Wed, 16 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A5D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uni-hamburg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uni-hamburg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797412639; x=1828948639;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
-  b=bFzDWGjFgrNVeoBvvAguKB2w6DObPXQohDuipRgDQjKBZujfvYKsnEpX
-   KzYndNKpVso8g57HnQvEtanBdzF9LCPAaV+9oVTs1ZgJTMBqaE3+lmEJx
-   0RK1VOcFEr9is6LcAm0QGQyxrYti5QI2qJW8WKvHWL8Gg75Htoc/D8eYw
-   x9jgYhDJz3EsE+WMiJT1gtIKVp6p4uXNDRHP5OMQd0RU6KtlI85cpP834
-   jCwxqk/HqJ2Mjjp0NIPYxlPBjJEdbCVXXMi81onCJphAAZLHcIdqlHTc2
-   /wUxVMQRKMHyNVmJ5Mnl2xv16LyrCLzWw3BTJMPQgAJyGaIR7FAIf3uaU
-   Q==;
-X-CSE-ConnectionGUID: tFwDa80wRiGEmQaFcLeg3g==
-X-CSE-MsgGUID: gefedjelQT2tMlxwmDdF3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6495602"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6495602"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:18 -0800
-X-CSE-ConnectionGUID: mQ80a2aOR86WccqTkmI3wA==
-X-CSE-MsgGUID: fMmPrnPcTdy8AJLpOAidAA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19278631"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:13 -0800
-Date: Wed, 16 Dec 2026 11:17:10 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-Message-ID: <ayJXFtReS0gBtPGd@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local>
- <ayJKpBwWfTEwUjnf@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=hNGh5alf
+Received: from mailout.rrz.uni-hamburg.de (mxchg04.rrz.uni-hamburg.de [134.100.38.114])
+	by mxchg04.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jq7f70vtDzLlgm;
+	Wed, 16 Dec 2026 10:19:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uni-hamburg.de;
+	s=rrzs003; t=1797412767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0DN4H2/eudhGZ1eDP1mPpDQVSjqNERQXF5DFzlCkrcE=;
+	b=hNGh5alfktyNMfRBVtJoIBXcgbpvfxGVEYbqzwDXLBJkigR8AeNgpbDt5cW0tQRRGEiQBH
+	e2FvD12DIoOzq1tTtmCCQJ1lue6z1i0fM9VkB5lTq3J50p3Hzw9aPDa2yleKsoXBLx8y+Q
+	JkKQHLdOHVDJQyPnyWQvu9ypjHWdUs2RKTsd0jup2Zk7t8GdNexGE/B25DhGK9dK/wEZ+k
+	EdtoIm28jof+CHpwx1VNoeVW6Q6rtA2uT/brO5L318a7kvlijsjyPlh8fT5ojpEvgn6pzj
+	mozaxt6sZ21dCbvgp0LFIUdxQZ5iD7C0p+YV97gWILQ/4d+NofEa4A4ESbrESQ==
+Received: from exchange.uni-hamburg.de (EX-S-MR06.uni-hamburg.de [134.100.84.89])
+	by mxchg04.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jq7f64z24zLlXt;
+	Wed, 16 Dec 2026 10:19:26 +0100 (CET)
+Received: from plasteblaster (134.100.32.91) by EX-S-MR06.uni-hamburg.de
+ (134.100.84.89) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 10:19:25 +0100
+Date: Wed, 16 Dec 2026 10:19:24 +0100
+From: "Dr. Thomas Orgis" <thomas.orgis@uni-hamburg.de>
+To: Balbir Singh <balbirs@nvidia.com>
+CC: Bradley Morgan <bradley.morgan@linux.dev>, Andrew Morton
+	<akpm@linux-foundation.org>, <linux-kernel@vger.kernel.org>,
+	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>, Balbir Singh
+	<bsingharora@gmail.com>, Oleg Nesterov <oleg@redhat.com>, Yiyang Chen
+	<cyyzero16@gmail.com>, Shuah Khan <shuah@kernel.org>
+Subject: Re: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter,
+ version 18
+Message-ID: <20261216101924.24baf1b0@plasteblaster>
+In-Reply-To: <d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
+References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+	<20261215112109.2101048-2-bradley.morgan@linux.dev>
+	<d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
+Organization: =?UTF-8?B?VW5pdmVyc2l0w6R0?= Hamburg
+X-Mailer: Claws Mail 4.0.0 (GTK+ 3.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,51 +82,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJKpBwWfTEwUjnf@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: EX-S-MR08.uni-hamburg.de (134.100.84.91) To
+ EX-S-MR06.uni-hamburg.de (134.100.84.89)
+X-Rspamd-UID: b4b044
+X-Rspamd-UID: 3092bf
 
-On Wed, Dec 16, 2026 at 08:24:04AM +0000, Chris Down wrote:
-> Andy Shevchenko writes:
-> >> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
-> >> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
-> >> -		 name);
-> >
-> >Is this a potential ABI breakage?
-> 
-> Not really, since netcons_<name> only came in with 0d97bae9abbe
-> ("netconsole: register one console per target"), which is in net-next and
-> hasn't been in a release yet. In every release so far the console has been
-> netcon0 (or netcon_ext0 for extended targets), and 0d97bae9abbe already
-> changed that. So as long as this lands in the same release as 0d97bae9abbe,
-> users go straight from netcon0 to netcons_<index>.
+Am Wed, 16 Dec 2026 14:09:41 +1100
+schrieb Balbir Singh <balbirs@nvidia.com>:
 
-So, everything that depends on it from user space will be broken.
+>=20
+> Also, what is the use case for total tasks ever?
 
-> There's also not much that could depend on the name.
+=46rom my perspective, I want to be able to tell if a program utilizes
+our HPC CPU cores with many threads or with many processes, if a
+compute job starts lots of short-lived processes or few longer-lived
+processes that spawn many tasks. This has implications on job
+efficiency and also can help during troubleshooting, for example to
+know which parallelization mechanism (OpenMPI or multithreading) was in
+use.
 
-While I agree on this, strictly speaking any change in /proc and/or /sys is
-ABI breakage (or extension which has to be prepared in userspace). So from
-user's point of view it might break some custom scripts. I have no objection
-against the change, but at bare minimum the cover letter should describe
-potential issues with it being applied.
-
-> netconsole's consoles
-> are enabled without any console= matching logic and they have no tty behind
-> them, so this only really shows up in:
-> 
-> 1. /proc/consoles
-> 2. the "console [...] enabled" message
-> 3. the name of the printer thread
-> 
-> The first thing to use it as a key would be /sys/class/console from my
-> per-console loglevel series (which (unfortunately!) isn't merged), so now
-> is the time rather than later.
-
--- 
-With Best Regards,
-Andy Shevchenko
+By summing detailed task stats, I could be able to dig deeper and
+compute mean/minimal multithreading, thread lifetime, to tell apart
+openmp-style worker (pool) threads that live over the whole time of the
+process from (less efficient, usually) ad-hoc short-lived threads. But
+right now, just the total count of parallelism is good enough. The
+accumulated CPU time and thread count already tell a story.
 
 
+Alrighty then,
+
+Thomas
+
+--=20
+Dr. Thomas Orgis
+HPC @ Universit=C3=A4t Hamburg
