@@ -1,125 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420143;
-	b=woEqEhbrirZGcPdgmmiYZ6f+Bn1KC8pN1zoJQkbvqJT2D1uRIapJnxL8QjVzwUZ1hrsk
-	 8R7RvcLCknSDD30bU8aozeikbNel5sxgWGFY0JvJcdNSHbFY/DhdQL7SacYsndUAr4s4y
-	 4GMvPfdbTmU9A8JaLtSuABVOal7ZdQMDORmoOORz4YgCe+dqdtYLvL4HcJHtVkK18wbyJ
-	 hJzfVKkjOFqkDv35mPcjlNcK21DsXa8ylV75Wqc84JgKu/2wONh3joGI8d2ldL17lKC5L
-	 aj8mQu7wpOkXpuTIdRWAMlF9imWSEcF0BfVF5hX/HiGY8tCDyim6WqQdbDaZD3u8/dw==
+	t=1797420955;
+	b=O/VS/E0pUq3K/enV7QBvv4CVyE65DsHtpeFTv9avhDKY+rMr5kzs/uruyTR2DsFpyNIs
+	 VUZoVSewT+1aVKDApvigenaRN7he+WzvGg4HwzPt+u31NnAgwI3l7rBrOK22QqH07eu/Y
+	 h3P6VL4LHEeCoe7infmlKD23eXqGsPhByntsrRisrLUcF7a312ziJKYjGhZCjATUARtzD
+	 c2lXeHAd7rqC7TWfEQhacL8XwGJhrMnjy9oBy8qmPkb68vUJIdgn2uLTXGOKXEnHWF/Rl
+	 WZbS+aezX/C019v4gIxgIXT0kJpRsl2Untm/LYth4ymK6algqXL93uBTp3Wj2YhLvog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420143;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mFfqPv2RWqRw/e2lwkL+Q+lwcELYeJ74EXUERQhersc=;
-	b=oSVuvLpICP0kWx8KTsIqb52q1qTF+8htuHXCGWRDulvkzYe6/UiTLCIIfMbmLIn7ZXRK
-	 uIZbR05ObHkzbnYvkM3Wn/9JtpMStQ8oVlUPI2piJf+LcWiW7VrXFOutt8hWNkDY8xn77
-	 1bJDVr64yyVJtEDsh1gP+eK65p0wOroofTZ6yfueIdeerC06RS239H0uLC/QTABGtB0rj
-	 xkFHhQZ+Zd/IjswjWrMdkYRf1Yx+GOHHxxWTcDKW3ej/yDNPNEQwJqDdhob4y1N4PVOkZ
-	 4pVlODd764Z2IiDxbxTa1mtV70odAOZBxjiZCLv0SEZmI0HM6YGGy/M+3b2UTaQUeQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+	b=SuWp/4LcF88q1UT41KF0LSeuugWNecZJ4Qt58bf+nhPy3SJMQtLirNoifbD/uqG+QqIU
+	 ToLejLFujDoq9nbqrfEykKCESAYy2i+LzbutwmgIwslGwYlW665D0Xc1mccIJDF7R9Ymu
+	 uaIqoB5hyMQgVD6EldnLs2d/L+mTqMytDzKbLaUhGYP55FkBboM2St0LFM2cQk8s3/t2v
+	 1z6JrlyX7gO/d2fCecES/crXlMxo6or5OileWY8FXdCa8b8+hWrahA+IcyPUGgUR17lY+
+	 MxcZOcAyorZZHXq9suAi9C2CS3eIOafXoYxk3VN27FvNY/f2R+ES0ZWBktIVv8FC+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z03XrjwO;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PRY/BI+C";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978FC606A321
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 11:22:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978FC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7B8606A31D;
+	Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z03XrjwO;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PRY/BI+C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797420141;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mFfqPv2RWqRw/e2lwkL+Q+lwcELYeJ74EXUERQhersc=;
-	b=Z03XrjwOiualaj0v9Vm+JiWnu9E5/MNhhJ/H9m3XmOFE+ceHNPUB6Ol/Ym67w7c9cFLRg/
-	m+h+bG5cWIzHAqVxneWaxGdjygGSJEyfRxPiA8z103vCHM873liq+VusVc85pN1kHPRVQe
-	wrIpwZfyDQjAm/hEW7zrEqcJvcWswWA=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-693-H4QrjyEeOvCrmqqIcbawGQ-1; Wed, 16 Dec 2026 11:22:19 +0000
-X-MC-Unique: H4QrjyEeOvCrmqqIcbawGQ-1
-X-Mimecast-MFC-AGG-ID: H4QrjyEeOvCrmqqIcbawGQ_1797420139
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4a68703d177so1130905f8f.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 03:22:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797420139; x=1798024939; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mFfqPv2RWqRw/e2lwkL+Q+lwcELYeJ74EXUERQhersc=;
-        b=PRY/BI+CY5bkV9Ht4eZ12jSliIuDq8vT4WLm7BWh91yoMMRfz0qQd7Hj04yBpQVpJD
-         w/taK60BK+V0hGrWICxuEqbsNBlVUTzCJlkoeEDxYO9qAWlyJP4XNQl/Dyg7xdADkpTI
-         XlUqqJmVNlj/Lk9Ve6K5Q6e682aVcLBCKNmub+XQZhgaiOSp6JTgxhqnhP6r4App6tuT
-         AlBI1SKfiSxd5caELrZWr6Z4Uf2Kjqx0uPLbU4VreKA15Q+kSeoXI3HmTS/dGNbuByBv
-         ZNYUSLT+tnWZjmamLbOmQA8RMur19KqEHeFwEB3tEi3Gq8IY7WXYCndy/VfmtA94YIea
-         HczA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420139; x=1798024939;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mFfqPv2RWqRw/e2lwkL+Q+lwcELYeJ74EXUERQhersc=;
-        b=BgKal/f77qGf90EBnylPkE/E/Tm5FBuwZDWsraEZ6PTGiNh4zrJWDB7hBpjXRP0L5C
-         IilrsFXCSlUw6Wu1wTmr+LALt/+yOZQAYo/98InxlrDo3cQZ/3At3tHh7c67uo/ZYo7g
-         zuPQYpLChCEV9OniTug9qQ42JaI1+m2sNtAsOaBF88eSjn9v6/zBAM4av2ZncssiV8gg
-         XfCTn+xKo+os2MdjhtDbm3ulQsb5As4tuFrrN7PdbrUCudyqxHb6eZvus/q+V6CotkT3
-         OinlyhyCAFH2aJ+5Ykiw3M9P9+rvszdHFEyKx7ti7FGKDLFZ6DEDS2DEtLJTYBKYqbDm
-         Je8w==
-X-Forwarded-Encrypted: i=1; AL+hErHqfGpKlpli8CE3ezmrV3UWYDT3zikddXMfnCWrD9bKF7K/mamD1l6VqWH/LCN1M9RV9es7vQK/DRYOvsC97oo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJOId6jcg8Ntk9pPScA//R/tJlGmxsI7aeoQv/fccN7ubZeAa+
-	+em7Cff++ZAyzOaEiQvaCngQ7/MPqsek5OcO82VhK0PC0Mkfi7lQ1pQjQ8vZ8oU+EzvnT/gtBxP
-	JDH75N9R32hYEXhQD7rh0l7E7RqP+cb7lPtTm+7vlNkv0phQVQG/1kgoSzTM1uTNGQGIVKQ==
-X-Gm-Gg: AZFdTZct38Hfgyfwkz5r/4HN1AdcWeepEOPoLhVnZubeNqpfdrbNhmYwR9SfVoSb0Sz
-	0jznqGgnLTqe1H9u0lT3V+QVe6ZLgw0+SkaYxITvQQSrZeIl4B4HmGhoqHunvdHUGh6Hklr/hA4
-	9SOMUWExNWjhsI7S2Khc9ENncJJUJs60kJsSPCl4gv3j0m0dL1gGUciLgXf9Edly4jZEemT3vr8
-	LfUwAkT5fN4+7IvQxsVc4DzicnI4Vd1hI7Ccq6tY65atqG+xthHxHospIlOIAg9i3D+WVJaJOS3
-	o7yCXsY6eWi5GjkKj4vgAl0RTCq5LS3iOs/CkAdd/zUQ7153ANTo4PksW6EAT898jEkOpP0/V8p
-	zumVkDSy/HPZr5jYvlu+bxfiPbF19vNo9xTj+RqRrZwFRvK7rGlKgW8/2E3cZWbMlzgfXvTpVR4
-	a41yiML2A1F9FYVQ==
-X-Received: by 2002:a05:6000:45c1:b0:4e9:c152:4234 with SMTP id ffacd0b85a97d-4ea5cad33d0mr3332523f8f.50.1797420138570;
-        Wed, 16 Dec 2026 03:22:18 -0800 (PST)
-X-Received: by 2002:a05:6000:45c1:b0:4e9:c152:4234 with SMTP id ffacd0b85a97d-4ea5cad33d0mr3332465f8f.50.1797420138232;
-        Wed, 16 Dec 2026 03:22:18 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm4932364f8f.58.2026.12.16.03.22.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:22:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 12:22:14 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 08/58] sched/deadline: Leave an active task alone in
- the inactive timer
-Message-ID: <ayJ0Zr04tSOTpa4J@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <bd04d1f3cd84ae3cf40d49944e1edfbdeac1eb87.1797258820.git.mathieu.desnoyers@efficios.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797420956; x=1828956956;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
+   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
+   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
+   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
+   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
+   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
+   w==;
+X-CSE-ConnectionGUID: /hUxd5cIQ2+LUf6m2A57fQ==
+X-CSE-MsgGUID: WGqS3jwGSjaLvmPqFlGC7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526792"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6526792"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
+X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
+X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17816702"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
+Date: Wed, 16 Dec 2026 13:35:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+ <ayJKpBwWfTEwUjnf@chrisdown.name>
+ <ayJXFtReS0gBtPGd@ashevche-desk.local>
+ <ayJbtNe3XTUDfMOz@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -131,30 +98,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <bd04d1f3cd84ae3cf40d49944e1edfbdeac1eb87.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hello,
+On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
+> Andy Shevchenko writes:
+> >So, everything that depends on it from user space will be broken.
+> 
+> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
+> one console per target") and not from this series. Or are you referring to
+> something else?
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
+So, this series renames it again, right?
 
-...
+> The commit message for that series already says that console=netcon0 no
+> longer refers to netconsole and shows the new /proc/consoles output.
 
-> +	/*
-> +	 * The task woke up, or came back into the class, while this handler
-> +	 * waited for the rq lock. Leave it alone, even if it is dying: its
-> +	 * last dequeue needs its parameters to remove its bandwidth.
-> +	 */
-> +	if (dl_task(p) && !dl_se->dl_non_contending)
-> +		goto unlock;
-> +
+But does it clearly say that it's a deliberate ABI breakage with expectation
+that nobody relies on it so far? Sorry, the thread is gone from my mailbox
+I need to retrieve it to read again.
 
-Thanks for splitting this out.
+> Or did I miss your point?
 
-Minor nit, probably not worth acting on: after this, a task only gets
-to no_task with dl_non_contending set, so the check there is only
-needed for the server. Fine to leave it as is.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-Thanks,
-Juri
