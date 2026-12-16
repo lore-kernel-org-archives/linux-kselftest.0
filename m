@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397897;
-	b=nrnFtOj8Bf73byVyHCEgypxo6LUee8PEF+c9GVtVWAV+d3Wb96ZuCtw4gIgzciq9/OkK
-	 pmbaHA48raXQ2Baoim7WllLYbkCUPgY+1ltMqcUL+rPe0ASZtIM3HYIXphjjDwhXw2rfY
-	 kFHtbI67uFExi4UzxTariORKp3R+d0+Iy4MQrTuu2r2zGU+siVpUEbpsmelLhTNu5yJAz
-	 CPBq+DDI1R6zTyK4ua7R+7slqvP44oMLcomWUkimVfPuOYsu/poTz9sr4eVyz2w0engXg
-	 fIIRRpANmwjZr9KLNFM/NFRwvEz19o+RVuRbcODbzstYYOnxnHyP6SGQGaGvKg0QOgg==
+	t=1797397904;
+	b=r0Cf/RHrhvPvyDxwdslAYcRwJ61OoJFfxtD/w2rSJbIX9DQ8hum+KFz3i2XhJTgPmmHA
+	 6IhZ56XaZmiXNNo03lx+vZUmoWljHeM4WzCI2Q/Gh25r8av+z0Y//EB+6VDyVU9czwFIw
+	 OQf9UTlWJOmS1a66bz31sRlifxD/cl05d/ZF6kq46cmi7E7PXm5kmJpkDSZDbKg1/bEAn
+	 /VdQ5GzgGKraFJcxkIiCLi9NZpNfyNK9yC+qIDBL2TYGzSuYqv7JJla+Fyrrsc1fRffPA
+	 tH8xEWaI6Sk3G+2V4wH/3F+hfQHoY0/nN5KKiQZ+Y8U+nwG+7iGnKYP+c6rjAwpUOuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397904;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Rl8e2jMInVrWz2oANGDq4INTVcifIOT0fXBIgDnDySs=;
-	b=n3oJGwNFS/OFTWJuHshLSj2JM+4jdTDZbISlwpL6/nGTv/GjTPzNrVm7gxuBpLDLr1jv
-	 H76vsaXDWc+N6OUHShUW0SJQbC3c8kh70Ug4bgbYYnQ3mRbA7lxSaBEt0SCNErmf/mgyP
-	 jPEmajMw8QQ4c3mAdanmIzm4UN158ysUxvca69P4WBeEajKUGQOKl3xl3ZGlrHPb9nC5I
-	 oc0l+vp9yCPkOYq3Fe+yFJQmh/C7bMIqi0S1eo5JTu91GLoSvT5t32dPbL6ckZtNBTXrX
-	 nHmCSv5tvxgJy4Ja+d6lYoYH9vSJ7cN8LzhGlmXJDtW0l0BHSSFaBRlhyApiRGaFX5w==
+	bh=0uFddk1/m0Y+62LT0/FiOwxxHg3x/Ws/b7YzrUGKlf8=;
+	b=bh7F7osipGroTcCwbyptFa2wGrNifLFLD5Lclp8YNE9d89OjZqG7+Psoo83yelE/yY3P
+	 N3Vct525mxQgKNmYRDvQXyaChN/y4ZfctEIg2xFWAtLY4PDwOVrp9Dxtl2+wkLO6mGzaf
+	 DFs347wXW/4TUmBe0IMeC153PSXMA07LHZ3GGlzCj0tDLSbQxM12yjNmEuFEBRF0UyewJ
+	 3vwwER5NXc9SbYmiidP4wZ7BLqqz5C+ju1ZAwsZBRSmyPf7ZQydYgU4k1fbzqmx7GkSpt
+	 aPjllru3r4cDOM6q7NkjtyEfJfGG61nJQ3+E8grnF+5uiHsQ4J9m0DDFgu2U4OTOmmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hYtBV2iB;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="HG/t9/ud";
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CF8606A324;
-	Wed, 16 Dec 2026 05:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01CF8606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CBB606A329;
+	Wed, 16 Dec 2026 05:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2CBB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=hYtBV2iB
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=HG/t9/ud
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797397888;
-	bh=Rl8e2jMInVrWz2oANGDq4INTVcifIOT0fXBIgDnDySs=;
+	s=s201512; t=1797397901;
+	bh=0uFddk1/m0Y+62LT0/FiOwxxHg3x/Ws/b7YzrUGKlf8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hYtBV2iBQPVbN2qyUdxBS2FMXMlF0EI3qrUJ/hVOqXHVEbiHDrFVubjF4HkiwscW9
-	 nleByWQXRxlZHSRonkeYyTlz7dUf6rFP5BQNDyBivyXdCuDxY2oq0egg3ymMRJyXkC
-	 hhH+ffg/mGdJsLEqImmaIGAOgrLCvi+VMP3h9bUY=
+	b=HG/t9/udZoMqJceOjhyyy91woZI5N+8gh/RA6Z+ivhTamJLQ+Audaim171nCQnROE
+	 GPW1dcizsr6UmRS/YCuXqcqnFcbs00TCAuco2lXOKuFLVIwesfmakSTmNzJ/g3JBKb
+	 qKabRDY7jnwWJ4NklHcwWPefmS/Yp8cTz48k5U5Y=
 Received: from plucky.tail0b73e1.ts.net ([64.186.242.134])
 	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
 	id 2C8010A2; Wed, 16 Dec 2026 13:11:08 +0800
-X-QQ-mid: xmsmtpt1797397880t5vqq9yf5
-Message-ID: <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
-X-QQ-XMAILINFO: MbQ6VWviL2sl4OwtSx3Si+Q8/b+8IODt45mtgnUarlIdO5Tu3gM56pM9+Wp6Yg
-	 pQkGkScWYAHnlutPo9A6BYFeMi9xZG0rIRMV9opmQIQbiYKH8xoKU7RgcUHrBL5c49o5pP0ai2DN
-	 Iv/maTPuANrG5My/9XNlVtaDn8GN33h1A05gkfvlsc9MYJnxI/cvmgyXvyQb3aNO+dvovxF+xcB+
-	 Hk5lcJTWA6d1BCo5nWQHEvVbpx0QvBT/6uLZyuJKhSZeiTAobQaopcI+qJFkj1Dj7y/ehueuWTET
-	 pn3koSELaP326NPeeELktGl/CoWUQSy4IYjamVi4p4DL8QtaAr/Nj0l2bH512I6wp3X1BrUJkkW1
-	 o3ryfWOB2x9iEP5VJK+foNOldZvvUD9Ds0Ar1L/eai0sz8RNDupK275JF2LbOOhpMliILMymaQ9/
-	 HPNutMVBbtpY/+WV0CKS1VGivuVBmakztLAjT005PSTEgbrka74LWfLz8PYJjlvYIzc2oU+Zan/s
-	 WWM4rhGT/k7gZyZLs9EhBIgLfrN4vNOIO2j6EpkrNAs5V8947OXvH6byU83aWRp19J2x65JgzrRn
-	 sm5Ngslyh1SA350S+Ezf+hHSYGrFKQlcXG706MQ5LUIy+oybpza3i7BYZ5SMgH6Oi4iSgqAJz2we
-	 23Mw7RfNc/kCKxS8zDLUPZKbpDMx8OjGR3rd/4GVK0ItFiVJdh6BjJLVU0mip/CrKT18UHI0LQzZ
-	 8MQDvHB+jPq3/yLktmivjro2mV5FKMhVWgamYS8seL/coDlfr3t9FQLx7hqGaFNuucWFuchAF2zZ
-	 K9ZD+zQiHvE6vf5C0Q7IwEIx8PnyooXxg0EpdODVMPxmhWIgOgbLVhNbtKzKAFTsNfGWFdhxR2uE
-	 UZsexltkX6kg1aN684369yqJXD+GXmZElXoUQt5SUbABozc5Dg2GGB90WJ0GUqCV5g8ZVvuoKi3T
-	 3aAO4XhMcfYYMD2Zpl4+toEObzOsc7WXgKpgNKuZ8Y3OjB7Pe0jEoNr2NK34DP2eHo4Ypi7pt7hb
-	 KUUdoy9LSN2CXvvEAhV/6lfL04mY6VZElSyXO5V8+F5bSNjjKon7xXTqUjFrVCyXtFZHQZ88pKYf
-	 ja54fPTzLmt94FkskbEdjmSxpqqlLZHhPXvOxBi1Yl7O0mbKEJcQ071/xVfQ==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1797397893t0yxuh5k0
+Message-ID: <tencent_F373C8BA5367CEA3B8D6838B725AA82F9808@qq.com>
+X-QQ-XMAILINFO: MzFuFcyvqEEC14n5GOAVC+qBNSQXIrQiCsm4mue0c05n6/BCUEFNgt6RhuJXm3
+	 0JooL4eqFzTBzfJskDp9WXMJLPt6t3FwEONUYOapLdA5awm12W544jXbJ2i9GNOzkof1CYhNy7/r
+	 2ZsafTHfoPa9YROtTvLYbEjAEfGifiBjKRhSqwoAJbcvpFf1IDuFG/kHrzRwkZsJ17uWKEr4XB4A
+	 N4lju2cfWc9w2MAtVBhBC6iH7dOwjNdAg/sk5npNCN6R5yfEZ+EUKRrK36Ob1jlbuAvqWwk+134R
+	 /oycaHWDGUjPUsjHmC6uXaCDkFCBXnZsSI9Ws9XW6Rqxkdt1548XCV/tqxv1DOLOm54d+/WWxNB3
+	 s9BSvqfhRnGCjw43W5uxwa2QH4ZiVbd4XFhFrYBhGFJ5wIc86+ruwtpxPjJq68KvEX7fVbQH+7GN
+	 9tWqEZVGeo07DiRBCc3sQ3usJHP9ptuvbCGlKeKFKmJFT3q6dEUEoGySkwloIom3qrLp+58MRUjO
+	 Dlc5/za08cl3tWauj8SNgUKvEJrVhddYpdnkre8CGztA84ZhRnEd29mpVRTZPQGv+NjhEM9Hxak6
+	 JPZL4d2SJ5pKSpJ5im787M9P5BBlTpPUNae0KKxr2GvL+95xkARLmO0UpQ0B0HJCK/xMynVDS8L8
+	 xVdfCbc8b95B9spBcLaf67ChrI3kxh6jkqk1NUaBalvr6hT/LYpk6S877TWumLL7vmRH29VkPaVj
+	 QXJu7j0JGk8OZ7NAv+jIJWLP1yzKcKzh0Pj7TgSXbY2pYV4d3UeplVrLJmF0RaWwYx5N5ukdDzu4
+	 B6UcXnCxLgd618VRCfM9wQIYTyTq+2h2iEgGP/jPkVismiZ8RPgDWTW9nNP2ozPUKbYxCXu32FxL
+	 wsJQ5LVN0XYA03E23xgjgQ7LhnnLFu1RU2PLA4pdAwuXIQUKC2upF2+ZVMlAdxZxZjz4UuRFDdFf
+	 QXBjXDMIHuMkqX4qPYIB2VKwrzfG0DfkHMlz55KS2QMkbEvqyKpzU1b1RV12BiQBVGHqPKR/WHYI
+	 tU57iACS0CvMbOTrRl2Vl6k6kuchROVRNbRkzqEbDspwWhZFVltxQmM1K1C1Kw7B1QyuuhRAYc/t
+	 CcIrleYHNujyqj6+d3xBHb153iniDuFgseco9TEJ8O9mfiW5sfLISyp0OXY5k+fsNxD367Cqdb7a
+	 yJL4scXoIyCluFtQ==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Zhenchen Wang <zhenchenwang@foxmail.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -74,9 +75,9 @@ Cc: davem@davemloft.net,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Zhenchen Wang <zhenchenwang@foxmail.com>
-Subject: [PATCH net-next 1/5] net: add dev_scrub_upper_xnet() helper
-Date: Tue, 15 Dec 2026 21:11:03 -0800
-X-OQ-MSGID: <20261216051107.1248419-2-zhenchenwang@foxmail.com>
+Subject: [PATCH net-next 3/5] macvlan: scrub skbs delivered across network namespaces
+Date: Tue, 15 Dec 2026 21:11:05 -0800
+X-OQ-MSGID: <20261216051107.1248419-4-zhenchenwang@foxmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
 References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
@@ -91,64 +92,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A tool-assisted review found that VLAN, macvlan and ipvlan pass an
-skb to an upper device in another network namespace without scrubbing
-it; in UML, an nftables rule in the receiving namespace matched a
-mark set by tc on the lower device.
+macvlan hands received frames to an upper device that can be in a
+different network namespace from the lower device. This happens on
+the unicast path, on the non-local broadcast and multicast paths,
+and for clones delivered to source-mode devices. In each case the
+skb still carries metadata from the lower namespace, such as a mark
+set by tc.
 
-Add dev_scrub_upper_xnet() to scrub the skb before skb->dev changes
-to the upper device. When the namespaces differ, it calls
-skb_scrub_packet(skb, true) and clears skb->priority, matching
-____dev_forward_skb().
-
-The receive path can resume at another_round in
-__netif_receive_skb_core() after the software timestamp check, so
-the helper keeps skb->tstamp. It also keeps skb->pkt_type for the
-VLAN PACKET_OTHERHOST check.
+Scrub the skb before changing skb->dev on these paths. Local
+broadcast and multicast delivery already goes through
+__dev_forward_skb(), which scrubs the skb.
 
 Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
 
 ---
- include/linux/netdevice.h | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/net/macvlan.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index d2d1371abe31..40b4b0427bd5 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4545,6 +4545,32 @@ static __always_inline int ____dev_forward_skb(struct net_device *dev,
- 	return 0;
- }
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index 06079c697772..117f74b9bdcc 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -237,6 +237,7 @@ static int macvlan_broadcast_one(struct sk_buff *skb,
+ 	if (local)
+ 		return __dev_forward_skb(dev, skb);
  
-+/**
-+ * dev_scrub_upper_xnet - scrub an skb before delivery to an upper device
-+ * @upper: destination device
-+ * @skb: packet received on the lower device
-+ *
-+ * Call before changing skb->dev to @upper. If the devices are in
-+ * different network namespaces, scrub the skb and clear its priority.
-+ * Preserve the packet type and software receive timestamp.
-+ */
-+static inline void dev_scrub_upper_xnet(const struct net_device *upper,
-+					struct sk_buff *skb)
-+{
-+	ktime_t tstamp;
-+	u8 pkt_type;
-+
-+	if (net_eq(dev_net(upper), dev_net(skb->dev)))
-+		return;
-+
-+	pkt_type = skb->pkt_type;
-+	tstamp = skb->tstamp;
-+	skb_scrub_packet(skb, true);
-+	skb->pkt_type = pkt_type;
-+	skb->tstamp = tstamp;
-+	skb->priority = 0;
-+}
-+
- bool dev_nit_active_rcu(const struct net_device *dev);
- static inline bool dev_nit_active(const struct net_device *dev)
- {
++	dev_scrub_upper_xnet(dev, skb);
+ 	skb->dev = dev;
+ 	if (ether_addr_equal_64bits(eth->h_dest, dev->broadcast))
+ 		skb->pkt_type = PACKET_BROADCAST;
+@@ -423,6 +424,7 @@ static void macvlan_forward_source_one(struct sk_buff *skb,
+ 		return;
+ 
+ 	len = nskb->len + ETH_HLEN;
++	dev_scrub_upper_xnet(dev, nskb);
+ 	nskb->dev = dev;
+ 
+ 	if (ether_addr_equal_64bits(eth_hdr(skb)->h_dest, dev->dev_addr))
+@@ -537,6 +539,7 @@ static rx_handler_result_t macvlan_handle_frame(struct sk_buff **pskb)
+ 	}
+ 
+ 	*pskb = skb;
++	dev_scrub_upper_xnet(dev, skb);
+ 	skb->dev = dev;
+ 	skb->pkt_type = PACKET_HOST;
+ 
 -- 
 2.56.0
 
