@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534028;
-	b=y8UzuLKrVW3syqb3CpDRksSPtuUWGFiDkdDe0nGWqFv5W5AkoiqTyOgR1ArAY1SqnyPy
-	 yHqvMMIG5n0vg4WX5jIGE0Dx2Wt+1b2+ATUmo3rkzUUYM/13Q1o8Zv2C86vgeukhaizRQ
-	 +gPyGrErd+5BPIJs2ulAnKisEEc83YIiHEfmaxiFVdkyBmcM1lGMQv7UdkxWS/v45hbMV
-	 1ZTunGQbKD56CLe3pLkAnrKSwKX4xSKjBp7CsVOMlqG4gYXadH7vv0rTKsKWlPjAOXEAm
-	 MO4gwy8RymSgphLSxlKL3yqad7RgF9TR/oJkVbNSVyEkz5DkOT4vyVNLb8LCNQxkpYw==
+	t=1797534776;
+	b=N9D7QPEbOZ+PwBX++5H/iT47EjAhhBqAaSzKu0iWO9DA4QPb8YwpNGdPcLsAUxKTAfIL
+	 TPV8h+6c3JAxcfgrNwa4nWuyzOjZigsWZxIjp/vxCh8GBgiIYRqHP370pwXgEUd8T5Nq+
+	 fuYY0rBEfKuNfwQSqrYF2Rl+7l5fEQ0rdhNqvDOQ5ZRLDTivbEVh3mgBbiXQ7oAUkoEtz
+	 nc6KFPtKYw1Q6+PpV/X2ejzB96Y3xN1sFJ9ESHVpLi0V/Pc/pHCTUB7JgWV0AwxPa0NVU
+	 WFPwU64eYuUI9eCtUOASAfFUeWqMbSp6QSWxAbelELMGPQ5sQuqqZv+K9YVjo8cWTDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534028;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1uFCJ65uv7GwCyWr68CHPN2s8QzHAVzRIR/GXL2SCZ8=;
-	b=h9QtfziXLN7dihJ1BAYKOdVhnS5PKwO3ClBsITB7TYlHohLK1h3xR5lsZ+W19mJymFJ8
-	 9VEfidZz3Qirtl83j1rbNnpq+KbrgrEn5mZ8HULENiJhlPlSr+HJrIj9BJozZV3sMF1tE
-	 pEfgZzgjCvxIIaJjH3PTf9mC10PKNoHh2P93/PcCU8uiZ1RnAE7jqcG1VMKWm0rU0eyjv
-	 4AcYAdUQQyHUoA9BtHu79oC9WBWiWjSrBJuBCWJ7VR2ydmvqFv4/okf3GpKJO+S+0lWIx
-	 R/BSyUUfdK735hARk9DxKgw4DX4UCtDEsePSLEySyswINtzyFfcD5e3zAJujrP4+rAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+	b=ZiJrC/08/IUXqssAlUqQuin9IT0NieIrzhAZ6B8AaWJQtnv4o/yP9Z+o/5O1D4NhBt99
+	 2PkFrQDx/xCKOdeFUU8Omn1i7wfjWbuHqh6WM95AxlgK6jmP2oDJvFBuJE1oeJYtsltoa
+	 8bgVRwtpj/f0qrSPzJPST28TUGeG6vV5bSryhgSSN63XAdPcV8y4ihJu4EDFtLetGaj+3
+	 g8RJ5SIIdTA2TJwneOeaedp6wW5MO5GnNuHEX1tHZXCtaxv/Es7VUOV38DmHm1QCtvFbv
+	 DSEmsV0x1VFdYuMhtmQSMFUL7X2CafqSSCLypfWo6ic1KSCdKQVTTUUAcy8Lfp3LoRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANG0pipb;
-	arc=none smtp.remote-ip=95.215.58.101
-Received: from mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2CD606A331
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 19:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F2CD606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85163606A329
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 19:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85163606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANG0pipb
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J52K9dOPdXjxdzhHtTky43Qlo30G+bBuI5P44l8HMa0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797534026; v=1; x=1798138826;
- b=ANG0pipb3NLaWa2n4PJzwMq+5SrX+W4zcXMLKD1PjlfRK0lndCxUrQyDlfbPQhrvt2BQu/Bu
- h/gKFSIcsENdN6ZghOYwzyKz8eRzx/goVNAQX7fw9Tpt9Gd8GF+8DKfoVD3fvOq8HnvStu/bCiO
- NNHDptcJuiKxayySTOJ/cPTQ=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f09076396ff817b4;
-	Thu, 17 Dec 2026 19:00:20 +0000
-X-Mizu-Trace-ID: f09076396ff817b4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e8adfe47-5e35-4e9b-8fc0-cf6fc3001b28@linux.dev>
-Date: Thu, 17 Dec 2026 20:00:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QqW7NeLH
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so1628307c88.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 11:12:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797534776; x=1798139576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+        b=QqW7NeLHFHnwgIvbROXxrH3iSIAlrAtoDPukF+AfRVt7pNYGYOp/af6925mF5HEN9U
+         ooEPWwCrkDxvxjCLKPFWdn/ST7iq9+t7sjC28cbvMpC8EHKIVQO/Ekh072MQsAUCTaJg
+         292PM4JZpy/2R/7oEGccmvNhiwR+9rBFz3XNe/c+NRxfGwnzubquvYT+e6KSJ6BDBhW2
+         iw/x9KH3GefFequUAwbZ6A0sAyJe0d7HgPbIYEuQDB//GJyigYOFyALW8Y6aZ/Ee4rVG
+         KppWEI58Wrjwx2smJp64n8O+WT8ewPL/7NUF6twIZQbZsH1yypoCK+oxEjD0nSWBv+Wd
+         csMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797534776; x=1798139576;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vDp8YMuL/6zsqyqbqh8yyTGYdH6QA+FoQPTlJW8bip0=;
+        b=dxlNwL2dSWzDckgeKbOKHbAYoqgGMR+BNv06SXuo5L+J23AtRlnlyxAYoabJo5tcw+
+         1FiUFTLbN4/oWNN9XTSYzm/LgCFkWwhqjnJt1Kw4aSdcsxM339mO7w38zSRZdwlXt0xa
+         F/8bDqzcIpZvg970GaCO3QK5gvkaF76Iul3Ov3azPbe8qHugoCirmp0ruiBC+lONZaVw
+         0wEq9B1DinxMB1iaCsQFCzeJrUmeMJZ40u6H0OX+N4lwhQOCDGzgFsP1zQVTCpnPbgiS
+         d8m+klOSDisXUfzXrK5M3VKFJmhEywhPp0ZlUbQb9FJMmc+YBXORn85TXNkYFvQpB4pM
+         RHyw==
+X-Forwarded-Encrypted: i=1; AL+hErE+3bxjIAJgLar2nwQJrvyUcApXarY7dG/F1lv3qQ6jZD2zBCSZPIO1FgWqZQLfE1U314TbkBTPhOjuvTXQDGs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4lhfdJJmNzjGjNbUPs4gzUcDqGTK65XHvL9E6omRcPrv+QaJo
+	whZOb7ag+cCnCVDEN9uOHRD49u4UPmLx5oiXYruXfAyS+IZkyzoNokhB
+X-Gm-Gg: AZFdTZcD0oT29TYAzuXfH55IclrMIZfK03514CSyeUieeuHdaYWAeEky/nP9vfp+pdW
+	O1wcpFAk1HWRNGQay6FN1XGURxYRunFRGitvkne1zRy3gJfmuZB26xXLCHx5JtZqvozj5Dj0kEB
+	RyckEDDxnKjnO0ai3nT6tcT3VfMu8TNdozs5nfoTkQXb+Q0xbZuBvEgbDtGpDYfT28tZkMi1B3P
+	vgB7FbotV+PsBXhXF53lhoWPojKgGLIJLqX/1dDet9/8nXwiZWz+SJe8Wc/5fObgb0V1VpZl4cl
+	S4vUpGJABcT8kXzpGo4ix9ftfsMtx/nqiKawnO+egfIbSaz4e3iGiIAW2KFUE0IuHenGGs6b8TO
+	aLJgZfQRa6S5f7vPzNkGiPSL3vGGzAuxCvqvayIvcz33/ynQ4uMoQYe5ry9lNCDTQgpf8RT/cE0
+	o0pU8ZROsrAuwcgiKVbdASLp7//wlu6tUmDF5AFJ/mLxQJi0or/AhZiZTxl32RQ/+iwwBgdehEo
+	ZRGfcwaTb6Sjz8gBxMX8Ti0lbuOXJNQ36DzvVAJUxY6V5jd4zzbaiU7DIxvwHBrYNDwX1bM8n7F
+	B15gpcFIrzw51iak13O0S6PDAA4QKrc1y/UwcG/HkOggfVt+7VLhQKqwQ+hSDzEj/L4wCIrpOoi
+	AFgo/LCIQMQFkAYyKlNRBZp99yAxVdq8my1PQ2lPV4MA=
+X-Received: by 2002:a05:701a:cb9c:10b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1bc0c200d7emr2421855c88.28.1797534775403;
+        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
+Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm19616040c88.1.2026.12.17.11.12.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:12:55 -0800 (PST)
+Message-ID: <0e4fa3b5-34b2-4bcf-b872-8ca2c6a5dcc0@gmail.com>
+Date: Thu, 17 Dec 2026 11:12:53 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -59,103 +94,69 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor Software
- Events extension
-To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, pjw@kernel.org,
- himanshu.chauhan@oss.qualcomm.com
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org,
- aou@eecs.berkeley.edu, mingo@redhat.com, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, alex@ghiti.fr,
- irogers@google.com, adrian.hunter@intel.com, palmer@dabbelt.com,
- james.clark@linaro.org, will@kernel.org, tglx@kernel.org, corbet@lwn.net,
- rdunlap@infradead.org, shuah@kernel.org, yuanzhu@bytedance.com,
- yang.susheng@zte.com.cn, conor@kernel.org, linux-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- anup.patel@oss.qualcomm.com
-References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
- <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
- <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police:
+ Test policing across reconfiguration
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215234136.574254-10-mohsin.bashr@gmail.com>
+ <179751861251.3147.4921095422360279164@kernel.org>
 Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <179751861251.3147.4921095422360279164@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
-
-On 12/16/26 10:50, Zhanpeng Zhang wrote:
-> Hi Clément,
+> [Severity: Medium]
+> Will this ksft_eq() give a false failure on drivers that round the
+> requested ring size up to a descriptor multiple?
 > 
-> On 12/16/26 4:51 PM, Clement Leger wrote:
->>
->>
->> [...]
->>
->> Hey Zhanpeng,
->>
->> While developnig tghe KVM SSE support, I encountered some crash when VS-
->> mode is interrupted and an SSE event is delivered. The problem comes
->> from the fact that hstatus.SPV is set by the SBI when interrupting Virt
->> mode. By doing so, if the SSE assembly handler doesn't clear SPV, if a
->> trap happens while in the  handler (page fault or whatever), upon trap
->> returning (sret), the execution will resume in virt mode and it will crash.
->>
->> The fix is to clear SPV when entering the handler:
->>
->>     li s5, 0
->>     li t0, HSTATUS_SPV
->>     ALTERNATIVE("nop", "csrrc s5, hstatus, t0", 0, RISCV_ISA_EXT_H, 1)
->>
->> Also, try to do that as early as possible (ie right after saving the
->> registers so that any trap happening early in this section behaves
->> correctly.
->>
-> Thanks for catching this!
+> The cur // 2 fallback ignores any step the hardware needs. Some drivers
+> accept a request that isn't aligned, round it up, and return success, so
+> the KsftXfailEx path above never runs. For example:
 > 
-> Since the PMU counter delegation series has landed in
-> riscv/for-next, I'll rebase the SSE series and post v15 before next
-> weekend. I'll include your suggested change to clear SPV early on entry.
+> drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
+>      ...
+> 	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
+>      ...
+> }
 > 
-> While reviewing the entry path, I also noticed that we don't
-> preserve `htval` and `htinst` across SSE handling.
+> drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
+>      ...
+> 	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
+> 	if (new_rx_cnt != ring->rx_pending)
+> 		netdev_info(netdev, "Requested Rx descriptor count rounded up to %d\n",
+>      ...
+> }
 > 
-> If an SSE interrupts the KVM guest exit path before KVM has saved
-> these CSRs, a nested trap into HS-mode could overwrite the original
-> trap information.
+> Both multiples are 32.
 > 
-> I'm inclined to preserve both CSRs as well, along these lines:
+> Take an XL710 or E810 port with the RX ring set to the maximum of 8160.
+> Doubling would go over rx-max, so the test asks for 4080. The driver
+> programs 4096 and returns 0. rings_get() then reports 4096, and
+> ksft_eq(4096, 4080) fails before any policing traffic is sent. E830 does
+> the same thing: its max is 8096, the test asks for 4048, and the driver
+> programs 4064.
 > 
->       /* Entry */
->       ALTERNATIVE("nop", "csrr s1, htval", 0, RISCV_ISA_EXT_H, 1)
->       ALTERNATIVE("nop", "csrr s2, htinst", 0, RISCV_ISA_EXT_H, 1)
+> In general, any ring size above rx-max / 2 that is an odd multiple of 32
+> hits this. The result is a FAIL unrelated to police offload, and the check
+> that the policer survives the resize never runs.
 > 
->       /* Exit */
->       ALTERNATIVE("nop", "csrw htval, s1", 0, RISCV_ISA_EXT_H, 1)
->       ALTERNATIVE("nop", "csrw htinst, s2", 0, RISCV_ISA_EXT_H, 1)
+> Could the test compare against the size the device reports after the set,
+> or pick a new size that is still aligned?
+> 
+>> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+>> +    _check_rate(got, RATE_MBIT, "after ring resize")
+> 
+> [ ... ]
 > 
 
-Hey Zhanpeng,
+As replied on v1, this follows ring_reconfig.py, which also checks the 
+exact ring size it set.
 
-Is there any specific reason to save these ones ? I mean, did you 
-identified a scenario that involve htval and htinst being clobbered ? ie 
-can some code be executed in SSE context and clobbers these ?
-
-Thanks,
-
-Clément
-
-> I've run some basic tests with both changes, and it looks good.
-> 
-> Thanks,
-> Zhanpeng
-> 
->> Thanks,
->>
->> Clément
->>
->>
->>> [...]
-
+Furthermore, the halving path is only taken when the ring is already 
+above half of rx-max. For i40e and ice, the default sizes are powers of 
+two, so doubling them stays aligned.
