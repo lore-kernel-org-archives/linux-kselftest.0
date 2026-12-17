@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527517;
-	b=35VURzh4OFsXwoh1RVG9ISiAlj0QklfWmS4oe1KI2k4suuwrQf9YwQUxt2G4y2t2r5gz
-	 lsVqn5BDWqbsjyjMvU0/ujyA+EV4sEuEIJe1ohP96Do/XQuL5WUQow1/iD7eKzKQpH03C
-	 8AHxB/2qNtkyJxt8654KxL2Iq2vPfGu2fJsP1lgyaOMEgR82IiHNemzx2EPvOOZ2hf+l6
-	 O/BPziLcOvVwGauLKfuqTRAJPI+AUbAY3BytOS8x95xcYYRGn0LjfgXZDYwTtLw8eUjUj
-	 i8pglfo+fye6HBAnZZQsu/LiATzBdT/umlNyWDX9PSu9BE3A74pL7lN8hcP2yTe5niA==
+	t=1797527519;
+	b=YS2qSjaXQXf6r+AiDJ3a6qnuvA3SIlYqEZ2SI3JYhn4f09vNC7ud/1DQte3H4FQWJBFs
+	 AyhZEy7R4JIaH+bk6JShwW6pM9o9wgDsxoj5SzTKFH1qgRPuQpFFzwgCjLur+cxUB82Qn
+	 2vqPTxIjYifpQpZObl78AGauieE+Z8TiyTfWwsRPOE4PfCTCdm70ZUxgr7g3FyxV3h/i7
+	 6pRyGlJ8kammTXf/axOAUwErG7+80mPG9ozYAu7LkWLZqBhBu5RxVgqRNT6EUiyP/dhIP
+	 BYM8byqfFSmUL2r82bnE7u7EfNfRDxTJqF8O8onf4oDUpu9Ardn39a7FTezLrPrCyRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527519;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Ks2XTvO06YfX7YDrzxzB4wJGpEQB9w70Zn5nhr7F4dc=;
-	b=pePf2dJEGAxKTZ5L6Gj3G0a/fUCe6emZjCh7X3S5KTHE0be9l4lgWtDvj00562b7myee
-	 l1Pj4siRMOAcGOzwS1ZGYjGkzzv9BgsE187JiBCo9RU2plzZdqu/5EH4TeVSbq+CHD7KL
-	 XZANk8Ofijv7fjjsCl5UY0ONskFC3VZbyXGlOW+aoY4lPUFgfuDgqsy0sYo4nMytITUWv
-	 yB1HccTOgajiUCCfmcnTcUePqokg0x0h5YcaHlIFevxyM8eMGiOi/Id5MnZcgf0RjnJDw
-	 ut+44znd1WMOel0wRKz44LripOYH5YO1jiuDRPYCclkmMnABKvHGm/ozwXhZiZuJjSw==
+	bh=Wx7i9kAEZRNEobUwLz/Q+1CO7FYIhUHCnlHV5k5oT3I=;
+	b=jANRSdqPqTPeL15uWLnnnuAU+ee3msWu4cWdvT2tPUujsK2vFTuw/vsmexVQXEidrtzM
+	 rJLGRghJ4tVhsLE/aDknlFKeWZ6YzWoVfsOiVk6HiOTtBainqVUmt+1zt5jPqgz8gqzCP
+	 dwOK7OlSV4sGrXZwtXEGpzS83yqEjKNOSukbYj0m8SncAmAtdh0HOLutUGPdOv+Mrk/u2
+	 N15zS2hHa4VghRq3wC5lmZDHuFapNCaCOSjsc/JkcfRZhHLHCpqIyMhblSLsjV8+XaH4v
+	 xiFeaGNWBJYLNbEsUB7lu7KfsYhNl4Kxu0ax8WsNnolkbJYho+cw60VbwHkmjG1gQvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMeJiwHX;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FK/h/k3g";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABAC60A5BE0
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABAC60A5BE0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4057606B4DA
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4057606B4DA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMeJiwHX
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd81927addso8460245e9.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FK/h/k3g
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso923814f8f.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527515; x=1798132315; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527517; x=1798132317; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ks2XTvO06YfX7YDrzxzB4wJGpEQB9w70Zn5nhr7F4dc=;
-        b=wMeJiwHXO+0KTO+CL1bBBXIb9IcFDE8Ag0CEpWCuhGSA68AH9l+bTpFyfTBj9+89wf
-         3Kl5fnNozuX31XfqYJuNCO5SGpRd4XKh3Ao62BW9Rs9ArmlR2Bj4ya6HRU8GvtJfNvPq
-         MvET1wohf1tzQYi+0uRReRJfhF75eFMYnmNcgdKxMSgGtTA3Q3ILudHZyrtCFL6tXvtg
-         Q6P9XBi12tilLkBAV4WNl96Mr7SFqw5ABH1ISR50zMVJuetZ333df5CmJETrPNQNfx+6
-         MlWiBy6Wmh9DLsNJn4gVaXvz2QgoPq6g5wuPCRHXShzhkbYjzXfPSg1+jK1+3h+ph3or
-         HXOA==
+        bh=Wx7i9kAEZRNEobUwLz/Q+1CO7FYIhUHCnlHV5k5oT3I=;
+        b=FK/h/k3g14D7Q1o1JnYNhKH8ZT42pYWvhwsVLcPNlmeKheROo1FIqRz9QXvdzvlNwL
+         23ucLbPKz6P/iM8evb4QVG0usNLeJU2pAvWLlv9uAAfeDaM+PTdDGGoGP3zNrsJOj8/q
+         we3vl2x2HndEzxSS4EYtyPQ9EplpKRF0J4zHkB8ve247CK23HXioBsdYOiNcfyPkACqV
+         zZXiPx68ECvgFlftUF2ZaTBfYk+GrdrjobDiJlSjeFZWC9tY2pBgV23BtW3P0GyknxmE
+         ratmr7XpH2YYDR/G8S0tzcTWal3zVV1vWFXNwC2S4EtpbisF1J6iODIEYVG1i4e3mh2q
+         /auA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527515; x=1798132315;
+        d=1e100.net; s=20260707; t=1797527517; x=1798132317;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ks2XTvO06YfX7YDrzxzB4wJGpEQB9w70Zn5nhr7F4dc=;
-        b=GsliKg3cOV0SiPA14uRInsKqwg+plk5t1x+r14J5Ld7Xw5Ey61S0dlg+Z5dF6dsmzP
-         vaWzdjtOkK1qpU82VF1QFaC80ueq79OVG1I65RDtVMvS5cvAcM5PkS4tMxv2CdZIQSrZ
-         GMFdf05qFL1ariyUxnYyZDihepI+TNoQmuFOz4d/yx4neSm288uKabiE27sK3/VKIEvD
-         CRfxY/Nwl2JdQmCdbCFDT6+RvXiw4W21gSxNidBVnOIlSIh9fcwaV5ZptcuwKtColX3g
-         5iwJhjGao0VUFm73IEFw5YLpYgyzRK7LgsRiBqvhVYEFs6xpUBjC/kk2vjviSbiUMrG4
-         I44w==
-X-Forwarded-Encrypted: i=1; AL+hErHNgVVswAP1hfWq8MfJrn9W58R4HB1yItejPiG/NVaKDb5rQU2Q7Q5BN2nclCw2NYQCEQ6hPHcbJ8UtONHG3WM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEho0N4wxO9DEcWSwVMvOKgMIu+PN/ZG5z6sjEFV3VoihaFuUHw
-	ZSqyweGhBNJTuh0vl2SRZ6c9yYpenQl3LNA63rSpHKBBhkTE+nBXu7/h
-X-Gm-Gg: AZFdTZcVLCI+EiqEMEksQLUIe2h2yWKi9pHYhSlkH0Z7Bfwz+WrAnrpHG4Cc2CzPp2s
-	7AEWWEOO+DCDTivnIPdSU5WTSt/PttdMgSs5WzzAN8RstREtVvx0L5ikgRSxeBoi6eTzj8fFogH
-	QhIJSpK3pPJ07+yZzHebSiCpcwIYKCqReCDbNHOiFpwiWd5Lm56a+6k1t6m+eIM74ATQcAXybxa
-	Xh8jBtXD39RVv9pDgiBMCUDPPEjUpbThKeI4LWllVZ7Fht7y4FLp+XLcwkHnQ5ViSllJWU+M5ws
-	eyH0fdJnW8FyBKgXxcVXXoXsWeiTjCGjZOtxXGrdQIQn5+g/RUqfQgxdInihfBnOLxl3D1qoQ+i
-	I5LD/NQI4aEElbqV/MBYGgSMAkW8uDATb44WptlJ14gmmDYG49+Jf/kRTaqvOIYqEmYGtMlGbpc
-	8U6txZvBCHfF13tgQJp9Ad6/najmSIbaUwJA6LnJf//KUOLpWXZSmp/rJgJABsRDpa8evbWtOgx
-	6I50K2qCfCndK4GTSlkhgnqVFWlf+9iZrJ32LMeQtAQ/grWVgZ2ke3VG+YFJDgdq6XX0iVY+gi4
-	I2x7rq8XaoFiDxSKsOZPmZZHEDYSsj6ND/1YXJMprGhzWWSzsmbPsJwl/KauAiJYUOuhLyKmycQ
+        bh=Wx7i9kAEZRNEobUwLz/Q+1CO7FYIhUHCnlHV5k5oT3I=;
+        b=ZxVFNwGdbhv2VP+g/Lj+r8fEXhbSG7U2DlZCLH8obsNJFURotIAe3psRtip967g75s
+         jcwB7IQ1tRw789/5ZaZBx3C9bYD/s025maTOb6n5cQwKKbyNMjA0b2T9QCQ9xfHNPcpg
+         cMzZL3YQRXlBDBlBz6FHZ+XvobmS++x47EUHVoKtgfrh9dpseGvI9jJvyGs0X63+lJTU
+         5q6k+Yo8dQw2ANN2/316SesbwTwR3JFLyas837+tTU2ofqKCHiZejRooBCRUOsOvyVAm
+         q/QkJun1y6qZFGTFpmJ5SfZ44pmmur5WWAu81FOyAVhItohU3qyBzF8SqmsUw192wYqR
+         nbYQ==
+X-Forwarded-Encrypted: i=1; AL+hErEK7rBje/1SRBW//c88hc1EziAdrbuft9AGMHHnrjqkEMvLE/AZpkJ0lbUk2bsqCXccX6D1EQnT4WzC1mmYQrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7uUv2ne3ggqPIDs8f2fAG6DLJVhaT1VGoRwIV37NYchohcEvR
+	cMG9ubMX+XvJeXrA6kvWo7PxpUMFWhrINcT612s06F7Ay3XcmEvW4Vmd
+X-Gm-Gg: AZFdTZcimC3UcJ0n/TCFWancruoWqgHGDeZpTjdYDW6ePV15MJyWy/s9Q/dm4uanou+
+	xitlajRzj3VKq2BzYDP74YVARCItNC5pfraSDirs1lmcDcrkT0lcOLe/hw5pKbT0w9ocRSGScFc
+	sISPSwj7fhfmD24Z2rE3NTs0pOGBQyJS3FY41LF9LwQgi2ewHEMxiAf/Gcbe6MKKeUhiQXLKdQw
+	Y0uvGKTXjAZl2C++IhlfNvzOAtwR6MOI/+ZfuhnhEl6JbCzcK1FZYuyvmVRc1veLazZ5aAt77XL
+	T8OwpNJplkQsg1/+WU4cnITKuxggcmihPZPkUTcwEjHlrdWD30Yasw7K1ySpKLJ6MqzAPKlQ1dH
+	buc96JmE2Efm/BDVm3C+rsFrxRVqQiwo/cWyw9ERuqd9MS+wr8ILW5pl61Z/6KdC0alY+RfFRfj
+	3SK0yQ7snCJDa7AGWm+lupVUBSdk/OQoAeJNsk9l6CTOeanes4d+8OjL06KV3fQLBxxGX2OhCBq
+	SYMjrFe/KY0sJqkQLwQbEQVAiLSaLCUuM9IOYh93lxdZTVMpEx+h+vpIRIgQgv5spy9tJoqmUX6
+	T55G10uCTuwbolWKzYXS9jLNsrxOYdM5XUkq2YA/WkjeCYEwW9DKmXYg69hLexmwMCa0ANJcHyU
 	=
-X-Received: by 2002:a05:600c:6308:b0:4bc:3399:c9a6 with SMTP id 5b1f17b1804b1-4bd9e0cc8e0mr45298435e9.16.1797527515413;
-        Thu, 17 Dec 2026 09:11:55 -0800 (PST)
+X-Received: by 2002:a05:6000:260f:b0:4eb:76c1:6857 with SMTP id ffacd0b85a97d-4eb852d63b4mr8379909f8f.23.1797527516992;
+        Thu, 17 Dec 2026 09:11:56 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm13271112f8f.43.2026.12.17.09.11.55
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm15469485f8f.4.2026.12.17.09.11.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:55 -0800 (PST)
+        Thu, 17 Dec 2026 09:11:56 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:11:08 +0100
-Subject: [PATCH v3 18/27] selftests/landlock: Fix regex_escape() error
- handling in matches_log_fs_extra()
+Date: Thu, 17 Dec 2026 18:11:09 +0100
+Subject: [PATCH v3 19/27] selftests/landlock: Fix off-by-one in
+ regex_escape()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-18-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-19-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -106,101 +106,27 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-Use a more conventional error handling interface in regex_escape():
-Return a ssize_t, which is either the number of bytes in the output,
-or return -1 and set errno.
-
-Before this change, the (log_match_cursor < 0) check in the call site
-was never true because log_match_cursor is a pointer.
+The final check in regex_escape() was off by one byte
+and should require one byte less to put the NUL byte.
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/common.h  | 20 ++++++++++++--------
- tools/testing/selftests/landlock/fs_test.c | 12 +++++++-----
- 2 files changed, 19 insertions(+), 13 deletions(-)
+ tools/testing/selftests/landlock/common.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/landlock/common.h b/tools/testing/selftests/landlock/common.h
-index d26002a8ee16..d96c1e2604df 100644
+index d96c1e2604df..c52bce357afb 100644
 --- a/tools/testing/selftests/landlock/common.h
 +++ b/tools/testing/selftests/landlock/common.h
-@@ -279,11 +279,11 @@ static void __maybe_unused set_unix_address(struct service_fixture *const srv,
-  * Escapes characters that have special meaning in POSIX Basic Regular
-  * Expressions: $ * . [ \ ] ^
-  *
-- * Returns a pointer to the NUL terminator in @dst (cursor-style API for
-- * chaining), or (char *)-ENOMEM if the buffer is too small.
-+ * Returns the length of the escaped string (excluding the NUL terminator), or
-+ * -1 with errno set to ENOMEM if the buffer is too small.
-  */
--static __maybe_unused char *regex_escape(const char *const src, char *dst,
--					 size_t dst_size)
-+static __maybe_unused ssize_t regex_escape(const char *const src, char *dst,
-+					   size_t dst_size)
- {
- 	char *d = dst;
- 
-@@ -297,21 +297,25 @@ static __maybe_unused char *regex_escape(const char *const src, char *dst,
- 		case ']':
- 		case '^':
- 			if (d >= dst + dst_size - 2)
--				return (char *)-ENOMEM;
-+				goto err_nomem;
- 
- 			*d++ = '\\';
- 			*d++ = *s;
- 			break;
- 		default:
- 			if (d >= dst + dst_size - 1)
--				return (char *)-ENOMEM;
-+				goto err_nomem;
- 
+@@ -309,7 +309,7 @@ static __maybe_unused ssize_t regex_escape(const char *const src, char *dst,
  			*d++ = *s;
  		}
  	}
- 	if (d >= dst + dst_size - 1)
--		return (char *)-ENOMEM;
-+		goto err_nomem;
+-	if (d >= dst + dst_size - 1)
++	if (d >= dst + dst_size)
+ 		goto err_nomem;
  
  	*d = '\0';
--	return d;
-+	return d - dst;
-+
-+err_nomem:
-+	errno = ENOMEM;
-+	return -1;
- }
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 80c8b51981ac..e78e1483e7cb 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -7505,6 +7505,7 @@ static int matches_log_fs_extra(struct __test_metadata *const _metadata,
- 	char log_match[log_match_remaining];
- 	char *log_match_cursor = log_match;
- 	size_t chunk_len;
-+	ssize_t escaped_len;
- 
- 	chunk_len = snprintf(log_match_cursor, log_match_remaining,
- 			     REGEX_LANDLOCK_PREFIX " blockers=%s path=\"",
-@@ -7522,13 +7523,14 @@ static int matches_log_fs_extra(struct __test_metadata *const _metadata,
- 
- 	log_match_remaining -= chunk_len;
- 	log_match_cursor += chunk_len;
--	log_match_cursor = regex_escape(absolute_path, log_match_cursor,
--					log_match_remaining);
-+	escaped_len = regex_escape(absolute_path, log_match_cursor,
-+				   log_match_remaining);
- 	free(absolute_path);
--	if (log_match_cursor < 0)
--		return (long long)log_match_cursor;
-+	if (escaped_len < 0)
-+		return -errno;
- 
--	log_match_remaining -= log_match_cursor - log_match;
-+	log_match_remaining -= escaped_len;
-+	log_match_cursor += escaped_len;
- 	chunk_len = snprintf(log_match_cursor, log_match_remaining,
- 			     "\" dev=\"[^\"]\\+\" ino=[0-9]\\+%s$",
- 			     extra ?: "");
 
 -- 
 2.56.1
