@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514230;
-	b=yYoVbYpSr/RG6L3aWv40w+DVapq+3a7wGLYYQRzuJ3P0uvDr7dACnaxyhEfFxf5vDd68
-	 idlyaB3O3GtgCaH0oxmffx30jNbz7EouaK7fz11Qcr1vkw2nNwsCJIWgohrNHAOYcX/8I
-	 FqZdh5nIXazdtmrn3TGMgNqQf+YMnI/hMEw0B2whI5XkPKVfgA7kH2+cfnKh1FlG4Kf7q
-	 HRR1qBrLO4TssUsVhUyNXM0Y/tGPNDwHIJHS2bsdHaoTMDOIjmYA/l50aVEicGDH10YOj
-	 752h+/LY299SCHPppTxS9Zz8b35lOoDONce8eAFsN5/+mhEd+ctUJ9kXDqhTYT/o6AQ==
+	t=1797514397;
+	b=lod8eHcev37IQK4Bvth40nJCdhx585MX4lB4moz2lKxRyn0Oftpfa9UPcrpqCoFt4qVr
+	 jGKN7y1jDbSVMxZ4lQavS0XlwYr8GShExNMjlkXX5hcUIEZtNdR6mV+EXQf2T+FFSaZ5v
+	 QvHw5NxQ52Mvkw9kbgrr0FjNuK+Myl8jVCCmVMRDUth9DOHZQlHIgqBVK+IB9MkeNwpN+
+	 uQvKV1+CYGo7EsnJTrP2Jbhs3WTKagTYt+92e0cXT18B4rObHxOmX99SIkpkk5283JI1u
+	 RXiXykYLeNyIJnvB3NfBUJvEA+kv59tsVbsZDpCE0vTnI/gV55fV18WqjmPINfID5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514397;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NfcnTq15G/I26WkApUINyJ6Art8DsrIg+2OocdoJaes=;
-	b=UB+Pyyw0L42Hx0mhtb7FUvwZxSC628NPbYw9TwVVly5M7WtQ8pmOrjO2XYZQAYGCIry9
-	 vEu4yGQQlx9vO7RnW7v9qUBl04Duw587grPgQuYHJT6OjsVUMXQHojMUVaGR/E0Ix2Bat
-	 TZF/EfLltRim7co2oCouLimD8pUtlVzgYMhlTWTH8+cILUpERVfz203dKIyvkOSVHZCNw
-	 4BDWZnAJPr1uRKpt2YYRRSHUuRABL1LIUy0YyC+QtJGRk7CtJZiZehTiPVXWLvZe1DheL
-	 8uBZyFGWwfRotvPkBo/Hu+DqJnZPqf1FlNtK/0ULhINCev6JngQBb3UV4zsdn514SpQ==
+	bh=Cbu+QkvFOBDnxOZNcM6yCWFjnO0upz6pvJjE7WHzp7I=;
+	b=uhMPLfvS5UIZiapcWFGjmGWgbeYvhL8XmgkdU2zlet4FKeKn9RsDOHvXnuIVJfSnqDr+
+	 wwDJRLmzbdeWJ4sWXtYbTHUJVVR8rpidlsxnwKbp+ULbO8CYancmHWwGRB+nhOFR61AP7
+	 LyNT80rigIjMs/YRW2WALXurrzIpuFF+RkZXmcUc9M4YUd7dUcA2uCbAS5MFu0iofOa1q
+	 McMJuGyylJ0PyUMcXEUlET5k1qN+pFKSgx+4IiqpELOlZv1SP/LITQ0GqEXdiCpNv3ZoS
+	 rXx/WpBKfT0zGiwoYaWtZcra43ZkBUVjcxP6DUM4WPB6LwsLDmnjdt4Eq7ewgtksgYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=brg4nuDK;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4837606A31D;
-	Thu, 17 Dec 2026 13:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4837606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=brg4nuDK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797514229; x=1829050229;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=NfcnTq15G/I26WkApUINyJ6Art8DsrIg+2OocdoJaes=;
-  b=brg4nuDKimP1k1zpWtctrnNyTrMXcp6XiuoV1ol17VW9TFmOTq8eXdZz
-   aHu2yq3c+d+1AzqYMNSYl6j3TsHxp0Le8YDwRfIL4WVxaj8dI+82JGMDz
-   IOvVjx47z5XFMz2tqLOHD029ogGoY63tMHpcIUi7SvUW6hK8kPeP6d0Ty
-   80kHlhd7ZJ/eff/Fhr75+6s7gW2J3YWZpY6/+HbdeeQqBqUFb1pdQRoEH
-   WrkHrkLEeNnSKKwrPR41tPLyFPnIZ26iARoCqvJSG1EbMTVABNP5OwbDi
-   DKtA7fA/pfg91I6XZ/R8iPm8biAse9WlvwyWhZZACQe9zyWOuOeAb4MEm
-   w==;
-X-CSE-ConnectionGUID: FQuOc5nbQN+0GQREnOfomg==
-X-CSE-MsgGUID: nLLfvjIJS+29bIC9xdMX7g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37111917"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 13:30:27 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:29808]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
- id dd62e3af-2d05-4a33-9268-8af19f4e4d97; Thu, 17 Dec 2026 13:30:27 +0000 (UTC)
-X-Farcaster-Flow-ID: dd62e3af-2d05-4a33-9268-8af19f4e4d97
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 13:30:26 +0000
-Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
- (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
- 13:30:24 +0000
-From: Fernand Sieber <sieberf@amazon.com>
-To: <mingo@redhat.com>, <peterz@infradead.org>, <juri.lelli@redhat.com>,
-	<vincent.guittot@linaro.org>, <shuah@kernel.org>
-CC: <dietmar.eggemann@arm.com>, <rostedt@goodmis.org>, <bsegall@google.com>,
-	<mgorman@suse.de>, <vschneid@redhat.com>, <kprateek.nayak@amd.com>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<nh-open-source@amazon.com>, <hborghor@amazon.de>, <fmubeen@amazon.de>,
-	<dwmw@amazon.co.uk>
-Subject: Re: [PATCH 0/2] sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
-Date: Thu, 17 Dec 2026 15:30:22 +0200
-Message-ID: <20261217133022.37910-1-sieberf@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261109194827.87349-1-sieberf@amazon.com>
-References: <20261109194827.87349-1-sieberf@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC79606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 13:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC79606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6506aeacfa1e11f19a56ed5b684f684d-20261217
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_7B, HR_CTT_TXT
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_LANG
+	HR_MAILER_MTBG, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT
+	HR_TO_DOMAIN_COUNT, HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a65e18f5-48ad-4c48-96e3-69bad4bf9705,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:a65e18f5-48ad-4c48-96e3-69bad4bf9705,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:f90f9a8450d06d78ca7c6b42b90077a4,BulkI
+	D:261215171216SDZEQX7Z,BulkQuantity:7,SF:17|19|38|66|78|81|82|83|102|127|1
+	53|865|898|1209,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:n
+	il,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
+	BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6506aeacfa1e11f19a56ed5b684f684d-20261217
+X-User: lienze@kylinos.cn
+Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 2034042531; Thu, 17 Dec 2026 21:33:07 +0800
+Message-ID: <4f8eb47e-e019-49aa-a707-f5954dc86481@kylinos.cn>
+Date: Thu, 17 Dec 2026 21:33:03 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,30 +75,114 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
+ missing
+To: SJ Park <sj@kernel.org>, Enze Li <lienze@kylinos.cn>
+Cc: shuah@kernel.org, damon@lists.linux.dev, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org
+References: <20261215145821.84722-1-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261215145821.84722-1-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Peter, Vincent,
+Hi SJ,
 
-Gentle ping on this series. Since 0b9ca2dcabc3 ("sched/fair: Always
-trigger resched at the end of a protected period"), core-scheduled SMT
-siblings can trade thousands of rescheduling IPIs per CPU per second
-while each keeps running the same task: a repicked entity keeps an
-expired protected period, and the core-wide pick's update_curr() on the
-sibling asks for a reschedule every time. Patch 1 renews the protection
-on a repick; patch 2 adds a selftest that reproduces it.
+On Tue, Dec 15 2026 at 6:58:20 AM -0800, SJ Park wrote:
+> On Tue, 15 Dec 2026 17:02:46 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> 
+[...]
+> 
+> Why move the code?  It seems an unnecessary big change to me.  Can't we just
+> skip instead of failing for any drgn execution failures?
 
-Happy to rebase on tip/sched/core and resend, with Cc: stable, if that
-helps.
+It's a long story.  My initial local version did what you suggest:
+used the status return value to signal the ksft_skip, and stopped the
+kdamonds at the call site, like this,
+
+8<------------------------------------------------------
+--- a/tools/testing/selftests/damon/sysfs.py
++++ b/tools/testing/selftests/damon/sysfs.py
+@@ -11,7 +11,7 @@ def dump_damon_status_dict(pid):
+     try:
+         subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
+     except:
+-        return None, 'drgn not found'
++        return _damon_sysfs.ksft_skip, 'drgn not found'
+     file_dir = os.path.dirname(os.path.abspath(__file__))
+     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
+     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
+@@ -238,6 +238,11 @@ def assert_ctxs_committed(kdamonds):
+                 exit(1)
+
+     status, err = dump_damon_status_dict(kdamonds.kdamonds[0].pid)
++    if status == _damon_sysfs.ksft_skip:
++        print(err)
++        kdamonds.stop()
++        exit(status)
++
+     if err is not None:
+         print(err)
+         kdamonds.stop()
+------------------------------------------------------>8
+
+There's also an almost identical block in sysfs_no_op_commit_break.py.
+So I factored that block out so both could use it, and put it in
+_damon_sysfs.py, like this,
+
+8<------------------------------------------------------
+--- a/tools/testing/selftests/damon/_damon_sysfs.py
++++ b/tools/testing/selftests/damon/_damon_sysfs.py
+@@ -19,6 +19,14 @@ if not os.path.exists(sysfs_root):
+     print('Seems DAMON disabled?')
+     exit(ksft_skip)
+
++def drgn_available():
++    try:
++        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
++    except:
++        print('drgn not found')
++        kdamonds.stop()
++        exit(ksft_skip)
++
+ def write_file(path, string):
+     "Returns error string if failed, or None otherwise"
+     string = '%s' % string
+
+--- a/tools/testing/selftests/damon/sysfs.py
++++ b/tools/testing/selftests/damon/sysfs.py
+@@ -8,10 +8,6 @@ import subprocess
+ import _damon_sysfs
+
+ def dump_damon_status_dict(pid):
+-    try:
+-        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
+-    except:
+-        return None, 'drgn not found'
+     file_dir = os.path.dirname(os.path.abspath(__file__))
+     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
+     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
+@@ -237,6 +233,8 @@ def assert_ctxs_committed(kdamonds):
+                 kdamonds.stop()
+                 exit(1)
+
++    _damon_sysfs.drgn_available()
++
+     status, err = dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+     if err is not None:
+         print(err)
+------------------------------------------------------>8
+
+But, there's still a problem you see.  drgn_available() can't stop the
+kdamonds, so I had to call kdamonds.stop() outside it anyway.  That's
+how the patch ended up the way I sent it.
+
+So if we exit(_damon_sysfs.ksft_skip) on any drgn execution failure,
+the kdamonds.stop() has to happen inside dump_damon_status_dict(),
+which feels a bit out of its scope.  I'm okay with either way, though
+-- happy to go with yours.
 
 Thanks,
-Fernand
-
-
-
-Amazon Development Centre (South Africa) (Proprietary) Limited
-29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
-Registration Number: 2004 / 034463 / 07
-
+Enze
