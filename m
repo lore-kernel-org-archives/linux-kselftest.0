@@ -1,119 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490629;
-	b=rHPRzBg7GLKJtNNOn+/7J7KIEf2+opSXT7VFVQE9ioihHVm2ZSoj/nH0VPj6upnzqSL0
-	 4TQ5EJkE2m/P9xQVHnIguJhXA3AOHfg5g6GIKCA/EA4IDgBG9J3PaJs/r13W8JQVN4cjC
-	 iB3fB6PEcKQIxsIIaLKknikE4j4bddVtsIY3kM0YRoOvIF7neLOAbLhmbgEA635v9Mm+c
-	 58R23IJYoUipLpeC6Vzq6Plk2EE7eXri0fc4eCJNCCyd5bUx4f10hGGKsSoqVo4z2X347
-	 Ak4kFboow3kCiVWoQXAnw4IPog2OE3UB7rsbGaXwpPVnOhGYtgYsFETIgBLilmVvhag==
+	t=1797493422;
+	b=iP9P3oOwI+el9e0Z5gAzdCYWYpdAEw54TcJ9xjEVKu16NVrQLyLH34yGsE7+D1CdH/oJ
+	 /iYsaa5rhSXfZLjRzAzq02465t2rt02QamqgGswwMLO0i9wD8b+HwO6MMPN56JU0pW2+l
+	 LLnY4SFdHuWiaZ9a4XFWl8In+nPPAmUVmU6N1PC3Fy1P/DUyqho0MkKxH34Q/kEuAS+Uv
+	 BXhklflgUry+9trLCWBJGQNrh/5wGv9EvaOCme/9qbDhIjy7zzMVAG3vBqR3WwkSZJrFq
+	 47FuYTGnElj0eTe8hRWS7KiFNl9WUZIxEzn8K7eyg1TLtNrAf/MCxY1P1rfGI1B2tSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490629;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b0R+FwsDi7ra75g3PnqXnIhSjIpmrRwonp5aPw/s6mw=;
-	b=g973k2+sAL+K6myDlYUSp6ddOkGWMQkl3GEVqBefVh8rfomGrnnHMeiPsXGvmnIMndZQ
-	 Shxf9nq2yt5Us/Qgkqra8fIVDgNoPqg7oBUbufGUjj6HhpZCoF5D+r+kfrm9s+GzZuF0n
-	 R5QDGCDXo/q85MJgD8QOJFoqsqEuNciQCL3hY8lBib+DMZ/wGA+Mab9nJIPfJ7kiz3Yrl
-	 5c9flYlBpEW1rx0p+GORfepyhbpFsTRJiplaFLVRqJ3LBdOo4rtFfQwE+dmvSxmnswff7
-	 1RrjrUwUTEwCLjOAcRIxAyC3mHNvhecUcchrWuD7uxpXqxknGN1bQHZGqO3WnswwHtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493422;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=b5RbK+BHcyED1GjUc3h3M3uedSsrPu743qjNH8ti59c=;
+	b=0Of13DvBWcXm61EgWV4K/cWMtKejvfqH5l+eU1TxlicOhahLYswU4UsGsAuGLstJX7U8
+	 yTtjmk6jUbRB2J9E9QBam48R4la3JJyGY3DWtAIGPfYHwzJZFYfyyHsIP6vtT0m/zXgc3
+	 L2D/O86+RWM6FN+hKtMZCU/8kjmKyH7L7uafQGYfzhslFAXnbkZR0jalCz6fWFFfv8ntA
+	 5uxrEuIOOnxEaI2fhxXbumyItM9HQU0iTDR0JbWbQxw1AM6+5wj/bZmgy0GTndyd8uNH4
+	 QrOo3mGvaiRccKfWn1YNqqqqndKvP3Glyvr14awIm6s3ekPjmPNKvGrVia7z+rUwVvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vuDzHSH+;
-	arc=none smtp.remote-ip=91.218.175.138
-Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmU8ILHW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7009606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7009606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C3C6D606A31D;
+	Thu, 17 Dec 2026 07:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vuDzHSH+
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f6iFKeYFTh++EkCYT0OY5to5n2tYX2/Sb14d9iqzaWg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797490627; v=1; x=1798095427;
- b=vuDzHSH+mG1ndFsP56uUgs8jJyk9LBrLZWAYmT2I1I1nWxo3NQd2CdtFOoHqqI+wNe0L/Mu3
- RVkPUci0zqhR4oOYSMfD/8s2Q9dyIpsmJBSI+fdzMeiT8/S/UjJm1FQmvjfqN8WyUtotcrtvMMc
- mch++agssV/okkMCBGrJAjsU=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 4306ef2a935631f6;
-	Thu, 17 Dec 2026 06:57:06 +0000
-X-Mizu-Trace-ID: 4306ef2a935631f6
-X-Migadu-Flow: FLOW_OUT
-From: Hui Zhu <hui.zhu@linux.dev>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	JP Kobryn <jp.kobryn@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	davem@davemloft.net,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	KP Singh <kpsingh@kernel.org>,
-	Tao Chen <chen.dylane@linux.dev>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Tobias Klauser <tklauser@distanz.ch>,
-	Eyal Birger <eyal.birger@gmail.com>,
-	Rong Tao <rongtao@cestc.cn>,
-	Hao Luo <haoluo@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jeff Xu <jeffxu@chromium.org>,
-	mkoutny@suse.com,
-	Jan Hendrik Farr <kernel@jfarr.cc>,
-	Christian Brauner <brauner@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Brian Gerst <brgerst@gmail.com>,
-	Masahiro Yamada <masahiroy@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Paul Chaignon <paul.chaignon@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmU8ILHW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FB711F00936;
+	Thu, 17 Dec 2026 07:43:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797493422;
+	bh=b5RbK+BHcyED1GjUc3h3M3uedSsrPu743qjNH8ti59c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AmU8ILHWfa3y05ftGKqSY6wxWEYJENGH420VHanDwvALGSUU1jCSxXTZ5iwJVbknC
+	 bOD9tZVU3dHxbqtH2f/iB+87sd7/BNWmbXeDYfYV1zAm6FguJjVEzWsLnV4y3U+VY2
+	 Aj6Cv1U/QVwzS47+M+tYxu03S7Ef3HzhaGKFlVgRhk0fdgvah/oltRredqFO19Qlu2
+	 ZydG73hUSYKxdQM3phc1MEmt4T7cUuXqZM/ebz/v45wykgx4HKyq2oLoorzDzwoQsA
+	 VEhA52nMdMtjnhEPVFL/8/+tTECb0KctHTs6fSsklxfBOWp3tAVT+o+K3XmmcqXVQt
+	 LG71Ymq+5oeNw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: jarkko.sakkinen@opinsys.fi,
+	jarkko@kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [RFC PATCH bpf-next v3 6/6] selftests/bpf: Add bpf_memcg_ops protection test
-Date: Thu, 17 Dec 2026 14:55:17 +0800
-Message-ID: <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	a.fatoum@pengutronix.de,
+	ardb@kernel.org,
+	david@sigma-star.at,
+	dhowells@redhat.com,
+	dmitry.kasatkin@gmail.com,
+	ebiggers@kernel.org,
+	eric.snowberg@oracle.com,
+	gustavoars@kernel.org,
+	hare@kernel.org,
+	James.Bottomley@HansenPartnership.com,
+	jmorris@namei.org,
+	Jason@zx2c4.com,
+	jgg@ziepe.ca,
+	corbet@lwn.net,
+	kees@kernel.org,
+	zohar@linux.ibm.com,
+	paul@paul-moore.com,
+	kernel@pengutronix.de,
+	peterhuewe@gmx.de,
+	rdunlap@infradead.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	skhan@linuxfoundation.org,
+	upstream+dcp@sigma-star.at,
+	sumit.garg@kernel.org
+Subject: [PATCH v5 11/37] tpm: Handle session HMACs in tpm_transmit_cmd()
+Date: Thu, 17 Dec 2026 09:43:32 +0200
+Message-ID: <20261217074332.237938-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217000802.3450604-12-jarkko@kernel.org>
+References: <20261217000802.3450604-12-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -125,421 +92,661 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Test low_request arbitration on a three-level tree.  A policy on the
-grandchild requests its usage each pass against the middle cgroup's
-memory.low budget, with reclaim triggered from the top.
+Five callers compute an HMAC before sending a command and verify the
+response afterwards. A cached session does not tell tpm_transmit_cmd()
+whether the current command uses it.
 
-The same 8M request stays 0 with no budget, is capped to 2M (reclaim
-still enters the victim) with a 2M budget, and is granted in full
-(reclaim skips the victim) with a 16M budget.  Verify via the next
-pass's ctx threshold and the victim's memory.events low counter, and
-check the ctx's victim id, reclaim target and usage.
+Mark the buffer when appending an HMAC session. Handle both HMACs in
+tpm_transmit_cmd(), following TpmDevice::transmit_authorized_with() in
+tpm2-device. Save the response handle bit to avoid a second command table
+lookup.
 
-Anonymous memory only; without swap each trigger returns EAGAIN but
-every scan still consults the hook.  Filter snapshots by cgroup id and
-reclaim target to exclude the dispatcher and global reclaim.
+Keep the HMAC helpers private to the TPM driver. Use
+tpm_buf_append_empty_auth() for TPM2_PCR_Extend without PCR integrity
+protection so the password helper can be static.
+Let the name and session helpers use the same per-chip buffer directly.
 
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Link: https://github.com/puavo-org/tpm2-library/tree/main/crates/device
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- .../bpf/prog_tests/memcg_ops_protection.c     | 297 ++++++++++++++++++
- .../bpf/progs/memcg_ops_protection.c          |  82 +++++
- 2 files changed, 379 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
- create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_protection.c
+ drivers/char/tpm/tpm-interface.c          |  50 +++++---
+ drivers/char/tpm/tpm.h                    |  13 ++
+ drivers/char/tpm/tpm2-cmd.c               |  26 +---
+ drivers/char/tpm/tpm2-sessions.c          | 139 ++++++----------------
+ include/linux/tpm.h                       |  28 +----
+ include/linux/tpm_buf.h                   |   1 +
+ security/keys/trusted-keys/trusted_tpm2.c |  41 ++-----
+ 7 files changed, 105 insertions(+), 193 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
-new file mode 100644
-index 000000000000..b60c573fc480
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
-@@ -0,0 +1,297 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Drive the memcg_ops_protection sample: check that the kernel consults
-+ * low_request during reclaim, that the ctx describes the check faithfully,
-+ * and - the point of the test - that what the policy asks for is arbitrated
-+ * like a declared memory.low rather than granted outright.
+diff --git a/drivers/char/tpm/tpm-interface.c b/drivers/char/tpm/tpm-interface.c
+index 436d0aa702f1..9fa1f46a269c 100644
+--- a/drivers/char/tpm/tpm-interface.c
++++ b/drivers/char/tpm/tpm-interface.c
+@@ -292,11 +292,14 @@ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz)
+ }
+ 
+ /**
+- * tpm_transmit_cmd - send a TPM command to the device
++ * tpm_transmit_cmd - send a TPM command and verify its response
+  * @chip:			a TPM chip to use
+  * @min_rsp_body_length:	minimum expected length of response body
+  * @desc:			command description used in the error message
+  *
++ * If tpm_buf_append_hmac_session() added an HMAC session, finalize the
++ * command HMAC before transmission and verify the response before returning.
 + *
-+ * Layout, under the test workdir:
-+ *
-+ *   memcg_ops_prot                P   reclaim runs from P/memory.reclaim
-+ *   memcg_ops_prot/budget         M   memory.low is the budget C is capped to
-+ *   memcg_ops_prot/budget/victim  C   holds the memory, carries the ops
-+ *   memcg_ops_prot_ctl            -   where the test process normally sits
-+ *
-+ * The victim asks for its current usage (8M) on every pass.  The runner
-+ * varies M's memory.low - the budget the request is arbitrated against -
-+ * and reads the outcome back two ways: @threshold in the ctx of the next
-+ * pass carries the effective value the last pass computed, and C's
-+ * memory.events "low" counts the passes that skipped C as protected.
-+ *
-+ *   budget   request   elow(C)         C's memory.events low
-+ *   0        off       0               unchanged (nothing asked, nothing got)
-+ *   2M       on        2M, capped      unchanged (asked 8M, parent affords 2M)
-+ *   16M      on        usage, granted  increased (parent affords all of it)
-+ *
-+ * The middle row is the ceiling: the request can move protection around
-+ * inside the parent's budget but cannot lift the subtree above it.  Break
-+ * the cap in effective_protection() and that row turns red - elow(C)
-+ * becomes usage, reclaim skips C, and the event counter moves.
-+ *
-+ * The test process joins C itself and faults in 8M of anonymous memory.
-+ * Nothing is actually reclaimed - without swap there is nothing to take -
-+ * so each trigger walks the subtree repeatedly and returns EAGAIN, and
-+ * every walk consulted the hook and recomputed the effective value.  No
-+ * file is involved on purpose: a VM's working directory is often a shared
-+ * mount where temporary files are unsupported or unevictable.  On the way
-+ * out the process rejoins the ctl cgroup, so the framework's cleanup can
-+ * rmdir C, M and P.
-+ */
+  * Return:
+  * * 0		- OK
+  * * -errno	- A system error
+@@ -305,27 +308,46 @@ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz)
+ ssize_t tpm_transmit_cmd(struct tpm_chip *chip, size_t min_rsp_body_length, const char *desc)
+ {
+ 	struct tpm_buf *buf = tpm_chip_buf(chip);
++	bool hmac = buf->flags & TPM_BUF_HMAC;
+ 	const struct tpm_header *header;
+ 	ssize_t len;
+-	int err;
++	int rc;
 +
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include <bpf/bpf.h>
-+#include <bpf/libbpf.h>
-+
-+#include <test_progs.h>
-+#include "cgroup_helpers.h"
-+#include "memcg_ops_protection.skel.h"
-+
-+#define CTL_PATH	"/memcg_ops_prot_ctl"
-+#define PARENT_PATH	"/memcg_ops_prot"
-+#define BUDGET_PATH	PARENT_PATH "/budget"
-+#define VICTIM_PATH	BUDGET_PATH "/victim"
-+
-+#define FILL_SZ		(8UL << 20)
-+#define RECLAIM_SZ	"1M"
-+/* Below FILL_SZ, so the request overclaims and the cap has to bite. */
-+#define BUDGET_CAPPED	(2UL << 20)
-+/* Above FILL_SZ, so the parent affords the request in full. */
-+#define BUDGET_GRANTED	(16UL << 20)
-+
-+static int set_budget(unsigned long sz)
-+{
-+	char buf[32];
-+
-+	snprintf(buf, sizeof(buf), "%lu", sz);
-+	return write_cgroup_file(BUDGET_PATH, "memory.low", buf);
-+}
-+
-+/* .bss is frozen once the skeleton is loaded, so the phase switch that the
-+ * policy reads lives in a map rather than in a global.
-+ */
-+static int set_request(struct memcg_ops_protection *skel, int on)
-+{
-+	__u32 key = 0, val = !!on;
-+
-+	return bpf_map_update_elem(bpf_map__fd(skel->maps.cfg), &key, &val, 0);
-+}
-+
-+static long events_low(const char *path)
-+{
-+	char buf[512];
-+	char *p;
-+
-+	if (read_cgroup_file(path, "memory.events", buf, sizeof(buf)))
-+		return -1;
-+	/* "low" is the first key in memory.events. */
-+	p = strstr(buf, "low ");
-+	if (!p)
-+		return -1;
-+	return strtol(p + 4, NULL, 10);
-+}
-+
-+/* One triggered reclaim walk.  EAGAIN is as good a scan as success. */
-+static int trigger_reclaim(int pfd)
-+{
-+	ssize_t n;
-+	int rfd, err;
-+
-+	rfd = openat(pfd, "memory.reclaim", O_RDWR);
-+	if (rfd < 0) {
-+		log_err("open memory.reclaim");
-+		return -1;
++	if (buf->flags & TPM_BUF_INVALID) {
++		if (hmac)
++			tpm2_end_auth_session(chip);
++		return -E2BIG;
 +	}
-+	n = write(rfd, RECLAIM_SZ, sizeof(RECLAIM_SZ) - 1);
-+	err = n < 0 ? -errno : 0;
-+	close(rfd);
-+	if (err && err != -EAGAIN) {
-+		log_err("write memory.reclaim");
-+		return -1;
++
++	if (hmac) {
++		rc = tpm_buf_fill_hmac_session(chip, buf);
++		if (rc)
++			return rc;
 +	}
-+	return 0;
+ 
+ 	len = tpm_transmit(chip, buf->data, buf->capacity);
+-	if (len < 0)
+-		return len;
++	if (len < 0) {
++		rc = len;
++		goto out;
++	}
+ 
+ 	header = (const struct tpm_header *)buf->data;
+-	err = be32_to_cpu(header->return_code);
+-	if (err != 0 && err != TPM_ERR_DISABLED && err != TPM_ERR_DEACTIVATED
+-	    && err != TPM2_RC_TESTING && desc)
+-		dev_err(&chip->dev, "%s: TPM error %d\n", desc, err);
+-	if (err)
+-		return err;
++	rc = be32_to_cpu(header->return_code);
++	if (rc) {
++		if (desc && rc != TPM_ERR_DISABLED && rc != TPM_ERR_DEACTIVATED &&
++		    rc != TPM2_RC_TESTING)
++			dev_err(&chip->dev, "%s: TPM error %d\n", desc, rc);
++		goto out;
++	}
+ 
+ 	if (len < min_rsp_body_length + TPM_HEADER_SIZE)
+-		return -EFAULT;
+-
+-	buf->length = len;
+-	return 0;
++		rc = -EFAULT;
++	else
++		buf->length = len;
++out:
++	if (hmac)
++		return tpm_buf_check_hmac_response(chip, buf, rc);
++	return rc;
+ }
+ EXPORT_SYMBOL_GPL(tpm_transmit_cmd);
+ 
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index f23de52d65cc..31d8018dbd49 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -63,6 +63,15 @@ void tpm_buf_init_sized(struct tpm_buf *buf, u16 buf_size);
+ int tpm_get_timeouts(struct tpm_chip *);
+ int tpm_auto_startup(struct tpm_chip *chip);
+ 
++static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
++{
++	tpm_buf_append_u32(buf, 9);		/* total length of auth */
++	tpm_buf_append_u32(buf, handle);
++	tpm_buf_append_u16(buf, 0);		/* nonce len */
++	tpm_buf_append_u8(buf, 0);		/* attributes */
++	tpm_buf_append_u16(buf, 0);		/* hmac len */
 +}
 +
-+void test_memcg_ops_protection(void)
-+{
-+	struct memcg_ops_protection *skel = NULL;
-+	struct bpf_link *ops_link = NULL;
-+	int ctlfd = -1, pfd = -1, bfd = -1, cfd = -1;
-+	__u64 seq_before, threshold, usage;
-+	long budget_pages, low_before, low_after;
-+	void *mem = MAP_FAILED;
+ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr);
+ int tpm1_auto_startup(struct tpm_chip *chip);
+ int tpm1_do_selftest(struct tpm_chip *chip);
+@@ -142,6 +151,10 @@ void tpm_bios_log_teardown(struct tpm_chip *chip);
+ int tpm_dev_common_init(void);
+ void tpm_dev_common_exit(void);
+ 
++int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
++int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
++				int rc);
 +
-+	/* Sets the environment up and parks this process outside of P. */
-+	ctlfd = test__join_cgroup(CTL_PATH);
-+	if (!ASSERT_GE(ctlfd, 0, "join_cgroup"))
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ int tpm2_sessions_init(struct tpm_chip *chip);
+ #else
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index d9af8c373985..7f583acb75ed 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -185,13 +185,13 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
+ 	if (!disable_pcr_integrity) {
+ 		__be32 pcr_idx_be = cpu_to_be32(pcr_idx);
+ 
+-		rc = tpm_buf_append_name(chip, buf, pcr_idx, (u8 *)&pcr_idx_be, sizeof(pcr_idx_be));
++		rc = tpm_buf_append_name(chip, pcr_idx, &pcr_idx_be, sizeof(pcr_idx_be));
+ 		if (rc)
+ 			return rc;
+-		tpm_buf_append_hmac_session(chip, buf, 0, NULL, 0);
++		tpm_buf_append_hmac_session(chip, 0, NULL, 0);
+ 	} else {
+ 		tpm_buf_append_handle(buf, pcr_idx);
+-		tpm_buf_append_auth(chip, buf, NULL, 0);
++		tpm_buf_append_empty_auth(buf, TPM2_RS_PW);
+ 	}
+ 
+ 	tpm_buf_append_u32(buf, chip->nr_allocated_banks);
+@@ -202,17 +202,7 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
+ 			       chip->allocated_banks[i].digest_size);
+ 	}
+ 
+-	if (!disable_pcr_integrity) {
+-		rc = tpm_buf_fill_hmac_session(chip, buf);
+-		if (rc)
+-			return rc;
+-	}
+-
+-	rc = tpm_transmit_cmd(chip, 0, "TPM2_PCR_Extend");
+-	if (!disable_pcr_integrity)
+-		rc = tpm_buf_check_hmac_response(chip, buf, rc);
+-
+-	return rc;
++	return tpm_transmit_cmd(chip, 0, "TPM2_PCR_Extend");
+ }
+ 
+ /**
+@@ -252,20 +242,14 @@ int tpm2_get_random(struct tpm_chip *chip, u8 *dest, size_t max)
+ 
+ 	for (;;) {
+ 		if (tag == TPM2_ST_SESSIONS)
+-			tpm_buf_append_hmac_session(chip, buf,
++			tpm_buf_append_hmac_session(chip,
+ 						    TPM2_SA_ENCRYPT |
+ 						    TPM2_SA_CONTINUE_SESSION,
+ 						    NULL, 0);
+ 		tpm_buf_append_u16(buf, num_bytes);
+-		err = tpm_buf_fill_hmac_session(chip, buf);
+-		if (err) {
+-			tpm2_end_auth_session(chip);
+-			return err;
+-		}
+ 
+ 		err = tpm_transmit_cmd(chip, offsetof(struct tpm2_get_random_out, buffer),
+ 				       "TPM2_GetRandom");
+-		err = tpm_buf_check_hmac_response(chip, buf, err);
+ 		if (err) {
+ 			if (err > 0)
+ 				err = -EIO;
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index c82c6ef52ae7..7173efeae0b8 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -40,27 +40,15 @@
+  *
+  * These are the usage functions:
+  *
+- * tpm2_end_auth_session() kills the session and frees the resources.
+- *	Under normal operation this function is done by
+- *	tpm_buf_check_hmac_response(), so this is only to be used on
+- *	error legs where the latter is not executed.
++ * tpm2_start_auth_session() starts or reuses a cached HMAC session.
++ * tpm2_end_auth_session() flushes the session and frees its resources.
+  * tpm_buf_append_name() to add a handle to the buffer.  This must be
+  *	used in place of the usual tpm_buf_append_u32() for adding
+  *	handles because handles have to be processed specially when
+  *	calculating the HMAC.  In particular, for NV, volatile and
+  *	permanent objects you now need to provide the name.
+- * tpm_buf_append_hmac_session() which appends the hmac session to the
+- *	buf in the same way tpm_buf_append_auth does().
+- * tpm_buf_fill_hmac_session() This calculates the correct hash and
+- *	places it in the buffer.  It must be called after the complete
+- *	command buffer is finalized so it can fill in the correct HMAC
+- *	based on the parameters.
+- * tpm_buf_check_hmac_response() which checks the session response in
+- *	the buffer and calculates what it should be.  If there's a
+- *	mismatch it will log a warning and return an error.  If
+- *	tpm_buf_append_hmac_session() did not specify
+- *	TPM_SA_CONTINUE_SESSION then the session will be closed (if it
+- *	hasn't been consumed) and the auth structure freed.
++ * tpm_buf_append_hmac_session() adds the session to the command buffer.
++ * tpm_transmit_cmd() computes the command HMAC and verifies the response.
+  */
+ 
+ #include "tpm.h"
+@@ -131,6 +119,7 @@ struct tpm2_auth {
+ 	int passphrase_len;
+ 	/* saved session attributes: */
+ 	u8 attrs;
++	bool has_rhandle;
+ 	__be32 ordinal;
+ 	bool salted;
+ 
+@@ -146,7 +135,6 @@ struct tpm2_auth {
+ /**
+  * tpm_buf_append_name() - Append a handle and store TPM name
+  * @chip:	TPM chip to use.
+- * @buf:	TPM buffer containing the TPM command in-transit.
+  * @handle:	TPM handle to be appended.
+  * @name:	TPM name of the handle.
+  * @name_size:	Size of the TPM name.
+@@ -159,9 +147,10 @@ struct tpm2_auth {
+  * Return: 0 on success or -EIO for an invalid name or authorization area.
+  * On failure the authorization session is ended.
+  */
+-int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+-			u32 handle, u8 *name, u16 name_size)
++int tpm_buf_append_name(struct tpm_chip *chip, u32 handle,
++			const void *name, u16 name_size)
+ {
++	struct tpm_buf *buf = tpm_chip_buf(chip);
+ 	struct tpm2_auth *auth;
+ 	int slot;
+ 	int ret;
+@@ -200,8 +189,7 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+ }
+ EXPORT_SYMBOL_GPL(tpm_buf_append_name);
+ 
+-void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+-			 u8 *passphrase, int passphrase_len)
++static void tpm_buf_append_auth(struct tpm_buf *buf, const u8 *passphrase, int passphrase_len)
+ {
+ 	/* offset tells us where the sessions area begins */
+ 	int offset = buf->handles * 4 + TPM_HEADER_SIZE;
+@@ -228,42 +216,33 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+ /**
+  * tpm_buf_append_hmac_session() - Append a TPM session element
+  * @chip: the TPM chip structure
+- * @buf: The buffer to be appended
+  * @attributes: The session attributes
+  * @passphrase: The session authority (NULL if none)
+  * @passphrase_len: The length of the session authority (0 if none)
+  *
+- * This fills in a session structure in the TPM command buffer, except
+- * for the HMAC which cannot be computed until the command buffer is
+- * complete.  The type of session is controlled by the @attributes,
+- * the main ones of which are TPM2_SA_CONTINUE_SESSION which means the
+- * session won't terminate after tpm_buf_check_hmac_response(),
+- * TPM2_SA_DECRYPT which means this buffers first parameter should be
+- * encrypted with a session key and TPM2_SA_ENCRYPT, which means the
+- * response buffer's first parameter needs to be decrypted (confusing,
+- * but the defines are written from the point of view of the TPM).
+- *
+- * Any session appended by this command must be finalized by calling
+- * tpm_buf_fill_hmac_session() otherwise the HMAC will be incorrect
+- * and the TPM will reject the command.
+- *
+- * As with most tpm_buf operations, success is assumed because failure
+- * will be caused by an incorrect programming model and indicated by a
+- * kernel message.
++ * Reserve space for the HMAC. tpm_transmit_cmd() computes it after all
++ * command parameters have been appended and verifies the response HMAC.
++ * TPM2_SA_DECRYPT encrypts the first command parameter and TPM2_SA_ENCRYPT
++ * decrypts the first response parameter.
+  */
+-void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+-				 u8 attributes, u8 *passphrase,
+-				 int passphrase_len)
++void tpm_buf_append_hmac_session(struct tpm_chip *chip, u8 attributes,
++				 const u8 *passphrase, int passphrase_len)
+ {
++	struct tpm_buf *buf = tpm_chip_buf(chip);
+ 	u8 nonce[SHA256_DIGEST_SIZE];
+ 	struct tpm2_auth *auth;
+ 	u32 len;
+ 
+-	if (!tpm2_chip_auth(chip)) {
+-		tpm_buf_append_auth(chip, buf, passphrase, passphrase_len);
++	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) && !tpm2_chip_auth(chip)) {
++		tpm_buf_append_auth(buf, passphrase, passphrase_len);
+ 		return;
+ 	}
+ 
++	buf->flags |= TPM_BUF_HMAC;
++	auth = chip->auth;
++	if (!auth)
 +		return;
 +
-+	pfd = create_and_get_cgroup(PARENT_PATH);
-+	if (!ASSERT_GE(pfd, 0, "create_parent"))
-+		goto done;
-+
-+	bfd = create_and_get_cgroup(BUDGET_PATH);
-+	if (!ASSERT_GE(bfd, 0, "create_budget"))
-+		goto done;
-+
-+	cfd = create_and_get_cgroup(VICTIM_PATH);
-+	if (!ASSERT_GE(cfd, 0, "create_victim"))
-+		goto done;
-+
-+	/*
-+	 * The memory.* files of M and C need the memory controller in the
-+	 * subtree_control of P and of M.  A failure here is the usual "v1
-+	 * still owns memory", which is a skip rather than a fail.
-+	 */
-+	if (enable_controllers(PARENT_PATH, "memory") ||
-+	    enable_controllers(BUDGET_PATH, "memory")) {
-+		fprintf(stderr, "no memory controller under %s\n", PARENT_PATH);
-+		test__skip();
-+		goto done;
-+	}
-+
-+	skel = memcg_ops_protection__open();
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		goto done;
-+
-+	skel->bss->target_cgroup_id = get_cgroup_id(VICTIM_PATH);
-+	skel->bss->parent_cgroup_id = get_cgroup_id(PARENT_PATH);
-+	if (!ASSERT_NEQ(skel->bss->target_cgroup_id, 0ULL, "victim_id"))
-+		goto done;
-+	if (!ASSERT_NEQ(skel->bss->parent_cgroup_id, 0ULL, "parent_id"))
-+		goto done;
-+
-+	if (!ASSERT_OK(memcg_ops_protection__load(skel), "load"))
-+		goto done;
-+
-+	ops_link = bpf_map__attach_cgroup_opts(skel->maps.prot_ops, cfd, NULL);
-+	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
-+		goto done;
-+
-+	/* From here on the test process lives in C; leave via done. */
-+	if (!ASSERT_OK(join_cgroup(VICTIM_PATH), "join_victim"))
-+		goto done;
-+
-+	mem = mmap(NULL, FILL_SZ, PROT_READ | PROT_WRITE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (!ASSERT_TRUE(mem != MAP_FAILED, "mmap"))
-+		goto done;
-+	memset(mem, 0xa5, FILL_SZ);
-+
-+	budget_pages = BUDGET_CAPPED / sysconf(_SC_PAGESIZE);
-+
-+	/*
-+	 * Phase 0 - nothing declared, nothing requested.  The hook still
-+	 * runs: reclaim asks every cgroup it visits, protected or not.
-+	 */
-+	if (!ASSERT_OK(set_budget(0), "budget_zero"))
-+		goto done;
-+	if (!ASSERT_OK(set_request(skel, 0), "request_off"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase0"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase0"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase0"))
-+		goto done;
-+	if (!ASSERT_EQ(skel->bss->saw_from_parent, 1, "target_phase0"))
-+		goto done;
-+	/* No claim anywhere below P, so C ends up with no protection. */
-+	if (!ASSERT_EQ(skel->bss->seen_threshold, 0ULL, "idle_threshold"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	if (!ASSERT_EQ(low_after, low_before, "idle_events"))
-+		goto done;
-+
-+	/*
-+	 * Phase 1 - the ceiling.  C asks for its full usage but M only
-+	 * affords BUDGET_CAPPED, so the arbitration has to cut the request
-+	 * down: elow(C) lands at the budget, below usage, and reclaim does
-+	 * not treat C as protected.
-+	 */
-+	if (!ASSERT_OK(set_budget(BUDGET_CAPPED), "budget_capped"))
-+		goto done;
-+	if (!ASSERT_OK(set_request(skel, 1), "request_on"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase1"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase1"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase1"))
-+		goto done;
-+	threshold = skel->bss->seen_threshold;
-+	usage = skel->bss->seen_usage;
-+	if (!ASSERT_GT(usage, 0ULL, "capped_usage"))
-+		goto done;
-+	/*
-+	 * The request was honoured - it is what lifts elow off zero - and
-+	 * capped - it never exceeds what M affords.  Exact equality with
-+	 * the budget is the normal outcome; the cap is the invariant.
-+	 */
-+	if (!ASSERT_GT(threshold, 0ULL, "capped_threshold_nonzero"))
-+		goto done;
-+	if (!ASSERT_LE(threshold, (__u64)budget_pages, "capped_threshold"))
-+		goto done;
-+	if (!ASSERT_LT(threshold, usage, "capped_below_usage"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	if (!ASSERT_EQ(low_after, low_before, "capped_events"))
-+		goto done;
-+
-+	/*
-+	 * Phase 2 - the same request, but now M affords all of it: elow(C)
-+	 * reaches usage, reclaim skips C as protected, and the skip shows
-+	 * up in C's memory.events.  Together with phase 1 this pins the
-+	 * request to the arbitration: same ask, different budget,
-+	 * different outcome.
-+	 */
-+	if (!ASSERT_OK(set_budget(BUDGET_GRANTED), "budget_granted"))
-+		goto done;
-+	seq_before = skel->bss->record_seq;
-+	low_before = events_low(VICTIM_PATH);
-+	if (!ASSERT_GE(low_before, 0, "events_phase2"))
-+		goto done;
-+	if (!ASSERT_OK(trigger_reclaim(pfd), "trigger_phase2"))
-+		goto done;
-+
-+	if (!ASSERT_GT(skel->bss->record_seq, seq_before, "passes_phase2"))
-+		goto done;
-+	threshold = skel->bss->seen_threshold;
-+	usage = skel->bss->seen_usage;
-+	/* The budget covers the ask, so the request is granted in full. */
-+	if (!ASSERT_EQ(threshold, usage, "granted_threshold"))
-+		goto done;
-+	if (!ASSERT_GT(usage, 0ULL, "granted_usage"))
-+		goto done;
-+	low_after = events_low(VICTIM_PATH);
-+	ASSERT_GT(low_after, low_before, "granted_events");
-+
-+done:
-+	/* Detach before anything else: no policy may run during teardown. */
-+	bpf_link__destroy(ops_link);
-+	memcg_ops_protection__destroy(skel);
-+	if (mem != MAP_FAILED)
-+		munmap(mem, FILL_SZ);
-+	/* A no-op when the process never made it into the victim. */
-+	join_cgroup(CTL_PATH);
-+	if (cfd >= 0)
-+		close(cfd);
-+	if (bfd >= 0)
-+		close(bfd);
-+	if (pfd >= 0)
-+		close(pfd);
-+	if (ctlfd >= 0)
-+		close(ctlfd);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/memcg_ops_protection.c b/tools/testing/selftests/bpf/progs/memcg_ops_protection.c
-new file mode 100644
-index 000000000000..47318a82d012
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/memcg_ops_protection.c
-@@ -0,0 +1,82 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * The low_request policy for the memcg_ops_protection runner: count the
-+ * consultations about the victim cgroup, snapshot what the ctx carries,
-+ * and ask that the victim's current usage be protected.
-+ *
-+ * What the kernel does with that request is the point of the test: it is
-+ * arbitrated exactly like a declared memory.low, so the budget cgroup
-+ * above the victim decides whether the request is granted in full, cut
-+ * down, or - with nothing requested - ignored.  The runner varies the
-+ * budget and reads the effective value back from @pctx->threshold, which
-+ * carries the elow the previous reclaim pass computed.
-+ *
-+ * The snapshots are victim-scoped and, on top of that, filtered to the
-+ * reclaim the runner triggered: a request attached anywhere makes the
-+ * dispatcher run for every memcg, and global reclaim recalculates
-+ * protection with a NULL target, which would otherwise overwrite what
-+ * the triggered passes recorded.
-+ */
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+/* Set by the runner between open and load. */
-+__u64 target_cgroup_id;
-+__u64 parent_cgroup_id;
-+
-+/*
-+ * Toggled by the runner between phases, before each trigger.  A map rather
-+ * than a global: .bss is frozen once the skeleton is loaded, so the runner
-+ * can only read it from here on.
-+ */
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u32);
-+} cfg SEC(".maps");
-+
-+/* How often the kernel consulted us about the victim. */
-+__u64 low_calls;
-+
-+/* Passes that recorded a snapshot; the runner brackets each trigger. */
-+__u64 record_seq;
-+
-+/* Last snapshot from a runner-triggered pass. */
-+__u64 seen_threshold;
-+__u64 seen_usage;
-+int saw_from_parent;
-+
-+/* BPF_PROG() uses "ctx" for the raw argument array, hence "pctx" here. */
-+SEC("struct_ops")
-+__u32 BPF_PROG(prot_low_request, const struct bpf_memcg_prot_ctx *pctx)
-+{
-+	__u32 key = 0, *enabled;
-+
-+	if (pctx->cgroup_id != target_cgroup_id)
-+		return BPF_MEMCG_PROT_NO_REQUEST;
-+
-+	__sync_fetch_and_add(&low_calls, 1);
-+
-+	if (pctx->target_cgroup_id == parent_cgroup_id) {
-+		saw_from_parent = 1;
-+		seen_threshold = pctx->threshold;
-+		seen_usage = pctx->usage;
-+		__sync_fetch_and_add(&record_seq, 1);
-+	}
-+
-+	enabled = bpf_map_lookup_elem(&cfg, &key);
-+	if (!enabled || !*enabled)
-+		return BPF_MEMCG_PROT_NO_REQUEST;
-+
-+	return BPF_MEMCG_PROT_REQUEST_USAGE;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_memcg_ops prot_ops = {
-+	.low_request = (void *)prot_low_request,
-+};
+ 	/* The first write to /dev/tpm{rm0} will flush the session. */
+ 	attributes |= TPM2_SA_CONTINUE_SESSION;
+ 
+@@ -274,7 +253,6 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	while (passphrase && passphrase_len > 0 && passphrase[passphrase_len - 1] == '\0')
+ 		passphrase_len--;
+ 
+-	auth = chip->auth;
+ 	auth->attrs = attributes;
+ 	auth->passphrase_len = passphrase_len;
+ 	if (passphrase_len)
+@@ -285,6 +263,7 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+ 		len = get_unaligned_be32(&buf->data[auth->session]);
+ 		if (4 + len + auth->session != tpm_buf_length(buf)) {
+ 			WARN(1, "session length mismatch, cannot append");
++			buf->flags |= TPM_BUF_INVALID;
+ 			return;
+ 		}
+ 
+@@ -510,7 +489,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	int ret;
+ 
+ 	if (!auth)
+-		return IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? -EIO : 0;
++		return -EIO;
+ 
+ 	/* save the command code in BE format */
+ 	auth->ordinal = head->ordinal;
+@@ -525,6 +504,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	}
+ 
+ 	attrs = chip->cc_attrs_tbl[i];
++	auth->has_rhandle = attrs & BIT(TPM2_CC_ATTR_RHANDLE);
+ 
+ 	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
+ 	if (handles > AUTH_MAX_NAMES) {
+@@ -615,76 +595,39 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	tpm2_end_auth_session(chip);
+ 	return ret;
+ }
+-EXPORT_SYMBOL(tpm_buf_fill_hmac_session);
+ 
+ /**
+  * tpm_buf_check_hmac_response() - check the TPM return HMAC for correctness
+  * @chip: the TPM chip structure
+  * @buf: the original command buffer (which now contains the response)
+- * @rc: the return code from tpm_transmit_cmd
+- *
+- * If @rc is non zero, @buf may not contain an actual return, so @rc
+- * is passed through as the return and the session cleaned up and
+- * de-allocated if required (this is required if
+- * TPM2_SA_CONTINUE_SESSION was not specified as a session flag).
+- *
+- * If @rc is zero, the response HMAC is computed against the returned
+- * @buf and matched to the TPM one in the session area.  If there is a
+- * mismatch, an error is logged and -EINVAL returned.
++ * @rc: transport or TPM status
+  *
+- * The reason for this is that the command issue and HMAC check
+- * sequence should look like:
+- *
+- *	rc = tpm_transmit_cmd(...);
+- *	rc = tpm_buf_check_hmac_response(&buf, auth, rc);
+- *	if (rc)
+- *		...
+- *
+- * Which is easily layered into the current contrl flow.
+- *
+- * Returns: 0 on success or an error.
++ * Return: The original error, or the result of verifying the response.
+  */
+ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 				int rc)
+ {
+ 	struct tpm_header *head = (struct tpm_header *)buf->data;
+ 	struct tpm2_auth *auth = chip->auth;
+-	off_t offset_s, offset_p;
++	u16 tag = be16_to_cpu(head->tag);
+ 	u8 rphash[SHA256_DIGEST_SIZE];
+-	u32 attrs, cc;
+-	struct sha256_ctx sctx;
+ 	struct hmac_sha256_ctx hctx;
+-	u16 tag = be16_to_cpu(head->tag);
+-	int parm_len, len, i, handles;
+-
+-	if (!auth)
+-		return rc;
+-
+-	cc = be32_to_cpu(auth->ordinal);
+-
+-	if (auth->session >= TPM_HEADER_SIZE) {
+-		WARN(1, "tpm session not filled correctly\n");
+-		goto out;
+-	}
++	off_t offset_s, offset_p;
++	struct sha256_ctx sctx;
++	int parm_len, len, i;
+ 
+-	if (rc != 0)
+-		/* pass non success rc through and close the session */
++	if (rc)
+ 		goto out;
+ 
+ 	rc = -EINVAL;
++	if (WARN_ON_ONCE(auth->session >= TPM_HEADER_SIZE))
++		goto out;
+ 	if (tag != TPM2_ST_SESSIONS) {
+ 		dev_err(&chip->dev, "TPM: HMAC response check has no sessions tag\n");
+ 		goto out;
+ 	}
+ 
+-	i = tpm2_find_cc(chip, cc);
+-	if (i < 0)
+-		goto out;
+-	attrs = chip->cc_attrs_tbl[i];
+-	handles = (attrs >> TPM2_CC_ATTR_RHANDLE) & 1;
+-
+-	/* point to area beyond handles */
+-	offset_s = TPM_HEADER_SIZE + handles * 4;
++	offset_s = TPM_HEADER_SIZE + (auth->has_rhandle ? sizeof(u32) : 0);
+ 	parm_len = tpm_buf_read_u32(buf, &offset_s);
+ 	offset_p = offset_s;
+ 	offset_s += parm_len;
+@@ -703,7 +646,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 		goto out;
+ 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
+ 	offset_s += len;
+-	attrs = tpm_buf_read_u8(buf, &offset_s);
++	tpm_buf_read_u8(buf, &offset_s);
+ 	len = tpm_buf_read_u16(buf, &offset_s);
+ 	if (offset_s + len != tpm_buf_length(buf))
+ 		goto out;
+@@ -772,17 +715,13 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 
+ 	return rc;
+ }
+-EXPORT_SYMBOL(tpm_buf_check_hmac_response);
+ 
+ /**
+  * tpm2_end_auth_session() - kill the allocated auth session
+  * @chip: the TPM chip structure
+  *
+- * ends the session started by tpm2_start_auth_session and frees all
+- * the resources.  Under normal conditions,
+- * tpm_buf_check_hmac_response() will correctly end the session if
+- * required, so this function is only for use in error legs that will
+- * bypass the normal invocation of tpm_buf_check_hmac_response().
++ * Flush the session started by tpm2_start_auth_session() and free its
++ * resources. Do nothing if there is no active session.
+  */
+ void tpm2_end_auth_session(struct tpm_chip *chip)
+ {
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 59f197a46de4..c5982e12ced8 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -256,16 +256,6 @@ extern int tpm_get_random(struct tpm_chip *chip, u8 *data, size_t max);
+ extern struct tpm_chip *tpm_default_chip(void);
+ void tpm2_flush_context(struct tpm_chip *chip, u32 handle);
+ int tpm2_find_hash_alg(unsigned int crypto_id);
+-
+-static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
+-{
+-	/* simple authorization for empty auth */
+-	tpm_buf_append_u32(buf, 9);		/* total length of auth */
+-	tpm_buf_append_u32(buf, handle);
+-	tpm_buf_append_u16(buf, 0);		/* nonce len */
+-	tpm_buf_append_u8(buf, 0);		/* attributes */
+-	tpm_buf_append_u16(buf, 0);		/* hmac len */
+-}
+ #else
+ static inline int tpm_is_tpm2(struct tpm_chip *chip)
+ {
+@@ -292,10 +282,6 @@ static inline struct tpm_chip *tpm_default_chip(void)
+ {
+ 	return NULL;
+ }
+-
+-static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
+-{
+-}
+ #endif
+ 
+ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
+@@ -303,13 +289,10 @@ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
+ 	return chip->auth;
+ }
+ 
+-int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+-			u32 handle, u8 *name, u16 name_size);
+-void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+-				 u8 attributes, u8 *passphrase,
+-				 int passphraselen);
+-void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+-			 u8 *passphrase, int passphraselen);
++int tpm_buf_append_name(struct tpm_chip *chip, u32 handle,
++			const void *name, u16 name_size);
++void tpm_buf_append_hmac_session(struct tpm_chip *chip, u8 attributes,
++				 const u8 *passphrase, int passphrase_len);
+ 
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ int tpm2_start_auth_session(struct tpm_chip *chip);
+@@ -320,10 +303,7 @@ static inline int tpm2_start_auth_session(struct tpm_chip *chip)
+ }
+ #endif
+ 
+-int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
+-int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf, int rc);
+ void tpm2_end_auth_session(struct tpm_chip *chip);
+-
+ int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
+ 
+ #endif
+diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
+index 17a773ea395d..28b92515db72 100644
+--- a/include/linux/tpm_buf.h
++++ b/include/linux/tpm_buf.h
+@@ -29,6 +29,7 @@ enum tpm_buf_flags {
+ 	TPM_BUF_TPM2B		= BIT(0),
+ 	/* The buffer is in invalid and unusable state: */
+ 	TPM_BUF_INVALID		= BIT(1),
++	TPM_BUF_HMAC		= BIT(2),
+ };
+ 
+ /*
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 51eb3b438283..e996cd0b4273 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -245,11 +245,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_CREATE);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
++	rc = tpm_buf_append_name(chip, private->keyhandle, parent_name, parent_name_size);
+ 	if (rc)
+ 		goto out;
+ 
+-	tpm_buf_append_hmac_session(chip, buf, TPM2_SA_DECRYPT,
++	tpm_buf_append_hmac_session(chip, TPM2_SA_DECRYPT,
+ 				    private->keyauth, TPM_DIGEST_SIZE);
+ 
+ 	/* sensitive */
+@@ -284,18 +284,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	/* creation PCR */
+ 	tpm_buf_append_u32(buf, 0);
+ 
+-	if (buf->flags & TPM_BUF_INVALID) {
+-		rc = -E2BIG;
+-		tpm2_end_auth_session(chip);
+-		goto out;
+-	}
+-
+-	rc = tpm_buf_fill_hmac_session(chip, buf);
+-	if (rc)
+-		goto out;
+-
+ 	rc = tpm_transmit_cmd(chip, 4, "TPM2_Create");
+-	rc = tpm_buf_check_hmac_response(chip, buf, rc);
+ 	if (rc)
+ 		goto out;
+ 
+@@ -412,26 +401,16 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
++	rc = tpm_buf_append_name(chip, private->keyhandle, parent_name, parent_name_size);
+ 	if (rc)
+ 		return rc;
+ 
+-	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
++	tpm_buf_append_hmac_session(chip, 0, private->keyauth,
+ 				    TPM_DIGEST_SIZE);
+ 
+ 	tpm_buf_append(buf, blob, blob_len);
+ 
+-	if (buf->flags & TPM_BUF_INVALID) {
+-		tpm2_end_auth_session(chip);
+-		return -E2BIG;
+-	}
+-
+-	rc = tpm_buf_fill_hmac_session(chip, buf);
+-	if (rc)
+-		return rc;
+-
+ 	rc = tpm_transmit_cmd(chip, 4, "TPM2_Load");
+-	rc = tpm_buf_check_hmac_response(chip, buf, rc);
+ 	if (!rc)
+ 		*blob_handle = be32_to_cpup(
+ 			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
+@@ -477,12 +456,12 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_UNSEAL);
+ 
+-	rc = tpm_buf_append_name(chip, buf, blob_handle, blob_name, blob_name_size);
++	rc = tpm_buf_append_name(chip, blob_handle, blob_name, blob_name_size);
+ 	if (rc)
+ 		return rc;
+ 
+ 	if (!private->policyhandle) {
+-		tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
++		tpm_buf_append_hmac_session(chip, TPM2_SA_ENCRYPT,
+ 					    private->blobauth,
+ 					    private->blobauth_len);
+ 	} else {
+@@ -505,17 +484,11 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
+ 
+ 		if (tpm2_chip_auth(chip))
+-			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
++			tpm_buf_append_hmac_session(chip, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
+ 	}
+ 
+-	rc = tpm_buf_fill_hmac_session(chip, buf);
+-	if (rc)
+-		return rc;
+-
+ 	rc = tpm_transmit_cmd(chip, 6, "TPM2_Unseal");
+-	rc = tpm_buf_check_hmac_response(chip, buf, rc);
+-
+ 	if (!rc) {
+ 		data_len = be16_to_cpup(
+ 			(__be16 *)&buf->data[TPM_HEADER_SIZE + 4]);
 -- 
-2.43.0
+2.47.3
 
