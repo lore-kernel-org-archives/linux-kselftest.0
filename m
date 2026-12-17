@@ -1,47 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538538;
-	b=cjd2WduO9thXFm3ZEnvXzbBMTwzODawpmWo7aja+B1UmK2BhjetIrPvbKnX/4JtwyZTw
-	 RQ/u8WhtQ1oAWSW0f0Z7Ja1XZNQ5hG34btDdtY+pcjV6jHYreFdRj6sOzu5IGoUdXn2Q5
-	 FNZTjRfl7x4VQoPN+vHpOy3zcPxhhqOfsGLF3ZibmFyAXcQAWkcu+HDHOGeHxmvBJIqLL
-	 O8vldrrm5wsVf6tPWfzfByQaG3J4J0G2OIMY8QiPF5/aqIopRU2Em9xZHjwJYPHqDLKY5
-	 5kWtDsFh+0aeH2oGf5b8NekZNEGTe2yRErpfCU3qFw1b/hbNmf4t1s6WIkdLQkfXF3Q==
+	t=1797539644;
+	b=EgriLf/FcKzKFbZdCqk+WBMOryn8rgxps0D+c9Jhm8Dx7fysA5X480LmiDwr2Qw93U/r
+	 E/ji23ZzH/psaX323QP+2jkc5Qu/nmerdbYqtv1vZ0mIIzZSl6ndqbghfpjaS52dsp09Q
+	 PRrl3h39cvPoe88tXRy3+4as+mw5Mby/RhBli8gWTrkIHb4oJL/pTICPzsu0XInOpw/XV
+	 0VLXLpyHRcHKRzm6eazcSNfEsOwA/hnZ/OPbcnI4qGLosRx8vEDsK7RyJLoAQ100gcmK7
+	 chj1K0/QhkU3SAdNHNlHLvzi+cOA7tgZzdYvHFgiJLI9wjXvllTqbSWMWT1nezgtrSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538538;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	b=FpiaZ3ByEjovxiS6PCz1cCVXApUWC5KFA6C1aZZqdSjRapO5Mrsz55KYC1hAbkVDrxoQ
-	 HUqzTxNkw7r8Vicb1gF/PuaIt3qKRC/5FmQysrLn76rIsS9Cy7tF//BbBVaWeiotcsyoj
-	 8fvFo7Lv6Chuzph9dJ0E8CSzdXa4w6rUBVAgg8LV3II7j6KlCpPdwnl4bdNfRR7hg+vjN
-	 8cA6PYu/rzzmc8LqCUMTFBKieKFrJxNwLSs3dHp5hlBscksrPz9jiJ8pfumQJegentzze
-	 sgnkrlKBI5GOplC3azYOcCHNIfn5a/GfB3LvjJhJNcc+BjXNz3MS2AsR6wuQTzjm5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539644;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=;
+	b=N1qt+a4bUKGVK3Z2QzW9EWOkUuQfvjbyfZPQH3CCOlrtCTV0+i7i2HRb/tJ2j3LSpEsk
+	 1qeXq7JB/vkP1RXgUs169JN9NzbTvBaHFrYgDyreVSgdhFgDOqpAlbQwxyhVt3zYwnxwi
+	 rL/tpPDZzJdtwSDnISNahcAPaYWw+d1ZmzfqUw3xT3jFJvo9XP4Pt6rHMg8ZA0vO/qtjh
+	 3SrLBUPBmZyTJyMTtrudVMDbAEsbhxsIMcUSrweRRfV1ovejBZ5YuNM6SVUXjA/DLtEW6
+	 w0WZTeMAekpbj7IRVmgonjAfbRt5Js+fsQanKExCrymwuc0kDaQXNtCPBjbTU9yg/RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bsbernd.com;
+	spf=pass smtp.mailfrom=bsbernd.com;
+	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="UHiU1/4q";
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C175C606A31D;
-	Thu, 17 Dec 2026 20:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B26606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 20:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DA11F000D9;
-	Thu, 17 Dec 2026 20:15:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538538;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cRGX17oEKczm0/RhODlvJwFIQ9tH59ipRwKwNzYpjbhTVyYId4re+/DGzD69Lfbna
-	 cVY5I/LpPq0ckaZSWE3waXt2Pxv9Q29wLre6+lLSplDQ+9wsWetxrK7sn0eAk3yRLe
-	 Dpeaeuiosjc3LBpKwlFOu+qDTzYtODz5QywRfxg/7Wy6FoyNnzmcpXk3KDAQn7mRJR
-	 B61+1wnfq41ZEoTtA/YnuQ/1Txi4S8YKrACaGaIfMwP//qPM5Wci3qU7xL4JlBJi8M
-	 QiWQ7XooL2BCQnkdHj4ZEcdeo9MR7WIh4B8P4hW2u9uI4lStMY6LN1WbU8RqDDsw3u
-	 sZ7svWHfGaw7A==
-Message-ID: <a2d8d558-2298-48b3-9369-f8638a6fb6c0@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:30 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UHiU1/4q
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.stl.internal (Postfix) with ESMTP id 61FB41D0015D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 15:34:03 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Thu, 17 Dec 2026 15:34:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797539641;
+	 x=1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=
+	kpXHqbfyfLjMBAA0yBEosSvCo02vxzFXLICgF3aDqSU5AIaVX5EGUfjBleQ9cm/A
+	N9Q96JV9zgGoGdMlE94Jkm1WX60bEOerMKO2Ipu6HYi23uv9KUG+4bGjBZH5oscU
+	9JuJ3dtgST5esq9C6Tsn6k1LJNjvOZVwhp7+Ze6sgjgzuVZ3S+0UrqN8dXPomKwE
+	HbRrRTlDmOZPx4NV424Qsi/O+ae8vkVnSWKjq0pY7Tc1438EHa0jKudvjcIErVif
+	MJtwJkUdSkAilhLpTjLDe5L8SPcuaTYLZ26lEsNeS7AeVu6dSi4SWbo2TX8+QMKh
+	p4qDfGz0bciSC5z9Zq54wQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797539641; x=
+	1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=U
+	HiU1/4qceIHVHLywYSUI7gxMCbfiZtxWafL8sLAWTpnn/34diKnaVMcnH+BRtJr2
+	5U0LBjQOLTjLlB1akCuGbCQTnGFRfXYbZ4AMAJObT6Zmmj+os62iy1+5RR2k0I1D
+	wHse18UdyJa15jyPD3VuaY7DTdQH/HSMNIhH/thpTjsc5i8xFD8Ds/xJ6pEweNf7
+	18tdidAOsI84Dx/zpr7adHW3wAYbTgWwOlPalcc1xpgUd49N3aciApdxDEKQYeB9
+	GqBn294ym1WHZ3+JBlVKVVZ1Le1YZ5bV+YJyeN0VGbW4lDKKoeqPF0jW8N9p4qZG
+	zOn/WibP/6AbbQ44LfYPw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bsbernd.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797539641; d=bsbernd.com;
+	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:nU4v1NQMtxYtLIbjOqOAeV3XODef2dZG0I8wWxRWCNurv/+
+	VEQxe/TQZCuvEoljvtEr8GvpyKjD7lQRRFJRITN+EwFk7Z307UJWam3MtepAJwNU
+	xngP57n5dBQiZ5Hs+i+9Cp6iszwH/b/Rg3zI9uTJf37z2nTKwSKGpNQGeaawNanI
+	fdjD57+TynEPLTQXpXVXRoJYeHT3uX5T0kK79ecF7l176JfnWehIbV0RvZE1khCG
+	JL2k8v719oHZ90XuTaOExufpDXYKa3dnbgDes5idU3GtTrw9YQCA2mkRJ7NkMGPj
+	/rdaCmXC79gW5wKhvEuPZuvt10yQ88tDylj+KQw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:42DJYoubKZ4/qNBMoIKuDFFSHlvlSCU+UGkDUtCANZg=:nnQ9+zkA1pR7pwOiMOa6aEPp92pryqKdcsH7VMvrkB8=;
+X-ME-Sender: <xms:OEcka3Kpy_2IyFcsCa-BAmcivu72iym9MWt0oE3wx772GlH7pkZBbA>
+    <xme:OEckazRjCkZKWpIWbzTwsjosnq1vzj0BFpdll9CtlxCTWFXCxy90WRYphUgbZXxM4
+    2KmhdZBycjSfShjbfNAoIStheuttRtaFj38z_nyxTOMCga3Ht5JRA>
+X-ME-Received: <xmr:OEcka_MCFn3FM354buQK-uDvnX6nHpelC_r_GLJo0CCQWwDU94fJCAhNHFuF3XPUK4fFKtkNFAGg6UOuFRiBM8n_V_fJYwpJbdvM88mjKy-GVPnzUA>
+X-ME-Proxy-Cause: dmFkZTEsH+N1CrsUjXd5nkAt84QmVmsNHkYV2SF/AqORQqci3ZOiJ/AF/y7GC6T7IVsCCj
+    sLZFgEdGE1K8hc+cGyU1No+PZV2UmXEpxPjQuFy0HlvxGN/tHnycpUdn1MAn/tM8EbjPC2
+    15bD7mQELkGxqJUbNB2DiGJtq9x3fLIF1RhD5/7hfR7TaF1pcPf8EvHAzexxtCHaZVN885
+    Pejxls4IWAlk/wdSMvFphN+j+G3kWnAXM+HG6yjdnzM3GgSOYOAZoBoay5Ve/T56lf1Sem
+    TpnMHjmY/EMTDic/Jt7TS0iwh//JSQaKSNUlUxp7hFnYDXZdjHnD0Ker5eLxbQ8lekMFZk
+    FjXbKD37VOlXqKg9vdR+zdvL4XYktTM9lUl4/DGi68WUvDhp1AkrBkkNdLE/eWOsrUG9Bq
+    zbyCE0APZlH7gM//6tBkL2m2+yLQ+oH0TysPBQl6kf6cEhoMK+S/RhMgq51f0pMfuR2C2u
+    eRmNYgISmY5PJKywEwqIC5DovvrXkMu1su3P3IkenbzHDNAYz/v8TGTRsOycRl7FCbde3c
+    4htaAM95xDBkDn17X39MCfyW3byYd1/Hxur9orml4sPMWnukyMW8xB8yuzbkTwBGHsjRa0
+    v9VFXRfzhIT5rFFQKEDK5UUc5W+V70JsXRcZU/r2xHAozjqtLPR6Ffu2sedQ
+X-ME-Proxy: <xmx:OEckawUSdM1lZf3W5l7Gq_80cvcp9GZOA0xnkI1Xo8fyuiygEEdV4w>
+    <xmx:OEcka6hLKDKUiQ5ZjCbKYJ-RbrUpatThHHk7OECoKnbuurdM74YIqA>
+    <xmx:OEckaxjGbmNOeNk8Nm_TwQhBj_qJllbaMF40jKVkUNWXF1z5yw4-nw>
+    <xmx:OEckawHzLeNgplCp3F7wEltaZbOfiV4ZAszJy3Qfx4hAKB7gzGPz0g>
+    <xmx:OUcka3WFElWSZ19wScinWKqokIIQ-BG3ccjZNN8Rhm5gqzXaZm1LpGRr>
+Feedback-ID: i5c2e48a5:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 15:33:55 -0500 (EST)
+Message-ID: <de4aa1a8-8ce6-4111-bd73-cc867124cc9c@bsbernd.com>
+Date: Thu, 17 Dec 2026 21:33:51 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,169 +120,108 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/3] resolve_btfids: drop non-percpu DATASEC
-To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
- Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261217083203.680771-1-stephen.s.brennan@oracle.com>
- <20261217083203.680771-3-stephen.s.brennan@oracle.com>
- <00151f39-6685-4a05-9074-e092b1c9b442@kernel.org> <87wlp73cen.fsf@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <87wlp73cen.fsf@oracle.com>
+Subject: Re: [PATCH 4/9] fuse: io-uring: end the request of a pending send on
+ abort
+To: Joanne Koong <joannelkoong@gmail.com>
+Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>,
+ Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>,
+ Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>,
+ Miklos Szeredi <mszeredi@redhat.com>, Pavel Begunkov
+ <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org,
+ Justin Oberdorf <joberdorf@ddn.com>, stable@vger.kernel.org
+References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
+ <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
+ <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+From: Bernd Schubert <bernd@bsbernd.com>
+Content-Language: fr, en-US, de-DE, ru-RU
+In-Reply-To: <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 8:00 PM, Stephen Brennan wrote:
-> Alan Maguire <almagui@kernel.org> writes:
-> 
->> On 12/17/26 8:31 AM, Stephen Brennan wrote:
->>> When global_var is enabled by pahole, DATASECs are emitted for
->>> non-percpu sections. The percpu DATASEC is required for the verifier in
->>> the kernel, but the other DATASECs only serve to provide the locations
->>> of global variables, which are already provided by kallsyms.
->>>
->>> There can be ambiguities when there are multiple variables sharing the
->>> same name (e.g. static globals), because we don't know which symbol each
->>> VAR is associated with. DATASEC can provide the association between a
->>> VAR and the memory address, so there is an argument to be made for
->>> retaining DATASEC.
->>>
->>> However, even with DATASEC providing that association, unless we know
->>> the CU where the static global is defined, we cannot meaningfully
->>> resolve ambiguities between static globals. In practice, there are quite
->>> few overlaps in global variables that debuggers care about: the naive
->>> approach of matching a kallsyms entry with a VAR works well.
->>>
->>> So for now, filter out non-percpu DATASEC entries. To do this, add a
->>> color for types to be dropped entirely from BTF. Use the existing
->>> splitting and remapping machinery when types need to be dropped. Special
->>> care needs to be taken for remap(): now that types can be dropped, it's
->>> possible for a type_id from the source BTF to have no type_id in the
->>> output. This error (filtering a type which others depend on) should be
->>> caught to future-proof things.
->>>
->>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->>
->> Apologies if this recaps some of the previous conversation, but there
->> are a few cases I'd worry about when we leave out DATASECs for VARs. 
->> From an LLM-based investigation for numbers, there are a few situations 
->> where added DATASEC info could help.
->>
->> Situation: Same name, different types, same size
->> Example: max_cstate, dev_attr_online, generic_device_ids
->> vmlinux: 7 names/14 vars
->> modules: 9 names/18 vars
->> Does DATASEC help?: Yes
->> Notes / alternative: Wrong type layout. For structs, reads are fault-safe probe loads, so
->>   no crash.
->>
->> Situation: Same name, different types/sizes
->> Example: energy_perf_strings, erratum_1386_microcode, ops;
->>   module: aoe.ko:kts, ccp.ko:dev_vdata
->> vmlinux: 72 names
->> modules: 42 names/93 vars in 19 modules
->> Does DATASEC help?: Yes
->> Notes / alternative: This one matters for safety. If libbpf picks a larger VAR than the
->>   object kallsyms returns, the verifier grants a PTR_TO_MEM larger than the object, read
->>   with plain loads.
->>
->> So in other words, we can match name to type via DATASEC <VAR BTF id, section address offset>
->> pair for cases of identical name, different type. Now this doesn't help a tracer pick which one
->> of these to use, but at least the one picked can have the type layout consistent with its address,
->> and a tracer could display the address/type mapping for the above ambiguous var cases if needed.
->>
->> So it can always be future work of course, but I think DATASEC would definitely help for
->> cases like these.
-> 
-> Just to be sure I understand the concern, suppose we have these
-> variables:
-> 
->     // kernel/bar.c
->     static int foo = 42;    /* memory address 0x2000 */
->     // kernel/baz.c
->     static char foo = 's';  /* memory address 0x1000 */
-> 
-> Since (vmlinux) kallsyms are sorted by memory address, a kallsyms lookup
-> for "foo" returns the address of char foo from kernel/baz.c. You could
-> try to use an untyped ksym to access foo in BPF code:
-> 
->     extern const void foo __ksym;
-> 
->     int value;
->     long err = bpf_probe_read_kernel(&value, sizeof(value), &foo);
-> 
-> Libbpf would reject this because the kallsyms scan would return multiple
-> matches for "foo" with different addresses. Though, even if libbpf
-> allowed this, it is using the bpf_probe_read_kernel() API rather than a
-> direct load.
-> 
-> So your concern is with typed ksyms. The idea is that this code would
-> get loaded, and then the verifier would lookup "foo" with kallsyms and
-> return the first match.
-> 
->     extern const int foo __ksym;
->     
->     int value = foo;
-> 
-> This one, libbpf would be happy with, but the "foo" type would get
-> resolved to whichever VAR ID came first in the kernel's BTF with a
-> matching name. Not great, since this could resolve to the int or the
-> char. Libbpf does a compatibility check, but allows any int type
-> regardless of width here. If the two variables had different type kinds,
-> libbpf would likely reject the program.
-> 
-> When the program is loaded, the kernel would match "foo" to the first
-> kallsyms name match (the one with the lowest address). Which, in our
-> imagined scenario, is the char. Then the verifier would compare the read
-> size against the size of the VAR which libbpf selected earlier. If
-> libbpf chose the char, then the verifier would reject the program. If
-> libbpf chose the int, then the verifier would load the program, allowing
-> it to read 4 bytes from the 1-byte bar variable from baz.c.
-> 
-> 
-> While I had definitely considered ambiguities (as discussed in this
-> patch and the cover letter), I was only really thinking from the
-> perspective of a debugger. I had not considered the impact on typed
-> ksyms in BPF. Putting the VARs in the kernel makes them immediately
-> available for typed ksyms to use. That makes BPF less safe so I do agree
-> this needs fixing.
-> 
-> My preferred approach would be for the kernel to reject typed ksyms
-> which refer to ambiguous names, and continue with omitting the
-> (non-percpu) DATASEC. How does that sound?
-> 
-> Retaining the DATASEC wouldn't fully solve this problem. Assume we
-> provide a way for the verifier to know the runtime base address of each
-> DATASEC (it doesn't currently know that today). Then, we could extend
-> the verifier to find the matching address for the correct instance of
-> the VAR, but there wouldn't yet be a very reliable way for a BPF program
-> / libbpf to choose that correct instance (e.g. by CU name). We'd be
-> adding a bunch of duplicate kallsyms information for a small bit of
-> added safety, but BPF programs wouldn't be able to take advantage of it.
-> Tracers would be able to take advantage of it for formatting memory,
-> which is a good point.
-> 
-> Resolving the ambiguity is my next step, I just think that adding
-> the VARs as they are now is a good idea, so long as we do it safely.
-> 
 
-Agreed, we don't need to solve everything now. And because resolve_btfids
-is doing the filtering of DATASECs, changing that in the future in conjunction
-with verifier changes would be straightforward. Thanks!
 
-Alan
+On 12/15/26 01:59, Joanne Koong wrote:
+> On Mon, Dec 7, 2026 at 4:26 PM Bernd Schubert via B4 Relay
+> <devnull+bernd.bsbernd.com@kernel.org> wrote:
+>>
+>> From: Justin Oberdorf <joberdorf@ddn.com>
+>>
+>> fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
+>> request to a ring entry and dispatched the send as task work in the
+>> server's task. Until that task work ran, the request was on no list.
+>>
+>> A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
+>> The request timeout aborted the connection, but the abort did not end
+>> the request. The caller stayed in request_wait_answer() until the
+>> server was continued or killed. With FUSE_HAS_SYNCFS the caller is
+>> sync(2), so one stopped server blocked every sync on the host.
+>>
+>> Reproducer, with libfuse 3.18's example/passthrough_ll:
+>>
+>>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
+>>   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
+>>   cat /mnt/x/file          # the ring serves
+>>   kill -STOP $!
+>>   stat /mnt/x/file         # from another shell
+>>
+>> With this patch the stat returns ECONNABORTED after the timeout, while
+>> the server is still stopped.
+>>
+>> Entries whose send waits in task work get the state
+>> FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
+>> the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
+>> the entry without ending the request a second time.
+>>
+>> [Bernd:
+>>  - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
+>>    ent_pending_send, instead of ent_w_req_queue
+>>  - end their requests in fuse_uring_abort_end_queue_requests() and
+>>    mark the entries FRRS_TEARDOWN, instead of a separate function
+>>    that only cleared the request of the entry
+>>  - fuse_uring_send_in_task() keeps its if/else and decides from the
+>>    entry state, not from the stopped queue; the cmd of an aborted
+>>    entry completes with -ECANCELED
+>> ]
+>>
+>> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+>> ---
+>>  fs/fuse/dev_uring.c   | 50 ++++++++++++++++++++++++++++++++++++++++++++++++--
+>>  fs/fuse/dev_uring_i.h |  9 +++++++++
+>>  2 files changed, 57 insertions(+), 2 deletions(-)
+> 
+> As I understand it, the problem is this flow:
+> * the request gets assigned an entry at queueing time
+> (fuse_uring_queue_fuse_req() / fuse_uring_queue_bq_req())
+> * assigning the request takes it off fuse_req_queue and clears FR_PENDING
+> * if the server is stopped and its task work never runs, the request
+> is on no request list, so abort doesn't end it and a caller that gets
+> SIGKILL keeps waiting uninterruptibly
+> 
+> Would it be a simpler solution to assign the request to the entry when
+> the task work runs in the server's task instead? That would mirror how
+> /dev/fuse requests stay pending until the server reads them. A request
+> waiting on a stopped server would then just be an ordinary queued
+> request, which means the abort, timeout check, and
+> fuse_uring_remove_pending_req() can all handle it without changes and
+> we don't need the new list or the abort/task-work handoff. It also has
+> the added benefit of keeping the caller killable when no request
+> timeout is set.
+> 
+> WDYT?
+
+Thanks for reviewing this series and sorry for late reply!
+
+I'm not sure if it gets easier, one issue I see is that might schedule
+a task and when the task runs the list is empty. For example that could
+happen with timeout or with commit+fetch - the task that commits a
+result might then fetch the last entry from the list. I didn't check yet
+if that would or would not be an issue at all - I will first send an
+update about reduced/dynamic queues during the next days and then
+immediately come back to this series.
+
+
+Thanks,
+Bernd
+
