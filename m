@@ -1,105 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513905;
-	b=WC5bACKiWhfyoW+kLhjKoqL1d6mcI3PFEMIjFevdE0s/3lNiDY37yEwBUPCnrZSXM1as
-	 CN3h4dWiTgf2PjjRRrOwZjeLofAUxhp1WpWBn+9Z8oct7FyERndVy6phLHrIWYOh9IzE2
-	 r9kZ8u8t5B99FY1y09z86m3RpHcB1OgWFJCWffnF6pKZXyz9XDYQ6nSBA08jngmOznEEB
-	 d5sCu50hlNMweR2KwQnPhCeKDOcP4BVmIJIHRpp/4MzTmoDf9ypsiRMx1+mvEd5U+UsvN
-	 TTia6ikh2smWSlRuM06/c5A75ji+ff0yM9eEbD0sTYrHme1/SrJ5H1W6vH7ygesR9uA==
+	t=1797514030;
+	b=nrNef7tCtT8z/jZRBLa9v09rxaD4RSFoUH4iOW2DCg+EZQUFApZLY9QGRSnzIDw4tJyU
+	 RtnenXyTusVmhUJTRQbZGpPiaEGBcJR88BtNO0UlIElaMDkrXdtQOcdpXTKWjMQq/AKhp
+	 XAavMBjq3ZWIaQTeuKFgMDzdfa1+3ehOLEkHDjsNfTPzMRVEWdCgSIccAIQ3a03mz6HLa
+	 B3Gs72/rivSqq7gUvPOEA/nX2q3LWGc+BOXro8bEPbErK/3ttdxYFV/6vM8mwtDeTsaHz
+	 yWktahIW0FjazpQ8I3sT3RSOQVq6kjwniSytjazMuXlvuKF88cqOzWVW4ouSXkAz8og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vC+ds6zmEF+htweMHlLTMM6DEB5ACNHjwU4xbM8uobg=;
-	b=3oN/AS0uS9q+cc+dskWRMLEOeXcyucZCfrf1rskop/apnrRVQbEGJZNSpHB+VtI9wHeU
-	 Eo/9j0t9L2x7m9HXnD8kHm19WdmzeMcqR+XcJi/QRdV9RTZ6C+0/10BA4qhvLEUIpbPGh
-	 tPc0A+clTFJZ+xNw4T473GAkcFbFa/av5Co8Vbon2nOs6KliOOS7UrF2M1g9Aiyt57uEZ
-	 zRNta2MKJS9y8ZuwyXQP3zkxRSxLRnFf6aKwN+nPWbr1WQvoRbAw1yFVTAMBxhyDPWUuu
-	 t7a3+axWGXU5CU338JJUvKOGslfmfbUjXbY2NLfD6VKQ//PRenPukK5KFedkMmmusEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514030;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Sn2TuZjj3G5h/ZvJ9CVDMXa6mD7HS/B1UTghUXBLYuA=;
+	b=JpzOKbwaS8BVyWi9/J9l/EVz9aY0+2NSIKVUHfYW3yYKjvKCiUTjAqsFdHCsc6Ayfpsx
+	 HMSY12BLSDARpRAQogAihVsVRBr/K9OY+WoKO/OJfPN7H+5LVajxvIS6MblumcYUP62hV
+	 OI6zjjs3YUQNvd4XCnky1DoMu9bEqK/GP3fvRJrEjZBrASKMZHDGL1RSw3nUhIkKUfjnv
+	 Sh+0HS41eRb+XbNzP+HP1yvF89myfxpROgfAHtDiTuszzpY5skMzJMIa2qVBUocmwEJSo
+	 YbQv4cKXW1mmSN4EpspHnqNOLJiD8n5KPRLnVy/C0d4RY0tDNu+JiLlCInuYmpDK3Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AO2XuVmb;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3LFDgOf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EFD606A323
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 13:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EFD606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BB2606A329;
+	Thu, 17 Dec 2026 13:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AO2XuVmb
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c93485068so66522085a.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 05:25:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797513904; x=1798118704; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vC+ds6zmEF+htweMHlLTMM6DEB5ACNHjwU4xbM8uobg=;
-        b=AO2XuVmbek4lPcipp5uCSOWRjMzDjyiSZPwtMKaZ76vn/SsmVroX7t465W5wjOCh9/
-         P01roGfkbwv+/zYMeJmjNpgpp/omMWUiSTs3bdZwwnxtlHuC7AcpAWP6XClLrzEPoNqN
-         QWXWfwg8UCf3vaxn8Bm7Tm/qIHLt1SQr08BuhRSnVZ0NBLx9VvfAm7yZsRP4SHScVQJv
-         IU7yGsXAuh3VVPMCsk4+QBfnRQXl3UuCzAwOuDjoPT/gR/zBsUhlfB+3hmcNCUUf2ADs
-         BaPIeTu7EbfDK4uZzgda7ajBM425LSnjhagNRAJcqlIliimopLh2giWNl4ms1OF5d4TQ
-         yxEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513904; x=1798118704;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vC+ds6zmEF+htweMHlLTMM6DEB5ACNHjwU4xbM8uobg=;
-        b=Urb3nrPQAqps4HfPC/sDVEJIzV+jrlyLeHuxAF/2/acsVac0brSFNqX1BNavClTdZz
-         eqzg1kat8gowSEaDQkaIKW40lGpp7Z9GOYl18OjldobqYvbxYNk8RaIM2+lfIKfuOsHB
-         P4zZkFS2/vK2/2M9G3RhsLw7b5FFJg0LuFNQv6v6E1ZWqYjT5Fe+Ltmjpx1Z9k1J2NYF
-         gE98BQnqAWB0/LCkl9aME8nVqirtGGVSmZt4uwL6QGffYgHmS1eND9+ECf/6KT+RtvcA
-         /icZZMZdM+/453g4CFCoMrE1gEUrJ6hOl9DfeXng5VaSfqn72iOQVTohS/ChIUFD73/g
-         82qA==
-X-Forwarded-Encrypted: i=1; AL+hErGeCrcHBkMZ2qQPCgmHrF6F8nqSbhUBg2wwnDLrXKYJeEjpe4LcuM0TZKE88J9R/W+swhr2j5QpFVm8TBIZP2k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYJJy0Kf7G17vu5PkQlkfMnrLnsWETOISDP7Jtjj1O9MZNFnZx
-	FCpAV3Dibq55KKjmyc9i9XOLIniklqG9yyvoOp6neiqZmo0MmJGspeMD
-X-Gm-Gg: AZFdTZe/QLYB7ppPHrb5Z8i5wK0Vcr0A00jT+WDRXrKDqYW9xBdVCD0RqgJaJLFM72O
-	XaD3RVqRcvY7CpUP/1GpzGPZaA0P0qZyyMBwnG91n9KY9clARhMVIk1W6ThS9FLG5U5OwIyNkZE
-	fBmce9mO9Ibn7YftiainPgm/MAgNrCwWHVd6f2YnhmhEeWbXVSM4UcOsTA5xHzdVU8IMd1p3MzY
-	IfdbHSaiY8Xu8mRRmPEIZ5qsQ3qdSqRtQXdbLjbvH2YD8bvPvsiGHQJ6CRIrHKdH3qVLHVC2EKo
-	4I0K15UGbzTvQmvIP3XtzIKrrA8cQ1LdWNDuah5NAU4kWJoEd9dhOa99gVUPXvNuUH3XVbL27Mk
-	f97LDzChSvV4xUguIH42jonRa3f8aM5h299S//SW2lcIufHHRGxhELpE5VfI34QfaZT8hHloHrU
-	VqRVlIdgN4nomTNIv0jM8MwvJ9B14D+tv9QPPo1xMS+flXj71GnzqqFXNh9KSzWwadPL+VU7KJO
-	VQxvfDOatBV72Lq5CTppIcd2OvwaqfOmC495Vly5SHQCA4QiZK7DGMP85zoB3XyCxVfp5teLxJW
-	Kn2ROyZVn3nRPtS44PeettZVIyCZZmoVH116T0NRBA5tmJHmcCHakf3lPJvFXH8jZa+70xWl0Qv
-	8UNEWldM=
-X-Received: by 2002:a05:620a:1b9b:b0:93f:735:6c83 with SMTP id af79cd13be357-94f120f3f50mr271913685a.56.1797513902582;
-        Thu, 17 Dec 2026 05:25:02 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:70::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm410190585a.43.2026.12.17.05.25.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:25:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 05:25:01 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, Wei Xu <weixugc@google.com>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH 5/6] mm/memory-tiers: mark the access-time mode read
-Message-ID: <20261217124932.500509-14-joshua.hahnjy@gmail.com>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-5-25d5529aa0d6@gourry.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3LFDgOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B5A1F01565;
+	Thu, 17 Dec 2026 13:27:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514029;
+	bh=Sn2TuZjj3G5h/ZvJ9CVDMXa6mD7HS/B1UTghUXBLYuA=;
+	h=From:Subject:Date:To:Cc;
+	b=J3LFDgOfjSahA26xCJd36WAGCbXO6pXWXEUCAI0F0hpw5+ldIS9GxsbjXAXbeIZGd
+	 tcPysXP/vXDjC+NzTAT2luXA5c5L3b8JqfB9p6BBXDLC8ke8wyNCX+sjiLTxNWc1VJ
+	 R5zoY8pSXpJKkzSYG8nPXNON7JLic1gaEUe3CpAxEBN9aaYDeZxm7PDzjq7McP3XKO
+	 PzcEoduWr7ji2QvBMbf1BEhCGqx2gPivm/XaHIGCfos8SyTnNcxF8a1TZrWdQ+bkmD
+	 ZJb5rwSGLTSDbb6rrWkCxmq/RLjViiK0YwC5fuql/3/F7lM4SJ3LQARCARDmfjpZ52
+	 v6k5rdka5Hyxw==
+From: Jeff Layton <jlayton@kernel.org>
+Subject: [PATCH v2 0/8] nfsd: a pile of bugfixes
+Date: Thu, 17 Dec 2026 08:26:44 -0500
+Message-Id: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -109,88 +53,102 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-mempolicy-fixes-v1-5-25d5529aa0d6@gourry.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/03MwQrCIBgA4FeR/6yhtrnhqfeIHWz+OWnoULFi+
+ O7RIOj6Hb4dMiaPGTTZIWH12ccAmkhKYF5McMi8BU1AcqmEFD2zuKIrmT0LQzXIDs+qE2iAEtg
+ S3v3ryK4TJbD4XGJ6H3cVX/016r+pgnE2ql6MfJitkbfLA1PA9RSTg6m19gEJgDvSpQAAAA==
+X-Change-ID: 20261215-delegts-wt-e6724e3641ea
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3876; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=KFnNBcLbo4CNfTObRS1zv0WH3dQZn5kwlGNfzZI61dU=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MjX74T9pDrftPeCbuD2nyzJIYk1xbez+8Zs
+ ba0mxr4GeuJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjIwAKCRAADmhBGVaC
+ FV0qD/0ThuoOCHJ94zEJvPyFedOw5WWTaIfxh1EVEW1uc21M+KCU2E86J8A5+dnl0X9UI7JlLsz
+ asUVbDXk0r/VTUWnzyon0p7xPGbUN544Q7kQeHUOjCdkeh1qwCzSOrx/CJ5rHol6GBjKyTgI6tR
+ 2s4lDaylfLRK3n7eK8LQqR4S7PG5x+CxJwzw37abm8TeNAESLTNrvrMVOd7Rw9HkQHcCk1K2lyU
+ erhGCTGyWBCyqviTAB/5HUsPPXkYWd/jN9E2EA2irKbFxKcTf7RlOKh2N6GISokQ2EeW/XyVW53
+ df85skUUZzrQRLpCDs7T+QPkMH/cu0j/STI6fCg7EoXO2EqK5fNWmLk1kW1+sw8yfHQ13HzNP4Y
+ CQDWuZInwHkuemmHX4BV7r6fmgcurX8RWhScCI46oZw/7yAD3IqeS0cc0xatzgoOJTLu7oA4MGh
+ pWYXi+NdtqfZX++CiCNVOsI+WWD0YkkA3QS+DLsmldg7RXEF8CgWxgxPb0cH/NImQ9wIDzNQ9rQ
+ q958YjZUCT755HiGh8j/U8tS7E86xyAtk6vVMZIPeV/aeDNzLdWfCRFPSeeUJXurJIsei9/6NEz
+ J5L5f9IZNtCBJC2Q8Hq/HiUKzHRHFnoHtGT4d1od3B1uyio36qktqa9MDBp+pF/g8Df6Al97p9i
+ EuP13Re9+2EIOig==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-On Fri, Dec 11, 2026 at 11:38:41AM -0500, Gregory Price (Meta) wrote:
-> Toggling kernel.numa_balancing while a task takes NUMA hint faults lets
-> folio_use_access_time() race with the sysctl update:
-> 
->     CPU 1                           CPU 2
->     numa_migrate_check()            sysctl_numa_balancing()
->       folio_use_access_time()         write mode
->         read mode
-> 
-> KCSAN reports:
-> 
->     BUG: KCSAN: data-race in folio_use_access_time+0x28/0x110
-> 
->      folio_use_access_time+0x28/0x110
->      numa_migrate_check+0x1a0/0x300
->      __handle_mm_fault+0x958/0x1ec0
->      handle_mm_fault+0x178/0x3f0
->      do_user_addr_fault+0x216/0x680
->      exc_page_fault+0x6c/0x150
->      asm_exc_page_fault+0x26/0x30
-> 
->     value changed: 0x00000003 -> 0x00000001
+This is a pile of random bugfixes, mostly involving the delegated
+timestamp code. Note that there are some new additions since the last
+posting.
 
-I was able to reproduce this in a VM by flipping kernel.numa_balancing
-between 1 and 3 in a tight loop while another process took NUMA hint
-faults with fast scanning, which gave 10 reports in folio_use_acces_time
-in a 60-second window. With this patch the reports disappeared.
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+Changes in v2:
+- New patch: order the dl_written test after clearing FMODE_NOCMTIME,
+  ahead of the delegation-file I/O patch, so that ALLOCATE and
+  DEALLOCATE mark the delegation before they use its file (Chuck).
+  CLONE and COPY don't mark it, which would make DELEGRETURN overwrite
+  the times they stamp; they stamp if FMODE_NOCMTIME was set before or
+  after the change, and CLONE after a failure too (Chuck)
+- Frozen unlock: take freeze protection in the revoke walkers, before
+  each lookup and until the put, not under st_mutex (Chuck); finalize
+  delegated times under the revoker's freeze protection; don't cancel a
+  COPY whose other file is on a frozen filesystem
+- Delegation-file I/O: leave a directory delegation's file alone, so
+  READ and SEEK get NFS4ERR_ISDIR again (Chuck); READ_ONCE() f_mode
+- CB_GETATTR samples: issue under fi_lock alone, without deleg_lock
+  (Chuck); publish only successful, complete replies and drop the
+  ->finalize callback op; drop the REQUEUE test in ->done; choose each
+  reply's change attribute and size under fi_lock, so a waiter with an
+  older sample can't pair its size with a newer change attribute (Chuck)
+- Stale holder time: during the lag, ignore any holder time but the
+  set's, so a forward set can't be rolled back; mark the set in progress
+  before nfsd_setattr(); check the lag under inode_lock for a SETATTR of
+  delegated times too; keep the lag's end in 64-bit jiffies; clear
+  dl_written and mark the file modified on a successful plain mtime set,
+  so DELEGRETURN doesn't restamp a backward set after a write (Chuck)
+- Count as modified: ALLOCATE and DEALLOCATE are now marked by the
+  dl_written ordering patch; CLONE and COPY set ncf_file_modified
+  instead of dl_written (Chuck)
+- Selftest: run with LC_ALL=C; re-exec through bash and the resolved
+  path; restore LOCALIO only once the test has changed it; exit with
+  KSFT_SKIP if neither test got a timestamp delegation; fail the flushed
+  write test if the client's mtime didn't move with its write (Chuck)
+- Link to v1: https://lore.kernel.org/r/20261216-delegts-wt-v1-0-8651807cda2b@kernel.org
 
-> Use READ_ONCE() for the mode test and WRITE_ONCE() for the sysctl store.
-> The test needs a single mode value, not ordering against another field.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-1857714f-15f3-4df1-94d1-d4bc147052ca
-> Fixes: 33024536bafd ("memory tiering: hot page selection with hint page fault latency")
-> Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+---
+Jeff Layton (8):
+      nfsd: don't wait for a frozen filesystem when unlocking it
+      nfsd: don't requeue a callback that rpc_call_async() has released
+      nfsd: order the dl_written test after clearing FMODE_NOCMTIME
+      nfsd: do I/O under a delegation stateid through the delegation's file
+      nfsd: publish complete CB_GETATTR samples by generation
+      nfsd: ignore a stale holder time after the holder's plain time set
+      nfsd: count a timestamp delegation the holder wrote through as modified
+      selftests/nfsd: test timestamp delegations as a local process sees them
 
-Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+ fs/nfsd/filecache.c                              |  18 +-
+ fs/nfsd/filecache.h                              |   2 +-
+ fs/nfsd/nfs4callback.c                           |  42 +-
+ fs/nfsd/nfs4proc.c                               | 215 ++++++-
+ fs/nfsd/nfs4state.c                              | 700 ++++++++++++++++++++---
+ fs/nfsd/nfs4xdr.c                                |  20 +-
+ fs/nfsd/nfsctl.c                                 |  43 +-
+ fs/nfsd/state.h                                  |  91 ++-
+ tools/testing/selftests/nfsd/Makefile            |   3 +
+ tools/testing/selftests/nfsd/config              |   5 +
+ tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 ++++++++++
+ 11 files changed, 1284 insertions(+), 167 deletions(-)
+---
+base-commit: 70b4a5412c602c818fd56003d094a852d819a629
+change-id: 20261215-delegts-wt-e6724e3641ea
 
-Not to be all "this isn't caused by your patch but I found
-another bug"... but  I did run into the same data race in
-folio_can_map_prot_numa() with the same value changed: 0x3 -> 0x1
-warning as well. Maybe we can fold that into here as well?
+Best regards,
+-- 
+Jeff Layton <jlayton@kernel.org>
 
-Thanks!
-
-> ---
->  kernel/sched/core.c | 2 +-
->  mm/memory-tiers.c   | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 514c4b529024..d263c35bac59 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -4762,7 +4762,7 @@ static int sysctl_numa_balancing(const struct ctl_table *table, int write,
->  		if (!(sysctl_numa_balancing_mode & NUMA_BALANCING_MEMORY_TIERING) &&
->  		    (state & NUMA_BALANCING_MEMORY_TIERING))
->  			reset_memory_tiering();
-> -		sysctl_numa_balancing_mode = state;
-> +		WRITE_ONCE(sysctl_numa_balancing_mode, state);
->  		__set_numabalancing_state(state);
->  	}
->  	return err;
-> diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-> index 72a2e6841ff1..227c5053e515 100644
-> --- a/mm/memory-tiers.c
-> +++ b/mm/memory-tiers.c
-> @@ -64,7 +64,7 @@ static const struct bus_type memory_tier_subsys = {
->   */
->  bool folio_use_access_time(struct folio *folio)
->  {
-> -	return (sysctl_numa_balancing_mode & NUMA_BALANCING_MEMORY_TIERING) &&
-> +	return (READ_ONCE(sysctl_numa_balancing_mode) & NUMA_BALANCING_MEMORY_TIERING) &&
->  	       !node_is_toptier(folio_nid(folio));
->  }
->  #endif
-> 
-> -- 
-> 2.56.1
-> 
