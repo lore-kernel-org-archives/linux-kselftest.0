@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527500;
-	b=mdCNJbGqLYyGJvpB2KJVrncTKCAFmMtaMW2f5CeBvmSPEU+1pPsRF4kd3Iy+1qFYvcKi
-	 usoCdYoZzFp44Fd3YMQszDm6XHWqVySgVyr9ltM2FoZ33PfRGbGvERF+OwpWXepE2IeUv
-	 mj7NDA8digqz49jckbRz2FXP6DYPR+XhCNgWJe1UhNDDlzHpVGdyOfHsPXb7CFbaLS1nQ
-	 GTYslcO3gLd22cipZOjaWzeGJT1T742Fi1orz5dbkecwZZjT7gYRTvZ/ObQ0+0hriXlfh
-	 dA/X9aU8mCPRjl+klXKiIzJ76iUVBN/c45j0A7bLmFYB5GpcJ2gtidXMc3EamaAUBjw==
+	t=1797527502;
+	b=13ck3oyquOFl38h+WihiWxQt4fCIt4P5fSq0gcchPE+qJhOptL8i3IwPVrN/OJ+BdVq9
+	 ISracKqWeQk89oPoIcLYw2Y5Mo6ThIrV25mDJtJv3y1oH7ehCrs9iwLWltnqqj7/VTuui
+	 iv2ltMJxOyo76gp1EnDM2YK81ove680VmAR29eYztYzax2h7OpIgjtG2/mi39Vf1ntcri
+	 TSsLVC59D7xL//1N4jG1i4UiARs7Xia9jiLaCCjhiMzz5QOZD2UONaCBHt+Ra7jVqLhAT
+	 iuHO9ef4gsVPEAWD5Y9e23h/kQ26TqBp3layWBUX8fsqegdj/5DlnHYGgMU/EVJb6sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=2ad8GwqtusRFFTE6Nt+C54xrxdZ/PTTwkUUGqZxUGF0=;
-	b=eLUAHNttYw23CkVC2wiSkeQSGwVZiom2OjqJ0C3m39CYVB25heOxOh5l6rPjhpTSbLNy
-	 3avtwtoyqMrRWAMlqnOutEgP60PWWrEJtQXIAss90pAALJLB9SFQBnCllVf9oA0k2sOmw
-	 BreoF8tkh72apJAiKKq3vXSL0A0WJwF2a9RWDrq7oQZ5jadc2ie563Eigpe8lwS5542EX
-	 dx53ggVbm7cXJZ841Akhe7vnLUZiwyVG+wj7JtyNKMmhdajgtpK4wbmFgqY8x1AwJC81p
-	 vBWLWUxWkAFb1At1cYaURHjtC2S3mF78Aia0p4k9yDhPWkoQhC9GNOholBoQeXv5xhQ==
+	bh=Pq5xst+fgRIwGsAAhY8oJJadLIuwjvtieBTeTRBbVfs=;
+	b=N95lv5ZhU4h45Qa4wfxLKlR0mlpU6AaOQSqK2FVgS7jO4g6/4lMhbo38CeZfaiqVQe+M
+	 EcFiK4zozcqhynNKmYpI4YLfEnB2yZr/Q2+HEak8lvsiJ5GTujLNqTeZD64VqlwTBcNCN
+	 2iXplDGm1Qv7SLQu3j81dQFClk/UjZROF/nW4cjHMKuRWRLQTDfpZH6Y0o83SyjFnOfsJ
+	 59XAAWukxIJqErdGqxiAQN0pegm41VOJhPIBXaBzBTE+BoHDq3a1Xg9AdRB9eE882vcmj
+	 RbcM9IWDC2+m371PspyhU09J0Zyo9OKwVkYolJ8dpbQevyjQiGFF8+AK6RjS6SszRMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gJU1IAE;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hdMnNjFL;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA9160A2614
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA9160A2614
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4A060A3821
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4A060A3821
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gJU1IAE
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso335582f8f.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hdMnNjFL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so8773945e9.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527499; x=1798132299; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527501; x=1798132301; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2ad8GwqtusRFFTE6Nt+C54xrxdZ/PTTwkUUGqZxUGF0=;
-        b=0gJU1IAE2SK7e00c8fZiZT6fnFPEcZCPN9wQjFWLGHnC2NJ7oJtCa4IDXZo7l/XXO7
-         NeSpjYROk4B49fZx8Ga/BNwX/sbSfTWa5fmnp8rvpqE7ImP/L8pir+La58GXDkCOYwx4
-         JzVZT0IwOD2PY29BAOoCfy2e0O0/bJqF6etLMEBoLsBPs/8VO2BUtJWlaDUiKdnAYooC
-         SikmPK+URRGd8HQY1rM9l7DiLaVg34I0Ksoc1Sr5eNULZ/KSuCbLguTSNTDSJDmhXbej
-         TNPyuu/LOVCf08XIKNWMQtzW+WN2G7rsZN+QQV+P6JcTUBmvQ9AI+2oIf1IfbV5IRK77
-         0QUQ==
+        bh=Pq5xst+fgRIwGsAAhY8oJJadLIuwjvtieBTeTRBbVfs=;
+        b=hdMnNjFLF3h4O5RvXiwOVel71On2S+YHATOKE0mNDfdHPIVDv8PjFEx7r7RwIJ/MUC
+         +nENQkY91xdv6FUDhQ83Qv28gfypdTExNDxTWO/Jo/l9Opk2oyh+g7W5XVF1LqnD5T96
+         j6KwKVGd5ka7YRCIrly/X51oaQk0kmvmXPPdNsTjY9cls/zoeLMfp7nFNsky6T2LLWAm
+         Ku8Wi2tm4Vvlt0+U5JasTIlZ0veyk4sYUql30WA42Q66HaZxFPBU765uOlhDnO8qE03u
+         IufQmqWlTQCi5ftUfGlB4uoP6ztagTfQ2Y2yqpwrlbyjVbDst7o4uw+b87UN9lg0fxX1
+         Lh1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527499; x=1798132299;
+        d=1e100.net; s=20260707; t=1797527501; x=1798132301;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2ad8GwqtusRFFTE6Nt+C54xrxdZ/PTTwkUUGqZxUGF0=;
-        b=MQnMUAzziSqAKEoktTot6E4ATbg4AIl1h2wOzZ/Ukd8a7/1fMfJzDNldIjt+qhXHwx
-         myjc95X8HVtMSIataIvH/xeD6NC7wntf/VHi0UBqYW/DsTuAZZpT0vfYiGuHXK+odI8c
-         hLwn8UfcBX96c/8vlt+80U2AYeyxk7vvjUWRYcaxZXMouEADovrS2gqPhBmyDZOEPqsa
-         ECcdUgGJHvJID939kCirYvJpmmgfIKo2XCOn7Z/NRJK+zBrX60fJQRaPOHhl8rxXeASP
-         4eZLbsqyjl/DN3x6On0OvCo1FhtQg2Li6e8CfRSLqPpOsp9IlhPQ+/8D602JRHRefOGw
-         Q39w==
-X-Forwarded-Encrypted: i=1; AL+hErE7V54tVKP+m6KNMs5FB0oq5XFko9GF7VjLLH0QubOvxpH+Ht2Q/aW1wZK0cVLoLxc6pmXMhlOw39DJicdCgc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv39UUnxwMxT4bRfhymyUDEuA1cIjWoFxdy9ytsxg0qiYiNr6I
-	a8gapnEqIR/rclTT4oNMMncivjOMHmkXXfMk5wjONb9B0UkD5adFbDtb
-X-Gm-Gg: AZFdTZcHgVRksi122Ft5jm9WY3FzX39vAd2ivG6TchsfQ1axi7WsrLgZ/Yw4ht+zIDI
-	ixWHGqlIZfeZzKJGKPlm4bZbkP5Euj3DJzparx29YOT+cpA4NoDxZbvbUq7dLP2skUiXDJnNQZG
-	DPB7dvL6KIPz1NhG2/AVHkjzD1A6vEzOCuvb7TYtei2yMZxme+pBM0HuXYXrACKMDsYvJu5Xuto
-	jzzbmg/W7cmViAZunZWFfQsGmkaVZy3yFGOf5RTRDRmzmiTLi5GzbGo5TDG0w52C+jbZlKdNZYd
-	ED38v36yaZL7/YI8VHuqYo3RPvSPV4L2zGIP/OQ2K4cvgZFE7l7dwrxS0aTwRqlPzbGgNhyiOSv
-	THpqye0IWzR8wHrUDiKC2u8/4ITkK2/JjPUuO8n8m2VhwrEp1YLKe4G+hhD9g4YjlfBc2wMieL2
-	0ZXRz8YHi0oNLStZAka+kDJz4YYFmWRi/HC7A+5kJEEwKXjOitEp5qWxPo1CXN/tHTG/SZrDg0A
-	IIENh6EOidqJEgJOUz19uXFJNU/1v3jJAZC7gxxwRzFOdRXchQFyngXsRiuhnSNGHCILvMaW0GM
-	oBhWeDi8Bj7mMuKtUge4EZGkVs/KfUEaJOXOgo7e9bwwFNyl9XKvkfkq3VofjY1mjO+qfibMdt4
-	=
-X-Received: by 2002:a05:6000:4202:b0:4ec:5562:2020 with SMTP id ffacd0b85a97d-4ec55622213mr3512324f8f.55.1797527498875;
-        Thu, 17 Dec 2026 09:11:38 -0800 (PST)
+        bh=Pq5xst+fgRIwGsAAhY8oJJadLIuwjvtieBTeTRBbVfs=;
+        b=cYPIPApVOBoAoJrTNV3o+9DwVHZx/CyytWHVI8+OGushJNLJZuKifDEGxPPTrwXy4J
+         qUorHFmM/sgf4tDm1n0zX7bsfRPjpEmGV+KTz+xcFq6Wd6bbXrAUXTRuEHTXk5FtFUh4
+         Ib4DfGQ4c/2tzeXUJeIIsWw31a6HBvuFT+AKcVs+GVNharrgxDNSseGvyBPEHpK8fxZO
+         CyYC7NNOaDQ5bDkBz+evNh5TrVU0RtboAB0YXyMv0cMpDMehvo0PtQ+a7YaorNuDPlCr
+         SdJtCuCN6V85kBBP5mBT6zTO+iW8B04F+xFiVg5/wIVZPJkeRyhbk3d3qO0zHYkUCZc/
+         PVog==
+X-Forwarded-Encrypted: i=1; AL+hErEXUPgJ5mUk/0/fQfMw0AxDRDWEiel/8fLBzCt9RWd+wsWfEEEFczN8IxDETHKQPsSe3xAj0iQFPUB1H/qgmmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIqpVkBUqbjNvf4dBdmSnPmFd9IC8+LORaGhHP5F8wXJZA+fpG
+	JpHeWVMKrHXS2+53H3YfoCYvzaKJELk9ibiiyXo6YcptaIEol0s7ev9k
+X-Gm-Gg: AZFdTZeATWOpN4XOeUKUcQyM+dyxr9gdVfr02WuAmp/jnzxG+5qmuuZg+EUIxSQ2dAe
+	x1VqE/bi5mAQjGktYhbVqW1LkiFup6CeqN8bW8AEqNAeD7yDcY18K0xiuHkWnL0WNxN7fwS6FfF
+	2cX1Vap8Mv18DPcLvGwp9pT+ZDhx0qN3w50yGnQNhnkZzE/IW/hZ1EMNOaVPwmrSPpo75bkx11K
+	+Dpqy9iPbrrbTxjSYEnu5pICLGeOY23v9IWyNNn4h3hPb+wRRBgK6xRRHq24aA5ui28bAdn2Jla
+	YWGIPsyqqLobfGeruBu5tlOHVpxZB3wYSXSnIJfhCJFTFNjOJFBHj2Lta7d2Ms1E9Nk2uBXdiWb
+	NVIhjmvlVpPgQxvODKlJjPUmMKIh1LrZuxTY0jtYWgUBUdEe/WhiLIw+cYyndBZdq4vNd/PTUJV
+	crMkwlR5zWsTJAWEJJUIocgE7bUCuRYnc1lvn7Ih+j+W8eQEY9JTQd9hAys12hmkoVBkrfHCUOr
+	8Mz7GKss0t8ZuAAuVhIUGJNKurLEL4XPziK+WeO35uQfrzAUnHmf4jOqWMCYl/Zxw6m2KBLkE1B
+	dXt2qmadKsbFNG2Ob9IzVmWxvj/BW8hvL1bh0OuaIAdJmTzOEJAlACxlXk6fwEyfhNswqwTPJSg
+	TX+PL3NeCRCi7Nmxycg2B
+X-Received: by 2002:a05:600c:3b8c:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bda39f2499mr1963765e9.12.1797527500798;
+        Thu, 17 Dec 2026 09:11:40 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm8540327f8f.34.2026.12.17.09.11.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36fd65bsm2585015e9.3.2026.12.17.09.11.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:38 -0800 (PST)
+        Thu, 17 Dec 2026 09:11:40 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:10:59 +0100
-Subject: [PATCH v3 09/27] selftests/landlock: Assert
- tracefs_extract_field() results that are used
+Date: Thu, 17 Dec 2026 18:11:00 +0100
+Subject: [PATCH v3 10/27] selftests/landlock: Assert audit initialization
+ in fixture setups
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-9-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-10-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -106,114 +106,170 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-Several trace tests check tracefs_extract_field() with EXPECT_EQ() and
-then compare the extracted field.  If the extraction fails, the field
-buffer is left uninitialized and the following comparison reads it.
+The audit fixtures check the result of audit_init_with_exe_filter() and
+audit_init() with EXPECT_LE() and continue with a negative audit FD
+when the initialization fails, e.g. when auditd holds the audit socket.
+Every following audit check then fails with a less useful message.
 
-Use ASSERT_EQ() for these calls, as the other trace tests already do.
+Use ASSERT_*() for the audit FD and for the audit_exec filter
+initialization, whose result is used by the following calls.
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/trace_test.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ tools/testing/selftests/landlock/audit_test.c                | 8 ++++----
+ tools/testing/selftests/landlock/cap_test.c                  | 2 +-
+ tools/testing/selftests/landlock/fs_test.c                   | 6 +++---
+ tools/testing/selftests/landlock/net_test.c                  | 2 +-
+ tools/testing/selftests/landlock/ns_test.c                   | 4 ++--
+ tools/testing/selftests/landlock/ptrace_test.c               | 2 +-
+ tools/testing/selftests/landlock/scoped_abstract_unix_test.c | 2 +-
+ 7 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/trace_test.c b/tools/testing/selftests/landlock/trace_test.c
-index cb49ce8dbeda..1795d41b779f 100644
---- a/tools/testing/selftests/landlock/trace_test.c
-+++ b/tools/testing/selftests/landlock/trace_test.c
-@@ -175,25 +175,25 @@ TEST_F(trace, create_ruleset)
- 	}
- 
- 	/* Verify handled_fs matches what we requested. */
--	EXPECT_EQ(0,
-+	ASSERT_EQ(0,
- 		  tracefs_extract_field(buf, REGEX_CREATE_RULESET(TRACE_TASK),
- 					"handled_fs", field, sizeof(field)));
- 	EXPECT_STREQ("read_file", field);
- 
- 	/* Verify handled_net matches. */
--	EXPECT_EQ(0,
-+	ASSERT_EQ(0,
- 		  tracefs_extract_field(buf, REGEX_CREATE_RULESET(TRACE_TASK),
- 					"handled_net", field, sizeof(field)));
- 	EXPECT_STREQ("bind_tcp", field);
- 
- 	/* Verify that no permission is handled. */
--	EXPECT_EQ(0, tracefs_extract_field(
-+	ASSERT_EQ(0, tracefs_extract_field(
- 			     buf, REGEX_CREATE_RULESET(TRACE_TASK),
- 			     "handled_permissions", field, sizeof(field)));
- 	EXPECT_STREQ("", field);
- 
- 	/* Verify version is 0 at creation (no rules added yet). */
--	EXPECT_EQ(0,
-+	ASSERT_EQ(0,
- 		  tracefs_extract_field(buf, REGEX_CREATE_RULESET(TRACE_TASK),
- 					"ruleset", field, sizeof(field)));
- 	/* Format is <hex>.<dec>; version is after the dot. */
-@@ -363,7 +363,7 @@ TEST_F(trace, create_domain)
- 	}
- 
- 	/* Extract the domain ID from create_domain. */
--	EXPECT_EQ(0, tracefs_extract_field(buf, REGEX_CREATE_DOMAIN(TRACE_TASK),
-+	ASSERT_EQ(0, tracefs_extract_field(buf, REGEX_CREATE_DOMAIN(TRACE_TASK),
- 					   "domain", domain_id,
- 					   sizeof(domain_id)));
- 
-@@ -371,7 +371,7 @@ TEST_F(trace, create_domain)
- 	EXPECT_NE(0, strcmp(domain_id, "0"));
- 
- 	/* Verify parent=0 (first restriction, no prior domain). */
--	EXPECT_EQ(0, tracefs_extract_field(buf, REGEX_CREATE_DOMAIN(TRACE_TASK),
-+	ASSERT_EQ(0, tracefs_extract_field(buf, REGEX_CREATE_DOMAIN(TRACE_TASK),
- 					   "parent", parent_id,
- 					   sizeof(parent_id)));
- 	EXPECT_STREQ("0", parent_id);
-@@ -387,7 +387,7 @@ TEST_F(trace, create_domain)
- 		TH_LOG("Expected check_rule_inode events\n%s", buf);
- 	}
- 
--	EXPECT_EQ(0, tracefs_extract_field(buf, REGEX_CHECK_RULE_FS(TRACE_TASK),
-+	ASSERT_EQ(0, tracefs_extract_field(buf, REGEX_CHECK_RULE_FS(TRACE_TASK),
- 					   "domain", check_domain,
- 					   sizeof(check_domain)));
- 	EXPECT_STREQ(domain_id, check_domain);
-@@ -621,7 +621,7 @@ TEST_F(trace, free_domain)
- 	}
- 
- 	/* Verify denials count matches the single denial we triggered. */
--	EXPECT_EQ(0, tracefs_extract_field(buf, REGEX_FREE_DOMAIN(KWORKER_TASK),
-+	ASSERT_EQ(0, tracefs_extract_field(buf, REGEX_FREE_DOMAIN(KWORKER_TASK),
- 					   "denials", denials_field,
- 					   sizeof(denials_field)));
- 	EXPECT_STREQ("1", denials_field);
-@@ -906,7 +906,7 @@ TEST_F(trace, non_audit_visible_denial_counting)
+diff --git a/tools/testing/selftests/landlock/audit_test.c b/tools/testing/selftests/landlock/audit_test.c
+index 81cb31aa32ad..63b1b2a04eee 100644
+--- a/tools/testing/selftests/landlock/audit_test.c
++++ b/tools/testing/selftests/landlock/audit_test.c
+@@ -49,7 +49,7 @@ FIXTURE_SETUP(audit)
+ 	disable_caps(_metadata);
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd)
++	ASSERT_LE(0, self->audit_fd)
  	{
- 		TH_LOG("free_domain event not found after 10 retries");
+ 		const char *error_msg;
+ 
+@@ -652,7 +652,7 @@ FIXTURE_SETUP(audit_flags)
+ 	disable_caps(_metadata);
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd)
++	ASSERT_LE(0, self->audit_fd)
+ 	{
+ 		const char *error_msg;
+ 
+@@ -841,7 +841,7 @@ FIXTURE_SETUP(audit_exec)
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 
+ 	self->audit_fd = audit_init();
+-	EXPECT_LE(0, self->audit_fd)
++	ASSERT_LE(0, self->audit_fd)
+ 	{
+ 		const char *error_msg;
+ 
+@@ -854,7 +854,7 @@ FIXTURE_SETUP(audit_exec)
  	}
--	EXPECT_EQ(0, tracefs_extract_field(buf, REGEX_FREE_DOMAIN(KWORKER_TASK),
-+	ASSERT_EQ(0, tracefs_extract_field(buf, REGEX_FREE_DOMAIN(KWORKER_TASK),
- 					   "denials", denials_field,
- 					   sizeof(denials_field)));
- 	EXPECT_STREQ("1", denials_field);
-@@ -955,7 +955,7 @@ TEST_F(trace, add_rule_net_port_fields)
- 	 * (landlock_net_port_attr.port).  On little-endian, htons(8080) is
- 	 * 36895, so this comparison catches byte-order bugs.
- 	 */
--	EXPECT_EQ(0, tracefs_extract_field(buf,
-+	ASSERT_EQ(0, tracefs_extract_field(buf,
- 					   REGEX_ADD_RULE_NET_PORT(TRACE_TASK),
- 					   "port", field, sizeof(field)));
- 	EXPECT_STREQ("8080", field);
-@@ -965,7 +965,7 @@ TEST_F(trace, add_rule_net_port_fields)
- 	 * net access bits are unhandled because the ruleset only handles
- 	 * BIND_TCP).
- 	 */
--	EXPECT_EQ(0, tracefs_extract_field(
-+	ASSERT_EQ(0, tracefs_extract_field(
- 			     buf, REGEX_ADD_RULE_NET_PORT(TRACE_TASK),
- 			     "access_rights", field, sizeof(field)));
- 	EXPECT_STREQ("bind_tcp|connect_tcp|bind_udp|connect_send_udp", field);
+ 
+ 	/* Applies test filter for the bin_wait_pipe_sandbox program. */
+-	EXPECT_EQ(0, audit_init_filter_exe(&self->audit_filter,
++	ASSERT_EQ(0, audit_init_filter_exe(&self->audit_filter,
+ 					   bin_wait_pipe_sandbox));
+ 	EXPECT_EQ(0, audit_filter_exe(self->audit_fd, &self->audit_filter,
+ 				      AUDIT_ADD_RULE));
+diff --git a/tools/testing/selftests/landlock/cap_test.c b/tools/testing/selftests/landlock/cap_test.c
+index 35a419c46764..0bc248cab5f6 100644
+--- a/tools/testing/selftests/landlock/cap_test.c
++++ b/tools/testing/selftests/landlock/cap_test.c
+@@ -1018,7 +1018,7 @@ FIXTURE_SETUP(cap_audit)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ }
+ 
+diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
+index fb7db4e1cdf3..dc7b147abdd1 100644
+--- a/tools/testing/selftests/landlock/fs_test.c
++++ b/tools/testing/selftests/landlock/fs_test.c
+@@ -7559,7 +7559,7 @@ FIXTURE_SETUP(audit_layout1)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	disable_caps(_metadata);
+ }
+ 
+@@ -8083,7 +8083,7 @@ FIXTURE_SETUP(audit_quiet_layout1)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ 
+ 	if (getenv("DEBUG_QUIET_TESTS"))
+@@ -9660,7 +9660,7 @@ FIXTURE_SETUP(audit_quiet_rename)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ 
+ 	if (getenv("DEBUG_QUIET_TESTS"))
+diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
+index 50b637354b51..c1b6e288c965 100644
+--- a/tools/testing/selftests/landlock/net_test.c
++++ b/tools/testing/selftests/landlock/net_test.c
+@@ -2957,7 +2957,7 @@ FIXTURE_SETUP(audit)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	disable_caps(_metadata);
+ };
+ 
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 52206ad94eca..e9963a464fce 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -1948,7 +1948,7 @@ FIXTURE_SETUP(ns_audit)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ }
+ 
+@@ -2614,7 +2614,7 @@ FIXTURE_SETUP(ns_proc_open)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ }
+ 
+diff --git a/tools/testing/selftests/landlock/ptrace_test.c b/tools/testing/selftests/landlock/ptrace_test.c
+index e0e7f95e889b..10371c1830ad 100644
+--- a/tools/testing/selftests/landlock/ptrace_test.c
++++ b/tools/testing/selftests/landlock/ptrace_test.c
+@@ -323,7 +323,7 @@ FIXTURE_SETUP(audit)
+ 	disable_caps(_metadata);
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	clear_cap(_metadata, CAP_AUDIT_CONTROL);
+ }
+ 
+diff --git a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+index e006dba61652..5e8224623780 100644
+--- a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
++++ b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+@@ -288,7 +288,7 @@ FIXTURE_SETUP(scoped_audit)
+ 
+ 	set_cap(_metadata, CAP_AUDIT_CONTROL);
+ 	self->audit_fd = audit_init_with_exe_filter(&self->audit_filter);
+-	EXPECT_LE(0, self->audit_fd);
++	ASSERT_LE(0, self->audit_fd);
+ 	drop_caps(_metadata);
+ }
+ 
 
 -- 
 2.56.1
