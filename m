@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551302;
-	b=yU4tW8sjXkeBp5Qhq+yFHaCF1Do+6o695UPDsxYmx770LO5pA13Ec/PXBTxKbiOm3Tns
-	 peGJnQZCD264ygRGkSWE+Z2gyx28nE2ZWy7VxAdhT/pRAuSjWePvgBdEL9wP1zBfTzAeq
-	 dAA6H2Areuq2OBZD8+Al1MJuf69GTfwBjtJ/whB2emzTKti4wVqZ7mnWWPWUXtaNtf5vg
-	 GZNd8um6lMCKvUUGAX2+rkle6Qqn7xPghAqZTOizMjn5M2LgATVurqB+QO7msWP9qvnEY
-	 TCilpV4J2leCwf+AEBg8u9a8ij6MKdfBACoqy52cCMrv4ql7C/TjpL3f5PrCxtrgygg==
+	t=1797551297;
+	b=4P7zYCiorvzkJFz1X2Htu/oWr3fa9n7yNuod15H2C4DYpFRTXM6ztzonUpgbfSiXV53X
+	 HTIqx/XS6yQVP+Vv6MgYti2e/0oJghxHDiIDKTtQaJCvY450u5DAxz/vJYnne6jL1XEhw
+	 9StB1y0UYoAP+kz+2DREB9sqHCtNGw68wxyrDiz4DBlWoKbm5+M35eJZgGFr5rqQH9ggQ
+	 SoPjjwqYm320dVgYV2ayTa/jM95UVnxoIarYV3/J/KwiKZq+X/G1sdepJZWQeOc0BUAaP
+	 nRkE+cjE9JT+3QNb3RpinMmje3oHjZMiTjPmCetr74O0vE/p597vAdyg8xOM4TlGX+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551297;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version;
-	bh=7iI1Byuj1t/ZEM2k4yVVrcKcKYsJ/PUR59YKB077l7U=;
-	b=shzGlKQegc9Jw2Q/6KAkPTuPVgcOR95xtX4LkjgydxUAu/jx8XXaDPFXGUFBRwk131w7
-	 ecqkbN0hwqglpX6ZzEPcFTbIrtIT6jts6A+Y8eMaJ+Oaam+j/jxLsLBQ4P2sdx59zUxz2
-	 QUrZ1fUGRQahMKMB5Ba2RVQS4voCVs3aZ2/ocExch1o9UQnfr360vvgyEviQWu6yMAqkB
-	 1mUQAP790ofD1kerK4PDKzAlIXQFnGpY6MIYKQg7lNqiRt8OtswW/5icZa4+C7tOatwni
-	 UIj7lexEKLVlgmrFH6u/FiMyJO39p76taqzPn83ARWaDQ1PFzPV2DwS2vYr7Bny4xcA==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=aOVpSaQJR4fpE5gLklI1jX2o7W2G1V51RFWD2nbBUho=;
+	b=DiImGFhMhJOh7gnzESgRTOL63CfaVvDqzAUmp6iVD4Gt+qUuh9velQjYSYOIZeCl27io
+	 yDeJFq3oyzMF/Hq/9Dd9ml+SA7j7mdd/og/T1yuSP8WsNkYh6KgEi3J0tofSKs73x7JZj
+	 dqXbDQXkiO4haJ/HmGdq0LbzL8FYeXax/deMdRuibqEK+UyGkheeW1VZTPg+t8qAh3tCy
+	 77MupcE3zf57lVyOaTgDxx7/PQVyti6JimBVMPNPBkfPNvpZcuKHUKTEDjrHCFJWcrn6G
+	 vQH1SPHdwJ57ncoYrKu2m0WdQ+xiFYrzILwqVNP1ETLD0jb3EaSY+mtHwgzOucuFeHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FRqMcAQy;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XtRwBNZ4;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD61606A323;
-	Thu, 17 Dec 2026 23:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD61606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E878606A33D;
+	Thu, 17 Dec 2026 23:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E878606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FRqMcAQy
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHNYTCw778991;
-	Thu, 17 Dec 2026 15:47:40 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XtRwBNZ4
+Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMZrG207983;
+	Thu, 17 Dec 2026 15:47:47 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=7iI1Byuj1t/ZEM2k4yVVrcKcKYsJ/PUR59YKB
-	077l7U=; b=FRqMcAQydeiZEdl8qlkxqpxfb+bWTUOXg9bAq7Q3mVuL/7BoHSaDY
-	GH83X9fBOYOoQtrTnTEsjfAWUE4Ujjdt2LVIGbsQcr98fEpHIzLPXSQS+CMOlqCG
-	D25V982BAzlGY7m844UQEklAHHWa1yoLstCit0nVohfbZwP51Jp8dxuZ7DdX93ZH
-	lJZ8wucpJ0iZseWbAxPl0tibN8O/U+HtSe+SkYdXf+y0dvx+b8qi5k2ipgqBKXJO
-	qQnejXAHEb6ZPu07m+JiCuDInSenq6ttecU9HX1K5RZAVb/E4OpyOn0XeobRejkv
-	BwAcBeCpckZmZO9P4zmlqFAyTumJMbRDg==
+	pps82601-s2048-2026-q3; bh=aOVpSaQJR4fpE5gLklI1jX2o7W2G1V51RFWD2
+	nbBUho=; b=XtRwBNZ4culdC2TBVmczihyEFj/s7diUCZ/9tj93QZJXIKoBgfCmD
+	2+00iUsnEmTByK2L4lmk5XKC2Vh+fT7NVQ3VEehvkAopWNgU5EXgqiCyo/zsdZ+J
+	AnChRI7to9qRyfgh/jFgt6mvuEGqeD2xPX1kKZL39ChrBW1Eyn0DbKc9JCNj9oEf
+	RmqdCD0hfectJ3eWXbzDucvRLLjmwngcnOtzgkLzQvCHJS7eJN/O4KfPWXL4rOCP
+	WCv3HvjsKU8gcPq9rzRhjR3EzeHw7QOcKh0/V4TeSngG5NVdA6nAr5o+OzF9vnGF
+	wp8K97NE+lRWV/w454Ys4KPl0yQIhv++A==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jmsheg2fp-1
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm5bxfjah-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 17 Dec 2026 15:47:39 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::a532) by mail.thefacebook.com
+	Thu, 17 Dec 2026 15:47:46 -0800 (PST)
+Received: from localhost (2620:10d:c0a9:76::847a) by mail.thefacebook.com
  (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
- 2026 23:47:39 +0000
+ 2026 23:47:45 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -104,9 +104,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
         Hangbin Liu
 	<hangbin.liu@linux.dev>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v5 03/12] psp: add a psp tunnel device
-Date: Thu, 17 Dec 2026 15:47:09 -0800
-Message-ID: <20261217234735.3362754-3-toddfreed@meta.com>
+Subject: [PATCH net-next v5 08/12] net/sched: act_psp: add hardware offload
+Date: Thu, 17 Dec 2026 15:47:14 -0800
+Message-ID: <20261217234735.3362754-8-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
 References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
@@ -121,471 +121,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfXyQj2Cx4AwOFe
- uG/toCtlsJjCSoav/V2jym4kIIvhQ7iOOt8ZS1E/+pvNKbNzk5II7M+PwvrUKUMxMWbS6/4MgAb
- bRgDNA19wqPknFOc94woNkyQY3C+f3g=
-X-Proofpoint-GUID: aomwC2yJDYMwzryb9ojnsVhYurDQytgr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX3VzkzDbA8yw9
- 7C3g8ojZucpmuimfiOhqiI/c3MFf0qxqu9h0CgP1G59nY5RHxg2sTG6bi4FJfRVCBewYgrJQ9ST
- EV4fbp/qhKrlKU+mHC9EEotXCA8e/r9+UvIWPmEXU7NGWTHX8egGQUIvXvoDJwDmRydJ39cuINN
- qUdGXC6w14ROy9nNMYXUN3cexvc1fukMrXNTRZzbrl6Bz9abbM41l1rg6xU0YNd6ZqIbtaGhMEx
- i0ny4NqKzpKaRDT/GaBvEWvKTYE4k3fwNWBRguUarfgwmUIgJppdhyWNT7nsIwCwV8K4dnvqI3a
- 8wE5gWfXNiU/2kISPJjHhRZYfLFxDuhyXjnKyZ1JAW5zsrDoO6v9wDR2DwnsSFEcdlBpKiXtg5r
- vLKcU5NK33UUvvWGXLynLB4Tosbn9cicG7bjxE9vfXaTP0rmWBGY83KkVXLxvmOYl3BMlDRZkOX
- Mu/7e20NJ9/mqNjMRiQ==
-X-Proofpoint-ORIG-GUID: aomwC2yJDYMwzryb9ojnsVhYurDQytgr
-X-Authority-Analysis: v=2.4 cv=WaiZ+EhX c=1 sm=1 tr=0 ts=6b24749b cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX8tUAezeE3mva
+ vFM3CNlcDXrROHyA/ivlZBJ8WKEiA69AYrp/4TCUoWMkHFNipzUrEJKXuVKqUCjwC/4/q60qQeC
+ UQDBqoErzy0cflmFCBufvTcyYPFBWcw=
+X-Proofpoint-GUID: 3ZP9PocuPTpGh8TW3iI6O52hQ5m7acdW
+X-Authority-Analysis: v=2.4 cv=XPCl2ghE c=1 sm=1 tr=0 ts=6b2474a2 cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=855S8uPTkML1Oy45N9_h:22 a=oHMHBAkyAAAA:20 a=VabnemYjAAAA:8
- a=R6fgMX_iRylLJM6jq-EA:9 a=gKebqoRLp9LExxC7YDUY:22 a=bA3UWDv6hWIuX7UZL3qL:22
+ a=4h92JMTCafKA-fb_NiOh:22 a=VabnemYjAAAA:8 a=Gxi2HUPrVoyKUs7RAuEA:9
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: 3ZP9PocuPTpGh8TW3iI6O52hQ5m7acdW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX5bg2mueXUB2K
+ UcZLiIq0HXoFldSBZqRYRf2wWnj/NPCHz4hcq/yw/jDENmrqs2s3xCUP7+d9J+4GdXgqaHWg7EM
+ OtHg9FhvVQHYMtCDviT4Fqy1lPqj7uowcrkgi2uQ/K3boYqaloXWv3mQxGFtsqR4otjEvXYMcSq
+ iu3D1N/K+fPhkj/9B/iIg2uDAaXJxzgmHZbkLLxKRU+YXEROmtVPDyDPhilGqbfKS0z1IY3jNRN
+ BJYzty84ooojQJIglPGIcCjJ01GzOihtOqE6A4iSkN3ANcyv2cM/U+DELNA7J7H++7rxSTbtYjE
+ NqmIZ9ou4hQzs+sodxT+qSGWhSeNXL7cCVA6UpZGOEkvW42w2Kc5kY9blLzIRBugNjBQv9Td2Mu
+ vfxELudfOxwMgDTQirq1sSaGoaEAA+xio6Sr5jEfHKHPUswdv+zjK0ibbsWb8POeUhRn2NAcR1h
+ ql5oTkWaPx2m+Kl0HuA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-Add a tunnel device for PSP tunnel mode, like vxlan or geneve in
-external (collect_md) mode: each packet carries its own tunnel
-parameters. There is at most one per network namespace:
+Offload the action as FLOW_ACTION_PSP_ENCAP / FLOW_ACTION_PSP_DECAP.
 
-  ip link add psp0 type psp
+Encap carries its Tx association and the outer header, and the flow
+action entry holds a reference on the association until its destructor
+runs. A driver offloads it with the mirred to the PSP tunnel device which
+follows it, as one encapsulation.
 
-Tunnel mode encrypts a whole IP packet, IPv4 or IPv6, behind an outer
-IPv4 / IPv6 header, outer UDP dport 1000 and the PSP header.
+Decap does not carry the association. Instead its filter matches the
+SPI, version and device a packet was decrypted with. This construction
+is amenable to hw offload.
 
-Tx is offload only. A tc rule psp encap action (next patch) gives a
-packet a Tx association and the tunnel parameters - the outer addresses
-- and redirects it to the tunnel device. A driver offloads the two
-together as one encapsulation, similar to other tunnel devices, with the
-route and neighbour of the outer destination.
-
-Rx is also offloaded. However, like those of other tunnel devices, the
-PSP tunnel device's ingress rules go to drivers through its indirect
-block, so the decap rules can't have skip_sw.
-
-In the software Rx path, after a PSP device decrypts, and psp_dev_rcv()
-removes the outer encap, a transport mode packet is TCP, while a tunnel
-mode packet is IP in IP. The PSP tunnel device's IP in IP handlers
-(tunnel4, tunnel6) take the IP in IP packets, decapsulate and receive
-the inner packet on the device, with Rx tunnel metadata (the outer
-addresses) and PSP Rx state.
-
-The tunnel device doesn't pass these packets to the stack: what its tc
-rules don't redirect, it drops in its rx_handler, after packet capture
-and tc ingress. The docs recommend an offloaded catch-all drop rule, to
-drop unmatched packets in the NIC. An operator can add it with skip_hw,
-or remove it, to inspect the packets before they are dropped.
-
-In a netns without a PSP tunnel device, or while it is down, any IP in
-IP packets which a PSP device decrypted will go to other IP in IP
-handlers - that is the pre-existing behavior.
+Like a flower rule with PSP matches, a flower rule with a psp action
+only goes to a block whose drivers all handle PSP
+(flow_block_offload.psp_offload). The rules of other classifiers which
+use the action go to all drivers, as for any action. The action can't be
+offloaded by itself, outside a filter: that goes to drivers which don't
+opt in.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- net/psp/Kconfig      |  15 ++
- net/psp/Makefile     |   1 +
- net/psp/psp_tunnel.c | 361 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 377 insertions(+)
- create mode 100644 net/psp/psp_tunnel.c
+ include/net/flow_offload.h  | 25 +++++++++++++++
+ include/net/psp/functions.h |  6 ++++
+ net/sched/act_psp.c         | 63 +++++++++++++++++++++++++++++++++++++
+ net/sched/cls_flower.c      |  3 +-
+ 4 files changed, 96 insertions(+), 1 deletion(-)
 
-diff --git a/net/psp/Kconfig b/net/psp/Kconfig
-index 36c12493784f..75ae796b5a6a 100644
---- a/net/psp/Kconfig
-+++ b/net/psp/Kconfig
-@@ -15,3 +15,18 @@ config INET_PSP
- 	  https://raw.githubusercontent.com/google/psp/main/doc/PSP_Arch_Spec.pdf
+diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
+index 89aa634f86b5..73289f20ed87 100644
+--- a/include/net/flow_offload.h
++++ b/include/net/flow_offload.h
+@@ -6,6 +6,8 @@
+ #include <linux/netlink.h>
+ #include <net/flow_dissector.h>
  
- 	If unsure, say N.
++struct psp_assoc;
 +
-+config PSP_TUNNEL
-+	tristate "PSP tunnel device"
-+	depends on INET_PSP
-+	depends on IPV6 || IPV6=n
-+	select INET_TUNNEL
-+	select INET6_TUNNEL if IPV6
-+	help
-+	  A collect_md tunnel device for PSP tunnel mode. On Rx, it receives
-+	  the inner packets which a PSP device decrypted, for tc rules on its
-+	  ingress. On Tx, it is the target of the tc psp encap rules that
-+	  drivers offload. It doesn't have a software Tx path.
-+
-+	  To compile this as a module, choose M here: the module will be
-+	  called psp_tunnel.
-diff --git a/net/psp/Makefile b/net/psp/Makefile
-index b06f1732b5f8..8dfa2cd863b3 100644
---- a/net/psp/Makefile
-+++ b/net/psp/Makefile
-@@ -3,3 +3,4 @@
- obj-$(CONFIG_INET_PSP) += psp.o
+ struct flow_match {
+ 	struct flow_dissector	*dissector;
+ 	void			*mask;
+@@ -190,6 +192,8 @@ enum flow_action_id {
+ 	FLOW_ACTION_VLAN_PUSH_ETH,
+ 	FLOW_ACTION_VLAN_POP_ETH,
+ 	FLOW_ACTION_CONTINUE,
++	FLOW_ACTION_PSP_ENCAP,
++	FLOW_ACTION_PSP_DECAP,
+ 	NUM_FLOW_ACTIONS,
+ };
  
- psp-y := psp_main.o psp_nl.o psp_sock.o psp_assoc.o psp_deferred_del.o psp-nl-gen.o
-+obj-$(CONFIG_PSP_TUNNEL) += psp_tunnel.o
-diff --git a/net/psp/psp_tunnel.c b/net/psp/psp_tunnel.c
-new file mode 100644
-index 000000000000..35c3e6086a52
---- /dev/null
-+++ b/net/psp/psp_tunnel.c
-@@ -0,0 +1,361 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * PSP tunnel device: the tunnel device of PSP tunnel mode.
-+ *
-+ * One collect_md device per netns ("ip link add psp0 type psp"), like vxlan
-+ * or geneve in external mode: each packet carries its own tunnel parameters.
-+ *
-+ * Tx is offload only: a tc rule gives the packet a Tx association and the
-+ * outer addresses (psp encap, which requires skip_sw) and redirects it to
-+ * the device, and the driver offloads the two as one encapsulation, with
-+ * the route and neighbour of the outer destination. The device itself
-+ * does not encapsulate, and will only drop packets on it's own transmit.
-+ *
-+ * Rx: the PSP device decrypts the packet, and psp_dev_rcv() removes its outer
-+ * PSP encap. The inner packet is received with Rx tunnel metadata (including
-+ * the outer addresses) and PSP Rx state (SKB_EXT_PSP), for tc rules on its
-+ * ingress to match (flower psp_spi / psp_ver / psp_dev) and decap (psp decap).
-+ * Drivers offload these rules through the device's indirect block.
-+ *
-+ * A decrypted packet which no offloaded rule takes reaches the tunnel device
-+ * in software. The device passes nothing to the stack: after packet capture
-+ * and its tc rules, it drops what they didn't redirect.
-+ */
-+
-+#include <linux/if_arp.h>
-+#include <linux/module.h>
-+#include <linux/netdevice.h>
-+#include <net/dst_metadata.h>
-+#include <net/inet_ecn.h>
-+#include <net/ip.h>
-+#include <net/ip_tunnels.h>
-+#include <net/ipv6.h>
-+#include <net/netns/generic.h>
-+#include <net/psp/functions.h>
-+#include <net/rtnetlink.h>
-+#include <net/xfrm.h>
-+
-+/* What the PSP device adds besides the outer IP header */
-+#define PSP_TUN_PSP_LEN		(PSP_ENCAP_HLEN + PSP_TRL_SIZE)
-+#define PSP_TUN_V6_OVERHEAD	(sizeof(struct ipv6hdr) + PSP_TUN_PSP_LEN)
-+
-+static unsigned int psp_tun_net_id __read_mostly;
-+
-+struct psp_tun_net {
-+	struct net_device __rcu *dev;
-+};
-+
-+/* Tx is offload only: nothing to encapsulate in software */
-+static netdev_tx_t psp_tun_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -335,6 +339,14 @@ struct flow_action_entry {
+ 		struct {				/* FLOW_ACTION_PPPOE_PUSH */
+ 			u16		sid;
+ 		} pppoe;
++		struct {				/* FLOW_ACTION_PSP_ENCAP/DECAP */
++			/* encap: Tx association, referenced until the
++			 * entry's destructor, and the outer header. NULL
++			 * for decap.
++			 */
++			struct psp_assoc *pas;
++			const struct ip_tunnel_info *tun_info;
++		} psp;
+ 	};
+ 	struct flow_action_cookie *user_cookie; /* user defined action cookie */
+ };
+@@ -371,6 +383,19 @@ static inline bool flow_action_is_last_entry(const struct flow_action *action,
+ 	     __i < (__actions)->num_entries;				\
+ 	     __act = &(__actions)->entries[++__i])
+ 
++/* Whether @action has a psp action, see flow_block_offload.psp_offload */
++static inline bool flow_action_has_psp(const struct flow_action *action)
 +{
-+	dev_core_stats_tx_dropped_inc(dev);
-+	kfree_skb_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
-+	return NETDEV_TX_OK;
++	const struct flow_action_entry *act;
++	int i;
++
++	flow_action_for_each(i, act, action)
++		if (act->id == FLOW_ACTION_PSP_ENCAP ||
++		    act->id == FLOW_ACTION_PSP_DECAP)
++			return true;
++	return false;
 +}
 +
-+/* Rx of a packet which psp_dev_rcv() left IP in IP. skb->data is at the
-+ * inner IP header, ip_hdr() / ipv6_hdr() is still the outer one.
-+ */
-+static int psp_tun_rcv(struct sk_buff *skb, __be16 inner_proto, bool outer_v6)
+ static inline bool
+ flow_action_mixed_hw_stats_check(const struct flow_action *action,
+ 				 struct netlink_ext_ack *extack)
+diff --git a/include/net/psp/functions.h b/include/net/psp/functions.h
+index 2380af3b9c86..a006bee82829 100644
+--- a/include/net/psp/functions.h
++++ b/include/net/psp/functions.h
+@@ -25,6 +25,12 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv);
+ void psp_assoc_put(struct psp_assoc *pas);
+ struct psp_assoc *psp_assoc_get_by_id(struct net *net, u32 id);
+ 
++static inline struct psp_assoc *psp_assoc_hold(struct psp_assoc *pas)
 +{
-+	IP_TUNNEL_DECLARE_FLAGS(flags) = { };
-+	struct metadata_dst *tun_dst;
-+	struct psp_tun_net *ptn;
-+	struct net_device *dev;
-+	u8 outer_tos, inner_tos;
-+	unsigned int len;
++	refcount_inc(&pas->refcnt);
++	return pas;
++}
 +
-+	/* Only packets which their PSP device decrypted, in a netns with a PSP
-+	 * tunnel device which is up: others are for the other IP in IP
-+	 * handlers
-+	 */
-+	if (!skb_is_decrypted(skb) || !skb_ext_find(skb, SKB_EXT_PSP))
-+		return -EINVAL;
-+	ptn = net_generic(dev_net(skb->dev), psp_tun_net_id);
-+	dev = rcu_dereference(ptn->dev);
-+	if (!dev || !(dev->flags & IFF_UP))
-+		return -EINVAL;
+ #if IS_ENABLED(CONFIG_INET_PSP)
+ unsigned int psp_key_size(u32 version);
+ void psp_sk_assoc_free(struct sock *sk);
+diff --git a/net/sched/act_psp.c b/net/sched/act_psp.c
+index 7251fa1179f3..41847e413125 100644
+--- a/net/sched/act_psp.c
++++ b/net/sched/act_psp.c
+@@ -355,6 +355,68 @@ static size_t tcf_psp_get_fill_size(const struct tc_action *act)
+ 		+ nla_total_size(sizeof(u8)); /* TCA_PSP_ENC_TTL */
+ }
+ 
++/* What an offloaded encap entry holds until its destructor */
++struct tcf_psp_offload {
++	struct psp_assoc	*pas;
++	struct ip_tunnel_info	tun;
++};
 +
-+	/* The IP in IP protocols leave the inbound policy check to their
-+	 * handlers
-+	 */
-+	if (outer_v6 ? !xfrm6_policy_check(NULL, XFRM_POLICY_IN, skb) :
-+		       !xfrm4_policy_check(NULL, XFRM_POLICY_IN, skb)) {
-+		kfree_skb_reason(skb, SKB_DROP_REASON_XFRM_POLICY);
-+		return 0;
++static void tcf_psp_offload_destructor(void *priv)
++{
++	struct tcf_psp_offload *o = priv;
++
++	psp_assoc_put(o->pas);
++	kfree(o);
++}
++
++static int tcf_psp_offload_act_setup(struct tc_action *act, void *entry_data,
++				     u32 *index_inc, bool bind,
++				     struct netlink_ext_ack *extack)
++{
++	struct flow_action_entry *entry = entry_data;
++	struct tcf_psp *p = to_psp(act);
++	struct tcf_psp_offload *o = NULL;
++	struct tcf_psp_params *params;
++	bool encap;
++
++	/* Only in a filter, which goes to drivers which handle PSP */
++	if (!bind) {
++		NL_SET_ERR_MSG_MOD(extack, "psp can only be offloaded in a filter");
++		return -EOPNOTSUPP;
 +	}
 +
-+	if (outer_v6) {
-+		outer_tos = ipv6_get_dsfield(ipv6_hdr(skb));
-+		tun_dst = ipv6_tun_rx_dst(skb, flags, 0, 0);
++	/* Only encap has an association and outer addresses to pass on */
++	rcu_read_lock();
++	params = rcu_dereference(p->params);
++	encap = params->psp_action == TCA_PSP_ACT_ENCAP;
++	if (encap) {
++		o = kzalloc_obj(*o, GFP_ATOMIC);
++		if (o) {
++			o->pas = psp_assoc_hold(params->pas);
++			o->tun = params->tun;
++		}
++	}
++	rcu_read_unlock();
++
++	if (encap && !o)
++		return -ENOMEM;
++
++	if (o) {
++		entry->id = FLOW_ACTION_PSP_ENCAP;
++		entry->psp.pas = o->pas;
++		entry->psp.tun_info = &o->tun;
++		entry->destructor = tcf_psp_offload_destructor;
++		entry->destructor_priv = o;
 +	} else {
-+		outer_tos = ip_hdr(skb)->tos;
-+		tun_dst = ip_tun_rx_dst(skb, flags, 0, 0);
++		entry->id = FLOW_ACTION_PSP_DECAP;
++		entry->psp.pas = NULL;
++		entry->psp.tun_info = NULL;
 +	}
-+	if (!tun_dst)
-+		goto drop_dev;
-+
-+	/* keeps the PSP Rx state and skb->decrypted */
-+	if (iptunnel_pull_header(skb, 0, inner_proto, false))
-+		goto drop_dst;
-+	skb_reset_mac_header(skb);
-+	skb_reset_network_header(skb);
-+
-+	/* An outer CE mark goes to the inner header (RFC 6040), and a not-ECT
-+	 * inner packet with an outer CE mark is dropped
-+	 */
-+	if (inner_proto == htons(ETH_P_IP))
-+		inner_tos = ip_hdr(skb)->tos;
-+	else
-+		inner_tos = ipv6_get_dsfield(ipv6_hdr(skb));
-+	if (INET_ECN_decapsulate(skb, outer_tos, inner_tos) > 1)
-+		goto drop_dst;
-+
-+	skb_dst_set(skb, &tun_dst->dst);
-+	skb->dev = dev;
-+
-+	len = skb->len;
-+	if (netif_rx(skb) == NET_RX_SUCCESS)
-+		dev_sw_netstats_rx_add(dev, len);
-+	return 0;
-+
-+drop_dst:
-+	dst_release(&tun_dst->dst);
-+drop_dev:
-+	dev_core_stats_rx_dropped_inc(dev);
-+	kfree_skb_reason(skb, SKB_DROP_REASON_PSP_INPUT);
-+	return 0;
-+}
-+
-+static int psp_tun_rcv_4in4(struct sk_buff *skb)
-+{
-+	return psp_tun_rcv(skb, htons(ETH_P_IP), false);
-+}
-+
-+static int psp_tun_rcv_6in4(struct sk_buff *skb)
-+{
-+	return psp_tun_rcv(skb, htons(ETH_P_IPV6), false);
-+}
-+
-+static int psp_tun_err4(struct sk_buff *skb, u32 info)
-+{
-+	return -ENOENT;
-+}
-+
-+/* Before the other IP in IP handlers (ip_vti's is 0): a packet which a PSP
-+ * device decrypted is for the PSP tunnel device of its netns, if it has one
-+ * which is up
-+ */
-+#define PSP_TUN_PRIO	-1
-+
-+static struct xfrm_tunnel psp_tun_4in4_handler __read_mostly = {
-+	.handler	= psp_tun_rcv_4in4,
-+	.err_handler	= psp_tun_err4,
-+	.priority	= PSP_TUN_PRIO,
-+};
-+
-+static struct xfrm_tunnel psp_tun_6in4_handler __read_mostly = {
-+	.handler	= psp_tun_rcv_6in4,
-+	.err_handler	= psp_tun_err4,
-+	.priority	= PSP_TUN_PRIO,
-+};
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+static int psp_tun_rcv_6in6(struct sk_buff *skb)
-+{
-+	return psp_tun_rcv(skb, htons(ETH_P_IPV6), true);
-+}
-+
-+static int psp_tun_rcv_4in6(struct sk_buff *skb)
-+{
-+	return psp_tun_rcv(skb, htons(ETH_P_IP), true);
-+}
-+
-+static int psp_tun_err6(struct sk_buff *skb, struct inet6_skb_parm *opt,
-+			u8 type, u8 code, int offset, __be32 info)
-+{
-+	return -ENOENT;
-+}
-+
-+static struct xfrm6_tunnel psp_tun_6in6_handler __read_mostly = {
-+	.handler	= psp_tun_rcv_6in6,
-+	.err_handler	= psp_tun_err6,
-+	.priority	= PSP_TUN_PRIO,
-+};
-+
-+static struct xfrm6_tunnel psp_tun_4in6_handler __read_mostly = {
-+	.handler	= psp_tun_rcv_4in6,
-+	.err_handler	= psp_tun_err6,
-+	.priority	= PSP_TUN_PRIO,
-+};
-+#endif
-+
-+/* After packet capture and tc ingress: what the device's tc rules didn't
-+ * redirect isn't for the stack, which would deliver it by its inner
-+ * addresses, e.g. to a UDP socket, whatever SPI it was decrypted with.
-+ */
-+static rx_handler_result_t psp_tun_handle_frame(struct sk_buff **pskb)
-+{
-+	struct sk_buff *skb = *pskb;
-+
-+	dev_core_stats_rx_dropped_inc(skb->dev);
-+	kfree_skb_reason(skb, SKB_DROP_REASON_PSP_INPUT);
-+	return RX_HANDLER_CONSUMED;
-+}
-+
-+/* After dev_close() and flush_all_backlogs(): until then, a packet which
-+ * psp_tun_rcv() queued can still be received on the device.
-+ */
-+static void psp_tun_uninit(struct net_device *dev)
-+{
-+	netdev_rx_handler_unregister(dev);
-+}
-+
-+static const struct net_device_ops psp_tun_netdev_ops = {
-+	.ndo_uninit		= psp_tun_uninit,
-+	.ndo_start_xmit		= psp_tun_xmit,
-+	.ndo_get_stats64	= dev_get_tstats64,
-+};
-+
-+static void psp_tun_setup(struct net_device *dev)
-+{
-+	dev->netdev_ops = &psp_tun_netdev_ops;
-+	dev->type = ARPHRD_NONE;
-+	dev->flags = IFF_POINTOPOINT | IFF_NOARP | IFF_MULTICAST;
-+	dev->hard_header_len = 0;
-+	dev->addr_len = 0;
-+	dev->mtu = ETH_DATA_LEN - PSP_TUN_V6_OVERHEAD;
-+	dev->min_mtu = IPV4_MIN_MTU;
-+	dev->max_mtu = IP_MAX_MTU - PSP_TUN_V6_OVERHEAD;
-+	/* Nothing to configure, and IPv6 would only send it router
-+	 * solicitations and MLD reports to drop
-+	 */
-+	dev->priv_flags |= IFF_NO_QUEUE | IFF_NO_ADDRCONF;
-+	dev->lltx = true;
-+	dev->netns_immutable = true;
-+	dev->needs_free_netdev = true;
-+	dev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
-+}
-+
-+static int psp_tun_newlink(struct net_device *dev,
-+			   struct rtnl_newlink_params *params,
-+			   struct netlink_ext_ack *extack)
-+{
-+	struct psp_tun_net *ptn = net_generic(dev_net(dev), psp_tun_net_id);
-+	int err;
-+
-+	if (rtnl_dereference(ptn->dev)) {
-+		NL_SET_ERR_MSG(extack,
-+			       "There is already a PSP tunnel device in this netns");
-+		return -EEXIST;
-+	}
-+
-+	err = register_netdevice(dev);
-+	if (err)
-+		return err;
-+	err = netdev_rx_handler_register(dev, psp_tun_handle_frame, NULL);
-+	if (err) {
-+		unregister_netdevice(dev);
-+		return err;
-+	}
-+	rcu_assign_pointer(ptn->dev, dev);
++	*index_inc = 1;
 +
 +	return 0;
 +}
 +
-+static void psp_tun_dellink(struct net_device *dev, struct list_head *head)
-+{
-+	struct psp_tun_net *ptn = net_generic(dev_net(dev), psp_tun_net_id);
-+
-+	RCU_INIT_POINTER(ptn->dev, NULL);
-+	unregister_netdevice_queue(dev, head);
-+}
-+
-+static struct rtnl_link_ops psp_tun_link_ops __read_mostly = {
-+	.kind		= "psp",
-+	.setup		= psp_tun_setup,
-+	.newlink	= psp_tun_newlink,
-+	.dellink	= psp_tun_dellink,
-+};
-+
-+static struct pernet_operations psp_tun_net_ops = {
-+	.id	= &psp_tun_net_id,
-+	.size	= sizeof(struct psp_tun_net),
-+};
-+
-+static int psp_tun_register_handlers(void)
-+{
-+	int err;
-+
-+	err = xfrm4_tunnel_register(&psp_tun_4in4_handler, AF_INET);
-+	if (err)
-+		return err;
-+	err = xfrm4_tunnel_register(&psp_tun_6in4_handler, AF_INET6);
-+	if (err)
-+		goto err_4in4;
-+#if IS_ENABLED(CONFIG_IPV6)
-+	err = xfrm6_tunnel_register(&psp_tun_6in6_handler, AF_INET6);
-+	if (err)
-+		goto err_6in4;
-+	err = xfrm6_tunnel_register(&psp_tun_4in6_handler, AF_INET);
-+	if (err)
-+		goto err_6in6;
-+#endif
-+	return 0;
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+err_6in6:
-+	xfrm6_tunnel_deregister(&psp_tun_6in6_handler, AF_INET6);
-+err_6in4:
-+	xfrm4_tunnel_deregister(&psp_tun_6in4_handler, AF_INET6);
-+#endif
-+err_4in4:
-+	xfrm4_tunnel_deregister(&psp_tun_4in4_handler, AF_INET);
-+	return err;
-+}
-+
-+static void psp_tun_deregister_handlers(void)
-+{
-+#if IS_ENABLED(CONFIG_IPV6)
-+	xfrm6_tunnel_deregister(&psp_tun_4in6_handler, AF_INET);
-+	xfrm6_tunnel_deregister(&psp_tun_6in6_handler, AF_INET6);
-+#endif
-+	xfrm4_tunnel_deregister(&psp_tun_6in4_handler, AF_INET6);
-+	xfrm4_tunnel_deregister(&psp_tun_4in4_handler, AF_INET);
-+}
-+
-+static int __init psp_tun_init(void)
-+{
-+	int err;
-+
-+	err = register_pernet_device(&psp_tun_net_ops);
-+	if (err)
-+		return err;
-+	err = rtnl_link_register(&psp_tun_link_ops);
-+	if (err)
-+		goto err_pernet;
-+	err = psp_tun_register_handlers();
-+	if (err)
-+		goto err_link;
-+	return 0;
-+
-+err_link:
-+	rtnl_link_unregister(&psp_tun_link_ops);
-+err_pernet:
-+	unregister_pernet_device(&psp_tun_net_ops);
-+	return err;
-+}
-+
-+static void __exit psp_tun_exit(void)
-+{
-+	psp_tun_deregister_handlers();
-+	rtnl_link_unregister(&psp_tun_link_ops);
-+	unregister_pernet_device(&psp_tun_net_ops);
-+}
-+
-+module_init(psp_tun_init);
-+module_exit(psp_tun_exit);
-+
-+MODULE_ALIAS_RTNL_LINK("psp");
-+MODULE_DESCRIPTION("PSP tunnel device");
-+MODULE_LICENSE("GPL");
+ static struct tc_action_ops act_psp_ops = {
+ 	.kind		=	"psp",
+ 	.id		=	TCA_ID_PSP,
+@@ -364,6 +426,7 @@ static struct tc_action_ops act_psp_ops = {
+ 	.init		=	tcf_psp_init,
+ 	.cleanup	=	tcf_psp_cleanup,
+ 	.get_fill_size	=	tcf_psp_get_fill_size,
++	.offload_act_setup =	tcf_psp_offload_act_setup,
+ 	.size		=	sizeof(struct tcf_psp),
+ };
+ MODULE_ALIAS_NET_ACT("psp");
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index deab65ffcb4f..26ef8b06e4f2 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -462,7 +462,8 @@ static void fl_hw_destroy_filter(struct tcf_proto *tp, struct cls_fl_filter *f,
+ /* Whether a rule needs drivers which handle PSP to be offloaded */
+ static bool fl_rule_uses_psp(const struct flow_rule *rule)
+ {
+-	return flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_PSP);
++	return flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_PSP) ||
++	       flow_action_has_psp(&rule->action);
+ }
+ 
+ static int fl_hw_replace_filter(struct tcf_proto *tp,
 -- 
 2.53.1-Meta
 
