@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465723;
-	b=yvblC45zuBS8T6VeDUJPOWwVSwu41H0I5/liwq5+AG70+iJlmdA9gU1t+Kzyi1i/Qi8y
-	 etLR7wGJFFIf3aotUSy98nc1rS6DmBAjsaxHILZtdE6g488YF0Me9psuSaO1wSomQo9q2
-	 68P6mbRxgMbIZkzdZePaqjbiNWWCKRspNGgFEb2EesA3YHTXQF3LdhZbkAceb03ahFjwR
-	 oSY0S4TceHFbySq5gUX9Ziq17iCtodE1sce6E8ZC5mqXpiIXJfCO+3VePqgBxBp9LGRcc
-	 53k/Gur2dDFKYDpb1tegJXr1NimrY3p/zhnYA0f67KWRd3vvEClGlu0enZ5PaR3biKA==
+	t=1797465725;
+	b=JqAKRz04fnG6kjw341E9XclRrdDKIPWPCfu6LE0ywLqK3zaveZBOIYYdbMPFPLgYIqeg
+	 gm0j4WA9tOIwZkMxew477CxRU8O8FXNy2cWc5r4CuaoC7F4O6yACD/4DgLflcKdinEcXh
+	 hUCbixvSlLTZnOrqwuOFvlCNRNy/hvGCkQetf5xKmR5t0/vWnBmonYcL5HIhVWZNhDUdG
+	 4KlkH4U5uQbW9hdgkMaYn4Blk/zIYiuH2YnRK94tpFxXo9XXA/z7h8RotCZ82MUJiiXD5
+	 vRPHIfXJ+9xhPXMxCLfgQPLz2Lwui9tXIkvYLrCiUXowQWRQZld5H25gZ0/ORZtRjcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465725;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=eVLYPA7HzJoTiYXrJs2mESh6N3hiEsYjcDjneK1Ylh0=;
-	b=kUNAqa3H9vZb2CYOpdYnFJ4R5SQYzlp4T0nElz5DrDYezadNCkfSiLWj3ZwWNHzTYabj
-	 HwxODqNStkxthPKoU+7MtlMe7xmEro4bz8IPIlzdNHMjGmXN2DLXjsIR+4lViuB/fZxVO
-	 rhuDLZLuwoXdkzBy2/fJ6BdcnZaJjBBwURUgDFjPZfcxn3QFltT3Oq5P0jgBqcj3EOjGM
-	 Kbst5+J5YnciOFGTID9XOpFiFUkJruQ6gVG7ylJYw33J7ocGzhCY2OuKZzEXeq/esxLvo
-	 fM1laPta3/S+264NSLrRB4/ErW1l3PZpzj6xM1t8Eir+BNhrbu225tFs82gXnvAtQcQ==
+	bh=ZS5v6Go+ohySPotWEYcc5o9yvwDCwLf6kBPzBv8BeiU=;
+	b=vlliEaQVeIpJ90RtzI7i7Gt7KeQVlcixu0G3O6vK6tbj8vfmT8dln3peECWkgON9hD++
+	 nUijDrD44X3Tqh9PxKD5mvZP4uJ5FmKhI+6JaeD2EiJkT9mtWI1b+ApkvAcClgULaR4HK
+	 j9wkoPb9X6frmfKrLlSlPU16j56oE/K3TvG05pakcxzVBF0+cM2kosp2Z4CXyLbpiC89A
+	 PAAgFO+r+7/9Ieq6306y/X7aLrEuHK5AmjrKIbky6/di4gRKBLLH0Z1WlU/W59WgnzCpu
+	 6adqPEo14jyEtpCX8ujjl2ZBPPfw+v3KP6KL7TvwU0Nji/Onr6NH+FsvKeP++eQUf5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTPXktlK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+CHVWju;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A6B7606A321;
-	Thu, 17 Dec 2026 00:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA05606A332;
+	Thu, 17 Dec 2026 00:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTPXktlK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEB431F01564;
-	Thu, 17 Dec 2026 00:02:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+CHVWju
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92DB1F00936;
+	Thu, 17 Dec 2026 00:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465723;
-	bh=eVLYPA7HzJoTiYXrJs2mESh6N3hiEsYjcDjneK1Ylh0=;
+	s=k20260515; t=1797465725;
+	bh=ZS5v6Go+ohySPotWEYcc5o9yvwDCwLf6kBPzBv8BeiU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CTPXktlKCG9pvoIVZ7tfdq1zgI2AA1MCB/qpATfa5FfiH1teTlopz9WHwWDp3cFZR
-	 Inkk6pZfDQUErcmi0bQ7Kex53d2hImgwYQBM8vOfYuvZ4XGAiOX+3IM/rDdXiE1ioU
-	 tlpWaMnoCa1xdau7xh38vrYRXl8E3UAYn66paXjzlyXBFUgd8lvmuGVp1Of9oy6PBz
-	 mbkWHK4iQVn8p9OaMOHDl8q5fexKHS7D0dXPq3N46OtACl+H2/mBwcGCvKhmYxdL1p
-	 aQhE1dypNGc6TGUf0KoqS8Dz5GanSU/FPrlVJPq0vLRDhq6XVp5fnD2hFaQ7WfD281
-	 Dfi//7kjbQ+SQ==
+	b=Z+CHVWjuUnvsvuGuPf0tLl5pThBUt62EW5QnhxphGnCIJZcEmKuEbsgBpF4LC07DG
+	 cU7S+//V9CEAUGrvZFTjkeVdyyBdSTqYfQUP8yH+kQ+7yeFgTMwVMpmt4gVhWI460Y
+	 9hegjVoZg+tqv3+FXfMSQX1bE9iHWW9msz0s4nrHI9gIeUgKQDEpsu0VzaSvTvFQK0
+	 LVjNr1PtXPByJRA7ghKEt7b/At8IQz9lravNv0qIFpD3s34nsBwe50beZgsabM+uMN
+	 ywBaAyJpAUgqofU0wxO5h0AGWfZNZcU9mpEeWDC7G0GJJv03nwI0wrn61J6hZ3SI4/
+	 RfUzGhWH0fBeQ==
 Subject:
- Re: [PATCH net-next v5 3/6] net/sched: cls_flower: match the GTP-U TEID
+ Re: [PATCH net-next v5 5/6] net/mlx5e: TC, match the GTP-U TEID in NIC flows
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -52,11 +52,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 00:02:01 +0000
-Message-ID: <179746572129.3147.14909368961286671677@kernel.org>
-In-Reply-To: <20261214180145.1290933-4-acassen@corp.free.fr>
-References: <20261214180145.1290933-4-acassen@corp.free.fr>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 00:02:03 +0000
+Message-ID: <179746572334.3147.4116355059288917353@kernel.org>
+In-Reply-To: <20261214180145.1290933-6-acassen@corp.free.fr>
+References: <20261214180145.1290933-6-acassen@corp.free.fr>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -69,105 +69,125 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The new gtpu_teid key cannot tell 'a GTPv1-U header was parsed
-  and its TEID is 0' apart from 'no GTP-U header was parsed'.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In __parse_cls_flower()
+  (drivers/net/ethernet/mellanox/mlx5/core/en_tc.c), the new…
 
 --
 
-net/sched: cls_flower: match the GTP-U TEID
+net/mlx5e: TC, match the GTP-U TEID in NIC flows
 
-This commit adds a flower key for the GTP-U TEID, with an optional mask,
-so that a single rule can match a block of TEIDs. A TEID match is only
-accepted when the rule also matches ip_proto udp and an exact UDP
-destination port of 2152.
+This patch lets NIC-mode TC flower rules match on the GTP-U TEID. The key
+is programmed into the gtpu_teid field of misc_parameters_3, and the
+existing ip_proto and dst_port keys stay in the match. Eswitch flows are
+rejected, and so are devices without MLX5_FLEX_PARSER_GTPU_TEID_ENABLED.
 
-> diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-> index 23eba4a00a947..e2cc4d624f74e 100644
-> --- a/net/sched/cls_flower.c
-> +++ b/net/sched/cls_flower.c
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 336b3c8bbb5bd..12a7847c6d0f8 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 
 [ ... ]
 
-> @@ -843,6 +846,25 @@ static int fl_set_key_spi(struct nlattr **tb, struct fl_flow_key *key,
->  	return 0;
->  }
->  
-> +static int fl_set_key_gtpu(struct nlattr **tb, struct fl_flow_key *key,
-> +			   struct fl_flow_key *mask,
-> +			   struct netlink_ext_ack *extack)
-> +{
-> +	/* Any other packet reads a TEID of zero */
-> +	if (key->basic.ip_proto != IPPROTO_UDP ||
-> +	    key->tp.dst != htons(GTP1U_PORT) ||
-> +	    mask->tp.dst != htons(U16_MAX)) {
+> @@ -3142,6 +3143,28 @@ static int __parse_cls_flower(struct mlx5e_priv *priv,
+>  			spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
+>  		}
+>  	}
+> +	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_GTPU)) {
+> +		struct flow_match_gtpu match;
+> +
+> +		if (mlx5e_is_eswitch_flow(flow)) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Matching on GTP-U TEID is only supported in NIC flows");
+> +			return -EOPNOTSUPP;
+> +		}
+> +		if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
+> +		      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Matching on GTP-U TEID is not supported");
+> +			return -EOPNOTSUPP;
+> +		}
+> +
+> +		flow_rule_match_gtpu(rule, &match);
+> +		MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_teid,
+> +			 be32_to_cpu(match.mask->teid));
+> +		MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_teid,
+> +			 be32_to_cpu(match.key->teid));
+> +		spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_3;
 
-[Severity: Low]
-Is the port 2152 requirement enough to tell a parsed TEID of 0 apart from
-a packet where no GTPv1-U header was parsed?
+[Severity: Medium]
+Can the offloaded rule match a different set of packets than software
+flower? Only gtpu_teid goes into the misc3 criteria and value, so the
+hardware match has no GTP version check.
 
-fl_classify() zeroes the skb key before dissection. For UDP,
-__skb_flow_dissect_gtpu() in net/core/flow_dissector.c then returns
-without writing key_gtpu->teid in these cases:
+In software, __skb_flow_dissect_gtpu() fills in the TEID only for GTPv1:
 
 net/core/flow_dissector.c:__skb_flow_dissect_gtpu() {
     ...
-	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
 	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
 	    (hdr->gtp.flags >> 5) != GTP_V1)
 		return;
     ...
 }
 
-So a UDP packet to port 2152 with fewer than 8 bytes of payload, or with
-GTP version bits other than 1 (GTPv0, GTPv2, GTP' or garbage), still
-passes the required dst_port match and is classified with TEID 0.
+For any other packet the dissected TEID stays 0. That leaves two cases
+where the hardware and software results differ:
 
-When a BPF flow dissector is attached, __skb_flow_dissect() returns after
-__skb_flow_bpf_to_target(). That never fills FLOW_DISSECTOR_KEY_GTPU, so
-in that case every UDP/2152 packet reads TEID 0.
+  - With a non-zero masked TEID X, hardware matches any UDP/2152 packet
+    whose raw TEID bytes match X, whatever the version bits. Software
+    matches only GTPv1 packets.
 
-Any rule whose TEID/mask block contains 0, such as gtpu_teid 0/0xf00,
-would then match these packets. Flower has no "GTP-U header present"
-indicator, so userspace can't exclude them.
+  - With key & mask equal to 0, software matches every non-v1 UDP/2152
+    packet. Hardware matches only the ones whose raw bytes happen to match.
 
 The commit message says:
 
-  "It requires UDP destination port 2152, as spi requires ESP or AH. Any
-   other packet reads a TEID of zero and would match a block holding
-   zero."
+    Unlike software, the card does not check the GTP version.
 
-This seems to cover only packets on other ports. Packets on port 2152
-without a valid GTPv1 header behave the same way.
+Is that accurate? fte_match_set_misc3 has a gtpu_msg_flags field, which
+holds the first GTP header byte, including the version bits. The driver's
+steering code already programs it when MLX5_FLEX_PARSER_GTPU_ENABLED is
+set:
 
-The companion commit "net: flow_dissector: add a GTP-U TEID key" says
-that a header with another GTP version is "ignored". For a block that
-contains 0, wouldn't such headers match it instead?
+drivers/net/ethernet/mellanox/mlx5/core/steering/hws/definer.c:hws_definer_conv_misc3() {
+    ...
+	if (HWS_IS_FLD_SET(match_param, misc_parameters_3.gtpu_msg_flags)) {
+		cd->match_flags |= MLX5HWS_DEFINER_MATCH_FLAG_TNL_GTPU;
 
-The selftest in "selftests: forwarding: tc_flower: test the GTP-U TEID
-key" checks the other-version case only against block 256/0xf00. That
-block doesn't contain 0, so the test would not catch this.
+		if (!(caps->flex_protocols & MLX5_FLEX_PARSER_GTPU_ENABLED)) {
+    ...
+}
 
-Could the commit messages describe this, or could the key record whether
-a GTPv1-U header was actually parsed?
+The sws steering code handles it the same way in
+dr_mask_is_tnl_gtpu_set() and dr_matcher_supp_tnl_gtpu().
 
-> +		NL_SET_ERR_MSG(extack,
-> +			       "GTP-U TEID requires UDP destination port 2152");
-> +		return -EINVAL;
+When that capability is present, could __parse_cls_flower() also set
+gtpu_msg_flags with mask 0xe0 and value 0x20? That would make hardware
+agree with software for non-zero keys.
+
+This block also accepts the key for any NIC flow action, and for rules
+without skip_sw, not only for skbedit queue_mapping with skip_sw. With a
+drop, mark, pedit, mirred or goto action, could crafted non-v1 UDP/2152
+traffic get a different verdict in hardware than in software?
+
+The code is unchanged by the end of the series. The last patch, "docs:
+networking: describe GTP-U TEID partitioning in TC queue filtering", only
+adds documentation.
+
 > +	}
-> +
-> +	fl_set_key_val(tb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
-> +		       &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
-> +		       sizeof(key->gtpu.teid));
-> +	return 0;
-> +}
-
-[ ... ]
+>  	/* Currently supported only for MPLS over UDP */
+>  	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_MPLS) &&
+>  	    !netif_is_bareudp(filter_dev)) {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214180145.1290933-1-acassen%40corp.free.fr
