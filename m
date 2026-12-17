@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533320;
-	b=yGyEuzLp++CQkOGYSgv1nMU3LmCJ6mRG+6HTlg5t+hQdvLilJAVYVaWQYegsw+dX+bfI
-	 R4SperZQQLKS0Bldiez/0s+6l/wzy+hl8BqGZq/mUOBdPd+q1DFBhmjmK5d8dHp8TkhgE
-	 XJLSIx67KJCPFMPc15oKQvEX4ZfsR7K5fyuoSB/J1O+UOAyW6iY6oLP6q72jp/PajjMBm
-	 n3hScZBZFBtGppiA9tcvsTw9BiptSuthfj2PDpzgl3l02z0Sq0qBH3c5uZ3r6XyKjEG/7
-	 kNx0MlOcN0EMQkZj2QXGhWB6T6U7Jjr7kVdZKkRCn+tjVuMXGPawSbJddtb2KX1mFEg==
+	t=1797533321;
+	b=dphjPtjRW1EgoN2TtUYJoXUL8AScXPkhs8sfCEQiRZ9pFmPaXM5hWwu/1+/cmgjv5Xcr
+	 4+L0qCo/6AxVLcBAFwnYKoI7mjtlxiWTBuboJYSujjX8ol6lK3xqe0UuIMypakWAzqO+h
+	 6QjDT6f1bNRYnWUwY2QtIFRTh4IkJz/vGlbWWiv0qYuogeJk7rDWW+7l3hTwaJ5MJOD5H
+	 LfbiFqBwdtDnMLqyz+ra2lg2Cdfw96HtDw0onAsLG2FON6liHHTzbelw9aDbeqaOlcpEu
+	 DzSBFVyQ12z3RELvLSmerYuNiq6IQ8lFMuW0gEr5/ldoP5lGuo260H5bM8Bb/d7RfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533321;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4Ku2YLd2N8b90snw2E1EH8+aWdrRdjvcbJmcOkQhlF8=;
-	b=4QFKcSF0pzxvn/v2O6tHNbdHlX7bQMRdoV4zsDiQDeLh9cOf0fgwCklOLIN4Zs75SkF0
-	 ckN8plSXOTX8mIwpujuC+MluUt2O503u/LPuAFjzF7q4y5QZ7sIQlKUH9tDFzYrX3eFAp
-	 p9VlO/Wk1pYG7nyOyydBubPJR1gqMNdeBxhnNnFlSpah2zNJGR7w1kKyqjw9scNo7lmd1
-	 3U5UKh5QlV+ZF9yWpGN4OhMs5auO4PtMgeG6C7Ivj7KVQVThHGeHdybHTz3P1K4rkND2v
-	 i3gisNpaOlONFrUO++/gScMfnPBbYGmVzCclCAWCTs+6QhCnmwJXSPf5XoSEHaQig/A==
+	bh=p5vOMUxCK4roSs36Usj24bn4SCY/X1NZ9PWylImG29I=;
+	b=wA5GRyeloWTjHbvl2qYU8dXu1zWVGV8LapyRXUV8yDSEoyJQLvo2uV1LAfQvUOXHfqnZ
+	 Cotgqp3f49VEw25MuEq0GhW3nth0esrPuYtFrkMA4T/rrq7Wu84QUjPsUo2YSBo4ffoxE
+	 m6RKPT8noBShTpj2H7PwxMjGqSgR1R8Q91EKA9aecRVO+7bmmSzaQPHNhWpPlUDr3IkT9
+	 OE7VwW23D+gxsg1QL6brbzCHMhvjeZmH95JxJlgcl2Akk6C6Ff1pKrBb9czO/lZMzzZNs
+	 l6ZCmH6HrAcGL/TCjpj748TKQiobYUgYXu+5fjPhGa2cMxicg3HI7epDgA8aeg7uDcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZMuywuz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVXvXwVs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B088260A381B;
-	Thu, 17 Dec 2026 18:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D520606A33E;
+	Thu, 17 Dec 2026 18:48:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZMuywuz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756F21F01542;
-	Thu, 17 Dec 2026 18:48:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVXvXwVs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F69C1F0154D;
+	Thu, 17 Dec 2026 18:48:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533320;
-	bh=4Ku2YLd2N8b90snw2E1EH8+aWdrRdjvcbJmcOkQhlF8=;
+	s=k20260515; t=1797533321;
+	bh=p5vOMUxCK4roSs36Usj24bn4SCY/X1NZ9PWylImG29I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hZMuywuzk50DlvvmlzOAc7wqF3jZspLkiE7uFRu939gWsWiwYX3kF9Ro2xaSp03w4
-	 N7MBiyKCT5s4jmjHBXLnM9lNlLz4m5X5wdExbPbd/aUDrLIXyHqhdOlAF+7IP2583x
-	 lGrdVN6B//pyR/2rQcXRj5IgM7ce7n0pmYf+05zVRe9djaImTB2I3rQwLxzfsOH2Gk
-	 GlvmsfQUWVRm4UtcJmPDFuPQx85tS8CaorauFOxGFJbuKyYhcFga8LPtmJ81QtHzWe
-	 yROXwEtndEvWvOqvZ1IAEOl1Z6UjaKVEg9nO0lUxx8cDFDK1wV65SpWZqKTtgOXVh+
-	 9XjQw3Z9AIHcQ==
+	b=NVXvXwVsLDBfluTJlXkfNnVVeT+KIQtvCc74tGSIs407p0r4/IGQU1iOmCMZpnH41
+	 3CmF83+sQ9O4D7UW88vLt0IKiiUOfEGq9/PieSOiXo80ReWZWN+c04SEtA9vGg7wMo
+	 YSPBSxOC5V0CPB8QjmYM7OrO8q9ix/JQ4+TeEuWKnXk8jwk1oUMzxe4zSJk9hKJdPl
+	 jxOZh2aEUZVSG6D0bkB6HkOgVV5kHmtVVvDkefs/cu+oCypepwqag0vjzaC95g+Dty
+	 nVefJvOGGz3kFEMiFBjh9yEPeO2Q6xfnDMBqX787HKpXVOagvlS0NZEe8cuyBKX8Fb
+	 lZcE1ed02m3ww==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:48:22 -0500
-Subject: [PATCH v3 6/8] nfsd: recall a timestamp delegation before its
- holder's plain time set
+Date: Thu, 17 Dec 2026 13:48:23 -0500
+Subject: [PATCH v3 7/8] nfsd: count a timestamp delegation the holder wrote
+ through as modified
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v3-6-8381903a3380@kernel.org>
+Message-Id: <20261217-delegts-wt-v3-7-8381903a3380@kernel.org>
 References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
 In-Reply-To: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,203 +64,238 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7825; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=oXlEOtVaF9tOcG+G4CI/86oHZLO9qaVbTnszQqpnvUs=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5/f97/Gf6WmlKMx8NZQvV6wkC5Kzhwpo1nB
- 0IrzSn1S7qJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufwAKCRAADmhBGVaC
- FTE8D/9XzrR5W+cmZnZ2lP5usuhC5dYibHfi36c9lm6v800oOz6ILc01EWGcuhemN/98ivG3c6m
- KWo96R14w/g5W1LjCb9om2cVZU1p9xFuCnHBdAByWOx9hIOw2HEJv5k4vUDHdpJr/ljcbSFaZNY
- vc9STlYP3DX6Nd1UeDtlPBcLJrKKFzJiIYBqmriA0brT4daURc8Hrdz/56PYayg6GAmvviGcPae
- L2bksEs87dUuDD2ZivA4H1UV5JEmcHck4FNd1GKyJCIiXWpVBBG0o+sMdW3SZAQ05KCB59IRawq
- CcWi3hXJvpRAEHQyrxXgCq4bEciG/65CfyR+BeHs6s8WBMYP7rX5kTLUR8oFuJigNcmisOSdsiS
- 6oAtDfY43mQD46ZaK8sgJtLpMHbjB8w+/GYw4qanE2hjx9yE/lwgRlX5NXdSI7j2agJVOqyrQFu
- TwT239ZctxAs9nZlmF3jAgCernK/Ngr61ZKWrfj1QnkI/6rzF5VrfHXG5kq1Ed1upspoVsQEkOh
- +ZxNf2eG58hBPpQFInngrdRz6QYnMlK4kLgQEd8C4T+RQckqUMClLd3aVUL59+OPA9BYWiWFjsN
- 2yQIX6lzJFJ5OpvWtvEwTMBMOQmCHsZ1A6Nh1mnfGSgqIycApekMX/m8yYRLZq3QZHtB0ET7Ul+
- aeHQGA2UGq5KPaw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8714; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=xuojIt9e6nE5j/zdCwHhYNCtBe/aPz9a3G5q4Xc1UYw=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJC5/z77NdkfaRIEqyoaK0inYIX0Vw8XU68E7t
+ JYmcdrDf4CJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQufwAKCRAADmhBGVaC
+ FbRVD/9sTKjx5cLKFxhCPYNBOUYGoQszPetTp4Nyn6qui5f28TIJe8ETyuI5LA8/lj7k2qqHNps
+ ZOcVe/UA1Pj7wiAmI3RK8NV0ij9uVJJ48ZA0tJbo36t9rmHF+K6kAbX1tXC3pXvbYx8c3MXGXjs
+ pYaxNNVxMQfLh66GK1E05R0QYp+oKoLeEpft0ZM68RRQNeLa0/S5JC7bT+bzTZcei24+61cehPt
+ pLm/9aemATmjKJ1Rcc8c6e2obiuKQPCNPpXXJpK9DJbBV/Fd3EUMoxaEaJiCaf/8fjODi/NgQox
+ oC7ova20HiDD9CdhwffBq05l7TgaY1K3jJX0UMPqSzs4HVf34h6ZNJpddwbe88C9h6fnc2thxnX
+ p+m59z776F5CSMGxyht9fTJ1xsV1M5X+mdBn5wI4B9OOl6dmcaPA3K1GIXF2NZ7M/2GS+BbOGDn
+ MZGgioYxY7yA6O0hzxLi1z3eXBba4lu1+H/DCWPo49+jtYudumH4YGvNzva13ZQKVQXTDSpUQhV
+ U9hwUc2AjPBvpM6s93gKBMK6dWnBe+A0+dM91tpfSQTrvwOmnQgCNN4LqNh+E8LRG8quls5xYu/
+ wu/W7xCW9n8UA3agcM+LUh4mnbRaRRHsHsS794EyyB17j3auUaiQhLLck4EYlbtFTencBVc1Z4J
+ iO7+pM2zEGHO+HQ==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-A plain SETATTR of time_access or time_modify, by the holder of a
-timestamp delegation (e.g. root running touch -d on a file it doesn't
-own), can move a time back or forward. The Linux client takes the new
-time into its own copy only once it processes the reply, so a CB_GETATTR
-answered before that carries the older time. Holder times are vetted
-against the grant-time values, which the stale time is later than, so it
-is applied over the set and undoes it. A SETATTR of delegated times sent
-before the reply arrives does the same. NFSD can't tell when the holder
-has taken the reply: the backchannel has no order with the fore channel,
-and a SETATTR of delegated times can be on another slot.
+When another client's GETATTR conflicts with a write delegation, NFSD
+asks the holder for its change attribute and size with CB_GETATTR. Per
+RFC 8881, section 10.4.3, the holder reports a change only while it
+holds data the server hasn't seen: the Linux client returns the change
+attribute it had at grant, plus one while it has writebacks
+outstanding. Data the holder has already written is meant to show in
+the server's own change attribute.
 
-The holder's own SETATTR doesn't break its lease, since
-nfsd_breaker_owns_lease() lets it through. So recall the delegation from
-nfsd4_setattr() before the set, as a conflicting access would, and
-return NFS4ERR_DELAY. The holder returns the delegation, sending its
-times with DELEGRETURN, and then retries the set, which applies with no
-delegation left. cb_getattr_update_times() already drops CB_GETATTR
-times once the delegation is unhashed, and a SETATTR of delegated times
-sent after the return fails on its stateid. The recall sets
-fi_had_conflict, as any recall does, so no new delegation can be granted
-on the file before the retry. A set to the server's time is recalled the
-same way: a CB_GETATTR answered before it carries a time that the set
-replaced, which vetting can also accept.
+Under a timestamp delegation it doesn't. FMODE_NOCMTIME keeps the
+holder's WRITEs from moving ctime, and with it the change attribute,
+and NFSD reports the change attribute from grant unless a CB_GETATTR
+reply showed a different change attribute or size. After the holder
+writes and closes a file, which flushes its data, and keeps the
+delegation, a same-size overwrite never shows: every CB_GETATTR finds
+the holder flushed, and other clients see the change attribute from
+grant until the delegation is returned, even as the holder's newer mtime
+is applied.
 
-Recall only once the checks nfsd_setattr() makes for the times pass, so
-that a set that would fail, such as an explicit time from a user who
-doesn't own the file, recalls nothing. Don't recall for a SETATTR that
-also sets delegated times: those need the delegation, so a retry after
-the return could never succeed. Once the recall has been sent, a retried
-SETATTR doesn't send another: dl_time is set, and the laundromat revokes
-the delegation if it isn't returned.
+NFSD already notes in dl_written that the holder wrote through a
+timestamp delegation, for WRITE, ALLOCATE, DEALLOCATE and LAYOUTCOMMIT.
+Count a delegation with dl_written set as modified, so the change
+attribute other clients see moves past the one at grant. dl_written is
+now read without fi_lock, so annotate its accesses.
 
-The Linux client sends a plain time set while it holds a timestamp
-delegation only when the caller doesn't own the file. It applies an
-owner's set to its own copy of the times. So the cost of the recall and
-the DELAY retry falls mainly on root restoring other users' files, as
-tar or rsync -a do.
+CLONE and COPY don't set dl_written, as they stamp the destination's
+times themselves, and DELEGRETURN would replace those with the current
+time. Stamping moves the inode's change attribute, but not the one other
+clients see. So mark the delegation modified directly when they stamp,
+after the data change and before the stamp. Find it through the inode's
+leases, as nfsd4_deleg_getattr_conflict() does, so that it's found
+whatever stateid and file the operation used, and also when it was
+granted during the data change.
 
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
+Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4proc.c  | 36 +++++++++++++++++++++++++++++++++
- fs/nfsd/nfs4state.c | 57 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- fs/nfsd/state.h     |  1 +
- 3 files changed, 94 insertions(+)
+ fs/nfsd/nfs4proc.c  | 21 ++++++++++++++----
+ fs/nfsd/nfs4state.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/nfsd/state.h     |  4 ++++
+ 3 files changed, 82 insertions(+), 5 deletions(-)
 
 diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index c4f0d7ccd551..9657b6c265e2 100644
+index 9657b6c265e2..ff5a4dea2e54 100644
 --- a/fs/nfsd/nfs4proc.c
 +++ b/fs/nfsd/nfs4proc.c
-@@ -1429,6 +1429,27 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	return nfserrno(host_err);
+@@ -1604,7 +1604,7 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ 							      struct nfs4_delegation, dl_perfile);
+ 
+ 		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
+-			dp->dl_written = true;
++			WRITE_ONCE(dp->dl_written, true);
+ 	}
+ 	spin_unlock(&fi->fi_lock);
+ }
+@@ -1759,6 +1759,19 @@ static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
+ 	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
  }
  
 +/*
-+ * Would nfsd_setattr() let the caller set the times in @valid? The same
-+ * checks, made before a time set recalls the caller's own delegation, so
-+ * that a set that will fail doesn't recall it.
++ * Stamping moves the destination's change attribute, but other clients'
++ * GETATTRs report the one from grant until a timestamp delegation counts
++ * as modified. So first mark the timestamp delegation on the file
++ * modified, whichever stateid the CLONE or COPY came with, and even if it
++ * was granted during the data change.
 + */
-+static bool nfsd4_may_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
-+				unsigned int valid)
++static void nfsd4_stamp_dst(struct nfsd_file *nf)
 +{
-+	int accmode = NFSD_MAY_SATTR | NFSD_MAY_OWNER_OVERRIDE;
-+
-+	/* An explicit time takes ownership, as setattr_prepare() checks */
-+	if (valid & (ATTR_ATIME_SET | ATTR_MTIME_SET)) {
-+		if (!inode_owner_or_capable(&nop_mnt_idmap,
-+					    d_inode(fhp->fh_dentry)))
-+			return false;
-+	} else {
-+		accmode |= NFSD_MAY_WRITE;
-+	}
-+	return fh_verify(rqstp, fhp, 0, accmode) == nfs_ok;
++	nfsd4_deleg_file_modified(nf->nf_file);
++	nfsd_update_cmtime_attr(nf->nf_file, 0);
 +}
 +
  static __be32
- nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	      union nfsd4_op_u *u)
-@@ -1517,6 +1538,21 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		}
+ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		union nfsd4_op_u *u)
+@@ -1801,7 +1814,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
  
- 		inode = cstate->current_fh.fh_dentry->d_inode;
-+		/*
-+		 * A holder's copies of its delegated times stay stale until
-+		 * it takes this reply, so have it return the delegation
-+		 * before setting them. Not when the request also sets
-+		 * delegated times: they need the delegation, so a retry
-+		 * after the return could never succeed.
-+		 */
-+		if (!deleg_bits &&
-+		    (setattr->sa_iattr.ia_valid & (ATTR_ATIME | ATTR_MTIME)) &&
-+		    nfsd4_may_set_times(rqstp, &cstate->current_fh,
-+					setattr->sa_iattr.ia_valid) &&
-+		    nfsd4_recall_own_deleg_times(cstate->clp, inode)) {
-+			status = nfserr_jukebox;
-+			goto out;
-+		}
- 		status = nfsd4_acl_to_attr(S_ISDIR(inode->i_mode) ? NF4DIR : NF4REG,
- 					   setattr->sa_acl, &attrs);
- 		if (status)
+ 	/* A failed CLONE may have remapped part of the range */
+ 	if (nocmtime || nfsd4_file_nocmtime(dst))
+-		nfsd_update_cmtime_attr(dst->nf_file, 0);
++		nfsd4_stamp_dst(dst);
+ 
+ 	nfsd_file_put(dst);
+ 	nfsd_file_put(src);
+@@ -2596,7 +2609,7 @@ static int nfsd4_do_async_copy(void *data)
+ 	/* attr_update notes FMODE_NOCMTIME set before the copy */
+ 	if (copy->cp_res.wr_bytes_written > 0 &&
+ 	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
+-		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
++		nfsd4_stamp_dst(copy->nf_dst);
+ 	nfsd4_send_cb_offload(async);
+ 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
+ 	nfs4_put_copy(async);
+@@ -2712,7 +2725,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 				       copy->nf_dst->nf_file, true);
+ 		if (copy->cp_res.wr_bytes_written > 0 &&
+ 		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
+-			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
++			nfsd4_stamp_dst(copy->nf_dst);
+ 	}
+ out:
+ 	trace_nfsd_copy_done(copy, status);
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 425fab71b3e1..851a2d1b7a4c 100644
+index 851a2d1b7a4c..6a2012df488d 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -6745,6 +6745,63 @@ nfsd_break_deleg_cb(struct file_lease *fl)
- 	return false;
+@@ -1503,7 +1503,7 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	smp_mb();
+ 
+ 	/* was it never written? */
+-	if (!dp->dl_written)
++	if (!READ_ONCE(dp->dl_written))
+ 		return;
+ 
+ 	/* did it get a setattr for the timestamps at some point? */
+@@ -2960,6 +2960,55 @@ static void nfsd4_put_leased_deleg(struct nfs4_delegation *dp)
+ 	nfsd4_put_client(clp);
  }
  
 +/**
-+ * nfsd4_recall_own_deleg_times - recall a client's own timestamp delegation
-+ * @clp: the client sending a plain SETATTR of time_access or time_modify
-+ * @inode: the file whose times the SETATTR sets
++ * nfsd4_deleg_file_modified - count a file's timestamp delegation as modified
++ * @f: file whose data NFSD changed and whose times it stamps itself
 + *
-+ * A plain time set, by the holder of a timestamp delegation (e.g. root
-+ * running touch -d), can move a time back or forward. The holder takes
-+ * the new time into its own copy only once it processes the reply, so its
-+ * times from a CB_GETATTR answered before that, or from a SETATTR of
-+ * delegated times sent before it, are older. Vetting against the
-+ * grant-time values can accept them, and they would undo the set.
++ * CLONE and COPY stamp the destination's times themselves, rather than
++ * mark its delegation written, as DELEGRETURN would replace those times.
++ * Stamping moves the inode's change attribute, but other clients' GETATTRs
++ * report ncf_initial_cinfo until the delegation counts as modified. Call
++ * this after the data change and before stamping.
 + *
-+ * The holder's own SETATTR doesn't break its lease, so recall the
-+ * delegation here, as a conflicting access would. The caller returns
-+ * NFS4ERR_DELAY, and the holder retries the set once it has returned the
-+ * delegation. Its DELEGRETURN applies its times before the set, and once
-+ * the delegation is unhashed, no holder time is applied. The caller must
-+ * first check that the set is permitted, so that a request that would
-+ * fail recalls nothing.
-+ *
-+ * Return: true if @clp holds a timestamp delegation on @inode, which is
-+ * now being recalled.
++ * Look for the delegation through the inode's leases, as
++ * nfsd4_deleg_getattr_conflict() does: that finds it whatever file and
++ * stateid the operation used, and also when it was granted during the
++ * data change. A write lease excludes every other lease, so there is at
++ * most one write delegation.
 + */
-+bool nfsd4_recall_own_deleg_times(struct nfs4_client *clp, struct inode *inode)
++void nfsd4_deleg_file_modified(struct file *f)
 +{
-+	struct file_lock_context *ctx = locks_inode_context(inode);
-+	struct nfs4_delegation *dp;
++	struct nfs4_delegation *dp = NULL;
++	struct file_lock_context *ctx;
 +	struct file_lease *fl;
-+	bool found = false;
++	struct nfs4_file *fp;
 +
-+	/* As break_lease() does, don't take flc_lock for no lease */
-+	if (!clp || !ctx || list_empty_careful(&ctx->flc_lease))
-+		return false;
++	/* As in nfsd4_deleg_file_written(): the grant can add the context */
++	smp_rmb();
++	ctx = locks_inode_context(file_inode(f));
++	if (!ctx)
++		return;
 +	spin_lock(&ctx->flc_lock);
 +	for_each_file_lock(fl, &ctx->flc_lease) {
-+		if (fl->fl_lmops != &nfsd_lease_mng_ops)
++		struct nfs4_delegation *ldp = fl->c.flc_owner;
++
++		if (fl->fl_lmops != &nfsd_lease_mng_ops ||
++		    ldp->dl_type != OPEN_DELEGATE_WRITE_ATTRS_DELEG)
 +			continue;
-+		dp = fl->c.flc_owner;
-+		if (dp->dl_stid.sc_client != clp ||
-+		    !deleg_attrs_deleg(dp->dl_type))
-+			continue;
-+		/*
-+		 * As __break_lease() does, under flc_lock. Once a recall has
-+		 * been sent, dl_time is set and the laundromat revokes the
-+		 * delegation if it isn't returned, so a retried SETATTR
-+		 * needn't send another. Until then, as when the backchannel
-+		 * was down, a retry sends it again.
-+		 */
-+		if (!READ_ONCE(dp->dl_time))
-+			nfsd_break_deleg_cb(fl);
-+		found = true;
++		if (nfsd4_get_leased_deleg(ldp))
++			dp = ldp;
 +		break;
 +	}
 +	spin_unlock(&ctx->flc_lock);
-+	return found;
++	if (!dp)
++		return;
++	fp = dp->dl_stid.sc_file;
++	spin_lock(&fp->fi_lock);
++	dp->dl_cb_fattr.ncf_file_modified = true;
++	spin_unlock(&fp->fi_lock);
++	nfsd4_put_leased_deleg(dp);
 +}
 +
- /**
-  * nfsd_breaker_owns_lease - Check if lease conflict was resolved
-  * @fl: Lock state to check
+ static void
+ free_client(struct nfs4_client *clp)
+ {
+@@ -11292,11 +11341,22 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		status = nfs_ok;
+ 		goto out_status;
+ 	}
++	/*
++	 * The holder reports a change only while it holds data the server
++	 * hasn't seen (RFC 8881, section 10.4.3). Data it has written to
++	 * the server must show in the server's own change attribute, but
++	 * under a timestamp delegation FMODE_NOCMTIME keeps that from
++	 * moving, so a timestamp delegation the holder wrote through counts
++	 * as modified too.
++	 */
+ 	if (!ncf->ncf_file_modified) {
+ 		if (ncf->ncf_initial_cinfo != cb->change)
+ 			ncf->ncf_file_modified = true;
+ 		else if (i_size_read(inode) != cb->size)
+ 			ncf->ncf_file_modified = true;
++		else if (deleg_attrs_deleg(dp->dl_type) &&
++			 READ_ONCE(dp->dl_written))
++			ncf->ncf_file_modified = true;
+ 	}
+ 	/*
+ 	 * The holder of a timestamp delegation is the authority for atime
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 37be0f9875ac..d01a645e21be 100644
+index d01a645e21be..ef6e0d9b472f 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
-@@ -387,6 +387,7 @@ static inline bool deleg_attrs_deleg(u32 dl_type)
+@@ -1028,6 +1028,7 @@ int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
+ void nfsd4_deleg_file_written(struct file *f);
++void nfsd4_deleg_file_modified(struct file *f);
+ #else
+ static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ {
+@@ -1052,6 +1053,9 @@ static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
+ static inline void nfsd4_deleg_file_written(struct file *f)
+ {
+ }
++static inline void nfsd4_deleg_file_modified(struct file *f)
++{
++}
+ #endif
  
- bool nfsd4_vet_deleg_time(struct timespec64 *cb, const struct timespec64 *orig,
- 			  const struct timespec64 *now);
-+bool nfsd4_recall_own_deleg_times(struct nfs4_client *clp, struct inode *inode);
- 
- #define cb_to_delegation(cb) \
- 	container_of(cb, struct nfs4_delegation, dl_recall)
+ /* grace period management */
 
 -- 
 2.56.1
