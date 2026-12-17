@@ -1,87 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550197;
-	b=OuIa85KpCT+QKNCjtNghfNiYCCb/NTZL4maxcPCRruJJbSxsZrHdtsvEwB2AaZl8JfyF
-	 /MW4B+iZNBQ2RpyjNveujyH4em+X8H8Z+tGSTLQRevhwdZohKG6ugVlX0BrgD4nPBrJez
-	 ejCYh0v6LY7TyX9KisdqrZvr36D8Q9sqnrz4Lj9/EeANN8eh5p4IC+JTv7lve3NK+Ycav
-	 cCqtoj+lXcerIm+wf6A7/A+IFrwqEmrA81LWB7CTM6gEf33sawXv5KFxhor0YzBGQr4Oy
-	 bMAgcOpQDg7JsDWqN7K52teI9JoOIXiSXDqsFnd52j2Re+r5gt5EBOEJNb+D7fsCzPg==
+	t=1797550309;
+	b=F6DgXKRTXc/dazDhstUScEudXRNDVLwtaSKVoWk8R8CtP556+UQVks4sNYqKu9AFRwMT
+	 sItdU+cIGcsjKeOJ5k9eR9eh1cd6W959O9J++mmTy5AeZ9X001gA80lRn2PHSSJT8JKRC
+	 l4zZkbeCbajfC/AefHOdep4YZp8exPt17nlEqiVfrj9LHommGWsSR56p4V8PygJvnpKZB
+	 SdFT4wynAImR70CHt7pXtiFUsXuq0dlXO+3JFt1QsnBkg6DLurGgsDnM+TwVfQznEsQa9
+	 UtRdYAyBHnfYMZ2TZiAhv+fVDVaj8eKjTTicWcx0ZSuvUsQzak8Axw4z56ElAXW4Enw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
-	b=1TdMW2wijoYJhnCph698bUGE2Rom2aU5iF05Z30CH6TgPgSAS3M0PuDbHTDJ7Z6ZQiLU
-	 ZRC8G5EnEl0fD3SXP6YeRrgLufBSVXpRP0xhPZZhkmtQkzajxnBFq8hrZwDVwcOizPRao
-	 fmuJxat+y3iUkxwjncCAmgWPLo1psJeBzPXej1c9/B9ZffGi9cRC0W894ekZqB3jjBAVi
-	 lrocdikVjnHEl4AvwwX0fj+EHwfiI18QtqDfLPNxOTKhlCXXGyDyFu6WRHa+FOmaC5FmP
-	 1zRc2xlqj1FgizJd6MaH46/Y71tbEK/nCSyNQ0ti/oZOrd0sxSlcNTkTNIXEY7Homug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550309;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=DdznxHOi+jXYaXOxOYaa/l7PIfV7Uq/PxDleiuY4bhE=;
+	b=t6QONPvHf9GN2p63o6pnnZ4LN9YsJXZYX6aQ3pi882qGNHqXPMIHEy7vQXtQqUj8iAHN
+	 8c/HaU4J0B59whnMhq2rkd34VgxI9ydG7d0GFXoJUpesxGhJ96ieqiIw1jZndgLaksmR6
+	 s8uEE77zjCCVMLhosmHQlLBrmAsTSpdnbLrSjEBopOprUxwl/pJl+zpR3NYVe58X3dfaD
+	 fSzFhJevZC0YPDUOECg7jTSPuosB5LwciwCTl4afQvjBV7YryzvzMd0H9AhisOzUEKflE
+	 ZNlY6e7aQyQcPeG7El5tlvIJ7s6ydjSivQCns/LUS4IyZzNZjvnt85PzZdUA3aLqKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="N5y/eM1M";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6231606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 23:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6231606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083FB606A31D;
+	Thu, 17 Dec 2026 23:31:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so3317190eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 15:29:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797550195; x=1798154995; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
-        b=SOKYudNy532RBsBU1LrmEWMIMLhILD81OayR1KlM3KThE3pg81poqEAk28J04bJ/QB
-         t80oYuBjGdjLPuJFdpL0tjO8O071S3gt5ZGb47Uw3oKT3Wd8XwyEAptf5+bi4jgPjtxL
-         LCxv0KQtsYnM7TXKeKn/PzoqpPL8Pt4ZmGtblEOaO5YkN/10PbrCLUQ++8gYLjLmd/Vx
-         dlQmDqs2ZjlJYJ/2sFvSFA228Y48orlrIAyLIBw718zr9nJnT/fiWCEG4WXF1rKjP1dp
-         jgZTSZz7BXrrvEd317HRE9ZIwgi28o5UWev19VID8rtFhd3LWveiVD91RUF1cfUoKdGN
-         cbaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550195; x=1798154995;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
-        b=BR+/yt6wmOjvJGVEU+k5wiLLDFl9k4dpo+rh0LQbustXQwLhFDtvRk9s8oDhcG89XE
-         nHlrDBX7PihJK9M6it4hF+8LjGHw2YsWl39eBSpyxnLhcrwAHfmCvV+67ylZ5Uye/dTb
-         4/3iIKi+BKaYU4lAvGk+3p9wGXcGODO4P+zDdWXijxtwzqG6MeZE/GK+3vqvxdogksh2
-         uuz9tPUK9s97tblumWTtY6FiEsdJb1qmy32cZ/veSaS/4+sE1TPQitXwU7qE+afmb7NR
-         mwJWKlaKASzL05iRO6rXEO74LaWhTW3PSHgnyGLW6cBwj2NJ+O/wgVt4XMSzm85EMtYd
-         le0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEFK321gx+r6J+lusEVuaBvDXw+Cly32udWkj3K3u0edNfEcq+H3LS1/vU+uWws4rjTaR2m+QXUJuBAOzwM2eY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMz27WpNgYMzWDR/vmlrfcX23ruCVqLuZUgIPvnjvF9J8+s+b+
-	MB4V6LWnRHXAXAAg2b7tEcUWg3/KfFolu+3ojS3eKreaW0wLkSIm53qWkiHOTrYUEFg=
-X-Gm-Gg: AZFdTZfx0s2e8Iy2rFyzpG5EWAWraCFMO570pcEWUjCBheFn0cGC85AGEK7f/84g//c
-	X/LDaAyQg3L1yNYFFKoLlIC6H6lAv9FN1AbLg5+mh+Aoud/wKqcwL8zV1xENAA3QxII7Xmu3CZD
-	QoGIcJ2wU6f9L2t+7lxuHYG4fam70RzEz7dIFPH1nozRlkHlp3KpEKbHK9L95xQEv/qu7Wm+zOP
-	AdgEgd9dXxodk3EIMtcHf0/Fzq3Rg3aGHuCnLTWjzxwXDx9KurEV76XtllNtHfaQr5Wl1suHnAJ
-	R+lBx6+CM0FqQ/dNVDkn/PiO3zK/AFITPHK53ScXn7c5Z2bRtHGBz5P25mY5OQXFC4AzDq3NzUF
-	iiMQ5rh5jEbrnvKLPX/liATKNq2VOmYPRmZcGePwzdMov7oYXdO9yHRgrUa3vRRMeeTpfdc9A/R
-	So8B9h3TuTF5P+o0FY4tW3It9GFBr/k+QlMgmdln+C7UdrdeacrgXZBkYkEMsRwW4gl4MXRgtE7
-	AVKrnsRNFe+2+/KUD0mffpgzNGdikOimNGgjzwMQlLJkuw750H7JMErLIlOue+8VnFERkFbJ5G4
-	rvp44gtn/t2F7VxqbdHPuEjTy50PlGL4o3zcek5Gh6MqofXkOXjg3WouZMxpKaeFFRAoE3sHymf
-	QxnbR8BUoMyVDIVJ2IaVuxK2iVkrfL+isZ/UcJ+AsAjMCDUba2bdZu9huJldP07KUnEgIFqg=
-X-Received: by 2002:a05:7300:7244:b0:389:acac:40f1 with SMTP id 5a478bee46e88-38a7264cc68mr4609459eec.29.1797550194582;
-        Thu, 17 Dec 2026 15:29:54 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm22517728eec.5.2026.12.17.15.29.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 15:29:53 -0800 (PST)
-Message-ID: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
-Date: Thu, 17 Dec 2026 16:29:53 -0700
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=N5y/eM1M
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMYA72387722;
+	Thu, 17 Dec 2026 15:31:44 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=DdznxHOi+
+	jXYaXOxOYaa/l7PIfV7Uq/PxDleiuY4bhE=; b=N5y/eM1MhOSf4hfd7y0idPp0z
+	rL3lDvRfEWtDAMLNsvTLxTCu6atAB3ftHNDCKnBIbmTfw+sIlcubpkP5+48dYvLO
+	ilLWFskknw5xc+PBy2viOzyzvbF97xKCHodZ3PlYfQeqNzzTGMFhM2twiNtRtMza
+	d6D6i2DqfXte0B6PtnZ6jSCo1bo1vIiBbTzJmqiGHlmFHGyZVRnww1eq2PtJgxfI
+	uYVlATVhT5O2sXUOouTwdB1OA7lUe6xoezNL0pOXg+aoxt3D0aLohZ5mM7JwMdvQ
+	D8LmRIrYi475XEUKUbqlET8Adr0JtmcCAG2ocy06SZq23VzimPjrVITZnbOpA==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jmju63fue-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 17 Dec 2026 15:31:43 -0800 (PST)
+Received: from localhost (2620:10d:c0a9:76::600c) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
+ 2026 23:31:43 +0000
+From: Todd Freed <toddfreed@meta.com>
+To: <netdev@vger.kernel.org>
+CC: David Ahern <dsahern@kernel.org>,
+        Stephen Hemminger
+	<stephen@networkplumber.org>,
+        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko
+	<jiri@resnulli.us>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Willem de Bruijn
+	<willemdebruijn.kernel@gmail.com>,
+        Jakub Kicinski <kuba@kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: [PATCH iproute2-next v3 0/3] tc: add the psp action and flower psp matches
+Date: Thu, 17 Dec 2026 15:31:32 -0800
+Message-ID: <20261217-tc-psp-v3-0-toddfreed@meta.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,238 +80,94 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-From: Jens Axboe <axboe@kernel.dk>
-To: Mateusz Guzik <mjguzik@gmail.com>, Christian Brauner <brauner@kernel.org>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- oleg@redhat.com
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
- <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner>
- <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
- <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
-Content-Language: en-US
-In-Reply-To: <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-ORIG-GUID: 9wymb1lA129_8yDUsoiQMWZW9RgyyABD
+X-Authority-Analysis: v=2.4 cv=PdxqFShd c=1 sm=1 tr=0 ts=6b2470df cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=_78whYxrdx1mplLwxq1U:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8
+ a=qSwjG2usFORbG03qJc4A:9 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX5e4ewWcF0DPF
+ b5SO9awmpY3pw0VOkN8bNdjJtQEEUSlh9sWcHQ460QZapn+70/iioQacb6tNOnDvVw/jlg1GZ5d
+ ArQBLhImC3huLA/mosKyt5p4QNzzU/I=
+X-Proofpoint-GUID: 9wymb1lA129_8yDUsoiQMWZW9RgyyABD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX16L3nKE0wkCX
+ MtiLUe+5WYrzSVKwbfw7xE4od1Sq4wJWaxJKIDLwxbI7wInLaIm3biAg/yRSQzqCPAw5xHFSznZ
+ 0SphxvF+8EUO09VoMoY3NO2OYIsrJVSzvg062L6eYpUpFC1LSojNygGSbA73GjTxBvStiUoNmYg
+ ayMB4FhsH/ylsdm/tkAOrXW9knyH/KR2eg/7yC3SmSPIeLkKlUR/V87/se5iZueGUAfJrZy0pNe
+ JIOh+7wQLkb+WxQ9Sxsgd6VVXapCC1+DAcQTM2A3iD6zqA7cj0PgNaPWGXcZU/yXJ8hSc59YgZ3
+ 7dqvH+Avs5b7eqqI+7HqjQVOXEdfAbVAkLtr6OBqKSvBKXtTS8JpBzSeT38m25BgxETe1rLTHlo
+ p8U4Hp3haFvul2OJEkFPqbBbeexGNJZmlULCfHLRIOkOgsJ1M/oxVa9vYkO7FyJmGL/jvR0Y1ta
+ Msr/lCwD5vtkor7rWXw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-On 12/17/26 8:58 AM, Jens Axboe wrote:
-> On 12/16/26 7:48 AM, Mateusz Guzik wrote:
->> On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
->>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
->>>> On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
->>>>> So yes, I do think io_uring is the right interface for this, and your
->>>>> refactoring is certainly useful for the last few io_uring optimizations.
->>>>> Not strictly needed, but they do get us further.
->>>
->>> I don't think it has to be one or the other. Multishot waitid makes a
->>> lot of sense for anything that already runs a ring.
->>>
->>> So I'm fine with having both. Both can easily sit on top of the same
->>> code and report the same thing. IOW, the claim/finish split goes in once
->>> and the system call and multishot waitid are just two ways to get at it.
->>> That's how sys_waitid() and IORING_OP_WAITID work today.
->>>
->>>> Thank you, so so so sooo much for trying my series and deciding io_uring
->>>> should be the home, I have one short question tho, what about rusage? Have
->>>> you tested/accounted for that? Since it seems you've got a better rig(s)
->>>> then me :)
->>>
->>> waitid_batch() always collects rusage for every child and there's no way
->>> to turn it off. Rusage needs to be opt-in in both.
->>>
->>> For the system call it can just follow the model where the array size is
->>> determined by userspace and we have a reasonable cap in the kernel.
->>
->> I don't know if there are real programs where this helps and I'm not
->> going to argue otherwise.
->>
->> I'm going to argue that the first order of business is removal of read
->> locking in the waitpid path and whatever further work should build on
->> top of it. Note this would also help the new machinery. Worst case,
->> whatever new code must make sure to not get in the way of removing said
->> lock acquire.
->>
->> Everyone's favourite workload of building stuff does have the following
->> characteristic: first call to waitid & co after fork finds there is
->> nothing to reap. If the call is blocking, the wakeup finds someone to
->> reap. This can happen on all CPUs in parallel leading to quite a bit of
->> contention on tasklist_lock when paired with fork and exit paths.
->>
->> The first iteration which typically does not find eligible processes
->> justifies taking tasklist_lock for reading. Even then, actual reaping
->> requires a write lock.
->>
->> While the fact that the lock is global puts a ceiling in scalability,
->> the read -> write usage pattern exacerbates the problem.
->>
->> I have not seriously looked into this in the Linux kernel and it may be
->> there is nasty stuff making it complicated.
->>
->> However, chances are decent this is solvable with a per-process (not
->> task!) sequence counter updated on every reaping, reparenting and
->> whatnot in lists the caller would look at. The fast path should be able
->> to reliably walk the list and "consider" all threads without resorting
->> to taking the tasklist_lock at all as long as the counter did not
->> change.
->>
->> This is my $0,03. I am not signing up to doing any work here.
-> 
-> Promising idea imho, I'll take a look at that.
+This adds tc support for PSP tunnel mode, from the net-next series:
 
-OK, so I did that, and ran some testing too. One interesting fallout is
-that the mutex of the percpu allocator in mm_init() is the limiting
-factor for a plain fork(). That's kind of sad, honestly. Taking a look
-at that separately, not included in the below, just worked around it
-with vfork()/exec
+  https://lore.kernel.org/netdev/20261217-psp-sockless-v5-0-toddfreed@meta.com/
 
-Find the mix of patches here:
+ - The psp action: give a packet a PSP Tx association and the outer
+   addresses of the tunnel, for a driver to offload with the redirect to
+   the PSP tunnel device as one encapsulation (encap, offload only), or
+   remove the PSP Rx state of a packet which a PSP device decrypted
+   (decap, offload only too: in software it drops the packet).
+ - Flower matches on that Rx state: psp_spi, psp_ver and psp_dev.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
+The selftests in the kernel series use them: tc-testing psp.json,
+drivers/net psp.py and drivers/net/hw psp_tunnel.py.
 
-A wait takes tasklist_lock for reading to look at its children. Each
-fork, exit and reap takes it for writing. With many CPUs, a workload
-that makes and reaps tasks spends most of its time on that one lock.
+The kernel series isn't merged yet. Patch 1 copies its uapi headers, so
+that this builds and can be tested with it; it can be replaced by the
+regular header sync once the kernel series is merged. Please apply this
+series only after the kernel series is merged into net-next.
 
-This series has two parts. The first part removes tasklist_lock from
-the wait path. The second part lets io_uring reap many children at a
-time.
+Testing: with the kernel series, tc-testing psp.json (20 tests) and
+drivers/net psp.py (67 tests) pass on netdevsim, and
+drivers/net/hw/psp_tunnel.py passes between two ConnectX-7 in switchdev
+mode, with IPv6 and IPv4 outer headers.
 
-The kernels
------------
-A is mainline at 7.4-rc7 and later, commit d74658b96e25.
+Changes in v3:
+ - psp action: tunnel mode. encap takes the outer addresses (dst_ip,
+   src_ip, tos, ttl), like tunnel_key set, and requires skip_sw; the
+   kernel series moved from PSP-in-transport to a PSP tunnel device.
+ - tc-psp(8): tunnel mode examples, and a catch-all
+   drop with psp_spi 0/0, and how to see what it drops (skip_hw).
+ - Rebased on iproute2-next.
 
-B is A, plus for-7.5/io_uring, plus patches 1-13:
+Changes in v2 (Stephen):
+ - psp action: match keywords with strcmp() instead of matches().
+ - psp action: reject "decap assoc", and a repeated "assoc".
+ - psp action: print psp_action as a string in JSON for any value, and
+   only when the kernel reports it.
+ - psp action: list "jump" in CONTROL, in the usage and the man page.
+ - psp action: check "encap" and "assoc" also with "index", and list the
+   bare "index INDEX" form, which references an existing action.
+ - flower: parse psp_ver and psp_dev as decimal.
 
-  1      Add signal->wait_lock, a spinlock for each process.
-  2-9    Take that lock where a child or a tracee changes: fork,
-         exit, release, reparent, ptrace attach and detach, and
-         exec. The lock that is taken is that of the parent and of
-         the tracer.
-  10     A wait holds ->wait_lock of its own process. It does not
-         take tasklist_lock for reading.
-  11-12  Preparation: pidfs_exit() can run with interrupts off, and
-         release_task() is split into a locked and an unlocked part.
-  13     A task that nobody waits for releases itself when it exits.
-         It did that with two write acquisitions of tasklist_lock,
-         now it is one. This applies to threads and to children of
-         a parent that ignores SIGCHLD.
+v2: https://lore.kernel.org/netdev/20261112192426.397604-1-toddfreed@meta.com
+v1: https://lore.kernel.org/netdev/20261112001512.3598626-1-toddfreed@meta.com
 
-C is B plus patches 14-21:
+Todd Freed (3):
+  uapi: add the tc psp action and flower psp keys
+  tc: add the psp action
+  tc: flower: add matches psp_spi, psp_ver and psp_dev
 
-  14-15  Helpers: free a batch of pids, and get the CPU time of a
-         thread group once for accounting and rusage.
-  16-17  Split release_task() and the wait helpers into a claim
-         step and a finish step.
-  18     Add __do_wait_batch(). It claims many children in one
-         scan and releases them with one write acquisition of
-         tasklist_lock.
-  19-20  io_uring helpers for the next patch.
-  21     io_uring multishot waitid reaps in batches.
+ include/uapi/linux/pkt_cls.h       |   6 +
+ include/uapi/linux/tc_act/tc_psp.h |  34 ++++
+ man/man8/tc-flower.8               |  29 ++++
+ man/man8/tc-psp.8                  | 166 +++++++++++++++++++
+ tc/Makefile                        |   1 +
+ tc/f_flower.c                      |  71 ++++++++
+ tc/m_psp.c                         | 252 +++++++++++++++++++++++++++++
+ 7 files changed, 559 insertions(+)
+ create mode 100644 include/uapi/linux/tc_act/tc_psp.h
+ create mode 100644 man/man8/tc-psp.8
+ create mode 100644 tc/m_psp.c
 
-Setup
------
-AMD EPYC 9754, 2 sockets with 128 cores each. The test runs in a KVM
-guest with 128 vCPUs and 32G of memory. Each vCPU is pinned to its
-own core on one socket. Guest memory is bound to that socket. The
-guest uses 3.2G at most and has no swap.
 
-Each kernel ran 8 times, in the order A B C. Each data point is a
-10 second run. The tables show the mean of the 8 runs.
+base-commit: 69369c5c2f627718637aa0af5f3bf4501860194e
+--
+2.53.1-Meta
 
-"k/sec" is thousands of operations per second. "sys" is system time
-of the full guest for one operation, in microseconds.
-
-The children share the mm of the parent. Thus the tests measure the
-cost to make, end and reap a task, and not the cost of an mm.
-
-Syscall results
----------------
-                              k/sec               sys
-                          A     B     C      A      B      C
-vfork + waitpid(pid)
-   16 procs             218   255   254    73.3   59.3   59.6
-   64 procs             190   231   230   302.7  226.0  224.6
-  128 procs             235   293   290   301.2  236.5  238.1
-
-16 children per proc, wait for any
-   16 procs             240   282   282    94.8   84.7   85.7
-   64 procs             213   258   257   293.5  242.8  243.3
-
-thread create + join
-   16 procs             372   372   373    35.4   35.1   35.2
-   64 procs             302   413   424   190.8  132.5  127.8
-  128 procs             310   427   429   202.4  142.7  141.7
-
-vfork, parent ignores SIGCHLD
-   16 procs             342   358   356    54.2   44.7   45.1
-   64 procs             269   322   322   223.5  159.7  159.8
-  128 procs             315   396   385   228.0  170.8  172.2
-
-Job server results
-------------------
-32 procs. Each proc keeps 64 short lived children in work and reaps
-them. "idle" adds 2000 children per proc that never exit. Mainline
-has no multishot waitid.
-
-                              k/sec               sys
-                          A     B     C      A      B      C
-no idle children
-  waitpid(-1)           212   251   252   229.3  201.7  200.7
-  io_uring waitid       218   259   264   225.5  197.4  185.5
-  io_uring multishot      -   241   240       -  213.6  212.0
-
-2000 idle children per proc
-  waitpid(-1)            24   104   104  1773.2  450.7  458.3
-  io_uring waitid        25   106   105  1653.5  438.1  447.5
-  io_uring multishot      -   211   226       -  240.6  224.7
-
-Summary
--------
-B against A:
-
-- A parent that waits is 17% to 24% faster.
-- Thread exit is 37% to 38% faster at 64 procs and more.
-- Children of a parent that ignores SIGCHLD are 20% to 26% faster
-  at 64 procs and more.
-- System time for one operation is 10% to 30% lower.
-- With 2000 idle children per proc, a wait for any child is 4 times
-  faster. That wait looks at all children. In A, all procs do that
-  with tasklist_lock held. In B, each proc holds its own lock.
-- 16 procs that only make threads do not change.
-
-C against B:
-
-- The syscall results are the same. The claim and finish split has
-  no cost there.
-- Multishot waitid with idle children is 7% faster.
-- The other results are less than one standard deviation apart.
-- In this job server the children exit 20 usec apart, so one wakeup
-  finds few children to reap. A load with bursts of exits shows more
-  from the batching.
-
-The standard deviation is 1% to 6% of the mean at 16 and 64 procs,
-and 10% to 16% at 128 procs.
-
-Testing
--------
-- A stress test of wait4 and waitid against fork, exit, reparent,
-  ptrace, stop and continue, process groups, exec from a thread,
-  and ignored SIGCHLD. It ran for 180 seconds on a kernel with KASAN
-  and lockdep. It passes, and dmesg is clean.
-- The pidfd, clone3 and ptrace selftests give the same results as
-  mainline.
-- The liburing waitid and waitid-mshot tests pass.
-
-All done in a 128 cpu vm, no bare metal testing done just yet.
-
-Known change in behavior: a wait holds ->wait_lock with interrupts
-off while it looks at its children. Before, it held tasklist_lock
-for reading with interrupts on.
-
--- 
-Jens Axboe
