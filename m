@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486460;
-	b=RWlddgLODSr3+WDRwnPdfFZy4tK2jE+4zVsEufpmHJWSPirrvly1ed72U1iy8GvEdqUH
-	 xvERoUDZb8ZLcp8kLY31lpKj2sFInomhJ2g+IVK1w4A5rDCiWi/IFP1N/PfEvUOKPY7a6
-	 eCLTH5xYUQQc+hF03tiweezBaLsCUFsb8jGTWZs8Z/ZNSWqsEvuyTwc7W0t9fYcSbu6XZ
-	 /xvPsgMVMh6uET4ygDxT08l/Tmnr7J9B9/10l+jC4sqsDuKtWFBKC5OSOvphd4hI2WZdv
-	 3dcBaZ+3zOh5ZoqlBWT7dOFOlLRo4bwA0NElddnx+9/H7QhxEL5m5ib7BPa+xEY/QGg==
+	t=1797486461;
+	b=t4dqkIeMyGIOsjMgZnXSWonw11HOF82Vpce1fr8tHfjheOKcJaxgDHwool3dM8gz/1T5
+	 bLS4d5s9nb0lQASFMFXXzd8ye+1BlZNNSk9/TmvWryI0DArNPMModCAAPlG0b0027dwV/
+	 nHFCQLkX/DYWrReQVxPIsaT3AE0sX8fmd8AFwlch9Ww5z9oWBwtM2m9iDCLjgitm4vQaH
+	 6n66C4ga87AdrDk6OGQTU4Eiin6eSLsINmI11MRfsKrT61tTiIPPMInKIBxixC7JLNmgg
+	 5ccwO1jgsF9EfAzPusdabN8anx4e9Lti6YUp8j0tyBb/F8hkRm3dt90d0VsCMW45Rng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=28K6Ws4afsiHSiSv7nKlz5PKVLlCgUFJ2GK4qgUXLDU=;
-	b=q5dQwrDiaKj9v+/tKi7IrB4RqCEjvYcS6xDuR01MiFL3e7cnSE7B/9ewkluk2FJx7IvD
-	 IoQGn31ALy8gNDCCIBtJncphFivt/453myUcTHcp4qlOyehBbmBVfhZEBdTmQYq3+XzY5
-	 JQ82CwyVLtV3DTQW8Y2aGiChxfm4tsgVGRvXcAb3obpy7UF6Z5L0KBOPurYTSPoBb1YAh
-	 S2Kq8qlIswrkp5+iJ0JFE5soApBDVCtd3aVtqYWqXuNCm6bTbptdGCBVVMPMULg7yzWPV
-	 LcEI4UbVGhtK4d9g1oA+7xNZqGfgbjtqXsCqu3dlRSatXRbS6xRuNQoy32xvbOhJKPg==
+	bh=gBttM/fW1SC/E1UM6WGadSQPq9rh6JBQHXUvJL80hUA=;
+	b=T+JNL2o3Ll/HU5H4ZM/uDsiTWtd9ylYsc5G6vZA/A2q41Xa7HglU0XSvbUTNyXWmr1Cu
+	 9g7Me/e5BJ0F7zvW/wknrHugHt8xGiXLXcF7RJmC5blIWLkXGWmS2oG5wk7GfC6J7Y0RL
+	 JJZgjyM0YbayY9bFB5RLFLu+MBCFc5HkNzc24lKQaRk1JKWGWgGI88PMiM0gQnL8e25fX
+	 FZu8ZVdhjekbKujgiC72j9D6Wxxm6PQuvSj1VnbWPMwh+r5i+6r1OYHN/o7BL24M7UQ/R
+	 5o49A7oDELUshBYmzScCPBTMzcO4EybGSS+HW8bJ1Gqp1t/LlOGF06Ttz32aZCeF13A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i90J4NEq;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TL0kfXHB;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F6C606A32F
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 05:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F6C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4311D606A691
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 05:47:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4311D606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i90J4NEq
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b77be1cc6dso416293c88.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 21:47:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TL0kfXHB
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so340350eec.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 21:47:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486459; x=1798091259; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797486460; x=1798091260; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=28K6Ws4afsiHSiSv7nKlz5PKVLlCgUFJ2GK4qgUXLDU=;
-        b=i90J4NEqLui6lThjSdTN3UfHXS995W+gTn2O2dt0OStEsahc0KoJ1qBz1DRm39dsup
-         7z6K9w9vl47wdyx4Gt2ZAo3Cm9A23GEtifpSWTqIJxvSX+d03BijHiE+kXW+xkM1wItb
-         pcRUD1G2XDxG+NSkTvAr9f95RNDKEFGLJdzPeKKIrPY3/NLhwIFoXbfwo5bBloOB96O2
-         o99HSXcffesjRUB0mvhrKF26UN2qCkVIPuakBYjST3iGzR4dXw0xuTK7YkSCLBJE1neJ
-         r2VKX04m4Cik/yhFtB9B4uIGvIrDLuaHzAnfrKJbKviC5rFgwP4nCHKBPk4wesAJ9RZn
-         dHPg==
+        bh=gBttM/fW1SC/E1UM6WGadSQPq9rh6JBQHXUvJL80hUA=;
+        b=TL0kfXHBl+2Vbg+EXGhVAg3Su/DPwPjm1Llda6DfTpULCRxGfpqcWYjMF6TwmYTj2q
+         IOmmP+33j1xltbj/b9kSfh+sloUrWvaRQb4WFC7wafOVWeotBphNT39bAmOL+fuZJjuf
+         qhy9j/vSaXGma+63VegWceIqK+VSpRwcqqQIoh7xt0B1nGWFa5fDyYAl8SWM4yFly4fy
+         K/adlZupS2ntNDCq2IWBsPwTzeleonIEk+AtVv58gxjAJmA6Ds6QIJb3Sz+GNQ/4ME69
+         N8KsSLQQ8go2fZ3qbMhAwv3MqbAmxenSZOPjhh1TDH1uz4Btecv5Nj4dIxQARgnN04Is
+         Esdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486459; x=1798091259;
+        d=1e100.net; s=20260707; t=1797486460; x=1798091260;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=28K6Ws4afsiHSiSv7nKlz5PKVLlCgUFJ2GK4qgUXLDU=;
-        b=rz0BccPZiZpp+CW2urJOULrA4RuIy1e8duk20oCqNJE6zqjq96kwJ5/uDvz/UXIkKK
-         q48zs5DMuJIs2HYBhtBbqcmDpFD4DF6wkclpbwvlghgVHppBpPEEzs79FWX0xc0r7TuA
-         zEygvx76OfoPks5zk9FqaxgTadJJz0iXpF0Y90h1jRfHppaWlVOHkKVCvEqTe3Y+apXW
-         OHnNYGDzlh3yAUVOwGMPjBQ61+fV/0uMnISZN593sa+BM60kXA6faxr2r0G8Aj70wqL8
-         5CTz5dUQEKqJpe7VcWn7zuCVtJsO/Z/1NgQg910AgFlrS5WsKkfHPzM/u8Gfei38PkQv
-         C8fw==
-X-Forwarded-Encrypted: i=1; AL+hErGHh0vPmOZbb2R7jx+6ARn5PhrYZgy3hgMBP7AHubkDVIyI5/087+YzfNArmgZbFc68VLHltUz1onThPVGlCJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoLCGFZl6QgMdHHpnCau0wo/VKhiT3Uh0f9cPR1DKlOCIKLhUY
-	U8a6YdTMKjnLDDCOHokBb3MEYBaXo3QeY03PZzz5XKFMmqC0W/zoze284Mt8WvJolpR3KOPG0rd
-	kaeC2H7/vJA==
-X-Received: from dldz15-n2.prod.google.com ([2002:a05:701b:418f:20b0:1b5:55a9:d18a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:6942:10b0:1b3:abd2:2eb2
- with SMTP id a92af1059eb24-1bc0a41061cmr634533c88.10.1797486458192; Wed, 16
- Dec 2026 21:47:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:46:29 -0800
+        bh=gBttM/fW1SC/E1UM6WGadSQPq9rh6JBQHXUvJL80hUA=;
+        b=AVbzI0p3YFJ6FqKZblY0ziZIbmnZWPBtCe+66L7oo22B5NiGEOqHWGj2TDvWxzwBg4
+         L/azZ7d/+7e+2lLkAIKe2wSA7aq2x5vXwEMcnFVbmk/+Vjor84Pj4gTq34XzKpEWJY0S
+         MmCEyikdeGh5bxrV3z4bgcNmT8RETYyETu9prx7kRDBimvzksjxF4jDz0jI67AWolIT3
+         NBqe3MrTBNPbcyvQ3WWNvjbTOi+3rkLE1PmawP0tumlZ2rnwmg76aC0QTYmwXMMACg+1
+         wuRqFqMoQpT3mW3UlTkOV7d2IYgaPLiNd7HDk98twX/YgmbFhvKxsqk8vN4RuyYXJGHa
+         rauQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqSRtxNZs10gymZfshO3kxvr+oO1eaJDTiYjS7Vz6Hl24AnSsHMNY2bla8NaJ/wlJ7KRK3g4B6yOnks+v9UUg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkDli6BAgl3/hUBHyIyBDLLf+uppPJpATRoWZFT+2NZYQfFU5l
+	mHBt2onStLieuBY5v/8oQDRb1ZAl1tBrsnAXTztTZHs6FlqQkSwcLC40bUCqLCmjAfy5tSwArzj
+	WDWzkDlqgFw==
+X-Received: from dyckg3.prod.google.com ([2002:a05:7301:d183:b0:386:c6ca:4211])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:188b:b0:385:5ea7:73f
+ with SMTP id 5a478bee46e88-38a725d1fffmr991223eec.7.1797486459989; Wed, 16
+ Dec 2026 21:47:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 21:46:30 -0800
 In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217054630.1711222-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217054630.1711222-15-irogers@google.com>
-Subject: [RFC PATCH v6 14/15] selftests/perf_events: Support s390 in
- unwind_user_cfi test
+Message-ID: <20261217054630.1711222-16-irogers@google.com>
+Subject: [RFC PATCH v6 15/15] MAINTAINERS: Add Minimal DWARF CFI stack
+ unwinding entry
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, rostedt@goodmis.org
@@ -101,43 +101,49 @@ Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-From: Jens Remus <jremus@linux.ibm.com>
+Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
+the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
+the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
+CFI kselftest.
 
-Enable the Minimal DWARF CFI deferred user unwinding selftest on s390.
-The s390 64-bit (s390x) ELF ABI only designates r11 as "preferred" frame
-pointer, so clobber r11 in cfi_clobber_fp().
+Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
+so architectural unwind_user headers on x86, arm64, riscv, s390, and
+future ports are routed to the user-space unwinding maintainers.
 
-The JIT frame-pointer stub sub-test is not applicable, since it relies
-on a standard frame-pointer record, which s390 does not have.
-
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/testing/selftests/perf_events/unwind_user_cfi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/tools/testing/selftests/perf_events/unwind_user_cfi.c b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-index 217bf2051fd8..79620cb985e4 100644
---- a/tools/testing/selftests/perf_events/unwind_user_cfi.c
-+++ b/tools/testing/selftests/perf_events/unwind_user_cfi.c
-@@ -511,6 +511,8 @@ static int cfi_clobber_fp(int x)
- 	register long bad_fp asm("x29") = 0x13579bdfL + x;
- #elif defined(__riscv)
- 	register long bad_fp asm("s0") = 0x13579bdfL + x;
-+#elif defined(__s390x__)
-+	register long bad_fp asm("r11") = 0x13579bdfL + x;
- #else
- 	long bad_fp = 0x13579bdfL + x;
- #endif
-@@ -563,7 +565,7 @@ int main(void)
- 	ksft_print_header();
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aa5ea0090cb6..efab106fe510 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9487,6 +9487,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
+ F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
+ F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
  
- #if !defined(__x86_64__) && !defined(__i386__) && !defined(__aarch64__) && \
--	!defined(__arm__) && !defined(__riscv)
-+	!defined(__arm__) && !defined(__riscv) && !defined(__s390x__)
- 	ksft_exit_skip("Architecture lacks Minimal DWARF CFI user unwind support\n");
- #endif
- 
++DWARF CFI STACK UNWINDING
++M:	Ian Rogers <irogers@google.com>
++L:	linux-trace-kernel@vger.kernel.org
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	include/linux/unwind_dwarf_cfi.h
++F:	kernel/unwind/dwarf_cfi*.c
++F:	kernel/unwind/user_cfi.c
++F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
++
+ DYNAMIC DEBUG
+ M:	Jason Baron <jbaron@akamai.com>
+ M:	Jim Cromie <jim.cromie@gmail.com>
+@@ -29280,6 +29290,7 @@ USERSPACE STACK UNWINDING
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ S:	Maintained
++F:	arch/*/include/asm/unwind_user*.h
+ F:	include/asm-generic/unwind_user*.h
+ F:	include/linux/unwind*.h
+ F:	kernel/unwind/
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
