@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526459;
-	b=2126FZpShXKBtmiImnvwsrEOmeHcq041a8Vp5LOMTtzX38h5r6K+H/y/05wFnSvW66Qe
-	 cuzaayptqfBdBZF5X9FArR4v7MWBpyGHdfnkf0s9PitT4ofzQMpqyc4/KWK0+OCWdYyVL
-	 osK8g1Y5wmZttctMK9hBaweJVNA11M8K0cQmeUWXhHK5Sx7+U2N9nnZbyLXMKwdGmr6Yg
-	 /6bq7ONyrucSPYi5T+1DeBA3r1HYLtBPg7ye793Lr80bLxsjNUi3V+eoqDE85KK6aCBve
-	 +IF/DVh/u9CeSe/w24EeS86ZvTYSncNNXga3Fax1xhgM0tn0ZbQrQ2F0EBQZ9qyWvHA==
+	t=1797526460;
+	b=TgzYENlH1lu8xmRIKjAxpNLn8NPav8Hco7iuPnkH7t33nc4nLJTHDdmpruzeo4OCD6Oe
+	 uroM490cA5z7TlnvGneWGf9126XfWg2ubSfIclnhPcCPTtCSz4j9u17+z4EPNtEcVWuh9
+	 ghKSIdMKaBxpLBZHqLu5kZyr3wmfjRrItbb25Lqbad5pZ5y1p0F4o5/VscjlwY/vKJpXp
+	 DF4c0IWC/+IGIcR4phZm19VDcOEIV4V/beNm4umCPX+9orjB1S99WIQJ6RiGFtRth4WZK
+	 3e4IagcpverH7NEAa5yHQQGdcGA0sj7mYNYB+t+zI+wZPlN/zF60P0LmUC9ynsAfIMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526460;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KtLgOpbls2aj0AOu3cd3CaZ5syK5XKvgSrVx9YKyzAQ=;
-	b=nCAApYRGh5CnIypI3FttBVyzvN7pBBMFFat+QdSkbXKYJ3lUa04aVB4ZLaXk6oWRRNnE
-	 QXOTdVPHzBKNECfkhe5ByAQf5CqGE0dCvGYUaXV3iOpXxGrxauc7RpP31o9CagOpATJCm
-	 9854PaFfJL4OyrjPBwl9hIeVO9GhMaPgKbUXPqbt7OmoZgmbGoEbfXAcb4lAzxoKBrzhy
-	 9LeauHf0tmoF7YQjUVcVvqTXO5lfg1sGsmSwkwuupM45hu9XJI32D41qf9VRk1QH4Zgnu
-	 hxluIYs2XUZ2tV8YZDFV1AijsWADlOiGFNZ455he29B1632FeEq0Tnh+7lLe5qRuY5Q==
+	bh=sNVZhDlmjHMAfUrQH43JswpDsJVXTIVTJiSGYGbYVV8=;
+	b=x2yENuFuYO/KnFW1wdjV0WHeTh3urzoR8WKb2DLyzfxX6VMZ9yzTQoRjS6L+jXWmYAd9
+	 7cQn9Vwjpxq3Hr6lq8eIcYQLPKqO1OYnBH/oInTX0FfpdXTBYzHfHorLcLgGCc5MeVcWM
+	 GFo9ilaH3vjT0qenyecXawlM0/sLnNMJMkmslE9U1Q7hUwn6TVmCSHIW3yHIS+a2L2e5S
+	 z7jXG9CcQgGka5hwW65q8EDF5eF4xWwIeD8U7Hi/MMpldPKp9KT2OZcsx4Fkj8S6x9cU0
+	 n4mxgtQhiD6p43p+T6J1P0smPvvouOfmfdZ7ofhtxQSkOqUBzDLhFV1So9fmFvWtb4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B008606A6AF;
-	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B008606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 517F960A2627;
+	Thu, 17 Dec 2026 16:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517F960A2627
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 77D2AC9357; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 00E05C939F; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +57,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 06/15] team: flush senders when a port changes how frames start
-Date: Fri, 18 Dec 2026 01:54:06 +0900
-Message-ID: <20261217165415.20980-7-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 14/15] net: complete an unverified virtio checksum again when the packet leaves
+Date: Fri, 18 Dec 2026 01:54:14 +0900
+Message-ID: <20261217165415.20980-15-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -74,182 +74,472 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A team device takes the type, header_ops and hard_header_len of the
-first port added to it, while it stays up.  The next patches make
-af_packet decide from them how to validate the virtio net header of a
-frame, without RTNL, and for a bond or team also from whether every
-port builds an Ethernet header: an IFF_TUN device that TUNSETLINK made
-ARPHRD_ETHER has the type and builds none.  af_packet holds the RCU
-read lock from there until the frame is queued.  A frame validated as
-Ethernet could then be sent through a port that was just added and
-carries something else, with its checksum offsets never checked against
-what that port parses.
+A checksum request that cannot be matched to a TCP or UDP header is
+completed at ingress, so that whatever looks at the packet sees the
+bytes that leave.  A program on the path that writes to the packet and
+leaves the checksum to CHECKSUM_PARTIAL, a tc pedit action without a
+csum action for one, then sends out a stale checksum where it sent a
+right one before: the inner checksum behind GUE, MPLS over UDP or any
+other header that is not followed.
 
-dev_has_eth_header() is the question af_packet asks of a device.
+Note in an skb extension where the checksum was stored, what was
+stored and what the field held before.  Where the packet leaves the
+stack, in validate_xmit_skb(), for the reader of a tap and in generic
+XDP_TX, the sum is taken again from the note and stored if it differs.
 
-netdev_flush_senders() is for the master, between making the change
-visible and letting the port transmit; bonding uses it next.  It waits
-for the senders that looked before, and drops what they left in a qdisc
-of the master or of a device stacked on it, where the same frames can
-sit: the master is not deactivated across the change.  Whatever else
-those qdiscs hold goes with them.  A frame taken out of a qdisc just
-before the reset is in the next device down when the wait ends, so
-there is one pass for each level of devices.
+The note is taken only for a request that starts behind the network
+header, which is all the stack itself writes to when it forwards.  It
+is dropped when the frame has another length at egress, when the packet
+is GSO or CHECKSUM_PARTIAL by then, and when the field no longer holds
+what was stored.  skb_scrub_packet() drops it with the other
+extensions.
 
-Write the team's fields with WRITE_ONCE() for the lockless readers, and
-flush when the type has changed, or when a port of the same type that
-builds no Ethernet header has been linked, before the port is enabled.
-A port that leaves the answer as it was does not wait.
+What a hook saw is still what leaves unless something behind the hook
+writes to the bytes the request sums.  Then the two bytes the request
+names change with the sum, as they did before the series, and for a
+request that names something else than a checksum a sender who knows
+what will be written can tell what they change to.  For that one case
+this takes back what completing at ingress gave: the hook and the wire
+see different bytes at csum_offset.
+
+SKB_EXT_CSUM_REDO is the eighth extension.  With all the others
+configured that is the last bit of skb->active_extensions.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/net/team/team_core.c | 28 ++++++++++++++++++-----
- include/linux/netdevice.h    | 14 ++++++++++++
- net/core/dev.c               | 43 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 79 insertions(+), 6 deletions(-)
+ drivers/net/Kconfig        |   3 +
+ drivers/net/tap.c          |   6 ++
+ include/linux/netdevice.h  |  22 +++++++
+ include/linux/skbuff.h     |  31 ++++++++++
+ include/linux/virtio_net.h |  40 ++++++++++++-
+ net/Kconfig                |   4 ++
+ net/core/dev.c             | 120 +++++++++++++++++++++++++++++++++++++
+ net/core/skbuff.c          |   5 ++
+ net/packet/Kconfig         |   1 +
+ 9 files changed, 229 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index 65ac25e97ae3..65bcc8461caa 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
- {
- 	struct team *team = netdev_priv(dev);
+diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+index ff79c466712d..1a7fab1e75f3 100644
+--- a/drivers/net/Kconfig
++++ b/drivers/net/Kconfig
+@@ -392,6 +392,7 @@ config TUN
+ 	tristate "Universal TUN/TAP device driver support"
+ 	depends on INET
+ 	select CRC32
++	select NET_CSUM_REDO
+ 	help
+ 	  TUN/TAP provides packet reception and transmission for user space
+ 	  programs.  It can be viewed as a simple Point-to-Point or Ethernet
+@@ -414,6 +415,7 @@ config TUN
  
-+	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
- 	if (port_dev->type == ARPHRD_ETHER)
--		dev->header_ops	= team->header_ops_cache;
-+		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
- 	else
--		dev->header_ops	= port_dev->header_ops ?
--				  &team_header_ops : NULL;
--	dev->type = port_dev->type;
--	dev->hard_header_len = port_dev->hard_header_len;
-+		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
-+					    &team_header_ops : NULL);
-+	WRITE_ONCE(dev->type, port_dev->type);
-+	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
- 	dev->needed_headroom = port_dev->needed_headroom;
- 	dev->addr_len = port_dev->addr_len;
- 	dev->mtu = port_dev->mtu;
-@@ -2349,8 +2350,17 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	char *portname = port_dev->name;
- 	int err;
+ config TAP
+ 	tristate
++	select NET_CSUM_REDO
+ 	help
+ 	  This option is selected by any driver implementing tap user space
+ 	  interface for a virtual interface to re-use core tap functionality.
+@@ -446,6 +448,7 @@ config VIRTIO_NET
+ 	select NET_FAILOVER
+ 	select DIMLIB
+ 	select PAGE_POOL
++	select NET_CSUM_REDO
+ 	help
+ 	  This is the virtual network driver for virtio.  It can be used with
+ 	  QEMU based VMMs (like KVM or Xen).  Say Y or M.
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index e37d09a17a78..b3f5a3f91838 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -271,6 +271,12 @@ rx_handler_result_t tap_handle_frame(struct sk_buff **pskb)
  
--	if (dev->type == port_dev->type)
-+	if (dev->type == port_dev->type) {
-+		/* A port of the team's type that builds no Ethernet
-+		 * header, an IFF_TUN device that TUNSETLINK made
-+		 * ARPHRD_ETHER: the type does not change, what af_packet
-+		 * takes the team for does.  The port is linked and not
-+		 * yet enabled.
-+		 */
-+		if (dev_has_eth_header(dev) && !dev_has_eth_header(port_dev))
-+			netdev_flush_senders(dev);
- 		return 0;
+ 	skb_push(skb, ETH_HLEN);
+ 
++	/* The reader is where this packet leaves the stack. */
++	if (unlikely(skb_checksum_redo(skb))) {
++		drop_reason = SKB_DROP_REASON_SKB_CSUM;
++		goto drop;
 +	}
- 	if (!list_empty(&team->port_list)) {
- 		netdev_err(dev, "Device %s is of different type\n", portname);
- 		return -EBUSY;
-@@ -2364,6 +2374,12 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	dev_uc_flush(dev);
- 	dev_mc_flush(dev);
- 	team_setup_by_port(dev, port_dev);
-+	/* af_packet decides how to validate a frame from the device type
-+	 * and keeps the RCU read lock until the frame is queued.  The
-+	 * device stays up across the change, unlike a bond, which closes
-+	 * it: leave no frame from before it for the port.
-+	 */
-+	netdev_flush_senders(dev);
- 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
- 	return 0;
- }
++
+ 	/* Apply the forward feature mask so that we perform segmentation
+ 	 * according to users wishes.  This only works if VNET_HDR is
+ 	 * enabled.
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 6c0c38d8884a..0ef84dbbd825 100644
+index 0ef84dbbd825..08aa735c7a6a 100644
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -3600,6 +3600,19 @@ static inline bool dev_has_header(const struct net_device *dev)
- 	return dev->header_ops && dev->header_ops->create;
- }
+@@ -5381,6 +5381,28 @@ void netdev_lower_state_changed(struct net_device *lower_dev,
+ void netdev_rss_key_fill(void *buffer, size_t len);
  
-+/* Does the device build a link layer header with room for an Ethernet
-+ * one?  Its type does not tell: TUNSETLINK can make an IFF_TUN device
-+ * ARPHRD_ETHER, and its frames still start with the L3 header.  For
-+ * readers without RTNL.
-+ */
-+static inline bool dev_has_eth_header(const struct net_device *dev)
-+{
-+	const struct header_ops *ops = READ_ONCE(dev->header_ops);
+ int skb_checksum_help(struct sk_buff *skb);
++#ifdef CONFIG_NET_CSUM_REDO
++int skb_checksum_help_redo(struct sk_buff *skb);
++int __skb_checksum_redo(struct sk_buff *skb);
 +
-+	return ops && ops->create &&
-+	       READ_ONCE(dev->hard_header_len) >= ETH_HLEN;
++/* Called where a packet leaves the stack for a device or a reader. */
++static inline int skb_checksum_redo(struct sk_buff *skb)
++{
++	if (likely(!skb_ext_exist(skb, SKB_EXT_CSUM_REDO)))
++		return 0;
++	return __skb_checksum_redo(skb);
++}
++#else
++static inline int skb_checksum_help_redo(struct sk_buff *skb)
++{
++	return skb_checksum_help(skb);
 +}
 +
- struct numa_drop_counters {
- 	atomic_t	drops0 ____cacheline_aligned_in_smp;
- 	atomic_t	drops1 ____cacheline_aligned_in_smp;
-@@ -5292,6 +5305,7 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
- 				  int (*fn)(struct net_device *upper_dev,
- 					    struct netdev_nested_priv *priv),
- 				  struct netdev_nested_priv *priv);
-+void netdev_flush_senders(struct net_device *dev);
- 
- bool netdev_has_upper_dev_all_rcu(struct net_device *dev,
- 				  struct net_device *upper_dev);
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c39a588d9c0a..d45658b90077 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -8585,6 +8585,49 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
- }
- EXPORT_SYMBOL_GPL(netdev_walk_all_upper_dev_rcu);
- 
-+static int __netdev_reset_qdiscs(struct net_device *dev,
-+				 struct netdev_nested_priv *priv)
++static inline int skb_checksum_redo(struct sk_buff *skb)
 +{
-+	qdisc_reset_all_tx_gt(dev, 0);
 +	return 0;
 +}
-+
++#endif
+ int skb_crc32c_csum_help(struct sk_buff *skb);
+ int skb_csum_hwoffload_help(struct sk_buff *skb,
+ 			    const netdev_features_t features);
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index cf6a8e64b403..fadacb4db407 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -5061,6 +5061,9 @@ enum skb_ext_id {
+ #endif
+ #if IS_ENABLED(CONFIG_CAN)
+ 	SKB_EXT_CAN,
++#endif
++#ifdef CONFIG_NET_CSUM_REDO
++	SKB_EXT_CSUM_REDO,
+ #endif
+ 	SKB_EXT_NUM, /* must be last */
+ };
+@@ -5082,6 +5085,24 @@ struct skb_ext {
+ 	char data[] __aligned(8);
+ };
+ 
 +/**
-+ * netdev_flush_senders - wait out the frames sent to a master before a change
-+ * @dev: master device
++ *	struct skb_csum_redo - a checksum completed at ingress, to redo at egress
++ *	@len: length of the frame when the checksum was completed
++ *	@start: where the sum starts, from the start of the frame
++ *	@offset: where the checksum is stored, from @start
++ *	@seed: what the checksum field held before
++ *	@check: the checksum that was stored
 + *
-+ * For a master that stays up while its lower devices change what a sender
-+ * takes it for; af_packet reads from them whether its frames start with an
-+ * Ethernet header.  A sender decides and transmits in one RCU read side
-+ * section, to @dev or to a device stacked on it.  On return the senders
-+ * that decided before the call are done, and what they left in a qdisc of
-+ * @dev or of a device above it is dropped.  The caller keeps the change
-+ * from taking effect on transmits until then.
++ *	See skb_checksum_help_redo().
 + */
-+void netdev_flush_senders(struct net_device *dev)
++struct skb_csum_redo {
++	u32 len;
++	u16 start;
++	u16 offset;
++	__sum16 seed;
++	__sum16 check;
++};
++
+ struct skb_ext *__skb_ext_alloc(gfp_t flags);
+ void *__skb_ext_set(struct sk_buff *skb, enum skb_ext_id id,
+ 		    struct skb_ext *ext);
+@@ -5163,6 +5184,16 @@ static inline void skb_ext_copy(struct sk_buff *dst, const struct sk_buff *s) {}
+ static inline bool skb_has_extensions(struct sk_buff *skb) { return false; }
+ #endif /* CONFIG_SKB_EXTENSIONS */
+ 
++/* The frame no longer ends where it did: a checksum that
++ * skb_checksum_help_redo() completed is not redone.
++ */
++static inline void skb_csum_redo_forget(struct sk_buff *skb)
 +{
-+	struct netdev_nested_priv priv = {};
-+	int i;
-+
-+	ASSERT_RTNL();
-+
-+	synchronize_net();
-+	/* A frame that was dequeued just before its qdisc was reset has
-+	 * reached the next device down by the end of the wait.  One pass
-+	 * for each level of devices, @dev included, leaves it nowhere
-+	 * to be.
-+	 */
-+	for (i = dev->upper_level; i > 0; i--) {
-+		rcu_read_lock();
-+		netdev_walk_all_upper_dev_rcu(dev, __netdev_reset_qdiscs,
-+					      &priv);
-+		rcu_read_unlock();
-+		qdisc_reset_all_tx_gt(dev, 0);
-+		synchronize_net();
-+	}
++#ifdef CONFIG_NET_CSUM_REDO
++	skb_ext_del(skb, SKB_EXT_CSUM_REDO);
++#endif
 +}
-+EXPORT_SYMBOL_GPL(netdev_flush_senders);
 +
- static bool __netdev_has_upper_dev(struct net_device *dev,
- 				   struct net_device *upper_dev)
+ static inline void nf_reset_ct(struct sk_buff *skb)
  {
+ #if defined(CONFIG_NF_CONNTRACK) || defined(CONFIG_NF_CONNTRACK_MODULE)
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index 9b899f668af6..18bbff300354 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -629,16 +629,47 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
+ 	return false;
+ }
+ 
++/* Does the checksum request start behind the network header?  Then
++ * nothing on the way of a forwarded packet writes to the bytes it sums
++ * but what the administrator put there: the stack itself changes the
++ * TTL or hop limit, the ECN bits and the IPv4 header checksum, all in
++ * front of the transport header.
++ */
++static inline bool virtio_net_csum_behind_l3(struct sk_buff *skb, bool has_eth)
++{
++	unsigned int thoff;
++	int nhoff, ip_proto;
++	__be16 proto;
++
++	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
++		return false;
++	if (proto == htons(ETH_P_NSH) &&
++	    !virtio_net_nsh_l3_start(skb, &nhoff, &proto))
++		return false;
++	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
++		return false;
++
++	return skb_checksum_start_offset(skb) >= thoff;
++}
++
+ /*
+  * Handle a packet whose checksum metadata does not match the packet:
+  * GSO packets are dropped, as segmentation needs one checksum per
+  * segment; others are completed in software.
++ *
++ * @redo: the request may be a true one for a header that is not
++ * followed, and sums nothing the stack writes to: note it, so that the
++ * checksum is completed again when the packet leaves, see
++ * skb_checksum_help_redo().
+  */
+-static inline int __virtio_net_resolve_csum_partial_mismatch(struct sk_buff *skb)
++static inline int
++__virtio_net_resolve_csum_partial_mismatch(struct sk_buff *skb, bool redo)
+ {
+ 	if (skb_is_gso(skb))
+ 		return -EINVAL;
+ 
++	if (redo)
++		return skb_checksum_help_redo(skb) ?: 1;
+ 	return skb_checksum_help(skb) ?: 1;
+ }
+ 
+@@ -809,6 +840,7 @@ virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
+ 	int ret = __virtio_net_hdr_to_skb(skb, hdr, little_endian,
+ 					  hdr->gso_type);
+ 	__be16 old_protocol;
++	bool redo;
+ 
+ 	if (ret < 0)
+ 		return ret;
+@@ -832,12 +864,13 @@ virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
+ 	 * is the previous frame's.
+ 	 */
+ 	skb_unset_transport_header(skb);
++	redo = can_validate && virtio_net_csum_behind_l3(skb, has_eth);
+ 	/* virtio_net_l3_start() may have filled in skb->protocol from a
+ 	 * frame that then failed: leave the protocol as the caller had it.
+ 	 */
+ 	skb->protocol = old_protocol;
+ 
+-	return __virtio_net_resolve_csum_partial_mismatch(skb);
++	return __virtio_net_resolve_csum_partial_mismatch(skb, redo);
+ }
+ 
+ static inline int virtio_net_hdr_to_skb(struct sk_buff *skb,
+@@ -1349,7 +1382,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 		 */
+ 		skb_unset_transport_header(skb);
+ 
+-		ret = __virtio_net_resolve_csum_partial_mismatch(skb);
++		/* Not redone: the outer checksum below is summed over it. */
++		ret = __virtio_net_resolve_csum_partial_mismatch(skb, false);
+ 		if (ret > 0 && hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
+ 			int err = virtio_net_tnl_set_outer_csum(skb, outer_isv6,
+ 								outer_nh,
+diff --git a/net/Kconfig b/net/Kconfig
+index 76ab44aa439a..e63723dc3d45 100644
+--- a/net/Kconfig
++++ b/net/Kconfig
+@@ -66,6 +66,10 @@ config SKB_DECRYPTED
+ config SKB_EXTENSIONS
+ 	bool
+ 
++config NET_CSUM_REDO
++	bool
++	select SKB_EXTENSIONS
++
+ config NET_DEVMEM
+ 	def_bool y
+ 	depends on DMA_SHARED_BUFFER
+diff --git a/net/core/dev.c b/net/core/dev.c
+index cbf013c35497..8b3ef9d58b31 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3727,6 +3727,118 @@ int skb_checksum_help(struct sk_buff *skb)
+ }
+ EXPORT_SYMBOL(skb_checksum_help);
+ 
++#ifdef CONFIG_NET_CSUM_REDO
++/**
++ * skb_checksum_help_redo - complete a checksum that may have to be redone
++ * @skb: the packet, CHECKSUM_PARTIAL with csum_start and csum_offset from
++ *	a sender that is not trusted
++ *
++ * For a checksum request that could not be matched to a checksum field.
++ * The checksum is completed now, as skb_checksum_help() does, so that
++ * whatever looks at the packet from here on sees the bytes that leave.
++ * What was done is noted in an skb extension, and skb_checksum_redo()
++ * completes the checksum again where the packet leaves the stack.  That
++ * changes nothing unless the packet was written to in between by
++ * something that left the checksum alone, as a program does that relies
++ * on CHECKSUM_PARTIAL: a tc pedit action without a csum action for one.
++ *
++ * The caller has made sure that the sum starts behind the network
++ * header.  The stack writes to that header itself when it forwards.
++ *
++ * The note is lost when the extensions are (skb_scrub_packet()), and
++ * dropped when the frame has another length at egress, or a checksum
++ * field that holds something else than was stored here: it was updated
++ * by something that knows it for a checksum.
++ */
++int skb_checksum_help_redo(struct sk_buff *skb)
++{
++	struct skb_csum_redo *redo;
++	unsigned int start, off;
++	__sum16 seed;
++	int ret;
++
++	if (skb->ip_summed != CHECKSUM_PARTIAL || skb_is_gso(skb))
++		return skb_checksum_help(skb);
++
++	start = skb_checksum_start_offset(skb);
++	off = start + skb->csum_offset;
++	if (off + sizeof(__sum16) > skb_headlen(skb))
++		return skb_checksum_help(skb);
++	seed = *(__sum16 *)(skb->data + off);
++
++	ret = skb_checksum_help(skb);
++	if (ret)
++		return ret;
++
++	/* Without the note the checksum is not redone, nothing else. */
++	redo = skb_ext_add(skb, SKB_EXT_CSUM_REDO);
++	if (redo) {
++		redo->len = skb->len;
++		redo->start = start;
++		redo->offset = skb->csum_offset;
++		redo->seed = seed;
++		redo->check = *(__sum16 *)(skb->data + off);
++	}
++	return 0;
++}
++EXPORT_SYMBOL(skb_checksum_help_redo);
++
++int __skb_checksum_redo(struct sk_buff *skb)
++{
++	const struct skb_csum_redo *note;
++	struct skb_csum_redo redo, *upd;
++	unsigned int off;
++	__sum16 check;
++	__wsum csum;
++	int ret;
++
++	note = skb_ext_find(skb, SKB_EXT_CSUM_REDO);
++	if (!note)
++		return 0;
++	redo = *note;
++	off = redo.start + redo.offset;
++
++	/* Something else has taken charge of the checksum, or of the
++	 * frame.
++	 */
++	if (skb->ip_summed == CHECKSUM_PARTIAL || skb_is_gso(skb) ||
++	    skb->len != redo.len || !skb_frags_readable(skb) ||
++	    !pskb_may_pull(skb, off + sizeof(__sum16)) ||
++	    *(__sum16 *)(skb->data + off) != redo.check)
++		goto forget;
++
++	/* As in skb_checksum_help(). */
++	if (skb_has_shared_frag(skb) && __skb_linearize(skb))
++		goto forget;
++
++	/* The sum as it was taken at ingress, with the seed where the
++	 * checksum is now.
++	 */
++	csum = skb_checksum(skb, redo.start, skb->len - redo.start, 0);
++	csum = csum_block_sub(csum, csum_unfold(redo.check), redo.offset);
++	csum = csum_block_add(csum, csum_unfold(redo.seed), redo.offset);
++	check = csum_fold(csum) ?: CSUM_MANGLED_0;
++	if (check == redo.check)
++		return 0;
++
++	ret = skb_ensure_writable(skb, off + sizeof(__sum16));
++	if (ret)
++		return ret;
++	*(__sum16 *)(skb->data + off) = check;
++
++	/* A device stacked below this one may redo it once more. */
++	upd = skb_ext_add(skb, SKB_EXT_CSUM_REDO);
++	if (upd)
++		upd->check = check;
++	return 0;
++
++forget:
++	skb_ext_del(skb, SKB_EXT_CSUM_REDO);
++	return 0;
++}
++EXPORT_SYMBOL(__skb_checksum_redo);
++#endif
++
+ #ifdef CONFIG_NET_CRC32C
+ int skb_crc32c_csum_help(struct sk_buff *skb)
+ {
+@@ -4216,6 +4328,9 @@ static struct sk_buff *validate_xmit_skb(struct sk_buff *skb, struct net_device
+ 	if (unlikely(!skb))
+ 		goto out_null;
+ 
++	if (unlikely(skb_checksum_redo(skb)))
++		goto out_kfree_skb;
++
+ 	/* Only fraglist GSO, whose segments already carry valid checksums,
+ 	 * can be handed to a device as CHECKSUM_UNNECESSARY. Any other GSO
+ 	 * skb has no csum_start for the device to segment from. NONE means
+@@ -5881,6 +5996,10 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
+ 	bool free_skb = true;
+ 	int cpu, rc;
+ 
++	/* Not through validate_xmit_skb(). */
++	if (unlikely(skb_checksum_redo(skb)))
++		goto drop;
++
+ 	txq = netdev_core_pick_tx(dev, skb, NULL);
+ 	cpu = smp_processor_id();
+ 	HARD_TX_LOCK(dev, txq, cpu);
+@@ -5890,6 +6009,7 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
+ 			free_skb = false;
+ 	}
+ 	HARD_TX_UNLOCK(dev, txq);
++drop:
+ 	if (free_skb) {
+ 		trace_xdp_exception(dev, xdp_prog, XDP_TX);
+ 		dev_core_stats_tx_dropped_inc(dev);
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a1..e4cc10205944 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2856,6 +2856,8 @@ static int pskb_trim_rcsum_complete(struct sk_buff *skb, unsigned int len)
+  */
+ int pskb_trim_rcsum_slow(struct sk_buff *skb, unsigned int len)
+ {
++	skb_csum_redo_forget(skb);
++
+ 	if (skb->ip_summed == CHECKSUM_COMPLETE) {
+ 		int err;
+ 
+@@ -5300,6 +5302,9 @@ static const u8 skb_ext_type_len[] = {
+ #if IS_ENABLED(CONFIG_CAN)
+ 	[SKB_EXT_CAN] = SKB_EXT_CHUNKSIZEOF(struct can_skb_ext),
+ #endif
++#ifdef CONFIG_NET_CSUM_REDO
++	[SKB_EXT_CSUM_REDO] = SKB_EXT_CHUNKSIZEOF(struct skb_csum_redo),
++#endif
+ };
+ 
+ static __always_inline __no_profile unsigned int skb_ext_total_length(void)
+diff --git a/net/packet/Kconfig b/net/packet/Kconfig
+index 2997382d597c..89a0853f5ebd 100644
+--- a/net/packet/Kconfig
++++ b/net/packet/Kconfig
+@@ -5,6 +5,7 @@
+ 
+ config PACKET
+ 	tristate "Packet socket"
++	select NET_CSUM_REDO
+ 	help
+ 	  The Packet protocol is used by applications which communicate
+ 	  directly with network devices without an intermediate network
 -- 
 2.54.0 (Apple Git-157)
 
