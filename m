@@ -1,64 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465727;
-	b=hpnmRMruOcrKksHMqWsDcI980Y1JkOT4LS8evhv7M6oX0Hg0CrEQX+Nbtb27WBCD6BGe
-	 L7vfLN9XMR4Va6FkHaMYXN+0AyJT1+fG0HEaIM4PsA1cOP1tVPHusFwsJJcAj42s/Z1kl
-	 Kwpy7St2M3UcPWkK0pwb8Pe6e+oMn2niBm0Ht6BITtvCNgHQCrN5tHlLY0x2GHSNDbZyc
-	 I6bvi3Fj8TbUTaPcFeM4iWdrKbSunHMqbvwSj4EHeHyCjZZQQ5yqGS/EwFbKyBWpduIZ9
-	 BOdbZOP24lyHNEWOtdLynnJwkcLJcjjt+GG0q+PixZ9doArwn6LikaSR04zfHVxL5CA==
+	t=1797466094;
+	b=TlmHyyVf/ne/zp03o6bdyNtabimsU8D6IR5IoO63DI5PjMzLWArTPcboa4ZK/pGwan4I
+	 aF9ZNLIUOIwdBBZOhW9EkXF2A3Y2O/SL3gVFVl2MyWopgYj6QzNVutT+cHeSKVaEhznf7
+	 40IOdJ+GX4DD4k5Lh3Eb9PsKYmIgOBsN+glmzQlYdXKLj5/PppoqK2dfpvsWm5RUHixkQ
+	 VVJXNi8DMfuI/0cJKV9tP4BscOLN68QtA8E91BUQxUHkfp1GZisnumL8Hdi6qoZIPB085
+	 75DkbFHP99Lzxg3csF28yqsFPUHJHvJhCgbT2KJ8DKzn3fCEoGRMRhIudpZ63dNdBKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465727;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=H+Z+BlZKwq0c4ncoZARHmHVmqK7nN/uHijIfnF8Bs/U=;
-	b=qv+74M5rTDPvMVFk1evebwdKHkNJJgvJg7KfiMsgxwJH3QKoNubi3RNVBl4/0x5hVTY0
-	 bKVfL6qPtdeoy70O9Nwzn20XBwYU11dz3MXQDkV+kIWtMb/FoTY2JOpeM53KK3O2Qh85P
-	 SasbHZ3mfp9NX4x5Fg/JKQ0XNSaaUliD3B+Ogn62F8yPJhDRH22f215KS9ET/WxbNqAPP
-	 42zxs6crHa/ceSOiy9IArKHBG0L8rIgsF3ImZAvedovMsFnhW9mfgmRk6nG3B4WLV1NSr
-	 /ovtXeKoPN2MxoQrzddwPKziW+WZe6rfSCrSm1erkV5HsIDn+D7ZWZugg2p7E5Pncgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466094;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
+	b=MBin4tFgrX1GUju0omCDOdYuQcir61sHf1XIoByODfHFgD4+OZG6BcVGNzsfzFfIhJHM
+	 NU49NayJ5cuZTiIV10D+GvUBnuzfTAaqatuTrst3cAphDhC5DgXMulWHGOql/MNlgjqWD
+	 YhINaofRWQ4uRHtVG1+T9pkxAAXeII/TBNdBw0yoKne4UIJWSuivsplcqZf+Lw5VDbg+E
+	 5LQdHbuuVlfGNr4XuEQC3G6u8DR3oswY9YGGdyrh2ciPeQDxAc4dBX1s3wcqUOJXeFFoh
+	 Ki+HFTVW8FNcmP85uEZ7lTQnd6Ib9S7BavvYR8T/CB10TmBpULH9WZjL6T2oZaKK4Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0wqsSh2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ayi1sV/P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E93606A32C;
-	Thu, 17 Dec 2026 00:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CE36606A321;
+	Thu, 17 Dec 2026 00:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0wqsSh2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F071F01565;
-	Thu, 17 Dec 2026 00:02:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayi1sV/P
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E70D1F00936;
+	Thu, 17 Dec 2026 00:08:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465727;
-	bh=H+Z+BlZKwq0c4ncoZARHmHVmqK7nN/uHijIfnF8Bs/U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=T0wqsSh2qK5OZStZ6G3SekkDgdwT9Lzc3Aps12vK1abeUukRoYhi0vV07ZlCvMHNA
-	 E/lKvoTcB5oBEtnDFQ7IKKaXIuGdfvnQ4UAKGrF02U3cZsOUEqLGERLYEJBzhTdvNG
-	 hdmr2ZqA31OglS/BBINNWlpf4B2JgWS1ScIw3PlBfFomXns5LMaJf4DhIHilXT+bxo
-	 OSLQAyzglnYEg+3qH/2KXjlAeHKv3OB2dZxaF9sjLrs7q1T6xZTl+DA97UA3k21g01
-	 Zz2b7xEiEILFTiLpBaNa/7KzOk4YGBrgt37NkZHTVpOkvtB7QMcoeNwmO3MQKwV9EI
-	 3oYZk9PtTAYsw==
-Subject: Re: [PATCH net-next v5 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 00:02:05 +0000
-Message-ID: <179746572519.3147.11250434692377343016@kernel.org>
-In-Reply-To: <20261214180145.1290933-7-acassen@corp.free.fr>
-References: <20261214180145.1290933-7-acassen@corp.free.fr>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797466093;
+	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ayi1sV/P3EfwgbsKmlEVHF5gSaYDJfDnE5PwQRiX19tK4WHlAWxZ3yRWDWboRqQWH
+	 bSp8XLMGSyBy9oR816jnve55zap/somqWmsU8rrFBCISHglYUoDeXUT1JAt0Xqb+Xo
+	 hzUhLew0H8AmlOs4ldv8VIbrLZig0nO4kgVTgx+CCmssGXWlTBCK+ehTCSPX7VZENe
+	 SbVBapBEzaoTkM3fOp81qbVeJMfcMizENOxO7sUOSXp+3/psO1cqAe8BTos16Y72sn
+	 eAeOA3z1zypyRpMmHJt5I7/pSh28XHCVkjbYHF4pkhJZFj1SGffFKAIu8yXIpLYms2
+	 uTArJrdz9FRtg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 01/37] KEYS: trusted: Validate public_len before reading key attributes
+Date: Thu, 17 Dec 2026 02:07:26 +0200
+Message-ID: <20261217000802.3450604-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,75 +91,35 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Low priority / nit picks for your consideration:
+tpm2_load_cmd() reads the 32-bit objectAttributes field at pub + 4
+without checking that public_len is at least 8 bytes. Reject blobs with
+public_len < 8 before dereferencing pub + 4.
 
-- [Low] The new GTP-U TEID section in Documentation/networking/tc-queue-
-  filters.rst lists what the gtpu_teid key needs: UDP destination port…
+Cc: stable@vger.kernel.org
+Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+---
+ security/keys/trusted-keys/trusted_tpm2.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
---
-
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
-
-This commit documents GTP-U TEID partitioning. A masked gtpu_teid flower
-match steers each block of sessions to its own RX queue. The doc also
-covers the UDP port the key requires and where mlx5 offloads it. It also
-notes that mlx5 drops the traffic of an RX queue_mapping filter when the
-queue's channel goes away.
-
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-> index 6b417092276f6..d33148f8a8ff7 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-
-[ ... ]
-
-> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-> +      action skbedit queue_mapping 1 skip_sw
-> +
-> +The gtpu_teid key requires UDP destination port 2152. mlx5 devices offload
-> +it outside switchdev mode. Their firmware must enable flex parser profile 3.
-
-[Severity: Low]
-Should this paragraph also say that mlx5 does not check the GTP version
-when it matches gtpu_teid?
-
-In software, __skb_flow_dissect_gtpu() in net/core/flow_dissector.c fills
-the TEID key only for GTPv1:
-
-    if (!hdr || hdr->udp.dest != htons(GTP1U_PORT) ||
-        (hdr->gtp.flags >> 5) != GTP_V1)
-        return;
-
-For any other version the TEID key stays 0.
-
-In hardware, the FLOW_DISSECTOR_KEY_GTPU block of __parse_cls_flower() in
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c programs only gtpu_teid:
-
-    MLX5_SET(fte_match_set_misc3, misc_c_3, gtpu_teid,
-             be32_to_cpu(match.mask->teid));
-    MLX5_SET(fte_match_set_misc3, misc_v_3, gtpu_teid,
-             be32_to_cpu(match.key->teid));
-
-It does not match on the version or the flags.
-
-Take a packet on UDP/2152 whose GTP version is not 1. mlx5 would match it
-on its raw TEID bytes, while software would treat its TEID as 0. A skip_sw
-rule like the example above could then steer such packets differently from
-what flower's software semantics describe.
-
-The earlier commit 7ff9a219ecc8 ("net/mlx5e: TC, match the GTP-U TEID in
-NIC flows") already says "Unlike software, the card does not check the GTP
-version."
-
-Could a sentence about this be added here, next to the other mlx5 offload
-limits?
-
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 30188a0ec676..621f8ffba17e 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (private_len + 2 + public_len + 2 > blob_len)
+ 		return -E2BIG;
+ 
++	if (public_len < 8)
++		return -EINVAL;
++
+ 	pub = blob + 2 + private_len + 2;
+ 	/* key attributes are always at offset 4 */
+ 	attrs = get_unaligned_be32(pub + 4);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214180145.1290933-1-acassen%40corp.free.fr
+2.47.3
+
