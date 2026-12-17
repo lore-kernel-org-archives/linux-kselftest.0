@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466209;
-	b=DJtX10f0N6dlOFW9R3ewO56aRe5+WUArPj13QKWTFPlcCBdJVUk+cVeLwg89M6jkrdZm
-	 aWw3eet9EsbaKTNBQDUJQhr2qvl7nU11MOFrJITaF+UFtKbvhMktY7cjWzi4B2iu9Gc3g
-	 K2wPdTHt9U3+uw+QcIclyZaGCeF12t1q+/ZJhPV+yeflSXacIy6fgqKKb2vZic3qfiFQk
-	 dyGTyqLXNRWUthxCz4AYKNxAsPt1G/h9UM81XyPplA15/kt+CmHrWomPbFpFhLk/VotbD
-	 x8N2z2Wljd+6HIYMJ4UDR30PK9ek6Ioy9x/onnqhdnWysgFr+vboEgNmSofcgmS+Wqw==
+	t=1797466221;
+	b=Z94tTv3ZZ+90hgvOeUSJyNhpuqziaJcZiCXewAl0tZTuTSu1TZC7U/YI/KET+fDXlUyq
+	 y9FRqV4k71IgOMoMdA5WoguTJnEKaqnyF+U7OwHb2AR8wFg3FA6uZEgCs88a3xdOUxngd
+	 ORQNyDpKq1SvL02FnV7RYQwKGbwdj/pIk9Zp+Aytpw/ewsMmck71nG/R7F9WmF3035ALE
+	 /1Plzy32pUTs9asv0AEZK12Ugn5EQapMq3d5RNiMCPi5rH3KOxVLbzOJASSIxwrp8CejL
+	 eB8BHz6QeXQPbWbqFLPq+fW79pYfJInco3w6ufUsRg1V03RQ4uZ94pB3Y6sEValdYtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Sd1HfW50D8T2QOiaGmeB86jq/DiSkalKt2ZjhXasX8c=;
-	b=C/5jGxTLBVwloUkxlNEVEk2yHPJ4QXlZ51tc20uTvqM4B+wTxkAxgh5em+SbjileVMJ5
-	 bVSXp7WDolGbT1OQWGMi2E17UopA3M8eE3UVhy65WhiFqZMQNHFcCptX7Qh0DIbn8vLEO
-	 43j8vmqCTr85hxGZdYHO4g595VbFSm3T/zKb37p5Ehw6J5XyjH2eewiO8AOI4WL4EbCB4
-	 QsceqGCNNj0Hm+shF1u3Hx8sxVfM6NAMYQ2Z3b2dqI+kl6/qw0LIOKWCfeWYZkvJZoPSt
-	 wRz09BUc7u/7LVD0bnEVjxvWKaVdetGsnP7yJcaISCP0ozdeR2TMJkzu59C6lPcPArg==
+	bh=9uPE8raHQnphIw/e+aN6kEVy4nlo5fpjDybSxQhXPfQ=;
+	b=FdhrZCiFrPy0vsGtWDJciJjAWi+HNaqAS/hn4OBc07Dk0t9Gadx0Jm1tmRG/ccHVzUBz
+	 MOACcTZfczrkYU3y2ww8kdHpKZ4aP+WDPEmP5N6nDRO+J8lN0f3qCTApEPjFp0iKRFklw
+	 rvZPhRHGpCwA4Mzy+70vEYnPNmmMGpfEOWgP9Do1061X6SscSabtww+kvXNVYndRZ3ZIK
+	 +KkRYyviUgnqR47S4ZUdgvPdbQcX8vDM3hUjG/YkUxzbCQic3bQUPqcYNCAvlMmzMMdYC
+	 4ICI00nTuMqKtkyYpv8WQ7mUicSm9EvpVyIxwcuL5qCIWH3CdO/IkhT2LiCzM+akIRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4QV8W+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exF5FwBN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9125B606A320;
-	Thu, 17 Dec 2026 00:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1287660A5BE3;
+	Thu, 17 Dec 2026 00:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4QV8W+v
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E9391F01564;
-	Thu, 17 Dec 2026 00:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exF5FwBN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0159B1F01568;
+	Thu, 17 Dec 2026 00:10:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466209;
-	bh=Sd1HfW50D8T2QOiaGmeB86jq/DiSkalKt2ZjhXasX8c=;
+	s=k20260515; t=1797466220;
+	bh=9uPE8raHQnphIw/e+aN6kEVy4nlo5fpjDybSxQhXPfQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q4QV8W+vXLGT3KBxQ0qw4SxjtmvEedq3BZGBehuzpsxyK0uBKTXthuGu5vPQCV7NM
-	 +vMrQxBNJWNyFT/GCOlBUX8arCOpbR2yAc3Z4W3q6iwUElErFasElSGJYTuN0eIMax
-	 lgrBQ3ogileVlzLrVN+MTKEw5hgQcwFU6Ed/QglkAuQwCohAn374frNH2MW/1TCeO0
-	 h8ZxMavYSAE8rFpEzxMqpGYEjiGZJxpXpwxySLdTFABiV1Q6c+ECMjEInV3AdKIbBa
-	 KI2MYEtq4VLEMYOvJ13sxpScf2py9nRFr1kwPjFswM0Ss/cZ7IJc/6c+xGh39mmPWu
-	 WYQD2eNGpmOVA==
+	b=exF5FwBNUkUdz0/g3oXzNVDBzn+ygMK+bvCkJzUNBgPf6fue4SfEd8LRfbaHgJ0Zm
+	 P3igyk2YQ8Gd3pecAKLxQZ76bEkIAyBMA2F3Xwm8p2spyoFLeg+/AtxBRDCw5hhsnY
+	 Pv+kGqQUM2ZL1NxNANSNkp3KTFMGcaiiPuXTgPLczC4l/wLIWOpfvys+39fJruOggn
+	 dWwvRl3rIWw7NDOJn3MXcOCRZZidQKuVOe4dIHe3NEJsX3dW5+HtEY1zV8S9rNjn3Q
+	 OOzRlfc7nmOisRggjU2syU0T2/pOBuwfoifmuIRZFsWJyozyKNEOweTIRLkELOX7Pw
+	 pht88EFoFdC/Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
@@ -75,9 +75,9 @@ Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v4 31/37] KEYS: trusted: Size payloads for larger TPMKey policies
-Date: Thu, 17 Dec 2026 02:07:56 +0200
-Message-ID: <20261217000802.3450604-32-jarkko@kernel.org>
+Subject: [PATCH v4 34/37] docs: trusted-encrypted: Correct the TPMKey field descriptions
+Date: Thu, 17 Dec 2026 02:07:59 +0200
+Message-ID: <20261217000802.3450604-35-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
 References: <20261217000802.3450604-1-jarkko@kernel.org>
@@ -94,712 +94,138 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Eight SHA-512 PCR branches and a PolicyOR list of eight sized digests
-exceed the current limits. Allow 24 commands and TPM blobs up to 2048
-bytes. Allocate policy state only on the first command.
-
-Size the payload and quota charge to the loaded blob, retaining
-MAX_BLOB_SIZE as the minimum capacity and the limit for other backends.
-Share payload setup and cleanup between creation and update. Reuse the
-original capacity and quota on update.
-
-Size the TPMKey encoding buffer to the payload instead of a page and check
-the ASN.1 encoder results rather than estimating header sizes.
+The TPMKey field descriptions swap the public and private areas and omit
+their size fields. Describe the complete TPM2B values, the plaintext limits
+for new and loaded keys and how emptyAuth and blobauth= work.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- include/keys/trusted-type.h                   |   8 +-
- include/keys/trusted_tpm.h                    |   3 +
- security/keys/trusted-keys/trusted_caam.c     |   2 +-
- security/keys/trusted-keys/trusted_core.c     | 234 +++++++-----------
- security/keys/trusted-keys/trusted_dcp.c      |   2 +-
- security/keys/trusted-keys/trusted_tee.c      |   8 +-
- security/keys/trusted-keys/trusted_tpm1.c     |   1 +
- security/keys/trusted-keys/trusted_tpm2.c     |  70 ++----
- .../keys/trusted-keys/trusted_tpm2_policy.c   |  19 +-
- .../keys/trusted-keys/trusted_tpm2_policy.h   |   2 +-
- 10 files changed, 149 insertions(+), 200 deletions(-)
+ .../security/keys/trusted-encrypted.rst       | 69 +++++++------------
+ 1 file changed, 23 insertions(+), 46 deletions(-)
 
-diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
-index 13519b2967af..594d3ff7c377 100644
---- a/include/keys/trusted-type.h
-+++ b/include/keys/trusted-type.h
-@@ -31,11 +31,12 @@ struct trusted_key_payload {
- 	struct rcu_head rcu;
- 	unsigned int key_len;
- 	unsigned int blob_len;
-+	unsigned int blob_size;
- 	unsigned char migratable;
- 	unsigned char old_format;
--	unsigned char key[MAX_KEY_SIZE + 1];
--	unsigned char blob[MAX_BLOB_SIZE];
- 	bool has_policy;
-+	unsigned char key[MAX_KEY_SIZE + 1];
-+	unsigned char blob[] __counted_by(blob_size);
- };
+diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
+index ddff7c7c2582..26b78e6c4679 100644
+--- a/Documentation/security/keys/trusted-encrypted.rst
++++ b/Documentation/security/keys/trusted-encrypted.rst
+@@ -266,18 +266,21 @@ Or with the Intel TSS 2 stack::
+ Usage::
  
- struct trusted_key_options {
-@@ -50,6 +51,9 @@ struct trusted_key_ops {
- 	 */
- 	unsigned char migratable;
+     keyctl add trusted name "new keylen [options]" ring
+-    keyctl add trusted name "load hex_blob [pcrlock=pcrnum]" ring
++    keyctl add trusted name "load hex_blob [options]" ring
+     keyctl update key "update [options]"
+     keyctl print keyid
  
-+	/* Optional: Maximum size of a loaded blob, MAX_BLOB_SIZE if zero. */
-+	unsigned int max_blob_size;
-+
- 	/* Initialize key interface. */
- 	int (*init)(void);
+     options:
+        keyhandle=    ascii hex value of sealing key
+                        TPM 1.2: default 0x40000000 (SRK)
+-                       TPM 2.0: no default; must be passed every time
+-       keyauth=	     ascii hex auth for sealing key default 0x00...i
+-                     (40 ascii zeros)
+-       blobauth=     ascii hex auth for sealed data default 0x00...
+-                     (40 ascii zeros)
++                       TPM 2.0: required for new, update and legacy blobs;
++                                TPMKey blobs carry their own parent handle
++       keyauth=      sealing key authorization (40 hex digits, default all zeros)
++       blobauth=     sealed data authorization (TPM 1.2: 20 zero bytes by
++                     default; TPM 2.0: empty by default)
++                     A 40-byte value must be hexadecimal on both versions.
++                     TPM 2.0 also accepts a password without whitespace up
++                     to the object's name digest size (at most 64 bytes).
+        pcrinfo=	     ascii hex of PCR_INFO or PCR_INFO_LONG (no default)
+        pcrlock=	     pcr number to be extended to "lock" blob
+        migratable=   0|1 indicating permission to reseal to new PCR values,
+@@ -292,10 +295,9 @@ Usage::
+                      same policy and with the same hash algorithm as was used to
+                      seal the key.
  
-diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
-index e099cec33afb..1ceb7c454197 100644
---- a/include/keys/trusted_tpm.h
-+++ b/include/keys/trusted_tpm.h
-@@ -5,6 +5,9 @@
+-"keyctl print" returns an ascii hex copy of the sealed key, which is in standard
+-TPM_STORED_DATA format.  The key length for new keys are always in bytes.
+-Trusted Keys can be 32 - 128 bytes (256 - 1024 bits), the upper limit is to fit
+-within the 2048 bit SRK (RSA) keylength, with all necessary structure/padding.
++``keyctl print`` returns the sealed blob in hexadecimal. Specify the new
++key length in bytes (32 to 128). A TPM 2.0 key loaded from a TPMKey blob
++can contain as little as one byte.
  
- #include <keys/trusted-type.h>
+ Trusted Keys usage: TEE
+ -----------------------
+@@ -397,9 +399,8 @@ Examples of trusted and encrypted key usage
  
-+/* Allow for eight SHA-512 PolicyOR branches and their digest list. */
-+#define TPM_MAX_BLOB_SIZE	2048
-+
- extern struct trusted_key_ops trusted_key_tpm_ops;
+ Create and save a trusted key named "kmk" of length 32 bytes.
  
- struct trusted_key_tpm {
-diff --git a/security/keys/trusted-keys/trusted_caam.c b/security/keys/trusted-keys/trusted_caam.c
-index 33000d7bb1cc..071feb200822 100644
---- a/security/keys/trusted-keys/trusted_caam.c
-+++ b/security/keys/trusted-keys/trusted_caam.c
-@@ -97,7 +97,7 @@ static int trusted_caam_seal(struct trusted_key_payload *p, char *datablob)
- 	int ret;
- 	struct caam_blob_info info = {
- 		.input  = p->key,  .input_len   = p->key_len,
--		.output = p->blob, .output_len  = MAX_BLOB_SIZE,
-+		.output = p->blob, .output_len  = p->blob_size,
- 		.key_mod = KEYMOD, .key_mod_len = sizeof(KEYMOD) - 1,
- 	};
+-Note: When using a TPM 2.0 with a persistent key with handle 0x81000001,
+-append 'keyhandle=0x81000001' to statements between quotes, such as
+-"new 32 keyhandle=0x81000001".
++For a persistent TPM 2.0 parent, use ``new 32 keyhandle=0x81000001``.
++The resulting TPMKey blob includes the parent handle for ``load``.
  
-diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
-index 5603718526db..fe5af1e414d2 100644
---- a/security/keys/trusted-keys/trusted_core.c
-+++ b/security/keys/trusted-keys/trusted_core.c
-@@ -2,6 +2,7 @@
- /*
-  * Copyright (C) 2010 IBM Corporation
-  * Copyright (c) 2019-2021, Linaro Limited
-+ * Copyright (C) 2026 Opinsys Oy
-  *
-  * See Documentation/security/keys/trusted-encrypted.rst
-  */
-@@ -66,31 +67,36 @@ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
- 			*trusted_key_sources[0].ops->get_random);
- static void (*trusted_key_exit)(void);
- static unsigned char migratable __ro_after_init;
-+static unsigned int max_blob_size __ro_after_init;
+ ::
  
- enum {
--	Opt_err,
--	Opt_new, Opt_load, Opt_update,
-+	OPT_ERR,
-+	OPT_NEW,
-+	OPT_LOAD,
-+	OPT_UPDATE,
- };
+@@ -553,10 +554,7 @@ but may expand to other usages that require 32 bytes payload.
+ TPM 2.0 ASN.1 Key Format
+ ------------------------
  
- static const match_table_t key_tokens = {
--	{Opt_new, "new"},
--	{Opt_load, "load"},
--	{Opt_update, "update"},
--	{Opt_err, NULL}
-+	{ OPT_NEW, "new" },
-+	{ OPT_LOAD, "load" },
-+	{ OPT_UPDATE, "update" },
-+	{ OPT_ERR, NULL },
- };
+-The TPM 2.0 ASN.1 key format is designed to be easily recognisable,
+-even in binary form (fixing a problem we had with the TPM 1.2 ASN.1
+-format) and to be extensible for additions like importable keys and
+-policy::
++The TPM 2.0 trusted key backend stores sealed data in a TPMKey structure::
  
- /*
-- * datablob_parse - parse the keyctl data and fill in the
-- *                  payload structure
-+ * datablob_parse - parse the keyctl data and allocate the payload
-  *
-- * On success returns 0, otherwise -EINVAL.
-+ * Size the payload for a loaded blob. Return the command on success,
-+ * otherwise a negative errno.
-  */
--static int datablob_parse(char **datablob, struct trusted_key_payload *p)
-+static int datablob_parse(char **datablob, struct key *key,
-+			  const struct trusted_key_payload *old,
-+			  struct trusted_key_payload **payload)
- {
- 	substring_t args[MAX_OPT_ARGS];
--	long keylen;
--	int ret = -EINVAL;
--	int key_cmd;
-+	unsigned int key_len = 0, blob_len = 0;
-+	unsigned int blob_size;
-+	int key_cmd, ret;
- 	char *c;
+     TPMKey ::= SEQUENCE {
+         type		OBJECT IDENTIFIER
+@@ -566,30 +564,14 @@ policy::
+         privkey		OCTET STRING
+     }
  
- 	/* main command */
-@@ -98,133 +104,109 @@ static int datablob_parse(char **datablob, struct trusted_key_payload *p)
- 	if (!c)
- 		return -EINVAL;
- 	key_cmd = match_token(c, key_tokens, args);
-+	if (old && key_cmd != OPT_UPDATE)
-+		return -EINVAL;
-+
- 	switch (key_cmd) {
--	case Opt_new:
-+	case OPT_NEW:
- 		/* first argument is key size */
- 		c = strsep(datablob, " \t");
--		if (!c)
--			return -EINVAL;
--		ret = kstrtol(c, 10, &keylen);
--		if (ret < 0 || keylen < MIN_KEY_SIZE || keylen > MAX_KEY_SIZE)
-+		if (!c || kstrtouint(c, 10, &key_len) ||
-+		    key_len < MIN_KEY_SIZE || key_len > MAX_KEY_SIZE)
- 			return -EINVAL;
--		p->key_len = keylen;
--		ret = Opt_new;
- 		break;
--	case Opt_load:
-+	case OPT_LOAD:
- 		/* first argument is sealed blob */
- 		c = strsep(datablob, " \t");
- 		if (!c)
- 			return -EINVAL;
--		p->blob_len = strlen(c) / 2;
--		if (p->blob_len > MAX_BLOB_SIZE)
-+		blob_len = strlen(c) / 2;
-+		if (blob_len > max_blob_size)
- 			return -EINVAL;
--		ret = hex2bin(p->blob, c, p->blob_len);
--		if (ret < 0)
--			return -EINVAL;
--		ret = Opt_load;
- 		break;
--	case Opt_update:
--		ret = Opt_update;
-+	case OPT_UPDATE:
-+		if (!old)
-+			return -EINVAL;
- 		break;
--	case Opt_err:
-+	default:
- 		return -EINVAL;
- 	}
--	return ret;
--}
- 
--static struct trusted_key_payload *trusted_payload_alloc(struct key *key)
--{
--	struct trusted_key_payload *p = NULL;
--	int ret;
+-type is what distinguishes the key even in binary form since the OID
+-is provided by the TCG to be unique and thus forms a recognizable
+-binary pattern at offset 3 in the key.  The OIDs currently made
+-available are::
 -
--	ret = key_payload_reserve(key, sizeof(*p));
--	if (ret < 0)
--		goto err;
--	p = kzalloc_obj(*p);
-+	blob_size = old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
-+	if (!old) {
-+		ret = key_payload_reserve(key, struct_size_t(struct trusted_key_payload,
-+							     blob, blob_size));
-+		if (ret)
-+			return ret;
-+	}
-+	struct trusted_key_payload *p __free(kfree_sensitive) =
-+		kzalloc_flex(*p, blob, blob_size);
- 	if (!p)
--		goto err;
-+		return -ENOMEM;
- 
--	p->migratable = migratable;
--err:
--	return p;
-+	p->blob_size = blob_size;
-+	p->migratable = old ? old->migratable : migratable;
-+	p->key_len = old ? old->key_len : key_len;
-+	p->blob_len = blob_len;
-+	if (old)
-+		memcpy(p->key, old->key, old->key_len);
-+	else if (key_cmd == OPT_LOAD && hex2bin(p->blob, c, blob_len))
-+		return -EINVAL;
-+
-+	*payload = no_free_ptr(p);
-+	return key_cmd;
- }
- 
--/*
-- * trusted_instantiate - create a new trusted key
-- *
-- * Unseal an existing trusted blob or, for a new key, get a
-- * random key, then seal and create a trusted key-type key,
-- * adding it to the specified keyring.
-- *
-- * On success, return 0. Otherwise return errno.
-- */
--static int trusted_instantiate(struct key *key,
--			       struct key_preparsed_payload *prep)
-+static int trusted_set_payload(struct key *key, struct key_preparsed_payload *prep,
-+			       const struct trusted_key_payload *old)
- {
--	struct trusted_key_payload *payload = NULL;
-+	struct trusted_key_payload *payload __free(kfree_sensitive) = NULL;
- 	size_t datalen = prep->datalen;
--	char *datablob, *orig_datablob;
--	int ret = 0;
--	int key_cmd;
--	size_t key_len;
-+	int key_cmd, ret;
- 
- 	if (datalen == 0 || datalen > 32767 || !prep->data)
- 		return -EINVAL;
- 
--	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
--	if (!datablob)
-+	char *data __free(kfree_sensitive) = kmemdup_nul(prep->data, datalen, GFP_KERNEL);
-+	char *datablob = data;
-+
-+	if (!data)
- 		return -ENOMEM;
--	memcpy(datablob, prep->data, datalen);
--	datablob[datalen] = '\0';
-+	key_cmd = datablob_parse(&datablob, key, old, &payload);
-+	if (key_cmd < 0)
-+		return key_cmd;
- 
--	payload = trusted_payload_alloc(key);
--	if (!payload) {
--		ret = -ENOMEM;
--		goto out;
--	}
-+	dump_payload(payload);
- 
--	key_cmd = datablob_parse(&datablob, payload);
--	if (key_cmd < 0) {
--		ret = key_cmd;
--		goto out;
-+	if (key_cmd == OPT_NEW) {
-+		ret = static_call(trusted_key_get_random)(payload->key, payload->key_len);
-+		if (ret < 0)
-+			return ret;
-+		if (ret != payload->key_len) {
-+			pr_info("key_create failed (%d)\n", ret);
-+			return -EIO;
-+		}
- 	}
- 
--	dump_payload(payload);
+-    2.23.133.10.1.3 TPM Loadable key.  This is an asymmetric key (Usually
+-                    RSA2048 or Elliptic Curve) which can be imported by a
+-                    TPM2_Load() operation.
 -
--	switch (key_cmd) {
--	case Opt_load:
-+	if (key_cmd == OPT_LOAD) {
- 		ret = static_call(trusted_key_unseal)(payload, datablob);
- 		dump_payload(payload);
- 		if (ret < 0)
- 			pr_info("key_unseal failed (%d)\n", ret);
--		break;
--	case Opt_new:
--		key_len = payload->key_len;
--		ret = static_call(trusted_key_get_random)(payload->key,
--							  key_len);
--		if (ret < 0)
--			goto out;
+-    2.23.133.10.1.4 TPM Importable Key.  This is an asymmetric key (Usually
+-                    RSA2048 or Elliptic Curve) which can be imported by a
+-                    TPM2_Import() operation.
++The ``type`` OID identifies the object::
+ 
+-    2.23.133.10.1.5 TPM Sealed Data.  This is a set of data (up to 128
+-                    bytes) which is sealed by the TPM.  It usually
+-                    represents a symmetric key and must be unsealed before
+-                    use.
++    2.23.133.10.1.3    Loadable asymmetric key (TPM2_Load)
++    2.23.133.10.1.4    Importable asymmetric key (TPM2_Import)
++    2.23.133.10.1.5    Sealed data (1 to 128 bytes)
+ 
+-The trusted key code only uses the TPM Sealed Data OID.
 -
--		if (ret != key_len) {
--			pr_info("key_create failed (%d)\n", ret);
--			ret = -EIO;
--			goto out;
--		}
+-emptyAuth is true if the key has well known authorization "".  If it
+-is false or not present, the key requires an explicit authorization
+-phrase.  This is used by most user space consumers to decide whether
+-to prompt for a password.
++Trusted keys accept only sealed data. ``emptyAuth`` tells userspace whether
++it should prompt for a password. The kernel ignores this hint.
+ 
+ parent represents the parent key handle, either in the 0x81 MSO space,
+ like 0x81000001 for the RSA primary storage key.  Userspace programmes
+@@ -599,13 +581,8 @@ TCG defined template will be generated on the fly into a volatile
+ object and used as the parent.  The current kernel code only supports
+ the 0x81 MSO form.
+ 
+-pubkey is the binary representation of TPM2B_PRIVATE excluding the
+-initial TPM2B header, which can be reconstructed from the ASN.1 octet
+-string length.
 -
-+	} else {
- 		ret = static_call(trusted_key_seal)(payload, datablob);
- 		if (ret < 0)
- 			pr_info("key_seal failed (%d)\n", ret);
--		break;
--	default:
--		ret = -EINVAL;
- 	}
--out:
--	kfree_sensitive(orig_datablob);
--	if (!ret)
--		rcu_assign_keypointer(key, payload);
--	else
--		kfree_sensitive(payload);
--	return ret;
-+	if (ret)
-+		return ret;
-+	rcu_assign_keypointer(key, no_free_ptr(payload));
-+	return 0;
-+}
-+
-+static int trusted_instantiate(struct key *key, struct key_preparsed_payload *prep)
-+{
-+	return trusted_set_payload(key, prep, NULL);
- }
+-privkey is the binary representation of TPM2B_PUBLIC excluding the
+-initial TPM2B header which can be reconstructed from the ASN.1 octed
+-string length.
++``pubkey`` and ``privkey`` contain the complete marshalled ``TPM2B_PUBLIC``
++and ``TPM2B_PRIVATE``, respectively, including each two-byte size field.
  
- static void trusted_rcu_free(struct rcu_head *rcu)
-@@ -241,10 +223,7 @@ static void trusted_rcu_free(struct rcu_head *rcu)
- static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
- {
- 	struct trusted_key_payload *p;
--	struct trusted_key_payload *new_p;
--	size_t datalen = prep->datalen;
--	char *datablob, *orig_datablob;
--	int ret = 0;
-+	int ret;
- 
- 	if (key_is_negative(key))
- 		return -ENOKEY;
-@@ -253,46 +232,11 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
- 		return -EOPNOTSUPP;
- 	if (!p->migratable)
- 		return -EPERM;
--	if (datalen == 0 || datalen > 32767 || !prep->data)
--		return -EINVAL;
--
--	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
--	if (!datablob)
--		return -ENOMEM;
--
--	new_p = trusted_payload_alloc(key);
--	if (!new_p) {
--		ret = -ENOMEM;
--		goto out;
--	}
--
--	memcpy(datablob, prep->data, datalen);
--	datablob[datalen] = '\0';
--	ret = datablob_parse(&datablob, new_p);
--	if (ret != Opt_update) {
--		ret = -EINVAL;
--		kfree_sensitive(new_p);
--		goto out;
--	}
- 
--	/* copy old key values, and reseal with new pcrs */
--	new_p->migratable = p->migratable;
--	new_p->key_len = p->key_len;
--	memcpy(new_p->key, p->key, p->key_len);
- 	dump_payload(p);
--	dump_payload(new_p);
--
--	ret = static_call(trusted_key_seal)(new_p, datablob);
--	if (ret < 0) {
--		pr_info("key_seal failed (%d)\n", ret);
--		kfree_sensitive(new_p);
--		goto out;
--	}
--
--	rcu_assign_keypointer(key, new_p);
--	call_rcu(&p->rcu, trusted_rcu_free);
--out:
--	kfree_sensitive(orig_datablob);
-+	ret = trusted_set_payload(key, prep, p);
-+	if (!ret)
-+		call_rcu(&p->rcu, trusted_rcu_free);
- 	return ret;
- }
- 
-@@ -379,6 +323,8 @@ static int __init init_trusted(void)
- 		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
- 		static_call_update(trusted_key_get_random, get_random);
- 		migratable = trusted_key_sources[i].ops->migratable;
-+		max_blob_size = trusted_key_sources[i].ops->max_blob_size ?:
-+				MAX_BLOB_SIZE;
- 
- 		ret = trusted_key_sources[i].ops->init();
- 		if (!ret) {
-diff --git a/security/keys/trusted-keys/trusted_dcp.c b/security/keys/trusted-keys/trusted_dcp.c
-index c078adebe190..d4747330fb65 100644
---- a/security/keys/trusted-keys/trusted_dcp.c
-+++ b/security/keys/trusted-keys/trusted_dcp.c
-@@ -205,7 +205,7 @@ static int trusted_dcp_seal(struct trusted_key_payload *p, char *datablob)
- 	u8 *plain_blob_key;
- 
- 	blen = calc_blob_len(p->key_len);
--	if (blen > MAX_BLOB_SIZE)
-+	if (blen > p->blob_size)
- 		return -E2BIG;
- 
- 	plain_blob_key = kmalloc(AES_KEYSIZE_128, GFP_KERNEL);
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index 87ea549f7f0b..b669adab9f5c 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -79,8 +79,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
--	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
--					      sizeof(p->key) + sizeof(p->blob));
-+	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
- 		ret = PTR_ERR(reg_shm);
-@@ -97,7 +96,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	param[0].u.memref.shm_offs = 0;
- 	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
- 	param[1].u.memref.shm = reg_shm;
--	param[1].u.memref.size = sizeof(p->blob);
-+	param[1].u.memref.size = p->blob_size;
- 	param[1].u.memref.shm_offs = sizeof(p->key);
- 
- 	ret = tee_client_invoke_func(pvt_data.ctx, &inv_arg, param);
-@@ -134,8 +133,7 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
--	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
--					      sizeof(p->key) + sizeof(p->blob));
-+	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
- 		ret = PTR_ERR(reg_shm);
-diff --git a/security/keys/trusted-keys/trusted_tpm1.c b/security/keys/trusted-keys/trusted_tpm1.c
-index a8dbe2cc77fd..338b9171ea8e 100644
---- a/security/keys/trusted-keys/trusted_tpm1.c
-+++ b/security/keys/trusted-keys/trusted_tpm1.c
-@@ -987,6 +987,7 @@ static void trusted_tpm_exit(void)
- 
- struct trusted_key_ops trusted_key_tpm_ops = {
- 	.migratable = 1, /* migratable by default */
-+	.max_blob_size = TPM_MAX_BLOB_SIZE,
- 	.init = trusted_tpm_init,
- 	.seal = trusted_tpm_seal,
- 	.unseal = trusted_tpm_unseal,
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 9924184b8cd7..ee96f74ba57b 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -47,25 +47,21 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 			   const u8 *src, u32 len)
- {
- 	struct trusted_key_tpm *private = options->private;
--	const int SCRATCH_SIZE = PAGE_SIZE;
- 	u8 *scratch __free(kfree) = NULL;
- 	struct tpm2_key_context ctx;
--	u8 *work, *work1;
--	u8 *end_work;
-+	u8 *work, *end_work;
- 	int ret;
- 
- 	ret = tpm2_key_parse_blob(&ctx, src, len);
- 	if (ret)
- 		return ret == -E2BIG ? -EIO : ret;
- 
--	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
-+	scratch = kmalloc(payload->blob_size, GFP_KERNEL);
- 	if (!scratch)
- 		return -ENOMEM;
- 
--	work = scratch;
--	end_work = scratch + SCRATCH_SIZE;
--
--	work = asn1_encode_oid(work, end_work, tpm2key_oid,
-+	end_work = scratch + payload->blob_size;
-+	work = asn1_encode_oid(scratch, end_work, tpm2key_oid,
- 			       asn1_oid_len(tpm2key_oid));
- 
- 	if (private->blobauth_len == 0) {
-@@ -78,31 +74,18 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
- 	}
- 
--	/*
--	 * Assume both octet strings will encode to a 2 byte definite length
--	 *
--	 * Note: For a well behaved TPM, this warning should never
--	 * trigger, so if it does there's something nefarious going on
--	 */
--	if (WARN(work - scratch + ctx.pub_len + ctx.priv_len + 14 > SCRATCH_SIZE,
--		 "BUG: scratch buffer is too small")) {
--		return -EINVAL;
--	}
--
- 	work = asn1_encode_integer(work, end_work, private->keyhandle);
- 	work = asn1_encode_octet_string(work, end_work, ctx.pub, ctx.pub_len);
- 	work = asn1_encode_octet_string(work, end_work, ctx.priv, ctx.priv_len);
-+	if (IS_ERR(work))
-+		return PTR_ERR(work);
- 
--	work1 = payload->blob;
--	work1 = asn1_encode_sequence(work1, work1 + sizeof(payload->blob),
--				     scratch, work - scratch);
--	if (IS_ERR(work1)) {
--		ret = PTR_ERR(work1);
--		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
--		return ret;
--	}
-+	work = asn1_encode_sequence(payload->blob, payload->blob + payload->blob_size,
-+				    scratch, work - scratch);
-+	if (IS_ERR(work))
-+		return PTR_ERR(work);
- 
--	return work1 - payload->blob;
-+	return work - payload->blob;
- }
- 
- static int tpm2_key_decode(struct trusted_key_payload *payload,
-@@ -142,7 +125,7 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
- 	attrs = get_unaligned_be32(ctx->pub + 3 * sizeof(u16));
- 	payload->migratable = (attrs & fixed) != fixed;
- 
--	if (ctx->policy->count) {
-+	if (ctx->policy) {
- 		if (private->policyhandle)
- 			return -EINVAL;
- 		return tpm2_policy_verify(ctx);
-@@ -419,7 +402,8 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 		goto out;
- 	}
- 
--	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) && !ctx->policy->auth_value)
-+	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) &&
-+	    (!ctx->policy || !ctx->policy->auth_value))
- 		goto out;
- 
- 	name_alg = get_unaligned_be16(ctx->pub + 2 * sizeof(u16));
-@@ -461,6 +445,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- {
- 	unsigned int min_len = payload->old_format ? MIN_KEY_SIZE : 1;
- 	const struct tpm2_policy *policy = ctx->policy;
-+	bool auth_value = policy && policy->auth_value;
- 	u32 policy_handle = private->policyhandle;
- 	struct tpm_buf *buf = tpm_chip_buf(chip);
- 	off_t offset = TPM_HEADER_SIZE;
-@@ -469,9 +454,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	u8 *data;
- 	int rc;
- 
--	if (policy->count) {
--		rc = tpm2_start_policy_session(chip, policy->auth_value,
--					       policy->hash_alg, &policy_handle);
-+	if (policy) {
-+		rc = tpm2_start_policy_session(chip, auth_value, policy->hash_alg, &policy_handle);
- 		if (rc)
- 			return rc;
- 		rc = tpm2_policy_run(chip, policy, policy_handle);
-@@ -479,7 +463,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 			goto out_session;
- 	}
- 
--	if (!policy->auth_value) {
-+	if (!auth_value) {
- 		rc = tpm2_start_auth_session(chip);
- 		if (rc)
- 			goto out_session;
-@@ -490,19 +474,19 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	if (rc)
- 		goto out_session;
- 
--	if (policy->auth_value || !policy_handle) {
-+	if (auth_value || !policy_handle) {
- 		u8 attrs = IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? TPM2_SA_ENCRYPT : 0;
- 
- 		tpm_buf_append_hmac_session(chip, attrs, private->blobauth,
- 					    private->blobauth_len);
- 	} else {
- 		/* Only external policy sessions can use PolicyPassword. */
--		unsigned int len = policy->count ? 0 : private->blobauth_len;
-+		unsigned int len = policy ? 0 : private->blobauth_len;
- 
- 		tpm_buf_append_u32(buf, 9 + len);
- 		tpm_buf_append_u32(buf, policy_handle);
- 		tpm_buf_append_u16(buf, 0);
--		tpm_buf_append_u8(buf, policy->count ? TPM2_SA_CONTINUE_SESSION : 0);
-+		tpm_buf_append_u8(buf, policy ? TPM2_SA_CONTINUE_SESSION : 0);
- 		tpm_buf_append_u16(buf, len);
- 		tpm_buf_append(buf, private->blobauth, len);
- 
-@@ -534,16 +518,18 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	}
- 	memcpy(payload->key, data, data_len);
- 	payload->key_len = data_len;
--	payload->has_policy = policy->count != 0;
-+	payload->has_policy = !!policy;
- 
- out_session:
--	if (policy->auth_value)
-+	if (auth_value)
- 		tpm2_end_auth_session(chip);
--	else if (policy->count)
-+	else if (policy)
- 		tpm2_flush_context(chip, policy_handle);
- 	return tpm_ret_to_err(rc);
- }
- 
-+DEFINE_FREE(tpm2_key_context, struct tpm2_key_context, kfree(_T.policy))
-+
- /**
-  * tpm2_unseal_trusted() - unseal the payload of a trusted key
-  *
-@@ -557,12 +543,10 @@ int tpm2_unseal_trusted(struct tpm_chip *chip,
- 			struct trusted_key_payload *payload,
- 			struct trusted_key_options *options)
- {
-+	struct tpm2_key_context ctx __free(tpm2_key_context) = {};
- 	struct trusted_key_tpm *private = options->private;
--	struct tpm2_key_context ctx = {};
--	struct tpm2_policy policy = {};
- 	int rc;
- 
--	ctx.policy = &policy;
- 	rc = tpm2_key_decode(payload, private, &ctx);
- 	if (rc)
- 		return rc;
-diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.c b/security/keys/trusted-keys/trusted_tpm2_policy.c
-index 2e870eab0fc0..68f76466e63b 100644
---- a/security/keys/trusted-keys/trusted_tpm2_policy.c
-+++ b/security/keys/trusted-keys/trusted_tpm2_policy.c
-@@ -21,12 +21,25 @@ int tpm2_key_policy_code(void *context, size_t hdrlen, unsigned char tag,
- {
- 	struct tpm2_key_context *ctx = context;
- 	struct tpm2_policy *policy;
-+	u32 code;
-+	int ret;
-+
-+	ret = tpm2_key_der_u32(value, vlen, &code);
-+	if (ret)
-+		return ret;
- 
- 	policy = ctx->policy;
--	if (policy->count >= ARRAY_SIZE(policy->cmds))
-+	if (!policy) {
-+		policy = kzalloc_obj(*policy);
-+		if (!policy)
-+			return -ENOMEM;
-+		ctx->policy = policy;
-+	} else if (policy->count >= ARRAY_SIZE(policy->cmds)) {
- 		return -E2BIG;
-+	}
- 
--	return tpm2_key_der_u32(value, vlen, &policy->cmds[policy->count].code);
-+	policy->cmds[policy->count].code = code;
-+	return 0;
- }
- 
- int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
-@@ -38,7 +51,7 @@ int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
- 
- 	policy = ctx->policy;
- 	/* The preceding commandCode action caps the number of entries. */
--	if (vlen > MAX_BLOB_SIZE)
-+	if (vlen > TPM_MAX_BLOB_SIZE)
- 		return -E2BIG;
- 	cmd = &policy->cmds[policy->count];
- 	cmd->params = value;
-diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.h b/security/keys/trusted-keys/trusted_tpm2_policy.h
-index b5a4939cb568..0ec034fbd398 100644
---- a/security/keys/trusted-keys/trusted_tpm2_policy.h
-+++ b/security/keys/trusted-keys/trusted_tpm2_policy.h
-@@ -7,7 +7,7 @@
- #include <linux/errno.h>
- #include <linux/tpm.h>
- 
--#define TPM2_MAX_POLICY_COMMANDS	8
-+#define TPM2_MAX_POLICY_COMMANDS	24
- 
- struct tpm2_policy_cmd {
- 	u32 code;
+ DCP Blob Format
+ ---------------
 -- 
 2.47.3
 
