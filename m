@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499758;
-	b=qobvmEH1ZhC7CIDRtK567/AjVos33Vsmh4/KHMneSRocjw2l6r+OALusE2TaPj9FpZBD
-	 hE3P9NV9elohjdKUrQodFEaAfucXKgcf1gZSSTZve3KBQShPXtJVj3MTQGfdd7zxe4dOb
-	 R1ONp5LlpxJPZjdIVYlAOBXWHWxoP6lgLh0+ZpMTHeyozeuxKvbPzTCjP/2ah9rBTpAk8
-	 5MNSiCY7H0s8fXLY8K8jsdxjfPz5w30v//KJdCiCtHbebg4jsUvC2n3pMX1upIO5Gct47
-	 Ggg6uXw8siI2l1NUHPVjroZUXHeuKajQ1kKVLSCNkXD0tqVUKteZ1j/b6E1cJxFWKlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499758;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=T9KCcBi98mAR8mshnY/prGywpoLP56Ep/gdqaa+MFCs=;
-	b=cYj77/G9gTPfwkH8HmbkSsWr2gjoAYmoqYqKK3LlZHnIpVvM0ROtvZQbd2Wms68ON8Ml
-	 DH2qKYS4LXsdja+LpC01Ch/E99gIyNUBVHFnxhWdoyYyOcZffoBcoFBP8OOM0aOzqzqEP
-	 ckOm+VumTjt/bHvyNycJ0yodb0rOS8snBNWtjrlFotbNhnj/rUNRWacLNc6kSukg8SkDV
-	 PH8VsSMm2artSRQ439L6+5AfFGYpW9N4GvKu6XMrzy1RSnB8tlZ/fKK5Po/HRtWHagPeL
-	 FlfC+WlRszBwHxBBHAGkGT4Bz4OVtA2M3odneZ/0oPPWk7QuysGvmzNqi2O6dkmBRRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX6cD5ky;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797500070;
+	b=mQI+XeWWLUdgoVt6ABguz4qqHb/JWay7Eqa9Ia85j93G+XWGi9K9WXOzFKuJKR8G4utP
+	 xM35KBaP+/14NFVpwyZip+VshWRNx1W4r8nbBLr9454WIr+z2PCzdEoqvpydSfe2OQtao
+	 EOAX7VdlKFn1cY2wV7BwY8nyUDb/hSgeb+rg28rhxQQw4mNoq86n6Ll43DDm4uXLXCA1k
+	 lZBLXh1RYETszSROPDCyq90dK8DttDpW0snOJobT/4DjM1EfLHR+Kqtl1rpDbqk+HckXr
+	 NOxp36Eyk3kJZyHM9xR9yFi6dT2rYPbHCH0oZLWC/fhW7jbFgQYfroDW+m1y5JIrEmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+	b=44QI4MTH5tlfs/SvnDl6b48lIRk22MpJwNZA4oSJ1SdD6MOCcSaYKNNJDrzyfifitu/8
+	 Z4F1apek1/TmOZKQiS0D0Jhcj4PU+k40u7I9q0mjVFHoRJpylk0wtKybXJQObxr2dAFp3
+	 SGsPHAOQeGTeoYMXLJmWVrmWvXBdUGWPywW6lObyTDkMRvdth21qgMncQWoK0/u24gXqc
+	 xpbHm1ip9jQwqa+o6kZ9zp6CMTBtPW3nA9cTbFky8mwzhGl2nEY7t/8lstS/ZlLaOG6aK
+	 6Vqoapafb+Z3GZj3DbbFa5NpxR/3TKgHu36tYBRsxHItwX9oGHl9P9J24lq6hJZ/fMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzph7riD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E7E60A3801;
-	Thu, 17 Dec 2026 09:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E6E606A689
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08E6E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX6cD5ky
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAFF51F01574;
-	Thu, 17 Dec 2026 09:29:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499757;
-	bh=T9KCcBi98mAR8mshnY/prGywpoLP56Ep/gdqaa+MFCs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hX6cD5kyHM9886U3F1fXgneGkKY+SfV9KCbMwnkBZddz+t44PTF5WPf73YRh9+J3j
-	 5h5HQzG4Kc+gNQgAT2/zSCSjVWOQex7TLMRwlsMKz7U1V9WYH37PJXlrGuDdYXbR5s
-	 0crGpxYhK68f6cA+hhHGVUY89o9u1+xUz+m5oG3UxoXjC0QDxbdAYFUbyFSdAMxfhR
-	 VfCq6MpmaOnzsQrQI1RUllTVCX8CwVYKz5IiN2maf5f6iLZ7CFW9c8PLkC+yvH96Je
-	 6C+Zf3Xvsz+A4mI6zkWyS5CjxZYdc+KfH0S4C6Zl49PCSxSYk42AGjERVENDMnSqKz
-	 4W24NvK6/CrPQ==
-Subject: Re: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link
- partner sees the link when probed
-From: netdev-bot+sashiko@kernel.org
-To: maxime.chevallier@bootlin.com
-Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- willemb@google.com, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, skhan@linuxfoundation.org, bobbyeshleman@meta.com,
- sdf@fomichev.me, leitao@debian.org, matttbe@kernel.org,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 09:29:16 +0000
-Message-ID: <179749975632.3147.10076586996979080371@kernel.org>
-In-Reply-To: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
-References: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzph7riD
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so562343a12.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:34:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797500068; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QNMXg+bcNagafTpKDx9TaJIm8Iir86/eHJe5+VKFHoJzDGHeSL79bQlP12jIE6OzCl
+         KS+2A4auODHtaqe80bUY0YOW+H4yau/FLLAA9GObWCsj85z2fkSiYvM9Bt6R8FkBxAAu
+         DpntZGiPC8YLQs/zsV3ZeAzDgg/OkPQe3cyE7SDXHZfghjG1YbKDibRyzkgutKloopoA
+         gVKmHP+QXwIZ9hr+UXfEtsIg3uhEWjCmuwBbCU8C+m4fpafemgLZV6/gHEsDR/A/xv7Q
+         /tejnDm6rBsj9DyO3QKD1mDRWAMHAwC7cful/CwxvAEzSPBwpo2YZ0LoJPeThxS0tfC7
+         hZUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        fh=Em3UE+wx8nG409sFk7nGpgUm6Iixt/ChhBRoKsVk8wo=;
+        b=JmWmhYaHzVHgzzac2BHWNNS7dJp+isbKW5VX7wv8ZqpWB12EP4i3O6kypycQuGNrlu
+         n4mNrZRJueNkf0nUm30di5PyohpddciG8JKiu6n/ymuFPRc+Cb5nrFHGaSRq7x+DthVC
+         x4nDCvIRTtSBZY0gdcgu9wfc6tB/ty8YylRR/5WIcIu3hztfYtXvK3CIqNDk432v3N0k
+         Kx6hS8tvVVRM2UqaBDNPGS0jCkbPMG0+drXT+MFQQkhUBC8MXkzBswhnOpAiwcAjZRXO
+         wbbYt7zqW1bbMD9SjQj5Wyj0hZcaJw+NTS3ObSvchZp3ZkOoKOo3fvSRJliMz2iWV0DD
+         m0RA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797500068; x=1798104868; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        b=kzph7riDrQhvdajJawSmWCI8e2+H96SvFu7c4a+xCpiD8hDZJKPjZPnofKprC8nWk9
+         DdRRkv3/A8bt/Vf/FrR+A+oF7Ht8sCiSflk2u4UoeHXesmNlEFi9fJod77LyPCD9qT7D
+         AdO9yWu/97OelwKIA6TpwuqfqrH8ydwZBNZIAZrxYxeddpd2BUWtNdgjryh8RYYecHBL
+         Nl9xsLGoPqp5GDAH5cdZ0Fj2ykaZR1VQFRx8pASzKknZEqKXRk6QyeSRhfW5saDexEPn
+         Z2tjwrIi9ttnFJ74+MRzeG578ySOBGDvn+l10gaVnM4elYriwho1NbJBAsUISkCYaWeh
+         yioQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500068; x=1798104868;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        b=tRXy0NjSo5LuMyI1rTznzGti/fwKWsJWzr+voD6HeHk1FZInv2ZEj84PgNJU0z2cxQ
+         lh4cMae2kUPkd8VsbjQa4lZcvJB65VQBtRPeMudOdI27hs9+RWVoUmErHAhEq0T1nKMC
+         pdeJZGZmYpPQEjw2AmUm5HzZyCRUbZeKffQ7dacvTz34r3GfPOtHLtxU25wF9qU0QeRz
+         QGCwRBI13fHNmhRpNqItDnm0AbMyw0cM7h/9/2czjOM3oVJQ6GHnwuQ95HIEhjGt5Qts
+         o6B8RDxlOy6mULu5GQVHHJMKH1maAZbii6XZnq/tJrvhwYsBCcNterienVhk/gRKxSL0
+         zCYw==
+X-Forwarded-Encrypted: i=1; AL+hErG3GnM5NAodOCFopU4NflAhI2DwjZVjfUNZ1HXnTd1cskZW5umXZ+jzkdvtSS+E+rapXwPKmmMrNW6dQFHJ8WE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQtKljdEoYPtTgE/niFe1ElrQTjqRovuR4BCPp54qT6Xog2zPS
+	i1YP/Tx5aQ03wVsh01I0TC4Dz3YCxoE7t79Og4WKaySxKmmxsp0WCcHkTpBFLSmD1RIZGRLTCsl
+	x7w8aTcgXZpqk4WAIhcN5JxrEtZnIJ9PAkLEC/AFe2g==
+X-Gm-Gg: AZFdTZeJ8jRcE0/VIESx2Gy+zmkPUbKJxOJhNgcD5Q7Z8h9fBokxjVrt8IcL5gtzxOF
+	uc8xGnI6CuTEy9D3R/Y8oAnwyMamrmD+vfEI8JZHHHrVl+vq2Zulcwu0xtdLQKcHmt7ahzc2+4F
+	f1eM7RLW4hGaQL4L/9gkrmdTDyUAIE80VSrvYSO49+cBkBahkvaIGBOZOMUFRN+hvhaPPAuwD2i
+	diTezLaLBs6I9tPMxfZ+5036yKqQp3L+0caRQRmCsYhTObgln5XWBkAUzl6FKrb2sDkMjOAriGr
+	P8R9nmOlKV4Si/zQ4YS0oEO6i3jUNZjFfbYFimaSYAqObGgmKlzyH05hNcW6NTqSa9LbEYzylmx
+	dkd/5W9GHgr9QRO4gI/avmueFKr4H0SD2qq6+PLlHWq1GWAfFdsE7VMi9FqprTSkk3OJFvNNG7a
+	Sz5LVb7jz/ThveffjoXO5qb044mN9IHAjrLO2X
+X-Received: by 2002:a05:6402:2551:b0:6bc:6dae:9b6f with SMTP id
+ 4fb4d7f45d1cf-6cb3633f40emr723229a12.42.1797500068031; Thu, 17 Dec 2026
+ 01:34:28 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,71 +105,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+In-Reply-To: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 17 Dec 2026 10:34:16 +0100
+X-Gm-Features: Aa3M54o_FRUHGE_Ek8C2G3BAXubhFJ_9pZMyDW809hkw0ROiOfWBfwob-Ai_0pU
+Message-ID: <CAOQ4uxjo8PWXongNAE+PZA7rD0+OHNVQeeXskA0AZTq8UZ6qKQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] ovl: keep one overlay inode per upper inode after
+ copy up
+To: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
+Cc: linux-unionfs@vger.kernel.org, miklos@szeredi.hu, shuah@kernel.org, 
+	vgoyal@redhat.com, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon, Dec 14, 2026 at 1:15=E2=80=AFPM JUCK-Kurohasu <rinkairinne2.28@gmai=
+l.com> wrote:
+>
+> From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
+>
+> Hi,
+>
+> After copy up, overlayfs can end up with two overlay inodes for one upper
+> inode, when a lookup of the upper cannot decode the origin of the copy
+> up: in a mount made from a user namespace, with a lower fs without export
+> operations, or with a lower fs with a null or duplicate uuid.  The names
+> then differ in st_ino and do not share flock() locks, POSIX locks,
+> inotify watches or the ETXTBSY check.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Hi JUCK,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks for the patches.
+Sorry I didn't have time to review them yet.
+I did actually but didn't have time to author a proper reply.
 
-- [Medium] selftests: drv-net: controllable_lp() exits on carrier-down
-  before link-up
+Basically I could take the first patch but I don't like the 2nd.
 
---
+You did not mention if you came across this in production and whether
+this is urgent to some users that you know about.
 
-> diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
-> --- a/tools/testing/selftests/drivers/net/hw/pause.py
-> +++ b/tools/testing/selftests/drivers/net/hw/pause.py
-> @@ -108,8 +109,14 @@ def controllable_lp(cfg):
->  
->      wait_for_aneg(cfg, link_drop=True)
->  
-> -    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
-> -                                  host=cfg.remote).stdout) > before
-> +    link_changed = False
-> +    end = time.monotonic() + 5
-> +    while not link_changed and time.monotonic() < end:
-> +        time.sleep(0.1)
-> +        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
-> +        link_changed = after > before
-> +
-> +    cfg.lp_controllable = link_changed
->      return cfg.lp_controllable
->  
->  def require_controllable_lp(cfg):
+This could impact my decision whether to apply only patch 1 or wait for pat=
+ch 2.
 
-[Severity: Medium]
-On the remote, carrier_changes is carrier_up_count plus
-carrier_down_count. That means the counter already moves by one as soon
-as the remote driver calls netif_carrier_off(). With this loop, after >
-before is true on that first increment, so controllable_lp() can return
-while the remote carrier is still down.
+>
+> Patch 1 rehashes the overlay inode on copy up when the key that a lookup
+> would use changes.  Patch 2 does the same when the data of a metacopy
+> file is copied up.  Patch 3 adds a selftest.
+>
+> v3:
+> - Factor the uuid check of ovl_check_origin_fh() out into
+>   ovl_layer_bad_uuid() and use it in ovl_copy_up_lookup_lower() too
+>   (Amir).  ovl_copy_up_lookup_lower() now takes a has_origin_fh
+>   argument, so that patch 2 can use it as well.
+> - Comment why the window between remove_inode_hash() and
+>   __insert_inode_hash() is harmless on copy up (Amir).
+> - New patch 2 for the metacopy data copy up case, with its own Fixes
+>   (Amir).
+> - New patch 3 with a selftest (Amir).
+>
+> v2: https://lore.kernel.org/r/20261209140952.883-1-rinkairinne2.28@gmail.=
+com
+> Report: https://lore.kernel.org/r/CALKwNC8aXi+piJnC_FKdUcF+j_N24Ujq5V=3DJ=
+nsOGmxYFUjtEYA@mail.gmail.com
+>
+> Question on patch 2: if a metacopy file has a hardlink on the overlay,
+> and the dentry of the other name is not cached, a lookup of that name
+> that runs between the removal of the metacopy xattr and the rehash can
+> still create a second inode.  That lookup no longer follows the redirect
+> to the lower, and the inode is not yet hashed by its upper inode.
+> Rehashing before the xattr is removed only moves the window the other
+> way.  Patch 2 reads the origin xattr before the data copy up, so the
+> window is only the few instructions between the removal and the rehash.
+> This comes from reading the code; I could not trigger it.  Is that
+> acceptable, or would you prefer another approach?
 
-This looks like the exact setup the patch is aimed at.
-igb_watchdog_task() polls on a 2 second cadence and can spend up to
-another 2 seconds waiting for SR_1000T_REMOTE_RX_STATUS before it calls
-netif_carrier_on(). Polled phylib PHYs only restore the link on the
-next poll tick. wait_for_aneg() only checks the local carrier, so the
-DUT can be back up while the partner is still down.
+I would prefer to try this approach:
 
-The callers then go on to talk to the remote side.
-pause_advertising_test() calls get_peer_pause_lp_advertising() shortly
-afterwards. If the link partner fields are absent because the remote
-link is down, the EOPNOTSUPP path quietly skips the peer check.
-Otherwise the test can fail spuriously on stale or empty modes. The
-require_controllable_lp() users also issue remote ethtool commands in
-the same window.
+- always set redirect xattr for metacopy copy up in the no origin case
+on data copy up:
+- remove metacopy xattr
+- rehash inode
+- remove redirect xattr
+as long as redirect xattr exist lookup will follow it to origin
+regardless of metacopy
+in the case of no origin
 
-Would it make sense to also wait for the remote link to come back? For
-example, poll carrier_up_count instead, or poll
-/sys/class/net/<remote_ifname>/carrier until it reads 1 once the
-counter has moved. Or is there a reason to only look for the down
-transition here?
+Can you try to see if that works and does not add much complication to
+ovl_lookup?
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216090829.584729-1-maxime.chevallier%40bootlin.com
+Thanks,
+Amir.
