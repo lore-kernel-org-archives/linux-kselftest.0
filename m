@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532975;
-	b=Rep6Pf55gfafDq5ox/YRoRcCejCh8+UifkjKlXqD9Yw+Grhc8Blrqw+zH6Arfjth4u7T
-	 X+/mgJFzArR96k2jsD/QLmvJod0kp6y6NTtEoAYtMBPxqiLBtdrALlV6EiYCbBAdRL1Ui
-	 B3K+2HAk2TXBFutLuHJZBnv678iERtyGgpV2BOqQE6YFZNmAbvqyvgcDbEaKnN4iVGBbD
-	 9zcXemuXvIjCxVuAippcOPha/B3cX2TWWIcRYQOL7N6+CafwUdFWOzxF5sL5ijeVU3KPn
-	 HFJZu4o+ygZWr+iyEYAqiq5UqKHUtTvxEuXYmZoXy61RN1gmE8vd1YGRr+yZcQc4nCg==
+	t=1797532976;
+	b=Hg7m5OwTIdeeOUggRLNJNFro6iarrwhHmB5ShboNtuwX++gHatTYaKs2NbldwB5KjUpW
+	 sp9AdHBijUI6xqEelZpAXeuvvp4fjnAchNRUd3PF8VimQHKtyqjMdRlkmjYc8Zce6vgjL
+	 FNUuQWd4exWHTgFCx4zfWbKHXhGRas7e3kAYeYXysJmxSMLqK3TjTG5W/49LbOQBZ7gl+
+	 sd+Zhl3iQPQY53rnIG+Hx6Bb1BBmtnzsvywr30wSxrdLYJKoJOfdZJinBuSAzxcU4tqwY
+	 cGbaYU6/2Re+gjl3YAsakV3kbJnODuluHEzzQkm1jPMUNR/ft1AxTwlpZzzFBLTaAtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532976;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CnadBjTGijY2tIQxcBwxeMSaySCvOzqBqY+zKvIQ1lU=;
-	b=rq0djJiZnVMyk8hAKF9AG2f0+1IJEjxzfXFPJw8vvyOlmrOtVRBur5kThkMrd0gvhtYq
-	 xlRR2HJ77MzofWigXKFT4tdRO4Mw5cbai+ucg6JlA1oZGhnCfEt8BnlPlIxULPwhzeOFA
-	 035W2tgTL2VxTYlon7GVvmvnybHRaxJNjNYRYXavOB7sHHtRPfugba9h3grEXy/CNGjsn
-	 wIiwfVE3Fx34VhysZd31amhh5UoXbZGsNgclXnitGGz7c42y2nt06q2twrrIIn0LdgZ/O
-	 kvDbGFWXKSTPKEfsVsm8DV3oBHeJ7vAbZUd8HxzoWerN4G9Kzx62bZ8bLAPFk28yiJA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FdXzlYUeJZa8lTmRHoskZEjwRjH2McVk1VqohDxWMyE=;
+	b=XpgEI4+VNP0V0URMy8qtY7SWzHtGoyAPcrpTcRRtSZaa8Z/Uc09q19d9FUnIYpBQqEJ3
+	 SpYgzyy/Z90lyGHoAj7BCwECOgLfHT9ym9THYlXtjg64iUiGcKTeOnqur0urRRzjoHpI5
+	 8leuv1BWvryOo5KLi/qTmSJQ9LB87pOPxnIYK/8KKTg3DhLQ/EtyZNbJ6FCQsmXBaRRxp
+	 8MmcLEAmJ/179zP6DmrsMRTkDcWnshN3zxoM+odXRmH4BZ7p/DjknJmJIbhYHwVotvSO8
+	 ZY7xOfzhnf2z1LxLTpdt0q3BzHCZ/UkEkLPHxBmiMF4TtpzgOz7EqgPUO3kAnbdnodg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=o+dMHGNG;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=YGpugO9Z;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41723606A337;
-	Thu, 17 Dec 2026 18:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41723606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B29606A69F;
+	Thu, 17 Dec 2026 18:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B29606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=o+dMHGNG
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=YGpugO9Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797532973;
-	bh=CnadBjTGijY2tIQxcBwxeMSaySCvOzqBqY+zKvIQ1lU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=o+dMHGNGjShX8sJP5AByWRVXUHmrlBncgwQ56vlTUG8fZu9iWpX05jydEeYGELgBx
-	 LC9NYr2TTW99Ys3NkphgodkzsZH4KWHSX6NxPShPiSXr/Nhj1VTHmk4jF+Psr8KBee
-	 3rS1G8s3b7FqTRm9sGFaOnXKA5SYUZlBXQTsJGQls76VMRzdp/qPH/aEXM/3IfMQ+/
-	 9RQjS/rnBw+I43Ade+zrEt0lhaDEWYTzI8ozQc/aawQXMUjW+w4dPsQiOlV1T8RUNO
-	 /FEDoAeKsqNelAVygbzsWMc3d1ZBNeAyvfgM5tdyI23wa8jH5HmftkZIx04cwL3DQg
-	 XGZk1L8t6kTaQ==
+	s=smtpout1; t=1797532974;
+	bh=FdXzlYUeJZa8lTmRHoskZEjwRjH2McVk1VqohDxWMyE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=YGpugO9ZNXqHf3vJvfqo7R/+7k8KnxwTVwAz+huTy5qOuDpIiQ+Cer44o9hmho1mu
+	 qIDV2kpSbQvulu4zyIrSkFDWvfNMm5JLG6TjcyOUzheelthWPbzdyRINIFqS6nI058
+	 M13Bw9aB44/onV2LF+nlDjcjJqKAGhKlg143knIix/XC8STnyUX2MQGsXQ5xju+1f3
+	 SIigNMwwS+3V5cliC14P/kWpfzQjy3fYv4yVQTjGsRHxYPMVgrV5RnvISHfah40/HL
+	 3515yzH1T+6TbsV/IyToB0shx79oUmAyi/8SZpSyY3p8PxRx93zszvtvWzmvWhqg65
+	 E68EKjsv+hi3Q==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05n19Wxzgky;
-	Thu, 17 Dec 2026 13:42:53 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jr05p0zPNzhGw;
+	Thu, 17 Dec 2026 13:42:54 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
 	tglx@kernel.org,
@@ -64,10 +65,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 0/8] locking/rtmutex: priority inheritance fixes and tests
-Date: Thu, 17 Dec 2026 13:42:43 -0500
-Message-ID: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+Subject: [PATCH v4 7/8] selftests/futex: Wait for the waiter to block in futex_wait and futex_waitv
+Date: Thu, 17 Dec 2026 13:42:50 -0500
+Message-ID: <20261217184253.949709-8-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,132 +82,213 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Peter, Thomas,
+The futex_wait and futex_waitv tests start a waiter thread, sleep 10ms,
+and call futex_wake() once. They expect it to wake one task.
 
-This series fixes four rt_mutex bugs and adds tests that catch them.
-It also fixes a timing assumption in two futex selftests. A deadline
-series on priority inheritance, not posted yet, has a test case that
-needs patch 4.
+But nothing tells the waker that the waiter is blocked. If the thread
+takes more than 10ms to start and block, futex_wake() finds no task. It
+returns 0 and the case fails. In futex_wait the waiter also gives up
+after 30ms. So a waker that sleeps longer than that finds no task
+either.
 
-Sebastian, patches 2, 3 and 5 keep your Reviewed-by. Their text
-changed, and patch 5 also has the code changes from Sashiko's review
-listed below. Please say if the tag no longer holds.
+In testing, three cases failed now and then: private_futex, anon_page
+and private_waitv. This was on v7.4-rc1 as is, in PREEMPT_RT QEMU guests
+of 8 vCPUs loaded by locktorture. Both delays were measured there: a new
+thread took more than 10ms to start, and usleep(10000) lasted more than
+30ms. In a second setup, futex_waitv ran as SCHED_IDLE tasks on a CPU
+shared with four busy loops. It failed in 5 runs of 15.
 
-The fixes
-=========
+Fix this by calling futex_wake() every millisecond until it wakes a
+task, for up to 5 seconds. Add futex_wake_blocked() for that. Give the
+waiter a timeout of 10 seconds, so that it does not give up before the
+waker. A waiter that never blocks still fails the case, after 5
+seconds.
 
- 1  Stop spinning on a running owner once the waiter is woken.
-    Timeouts, signals and ww_mutex wounds are then no longer delayed.
- 2  Initialize the ww_mutex context of a waiter, so that PREEMPT_RT
-    reports PI futex deadlocks again.
- 3  Clone a waiter's sort keys as it enters pi_waiters, so that the
-    owner inherits the right priority.
- 4  Continue the chain walk at an owner whose top waiter changed, so
-    that the next owner gets the new priority.
+Also join the waiter thread in the two futex_waitv cases, as futex_wait
+does. They returned while the waiter could still run. The harness then
+ends the test process, and loses a failure which the waiter reports
+after that.
 
-The tests
-=========
+With this patch, futex_waitv passed 15 runs of 15 in the second setup.
 
-These patches add or fix tests:
-- Patch 5 adds futex_lock_pi_inherit to the futex selftests, with
-  cases for fixes 1, 2 and 3.
-- Patch 6 adds a case for fix 1 to test-ww_mutex: an ABBA with both
-  owners running.
-- Patch 7 makes the futex_wait and futex_waitv selftests wait for their
-  waiter to block. They failed now and then in loaded guests.
-- Patch 8 adds two cases for fix 4 to futex_lock_pi_inherit.
+Fixes: c3d128581f64 ("selftests: futex: Add futex wait test")
+Fixes: 5e59c1d1c78c ("selftests: futex: Add sys_futex_waitv() test")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+---
+ .../selftests/futex/functional/futex_wait.c   | 22 ++++++--------
+ .../selftests/futex/functional/futex_waitv.c  | 21 +++++++++-----
+ .../selftests/futex/include/futextest.h       | 29 +++++++++++++++++++
+ 3 files changed, 51 insertions(+), 21 deletions(-)
 
-Each case for a fix fails without that fix: on v7.4-rc1 for patches 5
-and 6, and on v7.4-rc6 for patch 8. The commit messages give the
-configuration each case needs. With the series on v7.4-rc6, these
-cases pass, with and without PREEMPT_RT. So do the locking API
-selftests, locktorture's rtmutex_lock and most futex selftests. These
-three tests fail with and without the series:
-- Without PREEMPT_RT, futex_requeue_pi times out.
-- Without PREEMPT_RT, futex_requeue_pi_signal_restart times out now
-  and then, when its output goes to a serial console.
-- The stress part of the ww_mutex selftest fails with -35 (-EDEADLK).
-  Sebastian traced it to the timeout added by
-  commit cfa92b6d5207 ("locking/ww_mutex/test: Make sure we bail out
-  instead of livelock").
-
-An LLM coding assistant wrote these patches, the tests and their
-messages, under my direction and review. The message of patch 1 is
-Sebastian's text from his review of v2.
-
-Changes since v3
-================
-
-- Rebased on v7.4-rc6. No conflict.
-- Patch 4, from Sebastian's review:
-  - The message shows the setup as a graph. L1' is now L3.
-  - It says why the walk stops at M.
-  - It says that a timeout can hit the same check one owner further up,
-    on a longer chain.
-- Patch 5, from Sebastian's review: each thread is named after its
-  variable, to follow it in a trace.
-- Messages and comments reworded after a new read:
-  - Patch 2 limits the max_lock_depth claim to a chain of SCHED_OTHER
-    tasks.
-  - Patch 3 shows its setup as a graph, and says why a waiter has two
-    copies of its sort keys.
-  - Patches 5 and 8 show the lock setup of their cases as graphs.
-  - Patch 6 says why its old ABBA cases miss the bug. Its comment on
-    the start of the two threads was wrong, and is fixed.
-  - Patch 8 no longer gives run counts.
-- Patch 5, from Sashiko's review:
-  - It passes with a nonzero nice value.
-  - Each case skips without PI futexes.
-  - Its thread stacks are at least _SC_THREAD_STACK_MIN, as
-    pthread_attr_setstacksize() requires.
-  - Its signal handler no longer stores a 64-bit atomic. Such an
-    atomic can take a lock on a 32-bit CPU.
-  - signal_owner_running stops at the first signal not handled within
-    2s. A late handler could count for the next signal.
-- Patch 7, from Sashiko's review: futex_wake_blocked() measures its
-  timeout with CLOCK_MONOTONIC instead of counting 1ms sleeps.
-- Patch 7 has Fixes: tags for the two tests it fixes.
-- Patch 8 skips without PI futexes, as patch 5 does. Its new case
-  top_waiter_moves_timeout covers the timeout case of patch 4, which
-  came up in Sebastian's review.
-
-The v3 cover letter lists the changes since v2.
-
-Based on v7.4-rc6, 292ac9b693fa. It also applies as is to tip
-locking/urgent (ba420d5fc5d3), locking/core (98b4d9a1ea9e) and master
-(c4a46bcc9cc5), and to mainline db76e4b3b62c (v7.4-rc7+).
-
-v3: https://lore.kernel.org/all/20261209165638.570115-1-mathieu.desnoyers@efficios.com/
-v2: https://lore.kernel.org/all/20261108141347.1525532-1-mathieu.desnoyers@efficios.com/
-v1: https://lore.kernel.org/lkml/20261106235931.1478800-1-mathieu.desnoyers@efficios.com
-
-Mathieu Desnoyers (8):
-  locking/rtmutex: Stop spinning on the owner when the waiter is woken
-  locking/rtmutex: Initialize the ww_mutex context of a waiter
-  locking/rtmutex: Clone the sort keys in rt_mutex_enqueue_pi()
-  locking/rtmutex: Do not stop the chain walk at an owner whose top
-    waiter changed
-  selftests/futex: Test priority inheritance on PI futexes
-  locking/ww_mutex/test: Time an ABBA with both owners running
-  selftests/futex: Wait for the waiter to block in futex_wait and
-    futex_waitv
-  selftests/futex: Test a chain walk past a moved top waiter
-
- kernel/locking/rtmutex.c                      |  43 +-
- kernel/locking/rtmutex_common.h               |   1 +
- kernel/locking/test-ww_mutex.c                | 248 +++++
- .../selftests/futex/functional/.gitignore     |   1 +
- .../selftests/futex/functional/Makefile       |   3 +-
- .../futex/functional/futex_lock_pi_inherit.c  | 967 ++++++++++++++++++
- .../selftests/futex/functional/futex_wait.c   |  22 +-
- .../selftests/futex/functional/futex_waitv.c  |  21 +-
- .../testing/selftests/futex/functional/run.sh |   3 +
- .../selftests/futex/include/futextest.h       |  29 +
- 10 files changed, 1293 insertions(+), 45 deletions(-)
- create mode 100644 tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/tools/testing/selftests/futex/functional/futex_wait.c b/tools/testing/selftests/futex/functional/futex_wait.c
+index 5292f5d2c3b5..df3be2806a0f 100644
+--- a/tools/testing/selftests/futex/functional/futex_wait.c
++++ b/tools/testing/selftests/futex/functional/futex_wait.c
+@@ -14,8 +14,10 @@
+ #include "futextest.h"
+ #include "kselftest_harness.h"
+ 
+-#define timeout_ns  30000000
+-#define WAKE_WAIT_US 10000
++/* The waker gives the waiter this long to block. */
++#define WAKE_TIMEOUT_MS 5000
++/* The waiter gives up after this long, which must exceed WAKE_TIMEOUT_MS. */
++#define WAIT_TIMEOUT_S 10
+ #define SHM_PATH "futex_shm_file"
+ 
+ void *futex;
+@@ -32,8 +34,8 @@ static void *waiterfn(void *arg)
+ 	struct timespec to;
+ 	int res;
+ 
+-	to.tv_sec = 0;
+-	to.tv_nsec = timeout_ns;
++	to.tv_sec = WAIT_TIMEOUT_S;
++	to.tv_nsec = 0;
+ 
+ 	res = futex_wait(futex, 0, &to, args->flags);
+ 	if (res) {
+@@ -61,10 +63,8 @@ TEST(private_futex)
+ 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	usleep(WAKE_WAIT_US);
+-
+ 	TH_LOG("Calling private futex_wake on futex: %p", futex);
+-	res = futex_wake(futex, 1, FUTEX_PRIVATE_FLAG);
++	res = futex_wake_blocked(futex, FUTEX_PRIVATE_FLAG, WAKE_TIMEOUT_MS);
+ 	EXPECT_EQ(res, 1)
+ 		TH_LOG("futex_wake private returned: %d %s", res, res < 0 ? strerror(errno) : "");
+ 
+@@ -106,10 +106,8 @@ TEST(anon_page)
+ 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	usleep(WAKE_WAIT_US);
+-
+ 	TH_LOG("Calling shared (page anon) futex_wake on futex: %p", futex);
+-	res = futex_wake(futex, 1, 0);
++	res = futex_wake_blocked(futex, 0, WAKE_TIMEOUT_MS);
+ 	EXPECT_EQ(res, 1) {
+ 		TH_LOG("futex_wake shared (page anon) returned: %d %s",
+ 		       res, res < 0 ? strerror(errno) : "");
+@@ -161,10 +159,8 @@ TEST(file_backed)
+ 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, args), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	usleep(WAKE_WAIT_US);
+-
+ 	TH_LOG("Calling shared (file backed) futex_wake on futex: %p", futex);
+-	res = futex_wake(shm, 1, 0);
++	res = futex_wake_blocked(shm, 0, WAKE_TIMEOUT_MS);
+ 	EXPECT_EQ(res, 1) {
+ 		TH_LOG("futex_wake shared (file backed) returned: %d %s",
+ 		       res, res < 0 ? strerror(errno) : "");
+diff --git a/tools/testing/selftests/futex/functional/futex_waitv.c b/tools/testing/selftests/futex/functional/futex_waitv.c
+index 4858d5faeecf..68cbbb9c01f1 100644
+--- a/tools/testing/selftests/futex/functional/futex_waitv.c
++++ b/tools/testing/selftests/futex/functional/futex_waitv.c
+@@ -20,7 +20,10 @@
+ #include "futex2test.h"
+ #include "kselftest_harness.h"
+ 
+-#define WAKE_WAIT_US 10000
++/* The waker gives the waiter this long to block. */
++#define WAKE_TIMEOUT_MS 5000
++/* The waiter gives up after this long, which must exceed WAKE_TIMEOUT_MS. */
++#define WAIT_TIMEOUT_S 10
+ #define NR_FUTEXES 30
+ static struct futex_waitv waitv[NR_FUTEXES];
+ u_int32_t futexes[NR_FUTEXES] = {0};
+@@ -36,7 +39,7 @@ void *waiterfn(void *arg)
+ 	ASSERT_EQ(clock_gettime(CLOCK_MONOTONIC, &to), 0)
+ 		TH_LOG("gettime64 failed");
+ 
+-	to.tv_sec++;
++	to.tv_sec += WAIT_TIMEOUT_S;
+ 
+ 	res = futex_waitv(waitv, NR_FUTEXES, 0, &to, CLOCK_MONOTONIC);
+ 	if (res < 0) {
+@@ -69,11 +72,12 @@ TEST(private_waitv)
+ 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	usleep(WAKE_WAIT_US);
+-
+-	res = futex_wake(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 1, FUTEX_PRIVATE_FLAG);
++	res = futex_wake_blocked(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr),
++				 FUTEX_PRIVATE_FLAG, WAKE_TIMEOUT_MS);
+ 	EXPECT_EQ(res, 1)
+ 		TH_LOG("futex_wake private returned: %d %s", res, res < 0 ? strerror(errno) : "");
++
++	pthread_join(waiter, NULL);
+ }
+ 
+ TEST(shared_waitv)
+@@ -107,12 +111,13 @@ TEST(shared_waitv)
+ 	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
+ 		TH_LOG("pthread_create failed");
+ 
+-	usleep(WAKE_WAIT_US);
+-
+-	res = futex_wake(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 1, 0);
++	res = futex_wake_blocked(u64_to_ptr(waitv[NR_FUTEXES - 1].uaddr), 0,
++				 WAKE_TIMEOUT_MS);
+ 	EXPECT_EQ(res, 1)
+ 		TH_LOG("futex_wake shared returned: %d %s", res, res < 0 ? strerror(errno) : "");
+ 
++	pthread_join(waiter, NULL);
++
+ 	for (i = 0; i < NR_FUTEXES; i++)
+ 		shmdt(u64_to_ptr(waitv[i].uaddr));
+ }
+diff --git a/tools/testing/selftests/futex/include/futextest.h b/tools/testing/selftests/futex/include/futextest.h
+index df33f31d6994..bc76b5a2dbad 100644
+--- a/tools/testing/selftests/futex/include/futextest.h
++++ b/tools/testing/selftests/futex/include/futextest.h
+@@ -17,6 +17,7 @@
+ #ifndef _FUTEXTEST_H
+ #define _FUTEXTEST_H
+ 
++#include <time.h>
+ #include <unistd.h>
+ #include <sys/syscall.h>
+ #include <sys/types.h>
+@@ -118,6 +119,34 @@ futex_wake(futex_t *uaddr, int nr_wake, int opflags)
+ 	return futex(uaddr, FUTEX_WAKE, nr_wake, NULL, NULL, 0, opflags);
+ }
+ 
++/**
++ * futex_wake_blocked() - wake one task once it is blocked on uaddr
++ * @timeout_ms:	how long to wait for a task to block, in milliseconds
++ *
++ * A thread that was just started may not be blocked on uaddr yet. Call
++ * futex_wake() every millisecond until it wakes a task or fails, or until
++ * @timeout_ms have passed on CLOCK_MONOTONIC. Return 1 if it woke a task,
++ * 0 on timeout, or -1 with errno set.
++ */
++static inline int
++futex_wake_blocked(futex_t *uaddr, int opflags, int timeout_ms)
++{
++	struct timespec start, now;
++	int res;
++
++	clock_gettime(CLOCK_MONOTONIC, &start);
++	for (;;) {
++		res = futex_wake(uaddr, 1, opflags);
++		if (res)
++			return res;
++		clock_gettime(CLOCK_MONOTONIC, &now);
++		if ((now.tv_sec - start.tv_sec) * 1000 +
++		    (now.tv_nsec - start.tv_nsec) / 1000000 >= timeout_ms)
++			return res;
++		usleep(1000);
++	}
++}
++
+ /**
+  * futex_wait_bitset() - block on uaddr with bitset
+  * @bitset:	bitset to be used with futex_wake_bitset
 -- 
 2.47.3
 
