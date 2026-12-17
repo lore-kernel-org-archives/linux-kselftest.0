@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477130;
-	b=LY+7OJKEsFwanNP6xz511malgV1aLZjyX/qgmJSUZPESkCFwXWGzrj9QCYbZ7Zs+NK6n
-	 52g6t/tw8UIRe0HzmEI3iL4V3ZozJ2BIVKSEb/s0oqOigGAC2unZaVdm5IBoxG9TSRqJY
-	 msi2gPGd4e8Bnok2mvwciJLbANl9W6vfwCHrGPLh4FQ+tJk/GPkXvwilsrASkgHATY/qp
-	 y6HoNRZ3fFf/WdOp+OhICPYsKupnO1g8ESp9PCKcyiCTEPX4qJKRy2NTago8H5/34bE6s
-	 HmK5V5cOvPH6IJQkdAOjBcRK3L4FxqHP4Jyy96h80rb9+yTi1PsElF/lUGfdBgwu5jA==
+	t=1797478119;
+	b=kwdda9pDry9BOiL5a5pFEbi3m6jbA9CPY801kWfuAqaJ554RCqgihmB25nngd5TVnoB1
+	 CSBTs5ETg38I4zUPD6/vP1lk7h5arrsEyCEQES92hrfo3kOVSSQZbnxUzehc6nfFw5g1C
+	 p9r0V8/xGbJChHUaYJCJEo91zFbZX1/wJRxskcTspG5H+IwIHjEPrhFvPyXd+b9vVxs+j
+	 4bJNIXIvxCM+iz55MwVzaAjseVp+cCJGAovXDmHKRMhwEWYgJIH4kddsqVsbQk0If5aQC
+	 O1f9yHXPpCFnzHzUsGUhk60T7ma2ku5E0hcMhgg13p3QvRawcQiNT433FIk6vzRt5Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477130;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=UaUsYkxZfuvLErVtjhmuOW2rvdQ19rF26prOjEv+nWA=;
-	b=y6bUFjJViNX9Kpm2bc8/c4Cx5D6RNzYY0/6I/Dog00bhF4LIpb2Tl9RT1YKIeE/5LCv5
-	 dVILiMNV/DYOWLmts4BFwZbzLbW0vA9AL1Egytq+4yR3VH+UvhALVZGmxlghowBrAKOB9
-	 NIy5wervbBTOsu6vnub2rdJVP+0cLOn/X4C91lPYp368yIFIQCdKC16Drbdy8WTH7w3gL
-	 2gKCATchFxMJtyGhWtTETjCAfPfIlLmQ7nBaZOKCUhXevi2e1U0jvNtIRd5JMC3+uWq5G
-	 jspv84zfBVy7oqZ/tGDZXd5EHYy+P1nid3mrhVg0fsXjWSTGfjOxG6A6Nw5S6QhWZXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+	b=g1ps8lkq04uuorT9k8LVxfSylkr9Da8532yItEDYVv+K6uS1XPS+b4yKmap2iquiMHZF
+	 CVkK2H6NvZF61Ub2XMR7fDfwDpVs8omEGXQp0+YsMgvLcAtmooMJxgygRIvxgeGSyaHgb
+	 Lrt0vbAz8bKGMqbj+gs2LoTh/SqG9LjtyaWboEzBUFOloQdZ1fmlE+VdndVW/L0s9E41t
+	 zm2gNtqozasWGHxcapQjvgeNLfeXJR8ERrsnSGaIGN+BfKVQ99012g05Uw75nQeG4L6bV
+	 0TsZ889lWn7LTlZC8q/CwKcJp9Nd9PD3JCY6B5afjR5ibQN1g5eRKk2x8KVEFJjng8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRxyQmgH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA60606A32A;
-	Thu, 17 Dec 2026 03:12:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6097C606A324
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 03:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6097C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRxyQmgH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885561F01564;
-	Thu, 17 Dec 2026 03:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477130;
-	bh=UaUsYkxZfuvLErVtjhmuOW2rvdQ19rF26prOjEv+nWA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oRxyQmgHRAf4evhf0FzsXrcbF8+JjTbS2AbZxYbok/78nTSk5UbNeKgLnBPlQUmcU
-	 HOtrd8GcjgDbu0JVGq4rbCVe3ybLqGiR4teCXDeCn/7QAIxnhfQM3NJUfCP+7Ccy4Y
-	 0N/QiPoOTyOX/97rFmeUd25McCF09kE3zp4cx+oT1OX0ydiFNQC+zuzVTzok/OywQn
-	 qdjhjROgKSdzQvYahatqkBoJMNvDLMGXQpb5KtACYU8mY95hPuM4QOJb192K7NiPgC
-	 bZ9f1ghwBv/49r254fJIit2xGpyHPV7WkKMnrhnZ7mzLkV8p0HT3V+oF3u48n7yLae
-	 LLrM+2xPFKLmg==
-Subject: Re: [PATCH net 9/9] selftests: net: sctp: feed the receiver exact
- chunk sequences
-From: netdev-bot+sashiko@kernel.org
-To: austin.linux@gmail.com
-Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:12:09 +0000
-Message-ID: <179747712908.3147.9691396540671715078@kernel.org>
-In-Reply-To: <20261213211121.1036527-10-austin.linux@gmail.com>
-References: <20261213211121.1036527-10-austin.linux@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so373764a91.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 19:28:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797478119; x=1798082919; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=ER0odqfJKmu7w/esNFNPRJV5YDJZz3zht85otknPsSZVKRfeIbz3x1w4LEK6nmr7tZ
+         39bGobI5qsj9bjwbe01xsnaCwZVqmieVlfzqOkToPwHIpye7SQ+b3XcjeA0VUNmMhltg
+         gYVaQOjzpXpjUGnjUPSY1EEyyZtklZKWchmXAWbS9jl/pBlFe+wnFEoilOGWG2Zss4XE
+         O3OOVqz2JAgIFayvzGjh8WU71l1Bec6lSo/tIlshsNfSXqv26mwigdnX6iGB3Wkh7zDY
+         NH7ZBjTiaGM++s4Umk9Z9NLGbvfrXlvE+C4kAt9+lQWkK131Bd01kFt4l95j10lAhvOy
+         ErgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797478119; x=1798082919;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=2IDrdKxqV1QrZLiBg0qZOtZad4aIASWjzGVYoFMQ8JZfplrREcv9NpsNFt0NuVXbQ9
+         R3U+rGTJ1KFdvYC7AvPuWSTDTUmHXlQqdaBGGk61tEVmUeyAkmERobFctwvlEbbD+44h
+         6cEsE8o3S+97G2Bx8rQKeWzn6mxYwViPGDmcit8NHeulDFc4V+povdd2uULOibDz1NRf
+         XJJLDtyaM4/Jx8npO4bR6oV7TWCPS7BO+8yKHmCaC81vLL07SlZRrV2isuJZAzAA3cli
+         jxZVj6eDTc/zXjxRi/AorofPmD7TLo6rYu/qJ6Yl8PtfkBEaIf2Snkj8cZTCDAstbiXt
+         Mx4g==
+X-Forwarded-Encrypted: i=1; AL+hErGTf7xlyTQ6PtvTik+H84r+KxHH+cjxXj+EBx3HencfBgcRp4nvRCObv7XBk/LwDpXPmXzIeAY/pOuy1dIHlSs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3nF2Fxuo7IvGXUdhmzXkH7RHw4zK+3JgVm8KdZvfIuDcg431P
+	xwiPdcjoetzXoeIbwd95sml7xVJ/XKsBqDAjaheM+/meO+MEauRpLW2hhFdyfYfs8NBhL7anxOH
+	WcXLDFd6c5z5kbgf0iPwFqfqs4g==
+X-Received: from pjbev9.prod.google.com ([2002:a17:90a:eac9:b0:3b0:97c3:9009])
+ (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:39ab:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b9701cc36dmr357238a91.12.1797478118499;
+ Wed, 16 Dec 2026 19:28:38 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:28 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,288 +75,205 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217032833.1541166-1-dylanbhatch@google.com>
+Subject: [PATCH v3 0/5] sched, livepatch: Fix transition stall for CPU-bound tasks
+From: Dylan Hatch <dylanbhatch@google.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
+	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Dylan Hatch <dylanbhatch@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
+live-patching") moved klp_sched_try_switch() from cond_resched() into
+__schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABLE.
+This causes livepatch transitions to stall when CPU-bound kthreads,
+PF_USER_WORKER threads (such as vhost-<pid> or io_uring SQPOLL), or user
+tasks in long kernel loops spin with cond_resched():
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+1. Even when __schedule() is entered via preemption or an unfreezable
+   sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
+   sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
+   TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
+2. A sole runnable task spinning in the kernel never gets
+   TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
+   wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
+   TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
+   without TIF_NEED_RESCHED, so the resulting reschedule IPI returns to
+   kernel mode without entering __schedule().
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+During v2 review, it was asked whether aligning livepatch transitions
+strictly with freezer points (keeping TASK_FREEZABLE in
+klp_sched_try_switch() and adding hooks in try_to_freeze() /
+kthread_freezable_should_stop()) would be sufficient. Freezer and
+livepatch requirements diverge in several cases:
+- PF_NOFREEZE kthreads (the default for kthreads, including kworkers)
+  are skipped by the freezer but still must be livepatched.
+- PF_USER_WORKER threads (e.g. io_uring SQPOLL) wake on
+  TIF_NOTIFY_SIGNAL and return from get_signal() before reaching
+  try_to_freeze(), while still freezing cleanly on suspend.
+- Kthreads and user tasks spinning in cond_resched() loops while holding
+  locks cannot call try_to_freeze(), whereas livepatch only requires
+  that none of the patched functions are on the task's stack.
 
-- [Medium] sctp_inject never ends the SCTP association it sets up.
-- [Low] In tools/testing/selftests/net/sctp_inject.c, the
-  late_unordered_idata case feeds the receiver an input that a sender…
-- [Low] The comment above test_late_ordered_data in sctp_inject.sh (lines
-  85-87) says a late fragment of a skipped message "must be dropped:…
-- [Low] The comment on the unordered_skip_expires case in sctp_inject.c
-  says the unordered skip is forgotten once the stream is 2^30 messages…
-- [Low] drain() in sctp_inject.c (lines 481-482) prints "partial delivery
-  aborted on stream %u" with sn_pdapi_event.pdapi_stream.
+At the same time, hooking try_to_freeze() and
+kthread_freezable_should_stop() is a useful complement because those
+sites switch tasks synchronously in normal process context without an
+in-kernel interrupt pt_regs frame on the stack.
 
---
+Patch 1 fixes a race in klp_check_stack_func() (pre-existing for tasks
+preempted off-CPU and widened when klp_sched_try_switch() runs on
+in-kernel preemption) where a task preempted inside klp_ftrace_handler()
+or ftrace_caller still has func->old_func on its stack after ftrace_regs
+has been redirected to func->new_func or prev->new_func.
 
-selftests: net: sctp: feed the receiver exact chunk sequences
+Patch 2 fixes a race between lockless __klp_sched_try_switch() readers
+and module load/unload (klp_module_coming() / klp_module_going()) by
+initializing ops->func_stack before linking ops onto klp_ops in
+klp_patch_func(), lazily pausing/synchronizing klp_sched_try_switch()
+under klp_mutex when loading or unloading a module targeted by an active
+patch, and ordering prior updates with smp_wmb() in klp_resched_enable()
+for !CONFIG_JUMP_LABEL builds.
 
-This adds sctp_inject, a scripted SCTP peer. It does the handshake over
-AF_PACKET on a veth, then sends exact DATA, I-DATA, FORWARD TSN and
-I-FORWARD-TSN chunk sequences at a kernel SCTP receiver. The cases cover
-late fragments of skipped messages, FORWARD TSNs beside or skipping a
-partial delivery, and when partial delivery of DATA starts and ends.
+Patch 3 fixes the transition stalls by replacing the TASK_FREEZABLE
+check in klp_sched_try_switch() with TIF_PATCH_PENDING and restricting
+it to SM_NONE / SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT),
+kicking still-running unmigrated tasks via resched_cpu() in
+klp_send_signals(), skipping exiting tasks (current->exit_state != 0)
+in __klp_sched_try_switch() alongside a klp_synchronize_transition()
+barrier after klp_resched_disable() when unpatching/replacing, and
+adding explicit preemption guards in klp_copy_process() and
+klp_try_switch_task(current) for CONFIG_PREEMPT_RT.
 
-> diff --git a/tools/testing/selftests/net/sctp_inject.c b/tools/testing/selftests/net/sctp_inject.c
-> new file mode 100644
-> index 0000000000000..bfc5109d31296
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.c
-> @@ -0,0 +1,734 @@
+Patch 4 adds klp_try_to_freeze() to try_to_freeze() and
+kthread_freezable_should_stop() so freezable kthreads and kthread
+workers also get clean, exception-free transition points even when no
+freeze is active.
 
-[ ... ]
+Patch 5 adds a livepatch kselftest (test-cond-resched.sh) covering both
+the klp_try_to_freeze() path (try_to_freeze() and
+kthread_freezable_should_stop() freezable kthreads) and the
+klp_send_signals() reschedule path (CPU-bound kthreads and user tasks
+spinning in kernel cond_resched() loops).
 
-> +	/* Late fragments of a skipped unordered message must be dropped,
-> +	 * not start a partial delivery that the next message joins.
-> +	 */
-> +	{ .name = "late_unordered_idata", .intl = true,
-> +	  .steps = { S_IDATA(0, F_U | F_B, 1, 0, 0, FRAG),
-> +		     S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(2, F_U | F_B, 1, 0, 0, FRAG),
-> +		     S_IDATA(3, F_U, 1, 0, 1, FRAG),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1, 0, LAST) },
-> +	  .reads = { FRAG, -LAST }, .pd_aborts = 1 },
+Note on reliable stacktraces across exception boundaries:
+The try_to_freeze and kthread_freezable subtests switch in normal
+process context without an in-kernel interrupt frame and pass on all
+architectures with reliable stacktraces. For the cond_resched()
+subtests, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
+a sole runnable spinning task enters __schedule(SM_PREEMPT) from
+preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
+stack. Switching the task in klp_sched_try_switch() therefore requires
+arch_stack_walk_reliable() to support unwinding across in-kernel
+exception frames. This works on x86_64 with CONFIG_UNWINDER_ORC=y, where
+all subtests of test-cond-resched.sh pass with this series.
 
-[Severity: Low]
-Can a sender that follows the spec produce the third step here?
+On architectures or configurations where arch_stack_walk_reliable()
+currently rejects in-kernel exception frames (arm64, powerpc, s390, or
+x86 with CONFIG_FRAME_POINTER=y), the kthread and usertask subtests
+expose this limitation and will fail until exception-boundary unwinding
+is supported. On arm64, they pass when combined with the proposed kernel
+SFrame unwinder series [1]; an in-kernel Minimal DWARF CFI (.eh_frame)
+unwinder has also been proposed [2].
 
-S_IDATA(2, F_U | F_B, 1, 0, 0, FRAG) is a second first fragment for
-unordered MID 0 on stream 1. That message already started with its first
-fragment at TSN 0.
+This series is also available on github [3].
 
-A message has exactly one first fragment, and it carries the lowest TSN of
-the message. The sender assigns these in fragment order:
+Ref:
+[1]: https://lore.kernel.org/all/20261117020648.323464-1-dylanbhatch@google.com/
+[2]: https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com/
+[3]: https://github.com/dylanbhatch/linux/tree/stall-v3
 
-net/sctp/stream_interleave.c:sctp_chunk_assign_mid() {
-    ...
-		if (lchunk->chunk_hdr->flags & SCTP_DATA_FIRST_FRAG)
-			hdr->ppid = lchunk->sinfo.sinfo_ppid;
-		else
-			hdr->fsn = htonl(cfsn++);
-    ...
-}
+---
+Changes since v2:
+https://lore.kernel.org/all/20261125041900.3243569-1-dylanbhatch@google.com/
 
-An I-FORWARD-TSN only names messages that have an abandoned TSN at or below
-its new cumulative TSN. So a late first fragment of a skipped message can't
-show up above that cumulative TSN.
+ - (Sashiko) Add prep patch 1 checking func->old_func in
+   klp_check_stack_func() so a task preempted inside klp_ftrace_handler()
+   or ftrace_caller before the stack return address is updated cannot be
+   transitioned while ftrace_regs still points at func->new_func or
+   prev->new_func.
+ - (Sashiko) Add prep patch 2 initializing ops->func_stack before
+   linking onto klp_ops, pausing/synchronizing klp_sched_try_switch()
+   during klp_module_coming() / klp_module_going(), and adding smp_wmb()
+   in klp_resched_enable() so lockless readers cannot race with module
+   load/unload mutations on klp_ops or obj->patched.
+ - (Sashiko) Restrict klp_sched_try_switch() in __schedule() to SM_NONE
+   and SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT), skip exiting
+   tasks (current->exit_state != 0) in __klp_sched_try_switch(), and
+   synchronize after klp_resched_disable() before unpatching/replacing
+   in klp_complete_transition().
+ - (Sashiko) Keep resched_cpu() private (declared in
+   kernel/livepatch/transition.h like kernel/rcu/rcu.h) and avoid
+   duplicate kick_process() + resched_cpu() IPIs in klp_send_signals().
+ - Keep PF_USER_WORKER tasks on the TIF_NOTIFY_SIGNAL path in
+   klp_send_signals() so sleeping io-wq workers still break out of
+   interruptible waits inside livepatched functions, while running
+   workers fall through to resched_cpu().
+ - Guard klp_copy_process() and klp_try_switch_task(current) against
+   preemption under CONFIG_PREEMPT_RT where tasklist_lock is preemptible.
+ - (Peter) Add patch 4 introducing klp_try_to_freeze() in
+   try_to_freeze() and kthread_freezable_should_stop() (with inline
+   TIF_PATCH_PENDING gating, static-key re-check under preempt disable,
+   and exported symbols for modular callers) as a complement to patch 3.
+ - Extend test-cond-resched.sh / test_klp_cond_resched with
+   try_to_freeze and kthread_freezable subtests covering patch 4, and
+   harden the test harness (watchdog handling, PREEMPT_RT/threadirqs/
+   rcutree.use_softirq skips, housekeeping/non-contiguous CPU selection,
+   cpus_read_lock(), signal/refcnt/RV-reactor/O_APPEND cleanup, and
+   klp_patch_pending() + patch_state/deadline loop exit).
 
-The commit message describes the cases as orders "which a real sender and
-a lossy link only produce by chance". The fourth step (TSN 3, FSN 1) is a
-realistic late fragment.
+Changes since v1:
+https://lore.kernel.org/all/20261117045254.1048298-1-dylanbhatch@google.com/
 
-The third step is the one that backs "not start a partial delivery that the
-next message joins". It is a duplicate first fragment, not a reordering.
+ - (Josh) Drop the sched_tick() hook and instead force still-running
+   tasks through __schedule() from klp_send_signals(), avoiding per-tick
+   preemption and reliable stack-walk overhead on unpatched tasks.
+ - Use resched_cpu() rather than set_tsk_need_resched() + kick_process()
+   when kicking remote tasks in klp_send_signals(), and apply it to all
+   still-running tasks (including user tasks spinning in kernel mode).
+ - Update test-cond-resched.sh to deterministically exercise the
+   klp_send_signals() reschedule path for both kthreads and user tasks
+   spinning in kernel mode.
+ - (Sashiko) Bounds-check target_cpu against nr_cpu_ids before calling
+   cpu_online() in test_klp_cond_resched.
 
-Could this step either be described as a robustness check against a
-misbehaving peer, or be changed to a middle fragment (for example FSN 1 at
-TSN 2 and FSN 2 at TSN 3)?
+Dylan Hatch (5):
+  livepatch: Check old_func in klp_check_stack_func()
+  livepatch: Synchronize klp_sched_try_switch() with module load/unload
+  sched, livepatch: Fix transition stall for CPU-bound tasks
+  freezer, livepatch: Try livepatch switch in freezer entry points
+  selftests/livepatch: Add cond_resched() and freezer transition tests
 
-> +	/* A skipped unordered MID can be sent again 2^32 messages later,
-> +	 * so the skip is forgotten once the stream is 2^30 messages past
-> +	 * it, the shortest distance that does so.  MID 0 is then delivered,
-> +	 * not dropped as a late fragment.
-> +	 */
-> +	{ .name = "unordered_skip_expires", .intl = true,
-> +	  .steps = { S_IFWD(0, 1, 1, 0),
-> +		     S_IDATA(1, F_U | F_B | F_E, 1, 1U << 30, 0, LAST),
-> +		     S_IDATA(2, F_U | F_B | F_E, 1, 0, 0, LAST) },
-> +	  .reads = { -LAST, -LAST } },
+ include/linux/freezer.h                       |   8 +-
+ include/linux/livepatch_sched.h               |  19 +-
+ kernel/kthread.c                              |   3 +
+ kernel/livepatch/core.c                       |  15 +
+ kernel/livepatch/patch.c                      |   3 +-
+ kernel/livepatch/transition.c                 | 167 ++++++--
+ kernel/livepatch/transition.h                 |   9 +
+ kernel/sched/core.c                           |   3 +-
+ tools/testing/selftests/livepatch/Makefile    |   3 +-
+ .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
+ .../selftests/livepatch/test_modules/Makefile |   1 +
+ .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
+ 12 files changed, 816 insertions(+), 37 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
 
-[Severity: Low]
-Does this case test the lower edge of the window that the comment
-describes?
 
-It shows that the skip is gone at a distance of exactly 2^30. Nothing
-checks that the skip is still remembered at any distance from 1 to
-2^30 - 1. The kernel side is:
-
-net/sctp/stream_interleave.c:sctp_skipped_idata() {
-    ...
-		if (mid - sin->skip_mid_uo - (1U << 30) < (1U << 30)) {
-			sin->skip_valid_uo = 0;
-			return false;
-		}
-    ...
-}
-
-Suppose that window shrank, for example so the skip is forgotten on the
-first unordered MID other than skip_mid_uo. Both unordered_skip_expires and
-late_unordered_idata would still pass.
-
-late_unordered_idata sends its only other MID (MID 1 at TSN 1) after the
-late MID 0 fragments. So no unordered traffic arrives between the skip and
-the late fragments.
-
-The commit message also says the cases cover "how long the skip is
-remembered". Would adding a step with an intermediate unordered MID,
-before a late fragment of the skipped one, cover that?
-
-[ ... ]
-
-> +/* Read everything the receiver has, then note what it sent the peer. */
-> +static void drain(int rfd, struct reads *r)
-> +{
-
-[ ... ]
-
-> +		if (msg.msg_flags & MSG_NOTIFICATION) {
-> +			union sctp_notification *sn = (void *)buf;
-> +
-> +			if (sn->sn_header.sn_type ==
-> +			    SCTP_PARTIAL_DELIVERY_EVENT) {
-> +				printf("partial delivery aborted on stream %u\n",
-> +				       sn->sn_pdapi_event.pdapi_stream);
-> +				r->pd_aborts++;
-> +			}
-> +			continue;
-> +		}
-
-[Severity: Low]
-Is the stream printed here right for the DATA cases?
-
-For associations without interleaving, the notification is always built
-with stream 0:
-
-net/sctp/ulpqueue.c:sctp_ulpq_abort_pd() {
-    ...
-		ev = sctp_ulpevent_make_pdapi(ulpq->asoc,
-					      SCTP_PARTIAL_DELIVERY_ABORTED,
-					      0, 0, 0, gfp);
-    ...
-}
-
-The following cases all run partial delivery on stream 1, yet they log
-"partial delivery aborted on stream 0":
-
-  late_ordered_data
-  fwdtsn_skips_unordered_pd
-  fwdtsn_reaches_unordered_pd
-  fwdtsn_skips_ordered_pd
-  fwdtsn_names_ordered_pd
-
-The hard-coded 0 in sctp_ulpq_abort_pd() predates this patch, but the
-message here is new.
-
-Also, every SCTP_PARTIAL_DELIVERY_EVENT is counted as an abort, and
-neither pdapi_stream nor pdapi_indication is checked.
-
-In the I-DATA cases, sctp_intl_stream_abort_pd() does pass the real sid.
-Should those cases check that the abort is for the expected stream?
-
-[ ... ]
-
-> +int main(int argc, char **argv)
-> +{
-
-[ ... ]
-
-> +	ok = check_reads(&r);
-> +	if (aborts)
-> +		ok = false;
-> +	if (r.pd_aborts != t->pd_aborts) {
-> +		printf("%d partial delivery aborts, expected %d\n",
-> +		       r.pd_aborts, t->pd_aborts);
-> +		ok = false;
-> +	}
-> +	return ok ? KSFT_PASS : KSFT_FAIL;
-> +}
-
-[Severity: Medium]
-After each passing case, does this leave the association, its socket and
-SRV_NS alive for several minutes?
-
-main() returns while the association is still ESTABLISHED. rfd has no
-SO_LINGER with a zero linger time, and the scripted peer never sends an
-ABORT. On exit, sctp_close() only aborts in these cases:
-
-net/sctp/socket.c:sctp_close() {
-    ...
-		if (data_was_unread || !skb_queue_empty(&asoc->ulpq.lobby) ||
-		    !skb_queue_empty(&asoc->ulpq.reasm) ||
-		    !skb_queue_empty(&asoc->ulpq.reasm_uo) ||
-		    (sock_flag(sk, SOCK_LINGER) && !sk->sk_lingertime)) {
-			...
-			sctp_primitive_ABORT(net, asoc, chunk);
-		} else
-			sctp_primitive_SHUTDOWN(net, asoc, NULL);
-    ...
-}
-
-In a passing case drain() has read everything and every message is
-complete, so sctp_close() takes the SHUTDOWN branch. The peer side has no
-address and its AF_PACKET socket is gone, so no SHUTDOWN ACK ever arrives.
-
-The association then stays in SHUTDOWN_SENT, with T2 retransmitting, until
-the T5 guard timer fires at 5 * rto_max (300 seconds by default).
-
-Until then it keeps the closed socket alive. That socket holds a reference
-on SRV_NS after cleanup_all_ns has deleted its name, and it also pins the
-sctp module.
-
-run_helper() creates a fresh namespace pair for each case. A full run can
-therefore leave up to 17 namespaces and associations behind.
-
-Would either of these avoid it?
-
-  - set SO_LINGER with l_onoff = 1 and l_linger = 0 on the socket in
-    receiver_socket()
-  - have the peer send an ABORT with srv_tag before main() returns
-
-> diff --git a/tools/testing/selftests/net/sctp_inject.sh b/tools/testing/selftests/net/sctp_inject.sh
-> new file mode 100755
-> index 0000000000000..393e667fa4865
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.sh
-> @@ -0,0 +1,210 @@
-
-[ ... ]
-
-> +# A fragment of a skipped message can arrive after the FORWARD TSN that
-> +# skips it. It must be dropped: neither taken as a protocol violation,
-> +# nor held, nor started as a partial delivery.
-> +test_late_ordered_data()
-> +{
-> +	run_helper late_ordered_data "late fragment of a skipped message"
-> +}
-
-[Severity: Low]
-Can late_ordered_data and late_ordered_idata actually see "nor held, nor
-started as a partial delivery"?
-
-In both cases the late chunk is a middle fragment:
-
-	S_DATA(2, 0, 1, 0, FRAG)
-	S_IDATA(2, 0, 1, 0, 2, FRAG)
-
-A middle fragment can't start a partial delivery.
-
-Suppose the fragment were held in the reassembly queue instead of dropped.
-The later chunks are whole messages: TSN 1 on stream 0, and TSN 3 at
-SSN/MID 1 on stream 1. The FORWARD TSN has already made SSN/MID 1 the next
-one expected on stream 1. So the reads would still be { FRAG, -LAST, -LAST }
-with one partial delivery abort.
-
-note_chunks() only counts ABORT chunks and never looks at the a_rwnd in
-the SACKs. So a held fragment isn't visible there either.
-
-If the drop in sctp_eat_data() regressed, so that it only suppressed the
-SSN/MID protocol violation and still queued the chunk, wouldn't both cases
-still pass?
-
-The second late chunk of late_unordered_idata,
-S_IDATA(3, F_U, 1, 0, 1, FRAG), is also a middle fragment and has the same
-gap.
-
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
