@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487919;
-	b=fkTkWeger6tftowFRrGsGUA1bUXtx/WlPe4oRZkS+zOqM6KTDDI5hR2aPRA+1MMUX/+N
-	 TOkOQJufaFB0OJq+GpXPRX4D8riAqjauNMbcHQqm4hWu3JLmBnnjZLpZ6NzJxGwjIOPv1
-	 nzKoJ39dB+AEHfM3T2MxIiTm7hySx/AGD3DhK3tO4q0kxRLPsXLpH5SM3bhdbHP0th7qB
-	 q19rZQRAd8xPOEeUCyf/6IAyCIt+dTLG0me+g6syS6S4rOzArJU5E2Cq+j+IC6moBEc3U
-	 M9rhhQ5qN7KSM9piZMoOFzxKaYPNGnql/6oss7fxcC4J9g1ICmhMCTzu02A+bHjjbIg==
+	t=1797488108;
+	b=sLVZ9DbeW9qsXunfY4H7hGGrl1/I1S7E7WxwxZi7qk2o/re+6961rOgl3OAd0fRYSyI4
+	 ifacNaq1dDPpy/s9f2KqO/6D7niFfZJOAFH4pL/h8S+pISGVhNpkio/9Ysj357XYTZErP
+	 e017QND5mW1e16bgV90/V2eUTsrP4LICeEAyrAIz9aXT/gbx/7fmJnY5+/xIoCL85mSzA
+	 2X2svGVYRvzvbpy1dqFX5qeJh1s2xEm+Nd91iKxlKV9Z9p5QetcSk1aE4FgWChIZSyPgN
+	 9kxTXAi/AE0ANSQlSGw7MdjEZ2+6bf7H3f+YiMuDtQqqqVQHpZ0MDIiDWbktAEX7Nfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487919;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
-	b=hzjP3w6ZQsyE261FSYS5sWkvaFVVh6goAuGLODVzazynNZs5Rb6SFBEt5cUjszU2ydPT
-	 osPA7Je7xE9pQwDWlxKFUI7NkjANVH+qGZr4xZTSbZtg+jrTEXwfGEW5bAeQU5awiVGKi
-	 EbWsjwWN5gWEwxJ6IKUNhsffgc+/T1jhXU/XzqJGt4KUH3BmPCXlogaTVDVYk+uULCHjL
-	 Fyzx9MbDW+nF3zDOofDpGbfjj+ZsclypoN19YhW6nEWbp4CrfnSm9JrG3g1lzs5CsJC/y
-	 A0MmRSe1kz2nIEXaOYkSAdrdDqlOuhciYC2sqLSywXnEIGQxcC55E9eJ8DqPLArG/Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
+	b=459ukZlE5fjHjcIcda2x9+BHoCJA8UkHzkIM2qlAwxwvluevI02HbXEXq4yHQmh4Wb6c
+	 K8+e4d0p+PQL0hb+EDFJ9UV4XluJ4htB9kUaeBf7uh3Ngr9HyqnS3ZPfkVJC2PvnFOL90
+	 L+KRZxcxtKCUFWWC6E3kv6dKpZab7+JX9SPikAO2VUWXfTQ6C3/9LdwEBqiouw1+kROLN
+	 zwl0ftTcpMg94Og2Wq8WZr13jPRdRPBak9+eNjn7rQMOo2sutbRIfVdaN8RCO78WxkY9w
+	 7mEWxdImPVLOa2vEucTQZBJVwNoPID8HnHTzuLec8RIBE7eOELYA2XKc2oKBVfcJcaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EmFgJHG7;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0741B606A31D;
-	Thu, 17 Dec 2026 06:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0741B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20CB6606A31D;
+	Thu, 17 Dec 2026 06:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=EmFgJHG7
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=cVYIyI9hXI7iI4oMvdMGgEnlGS5YNE3RxLc6vi2Uue8=;
-	b=EmFgJHG7d+f4tTQpkiy6EPh4Z6IbBSTcNkKZxHeP8mOy8JwGfTG4+UTuNUlJfqPb2KpJsjlv9
-	OJu9SM5IolkzbHMSvFLxJDg5YAQBWWS0/OAwWnhPn+x5lg0kBI5ZQFRPTaYRlNoknkpmoyzX3FV
-	j9nMC28IEFGJWuTMSMoMWXk=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jqgPF4hsvz1cySj;
-	Thu, 17 Dec 2026 14:10:09 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id EB2774057C;
-	Thu, 17 Dec 2026 14:11:48 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 14:11:48 +0800
-Message-ID: <1bf02c0c-f60f-4610-aa08-94cda08b8bb9@huawei.com>
-Date: Thu, 17 Dec 2026 14:11:47 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4396A1F00936;
+	Thu, 17 Dec 2026 06:15:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797488108;
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IxaSi7xZDs7uhbX7rS8Z4oeIvcFhuuYWeR0r4z5W8cTI+MJcy+IFSZ2AFiUMS/BdK
+	 RReKDF1Qu1/vEhQbOuHwREJNHH1kT1KrkvMVEVJTBYrxySj8kfTjT7FHf6hNs9IkRI
+	 VKCRBb8labwybBay3h7HSEv0q+CrGi+za3/q8mrWOlFdJ/piLSHpPx9EIpNev7Vw2i
+	 Dh90WfQqEikcHgx6Fw8sitaZoQFqZ8xKV5hNDk+JEcPs71mehMc/dIwmxYfhwxReO4
+	 vcwxHTThfK9ekYAnRhwiHadGeyZ9V8UHgc2gQxe/xvEwqa3//19xvkWxp2Rv9IL+2w
+	 S/U3ndfTjswRA==
+Date: Thu, 17 Dec 2026 08:15:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN96CdUfQDO1Mxg@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
+ <ayN5yBOdiMQcgh_x@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,107 +84,49 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
- at freeze
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <179721961025.2127881.7900370718141885444.b4-review@b4>
- <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
- <179746008421.365485.9323261742568399381.b4-reply@b4>
-From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179746008421.365485.9323261742568399381.b4-reply@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayN5yBOdiMQcgh_x@kernel.org>
 
-Hi Pasha,
+On Thu, Dec 17, 2026 at 07:57:32AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > 
+> > For modular trusted keys, also test recovery after reloading trusted.ko
+> > and rebinding the TPM driver.
+> > 
+> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> OK, so this could be whole a lot simpler if written in bash. I was just
+> in mindset that I could not use tpm2sh command in it, and this is why
+> the somewhat large C based kselftest.
+> 
+> If that is fine, I could do that, and this would become much more useful
+> for review purposes. It would of course have `command -v tpm2sh` as the
+> skip-gate.
+> 
+> This is something I wanted to do but somehow ended up into this odd
+> conclusion that I now regret.
+> 
+> I mean this is whole a lot more digestable and easier to cross-check:
+> 
+> 	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+> 	trap 'keyctl unlink "$id" @u' EXIT
+> 	sectors=$(blockdev --getsz /dev/vdc)
+> 	dmsetup create data --table \
+> 	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
+> 
+> 	# ...
 
-Thanks for the detailed answers.
+Another thing I regret was moving tpm_transmit_cmd but it does not
+really change anything functionally. It was just convenient during
+developing this but should have been reordered at the end (but I
+forgot).
 
-We'll go with your suggestions and send a v3 shortly: reject
-seal additions with -EBUSY while the mapping is frozen, keep
-in-range content writes as they are, and replace the kexec
-round-trip selftest with a non-kexec case.
-
-Thanks again for the review,
-Long Wei
-
-=E5=9C=A8 2026/12/17 6:28, Pasha Tatashin =E5=86=99=E9=81=93:
-> On 2026-12-14 14:37:14+08:00, longwei (I) wrote:
->> Hi Pasha,
->>
->> Thanks for the suggestion. I agree with the general direction: consist=
-ently restricting what can be done to a preserved memfd would remove this=
- class of corner cases altogether, instead of chasing each of them indivi=
-dually.
->>
->> Looking at the current tree, much of this is already in place: SHMEM_F=
-_MAPPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec,=
- at finish) already makes ftruncate, fallocate and writes past EOF fail w=
-ith -EPERM while a memfd is preserved. So the remaining gaps are seals ad=
-ded after preserve, and in-range writes / writable mappings.
->>
->> Before I start on an implementation, a few points to confirm:
->>
->> Should in-range writes and writable mappings also be blocked while pre=
-served, or stay allowed? The folios are already captured at preserve, so =
-later in-range writes would be carried over naturally; I want to know whe=
-ther the intended invariant covers content as well, or only properties li=
-ke size and seals.
->=20
-> The invariant is about keeping the index-to-folio mapping and serialize=
-d=20
-> properties (size, seals) immutable while preserved, not freezing the=20
-> contents. Workloads (e.g., VMs backed by memfd) preserve their memory=20
-> while still running and need to keep reading and writing the existing=20
-> folios right up until kexec (and after retrieve before finish). Since=20
-> the folios are already preserved in place and marked dirty, content=20
-> writes carry over naturally.
->=20
->>
->> Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? N=
-ote that adding F_SEAL_WRITE already fails today with -EBUSY because pres=
-erve holds references on the folios; if the frozen check comes first, tha=
-t errno becomes -EPERM. I'd lean toward -EPERM for consistency with the o=
-ther frozen-path failures, unless you prefer otherwise.
->=20
-> Actually, -EBUSY is better than -EPERM for F_ADD_SEALS. On F_ADD_SEALS,=
-=20
-> -EPERM would signal a permanent condition.
->=20
->=20
->>
->> Since the restriction rides on the same frozen flag, it would also app=
-ly after retrieve() until finish(), like the existing restrictions. I ass=
-ume that interval is intended for seals too, and will make the selftest c=
-over it; please confirm.
->=20
-> Yes, that interval is intended too.
->=20
->>
->> For implementation I would put the check in memfd_add_seals() itself, =
-keyed on the shmem frozen flag (generic shmem state, so no LUO internals =
-leak into mm/memfd.c). Any preference against that?
->=20
-> I would say, that's the right place.
->=20
-> A small memfd_file_is_frozen() helper in mm/memfd.c (mirroring
-> memfd_file_seals_ptr() and calling a shmem helper in
-> include/linux/shmem_fs.h) keeps LUO internals out of mm/memfd.c.
->=20
->> Once the scope is clear, I'll replace the freeze-time re-sampling patc=
-h with one that rejects these operations while preserved, and convert the=
- selftest to a non-kexec case in liveupdate.c as you suggested.
->>
->> I've also replied to Mike's review of the current patches separately a=
-nd mentioned this direction.
->=20
-> Sounds good, thanks!
->=20
-
+Br, Jarkko
