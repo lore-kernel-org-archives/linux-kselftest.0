@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514037;
-	b=04sFDwq9z03XD8NpPjSba2lu2iwllwy3+GBGOSxo6eRy3u2r5FT81oUDIaUXxKbQO3y2
-	 WYETGYRg2Af30TVe2hjbUFbSiq2wGOhVHTK6d6mruIxZMk2GYqbcjFum7wTXSR3aVX2G7
-	 jaUdE/llAr7/zCUaYbM1dePZYo8DAI2f79aZgG2oEI8YXtwq6JzSrJDe9nPMFIjtnwy5V
-	 JSPHh1mrO/nAAj4Gi/zpaDxky58T+IK167+lQOaAznV+j3QpBA3/RJowSA2Sl943d7gT/
-	 IHum6sGGDoOwdlncVXUXKwKDws6yN9zyEtzZGkD1u5hcUVH/xDXXmJ5fcH8tU72yzNw==
+	t=1797514034;
+	b=p6Tc9m3YHHYbTOMFKVEFT9JX5P+MlNuGVhKoBP5SBahOmBSkfoJwzKAwryZKBF6FcYDJ
+	 OWnGl+00ELvCKJDjPay0mX/6DpyCTsj900+llMUhcmsYBnQrHN0ojcsWZ1kCUrbpNIkNH
+	 3KiiNFxnMUDPPxRF0l+OuD1Jl4swsfiTexYgJZAVDWgdmYYXTp8/JKNT+a2etgruu8tzf
+	 nUWv1zEXceKMH/tM0gOovNiGK89qx2TWL0xOonXInnQBlRFU0Xd5y1cAHjxs/Pa2ItzjR
+	 Qqs83EZ7pUd+Cvp6ZnU7W1ECyEKZPLnXZFOlZ1cA3UZ2T0YigmTFI6qrcob5jUv76pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514034;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
-	b=eMN8D3G4kN4qeyX11YrQkVZWVGP/MtljEfNMcT+G8IwgqDBsU5TGfDwzpJ0fSxphA/Ln
-	 9VP9kB0kDTPlzhRTxORK1K0/aoPI6Kzm8CHDX7LIZPq4dKtTDcj+D2BlPpzwqc4Xlnghm
-	 78EfzxQ8Qdc7n42J4fS1AYGuZP5nUhHMPPC2cwAmT0GuqszmDiOjfqH2oiweeOq7FazSy
-	 IVAi8afglKoPV/3YAKMn5vF6LN3VL8IoZyIC3L55ES2u9qnw7GAzreEHmig1m+VZZDBB1
-	 SnzPkiG6AwtmOaWZEfygCH99n72L3kpqg5VpCgYJ0sTRpuO2Ekfg8pmQMgv9Dvi3m6A==
+	bh=QU3ABXBhF7WRwzyvrUKM0oepDEASBAQRs8pF1VxCHOg=;
+	b=DDkqFGSPChrs1lCm9nU11KWIl+9Nwwa6cLblmu5AzuPsJnYg3CcN+4hYdRfzHgclZvtJ
+	 0uEg8Rbmsqh4jCIkJHwqMbR17JvYiuv0V9qo1czIgCfCJHQcNdjRCzOFmQVKnclf/Ysp7
+	 e7gTKNk1OwETL8s0xrdncMFb/wHjDENc3BpOjSSF+ibIKuVJNCg9E9579+uYlW6ShdXgt
+	 vuiBqpUAbYmOuaKnwv03RfasDA7rAT9VvqtxqFHljX1Ehj4PvdsJQVdy54fxGecs4TqEC
+	 3ZlANSsKgtvzvNMdvEui3hc/nENnkBHoz3+ax3OO5CNcNdFcZ/+Tnfqk41sDbFDRMQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8MOsms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2442606A6A2;
-	Thu, 17 Dec 2026 13:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDFC606A695;
+	Thu, 17 Dec 2026 13:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EF71F01805;
-	Thu, 17 Dec 2026 13:27:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8MOsms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86621F01571;
+	Thu, 17 Dec 2026 13:27:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514037;
-	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
+	s=k20260515; t=1797514034;
+	bh=QU3ABXBhF7WRwzyvrUKM0oepDEASBAQRs8pF1VxCHOg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UKNbQDITS9cEfU3F234GNUyNiupVnaJOPQ3la6nan9COPGKlU9dXP60BxOFkhUUhZ
-	 AUuTFYvFGnkqY0NO+1iZfj9KcdRjPUann6xxMV1lZw7heLcvWTQev5j4G06bCscrx4
-	 2jncVL8dHtUtV/6ZgeRTsVQ30QfmCWixxXuyH/dHXrh2glbkGywkIdVQAs3StxxGf6
-	 u8Elo2Nz6O3oMMhzNmHKf6Zzy7/9JY/CK2OUj59D/kbqDhhGJ1vw/zw94Ggd6IQwuM
-	 8XeyQC/HldQ5nOV0MzHHFGswJwDHmr7ZGW2tMRtOhCFxXFdFWOlPovz2KuH7S/GD7t
-	 8sPcMNzcOcpYA==
+	b=FY8MOsmsmKd9qkzZ2PlagJ31b3HlSdggsrjMNNfoRvCSc0KsrV6MHCusx46P7EMQY
+	 GpHR2trqjxpnWOYvX3p8PspoquSfMjPmaLiuolJ+Jk0gN+vrDoSUWeNzUmrISal79x
+	 A/JkVua5LPN6+JpxqbKNQlwP2crjzdJ4cbTBbKCWFdtgyKz9g9PQlnqqecxtUlBneC
+	 E9JjQOAvFAYc7Y6tR+wTpb2fCMTpwWlDecas18Z/8wTChSWk6xDAM4jBA8vMKONWZ9
+	 aFAPa4wog0OZjKSLFCZnuo0ua9xlZlcuiRYtCI5XqXi5OYsNV5G0v5TA1Vx5hP9F/A
+	 PRjrOykfO30iQ==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 08:26:52 -0500
-Subject: [PATCH v2 8/8] selftests/nfsd: test timestamp delegations as a
- local process sees them
+Date: Thu, 17 Dec 2026 08:26:49 -0500
+Subject: [PATCH v2 5/8] nfsd: publish complete CB_GETATTR samples by
+ generation
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v2-8-6806816116be@kernel.org>
+Message-Id: <20261217-delegts-wt-v2-5-6806816116be@kernel.org>
 References: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 In-Reply-To: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,407 +64,556 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14938; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=zJ1Ho/BY64Xo17JWPUJS9/sCq9XBlPWQodkFxZBwZ8A=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MsCrSemscE99R5GuaO5AJsCb/VGrrVeeog/
- /NPNSF1HV+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjLAAKCRAADmhBGVaC
- FbuYD/42Y/wqlbHs/3b2Df8NX3kGG3DqlSG/mWN7IWCHNFK5QXMPkzuf920b7stV4YvvjiwUDSD
- oFtrR9Rwrk1fRmkRyZTokXkJy0tDr7Ne5RDNlj+kWCRPpUJFB15DBpYQzh20hZTtvekmKLsiBJu
- CQsuk4wwryk0UFHi6Kdbu/Qmecjg+LzdN81cfrTzceVgZmCRivV1iCkC312LflUhZMY+NDCuB/4
- az/nphM3u7j8spXjTgtNmaVsUPmGmGVY2LoRn/hd/YaCtPQ40iDCJ/seA71+ULzRJOO8IMmX8uh
- m4uH/0fLjU1wpygH8+JhIerbMQXYeWSNH6Jc6VGJYFz8uuZXl72E7GDko7hTrJDEgNRZ2sgYtmt
- GVIwlp9f248p0InDLBPPmp43FJgPsqqS9ESTldE5NHoutJi2YhvB7E8fbIQONm134BzXtEXuI88
- CMHGoy+VTJXQk9GL95kTR/vHHNqzm78p0BK6BYJh3tOwHK2VL2hAcasWtth6mCO1/GyVQFSWOIy
- GITcFGPZYsmkNip2YETDLCSVbd6mSCCp5PNS6J69hMEdzceeyCx48Fp1rHDHvz5IrsPgx/XTe03
- KM+On1oPbsiUnUk3ZHdH/pEDhgg1Hr4hcyDEZDtOG2x3zADS1T3NWqk+lG5hpTFwTE3xuPAFkyn
- ZoVkadO6bTD4x7A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20228; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=IntVxFhb92AK+A4LqgWmMq2OYmenQxP2aNxHG65bDhk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+Mrfn8BpQLwa14pJYRCMMxJQ4cEgj8k7x0u4
+ WG2T67hYWmJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjKwAKCRAADmhBGVaC
+ FQxoEACHA7KTvPmwbURkvH7Ii0bYZNKNYsa9FRnI22cbvOeXMGvGEXeqikzw5eyI9Xc3ORNfVO+
+ 7Uksf9I0Mh8xFlSOoaGvPkqiopEmsSsKIwGI2p7Ey6Ayc52uEOsccQsPxOGkfd+8KoNWDi4qxWB
+ UavkDuU99Q5DGzHH7r/OgbhHsrSgcwcgG5bI1qvWfews0qSLuI2N/1n6/EXmwDFkXxqTaP1Ziuz
+ gQY+Z/DMLDVxyIhhP9LTmSRV/vrE5A1HSXRu2JI4kgvdA7QdSBb5BHCoUGG+z2X3FUeZy/bwZZU
+ 1OnOLVCOjBKWAF6NWGnOSWnKc9G7vClbaS8Yk3gKZmuF6QHXXy0bwD76zZAV3dkntK24L+dPZHi
+ kMO9ah6DOU+yBuNSP74N/fhUg8460NEKA/yNSKccNRdIXRt3lpFPmAdphdAiJE1tAmGuhoepQ3T
+ jRxXC/5n9gYeYs+/YpUZhmNTZSslXfDtD55Eo0x7n8gc/D/zBJbIcAtKYjakcfc7tdTR/3dMCOp
+ +Bv5uGeHjzHQhc0RurRP4jwpQMnXGZyn8ukHOawU2nPJs2M+27xrjDpGvtKmaUVRxpAqeAuycv7
+ jBbb/0WR8E2qP/qLkEcNCLNHZY2yGM4LZF0hWOEc1O1nPV+iY5jEh8d29WJn9gAVxzlRkbAdeuk
+ 4Q4UsZiKmbUOPnA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-In a private network and mount namespace, start an NFSv4-only nfsd that
-exports a tmpfs, mount it with the kernel's NFSv4.2 client over
-loopback, write files under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations,
-break the delegations with a local open, and stat the exported files
-directly:
+A GETATTR waiter reads the CB_GETATTR result straight from the decoder's
+ncf_cb_* fields. Problems:
+- another callback can start and overwrite them before an older waiter
+  reads them, so a waiter can mix two replies;
+- the callback core can clear RUNNING without calling ->done (no back
+  channel, courtesy client, ->prepare failure), leaving the waiter with
+  whatever status was there;
+- only the SIZE bit of the returned bitmap is checked, so a reply that
+  omits CHANGE after it was requested is compared using zero;
+- waiters share ncf_cur_fsize, and the encoder bumps ncf_initial_cinfo
+  without a lock, so a waiter holding an older sample can overwrite a
+  newer size, and a reply can pair a newer change attribute with an
+  older size.
 
-- flushed write: while the client holds the delegation, its flushed
-  WRITE doesn't move the file's mtime, and once the delegation is
-  returned, the file's mtime is the one the client gave its write. So
-  mtime never goes back below what a local process saw. Fails if the
-  client's own mtime didn't move with the write.
-- newer client time: a time the client sets past the server's mtime is
-  applied when the delegation is returned. Fails if the delegation was
-  returned before the recall.
+Publish results instead:
+- give each callback a sequence (ncf_cb_seq) under fi_lock when setting
+  RUNNING. Issue only while the delegation is hashed, checked under the
+  same fi_lock, under which unhashing takes it off fi_delegations, so
+  __destroy_client()'s callback drain covers it; an unhashed delegation
+  gets NFS4ERR_DELAY;
+- record both the encoded and the returned bitmaps;
+- in ->done, copy a reply into ncf_sample under fi_lock only if it
+  succeeded and has every requested attribute, and no newer sequence is
+  there (ncf_done_seq). A failure publishes nothing, so it can't replace
+  a good sample that a waiter hasn't read yet. ->done never sees a
+  requeued attempt with a cleared tk_status: requeueing returns before
+  ->done for NFSv4.1 and later, and NFSv4.0 clients get no write
+  delegations;
+- the waiter fails the callback unless ncf_done_seq reached its
+  sequence. A callback that failed, omitted an attribute, or ended
+  without ->done never reaches it;
+- choose the reply's change attribute and size under fi_lock. Each
+  sample newer than the last one reported bumps ncf_initial_cinfo once
+  and records its size. A waiter with an older sample reports the newer
+  one's. nfsd4_deleg_getattr_conflict() hands both to
+  nfsd4_encode_fattr4(), which no longer touches the delegation, so
+  nfsd4_put_leased_deleg() becomes static.
 
-The server, its exports, mountd and its lease and grace settings go away
-with the namespaces. nfs-utils runs there with empty configuration, so
-that the host's can't put the export table outside the private state
-directories or move the server's port or its lease and grace times. The
-run inside the namespaces checks that they are new, and that it holds
-the instance lock, before it touches anything. LOCALIO can only be
-turned off host-wide: the test turns it off while it runs, restores it
-first thing in its cleanup, and takes a lock so that only one instance
-runs at a time. The cleanup ignores TERM, which the kselftest runner
-doesn't follow with KILL, so it bounds the unmount itself. The test
-needs root, unshare, ip, flock and nfs-utils, and skips when leases are
-disabled, when it can't create the namespaces or mount nfsd in them, or
-when nfsd or the client lacks NFSv4 or NFSv4.2 support. A test whose
-client didn't get a timestamp delegation skips, and if neither did, the
-whole run reports a skip rather than a pass.
+The completeness check replaces ncf_cb_bitmap0, so a reply that omits
+SIZE still fails. A plain write delegation now also recalls when a reply
+omits CHANGE after requesting it. A request sent after ncf_file_modified
+was set omits CHANGE, and its reply is still complete. GETATTRs that
+share one callback now report the same change attribute instead of one
+bump each; they saw the same data. Otherwise the base semantics are kept
+for both delegation types.
 
+Fixes: c5967721e106 ("NFSD: handle GETATTR conflict with write delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- tools/testing/selftests/nfsd/Makefile            |   3 +
- tools/testing/selftests/nfsd/config              |   5 +
- tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 +++++++++++++++++++++++
- 3 files changed, 320 insertions(+)
+ fs/nfsd/nfs4callback.c |   7 +-
+ fs/nfsd/nfs4state.c    | 198 +++++++++++++++++++++++++++++++++++++------------
+ fs/nfsd/nfs4xdr.c      |  20 ++---
+ fs/nfsd/state.h        |  40 ++++++++--
+ 4 files changed, 197 insertions(+), 68 deletions(-)
 
-diff --git a/tools/testing/selftests/nfsd/Makefile b/tools/testing/selftests/nfsd/Makefile
-index 25c9346954be..d671db3b330d 100644
---- a/tools/testing/selftests/nfsd/Makefile
-+++ b/tools/testing/selftests/nfsd/Makefile
-@@ -7,4 +7,7 @@ TEST_GEN_PROGS += nfsd_lockd_netlink
- TEST_GEN_PROGS += nfsd_netns_isolation
- TEST_GEN_PROGS += nfsd_netns_stress
+diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
+index 24e89c3c2c6a..5bf9e1e37a6f 100644
+--- a/fs/nfsd/nfs4callback.c
++++ b/fs/nfsd/nfs4callback.c
+@@ -393,17 +393,18 @@ encode_cb_getattr4args(struct xdr_stream *xdr, struct nfs4_cb_compound_hdr *hdr,
+ 	struct knfsd_fh *fh = &dp->dl_stid.sc_file->fi_fhandle;
+ 	struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
+ 	u32 bmap_size = 1;
+-	u32 bmap[3];
++	u32 bmap[3] = { };
  
-+TEST_PROGS := nfsd_deleg_times.sh
-+TEST_INCLUDES := ../kselftest/ktap_helpers.sh
-+
- include ../lib.mk
-diff --git a/tools/testing/selftests/nfsd/config b/tools/testing/selftests/nfsd/config
-index c6407806b58b..2ef032cabcd5 100644
---- a/tools/testing/selftests/nfsd/config
-+++ b/tools/testing/selftests/nfsd/config
-@@ -12,6 +12,11 @@ CONFIG_INOTIFY_USER=y
- CONFIG_SUNRPC=y
- CONFIG_NFSD=y
- CONFIG_NFSD_V4=y
-+# nfsd_deleg_times.sh mounts the export with the kernel client, all in
-+# its own network namespace
-+CONFIG_NFS_FS=y
-+CONFIG_NFS_V4=y
-+CONFIG_NFS_V4_2=y
+ 	bmap[0] = FATTR4_WORD0_SIZE;
+ 	if (!ncf->ncf_file_modified)
+ 		bmap[0] |= FATTR4_WORD0_CHANGE;
  
- # nfsd_netns_stress leans on lockdep to find anything; without these the
- # soak still runs but proves very little.
-diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-new file mode 100755
-index 000000000000..cc97908204b7
---- /dev/null
-+++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
-@@ -0,0 +1,312 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Timestamp delegations (RFC 9754) as a local process on the server sees
-+# them. An NFSv4.2 client mounts a tmpfs exported by an nfsd running in a
-+# private network and mount namespace, over loopback, and writes files
-+# under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations. A local process
-+# stats the exported files directly.
-+#
-+# - The client is the authority for the file's times while it holds the
-+#   delegation: its flushed WRITE doesn't move mtime, and when it returns
-+#   the delegation, the mtime the client gave its write is the file's
-+#   mtime. mtime never goes back below what a local process saw.
-+# - A time the client sets past the server's mtime is applied when the
-+#   delegation is returned.
-+#
-+# The server, its exports, mountd and its lease and grace settings live
-+# and die with the namespaces. LOCALIO, which would bypass nfsd for the
-+# client's I/O, can only be turned off for the whole host: it is off
-+# while the test runs, and restored afterwards.
-+#
-+# Needs root, unshare, ip, and nfs-utils (rpc.nfsd, rpc.mountd, exportfs,
-+# mount.nfs4).
+ 	if (deleg_attrs_deleg(dp->dl_type)) {
+-		bmap[1] = 0;
+ 		bmap[2] = FATTR4_WORD2_TIME_DELEG_ACCESS | FATTR4_WORD2_TIME_DELEG_MODIFY;
+ 		bmap_size = 3;
+ 	}
++	/* ncf_file_modified can change before the reply is checked */
++	memcpy(ncf->ncf_cb_requested, bmap, sizeof(ncf->ncf_cb_requested));
+ 	encode_nfs_cb_opnum4(xdr, OP_CB_GETATTR);
+ 	encode_nfs_fh4(xdr, fh);
+ 	encode_bitmap4(xdr, bmap, bmap_size);
+@@ -737,7 +738,7 @@ static int nfs4_xdr_dec_cb_getattr(struct rpc_rqst *rqstp,
+ 		return status;
+ 	if (xdr_stream_decode_uint32_array(xdr, bitmap, 3) < 0)
+ 		return -EIO;
+-	ncf->ncf_cb_bitmap0 = bitmap[0];
++	memcpy(ncf->ncf_cb_present, bitmap, sizeof(ncf->ncf_cb_present));
+ 	if (xdr_stream_decode_u32(xdr, &attrlen) < 0)
+ 		return -EIO;
+ 	maxlen = sizeof(ncf->ncf_cb_change) + sizeof(ncf->ncf_cb_fsize);
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 8756a56d76f6..e2ca06e72211 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -2946,14 +2946,11 @@ static bool nfsd4_get_leased_deleg(struct nfs4_delegation *dp)
+ 	return true;
+ }
+ 
+-/**
+- * nfsd4_put_leased_deleg - release a delegation found through its lease
+- * @dp: delegation to release
+- *
+- * Drops the delegation and client references that the lease walk took.
++/*
++ * Drop the delegation and client references that the lease walk took.
+  * May free the client, so the caller must be able to sleep.
+  */
+-void nfsd4_put_leased_deleg(struct nfs4_delegation *dp)
++static void nfsd4_put_leased_deleg(struct nfs4_delegation *dp)
+ {
+ 	struct nfs4_client *clp = dp->dl_stid.sc_client;
+ 
+@@ -3869,6 +3866,43 @@ nfsd4_cb_recall_any_release(struct nfsd4_callback *cb)
+ 	nfsd4_put_client(clp);
+ }
+ 
++/* Did the reply return every attribute the callback asked for? */
++static bool nfsd4_cb_getattr_complete(const struct nfs4_cb_fattr *ncf)
++{
++	int i;
 +
-+SELF="$(readlink -f "$0")"
-+DIR="$(dirname "$SELF")"
-+source "${DIR}"/../kselftest/ktap_helpers.sh
-+
-+# stat's decimal point and the messages matched below
-+export LC_ALL=C
-+
-+NFSD=/proc/fs/nfsd
-+LOCALIO=/sys/module/nfs/parameters/localio_enabled
-+LOCK=/run/nfsd_deleg_times.lock
-+NS_ARG=--in-private-namespaces
-+WORK=
-+MOUNTD_PID=
-+NFSD_STARTED=
-+SAVED_LOCALIO=
-+DELEG=
-+
-+skip_all() {
-+	ktap_skip_all "$*"
-+	exit "$KSFT_SKIP"
++	for (i = 0; i < ARRAY_SIZE(ncf->ncf_cb_requested); i++)
++		if ((ncf->ncf_cb_present[i] & ncf->ncf_cb_requested[i]) !=
++		    ncf->ncf_cb_requested[i])
++			return false;
++	return true;
 +}
 +
-+# Outside the namespaces: check what's needed, then run in new ones. An
-+# argument marks the run inside them, which an inherited environment
-+# can't do, and the run inside checks that they are new.
-+if [ "$1" != "$NS_ARG" ]; then
-+	ktap_print_header
-+	[ "$(id -u)" -eq 0 ] || skip_all "must be run as root"
-+	for cmd in unshare ip flock rpc.nfsd rpc.mountd exportfs mount.nfs4 \
-+		   stat timeout touch; do
-+		command -v $cmd > /dev/null || skip_all "$cmd not found"
-+	done
-+	# nfsd grants delegations only if leases are enabled
-+	[ "$(cat /proc/sys/fs/leases-enable 2> /dev/null)" != 0 ] ||
-+		skip_all "leases are disabled (fs.leases-enable)"
-+	unshare --net --mount true 2> /dev/null ||
-+		skip_all "can't create network and mount namespaces"
-+	# One instance at a time: LOCALIO is shared by the whole host
-+	exec 9> "$LOCK" || skip_all "can't create $LOCK"
-+	flock -n 9 || skip_all "another instance is running"
-+	exec unshare --net --mount --propagation private "$BASH" "$SELF" "$NS_ARG"
-+fi
++/*
++ * Copy the running callback's result to ncf_sample, the only place
++ * waiters read it from. An older sequence never replaces a newer one.
++ */
++static void nfsd4_cb_getattr_publish(struct nfs4_cb_fattr *ncf)
++{
++	struct nfs4_delegation *dp =
++			container_of(ncf, struct nfs4_delegation, dl_cb_fattr);
++	struct nfs4_file *fp = dp->dl_stid.sc_file;
++	struct nfsd4_deleg_cb_sample *cb = &ncf->ncf_sample;
++	u64 seq;
 +
-+# setup() overlays /run, /var/lib/nfs and the NFS configuration, and
-+# starts nfsd: do that only in namespaces of this test's own, whatever
-+# the argument says,
-+for ns in net mnt; do
-+	self=$(readlink /proc/self/ns/$ns) && init=$(readlink /proc/1/ns/$ns) &&
-+		[ "$self" != "$init" ] ||
-+		skip_all "$NS_ARG given outside new namespaces"
-+done
-+# and only with the instance lock, which the run outside passes on fd 9
-+flock -n 9 2> /dev/null || skip_all "$NS_ARG given without the instance lock"
-+
-+cleanup() {
-+	# Restore LOCALIO first, and even if the runner's timeout fires
-+	# now, so that a stuck unmount can't leave it off host-wide
-+	trap '' HUP INT TERM
-+	[ -n "$SAVED_LOCALIO" ] && echo "$SAVED_LOCALIO" > "$LOCALIO"
-+	exec 3>&- 2>/dev/null
-+	if [ -n "$WORK" ]; then
-+		# A plain unmount lets the client's last RPCs, such as a
-+		# delayed CLOSE, finish while nfsd still answers them. TERM
-+		# is ignored here and the runner doesn't follow it with
-+		# KILL, so bound it, or a stuck one would hang the runner.
-+		timeout -s KILL 60 umount "$WORK/mnt" 2>/dev/null ||
-+			umount -f -l "$WORK/mnt" 2>/dev/null
-+		exportfs -u "127.0.0.1:$WORK/export" 2>/dev/null
-+	fi
-+	# All in this test's own network namespace
-+	[ -n "$NFSD_STARTED" ] && rpc.nfsd 0 2>/dev/null
-+	# mountd ignores TERM while it starts, and has nothing to save
-+	[ -n "$MOUNTD_PID" ] && kill -KILL "$MOUNTD_PID" 2>/dev/null &&
-+		wait "$MOUNTD_PID" 2>/dev/null
-+	if [ -n "$WORK" ]; then
-+		umount "$WORK/export" 2>/dev/null
-+		rm -rf "$WORK"
-+	fi
++	spin_lock(&fp->fi_lock);
++	seq = ncf->ncf_cb_seq;
++	if (seq > ncf->ncf_done_seq) {
++		cb->seq = seq;
++		cb->change = ncf->ncf_cb_change;
++		cb->size = ncf->ncf_cb_fsize;
++		cb->atime = ncf->ncf_cb_atime;
++		cb->mtime = ncf->ncf_cb_mtime;
++		ncf->ncf_done_seq = seq;
++	}
++	spin_unlock(&fp->fi_lock);
 +}
 +
-+# A file's mtime in nanoseconds, as stat(2) reports it
-+mtime_ns() {
-+	local t
+ static int
+ nfsd4_cb_getattr_done(struct nfsd4_callback *cb, struct rpc_task *task)
+ {
+@@ -3878,19 +3912,22 @@ nfsd4_cb_getattr_done(struct nfsd4_callback *cb, struct rpc_task *task)
+ 			container_of(ncf, struct nfs4_delegation, dl_cb_fattr);
+ 
+ 	trace_nfsd_cb_getattr_done(&dp->dl_stid.sc_stateid, task);
+-	ncf->ncf_cb_status = task->tk_status;
+-	/*
+-	 * A reply without SIZE leaves ncf_cb_fsize at zero, which the
+-	 * waiter would report as the file's size. Fail the callback, so
+-	 * the waiter recalls the delegation instead.
+-	 */
+-	if (!task->tk_status && !(ncf->ncf_cb_bitmap0 & FATTR4_WORD0_SIZE))
+-		ncf->ncf_cb_status = NFS4ERR_IO;
+ 	switch (task->tk_status) {
+ 	case -NFS4ERR_DELAY:
+ 		rpc_delay(task, 2 * HZ);
+ 		return 0;
+ 	default:
++		/*
++		 * Publish only a complete reply. A failure publishes
++		 * nothing, so it can't replace a good sample that a waiter
++		 * hasn't read yet, and that waiter's own callback fails
++		 * because ncf_done_seq never reaches it. ->done never sees
++		 * a requeued attempt with a cleared tk_status: requeueing
++		 * returns before ->done for NFSv4.1 and later, and NFSv4.0
++		 * clients get no write delegations, so no CB_GETATTR.
++		 */
++		if (!task->tk_status && nfsd4_cb_getattr_complete(ncf))
++			nfsd4_cb_getattr_publish(ncf);
+ 		return 1;
+ 	}
+ }
+@@ -4123,23 +4160,59 @@ static const struct nfsd4_callback_ops nfsd4_cb_notify_ops = {
+ 	.opcode		= OP_CB_NOTIFY,
+ };
+ 
+-static void nfs4_cb_getattr(struct nfs4_cb_fattr *ncf)
++/*
++ * Start a CB_GETATTR, or join the one already running. Sets @seq to the
++ * sequence whose result the caller must wait for. The sequence is
++ * assigned under fi_lock in the same section that sets RUNNING, so a
++ * joiner can't see RUNNING before the sequence is set.
++ *
++ * Returns false if @dp is no longer hashed. A callback issued while @dp
++ * is hashed is counted in cl_cb_inflight before __destroy_client() drains
++ * the client's callbacks: unhash_delegation_locked() takes @dp off
++ * fi_delegations under fi_lock, which is held here across the check and
++ * the issue, and the drain follows the unhashing.
++ */
++static bool nfs4_cb_getattr(struct nfs4_delegation *dp, u64 *seq)
+ {
+-	struct nfs4_delegation *dp =
+-			container_of(ncf, struct nfs4_delegation, dl_cb_fattr);
+-
+-	if (test_and_set_bit(NFSD4_CALLBACK_RUNNING, &ncf->ncf_getattr.cb_flags))
+-		return;
++	struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
++	struct nfs4_file *fp = dp->dl_stid.sc_file;
++	bool hashed;
+ 
+-	/* set to proper status when nfsd4_cb_getattr_done runs */
+-	ncf->ncf_cb_status = NFS4ERR_IO;
+-	ncf->ncf_cb_bitmap0 = 0;
++	spin_lock(&fp->fi_lock);
++	hashed = delegation_hashed(dp);
++	if (hashed &&
++	    !test_and_set_bit(NFSD4_CALLBACK_RUNNING, &ncf->ncf_getattr.cb_flags)) {
++		ncf->ncf_cb_seq = ++ncf->ncf_issue_seq;
++		/* ensure that wake_bit is done when RUNNING is cleared */
++		set_bit(NFSD4_CALLBACK_WAKE, &ncf->ncf_getattr.cb_flags);
++		refcount_inc(&dp->dl_stid.sc_count);
++		nfsd4_run_cb(&ncf->ncf_getattr);
++	}
++	*seq = ncf->ncf_cb_seq;
++	spin_unlock(&fp->fi_lock);
++	return hashed;
++}
+ 
+-	/* ensure that wake_bit is done when RUNNING is cleared */
+-	set_bit(NFSD4_CALLBACK_WAKE, &ncf->ncf_getattr.cb_flags);
++/*
++ * Wait for the result of callback @seq, or a newer one. Returns false if
++ * the callback timed out or ended without a complete result.
++ */
++static bool
++nfsd4_cb_getattr_wait(struct nfs4_delegation *dp, u64 seq,
++		      struct nfsd4_deleg_cb_sample *cb)
++{
++	struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
++	struct nfs4_file *fp = dp->dl_stid.sc_file;
++	bool done;
+ 
+-	refcount_inc(&dp->dl_stid.sc_count);
+-	nfsd4_run_cb(&ncf->ncf_getattr);
++	wait_on_bit_timeout(&ncf->ncf_getattr.cb_flags, NFSD4_CALLBACK_RUNNING,
++			    TASK_UNINTERRUPTIBLE, NFSD_CB_GETATTR_TIMEOUT);
++	spin_lock(&fp->fi_lock);
++	done = ncf->ncf_done_seq >= seq;
++	if (done)
++		*cb = ncf->ncf_sample;
++	spin_unlock(&fp->fi_lock);
++	return done;
+ }
+ 
+ static struct nfs4_client *create_client(struct xdr_netobj name,
+@@ -10919,10 +10992,10 @@ static unsigned int cb_getattr_drop_unchanged(struct inode *inode,
+ 	return valid;
+ }
+ 
+-static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation *dp)
++static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation *dp,
++				   const struct nfsd4_deleg_cb_sample *cb)
+ {
+ 	struct inode *inode = d_inode(dentry);
+-	struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
+ 	struct nfs4_file *fp = dp->dl_stid.sc_file;
+ 	struct timespec64 now, cb_atime, cb_mtime;
+ 	struct iattr attrs = { };
+@@ -10933,8 +11006,8 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
+ 
+ 	if (deleg_attrs_deleg(dp->dl_type)) {
+ 		now = current_time(inode);
+-		cb_atime = ncf->ncf_cb_atime;
+-		cb_mtime = ncf->ncf_cb_mtime;
++		cb_atime = cb->atime;
++		cb_mtime = cb->mtime;
+ 
+ 		attrs.ia_atime = cb_atime;
+ 		attrs.ia_mtime = cb_mtime;
+@@ -11028,7 +11101,7 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
+ 		 * FMODE_NOCMTIME keeps the holder's WRITEs from moving the
+ 		 * change attribute. A newer delegated mtime shows them.
+ 		 */
+-		ncf->ncf_file_modified = true;
++		dp->dl_cb_fattr.ncf_file_modified = true;
+ 	}
+ out_unlock:
+ 	inode_unlock(inode);
+@@ -11037,11 +11110,40 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
+ 	return ret;
+ }
+ 
++/*
++ * Choose the change attribute and size a GETATTR reports for @dp's file,
++ * under fi_lock. Each sample newer than the last one reported moves the
++ * change attribute of a modified file once. A waiter whose sample is
++ * older than one already reported reports that newer sample's size, so
++ * a newer change attribute never comes with an older size.
++ */
++static void nfsd4_deleg_getattr_report(struct nfs4_delegation *dp,
++				       const struct nfsd4_deleg_cb_sample *cb,
++				       struct nfsd4_deleg_getattr *dga)
++{
++	struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
++	struct nfs4_file *fp = dp->dl_stid.sc_file;
 +
-+	t=$(stat -c %.9Y "$1") || return 1
-+	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
++	spin_lock(&fp->fi_lock);
++	if (ncf->ncf_file_modified) {
++		if (cb->seq > ncf->ncf_cur_seq) {
++			ncf->ncf_initial_cinfo++;
++			ncf->ncf_cur_fsize = cb->size;
++			ncf->ncf_cur_seq = cb->seq;
++		}
++		dga->size = ncf->ncf_cur_fsize;
++		dga->has_size = true;
++	}
++	dga->change = ncf->ncf_initial_cinfo;
++	dga->has_change = true;
++	spin_unlock(&fp->fi_lock);
 +}
 +
-+ns_to_ts() {
-+	printf '%d.%09d' $(( $1 / 1000000000 )) $(( $1 % 1000000000 ))
-+}
-+
-+deleg_state() {
-+	grep -h "type: deleg" $NFSD/clients/*/states 2>/dev/null | grep "\"/$1\""
-+}
-+
-+# Open $1 on the client as fd 3 until the open gets a write delegation,
-+# and set DELEG to its state line. Grace has to end first. Not run in a
-+# subshell, which would close fd 3.
-+open_with_deleg() {
-+	for _ in $(seq 1 60); do
-+		exec 3<>"$WORK/mnt/$1"
-+		DELEG=$(deleg_state "$1")
-+		[ -n "$DELEG" ] && return 0
-+		exec 3>&-
-+		sleep 1
-+	done
-+	return 1
-+}
-+
-+# Break the client's delegation on $1 with a local open, which waits for
-+# the client to return it, then wait until nfsd no longer lists it.
-+return_deleg() {
-+	timeout 60 cat "$WORK/export/$1" > /dev/null || return 1
-+	for _ in $(seq 1 30); do
-+		[ -z "$(deleg_state "$1")" ] && return 0
-+		sleep 1
-+	done
-+	return 1
-+}
-+
-+# Open $1 with a timestamp delegation, or report why the test can't
-+# run. Returns 1 for a failure, 2 for a skip, after reporting either.
-+open_with_ts_deleg() {
-+	local name=$1 what=$2
-+
-+	if ! open_with_deleg "$name"; then
-+		ktap_test_fail "$what: no write delegation"
-+		return 1
-+	fi
-+	case "$DELEG" in
-+	*"access: wa"*) return 0 ;;
-+	esac
-+	exec 3>&-
-+	ktap_test_skip "$what: client didn't get a timestamp delegation"
-+	return 2
-+}
-+
-+setup() {
-+	local err saved
-+
-+	ip link set lo up || return 1
-+	# Private copies of the state nfs-utils keeps in files
-+	mount -t tmpfs tmpfs /run || return 1
-+	mount -t tmpfs tmpfs /var/lib/nfs || return 1
-+	mkdir -p /var/lib/nfs/v4recovery
-+	touch /var/lib/nfs/etab /var/lib/nfs/rmtab
-+	# And empty configuration: the host's could put that state outside
-+	# the masks (state-directory-path), reapply its own lease and grace
-+	# times, or move the server or the mount off what this test expects
-+	: > /run/empty.conf || return 1
-+	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
-+		if [ -e "$conf" ]; then
-+			mount --bind /run/empty.conf "$conf" || return 1
-+		fi
-+		if [ -d "$conf.d" ]; then
-+			mount -t tmpfs tmpfs "$conf.d" || return 1
-+		fi
-+	done
-+
-+	modprobe nfsd 2> /dev/null
-+	# Without a mount of its own, $NFSD would be the host's
-+	mount -t nfsd nfsd $NFSD 2> /dev/null || skip_all "can't mount nfsd"
-+	[ -e $NFSD/threads ] || skip_all "nfsd not available"
-+	[ -e $NFSD/versions ] && grep -q "+4" $NFSD/versions ||
-+		skip_all "nfsd has no NFSv4 support"
-+	modprobe nfsv4 2> /dev/null
-+	grep -qw nfs4 /proc/filesystems || skip_all "no NFSv4 client"
-+
-+	if [ -e "$LOCALIO" ]; then
-+		saved=$(cat "$LOCALIO") || return 1
-+		echo N > "$LOCALIO" || skip_all "can't turn LOCALIO off"
-+		# Restore only what was turned off
-+		SAVED_LOCALIO=$saved
-+	fi
-+
-+	WORK=$(mktemp -d) || return 1
-+	mkdir "$WORK/export" "$WORK/mnt" || return 1
-+	mount -t tmpfs -o size=64M tmpfs "$WORK/export" || return 1
-+
-+	echo 10 > $NFSD/nfsv4leasetime || return 1
-+	echo 10 > $NFSD/nfsv4gracetime || return 1
-+	exportfs -o rw,no_root_squash,fsid=0,insecure,no_subtree_check \
-+		"127.0.0.1:$WORK/export" || return 1
-+	# NFSv4 only: no rpcbind, no MOUNT protocol, no lockd. Without the
-+	# instance lock, so that a mountd left behind can't hold it.
-+	rpc.mountd -F -N 2 -N 3 9>&- &
-+	MOUNTD_PID=$!
-+	rpc.nfsd -N 2 -N 3 4 2> /dev/null || rpc.nfsd -N 3 4 || return 1
-+	NFSD_STARTED=1
-+
-+	if ! err=$(mount -t nfs4 -o vers=4.2 127.0.0.1:/ "$WORK/mnt" 2>&1); then
-+		case "$err" in
-+		*"not supported"*) skip_all "no NFSv4.2 client: $err" ;;
-+		esac
-+		ktap_print_msg "$err"
-+		return 1
-+	fi
-+}
-+
-+# While the client holds the delegation, its flushed WRITE doesn't move
-+# the file's mtime. Once the delegation is returned, the mtime the client
-+# gave its write is the file's mtime, so mtime doesn't go back below
-+# anything a local process saw.
-+test_flushed_write() {
-+	local what="flushed write" before client during after
-+
-+	open_with_ts_deleg f1 "$what" || return
-+	before=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	# A stamp of the WRITE would differ from the mtime at create
-+	sleep 0.1
-+	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
-+	sync "$WORK/mnt/f1" || { ktap_test_fail "$what: sync failed"; return; }
-+	client=$(mtime_ns "$WORK/mnt/f1") &&
-+		during=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+
-+	return_deleg f1 ||
-+		{ ktap_test_fail "$what: delegation not returned"; return; }
-+	after=$(mtime_ns "$WORK/export/f1") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	exec 3>&-
-+
-+	ktap_print_msg "local mtime at open $(ns_to_ts "$before")," \
-+		"after the flushed write $(ns_to_ts "$during")," \
-+		"client mtime $(ns_to_ts "$client")," \
-+		"after return $(ns_to_ts "$after")"
-+	if [ "$during" -ne "$before" ]; then
-+		ktap_test_fail "$what: mtime moved while the client held the delegation"
-+	elif [ "$client" -le "$before" ]; then
-+		ktap_test_fail "$what: client's mtime didn't move with its write"
-+	elif [ "$after" -ne "$client" ]; then
-+		ktap_test_fail "$what: client's mtime not applied on return"
+ /**
+  * nfsd4_deleg_getattr_conflict - Recall if GETATTR causes conflict
+  * @rqstp: RPC transaction context
+  * @dentry: dentry of inode to be checked for a conflict
+- * @pdp: returned WRITE delegation, if one was found
++ * @dga: returned change attribute and size to report, if any
+  *
+  * This function is called when there is a conflict between a write
+  * delegation and a change/size GETATTR from another client. The server
+@@ -11051,20 +11153,22 @@ static int cb_getattr_update_times(struct dentry *dentry, struct nfs4_delegation
+  * 18.7.4.
+  *
+  * Returns 0 if there is no conflict; otherwise an nfs_stat
+- * code is returned. If @pdp is set to a non-NULL value, then the
+- * caller must release it with nfsd4_put_leased_deleg().
++ * code is returned. On success, @dga says which of the inode's
++ * attributes the reply must replace, and with what.
+  */
+ __be32
+ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+-			     struct nfs4_delegation **pdp)
++			     struct nfsd4_deleg_getattr *dga)
+ {
+ 	struct nfsd_thread_local_info *ntli = rqstp->rq_private;
+ 	struct file_lock_context *ctx;
+ 	struct nfs4_delegation *dp = NULL;
++	struct nfsd4_deleg_cb_sample sample, *cb = &sample;
+ 	struct file_lease *fl;
+ 	struct nfs4_cb_fattr *ncf;
+ 	struct inode *inode = d_inode(dentry);
+ 	__be32 status;
++	u64 seq;
+ 
+ 	ctx = locks_inode_context(inode);
+ 	if (!ctx)
+@@ -11101,13 +11205,15 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		spin_unlock(&ctx->flc_lock);
+ 		return nfserr_jukebox;
+ 	}
+-	ncf = &dp->dl_cb_fattr;
+-	nfs4_cb_getattr(&dp->dl_cb_fattr);
+ 	spin_unlock(&ctx->flc_lock);
+ 
+-	wait_on_bit_timeout(&ncf->ncf_getattr.cb_flags, NFSD4_CALLBACK_RUNNING,
+-			    TASK_UNINTERRUPTIBLE, NFSD_CB_GETATTR_TIMEOUT);
+-	if (ncf->ncf_cb_status) {
++	ncf = &dp->dl_cb_fattr;
++	/* Not yet hashed, or already ended: the retry finds the outcome */
++	if (!nfs4_cb_getattr(dp, &seq)) {
++		status = nfserr_jukebox;
++		goto out_status;
++	}
++	if (!nfsd4_cb_getattr_wait(dp, seq, cb)) {
+ 		/* Recall delegation only if client didn't respond */
+ 		status = nfserrno(nfsd_open_break_lease(inode, NFSD_MAY_READ));
+ 		if (status != nfserr_jukebox ||
+@@ -11117,9 +11223,9 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		goto out_status;
+ 	}
+ 	if (!ncf->ncf_file_modified) {
+-		if (ncf->ncf_initial_cinfo != ncf->ncf_cb_change)
++		if (ncf->ncf_initial_cinfo != cb->change)
+ 			ncf->ncf_file_modified = true;
+-		else if (i_size_read(inode) != ncf->ncf_cb_fsize)
++		else if (i_size_read(inode) != cb->size)
+ 			ncf->ncf_file_modified = true;
+ 	}
+ 	/*
+@@ -11136,14 +11242,12 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		 * not update the file's metadata with the client's
+ 		 * modified size
+ 		 */
+-		err = cb_getattr_update_times(dentry, dp);
++		err = cb_getattr_update_times(dentry, dp, cb);
+ 		if (err) {
+ 			status = nfserrno(err);
+ 			goto out_status;
+ 		}
+-		ncf->ncf_cur_fsize = ncf->ncf_cb_fsize;
+-		*pdp = dp;
+-		return nfs_ok;
++		nfsd4_deleg_getattr_report(dp, cb, dga);
+ 	}
+ 	status = nfs_ok;
+ out_status:
+diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
+index b825f1ad0681..6f7331ff03c3 100644
+--- a/fs/nfsd/nfs4xdr.c
++++ b/fs/nfsd/nfs4xdr.c
+@@ -4045,7 +4045,7 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
+ 		    int ignore_crossmnt,
+ 		    struct nfsd_case_attrs_cache *case_cache)
+ {
+-	struct nfs4_delegation *dp = NULL;
++	struct nfsd4_deleg_getattr dga = { };
+ 	struct nfsd4_fattr_args args;
+ 	struct svc_fh *tempfh = NULL;
+ 	int starting_len = xdr->buf->len;
+@@ -4096,7 +4096,7 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
+ 	    (attrmask[1] & (FATTR4_WORD1_TIME_ACCESS |
+ 			    FATTR4_WORD1_TIME_MODIFY |
+ 			    FATTR4_WORD1_TIME_METADATA))) {
+-		status = nfsd4_deleg_getattr_conflict(rqstp, dentry, &dp);
++		status = nfsd4_deleg_getattr_conflict(rqstp, dentry, &dga);
+ 		if (status)
+ 			goto out;
+ 	}
+@@ -4104,18 +4104,12 @@ nfsd4_encode_fattr4(struct svc_rqst *rqstp, struct xdr_stream *xdr,
+ 	err = vfs_getattr(&path, &args.stat,
+ 			  STATX_BASIC_STATS | STATX_BTIME | STATX_CHANGE_COOKIE,
+ 			  AT_STATX_SYNC_AS_STAT);
+-	if (dp) {
+-		struct nfs4_cb_fattr *ncf = &dp->dl_cb_fattr;
+-
+-		if (ncf->ncf_file_modified) {
+-			++ncf->ncf_initial_cinfo;
+-			args.stat.size = ncf->ncf_cur_fsize;
+-		}
+-		args.change_attr = ncf->ncf_initial_cinfo;
+-		nfsd4_put_leased_deleg(dp);
+-	} else {
++	if (dga.has_size)
++		args.stat.size = dga.size;
++	if (dga.has_change)
++		args.change_attr = dga.change;
 +	else
-+		ktap_test_pass "$what: client's mtime applied on return"
-+	fi
-+}
+ 		args.change_attr = nfsd4_change_attribute(&args.stat);
+-	}
+ 
+ 	if (err)
+ 		goto out_nfserr;
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index 3048dedca028..37be0f9875ac 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -201,20 +201,43 @@ struct nfs4_cpntf_state {
+  */
+ #define NFSD_COPY_INITIAL_TTL 10
+ 
++/* A successful, complete CB_GETATTR result, published under fi_lock */
++struct nfsd4_deleg_cb_sample {
++	u64			seq;		/* issue sequence of its callback */
++	u64			change;
++	u64			size;
++	struct timespec64	atime;
++	struct timespec64	mtime;
++};
 +
-+# A time the client sets past the server's mtime is applied on return.
-+test_newer_client_time() {
-+	local what="newer client time" server want before after
+ struct nfs4_cb_fattr {
+ 	struct nfsd4_callback ncf_getattr;
+-	u32 ncf_cb_status;
+ 
+-	/* from CB_GETATTR reply */
+-	u32 ncf_cb_bitmap0;		/* word 0 of the returned bitmap */
++	/*
++	 * Scratch space for the one running callback. Waiters read only
++	 * ncf_sample, never these.
++	 */
++	u64 ncf_cb_seq;
++	u32 ncf_cb_requested[3];
++	u32 ncf_cb_present[3];
+ 	u64 ncf_cb_change;
+ 	u64 ncf_cb_fsize;
+ 	struct timespec64 ncf_cb_mtime;
+ 	struct timespec64 ncf_cb_atime;
+ 
++	/* Under fi_lock */
++	u64 ncf_issue_seq;		/* last sequence assigned */
++	u64 ncf_done_seq;		/* sequence of ncf_sample */
++	struct nfsd4_deleg_cb_sample ncf_sample;
 +
-+	open_with_ts_deleg f2 "$what" || return
-+	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
-+	sync "$WORK/mnt/f2" || { ktap_test_fail "$what: sync failed"; return; }
-+	server=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	# Half a second past the server's mtime, and in the past by the return
-+	want=$(( server + 500000000 ))
-+	sleep 1
-+	touch -m -d "@$(ns_to_ts "$want")" "$WORK/mnt/f2" ||
-+		{ ktap_test_fail "$what: touch failed"; return; }
+ 	bool ncf_file_modified;
++	/*
++	 * Changed only under fi_lock once the delegation is hashed, and
++	 * then only after ncf_file_modified is set.
++	 */
+ 	u64 ncf_initial_cinfo;
+ 	u64 ncf_cur_fsize;
++	u64 ncf_cur_seq;		/* sample ncf_cur_fsize came from */
+ };
+ 
+ /*
+@@ -977,7 +1000,6 @@ extern void nfsd4_shutdown_callback(struct nfs4_client *);
+ extern void nfsd4_shutdown_copy(struct nfs4_client *clp);
+ void nfsd4_get_client(struct nfs4_client *clp);
+ void nfsd4_put_client(struct nfs4_client *clp);
+-void nfsd4_put_leased_deleg(struct nfs4_delegation *dp);
+ void nfsd4_async_copy_reaper(struct nfsd_net *nn);
+ bool nfsd4_has_active_async_copies(struct nfs4_client *clp);
+ void nfsd_update_cmtime_attr(struct file *f, unsigned int flags);
+@@ -1048,8 +1070,16 @@ static inline bool try_to_expire_client(struct nfs4_client *clp)
+ 	return clp->cl_state == NFSD4_EXPIRABLE;
+ }
+ 
++/* What a GETATTR reports in place of the inode's own attributes */
++struct nfsd4_deleg_getattr {
++	u64	change;
++	u64	size;
++	bool	has_change;
++	bool	has_size;
++};
 +
-+	# The time must still be the client's alone, under its delegation
-+	before=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	if [ -z "$(deleg_state f2)" ] || [ "$before" -eq "$want" ]; then
-+		ktap_test_fail "$what: delegation returned before the recall"
-+		return
-+	fi
-+
-+	return_deleg f2 ||
-+		{ ktap_test_fail "$what: delegation not returned"; return; }
-+	after=$(mtime_ns "$WORK/export/f2") ||
-+		{ ktap_test_fail "$what: stat failed"; return; }
-+	exec 3>&-
-+
-+	ktap_print_msg "server mtime $(ns_to_ts "$server")," \
-+		"client set $(ns_to_ts "$want"), after return $(ns_to_ts "$after")"
-+	if [ "$after" -eq "$want" ]; then
-+		ktap_test_pass "$what: applied on return"
-+	else
-+		ktap_test_fail "$what: applied on return"
-+	fi
-+}
-+
-+trap cleanup EXIT
-+setup || ktap_exit_fail_msg "setting up the NFS export failed"
-+ktap_set_plan 2
-+test_flushed_write
-+test_newer_client_time
-+# If neither test got a timestamp delegation, nothing was tested
-+if [ "$KTAP_CNT_SKIP" -eq "$KSFT_NUM_TESTS" ]; then
-+	ktap_print_totals
-+	exit "$KSFT_SKIP"
-+fi
-+ktap_finished
+ extern __be32 nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp,
+-		struct dentry *dentry, struct nfs4_delegation **pdp);
++		struct dentry *dentry, struct nfsd4_deleg_getattr *dga);
+ 
+ struct nfsd4_get_dir_delegation;
+ struct nfs4_delegation *nfsd_get_dir_deleg(struct nfsd4_compound_state *cstate,
 
 -- 
 2.56.1
