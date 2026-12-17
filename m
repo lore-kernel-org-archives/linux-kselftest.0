@@ -1,60 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489923;
-	b=lBKXehUgf1F1hGHmgG5YAkG12Fruw0M8LNpqd1sEe+xhQZWG6erIeHFnWtj/OYzKswot
-	 KzJtPWiG6EhNpcVTfw/7EQgkI9rYR7Ddo0wCFCXJMNEjVdjb0E4ajdM0ZiRBKC2onjk3U
-	 ozlLj8pxU7EoR6i0tm1RJ+EEO46FSb2TEDu9uhSRVXt/trlXnJEhjUClWZcGNjO+SgTpT
-	 V44tFgm06dhu5a3ZXizKGp/kCDYRWMGixLOcPJ3mHli9/wyAG2XI+QEfz82kgOqawhVwT
-	 /70gTWIJqnCOf/c2JLzo6tu19C/KRbUg4X5PgyXH1dls5VmDwnLVcCJQ7D1GY6+3Rxw==
+	t=1797490545;
+	b=Z5MJSQvw8RKRK5+i0nR8JisogSLc+HnrB3XowDnVYYGL+NztJgElHVMXle9jbTOm7DWs
+	 i70HEH94w6GpDx8EfIuS4p9EalhKuK9NuiAPtPHPmHncVTKge5sieo75JO9PYZFMFRLxn
+	 8udaWs+PzOJ8+AdunVRrO/SexwfQy/DbzZixtOiKflgS2RaEI8AlKhyIr6wKORKUTb0Kp
+	 6rYUqsYbWauWqiLFy2XukT0tpBbrwtcjQJZLZuDnw8aonaGRJZymzIoZDIhBKQrjvcs9f
+	 +75RKafoGiLiMXa26yASjZ3rftk/nTjjJaT+G/GrBsqCfKyBVCIABr4gzZPyIRWhVRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489923;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RujR2bbHn92bAQn4lF2VN/7LV4a1S7xHYLRx9ZAl5wc=;
-	b=JZl/0a+qKQvEaDYPjp0IRocVJ2ryZC/JEEq5VMzqu41qsANUJgiZ15P2ux7d9LVnXoDo
-	 SQeft5NkFyw5fITtzfR/DcN4zLpOp/YzNjkW4BTWBpm2g1vDH/ofpBmGc85otSlOi4Gul
-	 ARunlsTbWsgiAGRh+pYPsa7TdIh3Y7FbjpUp1x/KxRh2cAkfLzQpST6jdIqRum7NLZcD8
-	 y4DQSvp/MWF6tzJWWaPDVzoAnAr6Zkng9N91T1CFlIl6/K+6JdYy1KVUZ7ZkdnBgpc5kT
-	 kuupgwkDwQv46RERrLGKWF8Q/cAy5Sh78gEfzKvEA0ivVYPl3n1K9sEEVztM4ggfmlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490545;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5TtU1+SkTibTMfqsIhxp3pGAr/dR5NTb7qoA5n+Oc8w=;
+	b=ozIoLSRm7ojqq+uwIZDTlcorcAZPc1cxIKHb7KAoNubQxnCGt7rDor0+3hBIkwrFiBLS
+	 3ypI3X1ypZMrF2TOSeYUNydib2kSRTwogv73WAu3VTAPJ5LCvsLFKygZiLLoY93ReDUXu
+	 47xvUuS670lnXeU39ZS9em4NWB/8AZTvNAU9ZPP5meOmBwz8LLRD6YXUX+HjfEYazXGST
+	 8Sjvfw4y/OtX3gVuvi+yChzMx32PXUvMZSaofl6iCq2LHOCyLHJzKhV6oDZ2iI+r1ENRh
+	 SCKyb9XjupvvBffQH/3th08jtVTjGKa9IiCOi1uwPsTQluMtDwlMTxUEZoxaluiiCaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd4AYZB7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT;
+	arc=none smtp.remote-ip=95.215.58.83
+Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2FC606A322;
-	Thu, 17 Dec 2026 06:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0E6606A32E
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0E6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd4AYZB7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671001F00936;
-	Thu, 17 Dec 2026 06:45:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489923;
-	bh=RujR2bbHn92bAQn4lF2VN/7LV4a1S7xHYLRx9ZAl5wc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bd4AYZB7Eji4tPks6b6zuqAvPuZtRFfFfc5AsliMMYfqFJ9k92xaLw+GKszh9nkPD
-	 C694pnDXq2G0saqDmedy2RY8rQgBOn9GiU562vwuQj3nfbpm3jNrgF8Zm4gV+2RN4I
-	 Gp2ZSr0m47nxQelK5rpCHX4G2UGf+OzrL2JWCb1KbDJ494viGv2wpXKoAg+bYWbx6K
-	 k0fsM3SvjFXRR/hTQHpZdR0y/AcTszOUJpehNd67sRJ6K2Wc4Mc/ynvcy72Ey7xz6j
-	 xFJvw2LZmtGehnQ5cuPyoubzbM/UdACpHiiU7HVZQKYcPYhpzOpG4/ziZTaQ2Oaglf
-	 CLYOvG2wCirwA==
-Subject:
- Re: [PATCH net 1/2] tcp: record the TSval of ACKs sent by a request socket
-From: netdev-bot+sashiko@kernel.org
-To: tobias@hueske.digital
-Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 06:45:21 +0000
-Message-ID: <179748992191.3147.8934229598109959133@kernel.org>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ctz42hnGj/6ns1XGwxosrhNFrqhQjC8t3+RbkUkwgMI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797490542; v=1; x=1798095342;
+ b=E0sNh1jToWIJocgaSQ6yy8D6k3eEGNmaJAsOKOSfzoyBYoZuSE3kRAit6pu4savnDH8IucRd
+ oQYQSEz//qWG2znBHWUmwO31WxnMxHG9ouVzBgegedxqWX5lx3LLXGzAIJJNhiaiXFnUP3cMso9
+ F0yHKcLhN7bJ5W1/xkpUze1o=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id d6faf72afebb7d8d;
+	Thu, 17 Dec 2026 06:55:41 +0000
+X-Mizu-Trace-ID: d6faf72afebb7d8d
+X-Migadu-Flow: FLOW_OUT
+From: Hui Zhu <hui.zhu@linux.dev>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	JP Kobryn <jp.kobryn@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	davem@davemloft.net,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	KP Singh <kpsingh@kernel.org>,
+	Tao Chen <chen.dylane@linux.dev>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Anton Protopopov <a.s.protopopov@gmail.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Tobias Klauser <tklauser@distanz.ch>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Rong Tao <rongtao@cestc.cn>,
+	Hao Luo <haoluo@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Xu <jeffxu@chromium.org>,
+	mkoutny@suse.com,
+	Jan Hendrik Farr <kernel@jfarr.cc>,
+	Christian Brauner <brauner@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Brian Gerst <brgerst@gmail.com>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Paul Chaignon <paul.chaignon@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low protection requests
+Date: Thu, 17 Dec 2026 14:55:11 +0800
+Message-ID: <cover.1797488932.git.zhuhui@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,174 +120,125 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+This is v3 of the RFC "memcg_ext: dynamic memory.low and memory.min
+protection" [1].  It lets a BPF policy request memory.low protection and
+be arbitrated like a write to memory.low, instead of deciding whether
+reclaim skips the cgroup.  The design is unchanged from v2 [2]; v3
+rebases onto current for-next, cleans up the commit messages and updates
+the measurement.  For review convenience it bundles Shakeel Butt's
+bpf_memcg_ops base [3] (patches 1-3) with the protection work.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The RFC let a policy skip reclaim for a cgroup whose usage was above what
+its parent affords, bypassing the cap effective_protection() applies to
+keep delegation safe.  The fix, from v2 and kept here, collects the
+request before the effective value is derived and claims
+max(memory.low, request), capped by the parent's effective protection and
+shared among siblings by the same code as a declared value.  A request
+moves protection within the parent's budget but cannot lift the subtree
+above it.  memcontrol.h is untouched.  The callback now runs for every
+memcg on every pass; with nothing attached a call is a page counter read,
+a static key check and a comparison - measured at ~59k calls per 30s
+window, 58ns each, 0.01% of one core.
 
-- [Medium] The patch reads the TSval at function entry (`u32 tsval =
-  tcp_rsk_tsval(tcp_rsk(req));`, tcp_ipv4.c:1090 / tcp_ipv6.c:1224).
-- [Low] tcp_v4_reqsk_send_ack() (net/ipv4/tcp_ipv4.c:1155-1156) and
-  tcp_v6_reqsk_send_ack() (net/ipv6/tcp_ipv6.c:1284-1285) update…
+The review asked why userspace cannot just write memory.low - the same
+question Michal asked on the v7 thread [4].  The conclusion, substantiated
+by the data below: deciding at the collection point protects the victim
+far better than a userspace agent writing memory.low - even one polled as
+fast as 1ms - and at a small fraction of its CPU.  Userspace can write
+memory.low, but only between reclaim passes: direct reclaim examines
+memcgs one at a time, and in a burst the working set is stolen within a
+pass, before an agent can be woken, read, decide and write.  The in-hook
+policy decides inside that pass and closes the window.
 
---
+Here is how it was tested.  Three arms run the same policy on the same
+evidence - the fall rate of the victim's memory.current, which reclaim
+uncharges synchronously - and differ only in where the decision runs: U, a
+userspace agent on a 5ms timer; B1, a bpf_wq callback on a 5ms timer whose
+verdict the hook executes, the control for "the action runs in the kernel";
+B2, the hook deciding from ctx->usage on every protection pass, the only
+arm that claims something userspace cannot do.  The workload places a
+victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+(112M of file cache rewritten continuously) and a one-shot 64M anon burst
+C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+7.4.0-rc4, 15 rounds in rotating order with a per-round sanity gate and
+cache dropped between runs:
 
-tcp: record the TSval of ACKs sent by a request socket
+  pages stolen from A, median [IQR]
+    B2 in-hook     1108 [897-1346]
+    U  user        6297 [5690-7168]
+    B1 bpf-poll    5153 [4590-5588]
 
-This patch stores the TSval of ACKs sent by a request socket in
-snt_tsval_last. These are the out-of-window, PAWS-rejected and challenge
-ACKs, and the change lets tcp_check_req() accept a peer that echoes that
-TSval. It fixes stalls with TCP_DEFER_ACCEPT, where such echoes were
-dropped as TcpExtTSEcrRejected, and it changes both the IPv4 and IPv6
-reqsk send_ack paths.
+B2 is 5.7x below U and 4.7x below B1 (Mann-Whitney p < 1e-5), with
+complete separation: B2's worst round (1478) beat both other arms' best
+(3564 / 3622) in all 15 rounds.  B2's whole in-hook cost is 0.01% of one
+core, 2.6% of the userspace agent's CPU.  B1 polls in the kernel and is
+still 4.7x worse than B2 - what matters is deciding at the collection
+point, not merely running in the kernel.  Sweeping U's polling interval
+(1/5/20/100ms) maps its latency/CPU frontier: even at 1ms U leaks 2384
+pages at 386ms of agent CPU, which B2 beats (1108) at 1/113 of that CPU.
+A PSI-poll trigger never fired: the victim stalls ~0.5ms/s, far below the
+trigger, while the filler stalls 30-46ms/s, so PSI-on-the-victim cannot see
+the theft.  The full method, protocol and raw rows are in the repository
+[5]; this run's CSV and per-run logs are at [6].
 
-> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> index c817120aa1480..5367d9dc34cf7 100644
-> --- a/net/ipv4/tcp_ipv4.c
-> +++ b/net/ipv4/tcp_ipv4.c
-> @@ -1087,6 +1087,7 @@ static void tcp_v4_timewait_ack(struct sock *sk, struct sk_buff *skb,
->  static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
->  				  struct request_sock *req)
->  {
-> +	u32 tsval = tcp_rsk_tsval(tcp_rsk(req));
+memory.low is soft protection: reclaim can still override it when the
+parent's max cannot be satisfied from unprotected supply (this run had no
+such override storms).  memory.min, the hard guarantee, is out of scope.
 
-[Severity: Medium]
-Can the later store move snt_tsval_last backwards, or even below
-snt_tsval_first?
+Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+Patch 5 is the core change: page_counter grows low_req, the claim becomes
+max(low, low_req), and the callback moves to
+mem_cgroup_calculate_protection() so the request is collected before elow
+and recomputed every pass, with no cleanup on detach.  Patch 6 adds a
+selftest checking one request against three parent memory.low budgets
+(0/2M/16M): the effective value stays 0, is capped, or is granted in full
+with reclaim skipping the victim.
 
-The TSval is now read when the function starts. The TCP-AO/MD5 key setup
-runs after that: tcp_ao_do_lookup(), kmalloc(GFP_ATOMIC) and
-tcp_v4_ao_calc_key_rsk(). Only then is the value written to
-snt_tsval_last.
+[1] https://lore.kernel.org/all/cover.1793086858.git.zhuhui@kylinos.cn/
+[2] https://lore.kernel.org/all/cover.1794393349.git.zhuhui@kylinos.cn/
+[3] https://lore.kernel.org/all/20260921192559.2619635-1-shakeel.butt@linux.dev/
+[4] https://lore.kernel.org/all/cover.1779760876.git.zhuhui@kylinos.cn/
+[5] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109
+[6] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109/log/run-20261216-064618
 
-Request sockets are handled without a lock. tcp_synack_options() writes
-the same fields from other CPUs, and nothing orders those writes against
-this store:
+Hui Zhu (3):
+  selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+  memcg_ext: arbitrate low protection requests like memory.low
+  selftests/bpf: Add bpf_memcg_ops protection test
 
-net/ipv4/tcp_output.c:tcp_synack_options() {
-    ...
-		if (!tcp_rsk(req)->snt_tsval_first) {
-			if (!opts->tsval)
-				opts->tsval = ~0U;
-			tcp_rsk(req)->snt_tsval_first = opts->tsval;
-		}
-		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, opts->tsval);
-    ...
-}
+Shakeel Butt (3):
+  memcg_ext: add cgroup-attached bpf_memcg_ops
+  memcg_ext: allow BPF to defer memory.high enforcement
+  selftests/bpf: add a cgroupfs lock-holder bpf_memcg_ops sample
 
-A SYNACK retransmit can land between the read and the store. The older
-TSval then overwrites the newer one, and the peer's echo of that SYNACK is
-dropped as TcpExtTSEcrRejected. The commit message mentions this race.
-Reading the TSval before the AO crypto makes the window wider than before
-this patch, though.
-
-There also seems to be a case where last ends up below first.
-tcp_conn_request() hashes the req before it sends the first SYNACK:
-
-net/ipv4/tcp_input.c:tcp_conn_request() {
-    ...
-		if (!want_cookie &&
-		    unlikely(!inet_csk_reqsk_queue_hash_add(sk, req))) {
-			...
-		}
-		af_ops->send_synack(sk, dst, &fl, req, &foc,
-    ...
-}
-
-Another CPU can process a segment for the same 4-tuple in that gap. If it
-has no ACK flag, a non-zero TSecr, and is out of window or TSecr-rejected,
-it reaches the reqsk send_ack. It is not rate limited, because
-last_oow_ack_time is still 0:
-
-CPU1                                  CPU2
-tcp_conn_request()
-  inet_csk_reqsk_queue_hash_add()
-                                      tcp_check_req()
-                                        tcp_v4_reqsk_send_ack()
-                                          tsval = T1
-  send_synack()
-    tcp_synack_options()
-      snt_tsval_first = T2
-      snt_tsval_last = T2
-                                          snt_tsval_last = T1
-
-With last < first, the check in tcp_check_req():
-
-	tsecr_reject = !between(tmp_opt.rcv_tsecr,
-			tcp_rsk(req)->snt_tsval_first,
-			READ_ONCE(tcp_rsk(req)->snt_tsval_last));
-
-evaluates between(x, T2, T1). That wraps in u32 and accepts almost any
-TSecr.
-
-Would this turn off the check from 3ba075278c11 for this request until
-the next SYNACK or reqsk ACK?
-
-Could the TSval be read just before the store instead? The store could
-also only move snt_tsval_last forward (for example with after()), and be
-skipped while snt_tsval_first is still 0.
-
-tcp_v6_reqsk_send_ack() has the same pattern.
-
->  	struct tcp_key key = {};
->  
->  	/* sk->sk_state == TCP_LISTEN -> for regular TCP_SYN_RECV
-> @@ -1148,11 +1149,17 @@ static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
->  			key.type = TCP_KEY_MD5;
->  	}
->  
-> +	/* tcp_check_req() accepts a TSecr between the first and the last TSval
-> +	 * the request socket sent: record the one of this ACK.
-> +	 */
-> +	if (inet_rsk(req)->tstamp_ok)
-> +		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
-
-[Severity: Low]
-Can this record a TSval that is never sent?
-
-The ACK is sent with tsecr = req->ts_recent. tcp_v4_send_ack() only adds
-the timestamp option when tsecr is non-zero:
-
-net/ipv4/tcp_ipv4.c:tcp_v4_send_ack() {
-    ...
-	if (tsecr) {
-		rep.opt[0] = htonl((TCPOPT_NOP << 24) | (TCPOPT_NOP << 16) |
-    ...
-}
-
-tcp_openreq_init() sets ts_recent from the TSval of the SYN, and
-tcp_check_req() can update it later. A peer whose TSval is 0 leaves
-tstamp_ok set with ts_recent == 0. The ACK then carries no timestamp
-option, but snt_tsval_last still moves to the current TSval.
-
-That does not match the new comment ("record the one of this ACK"). It
-also differs from tcp_synack_options(), which only updates
-snt_tsval_last in the branch that actually sends OPTION_TS.
-
-Should the condition match the one the sender uses, for example:
-
-	if (inet_rsk(req)->tstamp_ok && req->ts_recent)
-
-The same applies to tcp_v6_reqsk_send_ack(), because
-tcp_v6_send_response() also only adds the option when tsecr is non-zero.
-
-> +
->  	/* Cleaning ECN bits of TW ACKs of oow data or is paws_reject */
->  	tcp_v4_send_ack(sk, skb, seq,
->  			tcp_rsk(req)->rcv_nxt,
->  			tcp_synack_window(req) >> inet_rsk(req)->rcv_wscale,
-> -			tcp_rsk_tsval(tcp_rsk(req)),
-> +			tsval,
->  			req->ts_recent,
-
-[ ... ]
+ MAINTAINERS                                   |   1 +
+ include/linux/bpf-cgroup-defs.h               |  21 +-
+ include/linux/bpf-cgroup.h                    |   5 +-
+ include/linux/bpf.h                           |   2 +-
+ include/linux/bpf_memcontrol.h                | 157 +++++++++
+ include/linux/cgroup.h                        |   7 +
+ include/linux/page_counter.h                  |   8 +
+ include/linux/sched.h                         |   4 +
+ mm/bpf_memcontrol.c                           | 271 ++++++++++++++-
+ mm/memcontrol.c                               |  61 +++-
+ mm/page_counter.c                             |  51 ++-
+ .../bpf/prog_tests/memcg_ops_lockholder.c     | 309 ++++++++++++++++++
+ .../bpf/prog_tests/memcg_ops_protection.c     | 297 +++++++++++++++++
+ .../bpf/progs/memcg_ops_lockholder.c          | 222 +++++++++++++
+ .../bpf/progs/memcg_ops_protection.c          |  82 +++++
+ 15 files changed, 1482 insertions(+), 16 deletions(-)
+ create mode 100644 include/linux/bpf_memcontrol.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_protection.c
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-tsecr-reqsk-ack-v1-0-de83533e284d%40hueske.digital
+2.43.0
+
