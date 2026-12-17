@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797530661;
-	b=273XPomy+aSemfzp3CIpUQnSOvQxqyjB1IFJHTrkGcXuwDSfdefNtjhqFahHgOdyZJH4
-	 fUwiSzHv5/t1fOM2qHbBVKtSUqKo38edonv3lSrilIk1KxrvOgOtUG/2S2wSdkFDq+IQB
-	 1Y6JvZdqAn+h+GINXnZjV53ZVFHqEtU1P3yz8/BYhcD2u6meg1TLG7pYnKBID+Jpu9MN4
-	 gjTVByq5lxQ+dJUFpkYK2bRw3g0MreRC8sGuYTuTVjK60XKKMVtAMNIDHSTUuZpXyUK8L
-	 FMYA8SUp3Hu0wjZqQyjLT5j8LHpAXzQZ/7qyPp5ahOsF7FW/SdN+pO2sY9yhqK1N43Q==
+	t=1797530758;
+	b=OEWt/JrCUF4hCsa0EiVn77EER8S3iuo321ff7NQpIn0CMwG97ZATUWy7B6OeAi3pAFaM
+	 ovkb/WdZ5vcjRiT+v1HxuWMPx2MbBOBz2QRycp63kI6DvsTkoqt6bGgWFaWmh7C7z1Jat
+	 1XQDV5h0yIfifQNmb7GvdCEV9OJeAb8QUvEQhwva/O0YX4U24s5rShBoPDNBgZA1y/uBN
+	 ggoWxNia4scF7wWpQxMxt2SCEo7yA33nu//CuZyPpwa6GeQAa7a2oofDGUZAO7kMSFutl
+	 z3Je4+pAIwJXy+TOD165w7ZXoSDpw5PJxKkXevY68g8d0suNfHPCNqCG90gc3SSMlDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530661;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	b=qLadxECMxTnTwg0xh0e1zCSg+Xqikzulg+MnfAf+H07PSHvAo5bV3F6GEF4vGcyifTci
-	 Mpa77+xf2shfaIrvf10aHVjBKz8kfPaV3MEdpdFI1/n/Wpi3vgUiiLSH7YH0oDRuOhEp0
-	 C/xGE89gRUJwxfARsbcl93KRf/p0jrMNHnWh8EHhHMjMovkZ7EH1cbCK3ydcXklOBPHrA
-	 5A6SMPdggMJ1XbjOM2f9C/b/rKdBi80PbfQeKHiQD7f+f9jNUE+V8FCGIDjUI5sdwHtYy
-	 n73Aw1vIeJsaGL1vPER8yWvpkYot6UsE6h6BzycsqguaA6n1zh09rHey/o78M2Jodbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+	b=FvDI6BQ6tlez663mfHa0WEu11fST9hpBN2Au/xiHOGQftQGK13NdXDjGPqnGsAI1Ca6L
+	 x668r2jlUjyt3bBHw6sEQgTdWp7SIoRcqZbkRDk/yvEow/I5bAgjJ+NRVl1S7vCkzyEWn
+	 ijhhk5+4SqTrF1RBMytGcGfRl66Aet8GhItkTvZX3O0UvQIJc+p3tCqsT21bWpTPOenI6
+	 gMNHshSAxNbJOFDMrXweMbpASrGcaPnSfBg4NDtty2fPhs6YislC6OgtVKqjuAjk6PFf9
+	 VFRo2xSVk0SPrm8tc2vQxT7m5fNrzWvS/cj4Om4jKZDK1d1JCe2fseMVAMrPNU0WEOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuWVtZao;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EAF606A32D;
-	Thu, 17 Dec 2026 18:04:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuWVtZao
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797530661;
-	b=uZxE+l5Oqo8l9JlQ8D9xEI3GYs1FfNbRKi8RMQ6b810YamrC+OZXJucr0LGTYbygNwac
-	 G1IWFGb9NrfFUryYlkuSB5HT/TMbrVDqQ3VQB9dfdc1u5MjFKC8f0C7lVJ5omva3XsiGJ
-	 DEeWpEdJHeOOtaKEPbKCzWDF8bj/9j6M9K4pGRxns1wNKbYSR07G8JDWuJ9/vaMnJmMO6
-	 +Y3lR8hH2NXXx48t7vSa3Deo/DlWhS3clOKnn3zY5d8T8omBmg0czGzLO9av1A+G2t5rj
-	 KcF+Nj/tuPpZAjjuqh+mMpx/nOMVcrytp/ghz/I3NXj95S1sqIFALrpkBTHIVTUPYxg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797530661;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	b=sW6MOYwBuc7uv31GZ5Ac8tpg0QldGU4HEFJedOx9gv+KS565LWFC70WNOirdRGWSBPKI
-	 peesFYRdnG+F2JrcyxrfXiMioIB3LCFzp6AhoYEz+5pNPMB+I+hE+jMfIzK537v1paBjN
-	 iEdRrc3fQuEIKRbSBddtg6jhIhGoUvxYbKJxX/V39yW/9UkypNdK4KpbxiplZflUeeznA
-	 iY5ERZhqKIbH9oxw7xvIZq04xUV979Szzi/xQkjWAVAxL64P2YQlVsvJytYRnog6ToLXg
-	 KVtA6O8Ngodxyt3botQlYA9r+MkTvEHNAprJl5A5mm0g9L+sBxPWlmzLNcCjPUaRf3A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 945C21F000DB;
-	Thu, 17 Dec 2026 18:04:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530660;
-	bh=WVR/+Ua5YTQe3hbKN3zbg/FXb/qFAvkkHDh/5eH9YrE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PuWVtZaoJWCFp/m8sdpzyzrdzuplFvAYVVXeEyhLUGqTXX0RFyQTSHOC5moTbNl1e
-	 gtO2ZrwjoZxXIhVb5aSBqkEzzF1vHVeszMy6iuNtbCql+Jw3uuI54BUh4PJNDDAIm4
-	 97Rwca7gncrT5+YMTRyonYV2uA4bIghmSv8p1Ro1PRrSXf8TIPdvUazGHIiD84ntzC
-	 nGGs+cVzoaOGpVtWQOuu243gjsIAA808uB27Iu1G3QWuz2IrkPDsgxQ67XByFcC+/R
-	 OdS6Myp1CFPowOztwLyixYu+3lkymSYJ4kbnF1kIKMEGZzWw6TnZKKN2vtJMRGTII/
-	 Bm/Fao+uhXV2A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1FA18411B3;
-	Thu, 17 Dec 2026 18:04:19 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 18:04:15 +0000
-Subject: [PATCH RFC nf-next v3 2/2] selftests: netfilter: check source MAC
- changes on a bridged flow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FD9606A683
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:05:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FD9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KXzXT6GW
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-560369c1dbbso3171cf.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:05:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797530757; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R1rT9rkc3HAqDHtDz9iEWAmLgE4YGcge6BvaGQQI8NEqg/g6tCQmGIEwzOTEdNX/l9
+         YeODBcCHUDwZvxXxbJTkQ/8OH6WINxHy2NA0DpCQvOcArfgO1aNwo4TfBDMqVE4X+DzJ
+         2jTH1yoa+LseMtCTsRMsOEcU6Ncm+na4LygpubNwO+/Hhej1Q9hzk4BNip9CPExf0XP4
+         j7a4oP/qUkPSU0GbpNqHpgpXP8wNCe7ESp2Z+0vds8pERVoMILbu/roNeyUxnJdRsaMD
+         mdcGNXBGX8I4I2R75ktEgYBaFU3EFDgZxmk0+nu3l4jpBjbymO/Czt6UWIkyooFuFPCf
+         46Rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        fh=Bx1OLwIzMwtqW5ck/f4LnisMisSwJPnjg3eEeSTgfOY=;
+        b=nUMJl9IylFfhBusizIINWB8ve8ShVvVtdlWCdnp+uKaEx7Ldo9mUE4vqvOPQIEiK+Q
+         JC7vHkDgWToTzaVEVItN52jFBaeZHn82ZxC9qmiGnz9aM6+nLiHsyYWnPbTTZ+SQOaRz
+         DgiRMO1LVCC6u1TQS8irKyaQw4Rl31T068yoVKRRXyD/R4eqeNbtaPdPVjyuIUwG0Z0/
+         ngpvlUbF3/p1dJjZRgkohO4mGzVdgsu8vPyOvIc3SVl+me4FU9NEYC9sUoFuZMQO15e8
+         YDOFTcUyumyJQy5NKU76ZxF3UXpQFtRP8mTk3YozgyNlyG7wNZwyynWBk40umGN3pQtl
+         X2Hg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797530757; x=1798135557; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        b=KXzXT6GWTZzpOEuJ2rtd0v1JH7NovUCB5RAC5CYFvXtRkZAnXWSUZUtegyaC48YuRk
+         EIpzNW+9umsXzftYSs9QysIxybeGCv83O2X8ljPLXZQL00bFsmXHiZoBkAXmjzGZaKqh
+         7Qw7Etytkyppi5h3vDds8vWfpGz93KtFniPQ/tk9ejLIch5ohuGpD7+rxCz4P6s5yJ24
+         15lBIAs7JUTKWpffe7+otCto9udakpZswTPNQuc+HU7XlSyc6xhZ72GI6l2o+yiVarsb
+         vP8jwHUNL10cg3aZKp+wknY+fywZdtD8M4JKXg1yV0W8f2HwFKdAZ5a75Wlv5MPoidSV
+         Hwyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530757; x=1798135557;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c7zm67f3jUz24/roys+4WpcD9JHD1m2XEz8oLRMbaTk=;
+        b=1covJHtXjW4W7J56fUJd3QagUUyLm4uv8/vZjAY/b7fI8tEwc96n7mvaPYTBXmk+NS
+         Nn0xuPks1+vwCSOpie4h9rvVUT1xzjNJJni0ESkOfmlw1U+6O/bSbbAz6mdgd8f+QEiS
+         xl4zwmyrqrQkOIe53azw92+fmxJ+Hqv2Tqi0Qsu9MKmC9Z0vrSBtltQvB//RGn5Bl+rb
+         OTpUyb0Ic1wAI3uvYwd0YXnHbTQHrmaq8zQRveBVFGgsjMUXIl+KcPxaJQmkO40ovbf6
+         TNads4i4gOEL/nzu5hIvk8LyEKvi7iwLjaOPGhTvWAFHM+JOQWbIEr0W//ZKPTk2N6Qr
+         mZ4g==
+X-Forwarded-Encrypted: i=1; AL+hErFvFrug/Hk4Gsco3vI8xI56ssElOcJsGWhblJWZXsiiwFGCv1XAR++pM8vG2RCwg/uT1fCQ7ohdcAtIPXOuBiY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+q/f9H3pReYyoojLncSY9UqITFLeXm57JvkNFVGfGYd2KSfbk
+	ipfWPwWFOv6p+AL8CsGMFh14JOTblS9CaoGAf1h3OdLbEALeLBIEKDMySXmYRUeYaTOkmCXo5QT
+	eKdzzhchO017YrKrugpzAwQTcPHmdMxw833iCRRpL
+X-Gm-Gg: AZFdTZeF1Qy4gx8dNzHJCpDIeMo7bf4RAuk65tm1dlzoxu5Vh9aVLcY1rmX6BP/j25a
+	qONaobbNoRko3jYEV+sBOdjbSTBvI0cPVmldmqMEztau1jzkZsGlxHLUqflja93vpqx4v3hAywD
+	JRLVbQaUIz+IIeyOHhFlhej7SvsNgwIUj/HBVgb49ZOKAWB4OX4ek6I6KhpC/iyWlfzKblgkAIU
+	4pU/Ewa6s037IDnAQfcnTIJk7f0W63vfsa5DUoshdQGBBwKx38ApZlQJPFIiP8xeEUbq77eZvuA
+	5EhRIno2hguLQlY1nPn+7GcF2wlK0hSDSbt0HxRUDYQxodWn28KRVyzlSg9Wo2asnjVyVKREvSN
+	OcodJrRMSIxNq6iBcZTTJEpKI8MWBYzBpGvH+tRFnjnvOfv92rempk/BMbkkk67lgD63ItMBl1z
+	lDELxy/+lAK3cd
+X-Received: by 2002:a05:622b:3cb:10b0:531:282:6560 with SMTP id
+ d75a77b69052e-5605aa5c4f6mr1627751cf.15.1797530756333; Thu, 17 Dec 2026
+ 10:05:56 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,188 +105,70 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-2-237b73b34876@gmail.com>
-References: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-0-237b73b34876@gmail.com>
-In-Reply-To: <20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-0-237b73b34876@gmail.com>
-To: netfilter-devel@vger.kernel.org, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797530658; l=4866;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=w8TEtTgjKi5BbfkIfppm5BHBKAoY4ey0wLmgxqfd1+k=;
- b=NvQpesC7WugFSLOkN2bRmLsQhvqy7ra6COr+x4WPfQVQEkjWU8EbpYgswrjXyQ6YvKssXUMFr
- kWRtQuOkmKkAH510WRUbXdJNppodKVIEFT5DIxFjDIDlbM3gWqGgdVD
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261217054630.1711222-1-irogers@google.com> <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+ <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+ <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com> <20261217085607.24ae69f8@gandalf.local.home>
+ <20261217105937.13df4392@gandalf.local.home>
+In-Reply-To: <20261217105937.13df4392@gandalf.local.home>
+From: Ian Rogers <irogers@google.com>
+Date: Thu, 17 Dec 2026 10:05:44 -0800
+X-Gm-Features: Aa3M54oF9UaPOV2K_ILjc_RhiGFdV9-zZLFpET_u2QDRhJ883n39BTmCWUeo7Ew
+Message-ID: <CAP-5=fUD1XVa8s2i5pBSm+n1cjV5cLormcvBYUnUxvazK6PxFw@mail.gmail.com>
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, jremus@linux.ibm.com, jpoimboe@kernel.org, 
+	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	catalin.marinas@arm.com, will@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org, 
+	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, 
+	borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org, 
+	luis.augenstein@tngtech.com, maximilian.huber@tngtech.com, 
+	gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org, 
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com, 
+	dylanbhatch@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On Thu, Dec 17, 2026 at 7:59=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org=
+> wrote:
+>
+> On Thu, 17 Dec 2026 08:56:07 -0500
+> Steven Rostedt <rostedt@goodmis.org> wrote:
+>
+> > Ian,
+> >
+> > If you do have changes before Christmas, I'd like you to send another
+> > revision. But perhaps trim the Cc list.
+>
+> If you want, just send them to LKML and linux-trace-kernel@vger.kernel.or=
+g
+> and leave off everyone else to not bother them. That way they will still =
+get
+> reviewed by sashiko and I'll have easy access to them via patchwork.
+>
+> I'm surprised that the x86 mailing list doesn't have a patchwork componen=
+t.
+> Well, I'm not really surprised, as I know the x86 maintainers hate web
+> interfaces ;-)
+>
+> But what is really nice about patchwork, is that it only displays the las=
+t
+> version, so if someone does send 10 versions in one day, only the last on=
+e
+> is displayed. Hence, I'm more immune to the multi-sends than others are. =
+:-)
 
-Route a TCP stream through two bridges and change one bridge address
-while the connection is offloaded. Update the peer neighbour entry
-to keep the return path working. Check the source MAC on packets at
-the receiving endpoint and confirm the stream is still offloaded.
+Ack. I will drop everything other than linux-trace-kernel@ and
+linux-perf-users@. Often times it is hard to know which exact list
+someone is subscribed to when they complain about volume. I'm not
+trying to flood anyone's inbox and care more about the content of the
+patches than their delivery mechanism.
 
-With direct transmit in both directions a stale cached address can
-survive the route invalidation that would otherwise mask the bug.
-The old address counter keeps advancing on the unpatched kernel.
+Thanks,
+Ian
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- tools/testing/selftests/net/netfilter/Makefile     |   1 +
- .../selftests/net/netfilter/nft_flowtable_mac.sh   | 117 +++++++++++++++++++++
- 2 files changed, 118 insertions(+)
-
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index 1bc7f7a75f1e..540bde159282 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -29,6 +29,7 @@ TEST_PROGS := \
- 	nft_conntrack_helper.sh \
- 	nft_fib.sh \
- 	nft_fib_nexthop.sh \
-+	nft_flowtable_mac.sh \
- 	nft_flowtable.sh \
- 	nft_flowtable_udp.sh \
- 	nft_interface_stress.sh \
-diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
-new file mode 100755
-index 000000000000..b9599f14ef6a
---- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
-@@ -0,0 +1,117 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Both directions must use direct transmit. Otherwise a cached dst in
-+# the opposite direction can invalidate the flow on a route change.
-+#
-+# ns1:eth0 --- port1/br1 --- router --- br2/port2 --- eth0:ns2
-+
-+source lib.sh
-+
-+checktool "nft --version" "run test without nft"
-+checktool "socat -h" "run test without socat"
-+checktool "conntrack -V" "run test without conntrack"
-+
-+old=02:00:00:10:00:01
-+new=02:00:00:10:00:02
-+
-+setup_ns ns1 ns2 router || exit $?
-+trap cleanup_all_ns EXIT
-+
-+skip()
-+{
-+	echo "SKIP: $*"
-+	exit "$ksft_skip"
-+}
-+
-+setup_link()
-+{
-+	local ns=$1 i=$2 mac=$3
-+
-+	ip link add "port$i" netns "$router" type veth peer name eth0 \
-+		netns "$ns" || skip "cannot create veth pair"
-+	ip -n "$ns" link set eth0 up
-+	ip -n "$ns" addr add "10.0.$i.2/24" dev eth0
-+	ip -n "$ns" route add default via "10.0.$i.1"
-+	ip -n "$router" link add "br$i" address "$mac" type bridge ||
-+		skip "cannot create bridge"
-+	ip -n "$router" link set "port$i" master "br$i"
-+	ip -n "$router" link set "port$i" up
-+	ip -n "$router" addr add "10.0.$i.1/24" dev "br$i"
-+	ip -n "$router" link set "br$i" up
-+}
-+
-+offloaded()
-+{
-+	ip netns exec "$router" conntrack -L -p tcp --dport 12345 2>/dev/null |
-+		grep -q '\[OFFLOAD\]'
-+}
-+
-+packets()
-+{
-+	ip netns exec "$ns1" nft list counter ip test "$1" |
-+		awk '/packets/ { print $2 }'
-+}
-+
-+set -e
-+setup_link "$ns1" 1 "$old"
-+setup_link "$ns2" 2 02:00:00:20:00:01
-+ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
-+ip netns exec "$ns1" ping -c 1 -W 2 10.0.2.2 >/dev/null
-+
-+ip netns exec "$router" conntrack -L -p tcp --dport 12345 >/dev/null 2>&1 ||
-+	skip "cannot dump the conntrack table"
-+
-+ip netns exec "$router" nft -f - <<RULES || skip "cannot set up flowtable"
-+table ip test {
-+	flowtable ft {
-+		hook ingress priority 0
-+		devices = { port1, port2 }
-+	}
-+	chain transit {
-+		type filter hook forward priority 0
-+		meta l4proto tcp flow add @ft
-+	}
-+}
-+RULES
-+
-+ip netns exec "$ns1" nft -f - <<RULES || skip "cannot set up MAC counters"
-+table ip test {
-+	counter before {}
-+	counter after {}
-+	chain input {
-+		type filter hook input priority 0
-+		tcp dport 12345 ether saddr $old counter name before
-+		tcp dport 12345 ether saddr $new counter name after
-+	}
-+}
-+RULES
-+
-+ip netns exec "$ns1" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
-+wait_local_port_listen "$ns1" 12345 tcp
-+ip netns exec "$ns2" sh -c '
-+	while printf "%4096s" x; do sleep 0.05; done
-+' | ip netns exec "$ns2" socat -u STDIN TCP4:10.0.1.2:12345 &
-+
-+if ! slowwait 5 offloaded ||
-+   ! slowwait_for_counter 5 5 packets before >/dev/null; then
-+	echo "FAIL: no offloaded traffic with the initial source MAC"
-+	exit 1
-+fi
-+
-+ip -n "$router" link set br1 address "$new"
-+ip -n "$ns1" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev eth0
-+
-+if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+   ! slowwait 5 offloaded; then
-+	echo "FAIL: no offloaded traffic with the new source MAC"
-+	exit 1
-+fi
-+
-+last=$(packets before)
-+if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+   [ "$(packets before)" != "$last" ]; then
-+	echo "FAIL: stale source MAC after flow replacement"
-+	exit 1
-+fi
-+echo "PASS: offloaded TCP flow uses the new bridge source MAC"
-
--- 
-2.53.0
-
-
+> -- Steve
