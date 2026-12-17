@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489074;
-	b=Vy2K7ObXsgNBBJ9Nkis9dlgMccPsB3dgPG2hLVZzwN1E8MDFYS3DNMD2m6VmF9AWgg0M
-	 B8tO8dY7PDghFaRwfrnIYYvWX4Td7DxCIUDyUZ/FO8GUzCdQJ+ZjSCSN4MbgQRKexBh28
-	 SKWdXyyU9NtoYLe9mXuvJVottJXMQogJV+WQhqaZfqCEyxH2/zWNzNP6Mo5lCkXG6fjt5
-	 0Fnk7M2pYQa1tFyAlq71+uvw3ROzOrN7R371D7xKXkT36rynQl3YUE5VOi7d1MYyx8SDg
-	 sfs2fMdds6e2hBwnj0wSjIQo/NAMfN9ZZwZz+lmb5s/EOjNdmH0C5a+87ykOtPt/sgw==
+	t=1797489077;
+	b=fW4bCDjDS1Fub50/TU7LtI4UVO9wBdgiwd6hZ8/7tG8fHanFqJiBYQgvIO99ky7z2t1M
+	 jIItG//Zo89C7gB+lHQf6Sc/rAhjxG2ZN4QBh8+WxmtgINYsvE8MH9TtoIzqS/L93xW+J
+	 nu9vM9ykvdAXj90KGLoQuKSsHWo3LYzTssr/U6Mb7nISyiwg6HUmk0I7CK0OyLmAnO4vc
+	 7q60vYVZMBX1gkcNWjvNr6KK9MAoKquHt4karE2W8GFq+jHG/2FpVriR0bxMlJIP+1KUZ
+	 pXyTmaqG1DbznDAcSG/SnyZRDfd6v4ypI4uxlW4RpFVsZoDszT8zZnQfuaLGWny0jWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=fg3e4kXjt4zBcfN+edQkjtZw4ONomqwNMi4eh2USFyU=;
-	b=Op6zEkCNfiacl9joNQafmUElf3aIcomTXihNBw/6Pv1Z6M/KiKLpxYkTHZE7Rtc26HN4
-	 iZ2+onKUfeoR7UrYbajnBEs6rzlh0QGZCtgCQmfgEtUHXoUJp4+b5SaKAdl5nl8naNnie
-	 rUP2h4dGov6O7KY5HZz6dwwIf6Bqo9MVSxho1n0wH+rRM1QsKJcrM1TUlGZ14/NsSrHtS
-	 GrLZuCvXA/At4bBV2/UVGy0waFmMHcRWiJGIw81nOkkokGf8IkDMYiLOYT0Jf/cGBmOlK
-	 gIV8iTfMwMmiEJhROqpq6BfWkpwdvKjI9A/5fZ17yVevcYOYqvReX9cK1Xe9FYsc9Kg==
+	bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
+	b=5UDCXEIukYIczFKzaqjf2+wcgntlChoSLEnm8+y4U5hZVTWqb1xXnE2B0q+1S87tvdGC
+	 S0Xgc5SGnJxBJS/FKm4NubBIuMOEhUltfttz6obLLuTK9JAOtnYqrjLxECt0ztqMDLQgl
+	 Fh8LJMhSv/aKfvHKbEzLRx8VztOinJubEi7JFg/L3vZhu1FZNBcMlMP+p8O6X3dqO9CPQ
+	 3XitqwHrWSqyRoWZdQmr4G6HMuEU3IPJX+hRw0yy+2pzrQwePD4ixWtXM2FZuT+P/nLpk
+	 3piI3eedhr1YFP0RD2m4rYomWOuDf1B8G6bbYIBPJ3/Qy3kP+PwvCmnaYzF9xeGhOkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p49yu+N4;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE202606A331
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE202606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BA7606A321
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33BA7606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p49yu+N4
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4cbf700ddccso349706b6e.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 22:31:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fc242db57so286956b6e.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 22:31:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797489073; x=1798093873; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797489076; x=1798093876; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fg3e4kXjt4zBcfN+edQkjtZw4ONomqwNMi4eh2USFyU=;
-        b=p49yu+N4P81qSnNdTjVdgd+2X1NYOeR0lsty0LnSE/yg5NQWMkrHD2kRMKSIVUxw7S
-         EwdmZiNrX4F1z3Qn2UBP30tGpQoAQzR6QoeJFI9AXyYlDup1nSkyH0KxW14X0zDAkwFI
-         NQ1ErVxxIV/3P+cqhxH+kEWLdoNRA5IBkf+CoIACfuBc05iEIGEGo2ZWkbgN9nBhI7eA
-         P3BBSi6Zx6mZcdLsdCFMADjyelE2uu6TeDvO6lp8WLo3ZctsMxNnAgbErE3SSqIi6np7
-         u4eicrq4XATHMtBVKTRWIqJC4yOTuAM0aIREy050RvYV2utm68W6pfkLscJuh3fTP5Uj
-         O8CA==
+        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
+        b=ecmclftyCtonVfZJb1rinnrnvua/5FTdrjGvGUdIA0+CY/1iNS4Ll9LCVIArZanjQu
+         ERB7JNCOIDcPd683z4bwh7s4TwOsKHHgGKHSvbUN3CKO8eblAuTIwm2qgRm9Qiup/CPD
+         +9bzUTCqarkxRtzscyVERLEO2owPnnMgQKkFdZLl3JyR7tuwfafDF4PY8aVP+ACcSvgn
+         e903oi0mgsHCocNwVOrisJYLBAdafVGOvFm1Cmclvo8HbPFYThzdRF0ApGkHtBeX1Vq+
+         CslDZ33CEKeuPGwQcAFXElzfRocw5kW7ZKlvSs/wn7Eyb4gOhZTTKkOChWH/wLjA1xwu
+         bdKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489073; x=1798093873;
+        d=1e100.net; s=20260707; t=1797489076; x=1798093876;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fg3e4kXjt4zBcfN+edQkjtZw4ONomqwNMi4eh2USFyU=;
-        b=OMORPYLcxp86ktAAisDJ9Z3L+ea21Pmd089m3/q5qVoN0TqMhc/Qez8rUVv7ksuzWt
-         Uh1vxgRpac51/DNAH0Fjn6U+3OYDS5i5LIGhYsMZoLHIOveCvmcx+bJbp/J8ZX3T4sPs
-         kaezlzzWVzb6MXMw8yW7BaAvcrt0kKiBum/fHQrUNZohLklUEwbi8kk8eDIJcjZGM/Jd
-         vMyob4KjkyVbBe659bNbxjoDP/yHGETDe3Nl7z95fCTN7ulpODQwCg6AaVnv1REf3gB3
-         dio4rnk5DGTXUhwwdBXmcngE+w0sJLW8l44bBRQM8+r1WRjfleNVHFJUE0D04dfRHJQt
-         6oqw==
-X-Forwarded-Encrypted: i=1; AL+hErFTYwXSgb8/SEwKCMu0rpU7BhQ02jOwCB2pXvwIfligZSVmjQtwcm20Bhqm27fJif2+L6coiu+OO+mEAz4FVZg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX12KAoyg/D59gXRd0wyagNJJCG8YBcEZwwJR3Gt8V1NpD+xCt
-	8v5RKGSRgYnyAkLvP8eAZxJOiBZR8fwfVZ4ULn1nxRQWY4fJ2JzbGSMq+klupiWvEK6sPgaTiV/
-	89zEVe7t80QwxYlavyQ==
-X-Received: from oiaj5-n1.prod.google.com ([2002:a05:6808:8185:10b0:580:3e20:6f0e])
+        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
+        b=LwERBRJm2rFmaHu438QaMSK8xq81eYFA/5twTcOIs5xpuqX/AdAyBPySEblNDEITgU
+         aRjGt6wE9O7tVgav38K1/MLsscV8uTuvheSZ8BX5AcmF2bQgCRg79liB3tFhguW5vNdI
+         a3MyZrHSfsK7mLoDN4/WDQof0P4U1L5omLBtqcsMxr9zTcs3L6cpbxA7ezp41r+o7Vu1
+         UuBPHE4jersoP8YUU3RhUoKvVaPPiXx2gVAH1/OhsktA2ebZ8I7MgcQlqs75EL798rES
+         4sic6gbQogkH1nJt1V7Bf4d+ea7KvjwdoTnV0uSKFHRbmKrllQDaY7qYw6LMaCTf27dS
+         DcTw==
+X-Forwarded-Encrypted: i=1; AL+hErFzrEMcIxz5bj/b7IVSOUhSPYsQ46U1BX2pyStfI8BPYm2dBZaSqdtuYeok/nQ2RzqMXKuLODJCTcJlmVNeQrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6uY8W8vk+QRIPJlDd11ULXo9PKXe1HZgAaJzILB1TQF/g2Z/f
+	RV49eud0jxdCjEGjEFStMKWoV7+j7YfUgAMv5Vyw07L1cvoV5CwmiH8hp85w/Ax63WDQLUjS+vv
+	FVwj1gtICVn5S3xqlKA==
+X-Received: from jafm6-n1.prod.google.com ([2002:a05:6638:8c46:10b0:624:94c5:dc69])
  (user=starchang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4f07:b0:4f5:7723:4c9c with SMTP id 5614622812f47-58271b1b4e9mr436378b6e.30.1797489072418;
- Wed, 16 Dec 2026 22:31:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:31:04 +0000
+ 2002:a05:6808:179f:b0:573:4ad5:7e4d with SMTP id 5614622812f47-582730cb554mr497711b6e.35.1797489075841;
+ Wed, 16 Dec 2026 22:31:15 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:31:05 +0000
 In-Reply-To: <20261217063105.1117356-1-starchang@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217063105.1117356-1-starchang@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217063105.1117356-2-starchang@google.com>
-Subject: [PATCH net-next v9 1/2] arp: Add arp_no_learn_l2_multicast sysctl
+Message-ID: <20261217063105.1117356-3-starchang@google.com>
+Subject: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast test
 From: Star Chang <starchang@google.com>
 To: netdev@vger.kernel.org
 Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -95,236 +95,227 @@ Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Wi-Fi, any station that knows the group key can inject frames as
-group-addressed traffic ("Hole-196"). drop_unicast_in_l2_multicast
-already drops unicast IP packets received in link-layer multicast or
-broadcast frames, but ARP is not covered: a broadcast ARP request or
-reply with sip set to the gateway address and sha set to the attacker
-MAC still creates or updates the gateway neighbour entry, so the
-attacker can poison the ARP cache of other stations. ARP requests are
-legitimately broadcast and cannot simply be dropped, and
-drop_gratuitous_arp only catches sip == tip.
+Check that with the knob cleared a broadcast gratuitous ARP updates an
+existing entry, and that with net.ipv4.conf.<dev>.arp_no_learn_l2_multicast
+set:
+ - a broadcast gratuitous ARP does not change an existing entry,
+ - a broadcast request for a local address is still answered, and
+   neither changes nor creates an entry for the sender,
+ - a unicast reply to our own request is still learned.
 
-This was found in an internal security review and reproduced in a lab
-on a WPA2-PSK network: a group-addressed ARP reply injected by another
-station changed the victim's gateway neighbour entry to the attacker
-MAC, with no kernel messages.
+The settings in conf/{all,default} that affect these checks are cleared
+in both namespaces, so the results do not depend on the host.
 
-Extending drop_unicast_in_l2_multicast to ARP would change the
-behaviour of an existing knob, so add a separate per-device sysctl,
-arp_no_learn_l2_multicast, disabled by default. When it is set, ARP
-packets received in L2 multicast/broadcast frames are not passed to
-neigh_event_ns() or neigh_update(), so they can neither create nor
-change neighbour entries. Requests for local and proxied addresses are
-still answered, even if no neighbour entry could have been created for
-the sender, and neighbours are still learned from ARP packets received
-in unicast frames, such as replies to our own requests.
-
-This is meant for stations that can send group-addressed frames but not
-unicast frames to us, e.g. Wi-Fi with client isolation; it does not
-protect against ARP sent in unicast frames. Gratuitous ARP and other
-broadcast replies are no longer learned with the knob set, and
-broadcast requests neither add nor update an entry for their sender;
-this is documented.
-
-These packets are consumed, not dropped: whether a packet would have
-changed an entry depends on the path it takes in arp_process() and on
-the state of the entry (locktime, NUD_PERMANENT, NUD_NOARP), so no drop
-reason is reported for them.
-
-Also add the new entry to the ipv4-devconf enum of the rt-link netlink
-spec.
-
-Suggested-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Star Chang <starchang@google.com>
 ---
- Documentation/netlink/specs/rt-link.yaml |  2 ++
- Documentation/networking/ip-sysctl.rst   | 28 +++++++++++++++++
- include/linux/inetdevice.h               |  2 ++
- include/uapi/linux/ip.h                  |  1 +
- net/ipv4/arp.c                           | 40 ++++++++++++++++++------
- net/ipv4/devinet.c                       |  4 +++
- 6 files changed, 67 insertions(+), 10 deletions(-)
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_no_learn_l2_multicast.sh          | 185 ++++++++++++++++++
+ 2 files changed, 186 insertions(+)
+ create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
 
-diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
-index 81b58633911..c633f184f4d 100644
---- a/Documentation/netlink/specs/rt-link.yaml
-+++ b/Documentation/netlink/specs/rt-link.yaml
-@@ -374,6 +374,8 @@ definitions:
-         name: bc-forwarding
-       -
-         name: arp-evict-nocarrier
-+      -
-+        name: arp-no-learn-l2-multicast
-   -
-     name: ipv6-devconf
-     enum-name:
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index 671011c74e1..9116f8d89d0 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -2253,6 +2253,34 @@ arp_evict_nocarrier - BOOLEAN
- 
- 	Default: 1 (enabled)
- 
-+arp_no_learn_l2_multicast - BOOLEAN
-+	Do not create or update neighbour entries from ARP packets that
-+	are received in link-layer multicast or broadcast frames.
-+	ARP requests for local and proxied addresses are still answered,
-+	and neighbours are still learned from ARP packets received in
-+	unicast frames, such as replies to our own requests.
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 5c9bec88f8c..e85134c884b 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -11,6 +11,7 @@ TEST_PROGS := \
+ 	amt.sh \
+ 	arp_ndisc_evict_nocarrier.sh \
+ 	arp_ndisc_untracked_subnets.sh \
++	arp_no_learn_l2_multicast.sh \
+ 	bareudp.sh \
+ 	big_tcp.sh \
+ 	big_tcp_tunnels.sh \
+diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+new file mode 100755
+index 00000000000..a15fcb426e8
+--- /dev/null
++++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+@@ -0,0 +1,185 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check that with arp_no_learn_l2_multicast set, ARP packets received in
++# link-layer broadcast frames do not change neighbour entries, while
++# requests for local addresses are still answered and unicast replies
++# are still learned.
++#
++#   victim (veth0, 192.0.2.2) <-> attacker (veth1, uses gateway 192.0.2.1)
 +
-+	This prevents stations that can send group-addressed frames but
-+	not unicast frames to this host from changing its neighbour
-+	entries, e.g. on Wi-Fi networks with client isolation, where all
-+	stations share the group key. It does not protect against ARP
-+	sent in unicast frames.
++source lib.sh
 +
-+	Note that with this set, gratuitous ARP and other broadcast ARP
-+	replies no longer update existing entries or resolve pending
-+	ones, and broadcast requests neither add nor update an entry for
-+	their sender, so traffic to it may need its own ARP resolution.
++VICTIM_ADDR=192.0.2.2
++GW_ADDR=192.0.2.1
++GW_MAC=02:00:00:00:00:01
++ATTACKER_MAC=02:00:00:00:00:66
 +
-+	The interface is considered enabled if either
-+	conf/{all,interface}/arp_no_learn_l2_multicast is set.
++ret=0
 +
-+	Possible values:
++cleanup()
++{
++	cleanup_ns "${VICTIM_NS}" "${ATTACKER_NS}"
++}
 +
-+	- 0 (disabled) - Learn from ARP in multicast/broadcast frames
-+	- 1 (enabled)  - Do not learn from ARP in multicast/broadcast frames
++setup()
++{
++	local conf knob ns
 +
-+	Default: 0 (disabled)
++	setup_ns VICTIM_NS ATTACKER_NS || exit "$ksft_skip"
 +
- mcast_solicit - INTEGER
- 	The maximum number of multicast probes in INCOMPLETE state,
- 	when the associated hardware address is unknown.  Defaults
-diff --git a/include/linux/inetdevice.h b/include/linux/inetdevice.h
-index 6032eea2539..4d933e05b6f 100644
---- a/include/linux/inetdevice.h
-+++ b/include/linux/inetdevice.h
-@@ -139,6 +139,8 @@ static inline void ipv4_devconf_setall(struct in_device *in_dev)
- #define IN_DEV_ARP_NOTIFY(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_NOTIFY)
- #define IN_DEV_ARP_EVICT_NOCARRIER(in_dev) IN_DEV_ANDCONF((in_dev), \
- 							  ARP_EVICT_NOCARRIER)
-+#define IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev) \
-+	IN_DEV_ORCONF((in_dev), ARP_NO_LEARN_L2_MULTICAST)
- 
- struct in_ifaddr {
- 	struct hlist_node	addr_lst;
-diff --git a/include/uapi/linux/ip.h b/include/uapi/linux/ip.h
-index 5bd7ce934d7..52a44d7aae6 100644
---- a/include/uapi/linux/ip.h
-+++ b/include/uapi/linux/ip.h
-@@ -189,6 +189,7 @@ enum
- 	IPV4_DEVCONF_DROP_GRATUITOUS_ARP,
- 	IPV4_DEVCONF_BC_FORWARDING,
- 	IPV4_DEVCONF_ARP_EVICT_NOCARRIER,
-+	IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST,
- 	__IPV4_DEVCONF_MAX
- };
- 
-diff --git a/net/ipv4/arp.c b/net/ipv4/arp.c
-index 3bc8db6ccd6..57fe1d16f0b 100644
---- a/net/ipv4/arp.c
-+++ b/net/ipv4/arp.c
-@@ -711,6 +711,7 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	struct in_device *in_dev;
- 	u16 dev_type = dev->type;
- 	unsigned char *arp_ptr;
-+	bool l2_bmc_no_learn;
- 	bool is_garp = false;
- 	struct neighbour *n;
- 	struct arphdr *arp;
-@@ -802,6 +803,14 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	if (sip == tip && IN_DEV_ORCONF(in_dev, DROP_GRATUITOUS_ARP))
- 		goto out_free_skb;
- 
-+	/* Any station that can send group-addressed frames (e.g. any
-+	 * station that knows the Wi-Fi group key) can forge the sender
-+	 * of such ARP packets, so optionally do not learn from them.
-+	 */
-+	l2_bmc_no_learn = (skb->pkt_type == PACKET_BROADCAST ||
-+			   skb->pkt_type == PACKET_MULTICAST) &&
-+			  IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev);
++	if ! ip netns exec "${VICTIM_NS}" sysctl -q \
++		net.ipv4.conf.all.arp_no_learn_l2_multicast >/dev/null 2>&1; then
++		echo "SKIP: arp_no_learn_l2_multicast is not supported"
++		exit "$ksft_skip"
++	fi
 +
- /*
-  *     Special case: We must set Frame Relay source Q.922 address
-  */
-@@ -853,14 +862,19 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 			if (!dont_send && IN_DEV_ARPFILTER(in_dev))
- 				dont_send = arp_filter(sip, tip, dev);
- 			if (!dont_send) {
--				n = neigh_event_ns(tbl, sha, &sip, dev);
--				if (n) {
--					arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
--						     sip, dev, tip, sha,
--						     dev->dev_addr, sha,
--						     reply_dst);
--					neigh_release(n);
-+				n = NULL;
-+				/* Still answer, but do not learn the sender */
-+				if (!l2_bmc_no_learn) {
-+					n = neigh_event_ns(tbl, sha, &sip, dev);
-+					if (!n)
-+						goto out_consume_skb;
- 				}
-+				arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
-+					     sip, dev, tip, sha,
-+					     dev->dev_addr, sha,
-+					     reply_dst);
-+				if (n)
-+					neigh_release(n);
- 			}
- 			goto out_consume_skb;
- 		} else if (IN_DEV_FORWARD(in_dev)) {
-@@ -869,9 +883,11 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 			     arp_fwd_pvlan(in_dev, dev, rt, sip, tip) ||
- 			     (rt->dst.dev != dev &&
- 			      pneigh_lookup(tbl, &tip, dev)))) {
--				n = neigh_event_ns(tbl, sha, &sip, dev);
--				if (n)
--					neigh_release(n);
-+				if (!l2_bmc_no_learn) {
-+					n = neigh_event_ns(tbl, sha, &sip, dev);
-+					if (n)
-+						neigh_release(n);
-+				}
- 
- 				if (NEIGH_CB(skb)->flags & LOCALLY_ENQUEUED ||
- 				    skb->pkt_type == PACKET_HOST ||
-@@ -890,6 +906,10 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 		}
- 	}
- 
-+	/* Do not learn from L2 multicast/broadcast ARP either */
-+	if (l2_bmc_no_learn)
-+		goto out_consume_skb;
++	# A new netns may inherit conf/{all,default} from init_net, and the
++	# veth devices inherit conf/default. Clear the knobs that affect the
++	# checks below so that host settings cannot change the results.
++	for ns in "${VICTIM_NS}" "${ATTACKER_NS}"; do
++		for conf in all default; do
++			for knob in arp_no_learn_l2_multicast drop_gratuitous_arp \
++				    arp_ignore arp_filter; do
++				ip netns exec "${ns}" \
++					sysctl -qw "net.ipv4.conf.${conf}.${knob}=0"
++			done
++		done
++	done
 +
- 	/* Update our ARP tables */
- 
- 	n = ipv4_neigh_lookup(dev, &sip);
-diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
-index ab56ef5ee56..56a398521a2 100644
---- a/net/ipv4/devinet.c
-+++ b/net/ipv4/devinet.c
-@@ -2096,6 +2096,8 @@ static const struct nla_policy inet_devconf_policy[IPV4_DEVCONF_MAX + 1] = {
- 		NLA_POLICY_RANGE(NLA_U32, 0, 1),
- 	[IPV4_DEVCONF_DROP_GRATUITOUS_ARP] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
- 	[IPV4_DEVCONF_ARP_EVICT_NOCARRIER] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
-+	[IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST] =
-+		NLA_POLICY_RANGE(NLA_U32, 0, 1),
- };
- 
- static int inet_validate_link_af(const struct net_device *dev,
-@@ -2697,6 +2699,8 @@ static struct devinet_sysctl_table {
- 		DEVINET_SYSCTL_RW_ENTRY(ARP_NOTIFY, "arp_notify"),
- 		DEVINET_SYSCTL_RW_ENTRY(ARP_EVICT_NOCARRIER,
- 					"arp_evict_nocarrier"),
-+		DEVINET_SYSCTL_RW_ENTRY(ARP_NO_LEARN_L2_MULTICAST,
-+					"arp_no_learn_l2_multicast"),
- 		DEVINET_SYSCTL_RW_ENTRY(PROXY_ARP_PVLAN, "proxy_arp_pvlan"),
- 		DEVINET_SYSCTL_RW_ENTRY(FORCE_IGMP_VERSION,
- 					"force_igmp_version"),
++	ip link add veth0 netns "${VICTIM_NS}" type veth \
++		peer name veth1 netns "${ATTACKER_NS}"
++	ip -n "${VICTIM_NS}" addr add "${VICTIM_ADDR}/24" dev veth0
++	ip -n "${VICTIM_NS}" link set veth0 up
++	ip -n "${ATTACKER_NS}" link set veth1 address "${ATTACKER_MAC}"
++	ip -n "${ATTACKER_NS}" addr add "${GW_ADDR}/24" dev veth1
++	ip -n "${ATTACKER_NS}" link set veth1 up
++}
++
++set_knob()
++{
++	ip netns exec "${VICTIM_NS}" \
++		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
++}
++
++seed_gw()
++{
++	ip -n "${VICTIM_NS}" neigh replace "${GW_ADDR}" lladdr "${GW_MAC}" \
++		dev veth0 nud stale
++}
++
++gw_lladdr()
++{
++	ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0 | \
++		awk '{for (i = 1; i < NF; i++) if ($i == "lladdr") print $(i + 1)}'
++}
++
++check_lladdr()
++{
++	local desc=$1
++	local expected=$2
++	local got
++
++	got=$(gw_lladdr)
++	if [ "${got}" = "${expected}" ]; then
++		echo "TEST: ${desc} [ OK ]"
++	else
++		echo "TEST: ${desc} [FAIL] (got '${got}', expected '${expected}')"
++		ret=1
++	fi
++}
++
++# Gratuitous ARP (sip == tip), which overrides an existing entry regardless of
++# locktime when it is accepted. The exit status is not checked: the arping
++# variants differ there (Thomas Habets' arping exits 1 when no reply comes
++# back), so the knob=0 test serves as the positive control instead.
++send_garp()
++{
++	ip netns exec "${ATTACKER_NS}" \
++		arping -A -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
++	# A fixed delay, since the negative checks wait for an update that
++	# must not happen
++	sleep 0.5
++}
++
++test_disabled()
++{
++	set_knob 0
++	seed_gw
++	send_garp
++	check_lladdr "knob disabled: broadcast ARP updates entry" \
++		"${ATTACKER_MAC}"
++}
++
++test_bcast_garp_ignored()
++{
++	set_knob 1
++	seed_gw
++	send_garp
++	check_lladdr "broadcast ARP does not update entry" "${GW_MAC}"
++}
++
++test_bcast_request_answered()
++{
++	local desc="broadcast request for local address is answered"
++
++	set_knob 1
++	seed_gw
++	if ip netns exec "${ATTACKER_NS}" \
++		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
++		echo "TEST: ${desc} [ OK ]"
++	else
++		echo "TEST: ${desc} [FAIL]"
++		ret=1
++	fi
++	check_lladdr "broadcast request does not update entry" "${GW_MAC}"
++}
++
++test_bcast_request_no_create()
++{
++	local desc="broadcast request does not create entry"
++
++	set_knob 1
++	ip -n "${VICTIM_NS}" neigh flush dev veth0
++	# The reply shows that the victim processed the request
++	if ! ip netns exec "${ATTACKER_NS}" \
++		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
++		echo "TEST: ${desc} [FAIL] (no reply)"
++		ret=1
++	elif [ -n "$(ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0)" ]; then
++		echo "TEST: ${desc} [FAIL]"
++		ret=1
++	else
++		echo "TEST: ${desc} [ OK ]"
++	fi
++}
++
++test_unicast_reply_learned()
++{
++	set_knob 1
++	ip -n "${VICTIM_NS}" neigh flush dev veth0
++	ip netns exec "${VICTIM_NS}" ping -c1 -W2 "${GW_ADDR}" >/dev/null 2>&1
++	check_lladdr "unicast reply is learned" "${ATTACKER_MAC}"
++}
++
++if [ "$(id -u)" -ne 0 ]; then
++	echo "SKIP: Need root privileges"
++	exit "$ksft_skip"
++fi
++
++if [ ! -x "$(command -v arping)" ]; then
++	echo "SKIP: Could not run test without arping tool"
++	exit "$ksft_skip"
++fi
++
++trap cleanup EXIT
++setup
++
++# Positive control first: without the knob, broadcast ARP does update entries
++test_disabled
++test_bcast_garp_ignored
++test_bcast_request_answered
++test_bcast_request_no_create
++test_unicast_reply_learned
++
++exit "${ret}"
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
