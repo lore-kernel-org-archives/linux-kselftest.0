@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540459;
-	b=Jgj2gbve1j2ACGJUdjA6delPqZpKjX1FA9tKiyVlHi0X3b6xPmkdL2ao0m9izGKdhKno
-	 8ScLAj/vXYaZjU2cYe8uFTAXWN/HBtaNwLWrw6IeXXn9Y1BlOcivt1XoxC+iZzUO/ljrO
-	 xlu7X/qQ/i4PRKvSoIf38q2Ahbt6yK8+vgd6ctgO9rixB9/n3u3lamcyCo7EnYwVhz0mJ
-	 bRQSIweip2wdgP6IVRbSm8PQqWTwTCiBxMW4McQJ1tTd7xyxbu8XnY6Fckg5wOwyZA4TX
-	 urYJB/cx+4Sy8Hi1pcEEX+M9U82lqewZWcQ+DLvG2v75TUqFEkB3bgGXaOGpq7TW/dw==
+	t=1797540455;
+	b=gFjqgUETrZ+kRTw/YznxdNenbEGiZ2P0tP4nvhBTt4DbQZx1sAHQAH4lvgvESvaVRX5m
+	 rye2936B5cD3oFWh+dS2dHItdmve0GYsCAZ9DcWWgbQuRskZBOrNQVMlakXOgYfgQjcjo
+	 ew2NTk9hldIglZjH8/2GPr9uUHk9/fBEH0/RQ/k85mgOk/U8e15Ffln/nrfufm/Yomsu3
+	 lfiDt5WzUVxQho398A57dm/Hf9eoqWSjemzZrKTVS28QlYrLMeBGO4DvGF4n/5U3yTPKA
+	 kOONDwaUBi4hY1Jl8uwEnIEnrgUZ7+HePv0lBpMg4YdJKObwtNoH/m1J9M7cFrXQvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540455;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=AQgbOpIkTjUW2d4WvT2S4ant/pYJyS7r4paa0u4/rbo=;
-	b=at1hDx7DG4k4YU9pGFlOQt/UPssnGnJKWDJ9c+Ie5Tc8xqt4Uy6nWbkvzK/48HuLYa5g
-	 0NjSyYabd5S12u6fKMYeP3ppjEh6AC4B02/VjmgLfjpkoIls0Oqs2gEa4S/QWp+4P4pSC
-	 MGf/v3mY3B+QSSFhAIalr9H6G/SItSxEsEqTTI7FaqrQ6zkpDsGqSU7Cv/T0gZ023dXaX
-	 xBvvkqLCUlkoPTPFudH4fc2m2wWfp9yHdFAxNyYICcWPyfqlY4/Z0YgwMETKNdWx4pISo
-	 uQBcw2410UsfJTcg4GKXPsKvfsYRbFJ1mKSyySMX8nrAPRQkaX21LKinLsPMCbRDqQQ==
+	bh=tmx4qlbd2dsMlm0WuOm2/QAOpbQPWM+/Ujh3gy4zQ0s=;
+	b=G51W9g2SjOJW3nLDDrm9BD8L+QKyQN8Kynvo7qiL5l5nFPphbuLHZgb+GOP0nhX8ZPKy
+	 A25/DuBllo/1HCNeh+e11U95hOf5n0AO8jMJCiC7BWN2C34IiPER9Zo9/P+dZo7Qh1clR
+	 PxkjhMxbvLH/UKxillJvhPho6RgZyBNllUGhoFup9JKdtwJeIrd0+Lqa403Zc39hd9PI0
+	 CzPWLJDomuaXPUHbSHbUFmYd8vEO15pyZtuUamcLaeNA6nz4a6kIE4kDEaSo2uCZucg2/
+	 DHK6dvVEYKf0BKgooQ1ZZIvZhEqzMz5jxCg/Cbgl4YlGccGE6y/ZGyZrNMN1n0Orpkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyvePhs1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ46g8Bn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08894606A68B;
-	Thu, 17 Dec 2026 20:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167E6606A31D;
+	Thu, 17 Dec 2026 20:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyvePhs1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8971F000D9;
-	Thu, 17 Dec 2026 20:47:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ46g8Bn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D0C1F000D9;
+	Thu, 17 Dec 2026 20:47:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540458;
-	bh=AQgbOpIkTjUW2d4WvT2S4ant/pYJyS7r4paa0u4/rbo=;
+	s=k20260515; t=1797540454;
+	bh=tmx4qlbd2dsMlm0WuOm2/QAOpbQPWM+/Ujh3gy4zQ0s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lyvePhs15Iwu+aEYIPZksWNa+fmcd6uMrIdqdvjyeopXj7eKtjixSGaQF+YUfatU7
-	 uFxhzkZeSBvtuZsjNFbz5A+KGqUlLcJDXnVoTrqk1ZGX79m/f7OLCCgGU2286ElmHq
-	 HaEb/3vZVJJTkIl+QewPExQ2ARenB0aIu4hlH/cKpUnR302XF07EQKSqvinFkvI2Lv
-	 P0hFnYIBwARqCaNRH6maMHt3b3ZgNnqFQU/VhtLLVACGBLnAv3vcogqeiZjy5jpFMo
-	 8NwZpf5ivCM4bIhkmIkerEY/8k5muPTuJ8qDaRPsvgA0m+w+jyTqeVOnaknFWozser
-	 6akriQNOJ+yzA==
-Subject:
- Re: [PATCH net-next v7 06/10] enic: validate V2 VF configuration replies
+	b=aQ46g8Bn3JRbOrm9sLAnoZsw4vkbtU14eCyi44gPQad2qECqnh+ll4pdOl2p8sRp5
+	 1Ka/iRXLv3jTn29EfRW/+Iwn9FiV5NiVKtuZgLLrRf0SvvwwqW6OLKWIAcCNIlT2Hp
+	 ba7csk0bMXeJWKhY5QAgTYTzNDAHhy4cZsoCpExHeDjs6pg18dI4lqEuDJG1ij2k3O
+	 Mq3MC6EODWpW6Xaf0zGEMU8wNq10gxlemtPtPWlB6FOyMK2PlcfTNDEjMncEp72D3z
+	 +H+2HDduaHV34awaQWc87AoL92HDDcZ8e4vOapgYdNd4vfOUvlZZX4vj7wAw/Q7tfA
+	 05GuQSnWVcbSQ==
+Subject: Re: [PATCH net-next v7 01/10] enic: hold the address list lock while
+ resetting filter state
 From: netdev-bot+sashiko@kernel.org
 To: satishkh@cisco.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,11 +49,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
  aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:37 +0000
-Message-ID: <179754045769.3147.10764678836344556173@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-6-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-6-242d103cf9dc@cisco.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 20:47:33 +0000
+Message-ID: <179754045343.3147.11522654428974759301@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-1-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-1-242d103cf9dc@cisco.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,224 +66,138 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-- [Low] enic_mbox_vf_reply_claim() in
-  drivers/net/ethernet/cisco/enic/enic_mbox.c takes…
-- [Low] Concern: at this commit, ENIC_MBOX_MAX goes from 8 to 16.
-- [Low] Concern: enic_mbox_vf_set_pkt_filter() always adds
-  CMD_PFILTER_DIRECTED to `required`.
-- [Low] Concern: enic_mbox_vf_set_pkt_filter() and
-  enic_mbox_vf_add_del_mac() look like replacements for the atomic-safe…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The locking fix is incomplete.
+- [Low] The commit message understates the bug being fixed and has no
+  Fixes: tag.
+- [Low] The commit body contains 'Codex split this locking change out of
+  the VF mailbox recovery patch.' It refers to a 'VF mailbox recovery…
 
 --
 
-enic: validate V2 VF configuration replies
+enic: hold the address list lock while resetting filter state
 
-This adds the VF side of the V2 mailbox operations for adding and deleting
-MAC filters and for setting the packet filter. It also adds the
-administrative MAC protocol definitions. Before signaling completion, the
-reply handlers now check framing, echoed request fields and result
-counts. If a reply is malformed or the PF reports that the VF registration
-was lost, the VF is forced to reconnect.
+This patch takes netif_addr_lock_bh() around the __dev_uc_unsync() and
+__dev_mc_unsync() calls in enic_reset_addr_lists(). The lock also covers
+the reset of mc_count, uc_count and flags. The goal is to keep a
+receive-mode update from seeing partially reset driver state.
 
-Link: https://lore.kernel.org/r/179648809576.3146.12133041257712035106@kernel.org
+> Resetting the address lists changes the same synchronization state that
+> the receive-mode callbacks use. Hold the netdev address list lock across
+> the unsync and the filter count reset so a receive-mode update cannot
+> observe partially reset driver state.
 
-> diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-> index 3579d2980a246..117f8798f988f 100644
-> --- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
-> +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+[Severity: Low]
+Does this description cover the whole bug? Before this patch,
+enic_reset_addr_lists() called __dev_uc_unsync() and __dev_mc_unsync()
+without addr_list_lock. Those wrap __hw_addr_unsync_dev(), which walks and
+modifies the core-owned dev->uc and dev->mc lists.
 
-[ ... ]
+The callers hold only RTNL. They are enic_reset(), enic_tx_hang_reset()
+and the port profile path in enic_pp.c. Other paths change the same lists
+under addr_list_lock without RTNL. One example is the IPv6 MLD calls to
+dev_mc_add() and dev_mc_del().
 
-> @@ -397,6 +398,82 @@ static void enic_mbox_vf_request_finish(struct enic *enic)
->  	mutex_unlock(&enic->vf_mbox_request_lock);
->  }
+So the old code could corrupt the shared net core lists. The damage was
+not limited to leaving driver counters partially reset.
+
+The unlocked unsync calls appear to date back to:
+
+f009618ac57c ("enic: Update driver to use __dev_uc/mc_sync/unsync calls")
+
+Should the message describe the list corruption and add a Fixes: tag, so
+stable trees can find this?
+
+> Codex split this locking change out of the VF mailbox recovery patch.
+
+[Severity: Low]
+This isn't a bug, but could this sentence be dropped or replaced? It does
+not name the "VF mailbox recovery patch" by subject, link or commit id. A
+later reader of the git history can't tell what it refers to.
+
+> diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
+> index dde9098357d16..a35ec6929f45e 100644
+> --- a/drivers/net/ethernet/cisco/enic/enic_main.c
+> +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
+> @@ -1038,12 +1038,13 @@ void enic_reset_addr_lists(struct enic *enic)
+>  {
+>  	struct net_device *netdev = enic->netdev;
 >  
-> +/* Return with mbox_state_lock held when this handler owns the reply. */
-> +static bool enic_mbox_vf_reply_claim(struct enic *enic, u8 reply_type,
-> +				     u64 msg_num, u8 *expected)
-> +{
-> +	spin_lock_bh(&enic->mbox_state_lock);
-> +	*expected = enic->mbox_expected_reply;
-> +	if (*expected == reply_type &&
-> +	    enic->mbox_expected_msg_num == msg_num)
-> +		return true;
-> +	spin_unlock_bh(&enic->mbox_state_lock);
-> +
-> +	return false;
-> +}
-
-[ ... ]
-
-> +static void enic_mbox_vf_reply_complete(struct enic *enic)
-> +{
-> +	lockdep_assert_held(&enic->mbox_state_lock);
-> +	enic->mbox_expected_reply = 0;
-> +	enic->mbox_expected_msg_num = 0;
-
-[ ... ]
-
-> +	complete(&enic->mbox_comp);
-> +	spin_unlock_bh(&enic->mbox_state_lock);
-> +}
-
-[Severity: Low]
-On a match, enic_mbox_vf_reply_claim() returns true with mbox_state_lock
-still held from spin_lock_bh(). enic_mbox_vf_reply_complete() then releases
-a lock it never took. Neither helper has a __cond_acquires(), __acquires()
-or __releases() annotation.
-
-Will sparse (make C=1) report context imbalances for both helpers?
-
-This split lock/unlock is now used in enic_mbox_vf_handle_reply(),
-enic_mbox_vf_handle_add_del_mac_reply(),
-enic_mbox_vf_handle_set_pkt_filter_reply() and
-enic_mbox_vf_malformed_msg(). Each of them must leave the claimed region
-only through enic_mbox_vf_reply_complete().
-
-Today every caller reaches the unlock. However, the validation loop in
-enic_mbox_vf_handle_add_del_mac_reply() has several break statements and
-status assignments inside the claimed region. A return or goto added there
-later would leak a spinlock held with BHs disabled, and the build would not
-catch it.
-
-Would annotating these helpers, or keeping the lock and unlock in the same
-function, make this easier to keep correct?
-
-[ ... ]
-
-> @@ -700,6 +931,34 @@ static bool enic_mbox_vf_payload_ok(struct enic *enic, u8 msg_type,
->  	return true;
+> +	netif_addr_lock_bh(netdev);
+>  	__dev_uc_unsync(netdev, NULL);
+>  	__dev_mc_unsync(netdev, NULL);
+> -
+>  	enic->mc_count = 0;
+>  	enic->uc_count = 0;
+>  	enic->flags = 0;
+> +	netif_addr_unlock_bh(netdev);
 >  }
->  
-> +static void enic_mbox_vf_malformed_msg(struct enic *enic, u8 msg_type,
-> +				       u64 msg_num)
-> +{
-> +	u8 expected;
-> +
-> +	switch (msg_type) {
-> +	case ENIC_MBOX_PF_LINK_STATE_NOTIF:
-> +	case ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF:
-> +		enic_mbox_vf_require_reconnect(enic);
-> +		return;
 
-[Severity: Low]
-ENIC_MBOX_MAX goes from 8 to 16, so type 12 now gets past the unknown-type
-check in enic_mbox_recv_handler().
+[Severity: High]
+Is only half of the reset and rebuild sequence protected here?
+enic_reset() and enic_tx_hang_reset() call enic_open() right after this.
+_enic_change_mtu() also calls enic_open() on a running device. enic_open()
+then rebuilds the same state without addr_list_lock:
 
-At this commit, a malformed ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF forces
-enic_mbox_vf_require_reconnect() here. A well-formed one falls into the
-default branch of enic_mbox_vf_process_msg():
+enic_reset()
+    enic_reset_addr_lists(enic);    <- under addr_list_lock
+    ...
+    enic_open(enic->netdev)
+        enic_set_rx_mode(netdev);   <- RTNL only
 
-	default:
-		netdev_dbg(enic->netdev,
-			   "MBOX: VF unhandled msg type %u\n",
-			   hdr->msg_type);
+enic_set_rx_mode() writes enic->flags and then runs:
 
-It is never ACKed, because nothing sends ENIC_MBOX_PF_SET_ADMIN_MAC_ACK
-yet.
+	if (!promisc) {
+		__dev_uc_sync(netdev, enic_uc_sync, enic_uc_unsync);
+		if (!allmulti)
+			__dev_mc_sync(netdev, enic_mc_sync, enic_mc_unsync);
+	}
 
-Is this asymmetry intended for the intermediate state? The next patch in
-the series, "enic: manage V2 VF station and administrative MAC", appears to
-fix it. It adds the enic_mbox_vf_process_msg() case that calls
-enic_mbox_vf_handle_admin_mac() and queues the ACK.
+These calls walk and modify dev->uc and dev->mc through
+__hw_addr_sync_dev(). The sync and unsync callbacks also change
+enic->uc_count and enic->mc_count.
 
-So this matters only for bisection. Only an external PF could trigger it,
-since the in-tree V2 PF path is dormant.
+IFF_UP stays set across these internal reopen paths. enic does not use
+ndo_set_rx_mode_async or the ops lock. That means the core legacy path can
+call enic_set_rx_mode() at the same time while holding only addr_list_lock:
 
-[ ... ]
+ipv6_sock_mc_join()
+    igmp6_group_added()
+        dev_mc_add()
+            netif_addr_lock_bh()
+            __dev_set_rx_mode()
+                enic_set_rx_mode()
 
-> @@ -900,14 +1192,182 @@ int enic_mbox_vf_unregister(struct enic *enic)
+In this tree that multicast join takes no RTNL and needs no privilege.
 
-[ ... ]
+One side holds RTNL and the other holds addr_list_lock, so nothing
+excludes the two. Right after enic_reset_addr_lists() has zeroed every
+sync_cnt, could both CPUs sync the same entry? That would bump sync_cnt
+and refcount twice and double count mc_count. It would also program a
+duplicate filter.
 
-> +int enic_mbox_vf_add_del_macs(struct enic *enic,
-> +			      struct enic_mac_addr *macs, u16 num_macs)
-> +{
+Could both CPUs also flush the same stale entry in __hw_addr_sync_dev()?
+That would call __hw_addr_del_entry() twice on it, which means a double
+list_del() and kfree_rcu().
 
-[ ... ]
+This is still present at the end of the series. enic_open() still calls
+enic_set_rx_mode(netdev) without the lock for every device that is not a
+V2 VF. Only V2 VFs move to netif_rx_mode_schedule_update().
 
-> +	req = kzalloc_flex(*req, mac_addr, num_macs);
-> +	if (!req)
-> +		return -ENOMEM;
-
-[ ... ]
-
-> +	err = enic_mbox_wait_reply(enic, 3000);
-
-[Severity: Low]
-enic_mbox_vf_add_del_macs() allocates with GFP_KERNEL, takes
-vf_mbox_request_lock and waits up to 3 seconds for the reply.
-enic_mbox_vf_set_pkt_filter() does the same apart from the allocation.
-
-These look like mailbox replacements for enic_dev_add_addr() and
-enic_dev_packet_filter(), which are called from the atomic
-ndo_set_rx_mode path.
-
-Can these helpers be reached from atomic context?
-
-Later patches in the series seem to wire the V2 VF up through
-.ndo_set_rx_mode_async = enic_set_vf_rx_mode. netif_rx_mode_run() calls
-that after dropping netif_addr_lock_bh, and it starts with might_sleep().
-The other callers (enic_open, set_mac_address and enic_vf_admin_mac_work)
-run in process context under RTNL.
-
-If that is the intended contract, would a might_sleep() in these helpers
-help keep them off the atomic rx_mode path?
-
-[ ... ]
-
-> +int enic_mbox_vf_set_pkt_filter(struct enic *enic, int directed,
-> +				int multicast, int broadcast,
-> +				int promisc, int allmulti, u16 *applied_flags)
-> +{
-
-[ ... ]
-
-> +	if (directed)
-> +		flags |= CMD_PFILTER_DIRECTED;
-
-[ ... ]
-
-> +	err = enic_mbox_wait_reply(enic, 3000);
-> +	status = READ_ONCE(enic->mbox_reply_status);
-> +	if (!err && !status) {
-> +		applied = READ_ONCE(enic->mbox_reply_filter_flags);
-> +		/* Directed, multicast, and broadcast are not policy-gated.  The PF
-> +		 * may only withhold the two broad receive modes, and may add directed
-> +		 * reception because it is mandatory for a usable VF.
-> +		 */
-> +		required = (flags | CMD_PFILTER_DIRECTED) &
-> +			   ~(CMD_PFILTER_PROMISCUOUS |
-> +			     CMD_PFILTER_ALL_MULTICAST);
-> +		if ((applied & ~(flags | CMD_PFILTER_DIRECTED)) ||
-> +		    (applied & required) != required) {
-> +			netdev_warn(enic->netdev,
-> +				    "MBOX: invalid packet filter reply %#x for request %#x\n",
-> +				    applied, flags);
-> +			enic_mbox_vf_require_reconnect(enic);
-> +			status = -EIO;
-
-[Severity: Low]
-required always includes CMD_PFILTER_DIRECTED, even when directed == 0.
-Suppose the PF honours a directed == 0 request exactly. The reply would
-then fail this check, call enic_mbox_vf_require_reconnect() and return
--EIO.
-
-Is the directed argument still needed? The comment above says directed
-reception is mandatory for a usable VF.
-
-Later in the series, enic_vf_set_pkt_filter() is the only caller, and it
-always passes directed set: enic_rx_mode_to_pkt_filter() starts from
-CMD_PFILTER_DIRECTED. So this cannot be triggered today.
-
-Would dropping the parameter, or always setting CMD_PFILTER_DIRECTED in the
-request, make the API match the validation?
+Would it work to wrap the enic_set_rx_mode() call in enic_open() with
+netif_addr_lock_bh() and netif_addr_unlock_bh()? Calling dev_set_rx_mode()
+there would be another option. The callees only take devcmd_lock with
+spin_lock_bh() and do not sleep.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
