@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518608;
-	b=4WmlhU+97yjy/Bh+LVvclO7iphoNstZDKb7mmZXHjhK/TG3LME8narpWjeh+BPSdr3lR
-	 /A15Wn0M4v4KyYbo9Vhmnl+1R5JjkWqgf5MPSj/w1VSFpG2AismB0vHBf4fXKK4/InrjZ
-	 qRxsLcLe/3NSXhBbQOUR7ApwcWMah8/CGfsbtQCZALQzIbOvp1PY0Ax+OZm7NEspZO/OH
-	 a6cdDL7XETl5sHWpcJ14UWJMuecmvXVtPZ/MNTfVs0Jad8CkWgWcoNljdchaNgd7aEbO9
-	 IZ9hgzTrRTU5NUFOg2XJYWU9nLrMZyjTpWjuGgqGAJWrSxDFGgsvrHyi90iRh6LXJIQ==
+	t=1797518611;
+	b=t5+BOYpAEXZ/1tihknRWU6hVebjoSNuq+URc25sXTHD9Jh/chpPVX1pemaz/5551xxn3
+	 ojFPxg1BWqm5DCCSJIT53RnFYKDEne4vyelPfqzIhmwFZe9LPKL/fG16b1NLpfeI/9UNo
+	 pE/YkloRQkaGUm6AOsPdgDJOcFPzpWcari20e9yyOj/b8IxQeyEkov1onPVW+WBlnWlZB
+	 YEtqa4WN6tVJa4evh2b8aq6RKk/YzFwXeP8D4UvpyBrjGwjchSB/Nr3YxHOs1qXe9GsoH
+	 OjM3nV4gvA8SZjE18cZ4YzV35CrHAaA4ow3uOM9muADuWWw/IhadFPwfTLQda5R0W3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518611;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
-	b=Yo/8ku4FC12KgAwQ5ITJ8Io+sgvbYRKg4yg7IL9R2KpG5OnZG0FMKcIXaKAJWKVg4MS0
-	 zINHi3uSHrB2xOZQpucsjIvWg6v1D0cqy0JMNEiIMgwQRyhEFCPd7bgg57EJbUR0YpnvZ
-	 YJann5ghEw182+o25GepneOEiRN0jQVWU72kBG/KylQ1GfIWhtBLveahfda62IyLyha+j
-	 Wz249kDnsqEFlVFC8aNop2eJU3tOzlRzQAJwkllhAYZu7bPrsgbljW8RndyLVP2ToQOwB
-	 Cf0BrLcoyBY3guSfrZcFpr+APMYP29E8Vj9gFT0JN4TsfvttDxBOJmFogaVVt4+11Qg==
+	bh=3Si6/9ZTL/PnN3V3ASN6t/UkHz9R1tRdGGle1xmA56w=;
+	b=sPrCVahqJOcJWmxBYHJCzgtBQ7Qfj3bGAgPvrdCulBqEcK5w2irJ72IywQnW4X8P1bxQ
+	 x19ZIZc9qOM/5bRfm9Ui82LOdidkf+UOtNsdh5OEZF/PpRAMVKQ2WtpoUv7DT21lxjQD8
+	 LYQn66rX0UVYM5FuBP7UTqFxxZnZGRWj5e4Do0YeHFjOm5pp7eFjrBqa5diR+s9rpwi5D
+	 wdxWG73+PqhneA4RTK0Lwy+9lFoaUtgtJcbpQW8JpRq4DkLnxi/Z4iSylgde6sSFk8V+k
+	 8SSmgaUDffw79KVDwq33EVV0UPXqrqUBV4ZVhTND6N8FDS2n/HMQCuuYtyqHVkLdJeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvSzBYyD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7E8606A332;
-	Thu, 17 Dec 2026 14:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4124C606A333;
+	Thu, 17 Dec 2026 14:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F971F01567;
-	Thu, 17 Dec 2026 14:43:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvSzBYyD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669E11F00936;
+	Thu, 17 Dec 2026 14:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518608;
-	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
+	s=k20260515; t=1797518611;
+	bh=3Si6/9ZTL/PnN3V3ASN6t/UkHz9R1tRdGGle1xmA56w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GdzFWKAL5e0umtQ32oYddiRWysknuc+pLUETTYc1PtdUp+ULwR9YDVlliiSXGUKa7
-	 p0wPPSOsi7Ams0YHkSj3sk51OCremEzunfefe1RRFG2NlC+JlUgwjGSOTZ4wpa77Vu
-	 eM73VJ0h3CxYZGqkr5ChDI7DfidVWHvuOmPv7Q1tmX4VxARkzNO/VvfaOQtAMZXbSk
-	 Q3hk5c4lZ3yQSRFhuw8HeznANn3OXYsXqwsj4soP9i4Ol5vrqKPSReEbQzQveJ23d1
-	 8rgsiphUX342TyJ5eXq9U1PrZ7D2N65BhQI9/XIDkC1cJ4JskIhK4BRNA41WzI1Dyz
-	 mzd7Z92uAbGIA==
-Subject: Re: [PATCH net-next v3 03/11] selftests: drv-net: tc_flower_police:
- Test that rules do not leak
+	b=CvSzBYyDuANJ9phNgRpSq/OBMvjrZzhm4EQtwvP2y9kXD1oZj0TkZReY0pEminbwy
+	 R30GWX0Q5iSG8dl7i7Xkchoz8nx/AuBbQyD8QWGFVvzhQZ4m3Z7B8PijGfFLQO8+wM
+	 FN+zhmlTr3sDqH1pX5w00B1HIvBkZTfv5IzNuVqeXZX5yT0yn4Wc5tbxYe2xrRF1ma
+	 iUiKK9oSQEvI51v2p0qGtUNhiO7+FTegPt4RnkrJkvYc6hsCRsIuW9xpD5/4nyb1Zh
+	 O/fDIz2BfJw5ADe01CIdpqyTnwf7kHPf62H7rQ/wwzg5hhnphtf3RjCE42X0giXi/c
+	 NUkovUyws17Dw==
+Subject: Re: [PATCH net-next v3 06/11] selftests: drv-net: tc_flower_police:
+ Test police parameters
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:27 +0000
-Message-ID: <179751860732.3147.3052125380687529423@kernel.org>
-In-Reply-To: <20261215234136.574254-4-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-4-mohsin.bashr@gmail.com>
+Date: Thu, 17 Dec 2026 14:43:29 +0000
+Message-ID: <179751860997.3147.5151441985546446790@kernel.org>
+In-Reply-To: <20261215234136.574254-7-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-7-mohsin.bashr@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,85 +76,193 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] police_no_leak() sends bulk hardware-offload work through the
-  shared cmd()/tc() helpers and never raises their fixed 20 s timeout.
+- [Medium] The `peakrate` variant of `police_params()` in
+  tools/testing/selftests/drivers/net/hw/tc_flower_police.py sets the…
+- [Low] selftests: drv-net: multi-line stderr breaks KTAP output in
+  police_params()
 
 --
 
-selftests: drv-net: tc_flower_police: Test that rules do not leak
+selftests: drv-net: tc_flower_police: Test police parameters
 
-This adds a police_no_leak test to tc_flower_police.py. The test fills the
-device with skip_sw flower+police rules using tc -batch, flushes them, and
-then fills the device again to check that it takes the same number of
-rules. It skips if the device takes all 1025 rules or if LOCAL_PREFIX_V6
-is too small.
+This commit adds a police_params test to tc_flower_police.py. It has
+variants for the pipe exceed action, peakrate, overhead and pkts_rate.
+Offloaded rules are expected to limit traffic as configured. If the
+device rejects the rule, the test reports an expected failure.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index fb4fe2ec6901b..25839a7131701 100755
+> index 00175747c4663..95f99bf0e1991 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> @@ -92,10 +94,72 @@ def offload_flags(cfg):
+> @@ -67,9 +68,9 @@ def _add_secondary_addr(cfg, want=None):
+>      return addr
+>  
+>  
+> -def _police(rate_mbit):
+> +def _police(rate_mbit, extra="", exceed="drop"):
+>      return (f"action police rate {rate_mbit}mbit burst 1m "
+> -            "conform-exceed drop/ok")
+> +            f"conform-exceed {exceed}/ok {extra}")
 
 [ ... ]
 
-> +def _scale_fill(cfg, count):
-> +    with tempfile.NamedTemporaryFile("w") as tmp:
-> +        for i in range(count):
-> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
-> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
-> +                      f"{_police(100)}\n")
-> +        tmp.flush()
-> +        res = cmd(f"tc -batch {tmp.name}", fail=False)
+> +@ksft_variants([
+> +    KsftNamedVariant("exceed_pipe",
+> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+> +                     f"{_police(RATE_MBIT // 2)}",
+> +                     RATE_MBIT + RATE_MBIT // 2),
+> +    KsftNamedVariant("peakrate",
+> +                     _police(OFFERED_MBIT * 2,
+> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+> +                     RATE_MBIT),
 
 [Severity: Medium]
-Can this tc -batch run take longer than the default cmd() timeout?
+Does this variant actually test how peakrate is handled?
 
-This call does not pass a timeout, so cmd() uses its default of 20 seconds:
+The committed rate here is OFFERED_MBIT * 2 (400mbit) with a 1m burst.
+The peakrate is RATE_MBIT (100mbit), and the offered load is 200 Mbit/s.
+At that load the committed bucket never limits the flow. A measured
+100 Mbit/s therefore only shows that the device applies some 100 Mbit/s
+limit.
 
-tools/testing/selftests/net/lib/py/utils.py:cmd.__init__() {
+tcf_police_offload_act_setup() passes the two buckets to drivers as
+separate fields:
+
+net/sched/act_police.c:tcf_police_offload_act_setup() {
     ...
-                 background=False, host=None, timeout=20, ksft_ready=None,
+		entry->police.burst = tcf_police_burst(act);
+		entry->police.rate_bytes_ps =
+			tcf_police_rate_bytes_ps(act);
+		entry->police.peakrate_bytes_ps = tcf_police_peakrate_bytes_ps(act);
+    ...
+		entry->police.mtu = tcf_police_tcfp_mtu(act);
     ...
 }
 
-The batch has 1025 skip_sw flower+police adds, and each one is a separate
-driver offload request. A device that averages more than about 20 ms per
-rule would go over the limit. That could happen if each policer install
-goes through firmware, or on a debug kernel.
+With rate set above peakrate, these broken drivers would all pass:
 
-If the limit is hit, cmd()->process()->_process_terminate() calls:
+- A driver that swaps the fields, using peakrate_bytes_ps as the CIR with
+  the 1m burst and rate_bytes_ps as the PIR.
+- A driver that ignores rate and burst and polices only at peakrate.
+- A driver that sizes the peak bucket from burst instead of mtu.
 
-    stdout, stderr = self.proc.communicate(timeout=timeout)
+In each case the extra 1m burst drains in about 0.08 s at a 100 Mbit/s
+surplus. That falls inside the omitted first interval, which _rx_ivals()
+discards:
 
-This raises subprocess.TimeoutExpired. cmd() does not catch it and does
-not kill the child. ksft_run() then reports a generic failure instead of
-a leak result, and the orphaned tc -batch keeps adding rules. Passing
-fail=False only changes the exit code check, not the timeout.
+                for i in res["intervals"]
+                if not i["sum"].get("omitted")]
 
-The same 20 second limit applies to other calls in police_no_leak(). One
-is the flush:
+Even if that interval were counted, the burst would add only about
+1.6 Mbit/s over MEASURE_SEC. That is well within TOLERANCE.
 
-    tc(f"filter del dev {cfg.ifname} ingress")
+The only peakrate bug this variant can catch is a driver that ignores
+peakrate entirely, which would show about 200 Mbit/s. That does not match
+the docstring, which says "A device that offloads the rule must limit the
+traffic as configured".
 
-Another is the refill through _scale_fill(cfg, full + 1). The last is the
-deferred cleanup:
+There is a second problem. Hardware with trTCM-style policers usually
+requires PIR >= CIR. A driver that correctly rejects this inverted setup
+gets reported as XFAIL, so its peakrate support is never tested.
+tcf_police_init() has no peakrate >= rate check, and neither does the
+test.
 
-    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+Would it be better to set rate below peakrate, as in the usual
+configuration?
 
-The deferred flush could run while the orphaned tc process is still
-installing rules. That would leave the device in a state that is not
-clean.
+This variant is unchanged at the end of the series ("selftests: drv-net:
+tc_flower_police: Test policing with RSS contexts").
 
-Would it make sense to pass these calls an explicit timeout that scales
-with the rule count?
-
-> +    if res.ret and "Command failed" not in res.stderr:
-> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
+> +    KsftNamedVariant("overhead",
+> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
 
 [ ... ]
+
+> @@ -333,6 +334,53 @@ def police_dst_prefix(cfg):
+>          ksft_pr("LOCAL_PREFIX_V6 is a /120, shorter masks not checked")
+>  
+>  
+> +def _xfail_rejected(cfg, err, pref, what):
+> +    reason = err.partition("\n")[0]
+> +    if _filter_info(cfg, pref) is not None:
+> +        raise KsftFailEx(f"Rejected {what} left behind: {reason}")
+> +    raise KsftXfailEx(f"{what} not offloaded: {reason}")
+> +
+> +
+> +@ksft_variants([
+> +    KsftNamedVariant("exceed_pipe",
+> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
+> +                     f"{_police(RATE_MBIT // 2)}",
+> +                     RATE_MBIT + RATE_MBIT // 2),
+> +    KsftNamedVariant("peakrate",
+> +                     _police(OFFERED_MBIT * 2,
+> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
+> +                     RATE_MBIT),
+> +    KsftNamedVariant("overhead",
+> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
+> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
+> +    KsftNamedVariant("pkts_rate",
+> +                     "action police pkts_rate 1000 pkts_burst 100 "
+> +                     "conform-exceed drop/ok", 1000 * IP6_PKT_LEN * 8 / 1e6),
+> +])
+> +def police_params(cfg, action, expect):
+> +    """
+> +    Check police parameters beyond the rate and burst. A device that
+> +    offloads the rule must limit the traffic as configured. A device may
+> +    reject it, which is an expected failure. The test skips if tc
+> +    cannot add the action in software.
+> +    """
+> +    _setup_clsact(cfg)
+> +    rule, dst = _dst_ip_rule(cfg)
+> +
+> +    _check_baseline_rate(cfg)
+> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref 9 {rule} skip_hw "
+> +              f"{action}", fail=False)
+> +    if res.ret:
+> +        raise KsftSkipEx(f"tc cannot add the action: {res.stderr.strip()}")
+> +    tc(f"filter del dev {cfg.ifname} ingress pref 9")
+> +
+> +    added, err = _try_filter(cfg, rule, action, pref=10)
+> +    if not added:
+> +        _xfail_rejected(cfg, err, 10, "Police parameter")
+> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +    _check_rate(got, expect, "policed flow")
+> +
+> +
+>  def main() -> None:
+>      """Ksft boilerplate main."""
+>      with NetDrvEpEnv(__file__, sw_test=False) as cfg:
+
+[Severity: Low]
+When the skip_hw probe fails, police_params() puts the whole of
+res.stderr.strip() into the KsftSkipEx message. Can that break the KTAP
+output?
+
+ksft_run() turns the exception into "SKIP " + str(e) and hands it to
+ktap_result(). That function appends the text to the result line after
+" # " and prints it as is. Unlike ksft_pr(), nothing splits the comment
+on newlines or prefixes the extra lines with "#".
+
+tc stderr is often more than one line. An older iproute2 that does not
+know one of these options can print the parse error followed by usage
+text. A kernel rejection prints the extack message followed by the
+generic "We have an error talking to the kernel" line. Every line after
+the first then goes to stdout as a bare, unprefixed line. TAP parsers
+will not treat those lines as part of the result.
+
+The commit message names older iproute2 as the reason for this skip
+path, so this case is likely to come up in practice.
+
+_xfail_rejected() in this same patch already trims the tc error to its
+first line with err.partition("\n")[0]. Could the skip path do the
+same, perhaps through a shared helper?
+
+police_params() is not changed later in the series, so this is still
+present at the end.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
