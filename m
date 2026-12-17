@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503847;
-	b=Ysiveim4Tr3WNAa4S/VpWMFYC0jufakRPA+vi0yIVsp3OCJelW8S3+lTIWS1Moj1i8bq
-	 3VK88VIOcYtR6bgBLgC9hhNVa8HUv83EMjB5pYgtlNsiDVjR9v4i6AgJ4R8s6aTu2OW7Y
-	 JyMxOKL2kXIOIeNyI13gO0/s4l5kpvK5KfZR0FD7zSdzoDG+UE9UzfY9HJAzWbonaqiTt
-	 /jspJKk1QwBZN/ivUC6tyZ87q9YDdaipY8D4q9FyIQZlSRVXhxvYJlXe6EdTOBIb1u9Iu
-	 F1NsdOHHvBh3DNqCRM/XmUYEXlDFhiFrW9UDRBLjdDhqcepf5/6mNRGs1kIXu5flYbQ==
+	t=1797503849;
+	b=d6QfUEb7D6bgVeqPDteVUtqHp9HmIeVDl8QcXTDKq9OBxDtCWMjXZeqL/pETTBC8AS7J
+	 w9VkccC33FhiYjpDFA1eRQSjMLaZZwKe45GwvSZltPMgqced4cTgmLpo1date+I/IBn6c
+	 k6DQEOYxgmT+yf0Gpii3vXKaVjJr39Q4jxTDQwFnssqoXd1JWpcVSd3OAGMKhTHwMD+NZ
+	 YNrmbLY8ywWwoRiqDzIH3aTMdDYQPcbiY45cVa/rQR7xoTqZzoxBl9J9cnx/nqYJE4dbx
+	 gIjxYbMXpieJMLW8KjyXzdynn53gcnTSx9qezW32CyNVNnZTVdM9Bi5bAyV89YSNdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0BDnHPw3MzJ0aJ4WCIfEUDaDes4iXlCnoXViP15m0E4=;
-	b=dtB2dRINNt7CnfABIYYYGOwg9wzwUlxqJjQ728lVxevuxXoR3+aJ2U67sdTzEKdkcPkG
-	 MvXRrvRus8jbvIwzYD6/U9neya2qzeebQ/8GRpySXFIxcGiLbp+pJjBGEkbMtsi0rL1eC
-	 otNpzUlsxH4DLFT1R18codcQgwh5v2sjHL/QYeVZvW3zzM4nQ13APXmO1GlpDzAePCYEp
-	 YLziCntf70cS7NnN2pxu1lVt5xF4YTiznc5k13YeOh49DyCQ3ftkE/c/vXzDphwBLqNUc
-	 Bfaal2v9Mrjl3IUZ+ioEy+ix2+iexu0yRzEM5+boj2m4eGe/WFJaCkCkPsUHzLOSRpg==
+	bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
+	b=y4lko/UUDbaNZN4VsIonbIZ/CKSbcVOUmkQBWgb/OzHG3Tarknou3PuWZYoxoNllP8Zz
+	 x5mTNzUBahqBFeb0AGWQ/XFoalnflAUoIQGV5sJrzTt77scuEwwhH2gL7mwJrElOMHYyz
+	 tKPp/kQSsA+PWPIlxC6Y2nX6am10inunq8DmyezkTm/kR50VjY65G8sfCEO+PPR8Sn6hi
+	 qISZ3Gd+ZaQwxEde1YH3RhXmdf52bl6mPvcIotpQgTCjHmLHXbDkU6S87RfXMLD7eSIUR
+	 rkpNxgDcF1APWoENYy3nvAxVS65nEOPRPvnE/MigpRuXbvo3Fo5atFI/XZutbyLL84g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Iqr7Lkh9;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=oMGcMTiF;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06204606A336
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06204606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9575A606A32E
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:37:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9575A606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Iqr7Lkh9
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5602618c178so7202941cf.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 02:37:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=oMGcMTiF
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9243cfe7ea3so4817736d6.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 02:37:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797503846; x=1798108646; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1797503847; x=1798108647; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0BDnHPw3MzJ0aJ4WCIfEUDaDes4iXlCnoXViP15m0E4=;
-        b=Iqr7Lkh9L9T9cA9Usxr/fZ++NPvQOkNuVzkBA6C19nYTXuWXaknsoHg6XPPeLURypY
-         OYFKg1NU2uhx138i3jw/vE4pjDnFwwJqHTMWAjc9aYvWcOA0853lFDJ40u6UOFAa4K7x
-         hApPtRgPCNWlSqpSdUm/yLmT0FuEO57XVqO80=
+        bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
+        b=oMGcMTiFFEYTyE1CVD6WucODcUSX1rQLT6T7QvRCA29C5oGgTeNcF0r6aLhSnF2zvU
+         N3TQFeN/aYkq5+ZN71ngExLHvMLv5XudX+EB0m/o+UEFfETZ7kzW/SAkRFPrnD74uW7l
+         g/iQDpbMNxXJuZ92a+rFnlkz7uSB/7CoAFaO4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503846; x=1798108646;
+        d=1e100.net; s=20260707; t=1797503847; x=1798108647;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0BDnHPw3MzJ0aJ4WCIfEUDaDes4iXlCnoXViP15m0E4=;
-        b=1xE+G0W1tFYx4G4S6HVQgj4i0LVlgDQ+XzyEXRcq/nLbTP/XpvOPnAixy47e03BC4V
-         FnuI8JmolHjkwEWcTxr7nvCBoWw8mdcGby26XOaVJyUV6/ftXyGumaH0pdznmt25WbLl
-         ZJDrweX0TN+RY6BWxyf0DnwexOwoT282Uf2lnCSYm1KwW9B0F28ULYzhgtxS98RerkNP
-         yict4/h0zgO7OyVw9//UZC/hbnzRaGOrnblGA1h0YJkeixDRXPOJPDsG3k1spyev0+uT
-         LFN23wj3VDSoVPSqo4Zu9OoEKL1m+gbcKWclfpENcFKzmFsNMfWJbKIzH/IxpgqMbgET
-         yGfw==
-X-Forwarded-Encrypted: i=1; AL+hErErEy+uIMZ61SXIR4RGTMWg/h8jtEc19D1/r2eASoHbAuT/Hn9cGkAdqqNGdKQziTDU0O/dXJoqqgsc447Sp/4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4US4iSI5VuJaIgwLUbTJ7nH+lRzxF+TEP5GqUJHat9DcmRdmu
-	14vbJZknzVPddEeOMhYAbkkkTAsz+icqMs3HHpBm632UXUL69/Fh4JnShHGgIhbb2w==
-X-Gm-Gg: AZFdTZfKIR0LWdGNstaovd1eqCO7wJxi0T4qSLnF+Se4jddk7RaKBxvTKvA5JDz4ICx
-	fBFl2wOy4KEomUeYM1mFlBNCWkO2h7iL4lZGMAbNzXdr/Xur/C4QDiRON/O8jBIQDzev4kS00Z4
-	1DuB7e9nBJalXRGSKwdrGPDyqBrpyqollWAvq7Fxxgyv1x0I/wGP/+7J4BJPnPv/Gsw/qGjpyXZ
-	wsabBSsNdNZsFk8uzHwKxsbEvc+htm7yvMC9U//MMvwCCoRIXYjoPZMxsvff1Q/Bo8/iDr1oa5U
-	pcexmtczFMXEuzKq+dBodeSIoT9XclxJtRyfWn9upQKAxeqC2QYGhOOgZspEAg7dpe+IWj/cqRL
-	WjU6rQ485uXq7tcGOIdJvypj+1uBPkxRSRBJPIhjQ157a6DDZoF9yf5O/6h77LZlpKHSzVAEk3d
-	sX8mT+1yFJJXojbeyTHV19rdUHrA1AiQZfFI/OilxHOaAsSrxIo2+VYqam6lgw0aInwZZToJGi/
-	GjLi0ooOet4I+U7XWOi9IIN2L9hHi/nblXKyJkR4d6E+tG5dapdAvXH53VPL18/a1hrJuMfMW4/
-	712Wsr4t0peB7JaPgPu9OJLiNbVWRwEX1QiSGst+fJE0bKOOJf7S0XN++ADXafu5k5vrnf8eFV8
-	dMHNJf5dDefeUbzuG15OJjtQ37nDCfYfY4oJBEiHDMjH3iLp27k1wxY9me8VX46BBhdYJW255ns
-	3tROSZzVUPxVMTZxFByRCGngpVP15xH17JzJhZFVbTVh8YnorlW6auwfibrQ6DabFmNmOQeua05
-	EQHrjjy+UBn
-X-Received: by 2002:a05:622b:1c9:10b0:55c:cff6:5683 with SMTP id d75a77b69052e-560508e3d7emr14789821cf.1.1797503845913;
-        Thu, 17 Dec 2026 02:37:25 -0800 (PST)
+        bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
+        b=C1U3EAvUQO7hbYdyLUDXHcIfjPMlZX9YG2bOF7esW9o373vkPpx2nBGyB598cLrk1S
+         lKWatuQiIFpxRr+26jVbS/rpp+Zu9uBaRjCnfPaVaCTuVbbWuw500yzh/0swDHwPiHQR
+         D0ikpZ903T3OTKJMmRv3qIkrlkLZzyiq5Kq0jFXqccaChioZj7k4yNbdI3nC0abSBw5t
+         xcdOqJXtEtgod2FnYk/EW2W8LXiIDLCx8Lr3dJGIky0R5EqiKu6DsZJAgRP7vEs9wdzu
+         xCJTnUW35kLGBeSopUz8kcSN/PuQbBU0LZTRdW66MZHDW5qqr4zxJ+DVjpBzu+55atB5
+         d3xA==
+X-Forwarded-Encrypted: i=1; AL+hErG9a2RG6QjwmnbkwvMzm5JADBZULdUZWcUiMyj9k4XcbS+g8tKmgo8BuBrkQP9Ztb1LWs6j0Rh+yNfBlWVO+A8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6bH0cD8ZO3DqjtMKakt0Zv//xsCr3ik0VsfEQ/g/eZTE4cCeC
+	lkWCmtxjfD3qF32g4kWmVT1I1CvqHwBDjj9j/WjftZveU2OtqJJo+hClo4Iq89DXZQ==
+X-Gm-Gg: AZFdTZcKEaLUPPrsxsl14LZKg5utagDQG6f4QLirmoDYsN/PrZbfXc3JC2+EbxD1CC0
+	kP8SLHF2/dbYORBPU5g9hdOrdnoXHkluOncMEjAwHJ2Y/8b0kJfGnVIB8pAlzQf1A5CVHQ/WGDr
+	B1m2mC35Nc5p3u8z/RtQBv7vq3QANX4I5dhLgu4chUWNO5hqKsw2G0EbIoAhGw9qlD9GUHCTJFu
+	k5uclnCphCbxW1iaar8BgteV7a1/kTzC56eK+ibzAOeEDo6qx5blizlYk9t5AKKclguz0qW0Fvv
+	ARhIJoFOYfyan6/2qseSKIi7BWTJn2gsIXvKEusmxgFZdfKkQqdAMYVheoziFw5f3FYltDrKhFQ
+	5anSu2KJ4a+m8rJ0UNWoE8KZwf/M/OdS4LNlTZlAmkOEhkuPzMYsCGmd/L8tyPA/PvfQTgML5fu
+	1T2H3toKKhwdgEm4P83/cUyZmf0DmLAPinAR9lqKZcx/l1k69FvAqgePxudoEqT/iia0KQL+7jf
+	LcJBhM1oZtoXWEL5+rgul3SuVwV/NxK4yUk7qU8gmaGXMiZATqkvZBPgUYWjbkcu1+OzNKvxgUj
+	nL4/gynt0EFhDNpUg7z8m8znUoDm2LnojRZMQtg7QX1w2qTqoKBrrcMA2rH/jzVOassb1F8MHg/
+	p/h1wlou87sp4SOKht9ZFPhXmrvMDaPr+TD7cMYSrZZ2EnpL1P/sgtPMtKv+wO4nArXXcW+j9BJ
+	odFrpHeRnpSgjGkQ29gzgJzj2iQdOxMUbOQ4x79o7G6NwCfxNTjpyzPVBpwerRvJJ7FpG01S7zT
+	EvJHk6PQsZKnQ==
+X-Received: by 2002:ad4:594d:0:b0:923:e25e:722a with SMTP id 6a1803df08f44-9245335e8ecmr27741966d6.15.1797503847456;
+        Thu, 17 Dec 2026 02:37:27 -0800 (PST)
 Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92443d00f62sm24374816d6.28.2026.12.17.02.37.24
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92443d00f62sm24374816d6.28.2026.12.17.02.37.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:37:25 -0800 (PST)
+        Thu, 17 Dec 2026 02:37:26 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -91,9 +91,9 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Jiri Pirko <jiri@resnulli.us>,
 	Victor Nogueira <victor@mojatatu.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [RFC PATCH net-next v2 1/2] netdevsim: model a transmit ring and its completions
-Date: Thu, 17 Dec 2026 05:36:58 -0500
-Message-ID: <netdevsim_tx_ring_model.v2.r0.20261217053601-1@mojatatu.com>
+Subject: [RFC PATCH net-next v2 2/2] selftests: netdevsim: exercise the modelled transmit ring
+Date: Thu, 17 Dec 2026 05:36:59 -0500
+Message-ID: <netdevsim_tx_ring_model.v2.r0.20261217053601-2@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
 References: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
@@ -108,515 +108,349 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The issue:
+The selftest:
 
-netdevsim accepts a transmit ring size through ethtool -G and stores it,
-but the value has no effect: the transmit path has no ring, so the
-stop/wake and NETDEV_TX_BUSY paths cannot be exercised by a test.  The
-only backpressure today is the peer's RX ring, which stops this device's
-TX queue and is drained by an internal timer, so a test can neither hold a
-stop, choose where it lands, nor drive a completion.
+Add a selftest for the modelled transmit ring in its own network
+namespace: size a ring and check that a plain -G does not park traffic,
+turn the hold on and check that the queue stops with the qdisc holding the
+excess, drive completions and check that every frame is delivered, then
+force NETDEV_TX_BUSY and check that the skb is requeued rather than
+dropped and is delivered once tx_busy is cleared.
 
-The Fix:
+The last case clears tx_busy with no ring armed, where a completion write
+is refused and clearing the fault is the only thing that can restart the
+queue.
 
-Model the ring from the size ethtool already accepts.  A frame handed to
-ndo_start_xmit consumes a slot and the queue stops when the slots run out;
-the rare case where the ring filled between the queue check and the call
-returns NETDEV_TX_BUSY with the skb untouched.  A completion frees slots
-and wakes the queue, and a resize quiesces the queues before it
-reallocates.
+Context note:
 
-The knobs:
-
-Three per-port debugfs files sit beside the existing fault knobs: tx_hold
-turns the slots into backpressure, tx_complete writes a completion, and
-tx_busy forces the busy return so the requeue path can be driven on its
-own.
-
-Some context:
-
-A ring is only sized by an ethtool -G that changes the transmit value,
-and its slots only hold the queue while tx_hold is set, so the default
-behaviour is unchanged.
-
-With the hold on, a test can hold a transmit queue stopped, land the stop
-mid-list under a GSO segmentation, and complete exactly as many slots as
-it chooses, which would also let the existing taprio and ETS offload
-emulation put a data path under its control plane.
+Each step reports through log_test, so a failure fails the run.
 
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
 v1 -> v2:
- - Free the ring after unregister_netdevice(), and after a grace period on the
-   resize path: the peer's receive poll reads the peer's ring under RCU.
- - Hold slots only while the new tx_hold knob is set, so a ring sized by a
-   plain ethtool -G cannot park traffic; closing the knob returns the parked
-   slots and restarts the queues the reset emptied.
- - Wake every queue that can make progress when tx_busy is cleared, and do
-   not wake one the busy knob stopped (the resize wake now uses the same
-   helper).
- - Make a resize with an unchanged tx_pending a no-op.
- - Bound qid by num_tx_queues instead of remapping it to queue 0.
- - Reset the counters under the tx lock on open and start the queues there.
- - Do not wake, from the peer receive poll, a queue the peer's own ring
-   stopped.
- - Append the new struct members instead of moving the existing ones.
+ - Run in its own network namespace.
+ - Report every step through log_test, so a failure fails the run.
+ - Drain to an empty ring before the busy step and assert delivery and a
+   requeue rather than only the backlog.
+ - Add the no-ring tx_busy and the hold-release cases.
+ - Skip cleanly when a prerequisite is missing; enable CONFIG_NET_SCH_FQ_CODEL
+   in the netdevsim config fragment.
 
- drivers/net/netdevsim/ethtool.c   |  48 +++++-
- drivers/net/netdevsim/netdev.c    | 233 +++++++++++++++++++++++++++++-
- drivers/net/netdevsim/netdevsim.h |  17 +++
- 3 files changed, 296 insertions(+), 2 deletions(-)
+ .../selftests/drivers/net/netdevsim/Makefile  |   1 +
+ .../selftests/drivers/net/netdevsim/config    |   1 +
+ .../drivers/net/netdevsim/tx-ring.sh          | 278 ++++++++++++++++++
+ 3 files changed, 280 insertions(+)
+ create mode 100755 tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
 
-diff --git a/drivers/net/netdevsim/ethtool.c b/drivers/net/netdevsim/ethtool.c
-index e0c4c96209c4..ad3e7011c785 100644
---- a/drivers/net/netdevsim/ethtool.c
-+++ b/drivers/net/netdevsim/ethtool.c
-@@ -84,11 +84,54 @@ static int nsim_set_ringparam(struct net_device *dev,
- 			      struct netlink_ext_ack *extack)
- {
- 	struct netdevsim *ns = netdev_priv(dev);
-+	u32 tx_pending = ring->tx_pending;
-+	struct nsim_tx_ring *tx_ring;
-+	struct nsim_tx_ring *old;
-+	unsigned int i;
+diff --git a/tools/testing/selftests/drivers/net/netdevsim/Makefile b/tools/testing/selftests/drivers/net/netdevsim/Makefile
+index bb90fe89d9a1..4b77a2adf669 100644
+--- a/tools/testing/selftests/drivers/net/netdevsim/Makefile
++++ b/tools/testing/selftests/drivers/net/netdevsim/Makefile
+@@ -15,6 +15,7 @@ TEST_PROGS := \
+ 	peer.sh \
+ 	psample.sh \
+ 	tc-mq-visibility.sh \
++	tx-ring.sh \
+ 	udp_tunnel_nic.sh \
+ # end of TEST_PROGS
  
- 	ns->ethtool.ring.rx_pending = ring->rx_pending;
- 	ns->ethtool.ring.rx_jumbo_pending = ring->rx_jumbo_pending;
- 	ns->ethtool.ring.rx_mini_pending = ring->rx_mini_pending;
--	ns->ethtool.ring.tx_pending = ring->tx_pending;
+diff --git a/tools/testing/selftests/drivers/net/netdevsim/config b/tools/testing/selftests/drivers/net/netdevsim/config
+index 5117c78ddf0a..dc74c706d0ff 100644
+--- a/tools/testing/selftests/drivers/net/netdevsim/config
++++ b/tools/testing/selftests/drivers/net/netdevsim/config
+@@ -5,6 +5,7 @@ CONFIG_MACSEC=m
+ CONFIG_NETDEVSIM=m
+ CONFIG_NET_SCH_MQPRIO=y
+ CONFIG_NET_SCH_MULTIQ=y
++CONFIG_NET_SCH_FQ_CODEL=y
+ CONFIG_NET_SCH_PRIO=y
+ CONFIG_PSAMPLE=y
+ CONFIG_PTP_1588_CLOCK_MOCK=y
+diff --git a/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
+new file mode 100755
+index 000000000000..0867a4506010
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
+@@ -0,0 +1,278 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Exercise netdevsim's modelled transmit ring.  A ring sized with ethtool -G
++# must not change the behaviour of a caller that did not ask to hold it; with
++# the tx_hold knob set, the queue stops when the ring runs out, the qdisc
++# parks the excess, an explicitly written completion frees slots and delivers,
++# and a forced NETDEV_TX_BUSY is requeued rather than dropped.  The last case
++# clears tx_busy with no ring armed, which must still restart the queue.
 +
-+	/* The netlink set path pre-fills the request, so an -G that touches
-+	 * only the receive side arrives with the current tx value; keep the
-+	 * slot counts for it.
-+	 */
-+	if (tx_pending == ns->ethtool.ring.tx_pending)
-+		return 0;
++source "$(dirname "$0")/../../../net/lib.sh"
 +
-+	/* A resize discards the outstanding slot count only: the frames were
-+	 * forwarded or freed in nsim_start_xmit(), and the wake lets the qdisc
-+	 * dequeue what it still holds.
-+	 */
-+	tx_ring = NULL;
-+	if (tx_pending) {
-+		tx_ring = kvcalloc(dev->num_tx_queues, sizeof(*tx_ring),
-+				   GFP_KERNEL);
-+		if (!tx_ring)
-+			return -ENOMEM;
-+		for (i = 0; i < dev->num_tx_queues; i++)
-+			tx_ring[i].size = tx_pending;
-+	}
++NSIM_PATH=/sys/bus/netdevsim
++DEBUGFS_PATH=/sys/kernel/debug/netdevsim
++PORT=ports/0
++RING=8
++NS=txring
 +
-+	if (netif_running(dev))
-+		netif_tx_disable(dev);
++DEV1_ID=$((256 + RANDOM % 256))
++DEV2_ID=$((512 + RANDOM % 256))
++DEV1=""
++DEV2=""
++CREATED=""
 +
-+	/* Publish under the locks the readers take; the peer poll reads under
-+	 * RCU alone, so the grace period before kvfree() is part of the same
-+	 * promise.
-+	 */
-+	old = ns->tx_ring;
-+	netif_tx_lock_bh(dev);
-+	ns->tx_ring = tx_ring;
-+	netif_tx_unlock_bh(dev);
-+	synchronize_net();
-+	kvfree(old);
-+
-+	if (netif_running(dev))
-+		nsim_tx_wake_ready(ns);
-+
-+	ns->ethtool.ring.tx_pending = tx_pending;
- 	return 0;
- }
- 
-@@ -292,6 +335,9 @@ static void nsim_ethtool_ring_init(struct netdevsim *ns)
- 	ns->ethtool.ring.rx_max_pending = 4096;
- 	ns->ethtool.ring.rx_jumbo_max_pending = 4096;
- 	ns->ethtool.ring.rx_mini_max_pending = 4096;
-+	/* tx_pending keeps its long-standing readout; it sizes the modelled
-+	 * ring, and slots are only held while the tx_hold knob is set.
-+	 */
- 	ns->ethtool.ring.tx_pending = 512;
- 	ns->ethtool.ring.tx_max_pending = 4096;
- }
-diff --git a/drivers/net/netdevsim/netdev.c b/drivers/net/netdevsim/netdev.c
-index 9fe3d58030af..fc77b139f388 100644
---- a/drivers/net/netdevsim/netdev.c
-+++ b/drivers/net/netdevsim/netdev.c
-@@ -37,9 +37,15 @@ MODULE_IMPORT_NS("NETDEV_INTERNAL");
- 
- #define NSIM_RING_SIZE		256
- 
-+static u32 nsim_tx_avail(const struct nsim_tx_ring *ring)
++cleanup()
 +{
-+	return ring->size - (ring->prod - ring->cons);
++	[ -n "$DEV1" ] && ip netns exec "$NS" tc qdisc del dev "$DEV1" root \
++		2>/dev/null
++	ip netns del "$NS" 2>/dev/null
++	for id in $CREATED; do
++		echo "$id" > "$NSIM_PATH/del_device" 2>/dev/null
++	done
++}
++trap cleanup EXIT INT TERM
++
++nsim()
++{
++	ip netns exec "$NS" "$@"
 +}
 +
- static void nsim_start_peer_tx_queue(struct net_device *dev, struct nsim_rq *rq)
- {
- 	struct netdevsim *ns = netdev_priv(dev);
-+	const struct nsim_tx_ring *ring;
- 	struct net_device *peer_dev;
- 	struct netdevsim *peer_ns;
- 	struct netdev_queue *txq;
-@@ -60,6 +66,14 @@ static void nsim_start_peer_tx_queue(struct net_device *dev, struct nsim_rq *rq)
- 	if (!netif_tx_queue_stopped(txq))
- 		goto out;
- 
-+	/* Waking a queue its own ring stopped only churns a busy return. */
-+	if (READ_ONCE(peer_ns->tx_busy))
-+		goto out;
-+	ring = READ_ONCE(peer_ns->tx_ring);
-+	if (ring && READ_ONCE(peer_ns->tx_hold) &&
-+	    !nsim_tx_avail(&ring[idx]))
-+		goto out;
-+
- 	netif_tx_wake_queue(txq);
- out:
- 	rcu_read_unlock();
-@@ -121,18 +135,77 @@ static int nsim_forward_skb(struct net_device *tx_dev,
- 	return nsim_napi_rx(tx_dev, rx_dev, rq, skb);
- }
- 
-+/* Wake the queues that can make progress: not held, or a free slot. */
-+void nsim_tx_wake_ready(struct netdevsim *ns)
++qlen()
 +{
-+	struct net_device *dev = ns->netdev;
-+	unsigned int i;
-+	bool hold;
++	local q
 +
-+	hold = READ_ONCE(ns->tx_hold) != 0;
-+	/* The busy knob stops queues itself; a wake there only bounces off
-+	 * the busy return and shows up as a spurious requeue.
-+	 */
-+	if (READ_ONCE(ns->tx_busy))
-+		return;
-+
-+	netif_tx_lock_bh(dev);
-+	for (i = 0; i < dev->num_tx_queues; i++) {
-+		struct netdev_queue *txq = netdev_get_tx_queue(dev, i);
-+		const struct nsim_tx_ring *ring = ns->tx_ring;
-+
-+		if (!ring || !hold || nsim_tx_avail(&ring[i]))
-+			netif_tx_wake_queue(txq);
-+	}
-+	netif_tx_unlock_bh(dev);
++	q=$(nsim tc -s qdisc show dev "$DEV1" | \
++	    sed -n 's/.* backlog [0-9]*b \([0-9]*\)p.*/\1/p' | head -1)
++	echo "${q:-0}"
 +}
 +
-+static void nsim_tx_ring_put(struct netdevsim *ns, unsigned int qid)
++requeues()
 +{
-+	struct nsim_tx_ring *ring = &ns->tx_ring[qid];
++	local r
 +
-+	ring->prod++;
-+	netif_txq_maybe_stop(netdev_get_tx_queue(ns->netdev, qid),
-+			     nsim_tx_avail(ring), 1, 1);
++	r=$(nsim tc -s qdisc show dev "$DEV1" | \
++	    sed -n 's/.* requeues \([0-9]*\).*/\1/p' | head -1)
++	echo "${r:-0}"
 +}
 +
- static netdev_tx_t nsim_start_xmit(struct sk_buff *skb, struct net_device *dev)
- {
- 	struct netdevsim *ns = netdev_priv(dev);
-+	struct nsim_tx_ring *ring = NULL;
- 	struct skb_ext *psp_ext = NULL;
- 	struct net_device *peer_dev;
- 	unsigned int len = skb->len;
- 	struct netdevsim *peer_ns;
- 	struct netdev_config *cfg;
-+	struct netdev_queue *txq;
- 	struct nsim_rq *rq;
-+	unsigned int qid;
- 	int rxq;
- 	int dr;
- 
-+	/* Bound by num_tx_queues so the locked queue and the slot agree. */
-+	qid = skb_get_queue_mapping(skb);
-+	if (unlikely(qid >= dev->num_tx_queues))
-+		qid = 0;
-+	txq = netdev_get_tx_queue(dev, qid);
-+
-+	/* Emulate a driver that only finds the ring full here. */
-+	if (unlikely(READ_ONCE(ns->tx_busy))) {
-+		netif_tx_stop_queue(txq);
-+		return NETDEV_TX_BUSY;
-+	}
-+
-+	/* Slots only hold the queue while the hold knob is set. */
-+	if (unlikely(ns->tx_ring) && READ_ONCE(ns->tx_hold)) {
-+		ring = &ns->tx_ring[qid];
-+		if (unlikely(!nsim_tx_avail(ring))) {
-+			/* Filled since the queue check, maybe by a wake. */
-+			netif_tx_stop_queue(txq);
-+			return NETDEV_TX_BUSY;
-+		}
-+	}
-+
- 	rcu_read_lock();
- 	if (!skb_frags_readable(skb) ||
- 	    (skb_shinfo(skb)->nr_frags &&
-@@ -180,7 +253,7 @@ static netdev_tx_t nsim_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 
- 	rcu_read_unlock();
- 	dev_dstats_tx_add(dev, len);
--	return NETDEV_TX_OK;
-+	goto out;
- 
- out_drop_any:
- 	dr = SKB_DROP_REASON_NOT_SPECIFIED;
-@@ -189,6 +262,12 @@ static netdev_tx_t nsim_start_xmit(struct sk_buff *skb, struct net_device *dev)
- out_drop_cnt:
- 	rcu_read_unlock();
- 	dev_dstats_tx_dropped(dev);
-+out:
-+	/* Charged even when the frame is dropped below: prod - cons counts
-+	 * consumed slots, not frames still in the ring.
-+	 */
-+	if (ring)
-+		nsim_tx_ring_put(ns, qid);
- 	return NETDEV_TX_OK;
- }
- 
-@@ -525,6 +604,7 @@ static int nsim_open(struct net_device *dev)
- {
- 	struct netdevsim *ns = netdev_priv(dev);
- 	struct netdevsim *peer;
-+	unsigned int i;
- 	int err;
- 
- 	netdev_assert_locked(dev);
-@@ -535,6 +615,20 @@ static int nsim_open(struct net_device *dev)
- 
- 	nsim_enable_napi(ns);
- 
-+	/* The completion path walks these under the TX lock, and nothing in
-+	 * the core clears a driver's stop: reset and start here, or a parked
-+	 * queue stays stopped across a down/up cycle.
-+	 */
-+	if (ns->tx_ring) {
-+		netif_tx_lock_bh(dev);
-+		for (i = 0; i < dev->num_tx_queues; i++) {
-+			ns->tx_ring[i].prod = 0;
-+			ns->tx_ring[i].cons = 0;
-+		}
-+		netif_tx_unlock_bh(dev);
-+	}
-+
-+	netif_tx_start_all_queues(dev);
- 	peer = rtnl_dereference(ns->peer);
- 	if (peer && netif_running(peer->netdev)) {
- 		netif_carrier_on(dev);
-@@ -885,6 +979,118 @@ static const struct netdev_queue_mgmt_ops nsim_queue_mgmt_ops = {
- 	.ndo_queue_stop		= nsim_queue_stop,
- };
- 
-+/* A write completes up to that many slots on every queue, not that many
-+ * slots in total.
-+ */
-+static ssize_t
-+nsim_tx_complete_write(struct file *file, const char __user *data,
-+		       size_t count, loff_t *ppos)
++tx_packets()
 +{
-+	struct netdevsim *ns = file->private_data;
-+	struct net_device *dev = ns->netdev;
-+	unsigned int pkts, i;
-+	char buf[32];
-+
-+	if (count >= sizeof(buf))
-+		return -EINVAL;
-+	if (copy_from_user(buf, data, count))
-+		return -EFAULT;
-+	buf[count] = '\0';
-+
-+	if (kstrtouint(buf, 0, &pkts))
-+		return -EINVAL;
-+
-+	/* Same lock as the transmit path: no stop/wake gap, and no resize
-+	 * can free the ring under the walk.
-+	 */
-+	netif_tx_lock_bh(dev);
-+	if (!ns->tx_ring) {
-+		netif_tx_unlock_bh(dev);
-+		return -EINVAL;
-+	}
-+	for (i = 0; i < dev->num_tx_queues; i++) {
-+		struct netdev_queue *txq = netdev_get_tx_queue(dev, i);
-+		struct nsim_tx_ring *ring = &ns->tx_ring[i];
-+		u32 done = min_t(u32, pkts, ring->prod - ring->cons);
-+
-+		ring->cons += done;
-+		if (!READ_ONCE(ns->tx_busy) && nsim_tx_avail(ring) &&
-+		    netif_tx_queue_stopped(txq))
-+			netif_tx_wake_queue(txq);
-+	}
-+	netif_tx_unlock_bh(dev);
-+
-+	return count;
++	nsim cat /sys/class/net/"$DEV1"/statistics/tx_packets
 +}
 +
-+static const struct file_operations nsim_tx_complete_fops = {
-+	.open = simple_open,
-+	.write = nsim_tx_complete_write,
-+	.owner = THIS_MODULE,
-+};
-+
-+static int nsim_tx_busy_get(void *data, u64 *val)
++# wait_for_qlen <op> <value>: poll the qdisc backlog, true once it matches.
++wait_for_qlen()
 +{
-+	struct netdevsim *ns = data;
++	local op=$1 want=$2 i
 +
-+	*val = READ_ONCE(ns->tx_busy);
-+	return 0;
++	for ((i = 0; i < 250; i++)); do
++		[ "$(qlen)" "-$op" "$want" ] && return 0
++		sleep 0.02
++	done
++	[ "$(qlen)" "-$op" "$want" ]
 +}
 +
-+static int nsim_tx_busy_set(void *data, u64 val)
++send()
 +{
-+	struct netdevsim *ns = data;
++	local n=$1
 +
-+	WRITE_ONCE(ns->tx_busy, (u32)val);
-+	/* The busy return left the queues stopped; nothing else wakes them. */
-+	if (!val)
-+		nsim_tx_wake_ready(ns);
-+	return 0;
++	nsim bash -c '
++		i=0
++		while [ "$i" -lt '"$n"' ]; do
++			echo x > /dev/udp/10.10.0.2/9 || exit 1
++			i=$((i + 1))
++		done'
 +}
 +
-+DEFINE_DEBUGFS_ATTRIBUTE(nsim_tx_busy_fops, nsim_tx_busy_get,
-+			 nsim_tx_busy_set, "%llu\n");
-+
-+static int nsim_tx_hold_get(void *data, u64 *val)
++complete()
 +{
-+	struct netdevsim *ns = data;
-+
-+	*val = READ_ONCE(ns->tx_hold);
-+	return 0;
++	echo "$RING" > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_complete" \
++		2>/dev/null
 +}
 +
-+static int nsim_tx_hold_set(void *data, u64 val)
++# Drain the qdisc, then free whatever slots are still held.  The extra
++# completions matter: the last batch of frames fills the ring again, so a
++# backlog of zero alone does not mean the ring is empty.
++drain()
 +{
-+	struct netdevsim *ns = data;
-+	struct net_device *dev = ns->netdev;
-+	unsigned int i;
++	local i
 +
-+	WRITE_ONCE(ns->tx_hold, (u32)val);
-+	if (val) {
-+		/* Start from an empty ring so the hold is deterministic. */
-+		netif_tx_lock_bh(dev);
-+		for (i = 0; ns->tx_ring && i < dev->num_tx_queues; i++) {
-+			ns->tx_ring[i].prod = 0;
-+			ns->tx_ring[i].cons = 0;
-+		}
-+		netif_tx_unlock_bh(dev);
-+		/* The reset may have emptied a ring whose queue is stopped. */
-+		nsim_tx_wake_ready(ns);
-+		return 0;
-+	}
-+
-+	/* Releasing the hold gives the parked slots back. */
-+	netif_tx_lock_bh(dev);
-+	for (i = 0; ns->tx_ring && i < dev->num_tx_queues; i++)
-+		ns->tx_ring[i].cons = ns->tx_ring[i].prod;
-+	netif_tx_unlock_bh(dev);
-+	nsim_tx_wake_ready(ns);
-+	return 0;
++	for ((i = 0; i < 250; i++)); do
++		complete
++		[ "$(qlen)" -eq 0 ] && break
++		sleep 0.02
++	done
++	complete
++	complete
++	sleep 0.2
 +}
 +
-+DEFINE_DEBUGFS_ATTRIBUTE(nsim_tx_hold_fops, nsim_tx_hold_get,
-+			 nsim_tx_hold_set, "%llu\n");
++port_name()
++{
++	local id=$1 name
 +
- static ssize_t
- nsim_qreset_write(struct file *file, const char __user *data,
- 		  size_t count, loff_t *ppos)
-@@ -1127,6 +1333,12 @@ static int nsim_init_netdevsim(struct netdevsim *ns)
- 		RCU_INIT_POINTER(peer->peer, NULL);
- 	RCU_INIT_POINTER(ns->peer, NULL);
- 	unregister_netdevice(ns->netdev);
-+	/* A concurrent ethtool -G can have sized a ring after the netdev was
-+	 * registered and before this failure was seen; once unregistered no
-+	 * transmit can reach it.
-+	 */
-+	kvfree(ns->tx_ring);
-+	ns->tx_ring = NULL;
- err_teardown:
- 	nsim_tls_teardown(ns);
- 	nsim_ipsec_teardown(ns);
-@@ -1196,6 +1408,15 @@ struct netdevsim *nsim_create(struct nsim_dev *nsim_dev,
- 	ns->qr_dfs = debugfs_create_file("queue_reset", 0200,
- 					 nsim_dev_port->ddir, ns,
- 					 &nsim_qreset_fops);
-+	ns->tx_busy_dfs = debugfs_create_file("tx_busy", 0600,
-+					      nsim_dev_port->ddir, ns,
-+					      &nsim_tx_busy_fops);
-+	ns->tx_complete_dfs = debugfs_create_file("tx_complete", 0200,
-+						  nsim_dev_port->ddir, ns,
-+						  &nsim_tx_complete_fops);
-+	ns->tx_hold_dfs = debugfs_create_file("tx_hold", 0600,
-+					      nsim_dev_port->ddir, ns,
-+					      &nsim_tx_hold_fops);
- 	ns->vlan_dfs = debugfs_create_file("vlan", 0400, nsim_dev_port->ddir,
- 					   ns, &nsim_vlan_fops);
- 	return ns;
-@@ -1215,6 +1436,9 @@ void nsim_destroy(struct netdevsim *ns)
- 	debugfs_remove(ns->vlan_dfs);
- 	debugfs_remove(ns->qr_dfs);
- 	debugfs_remove(ns->pp_dfs);
-+	debugfs_remove(ns->tx_hold_dfs);
-+	debugfs_remove(ns->tx_complete_dfs);
-+	debugfs_remove(ns->tx_busy_dfs);
- 	nsim_ethtool_fini(ns);
- 
- 	if (ns->nb.notifier_call)
-@@ -1241,6 +1465,13 @@ void nsim_destroy(struct netdevsim *ns)
- 	if (nsim_dev_port_is_pf(ns->nsim_dev_port))
- 		nsim_exit_netdevsim(ns);
- 
-+	/* Only once unregister_netdevice() has run its deactivate can no
-+	 * transmit or completion reach the ring any more, so the array is
-+	 * freed here rather than while the netdev is still registered.
-+	 */
-+	kvfree(ns->tx_ring);
-+	ns->tx_ring = NULL;
++	name=$(find "$NSIM_PATH/devices/netdevsim$id/net" -maxdepth 1 \
++		-type d ! -path "$NSIM_PATH/devices/netdevsim$id/net" \
++		-exec basename {} \; 2>/dev/null | head -1)
++	[ -n "$name" ] && echo "$name"
++}
 +
- 	for_each_set_bit(vid, ns->vlan.ctag, VLAN_N_VID)
- 		WARN_ON_ONCE(1);
- 	for_each_set_bit(vid, ns->vlan.stag, VLAN_N_VID)
-diff --git a/drivers/net/netdevsim/netdevsim.h b/drivers/net/netdevsim/netdevsim.h
-index e53da201eb30..04fc05ac395c 100644
---- a/drivers/net/netdevsim/netdevsim.h
-+++ b/drivers/net/netdevsim/netdevsim.h
-@@ -113,6 +113,13 @@ struct nsim_ethtool {
- 	struct ethtool_fecparam fec;
- };
- 
-+/* One producer/consumer pair per queue, sized from tx_pending. */
-+struct nsim_tx_ring {
-+	u32 size;
-+	u32 prod;
-+	u32 cons;
-+};
++require_command ethtool
++require_command tc
 +
- struct nsim_rq {
- 	struct napi_struct napi;
- 	struct sk_buff_head skb_queue;
-@@ -177,12 +184,22 @@ struct netdevsim {
- 
- 	struct notifier_block nb;
- 	struct netdev_net_notifier nn;
++if [ ! -d "$NSIM_PATH" ] && ! modprobe netdevsim 2>/dev/null; then
++	echo "SKIP: netdevsim is not available"
++	exit $ksft_skip
++fi
 +
-+	/* The modelled transmit ring and its knobs (see netdev.c).
-+	 */
-+	struct dentry *tx_complete_dfs;
-+	struct nsim_tx_ring *tx_ring;
-+	struct dentry *tx_busy_dfs;
-+	struct dentry *tx_hold_dfs;
-+	u32 tx_busy;
-+	u32 tx_hold;
- };
- 
- struct netdevsim *nsim_create(struct nsim_dev *nsim_dev,
- 			      struct nsim_dev_port *nsim_dev_port,
- 			      u8 perm_addr[ETH_ALEN]);
- void nsim_destroy(struct netdevsim *ns);
-+void nsim_tx_wake_ready(struct netdevsim *ns);
- bool netdev_is_nsim(struct net_device *dev);
- 
- void nsim_ethtool_init(struct netdevsim *ns);
-
-base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
++if [ ! -d "$DEBUGFS_PATH" ]; then
++	echo "SKIP: debugfs is not mounted at $DEBUGFS_PATH"
++	exit $ksft_skip
++fi
++
++RET=0
++if echo "$DEV1_ID" > "$NSIM_PATH/new_device"; then
++	CREATED="$DEV1_ID"
++else
++	check_err 1 "cannot create netdevsim$DEV1_ID"
++fi
++if echo "$DEV2_ID" > "$NSIM_PATH/new_device"; then
++	CREATED="$CREATED $DEV2_ID"
++else
++	check_err 1 "cannot create netdevsim$DEV2_ID"
++fi
++log_test "create the netdevsim devices"
++
++RET=0
++command -v udevadm > /dev/null && udevadm settle
++DEV1=$(port_name "$DEV1_ID")
++DEV2=$(port_name "$DEV2_ID")
++[ -n "$DEV1" ] && [ -n "$DEV2" ] || \
++	check_err 1 "cannot find the netdevsim ports"
++log_test "find the netdevsim ports"
++[ $RET -eq 0 ] || exit "$EXIT_STATUS"
++
++RET=0
++ip netns add "$NS" || check_err 1 "cannot create the test namespace"
++ip link set dev "$DEV1" netns "$NS" || check_err 1 "cannot move $DEV1"
++ip link set dev "$DEV2" netns "$NS" || check_err 1 "cannot move $DEV2"
++exec {NSFD}<"/var/run/netns/$NS"
++IF1=$(nsim cat /sys/class/net/"$DEV1"/ifindex)
++IF2=$(nsim cat /sys/class/net/"$DEV2"/ifindex)
++echo "$NSFD:$IF1 $NSFD:$IF2" > "$NSIM_PATH/link_device" || \
++	check_err 1 "cannot link the two ports"
++log_test "set up an isolated namespace with two linked ports"
++[ $RET -eq 0 ] || exit "$EXIT_STATUS"
++
++# IPv6 duplicate address detection would emit unsolicited frames on these
++# ports and land in the delivery counts below.
++nsim sysctl -q -w net.ipv6.conf.all.disable_ipv6=1
++nsim sysctl -q -w net.ipv6.conf.default.disable_ipv6=1
++nsim ip link set dev "$DEV1" up
++nsim ip link set dev "$DEV2" up
++nsim ip addr add 10.10.0.1/24 dev "$DEV1"
++nsim ip neigh add 10.10.0.2 lladdr 02:11:22:33:44:55 dev "$DEV1" nud permanent
++# Let any remaining stack traffic (link-local setup, timers) settle before
++# the first delivery baseline is taken.
++sleep 0.5
++
++RET=0
++nsim tc qdisc add dev "$DEV1" root fq_codel limit 1000 || \
++	check_err 1 "cannot install fq_codel (is CONFIG_NET_SCH_FQ_CODEL set?)"
++log_test "install a qdisc that can hold the excess"
++[ $RET -eq 0 ] || exit "$EXIT_STATUS"
++
++# A ring sized by a plain -G must not park traffic: only tx_hold turns the
++# modelled slots into backpressure.
++RET=0
++nsim ethtool -G "$DEV1" tx "$RING" || \
++	check_err 1 "cannot set the tx ring size"
++sleep 0.2
++TX0=$(tx_packets)
++send $((RING * 4)) || check_err 1 "cannot send"
++wait_for_qlen eq 0 || check_err 1 "qlen stayed above zero: $(qlen)p"
++sleep 0.2
++TX1=$(tx_packets)
++[ $((TX1 - TX0)) -lt $((RING * 4)) ] && \
++	check_err 1 "only $((TX1 - TX0)) of $((RING * 4)) frames were delivered"
++log_test "an armed ring does not park traffic while tx_hold is off"
++
++# With the hold on, the queue stops at the ring size and the qdisc parks the
++# rest; the frames are delivered only as completions are written.
++RET=0
++echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
++	check_err 1 "cannot set tx_hold"
++sleep 0.2
++TX0=$(tx_packets)
++send $((RING * 4)) || check_err 1 "cannot send"
++wait_for_qlen gt 0 || check_err 1 "the qdisc parked nothing with a full ring"
++log_test "a held ring stops the queue and parks the excess"
++
++RET=0
++drain
++[ "$(qlen)" -eq 0 ] || check_err 1 "the qdisc did not drain: $(qlen)p"
++TX1=$(tx_packets)
++[ $((TX1 - TX0)) -ne $((RING * 4)) ] && \
++	check_err 1 "$((TX1 - TX0)) of $((RING * 4)) frames were delivered"
++log_test "completions drain the ring and deliver every frame"
++
++# A forced busy return leaves the skb with the qdisc, which requeues it; the
++# requeue counter proves the BUSY path was taken, and clearing tx_busy must
++# deliver the frame without a completion.
++RET=0
++echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
++	check_err 1 "cannot set tx_busy"
++sleep 0.2
++RQ0=$(requeues)
++TX0=$(tx_packets)
++send 1 || check_err 1 "cannot send"
++wait_for_qlen gt 0 || check_err 1 "the busy return dropped the skb"
++RQ1=$(requeues)
++[ "$RQ1" -le "$RQ0" ] && check_err 1 "the skb was not requeued"
++log_test "a forced NETDEV_TX_BUSY requeues the skb"
++
++RET=0
++echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
++	check_err 1 "cannot clear tx_busy"
++wait_for_qlen eq 0 || check_err 1 "the requeued skb did not drain"
++TX1=$(tx_packets)
++[ $((TX1 - TX0)) -ne 1 ] && check_err 1 "the requeued skb was not delivered"
++log_test "clearing tx_busy restarts the queue and delivers the skb"
++
++# With no ring armed, tx_complete refuses the write, so clearing tx_busy is
++# the only thing that can restart the stopped queue.
++RET=0
++nsim ethtool -G "$DEV1" tx 0 || check_err 1 "cannot disarm the tx ring"
++echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
++	check_err 1 "cannot set tx_busy"
++sleep 0.2
++TX0=$(tx_packets)
++send 1 || check_err 1 "cannot send"
++wait_for_qlen gt 0 || check_err 1 "the busy return dropped the skb"
++echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
++	check_err 1 "cannot clear tx_busy"
++wait_for_qlen eq 0 || check_err 1 "the queue stayed stopped: $(qlen)p"
++TX1=$(tx_packets)
++[ $((TX1 - TX0)) -ne 1 ] && check_err 1 "the skb was not delivered"
++log_test "clearing tx_busy restarts a queue with no ring armed"
++
++# Releasing the hold must give the parked slots back.
++RET=0
++nsim ethtool -G "$DEV1" tx "$RING" || \
++	check_err 1 "cannot re-arm the tx ring"
++echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
++	check_err 1 "cannot set tx_hold"
++sleep 0.2
++TX0=$(tx_packets)
++send $((RING * 2)) || check_err 1 "cannot send"
++wait_for_qlen gt 0 || check_err 1 "the qdisc parked nothing with a full ring"
++echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
++	check_err 1 "cannot clear tx_hold"
++wait_for_qlen eq 0 || check_err 1 "qlen stayed above zero: $(qlen)p"
++TX1=$(tx_packets)
++[ $((TX1 - TX0)) -ne $((RING * 2)) ] && \
++	check_err 1 "$((TX1 - TX0)) of $((RING * 2)) frames were delivered"
++log_test "releasing the hold returns the parked slots"
++
++exit "$EXIT_STATUS"
 -- 
 2.43.0
 
