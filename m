@@ -1,71 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507691;
-	b=puBFBmb7IK67rq5qbeUMdEyc+XWwv0smhjK8q4BzASBnl1PaP1wq5qSOT00M60KL96vE
-	 8tNuP3E5NH3xFLA3VG3HrA18gtcyiHFySO6eYJLKw5Bm/RLhWqm8N5p8Io0f6xfuPLzrM
-	 ccHPihvUVT/YYZcXPjL/kKQk/eqcB84iKhQ2PvJr0Cdvy08Q2U1puYOvo0TDtd2aZx/fz
-	 WMhynY9ZA+vDLHh1ezrgSdw9gLZgcANrNH8Smj1AtiUl8SIqKLO5zgd39i5iZziZbgW7u
-	 sG3HtgkgidZVOYhk2PLJuwFHB2AQhElGgUGBWnKsJ8tVSayHsYsUz53PhaIfnRUCISQ==
+	t=1797507844;
+	b=ULc6QG+aNkDPNOc3HVBax/O20DaH/+A5z24v3JTeMCrkmIpaKpmxA60KfF0VDVsXSGMH
+	 dp/GNmWM8+NF+uDSwrHv+k5ZTuxY6L2/tCu/OHojomRfWaj9EBe5cGuF6X6aTDy0KRipc
+	 z/6CLly82ApGsHBgHQCH1+LFDVumD29llGaedSPER4s8FJTpibqp+Lcph5Xp4jnCTu0si
+	 myrzt2/gchpqXJXqKxciLc0lM5NukqD0idX4wOh2MXk6YXoXlUavPgle7Iwl6TVOAkwgJ
+	 HVIjkvTxKDLYYiXPGR/2ww2us3kTz07T6CuBSKbPsI/hVTxxfAY3/Q3p6h91I+zub8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507691;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=DZYNTmanBXFTXzegEmmv+oG5WzQJ9iVB/hiFpIb8v8Y=;
-	b=DhV2wTikpbrhDmEsugX/htz+68EGOSFxwY+sJBjlQDU+VNjG6T0Uj8ih2dgiizHKqaBD
-	 YZ1wYM7bZuCmOpokzZJGFomRrsYWforI1TPTVTg7Tx0NCmAfoqr6vE0oRzzTmq2Hxx9Yr
-	 8PAZChffDn5HrArm2krufXXACfADJKtMcFyv2kNRVmwD62GW1Kydi5wAqbBvzJDt+T2Sk
-	 W1qn3MKrZamKec9ptHGT6ajpVZrh0HnR9oRg9s1/PLuWEO+LdJKJXRCgcqIuBGbn4SIDr
-	 ckWlmJO6+7+0j90cmRg16RTfwl91bpO9DFy94TvPcVUZoHJT1B0B0LKTzTGziXiI+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507844;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	b=ShtcZdbKxitC50kMmPcLVfw30jnH5pFWVXPA8oddRbMPtKCAULTKugYI+AneQulWnnI5
+	 WUo1h/wujv4gORB9cIY1qj0i8ri5GNyErfnZr7YZWUVosiZeuVPO24n6+zGPZwh9VsX5e
+	 6PxAbX6qFIiDekDj5Iv09HFiN/SlxC2Wm+ilXuoHvx0aTAjbtlH1INsFna/p83jVQjM6w
+	 8qJZK5QegNWUi1ogcBEgOO/o9p6kOUpSTk6RqhQvq6G6VU7J+TUeekc8PYZSHifZHyjTs
+	 sM5eAgydQw2tmRu2b42RiNIXCTV/WvXhlWopiVVx58dFv4Cg/5vOuk04kYQSX79OlEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=e14KVurh;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0EC606A688;
-	Thu, 17 Dec 2026 11:41:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0EC606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B3C606A31D;
+	Thu, 17 Dec 2026 11:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=e14KVurh
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=DZYNTmanBXFTXzegEmmv+oG5WzQJ9iVB/hiFpIb8v8Y=;
-	b=e14KVurh5aD5L7ZiMGKW0VpLaTUkUiJowjuE+TqUvPxHLloRWCWuaAj3FMU6/J/wdBW+wdVxq
-	wRl5gQcuDL+SHZ6JI6xdoUsAy+LDvCwjLeIcz3/HJnshh+oABGanIqi4dUl+achBDJRepHPhtI9
-	coaR1dwoatu7FvU/azBczu4=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jqpjb0MB6z1K9Wh;
-	Thu, 17 Dec 2026 19:39:47 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 105964057A;
-	Thu, 17 Dec 2026 19:41:20 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 19:41:19 +0800
-From: Long Wei <longwei27@huawei.com>
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v3 2/2] selftests/liveupdate: verify seals cannot be added while preserved
-Date: Thu, 17 Dec 2026 19:38:20 +0800
-Message-ID: <20261217113820.220143-3-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217113820.220143-1-longwei27@huawei.com>
-References: <20261217113820.220143-1-longwei27@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50CE71F00936;
+	Thu, 17 Dec 2026 11:44:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507844;
+	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=l9JT6T6BODFsdMqlJCAfzjqAsR9xa+KwWFh+uSnQENXjVjguCh2IzSCtNtwv1eqwU
+	 fHkjPEkZUJackJ62yWZ/uYqhkq/I1wIphwXHSAJ5dfJ02z9HifsHpv/kHjYJ3F+l5v
+	 wUjoqLwmahx2sZYyWC0xaQje4QUuxiM3jKFOZbTnL/JFN2QAtlKSh35rXTP20ZG5bD
+	 DeT7MN1WIznnVVbGFXwRoUw2MjAykoVQp1W2FpNZ58C38uuFFlIvo+/KB5QuiXNiuc
+	 AFmqNt4m11LnTaRyKWkaR8B8A5CDj/PJn6fKZjZPSMzFA370MJ3JqiFegLadvBBRLd
+	 o5kDzEr0LqUMA==
+Message-ID: <559b12e6-5c3a-421b-8c04-4aefacf03c53@kernel.org>
+Date: Thu, 17 Dec 2026 12:43:57 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -75,73 +51,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
+ comparing IP_TOS
+Content-Language: fr
+To: Yuanhe Shu <xiangzao@linux.alibaba.com>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Florian Westphal <fw@strlen.de>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add a non-kexec case to liveupdate.c: while a memfd is preserved
-F_ADD_SEALS must fail with -EBUSY, and sealing must work again
-after the session is closed and the memfd unpreserved.
+Hi Yuanhe Shu,
 
-The test creates its own memfd with MFD_ALLOW_SEALING instead of
-using the create_and_preserve_memfd() helper, which creates the
-memfd without it and thus unsealable.
+On 09/12/2026 08:51, Yuanhe Shu wrote:
+> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
+> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
+> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
+> bits already held by the socket.
+> 
+> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
+> -> tcp_assign_congestion_control() whenever the default congestion
+> control sets TCP_CONG_NEEDS_ECN. That path does not consult
+> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
+> part of the input, and the full-byte comparison fails:
+> 
+>   tos 5c != 5e socklen_t 1
+> 
+> Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
+> applied to tos_in at generation time.
+> 
+> Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
+> Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
+> ---
+> 
+> Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
+> value of 2, by making DCTCP the default congestion control (needs
+> CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
 
-Signed-off-by: Long Wei <longwei27@huawei.com>
----
- .../testing/selftests/liveupdate/liveupdate.c | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
+Thank you for this fix, it looks good to me:
 
-diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-index 2dedd5fc2534..1f0c9eb9a8fd 100644
---- a/tools/testing/selftests/liveupdate/liveupdate.c
-+++ b/tools/testing/selftests/liveupdate/liveupdate.c
-@@ -359,6 +359,44 @@ TEST_F(liveupdate_device, prevent_double_preservation)
- 	ASSERT_EQ(close(session_fd2), 0);
- }
- 
-+/*
-+ * Test Case: Prevent Seal Addition While Preserved
-+ *
-+ * Verifies that seals cannot be added to a memfd while it is preserved with
-+ * a liveupdate session: F_ADD_SEALS fails with EBUSY. Sealing must work
-+ * again after the session is closed and the memfd is unpreserved.
-+ */
-+TEST_F(liveupdate_device, no_seal_while_preserved)
-+{
-+	int session_fd, mem_fd, ret;
-+
-+	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-+	if (self->fd1 < 0 && errno == ENOENT)
-+		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-+	ASSERT_GE(self->fd1, 0);
-+
-+	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved");
-+	ASSERT_GE(session_fd, 0);
-+
-+	mem_fd = memfd_create("test-memfd", MFD_ALLOW_SEALING);
-+	ASSERT_GE(mem_fd, 0);
-+
-+	ASSERT_EQ(luo_session_preserve_fd(session_fd, mem_fd, 0x1234), 0);
-+
-+	/* Sealing is not allowed while the memfd is preserved */
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, -1);
-+	EXPECT_EQ(errno, EBUSY);
-+
-+	/* Closing the session unpreserves the memfd */
-+	ASSERT_EQ(close(session_fd), 0);
-+
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, 0);
-+
-+	ASSERT_EQ(close(mem_fd), 0);
-+}
-+
- /*
-  * Test Case: Create Session with No Null Termination
-  *
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+
+@net maintainers: if it is not too late, please apply this in net-next
+directly (non-urgent fix).
+
+
+@Yuanhe Shu: please next time use the 'net-next' (or 'net') prefix with
+the same people in cc. Or ;for more complex fixes or new features, keep
+the 'mptcp-*' prefix, but only send the patch to the MPTCP ML, without
+netdev@ and net maintainers in cc.
+
+Cheers,
+Matt
 -- 
-2.43.0
+Sponsored by the NGI0 Core fund.
 
