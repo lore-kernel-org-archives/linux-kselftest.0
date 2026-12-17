@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540462;
-	b=VQBIdsJDKLRZEkXkUMwDcZXhnAniSSI9wyzB82nu8cRnKY7t0pe3xi+TD12sqcHJ7teP
-	 rhsh4vgRi9Eb0X8QLb/SaazrtH9r1TDL+uZX/ZyRY0pLjMILONZFdw61Uckxxya6Wia7s
-	 COcBl1qU5Yd5gsAWPf2fLfEbb7ggHF5xKshxWQ7ug91P0bMq2UhGJoFNW6m7htLtovl4w
-	 XuSjJs9hBi4l+rM+Wypjm+UiIVvV3Otaf2dpMyV76DHK4rpDqJHLvZBUE4Ro/jBVoD5WA
-	 hzKTA+BhuNZrFWRH0sXmwyquM6KNUF5g3OlWDFB1tSNj/rOHHUD9nbXEGvazrWlQPLg==
+	t=1797541129;
+	b=xHDwMivf/j0/ZyRB9DFH+1XXlHaRzsSBjhcSwCeLQSSVuKoI8PxEOMGKZ/bSUQu/lHfu
+	 7s4VoHc1OxW4OeUWQHUEtZYUEb6vaD1+xBk/dEDUuWRYjo8gHSt8dzZgGgCLPKiVmAY+A
+	 pjiOwEIpblZez2clHa3Q+rmGL5k23+K3bbmpoubJVU15tn3dhhxxhpa9SNJAYZBXkUcEB
+	 IOzQ50CvI70ofZBaTvlHVDKkLIhh057fbNblBxaFPNq/q2gJTIXhGBqyhB5R1KShHBhN3
+	 /0YJ7WYxX/+kxqDpWPRuWv9NZDSDcm2bpIPNqEDRIRs6MoPa+U0+X0Jc1nVI006HQhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540462;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gzm/NEQK4vKImVFr9GLdkfIx/GaFY4B3xEd0nYE684Q=;
-	b=uRH+ii/Y0HLAEJbOuSEwCzC6JULW622e557+AJriUO1AiyUbJU56nqad6Q8MvVO2RPZF
-	 e91piUD9FYxD9heNkAgKRRaZ7bv0iCPGB8uFQJ/HQvnt88rWeILC7ZjYaS0GkvOAFGnUU
-	 pswJ3RKhCstZCb67xHBXziYe693vwKYhyTuIw6L6AYdiXXGjEmPyZZq2rc3StWXd1ycID
-	 KAQTDVgdiLjUDbkrPuj/HdYV3ZOGLQL1+A9hzD4PG18Bo/3IbWnNzoqi8bwcIfd3WmOQr
-	 R8h/eZspYokLkxdZjZ9gLaZRiq2ckRh9bGVdocu5FkhdPtw4loLr9yp/cWSQhDvvtPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+	b=npnk5VdIY8rOTjW3QM1K09Jez1X/caBppbXhne5QVbyjfgapowfj7jHCaT2jGfu5sUXK
+	 0gfYR7Odc1ht/Fldf1g5Yc2Fgx00DOoyXkwrTjHFkmCboLP+ydrQuFPxRLvJYIme03ugA
+	 5Qut5Smr3qEAGXHGJu26K4C7Unk6toog/6aH+9d5XsV4H0w6m00ap5DmXzZrC/foV8eGf
+	 Qm2Umur6oWJ+PYwTroj5pJIuohD84GuPCv36xQkfEvt+FMTGVF7w5ERrDoFpYNWZdPPrB
+	 +TbDk7SxlPrapcCFvsJwvqRjuqE+eIiIm30tBHKG5g4O1PM69b+ApR2CBo9L1WMC4GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ld2pBtk/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EqdFiD63;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C86B606A68B;
-	Thu, 17 Dec 2026 20:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333A6606A32D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 20:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 333A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld2pBtk/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000441F000E7;
-	Thu, 17 Dec 2026 20:47:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540461;
-	bh=gzm/NEQK4vKImVFr9GLdkfIx/GaFY4B3xEd0nYE684Q=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ld2pBtk/lGfkJlm+X4D8enaZ0/QTG7AqukBDeWT9SVvaKrts8D8Eh3MbIaHboTBMp
-	 VDVTFY6Pd6byGPWoOOIdMveigS3nMNceUSrHWSrV4w7Roo62emczdcw7sOGOcUu3W7
-	 yNtL5CHFP4UNB7GSE3H2YfTcSH2INSiBuCYJkP3Zf+iD72wZ6v0T08SUNDN5RDK+P3
-	 yDWhNa1GUuD6IvpbWHg44UnKOXds9nYvKw/MHK6cUTSvazafVlK81KjFEdy/SPNkLt
-	 +kgfrfoyDe5TvPY9+Hk3M+pMdO1mEkAzgHCbA1mAsMIxPP8rkyl3tAf53WU8nCBCTp
-	 qbmar+bswNfmA==
-Subject:
- Re: [PATCH net-next v7 09/10] net: track default self FDB address ownership
-From: netdev-bot+sashiko@kernel.org
-To: satishkh@cisco.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
- aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:40 +0000
-Message-ID: <179754046055.3147.8321004599408295157@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-9-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-9-242d103cf9dc@cisco.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EqdFiD63
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7d1c50fddso2582437b3.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:58:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797541127; x=1798145927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+        b=EqdFiD63CICfX7zCgsXZhjnDQjiFH52uga3UTENOCQ6VpiOnKwz+kq+zMKWERkcWHS
+         UPVk03S2UgZrzEHKzut4NSsO6UMWymGorEa2/Iw8wplX6scePv0MAGKBBMUtVRaPuzKe
+         WDb009hL0AUMk8u0Mnx2/5ELj4LI+cdjSKwvRLbyg8G09dPQp9mYHS8Znmkpn2/qu1uM
+         oXMwJAo0blHUhsdPtDkrM/uYpnNkcHDGmd2EXSl8GYCqro519mP2ASXyz9T3mLWFnTYV
+         vPDyE4np131vp1kuIsSlq6JxVONte6cQDSv7VbGYrg96ZaAcQYi8yQP1HasvCZotrIIf
+         YdJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797541127; x=1798145927;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z6MmjFd18v69XsVupEZMB1uYPerhn29IEfoohnvskqE=;
+        b=FFQYOBIV+25Oltz8+sN02VMksn25bS/2X0VeULpjtPjDfu33nVbAGOpjUMkTgHTNV6
+         GToelCNIa4GrZdg+VPYFI8aH+Pzt5jjEgTKRjTVMwkreSv0dAoMIvUkvIUnrliX6BRUZ
+         A16hb1UlWx6g2d9MfTSsBM6rmTcyqszIwA7Q5K/mg7qSGS0vy9Vo9nb3nVEe5WEgm8TU
+         q13F0pSXvyWCvey805GheDgbWufpCtkLh2dAhcX8Pm1JXrsATPbPwuDvwJMY34YEHG89
+         64ZWg1JYOi9D1/GvmftCByKiyFmei8Q6P56pHGkuEtkDQLbOV01oRshP0MvERYTvPxlO
+         jznQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLtcTM7QC8RHvPNJpK4XX2iftodHyGcN9AslXqvdLSi+Ul11a453xN66P52JVEK+SGF/l2vrWVZ3vsYtwjZes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHFnza+tmKafo9bdMUglegZ8FZOooTLWFKDD2rje0/spKaa6kz
+	+xU8vpEMcBmp3G73Me1Jfm6ByEL2kW8wubHP/eHBgeY+6qpNnTcMXK4=
+X-Gm-Gg: AZFdTZdo/UcYffBayZ36saT2bpyYl/JkhlLKku/flckfRw/aXYfeSTSkOfNEkl6EsEu
+	BP66kK5Tk45g9UtjB5WvQlrzlBKXCQtb8POwmsU4LBHs5wtOXWTnNl759Q1f604lMJjJ7bnVViZ
+	1O9V3yI+Ka+mAyob1oNsT0vsTDdeUusHwrKDyaMw9ouByU/d9BacFemBaxj+NW47lHfABfiLBnO
+	+MSCX9qSS7esXIbB/m0G4MvX17rEq4ZaaIMYqhPjECo7uU5RLP0p4wiJCdhjlX4nN8nQAHCXhDo
+	sII2olrMImw9z5M4PlGqXxD+g4q2OeiZgONvaszg83C2joGwhP2KL6RU9sB/sUBG4Fmf9uyeOOG
+	dR2uOIQeUbaE+Ecfq+7nd8IuwPzTWPXzLjPe3GuMgV/d99yHeN/rr1w+Rw0e6A0pxiSk+Pi/9/y
+	2/5FptXq5Vg8wfRYAblmPSweuUnDJ6OYZH7HvEbk4CzmhwzJH0ro+Atlk4MHhq4Zw3DxZmWhhWQ
+	0wr6WwnEumPlQK9qI528ChJBwrpH5BPdqg3czTPJ5EoGB3/c6uLiNSmz0OHIu3IrpmYUp0loCaS
+	iyECX7MJRSjoKws5ObkiqlfhNCuKXZ4WBfPqqdaRqooW8qdFKtsJiNY5fTSLY2vc1YqWYRnzyye
+	Kmwdbf9c6B1l3296pIW4=
+X-Received: by 2002:a05:690e:13cf:b0:67d:a7fe:a90a with SMTP id 956f58d0204a3-680bd5b708emr1681682d50.79.1797541127174;
+        Thu, 17 Dec 2026 12:58:47 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 12:58:46 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: sj@kernel.org,
+	akpm@linux-foundation.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Subject: [PATCH 0/4] mm/damon: harden report queue validation, accounting, and tests
+Date: Thu, 17 Dec 2026 12:58:41 -0800
+Message-ID: <20261217205845.42772-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,269 +98,54 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+DAMON's global report queue currently has three gaps: busy submission
+rejections (-EBUSY) are invisible from user space, empty or inverted
+address ranges are accepted, and there is no KUnit coverage for report
+submission or queue behavior.
 
-Critical: 0 · High: 1 · Medium: 0 (1) · Low: 1
+- Patch 1 counts -EBUSY submissions and exposes them owner-read-only
+  (0400) at /sys/kernel/mm/damon/admin/reports/nr_dropped with ABI,
+  usage docs, and sysfs selftest coverage.
+- Patch 2 rejects reports with end <= start with -EINVAL before
+  timestamping or locking (without incrementing nr_dropped) and updates
+  tools/testing/selftests/damon/sysfs.sh for empty, inverted, and valid
+  ranges.
+- Patch 3 is a preparatory refactor for patch 4.  Submission and
+  lookup currently hard-code the global damon_report_queue, so tests
+  of ordering, wraparound, or busy accounting would disturb active
+  producers.  Extract static damon_report_queue_submit() and
+  damon_report_queue_exist() helpers taking an explicit
+  struct damon_report_queue *queue argument, so KUnit can pass a
+  private queue instance.  damon_submit_report() and
+  damon_report_exist() remain wrappers passing &damon_report_queue,
+  so production behavior is unchanged.
+- Patch 4 adds KUnit tests for public range rejection and private-queue
+  timestamp cutoffs, ring-wrap replacement, and -EBUSY drop accounting.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Verification (on mm-new 14b95caa9960, x86_64):
+tools/testing/selftests/damon/sysfs.sh passed in QEMU.  Concurrent
+NMI contention was not exercised by the selftest or the KUnit test;
+instead, KUnit deterministically models a held queue lock on its
+private queue to check -EBUSY accounting.  That is a coverage limit
+only: submission remains NMI-callable as before.
 
-- [High] Regression: self FDB entries on i40e can no longer be deleted.
-- [Low] net: unaligned u8 addr arrays passed to Ethernet helpers in KUnit
-  tests
+Ravi Jonnalagadda (4):
+  mm/damon: expose busy report submission count
+  mm/damon: reject empty and inverted report ranges
+  mm/damon: factor report queue helpers behind an explicit queue argument
+  mm/damon: add KUnit tests for report rejection and queue behavior
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but drivers with
-  their own FDB handlers still have the ownership bug this patch fixes…
+ .../ABI/testing/sysfs-kernel-mm-damon         | 10 +++
+ Documentation/admin-guide/mm/damon/usage.rst  | 13 ++++
+ include/linux/damon.h                         |  1 +
+ mm/damon/core.c                               | 71 ++++++++++++------
+ mm/damon/sysfs.c                              | 10 +++
+ mm/damon/tests/core-kunit.h                   | 72 +++++++++++++++++++
+ tools/testing/selftests/damon/sysfs.sh        | 15 +++-
+ 7 files changed, 169 insertions(+), 23 deletions(-)
 
---
-
-net: track default self FDB address ownership
-
-This patch adds an fdb_use flag to struct netdev_hw_addr. With it, the
-default self FDB tracks its own reference on uc/mc address list entries,
-separate from rx filter sync, upper devices and multicast memberships.
-ndo_dflt_fdb_add() and ndo_dflt_fdb_del() now call a new helper,
-dev_addr_fdb_update(), which returns -ENOENT on delete when the FDB holds
-no reference.
-
-> diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
-> index 69978f4cab901..9fedfc53046d1 100644
-> --- a/net/core/dev_addr_lists.c
-> +++ b/net/core/dev_addr_lists.c
-
-[ ... ]
-
-> @@ -1115,6 +1117,57 @@ int dev_mc_del_global(struct net_device *dev, const unsigned char *addr)
->  }
->  EXPORT_SYMBOL(dev_mc_del_global);
->  
-> +/* The default self FDB owns one reference independent of receive-mode
-> + * synchronization, protocol memberships and the global multicast ioctl.
-> + */
-> +int dev_addr_fdb_update(struct net_device *dev, const unsigned char *addr,
-> +			bool add)
-> +{
-
-[ ... ]
-
-> +	} else {
-> +		err = -ENOENT;
-> +		if (!ha || !ha->fdb_use)
-> +			goto out;
-
-[Severity: High]
-Does this break self FDB delete on drivers that have their own ndo_fdb_add
-but no ndo_fdb_del?
-
-i40e is one example. i40e_netdev_ops sets only .ndo_fdb_add, and
-i40e_ndo_fdb_add() still adds the address directly:
-
-drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_ndo_fdb_add() {
-    ...
-	if (is_unicast_ether_addr(parms->addr) ||
-	    is_link_local_ether_addr(parms->addr))
-		err = dev_uc_add_excl(parms->dev, parms->addr);
-	else if (is_multicast_ether_addr(parms->addr))
-		err = dev_mc_add_excl(parms->dev, parms->addr);
-    ...
-}
-
-The entry created there has refcount 1 and global_use set. Its fdb_use
-stays false, because only dev_addr_fdb_update() sets it.
-
-For "bridge fdb del <mac> dev <i40e> self", rtnl_fdb_del() falls back to
-ndo_dflt_fdb_del(), which now ends up here:
-
-rtnl_fdb_del()
-  ndo_dflt_fdb_del()
-    dev_addr_fdb_update(dev, addr, false)
-      -> -ENOENT, since ha->fdb_use is false
-
-Before this patch the same path called dev_uc_del()/dev_mc_del(), which
-dropped the reference.
-
-After this change, a unicast entry added through i40e_ndo_fdb_add() can
-only be removed by tearing down the device, so the HW filter stays
-installed. Re-adding the entry doesn't fix this either: without
-NLM_F_EXCL it hits -EEXIST in __hw_addr_add_ex(), and i40e turns that
-into 0. Multicast entries can still be removed with "ip maddr del", but
-only because global_use happens to be set.
-
-Could the ownership helper be exported for drivers like this? Another
-option is to have i40e_ndo_fdb_add() use ndo_dflt_fdb_add().
-
-> +
-> +		ha->fdb_use = false;
-> +		err = __hw_addr_del_entry(list, ha, false, false);
-> +	}
-
-[ ... ]
-
-> diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-> index c32612840ad3e..b5fcd021f191b 100644
-> --- a/net/core/rtnetlink.c
-> +++ b/net/core/rtnetlink.c
-
-[ ... ]
-
-> @@ -4930,13 +4926,7 @@ int ndo_dflt_fdb_del(struct ndmsg *ndm,
->  		return err;
->  	}
->  
-> -	if (is_unicast_ether_addr(parms->addr) ||
-> -	    is_link_local_ether_addr(parms->addr))
-> -		err = dev_uc_del(parms->dev, parms->addr);
-> -	else if (is_multicast_ether_addr(parms->addr))
-> -		err = dev_mc_del(parms->dev, parms->addr);
-> -
-> -	return err;
-> +	return dev_addr_fdb_update(parms->dev, parms->addr, false);
->  }
->  EXPORT_SYMBOL(ndo_dflt_fdb_del);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but drivers with their own FDB
-handlers still use the pattern being replaced here.
-
-ice_fdb_add()/ice_fdb_del() in drivers/net/ethernet/intel/ice/ice_main.c
-copy the old default. Add uses dev_{uc,mc}_add_excl() and maps -EEXIST to
-0 without NLM_F_EXCL. Delete uses plain dev_{uc,mc}_del().
-
-macvlan_fdb_add()/macvlan_fdb_del() in drivers/net/macvlan.c and the
-fdb_mac_learn path of qlcnic_fdb_add()/qlcnic_fdb_del() do the same.
-
-On those devices, can an FDB delete still drop a reference held by an
-IPv4/IPv6 group membership, an upper device or rx filter sync? For
-example:
-
-macvlan_fdb_del()
-  dev_mc_del()
-    __hw_addr_del_ex(global=false)
-
-This decrements the refcount no matter who owns it. Deleting
-01:00:5e:00:00:01 on a macvlan would then consume the IPv4 all-hosts
-reference.
-
-The commit message limits the fix to the default self FDB, so these
-drivers are outside its scope, but they have the same ownership problem.
-
-[ ... ]
-
-> diff --git a/net/core/dev_addr_lists_test.c b/net/core/dev_addr_lists_test.c
-> --- a/net/core/dev_addr_lists_test.c
-> +++ b/net/core/dev_addr_lists_test.c
-> @@ -602,6 +603,82 @@ static void dev_addr_test_snapshot_benchmark(struct kunit *test)
->  	rtnl_unlock();
->  }
->  
-> +static void dev_addr_test_fdb_sync_owner(struct kunit *test)
-> +{
-> +	struct net_device *netdev = test->priv;
-> +	struct dev_addr_test_priv *datp = netdev_priv(netdev);
-> +	struct ndmsg ndm = { .ndm_state = NUD_PERMANENT };
-> +	struct nlattr *tb[NDA_MAX + 1] = {};
-> +	const u8 addr[ETH_ALEN] = { 2, 2, 2, 2, 2, 2 };
-> +	struct ndo_fdb_parms parms = {
-> +		.dev = netdev,
-> +		.addr = addr,
-> +		.flags = NLM_F_EXCL,
-> +	};
-> +
-> +	rtnl_lock();
-> +	KUNIT_EXPECT_EQ(test, 0,
-> +			ndo_dflt_fdb_add(&ndm, tb, &parms));
-> +	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
-> +			   dev_addr_test_unsync);
-> +	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_seen);
-> +
-> +	/* Both requests run before the next receive-mode pass. */
-> +	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
-> +	KUNIT_EXPECT_EQ(test, -ENOENT,
-> +			ndo_dflt_fdb_del(&ndm, tb, &parms));
-> +	KUNIT_EXPECT_EQ(test, 1, netdev_uc_count(netdev));
-> +
-> +	parms.flags = 0;
-> +	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_add(&ndm, tb, &parms));
-> +	parms.flags = NLM_F_EXCL;
-> +	KUNIT_EXPECT_EQ(test, -EEXIST,
-> +			ndo_dflt_fdb_add(&ndm, tb, &parms));
-> +	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
-> +			   dev_addr_test_unsync);
-> +	KUNIT_EXPECT_EQ(test, 0, datp->addr_unsynced);
-> +	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_seen);
-> +
-> +	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
-> +	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
-> +			   dev_addr_test_unsync);
-> +	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_unsynced);
-> +	KUNIT_EXPECT_EQ(test, 0, netdev_uc_count(netdev));
-> +	rtnl_unlock();
-> +}
-> +
-> +static void dev_addr_test_fdb_multicast_owner(struct kunit *test)
-> +{
-> +	struct net_device *netdev = test->priv;
-> +	struct ndmsg ndm = { .ndm_state = NUD_PERMANENT };
-> +	struct nlattr *tb[NDA_MAX + 1] = {};
-> +	const u8 addr[ETH_ALEN] = { 1, 0, 0x5e, 0, 0, 0x42 };
-> +	struct ndo_fdb_parms parms = {
-> +		.dev = netdev,
-> +		.addr = addr,
-> +		.flags = NLM_F_EXCL,
-> +	};
-> +	int count;
-> +
-> +	rtnl_lock();
-> +	count = netdev_mc_count(netdev);
-> +	KUNIT_EXPECT_EQ(test, 0, dev_mc_add_global(netdev, addr));
-> +	KUNIT_EXPECT_EQ(test, 0,
-> +			ndo_dflt_fdb_add(&ndm, tb, &parms));
-> +	KUNIT_EXPECT_EQ(test, 0, dev_mc_del_global(netdev, addr));
-> +	KUNIT_EXPECT_EQ(test, -ENOENT, dev_mc_del_global(netdev, addr));
-> +	KUNIT_EXPECT_EQ(test, count + 1, netdev_mc_count(netdev));
-> +
-> +	KUNIT_EXPECT_EQ(test, 0, dev_mc_add_global(netdev, addr));
-> +	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
-> +	KUNIT_EXPECT_EQ(test, -ENOENT,
-> +			ndo_dflt_fdb_del(&ndm, tb, &parms));
-> +	KUNIT_EXPECT_EQ(test, count + 1, netdev_mc_count(netdev));
-> +	KUNIT_EXPECT_EQ(test, 0, dev_mc_del_global(netdev, addr));
-> +	KUNIT_EXPECT_EQ(test, count, netdev_mc_count(netdev));
-> +	rtnl_unlock();
-> +}
-> +
->  static struct kunit_case dev_addr_test_cases[] = {
->  	KUNIT_CASE(dev_addr_test_basic),
->  	KUNIT_CASE(dev_addr_test_sync_one),
-
-[Severity: Low]
-Both new KUnit cases declare their MAC address as a plain const u8
-array, which only guarantees byte alignment. The arrays in
-dev_addr_test_fdb_sync_owner() and dev_addr_test_fdb_multicast_owner()
-are handed through parms.addr to ndo_dflt_fdb_add() and
-ndo_dflt_fdb_del().
-
-With this patch both of those end up in dev_addr_fdb_update(), which
-calls is_multicast_ether_addr() on the address. For the
-01:00:5e:00:00:42 case it also calls is_link_local_ether_addr(). Both
-helpers load the address through u16 or u32 pointers, and
-is_link_local_ether_addr() documents that addr must be aligned to u16.
-
-On the netlink path that holds, since parms->addr comes from nla_data()
-of NDA_LLADDR. In the tests, nothing stops the compiler from placing
-the array at an odd address. On architectures without
-CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS that can trap, and with
-CONFIG_UBSAN_ALIGNMENT it would warn while the suite runs. This only
-affects the test code, not real users.
-
-Could both declarations get __aligned(2), the way
-eth_reserved_addr_base in net/ethernet/eth.c is annotated?
-
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
+2.56.1
