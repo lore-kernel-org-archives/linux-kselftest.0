@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797486665;
-	b=uXzXWmt19Q+HKfkjeL8QK9f2VjWuHtIiOwL6Bym7kAgqK9Hj3GQVIQsNzdImiHTc1VlO
-	 geLPfInB117uzthF/ZEfpKsP/RnbzSEEM3xVBzWg04fP6krnxyU5TlYCrq6Ag9VwPXTcK
-	 X2FX60stPCGu8YKkOTOhaYWWYR8wmxdkA0FrJx5GiKQkCiMggKO7gCNgXAdslZ8FoBe5X
-	 30tY532puHz6BMUURPNbvkCFeY/1Q4uAVYqXNOEd79Velv5v3x1tmMuEX+ggeoNSRLcpH
-	 uwAn8L1HLKTz+OIjxZC1yEREy4+lJktqsOgWNeiop1FF+KB6QZGFjQ2t+nqvqP9gRFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=IniJEWZsbECSW6bObqrkFBj/fca8J19CosmeX/PChrQ=;
-	b=JEuK2TC4XMuDynZng5jfDBozFd9NrecuqusE0ocNF2jWvtHibWqBxBoBNMUbq8PuuUxS
-	 bEfsExNjHp9cWXU14Isjja2btHgRMiDGWw1a9uGIarAtfBQ1BDrv2aSQRcEoy/HS8RqBD
-	 zI5HM/EYNTzgNu0h6w7CWo0yW1PSDvl4z4VU4RzItGkmc5RgZVEMIOtWuqmgC0VvTEpRn
-	 5kA8xQ1svWSTISEcIBmeYEovpvzOaQWR80L/O7Q54KJSnnErQu3B0OvTbFU0c7g+obz7P
-	 9eOIjJ1/8Cbnkx1fONP+eaaMfHHFBW4L9889gAxrAKq3p28Z1zOHGlIqxtGwhNujlmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0kYEdY1Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797486743;
+	b=sbUjGtMjC4M72AwdSSfH/FTcQZNVWAsZ++vUJnIn6MvkC9kQASphe24pK7dle5ZKiIWl
+	 JFLTyUs9NyKLU0kgTonXsDmhA2dwqdDjcCpwcaBrrR4sd7OQraIpc1NhCMtrnW1aGaeVe
+	 h72jWhJLU+YLhFvGgyoeRjiy+3OADBX/SHsFTIB38kNwyDCRQ+bc3WIeUA1MNuokhMQyA
+	 qiwZgJA80FNGCzX2+JlxQFPWWE8QzWOzgEb8XtPklQ2ehv/gHemFFntHbB8Yn8XNzo/D3
+	 zu9aGGHvge8DxhvhfLZP8iiMF2Zi0Ofr18k4FnL/u54XTePZ3dUHavbBzayNKqwFC0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486743;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=;
+	b=OdtujvCgn+rc1mROKmOgjnyy3MXhW1C6NKbNHYWbsFBVVMVdnxP48IcHmWkxZFrix+iH
+	 XCp/Nrr54sYC2iYaQ3KlDUSftaraxvYSZQ76r9uzumgHsDMZWPB/qQ0lJcB1jfba+WzLs
+	 6vQDR6EjGUgqw157ItEPOizViSL545K2eJYLP7KJb24Y0HbR+gHH9grb6rERLYfOaV46z
+	 k/PQK8UiLzZKIKeJ0hzgqd7Xcm9zGvEEjt9OqzOxkveaTjtstAeimpQnRJarFgy19WQ8K
+	 yIbm0N5aPKrH/6FUmYIB2MwLwEjNVr2CyaxLG0EZTvAS2iONywFBB8G21DzNtnevBjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hau9Covi;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFEB606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 05:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621F1606A31D;
+	Thu, 17 Dec 2026 05:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0kYEdY1Y
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-680a563013bso48825d50.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 21:51:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797486664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g5Lpp/4nYpbkfzvdLKl8myW1Uf321XSjKK7Rs7QOWLw6qN9Abi9J0z4tvZLvnp+JG1
-         L8EkF9M7qW6QegTD9FrkZJegxLUhnbUFe7DH0wbmSs0BHkxnk4Jxyz6iJA73scwWvLdz
-         8F+7hPtfyvIEdXdDSGNhqEz3D1DwS46Vx322Dg1GyFP2+XudN8Ti0ZJfVXljYPo4AA6i
-         Pv6aHkPopXVejQczzxVucHe3DlEdDcgGfX4OuvnR3zffah0BbRsrJmU0AnkLdj30lMXO
-         ZlHwe92wcWsjEJR6t4upAqtbt+EplERSZC2aws5nuY/Enqcuy6TgLXBGt+vKiy+NS4om
-         Zc7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=IniJEWZsbECSW6bObqrkFBj/fca8J19CosmeX/PChrQ=;
-        fh=M0rLn80BQpjIDt13xbheZQVBq8Z4Nq0tU/ja+icOjk4=;
-        b=oWi4cOEr1q/MKBTYvg2VT2Lf8xEhoFcuPD/iPdn+rdnP8ghNK0Pdw+R6Mz0q+Sol3y
-         VLCzaZ+GVABVJf8qPns57vUqjxu0pBSL8WMaZnTVpKMauXn0apQ5oGNtwjGdvvHH6OX4
-         tAp4xQxcWQe1bkYoxf1NdgQRsPWKogFUXCrY93Q7sF+G78g282ubkqLCpld0oWHvSd3m
-         NKZB7ZGSt/uiDPQ2Fby8EI/cNi1MAiQsdhW5mIKidkR2UXxYYNvgrHOhJgm0+l/HAjdZ
-         1smlNMU/qseBfD8uOdEfevnc+OLgaqTvDEqA0gmBrVZjQo0rB2oMVVekHDyB+ED41OLg
-         xjwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797486664; x=1798091464; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IniJEWZsbECSW6bObqrkFBj/fca8J19CosmeX/PChrQ=;
-        b=0kYEdY1YcWIsvyDezAwlb3zM8okDPD5jfHvZPyx2MPxKhbTn9XsyoN2RXE+vW4v9pN
-         87vGNP9zwelRh/vjA80HPlzFrDcmPCXFCemf2dXLnk8Edp5dcst7aMDvufjipueDqMCp
-         g46UM653+ND4ZPvfNWj2CrJ91Cpd1IMqIxZYKFa8Tedb+tiOOolgFmkGDJ2yShl43PrA
-         5X67XYIcXfo0bkcpJCr6Hbcp5y1p/CcOaN0JnJisTrYHSFAiftIfGINOsrbPym8aBoyM
-         7RZS5c/zMQvd56Ixauf4oV1DFK54pXxUX4C8Xrupa50VerTA/RNXKS8aQ1PnrXtdU6SS
-         b4VQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486664; x=1798091464;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IniJEWZsbECSW6bObqrkFBj/fca8J19CosmeX/PChrQ=;
-        b=nqt5R7+GdqvhDt/k2N0oXhqKP2lRMR3mevOAENNTIDowOzTNVQoQagBlUOM8o7gFYj
-         fnaUT1Giyil9Ymgkv9CdByCljQvlBQoCjNUlz32fPCgzElbVh8edOmilHxHv9So42Ec8
-         dGRotxFMn94+HyYXTNakiUP2CRqJtZ6fEZULWuqGLRYx/VFC6hZMzOdGgvkwm/1J5hhs
-         bjVmibfwZ8Ia/ChwWeeyMINnyqPRMVM94HtlYPCdiYo87Ig1MAh8+ujahkA5kFuFDQCH
-         z3DLQ7w8DfqvAd5UJbokVU38wd4q4g4ZOXEqVJ0RJEiXZhX0UYIwzVgOJxpx+TIvu+hB
-         plvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVEbDDR5gTjRLPiI6XwAVO5FvleiCd6cBBhbTEwLoEGcyKLc0zUiooCfOFjVsCXRei8BVGvBSVT1rQ20qYMeo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG54jhG7onAZOaxnwPT/VKgnj6fiZrR2e8DagrwraVzZZD9BbUM
-	ZpfFVYZN0xH0+dNZZ59JcXlaiNb0KJ1ZmmAkdKh0Cetqa2EDvF9bZw4BEuFhScNgi2qPIeU5hBW
-	y9YezF89JyEqHVhNuIhn0WZgtz4uwVG3lZ4mZXdM=
-X-Gm-Gg: AZFdTZcLc1eTdlwZ1YDn0WwDfZVsfw6NbLIpQAV1md3vLYDkFKsNJFumi/50/+XyYME
-	/e4ivL6W20hNO7QSycpelJBcAgvi8ck87f0iQIcb1CmK4jeg2BWw2ffWczgzpMfShoECwla16NM
-	AQs1dUSqv1B2pADVd/Jcp4Ahf+1lmDupW0UMY4l3uNZLVeYkFrcujBhrH5sLwl/BZFYGcNik29W
-	6zPxYokc1uc3W3a+qFbrfByV27gpE2cBFeXuDMsfno+9nHmO47v2Ffl8K9MpZVGgGiGrvxnfJvL
-	mkCgpzUgRdK4lsJkExvaCfZNYyXa+Rtfz1f1aM69MYD+WiXnfNfO8f6ZiG/ag9xY5pR5ptcVvn6
-	gCpzUX9uT962ZWiT0Jsg08JeynA9nLQ88QRRyARk3ViecxfW9jPfWvZSk
-X-Received: by 2002:a05:690e:1202:b0:680:c374:8ea0 with SMTP id
- 956f58d0204a3-680c37491damr16324d50.1.1797486664583; Wed, 16 Dec 2026
- 21:51:04 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 21:51:04 -0800
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hau9Covi
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B565D40E00C2;
+	Thu, 17 Dec 2026 05:52:19 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kg5eABapL_Mp; Thu, 17 Dec 2026 05:52:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797486736; bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hau9CoviBpCxaJ3XWGDptfKR9UeDj0zjUSuK4/NlIGTlsEy5ZYtvUH7nsv0WBBRBw
+	 T0uCVQ1bqjxJD+bjWOYIBBCNOluRwn4cR71HlrnlrmtFFc7Vu56MpKGVH+stnA/OHb
+	 M2/2vza5EA2/4SN1X5dBdejJHmc7Xs5tSvSLBtNygPm7nxt3tyGlN2Ij9S+XKyacVa
+	 vNMWRi1Tm10ZTwf2QGqAfTFZi5xNepZBEfT8L1Qqcn4zkdVJlqXQaRLiSQK22XZT6A
+	 WQ0LBSeDVAW8kjLU5P4FixP7rdowJzK7dsUwTzMaHa42zLzN8juDMo6S8pTlMHY5Mv
+	 NTXTy3WV1fZ6uf7g8vhA9otPz9jzxV2CIPp7lkq2Hs12EBCK/zr/jqhUWeFFoXcJld
+	 m/QvcYgU86bfKg9/GDDxrySPxIo442Qohy/tqLtIsqzSHHa16abzJGMjAktssTAloz
+	 sOhgr8V7iZMPzxxRXx8G3DEUe9YtN9rqVYa9wMhJJvQLzA3nozGpzhy0KnwS7xWtuS
+	 dvPGOJ9uSkmnLjsP0gdawjtiKAZZ2pA/BhTUYm7+FuiMmXJqJVOJAO0HsI2+IvFrZ4
+	 VaiYij8949yiR3PoWpSt9bhMoPOtGEO1Fdolv/AP4q7qwP5A7uLoRFGNYdjHKtjir/
+	 vp1X4jzm/hxnR8LgiTkYRt9g=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 7D37F40E01B4;
+	Thu, 17 Dec 2026 05:51:36 +0000 (UTC)
+Date: Wed, 16 Dec 2026 21:51:33 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ian Rogers <irogers@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org,
+	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org,
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com,
+	gor@linux.ibm.com, agordeev@linux.ibm.com,
+	borntraeger@linux.ibm.com, svens@linux.ibm.com,
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
+	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+References: <20261217054630.1711222-1-irogers@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,59 +94,43 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: cecwxf@gmail.com
-Date: Wed, 16 Dec 2026 21:51:04 -0800
-X-Gm-Features: Aa3M54r88dWou5DMv8-61JdOGBA-7rJLOm3obQrWKUHu0GoqOpnee7BRfTCrocA
-Message-ID: <CALp19vf6zng32xdyXhDMGQWjuUd=KSNQ1bWXOyYHBX_xZTciHg@mail.gmail.com>
-Subject: [PATCH v2] selftests/damon/damos_quota_goal: warn about untested scores
-To: sj@kernel.org
-Cc: shuah@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
-	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
 
-From: saiph.wang <cecwxf@gmail.com>
+On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
+> Overview
+> ========
 
-If access_memory exits early, the test prints results only for the
-scores it checked.  Warn about the remaining scores so that incomplete
-coverage is visible without treating it as a quota goal failure.
+C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
+C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
 
-Signed-off-by: saiph.wang <cecwxf@gmail.com>
----
-Changes since v1:
-- Warn about remaining scores instead of failing the test, as
-  suggested by SJ Park. Drop the workload exit status check and
-  the Fixes tag.
-- v1: https://lore.kernel.org/r/CALp19vetRnyis9hqRE-Mw0FXjYPn-0zDZXoc0xiuJ6z-V0uUXA@mail.gmail.com/
+Stop spamming!
 
-On arm64 QEMU, the normal workload checked all four scores without
-a warning. Replacing access_memory with a script that immediately
-exits with status 0 or 1 produced a warning in both cases. The test
-still returned 0. Injecting unchanged quota readings still triggered
-the existing failure. All 51 DAMON KUnit cases passed.
+You're sending a new version every day!
 
-On mm-new 4e808629daee the same 12 of 15 DAMON selftests passed
-before and after the change. Two tests required drgn, which was
-unavailable in the guest, and the WSS estimation test exceeded its
-error threshold in both runs.
+From: Documentation/process/submitting-patches.rst
 
- tools/testing/selftests/damon/damos_quota_goal.py | 3 +++
- 1 file changed, 3 insertions(+)
+Don't get discouraged - or impatient
+------------------------------------
 
-diff --git a/tools/testing/selftests/damon/damos_quota_goal.py
-b/tools/testing/selftests/damon/damos_quota_goal.py
-index fed033a0afdf..c5d3dbf29e94 100755
---- a/tools/testing/selftests/damon/damos_quota_goal.py
-+++ b/tools/testing/selftests/damon/damos_quota_goal.py
-@@ -79,5 +79,8 @@ def main():
-             exit(1)
-         last_effective_bytes = goal.effective_bytes
+After you have submitted your change, be patient and wait.  Reviewers are
+busy people and may not get to your patch right away.
 
-+    if score_values_to_test:
-+        print('WARNING: untested quota goal scores: %s' % score_values_to_test)
-+
- if __name__ == '__main__':
-     main()
+Once upon a time, patches used to disappear into the void without comment,
+but the development process works more smoothly than that now.  You should
+receive comments within a week or so; if that does not happen, make sure
+that you have sent your patches to the right place.  Wait for a minimum of
+						     ^^^^^^^^^^^^^^^^^^^^^
 
-base-commit: 40075f344d27515e6d6b9ed54e22d6b0de0d0b66
+one week before resubmitting or pinging reviewers - possibly longer during
+^^^^^^^^
+
+busy times like merge windows.
+
 -- 
-2.43.0
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
