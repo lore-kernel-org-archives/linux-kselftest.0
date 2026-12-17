@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797526459;
-	b=noOEWwjLTBO50xHysbWN0NhB1lQpYz6P69ZwONpJQluB/kTBrc5RyIFzEMayeSKYE2sS
-	 IhshJljNiT1P8zCxq47HVzQQwJS8s4tWIeMtsyfWy7gPvW57O/r5NthsE6NKGQBL8ABr8
-	 WtHy1vBpUBHvYwP4CZZmcBUC9LT0OGA2RQU1Ji1ez5YYW6zNz7tHlQOTP3syb+kGx57vp
-	 lobHkAwaM7VMOa7XgYm8HG67uQHlymklc0KCsnHxJegaSp1OSJu8infWMX+w5nX/F0xRF
-	 3UOVT35q0dO31YXnc2Aqdgj3sCoOgMsr9aIHZ/ZtM2j2vs8vRduyekCNr7WRZDz0JkQ==
+	b=RW2oadpDCGqf/5hway3rzZRLgLTsjaeOVFVPvBFS1t+Mc4wubNoeneqQFuv6Ffy3F/Xa
+	 o7AvJrH2z3gcSHbny7fgnFrjx42/esPDaT/3iIzb3UyP99P6ldnhB65xbqlaH8lfD6hb1
+	 9II38Lpn592I53yhjohIErICfwphLvk9SIxzMLN2iMYIgOhgFSXTgbRLEG0BLVDFp4Pjv
+	 vFmh1hBFc7aCrdDJ2LP820mFoOL1X/HQ9/zIjCsc5l/ygjPyhe2CrUZTnVOfw/TGMYYQx
+	 xWYpVsy72zHBkgoxq8gDP+Ad8hQFJBHgfeefLDGF/H09DLzK35g2jYKtC/QS2wzwVdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797526459;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=APShTB3f7Fj7ZjQnX8aCbRpTcRifKSKrVqJvcgz2u4A=;
-	b=HtbyMxBrMKLaa0GS/S0v+T4py+n1XQlJbzQR/m5LVOqFtJRZjq1uNjCrYKTBDI+2qbnl
-	 YZXWn0qGkq4u1MhlGzY5+7wYqmtgqOeB8gXlwkpsBVjYBTY4oAOMXZjp7Z1AUBgFR+HjR
-	 acroksR0wTCMaWK1wqpazpE7oVP/dIsUvHLR8u9t12WzE0eAvajIWzKrNQGi2oJbuyfvL
-	 gwmol5Pt34z2C6bCpcqtfnw7ru2lH0KbCe451ja+cVEYrf5swi3sk9ik27JF3bwo9kouM
-	 8KL/Ke2xaAOZlYFicxGpgtAE6B0tjad5sTFmmGJpEk5WKbhLk/EBp9+hdSn334s2/nw==
+	bh=gcESpCb9S1W6d6OizWKF077DMCSyX/GQYtwEUZ/AUME=;
+	b=dZ3pcJR3rfA1TU+zm/aPnxMRy1zePPf7r9KKt97FWNjo4dUDKnZCyXcaj2Ttx9Mii4ir
+	 fAP19f49OkGB0pBm5c5p7DDQCPwu1ZE9PaSfWjw3vuXQg7lhynTEa+fIxCo/bcEybdPi4
+	 wRFEdUur6/cbWATj/t8I7gMlyD9C90lTfWSKC1XT1a4Aj+jpyZXk57vQHeK3nJNqfpA1Y
+	 7j8G1IxVCW4wqr+RS71+rMBlWsGV1d0is6/FWWddFH2BO948+VvJbIYsJFMXo2HZ/+UJK
+	 6/9XMXI4kFLIdKcMce1lYdkf5NSR35EbwEpISrletIP53lwUe8MPKONoZ2h5M9IfLkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8084D606A6B6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8E6A60A2610;
 	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8084D606A6B6
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E6A60A2610
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 9F261C935B; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id D1392C935F; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +57,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 09/15] net: virtio: compute the outer checksum of non-GSO tunnel packets
-Date: Fri, 18 Dec 2026 01:54:09 +0900
-Message-ID: <20261217165415.20980-10-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 12/15] virtio_net: check inner_nh_offset against the tunnel header
+Date: Fri, 18 Dec 2026 01:54:12 +0900
+Message-ID: <20261217165415.20980-13-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -74,322 +74,345 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A packet may be tagged as UDP tunnel GSO and still be too small to
-segment.  The GSO layer is not run then, transmit checksum offload
-completes only the inner checksum, and the pseudo-header seed the
-sender left in the outer UDP checksum goes out as it is.  Zeroing it is
-no way out: IPv6 receivers drop a zero UDP checksum unless the tunnel
-opted in (RFC 6935, RFC 6936).
+For a UDP tunnel GSO packet the inner network header is where the
+sender says it is.  The inner packet can carry bytes that parse as a
+valid IP header at that offset while the real inner header, and so the
+real inner transport header, lies elsewhere: the checksum validation
+then matches csum_start against a header the device will not use, and
+segmentation goes by it.
 
-Compute the outer checksum when VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM asks
-for one: by local checksum offload while the inner checksum is still
-partial, or by a full sum once the inner one was completed in software
-because its metadata did not match the packet.  Local checksum offload
-needs an even number of bytes between the outer UDP header and the
-inner transport header, and the datagram to end where the frame ends;
-otherwise the inner checksum is completed first.
+The UDP port does not say what the tunnel is.  The header behind the
+UDP header does, and it says where the inner packet starts: VXLAN with
+the GBP and GPE extensions, GENEVE with its options, an IP header for
+bareudp.  No such header reads as another one.  Drop a GSO packet whose
+inner_nh_offset is not where the header puts it.  That includes a
+tunnel inside the tunnel: __skb_udp_tunnel_segment() leaves the lengths
+of the unsegmented packet in the headers in between.
 
-The addresses come from the outer header in the frame, the destination
-from an IPv6 type 2 or segment routing header when one has segments
-left (RFC 8200 8.1), and the length from the UDP header.
+A header that is not followed (AMT, MPLS over UDP, what a BPF program
+builds with bpf_skb_adjust_room()) gets a GSO packet through when the
+offsets agree with the frame: an IP header at inner_nh_offset whose
+length is within the frame, csum_start at the transport header behind
+it, a UDP length the frame can hold.  A packet too small to segment has
+its checksum completed instead of being dropped.
 
-Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Suggested-by: Chris Arges <carges@cloudflare.com>
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- include/linux/virtio_net.h | 227 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 218 insertions(+), 9 deletions(-)
+ include/linux/virtio_net.h | 279 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 274 insertions(+), 5 deletions(-)
 
 diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 5ffb7075e8ea..c77aaec34d29 100644
+index 485caa7ddd0d..c51cd49f36ad 100644
 --- a/include/linux/virtio_net.h
 +++ b/include/linux/virtio_net.h
-@@ -6,10 +6,13 @@
- #include <linux/ip.h>
- #include <linux/ipv6.h>
- #include <linux/netdevice.h>
-+#include <linux/seg6.h>
- #include <linux/udp.h>
- #include <net/ip.h>
-+#include <net/ip6_checksum.h>
- #include <net/ipv6.h>
+@@ -15,7 +15,9 @@
+ #include <net/nsh.h>
  #include <net/tcp.h>
-+#include <net/udp.h>
+ #include <net/tun_proto.h>
++#include <net/geneve.h>
+ #include <net/udp.h>
++#include <net/vxlan.h>
  #include <uapi/linux/tcp.h>
  #include <uapi/linux/virtio_net.h>
  
-@@ -561,7 +564,7 @@ static inline unsigned int virtio_l3min(bool is_ipv6)
-  */
- static inline bool
- virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
--			  unsigned int outer_th)
-+			  unsigned int outer_th, int *outer_nh)
- {
- 	int nhoff;
- 	__be16 proto;
-@@ -575,9 +578,175 @@ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
- 	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
- 		return false;
- 
-+	*outer_nh = nhoff;
- 	return ip_proto == IPPROTO_UDP && outer_th == thoff;
+@@ -316,6 +318,141 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
+ 	}
  }
  
-+/* RFC 8200 8.1: with a Routing header the pseudo-header carries the
-+ * final destination, which at the sender is the last element of that
-+ * header.  A type 2 header has one address (RFC 6275 6.4.1) and the
-+ * segment routing header lists the last segment first (RFC 8754 2), so
-+ * for both it is the address behind the fixed part.  Other types are
-+ * not followed.
-+ */
-+static inline int
-+virtio_net_ip6_final_dst(struct sk_buff *skb, unsigned int nhoff,
-+			 struct in6_addr *dst)
++/* Skip an inner Ethernet header and its VLAN tags at *@off. */
++static inline bool virtio_net_skip_teb(struct sk_buff *skb, unsigned int *off,
++				       __be16 *proto)
 +{
-+	unsigned int start = nhoff + sizeof(struct ipv6hdr);
-+	unsigned int off = nhoff;
++	int depth;
++
++	if (!pskb_may_pull(skb, *off + ETH_HLEN))
++		return false;
++	*proto = ((const struct ethhdr *)(skb->data + *off))->h_proto;
++	*off += ETH_HLEN;
++	for (depth = 0; eth_type_vlan(*proto); depth++) {
++		const struct vlan_hdr *vh;
++
++		if (depth == VLAN_MAX_DEPTH ||
++		    !pskb_may_pull(skb, *off + VLAN_HLEN))
++			return false;
++		vh = (const void *)(skb->data + *off);
++		*proto = vh->h_vlan_encapsulated_proto;
++		*off += VLAN_HLEN;
++	}
++	return true;
++}
++
++/* Where does the VXLAN header at *@off put the inner network header?
++ *
++ * RFC 7348 5: the I flag, the other bits reserved.  The two extensions
++ * that leave the inner packet where the header itself says are followed
++ * too, as laid out in <net/vxlan.h>: GBP (the G flag; an inner Ethernet
++ * frame as before) and GPE (the P flag and a next protocol of IPv4, IPv6
++ * or Ethernet, version 0 and no OAM, as vxlan_parse_gpe_proto() takes).
++ * Remote checksum offload is not: it has a GSO type of its own, which
++ * the virtio header cannot carry.
++ */
++static inline bool virtio_net_vxlan_inner(struct sk_buff *skb,
++					  unsigned int *off, __be16 *proto)
++{
++	const struct vxlanhdr_gpe *gpe;
++	const struct vxlanhdr *vxh;
++	__be32 flags;
++
++	if (!pskb_may_pull(skb, *off + sizeof(*vxh)))
++		return false;
++	vxh = (const void *)(skb->data + *off);
++	flags = vxh->vx_flags;
++	if (vxh->vx_vni & ~VXLAN_VNI_MASK)
++		return false;
++
++	if (flags == VXLAN_HF_VNI) {
++		*proto = htons(ETH_P_TEB);
++	} else if (flags & VXLAN_HF_GBP &&
++		   (flags & ~(VXLAN_HF_GBP | cpu_to_be32(VXLAN_GBP_MASK))) ==
++		   VXLAN_HF_VNI) {
++		*proto = htons(ETH_P_TEB);
++	} else if ((flags & ~cpu_to_be32(0xff)) ==
++		   (VXLAN_HF_VNI | VXLAN_HF_NP)) {
++		/* The low byte is the next protocol. */
++		gpe = (const void *)vxh;
++		*proto = tun_p_to_eth_p(gpe->next_protocol);
++		if (*proto != htons(ETH_P_IP) && *proto != htons(ETH_P_IPV6) &&
++		    *proto != htons(ETH_P_TEB))
++			return false;
++	} else {
++		return false;
++	}
++
++	*off += sizeof(*vxh);
++	return true;
++}
++
++/* Where does the GENEVE header at *@off put the inner network header?
++ * RFC 8926 3.4: version 0; opt_len counts 4-byte words.  An OAM packet
++ * is not a data packet, as for geneve_gro_receive().
++ */
++static inline bool virtio_net_geneve_inner(struct sk_buff *skb,
++					   unsigned int *off, __be16 *proto)
++{
++	const struct genevehdr *gnvh;
++
++	if (!pskb_may_pull(skb, *off + sizeof(*gnvh)))
++		return false;
++	gnvh = (const void *)(skb->data + *off);
++	if (gnvh->ver != 0 || gnvh->oam)
++		return false;
++	*off += sizeof(*gnvh) + gnvh->opt_len * 4;
++	*proto = gnvh->proto_type;
++	return true;
++}
++
++/* Where does the tunnel header behind the UDP header at @th put the
++ * inner network header of a packet the sender says is a UDP tunnel (a
++ * tunnel GSO type in the virtio header)?  The port does not say what
++ * the tunnel is, the header does.  Followed are VXLAN with the
++ * extensions above, GENEVE, and bareudp, which puts the IP header right
++ * behind the UDP header.
++ *
++ * Others in the tree hand a device SKB_GSO_UDP_TUNNEL too and are not
++ * followed: AMT, with a 2-byte header of its own, and whatever a BPF
++ * program builds with bpf_skb_adjust_room().  FOU and GUE come with a
++ * second tunnel GSO type, which the virtio header cannot carry.
++ *
++ * No header reads two ways.  The first byte of an IP header has the
++ * version, 4 or 6, in its high nibble; a GENEVE header has 0 in its two
++ * high bits; of the VXLAN headers only the one with GBP has the high
++ * bit set, and that is GENEVE version 2.  A plain or GPE VXLAN header
++ * has 0 or a next protocol below 256 where GENEVE has its protocol
++ * type, and no Ethertype that is followed below is that small.  So
++ * what is found here is where any of these tunnels would find the
++ * inner packet, or the receiver does not take the packet for its own.
++ */
++static inline bool virtio_net_udp_tnl_hdr_inner(struct sk_buff *skb,
++						unsigned int th,
++						unsigned int *off,
++						__be16 *proto)
++{
++	*off = th + sizeof(struct udphdr);
++	if (!pskb_may_pull(skb, *off + 1))
++		return false;
++
++	switch (skb->data[*off] >> 4) {
++	case 4:
++		*proto = htons(ETH_P_IP);
++		return true;
++	case 6:
++		*proto = htons(ETH_P_IPV6);
++		return true;
++	}
++
++	if (!virtio_net_vxlan_inner(skb, off, proto) &&
++	    !virtio_net_geneve_inner(skb, off, proto))
++		return false;
++	if (*proto == htons(ETH_P_TEB))
++		return virtio_net_skip_teb(skb, off, proto);
++	return *proto == htons(ETH_P_IP) || *proto == htons(ETH_P_IPV6);
++}
++
+ static inline bool
+ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
+ 			   u8 hdr_gso_type)
+@@ -744,6 +881,121 @@ virtio_net_ip6_final_dst(struct sk_buff *skb, unsigned int nhoff,
+ 			     dst, sizeof(*dst));
+ }
+ 
++/* Is the IP header that one nibble announced at @off, right behind the
++ * UDP header at @th, one in full?  For IPv4 the header checksum is right
++ * (RFC 791 3.1).  IPv6 has none: the packet ends where the datagram
++ * does (RFC 8200 3, Payload Length).
++ */
++static inline bool virtio_net_ip_hdr_whole(struct sk_buff *skb, unsigned int th,
++					   unsigned int off, __be16 proto)
++{
 +	const struct ipv6hdr *ip6h;
-+	struct ipv6_opt_hdr _hp;
-+	struct ipv6hdr _ip6h;
-+	bool found = false;
-+	int cnt = 0;
-+	u8 nexthdr;
++	const struct udphdr *uh;
++	const struct iphdr *iph;
++	unsigned int thoff;
 +
-+	BUILD_BUG_ON(offsetof(struct rt2_hdr, addr) !=
-+		     offsetof(struct ipv6_sr_hdr, segments));
-+
-+	ip6h = skb_header_pointer(skb, nhoff, sizeof(_ip6h), &_ip6h);
-+	if (!ip6h)
-+		return -EINVAL;
-+	nexthdr = ip6h->nexthdr;
-+
-+	/* Walk every extension header, not to the first Routing header
-+	 * as ipv6_find_hdr() would: with two that both have segments
-+	 * left there is no one final destination to take, and RFC 8200
-+	 * 4.1 has a Routing header occur once at most, so drop it.  One
-+	 * with no segments left names no other destination than the
-+	 * IPv6 header does.
-+	 */
-+	while (ipv6_ext_hdr(nexthdr) && nexthdr != NEXTHDR_NONE) {
-+		const struct ipv6_opt_hdr *hp;
-+		unsigned int len;
-+
-+		if (++cnt > IP6_MAX_EXT_HDRS_CNT)
-+			return -EINVAL;
-+		hp = skb_header_pointer(skb, start, sizeof(_hp), &_hp);
-+		if (!hp)
-+			return -EINVAL;
-+		if (nexthdr == NEXTHDR_FRAGMENT)
-+			len = sizeof(struct frag_hdr);
-+		else if (nexthdr == NEXTHDR_AUTH)
-+			len = ipv6_authlen(hp);
-+		else
-+			len = ipv6_optlen(hp);
-+
-+		if (nexthdr == NEXTHDR_ROUTING) {
-+			const struct ipv6_rt_hdr *rh;
-+			struct ipv6_rt_hdr _rh;
-+
-+			rh = skb_header_pointer(skb, start, sizeof(_rh), &_rh);
-+			if (!rh)
-+				return -EINVAL;
-+			if (rh->segments_left) {
-+				if (found)
-+					return -EINVAL;
-+				if (rh->type != IPV6_SRCRT_TYPE_2 &&
-+				    rh->type != IPV6_SRCRT_TYPE_4)
-+					return -EINVAL;
-+				if (len < sizeof(struct rt2_hdr))
-+					return -EINVAL;
-+				found = true;
-+				off = start;
-+			}
-+		}
-+		nexthdr = hp->nexthdr;
-+		start += len;
++	if (proto == htons(ETH_P_IP)) {
++		iph = virtio_net_ip4_parse(skb, off, &thoff);
++		return iph && !ip_fast_csum(iph, iph->ihl);
 +	}
 +
-+	if (!found)
-+		return skb_copy_bits(skb, nhoff +
-+				     offsetof(struct ipv6hdr, daddr),
-+				     dst, sizeof(*dst));
-+	return skb_copy_bits(skb, off + offsetof(struct rt2_hdr, addr),
-+			     dst, sizeof(*dst));
++	if (!pskb_may_pull(skb, off + sizeof(*ip6h)))
++		return false;
++	ip6h = (const void *)(skb->data + off);
++	uh = (const void *)(skb->data + th);
++	/* 16 bits: the length of a GSO packet wraps, see
++	 * __skb_udp_tunnel_segment().
++	 */
++	return (u16)(ntohs(ip6h->payload_len) + sizeof(*ip6h) + sizeof(*uh)) ==
++	       ntohs(uh->len);
 +}
 +
-+/* Fill in the outer UDP checksum of a tunnel packet that is not GSO.
-+ * While the inner checksum is still CHECKSUM_PARTIAL this is local
-+ * checksum offload, as udp_set_csum() does for udp_tunnel_xmit_skb(),
-+ * and needs the transport header at @outer_th; @nhoff is the outer
-+ * network header virtio_net_tnl_offsets_ok() found.  Once the inner
-+ * checksum has been completed the datagram is summed in full.
++/* Is the inner network header where the tunnel header puts it?
++ * inner_nh_offset is a sender claim; an inner packet can carry
++ * something that parses as a valid L3 header at the claimed offset
++ * while the real one, and so the real transport header, is elsewhere.
++ * The real offset follows from the tunnel header, see
++ * virtio_net_udp_tnl_hdr_inner().
 + *
-+ * The pseudo-header comes from the frame, not from the seed the sender
-+ * put in uh->check: the addresses of the outer IP header, or the final
-+ * destination in an IPv6 Routing header, and the length of the UDP
-+ * header, which skb->len exceeds when the frame is padded.
++ * Returns 1 if it is, 0 if the header is not one that is followed, and
++ * -EINVAL if the header puts the inner packet somewhere else.
 + *
-+ * udp_set_csum() itself is not used: it is built with CONFIG_INET,
-+ * which virtio_net does not depend on.
-+ *
-+ * Returns 1 if the inner checksum had to be completed in software, as
-+ * virtio_net_hdr_tnl_to_skb() does, 0 otherwise, <0 on failure.
++ * That includes a tunnel in the tunnel with inner_nh_offset at the
++ * innermost network header.  __skb_udp_tunnel_segment() takes everything
++ * from the outer UDP header to there for one tunnel header, copies it in
++ * front of every segment and sets the length in the outer UDP header
++ * alone.  The IP and UDP headers of the tunnel in between keep the
++ * lengths of the unsegmented packet, and no receiver takes such a
++ * segment.
 + */
 +static inline int
-+virtio_net_tnl_set_outer_csum(struct sk_buff *skb, bool outer_isv6,
-+			      int nhoff, unsigned int outer_th)
++virtio_net_tnl_inner_nh_check(struct sk_buff *skb, unsigned int outer_th,
++			      unsigned int inner_nh, __be16 inner_proto)
 +{
-+	struct in6_addr daddr6;
-+	struct udphdr *uh;
-+	__wsum csum;
-+	int len, err;
-+	int ret = 0;
++	unsigned int off;
++	__be16 proto;
 +
-+	if (outer_isv6 && virtio_net_ip6_final_dst(skb, nhoff, &daddr6))
-+		return -EINVAL;
-+
-+	err = skb_ensure_writable(skb, outer_th + sizeof(*uh));
-+	if (err)
-+		return err;
-+
-+	/* len is from the frame: bound it before it is used. */
-+	uh = (struct udphdr *)(skb->data + outer_th);
-+	len = ntohs(uh->len);
-+	if (len < sizeof(*uh) || len > skb->len - outer_th)
-+		return -EINVAL;
-+
-+	/* lco_csum() takes the inner checksum, once completed, to cancel
-+	 * out of the outer sum.  That holds when the inner sum ends where
-+	 * the datagram ends, and an even number of bytes after the UDP
-+	 * header.  The offsets are the sender's and the frame can be
-+	 * padded: if either fails, complete the inner checksum first.
++	if (!virtio_net_udp_tnl_hdr_inner(skb, outer_th, &off, &proto))
++		return 0;
++	if (off == inner_nh && proto == inner_proto)
++		return 1;
++	/* One nibble is all that said "an IP header right behind the UDP
++	 * header", and other headers start with it: an MPLS label from
++	 * 0x40000 on, a GENEVE header of a version to come.
 +	 */
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    ((skb_checksum_start_offset(skb) - outer_th) & 1 ||
-+	     outer_th + len != skb->len)) {
-+		err = skb_checksum_help(skb);
-+		if (err)
-+			return err;
-+		uh = (struct udphdr *)(skb->data + outer_th);
-+		ret = 1;
-+	}
-+
-+	uh->check = 0;
-+	if (skb->ip_summed == CHECKSUM_PARTIAL) {
-+		csum = lco_csum(skb);
-+	} else {
-+		/* Sum the datagram alone: uh->len, not skb->len - outer_th,
-+		 * which also counts non-zero Ethernet padding and so
-+		 * miscomputes the outer checksum.
-+		 */
-+		csum = skb_checksum(skb, outer_th, len, 0);
-+	}
-+
-+	if (outer_isv6) {
-+		const struct ipv6hdr *ip6h = (void *)(skb->data + nhoff);
-+
-+		uh->check = udp_v6_check(len, &ip6h->saddr, &daddr6, csum);
-+	} else {
-+		const struct iphdr *iph = (void *)(skb->data + nhoff);
-+
-+		uh->check = udp_v4_check(len, iph->saddr, iph->daddr, csum);
-+	}
-+	if (uh->check == 0)
-+		uh->check = CSUM_MANGLED_0;
-+
-+	return ret;
++	if (off == outer_th + sizeof(struct udphdr) &&
++	    !virtio_net_ip_hdr_whole(skb, outer_th, off, proto))
++		return 0;
++	return -EINVAL;
 +}
 +
- /*
-  * Return value:
-  * 0 - success
-@@ -598,6 +767,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	u8 gso_inner_type, gso_tunnel_type;
- 	__be16 inner_proto;
- 	bool outer_isv6, inner_isv6;
-+	int outer_nh;
- 	int ret;
- 
- 	gso_tunnel_type = hdr->gso_type & VIRTIO_NET_HDR_GSO_UDP_TUNNEL;
-@@ -645,7 +815,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	if (ret)
- 		return ret;
- 
--	if (!virtio_net_tnl_offsets_ok(skb, has_eth, outer_isv6, outer_th))
-+	if (!virtio_net_tnl_offsets_ok(skb, has_eth, outer_isv6, outer_th,
-+				       &outer_nh))
- 		return -EINVAL;
- 
- 	/* In case of USO, the inner protocol is still unknown and
-@@ -664,15 +835,27 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
++/* A GSO packet in a UDP tunnel whose header is not followed: AMT, MPLS
++ * over UDP, what a BPF program builds with bpf_skb_adjust_room(), a
++ * header that is not in the tree.  Where its inner packet starts is the
++ * sender's word alone, so ask only that the word is not at odds with
++ * the frame: the length in the UDP header (RFC 768) is one a datagram
++ * in this frame can have, and the IP header at inner_nh_offset says no
++ * more than the frame holds (the Total Length of RFC 791 3.1, the
++ * Payload Length of RFC 8200 3, which is 0 with a jumbo payload), as
++ * ip_rcv_core() and ip6_rcv_core() ask of a packet they receive.  The
++ * caller checks that csum_start is at the transport header behind that
++ * IP header.
++ *
++ * The UDP length of a GSO packet wraps when the tunnel headers take the
++ * datagram past 64K, see __skb_udp_tunnel_segment(): there is nothing
++ * to hold it against then.  The segments get lengths of their own.
++ */
++static inline bool
++virtio_net_tnl_unknown_ok(struct sk_buff *skb, unsigned int outer_th,
++			  unsigned int inner_nh, __be16 inner_proto)
++{
++	const struct ipv6hdr *ip6h;
++	const struct udphdr *uh;
++	const struct iphdr *iph;
++	unsigned int left, len;
++
++	if (!pskb_may_pull(skb, inner_nh +
++			   virtio_l3min(inner_proto == htons(ETH_P_IPV6))))
++		return false;
++
++	uh = (const void *)(skb->data + outer_th);
++	len = ntohs(uh->len);
++	left = skb->len - outer_th;
++	if (left <= U16_MAX && (len < sizeof(*uh) || len > left))
++		return false;
++
++	left = skb->len - inner_nh;
++	if (inner_proto == htons(ETH_P_IP)) {
++		iph = (const void *)(skb->data + inner_nh);
++		len = ntohs(iph->tot_len);
++		return len >= iph->ihl * 4 && len <= left;
++	}
++
++	ip6h = (const void *)(skb->data + inner_nh);
++	len = ntohs(ip6h->payload_len);
++	return !len || len + sizeof(*ip6h) <= left;
++}
++
+ /* Fill in the outer UDP checksum of a tunnel packet that is not GSO.
+  * While the inner checksum is still CHECKSUM_PARTIAL this is local
+  * checksum offload, as udp_set_csum() does for udp_tunnel_xmit_skb(),
+@@ -915,11 +1167,28 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
  
  	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
  
--	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL.  A packet whose
--	 * inner metadata does not match cannot be segmented, and completing
--	 * the inner checksum alone would leave the outer one to the seed
--	 * the sender put there.
--	 */
-+	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
- 	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
- 							   inner_nh,
--							   inner_proto)))
--		return -EINVAL;
-+							   inner_proto))) {
-+		/* __virtio_net_hdr_to_skb set the transport header to
-+		 * csum_start: unset it, as virtio_net_hdr_to_skb_checked()
-+		 * does.
-+		 */
-+		skb_unset_transport_header(skb);
-+
-+		ret = __virtio_net_resolve_csum_partial_mismatch(skb);
-+		if (ret > 0 && hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
-+			int err = virtio_net_tnl_set_outer_csum(skb, outer_isv6,
-+								outer_nh,
-+								outer_th);
-+
-+			if (err < 0)
-+				return err;
-+		}
-+		return ret;
+-	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
+-	if (unlikely(!virtio_net_hdr_validate_disabled(skb) &&
+-		     !virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
+-							   inner_nh,
+-							   inner_proto))) {
++	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL.  A header that is
++	 * not followed gets a GSO packet through if the offsets agree with
++	 * the frame, as it did before the header was looked at: there is no
++	 * telling such a tunnel from a false claim.  A packet that is not
++	 * GSO has its checksum completed instead.
++	 */
++	if (likely(!virtio_net_hdr_validate_disabled(skb))) {
++		ret = virtio_net_tnl_inner_nh_check(skb, outer_th, inner_nh,
++						    inner_proto);
++		if (!ret && skb_is_gso(skb) &&
++		    virtio_net_tnl_unknown_ok(skb, outer_th, inner_nh,
++					      inner_proto))
++			ret = 1;
++		if (ret > 0 &&
++		    !virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
++							  inner_nh,
++							  inner_proto))
++			ret = 0;
++	} else {
++		ret = 1;
 +	}
- 
- 	skb_set_inner_protocol(skb, inner_proto);
- 	if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
-@@ -686,6 +869,32 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	skb->inner_mac_header = inner_nh + skb_headroom(skb);
- 	skb->transport_header = outer_th + skb_headroom(skb);
- 	skb->encapsulation = 1;
-+
-+	if (!skb_is_gso(skb)) {
-+		/* Too small to segment.  Senders do tag small packets with
-+		 * GSO headers, e.g. packetdrill sets gso_type and gso_size
-+		 * with --mss, whatever the packet size.  Nothing consumes
-+		 * the seed the sender left in the outer uh->check without
-+		 * GSO, so compute the outer checksum if one was asked for.
-+		 */
-+		skb_shinfo(skb)->gso_type &= ~(SKB_GSO_UDP_TUNNEL_CSUM |
-+					       SKB_GSO_UDP_TUNNEL);
-+		if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
-+			ret = virtio_net_tnl_set_outer_csum(skb, outer_isv6,
-+							    outer_nh,
-+							    outer_th);
-+			if (ret < 0)
-+				return ret;
-+			/* The inner checksum was completed in software:
-+			 * nothing is left to offload in the inner packet,
-+			 * as on the mismatch path above.
-+			 */
-+			if (ret)
-+				skb->encapsulation = 0;
-+			return ret;
-+		}
-+	}
-+
- 	return 0;
- }
- 
++	if (unlikely(ret <= 0)) {
+ 		/* __virtio_net_hdr_to_skb set the transport header to
+ 		 * csum_start: unset it, as virtio_net_hdr_to_skb_checked()
+ 		 * does.
 -- 
 2.54.0 (Apple Git-157)
 
