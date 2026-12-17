@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499654;
-	b=jZtm4JRg2W7eSs9bJcKV8I+xHHaIUihxVGs3FlQfm9Z4DqyeLAR2MPPQikbVl8bQnRhj
-	 V1MDNv6fvlInxeDiyIJnloPjGFykXPIpoFKHDKbfW59o03aIGtOyuu+1rweNj59Jybw/r
-	 Xko3vYLQ6m80+FyUBRYe78Nfd7XRYB/Vbb8I77JMQ/vaPs9AKPIb/2tAlnMVP8KRUHnkd
-	 1iPWJYB8vKbEP03kSj42rUx6mNvrbK45rzrT50xrQbx1/JEmaGMoAR/rqFrFvORJLQxzU
-	 bTYy89XgZjLDX+lp3l76jbbHYDuew0V4ubMRZ3IYktSQGIBs43dJTxV5vu0jlS5fsGw==
+	t=1797499758;
+	b=qobvmEH1ZhC7CIDRtK567/AjVos33Vsmh4/KHMneSRocjw2l6r+OALusE2TaPj9FpZBD
+	 hE3P9NV9elohjdKUrQodFEaAfucXKgcf1gZSSTZve3KBQShPXtJVj3MTQGfdd7zxe4dOb
+	 R1ONp5LlpxJPZjdIVYlAOBXWHWxoP6lgLh0+ZpMTHeyozeuxKvbPzTCjP/2ah9rBTpAk8
+	 5MNSiCY7H0s8fXLY8K8jsdxjfPz5w30v//KJdCiCtHbebg4jsUvC2n3pMX1upIO5Gct47
+	 Ggg6uXw8siI2l1NUHPVjroZUXHeuKajQ1kKVLSCNkXD0tqVUKteZ1j/b6E1cJxFWKlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499654;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pN8jMhl8InDi0N/0nZ1UdrRb2UDmqBM2kb6ZNPHqVKM=;
-	b=sY08ItIZVOcA3nrutwuvoKvc0paXwBibQHu5Z5M+arF9JhmL2rYjV7taOsKhFb9SiL8Z
-	 fs/rpiOvAfTt6TKgAVG5sPW6jJKF4L1p0DPj6EUtblZsIKO/7N3KJ/bJlZGH0epL8gXru
-	 a76qD650NrRTUl/aYWXuwwd/OjxESv49/dZbPnRpvTcNDaArGUYZk40sqmv/8tHolC+M+
-	 vRu5Yzvw1dCUne0gEiozlo0dq8D7SkXyBwWQ/GMX9cUX6NNFTU27EjuJ8NWJX4ngih33z
-	 RUPdRSbfUtwre+2Be71B+PvvdnWuvtrVE/2IqRfCkFd7+E7s8UTh6brXWQi3gAGubVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499758;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=T9KCcBi98mAR8mshnY/prGywpoLP56Ep/gdqaa+MFCs=;
+	b=cYj77/G9gTPfwkH8HmbkSsWr2gjoAYmoqYqKK3LlZHnIpVvM0ROtvZQbd2Wms68ON8Ml
+	 DH2qKYS4LXsdja+LpC01Ch/E99gIyNUBVHFnxhWdoyYyOcZffoBcoFBP8OOM0aOzqzqEP
+	 ckOm+VumTjt/bHvyNycJ0yodb0rOS8snBNWtjrlFotbNhnj/rUNRWacLNc6kSukg8SkDV
+	 PH8VsSMm2artSRQ439L6+5AfFGYpW9N4GvKu6XMrzy1RSnB8tlZ/fKK5Po/HRtWHagPeL
+	 FlfC+WlRszBwHxBBHAGkGT4Bz4OVtA2M3odneZ/0oPPWk7QuysGvmzNqi2O6dkmBRRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX6cD5ky;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD40606A329;
-	Thu, 17 Dec 2026 09:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD40606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E7E60A3801;
+	Thu, 17 Dec 2026 09:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797499645; bh=So+RlECq3eCYLchaFYnyg3uVi/Xbhkx+DecVu4CCHS4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Y5xInarIYtpBGestQo3bjVWjGQkrfMFeNwSrPPhqKKlLzz3MGIyFoatZAsOCDpW5e
-	 5OoHJUpjalvEQx/3caIHUyHpx6IlzaIma5IC5Y0M75XhidZJZT+71W/ioizbbZUbbK
-	 XOFqUjxLlTbJyGbPD8BHhgCSVrUBvCNMcuWFS2Dv1vBaQ8yM17Ar8AEoaRqKG+Y+wW
-	 ynhl1JFYl/IXIXZM7PkPMWvvczp/aSPcnUAogsgEGGiFKokHz0eLidImwDW9HuTFgT
-	 CxSuwkD6zwSQ27hfGAbH7xQv57ZZB75e+3eUhLoB3K/pX2S7A5yb3EVqaZCw8XoeqE
-	 K0rpHiLKpSX5Q==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id E6BB244C56ED;
-	Thu, 17 Dec 2026 10:27:23 +0100 (CET)
-Message-ID: <49ebff7e-3907-4866-b292-29b6f3618f3f@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:27:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX6cD5ky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAFF51F01574;
+	Thu, 17 Dec 2026 09:29:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499757;
+	bh=T9KCcBi98mAR8mshnY/prGywpoLP56Ep/gdqaa+MFCs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hX6cD5kyHM9886U3F1fXgneGkKY+SfV9KCbMwnkBZddz+t44PTF5WPf73YRh9+J3j
+	 5h5HQzG4Kc+gNQgAT2/zSCSjVWOQex7TLMRwlsMKz7U1V9WYH37PJXlrGuDdYXbR5s
+	 0crGpxYhK68f6cA+hhHGVUY89o9u1+xUz+m5oG3UxoXjC0QDxbdAYFUbyFSdAMxfhR
+	 VfCq6MpmaOnzsQrQI1RUllTVCX8CwVYKz5IiN2maf5f6iLZ7CFW9c8PLkC+yvH96Je
+	 6C+Zf3Xvsz+A4mI6zkWyS5CjxZYdc+KfH0S4C6Zl49PCSxSYk42AGjERVENDMnSqKz
+	 4W24NvK6/CrPQ==
+Subject: Re: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link
+ partner sees the link when probed
+From: netdev-bot+sashiko@kernel.org
+To: maxime.chevallier@bootlin.com
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, skhan@linuxfoundation.org, bobbyeshleman@meta.com,
+ sdf@fomichev.me, leitao@debian.org, matttbe@kernel.org,
+ thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Thu, 17 Dec 2026 09:29:16 +0000
+Message-ID: <179749975632.3147.10076586996979080371@kernel.org>
+In-Reply-To: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
+References: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,142 +66,71 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
-Content-Language: en-US
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-2-acassen@corp.free.fr>
- <179746571739.3147.17121266187633463565@kernel.org>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746571739.3147.17121266187633463565@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Does anything keep act->rx_queue valid after this one-time check?
-> 
-> The check runs without rtnl or priv->state_lock, because mlx5e sets
-> unlocked_driver_cb. tc_act_parse_rx_queue() then stores a fixed direct
-> TIR number. mlx5e_add_offloaded_nic_rule() installs that number as a
-> MLX5_FLOW_DESTINATION_TYPE_TIR destination, and nothing re-targets it
-> later.
-> 
-> A later shrink with ethtool -L <dev> combined M, where M <= rx_queue,
-> seems to succeed. mlx5e_ethtool_set_channels() refuses channel changes
-> when HTB or MQPRIO channel mode depend on the channel layout. It has no
-> equivalent check for TC rx_queue rules. ethtool_check_max_channel() in
-> the core only knows about rxnfc and rxfh users.
-> 
-> mlx5e_rx_res_channels_deactivate() points every direct RQT at drop_rqn.
-> mlx5e_rx_res_channels_activate() then only re-points the remaining
-> channels:
-> 
-> 	for (ix = 0; ix < nch; ix++)
-> 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
-> 
-> That leaves the rule's TIR on the drop RQ.
-> 
-> There is also a window between the check and the install.
-> mlx5e_num_channels_changed() raises real_num_rx_queues with
-> netif_set_real_num_rx_queues(netdev, count). If
-> mlx5e_update_tc_and_tx_queues() then fails, it rolls the value back to
-> old_num_rxqs. A concurrent flower add can pass this check during that
-> window with rx_queue between the old and new counts.
-> 
-> Other users of the same direct TIRs are protected. ethtool ntuple
-> validate_flow() checks priv->channels.params.num_channels, and the
-> ethtool core will not shrink channels below a referenced ring. aRFS
-> re-targets its rules with mlx5_modify_rule_destination().
-> 
-> Software skbedit with an out-of-range rx queue does not drop the
-> packet, so the offloaded behaviour also differs from the software path.
-> 
-> The commit message says:
-> 
->    "Removing the channel of a rule drops its traffic until the channel
->    returns. ethtool refuses such a change for its own rules, not for TC
->    rules."
-> 
-> Could mlx5e_ethtool_set_channels() refuse the shrink while a TC rx_queue
-> rule references a channel that would be removed, as it already does for
-> HTB and MQPRIO? Alternatively, could these rules be re-targeted the way
-> aRFS rules are?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] selftests: drv-net: controllable_lp() exits on carrier-down
+  before link-up
 
-Not in this series, as on v3. The commit message and the
-documentation describe the drop. ice behaves the same. Tracking the
-queues of TC rules would help every driver that offloads queue mapping.
-That is a separate change.
+--
 
-There is no software path to differ from. On receive, act_skbedit only
-takes queue_mapping with skip_sw.
+> diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
+> --- a/tools/testing/selftests/drivers/net/hw/pause.py
+> +++ b/tools/testing/selftests/drivers/net/hw/pause.py
+> @@ -108,8 +109,14 @@ def controllable_lp(cfg):
+>  
+>      wait_for_aneg(cfg, link_drop=True)
+>  
+> -    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+> -                                  host=cfg.remote).stdout) > before
+> +    link_changed = False
+> +    end = time.monotonic() + 5
+> +    while not link_changed and time.monotonic() < end:
+> +        time.sleep(0.1)
+> +        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
+> +        link_changed = after > before
+> +
+> +    cfg.lp_controllable = link_changed
+>      return cfg.lp_controllable
+>  
+>  def require_controllable_lp(cfg):
 
+[Severity: Medium]
+On the remote, carrier_changes is carrier_up_count plus
+carrier_down_count. That means the counter already moves by one as soon
+as the remote driver calls netif_carrier_off(). With this loop, after >
+before is true on that first increment, so controllable_lp() can return
+while the remote carrier is still down.
 
-> [Severity: Medium]
-> Can this index past the end of priv->rx_res->channels[]?
-> 
-> The range check in tc_act_can_offload_rx_queue() reads
-> netdev->real_num_rx_queues. This line reads priv->rx_res separately.
-> mlx5e_rx_res_get_tirn_direct() has no bounds check against
-> res->max_nch:
-> 
-> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
-> 
-> TC flower adds run without RTNL. The only guard against detach is the
-> unlocked netif_device_present() check in mlx5e_setup_tc_block_cb(), and
-> it runs before the add starts.
-> 
-> A devlink reload or suspend/resume can run at the same time. In that
-> case mlx5e_cleanup_nic_rx() does the following without changing
-> real_num_rx_queues:
-> 
-> 	mlx5e_rx_res_destroy(priv->rx_res);
-> 	priv->rx_res = NULL;
-> 
-> mlx5e_attach_netdev() then recomputes max_nch ("max number of channels
-> may have changed"). It creates the new rx_res with that size, which can
-> be smaller.
-> 
-> For example, the check could pass against an old real_num_rx_queues of
-> 64. Then a re-attach could set max_nch to 32 before this parse runs. In
-> that case res->channels[50] is read past the end of the array, and the
-> value goes into a firmware flow rule as a TIR number. If the parse runs
-> while the device is detached, priv->rx_res is NULL.
-> 
-> The commit message says:
-> 
->    "real_num_rx_queues never exceeds the number of direct TIRs."
-> 
-> That holds at any single instant. It does not hold across these two
-> separate reads if rx_res is re-created between them.
-> 
-> The window is narrow. The TC thread would have to be preempted across a
-> full detach and attach between can_offload() and parse_action(). The
-> hairpin path in en_tc.c also reads priv->rx_res without a lock, so the
-> race between unlocked adds and detach is not new. This patch adds an
-> indexed access that can go out of bounds, which the existing code did
-> not have.
-> 
-> Would it make sense to bound the index against the rx_res that is
-> actually being indexed, or to take one snapshot for both the check and
-> the lookup?
-No... rx_res cannot change while TC adds a rule:
+This looks like the exact setup the patch is aimed at.
+igb_watchdog_task() polls on a 2 second cadence and can spend up to
+another 2 seconds waiting for SR_1000T_REMOTE_RX_STATUS before it calls
+netif_carrier_on(). Polled phylib PHYs only restore the link on the
+next poll tick. wait_for_aneg() only checks the local carrier, so the
+DUT can be back up while the partner is still down.
 
-. Driver unload and devlink reload call unregister_netdev() before the
-   detach. It unbinds the TC block and waits for a running add.
-. An eswitch mode change is refused while an add runs. An add is refused
-   while the mode changes. (code in mlx5_esw_hold())
+The callers then go on to talk to the remote side.
+pause_advertising_test() calls get_peer_pause_lp_advertising() shortly
+afterwards. If the link partner fields are absent because the remote
+link is down, the EOPNOTSUPP path quietly skips the peer check.
+Otherwise the test can fail spuriously on stale or empty modes. The
+require_controllable_lp() users also issue remote ethtool commands in
+the same window.
 
+Would it make sense to also wait for the remote link to come back? For
+example, poll carrier_up_count instead, or poll
+/sys/class/net/<remote_ifname>/carrier until it reads 1 once the
+counter has moved. Or is there a reason to only look for the down
+transition here?
 
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216090829.584729-1-maxime.chevallier%40bootlin.com
