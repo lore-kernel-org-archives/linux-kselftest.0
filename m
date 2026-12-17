@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523054;
-	b=PMJPOxA7WuVG2lGUY2/wkgimAKf/BYWvHy8f+B78skc61H3khjpNJHLmxUd4RjV5r0DX
-	 UpQdOoqZKUUJLPC4qdfdDwjfnWgnyidoPtkAOE0GBl/LFjlKoc7LCJVy9nVdKVa2N8Esc
-	 OsAM23WTLVuxjSFpNUNYcqCiaPgHgQxNk9G+BAhJG9JW+bZX/1seBA7RJB22ja78laUgd
-	 E/fLOXlrWmHVe+tHN+Vm9S0gjHgel4UUjfqt8U0LlnmVAH4aRYCcWJsyImg1uZu9w2cQe
-	 gu1kfTDNmne971THofoFPZj8FG3zFvWSRVrsDYB30gaJ8SZVPz1OP2B3PmKzxP2ExSw==
+	t=1797523056;
+	b=HQ974B/3Df9Dtkv+aTSUDuBbDUuWTCyPoFOW9g1zkgOVqQPdINvcBQ9J6Qf+1eG7iOPY
+	 m3mKqmwjAB/uQYl48oIPw49P8bQnago6d6TPZbI7sZ66ndMrpjvTmeyolNWNc4sP9h1sT
+	 hXhGmDXO6feks++UkqKRg7/fxUOFDIKbH8DSfckeeh/Ia9TsSA6jqpcCl4+4gVMNkG4uY
+	 CpIFFxWrddiJyF6tHn0O6dhkTfDns69ATaWePRHLrevo1x6uucxTg57O0obz4dROsUcUt
+	 wWR0WyNVKoDrzc/oEJ/aDikxp7vEyW1jA3oePQOcKudH+p6Mzj3WAfK7UyHhY6XJ33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523056;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=jsJZa525mBlVYBkW6aIrDhUuxotj4KIz2tM9L/bDa7Y=;
-	b=quDP7SREdQqlE014Ehzi8ngyNdQQFyRZE/KPYLoBcLX9VGO9qsUWYn2X5ircfzZ/bxjB
-	 ZR+N9YwCI6Shu7uGewOdr/ryP3xcirGvoZ4pCteWOUqKAzclIBwbwFTyQ/qL9PnfwUqd0
-	 DylDfWNqA24VrKZucsLh2qJTuc6zT6xHd/v+br3q0aNaaJT/XXAN53GxD1PmWqM3aC07I
-	 IIuZNrY3dzywtY8XVTwm+D9TXPwfvH6iLdI+flevatFypDX4gZieEGCXuKdI5wwMJPxgi
-	 qKCMZLhdpOjYh/0wgw3KVkqlIxf9MZvMGP03w4kiiLYSufOZtnPlOypJuyD9eD01zdw==
+	bh=bWYNUXplU4Ljl4kVoRZa6jRSgkucBtm+6F7s6qoGXWM=;
+	b=3UneqpiSReL7E9Tg9sBhU0tsuCthzboa/l188A1ziDzhYzKKlUtzNrdGUE130/B0/gEG
+	 QbjRUYSAifxiV/E6MweMYvjeF2qm9B28LZ85VtM8Cnjp92YC6ULFLACKcgWD3OIBZqLLo
+	 rahJ0/HI6hvPUYVEy9chgGsEhGoLZN7HtOww0frTdH4ZuT9q34fn0CiBXEoAJEP0ZxKZm
+	 JfV3jK6dp0yFXjNN0fjPyQH6NVYkkz2N3VBf9qa8vvRsKS00ZcV6bVqOhkS8q5J66VTvj
+	 rxtUy4LG2M+HaxYP3Jtgh+Pqe1ENvRMIY+0kDikIRD76FHSEEsKMkXsD78T4YhJFEyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OYBzRx9a;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vrJr9+6z;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70939606A338
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 15:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70939606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E6C606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 15:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E6C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OYBzRx9a
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vrJr9+6z
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 00FE6C072A7;
-	Thu, 17 Dec 2026 15:57:50 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0AAD51A1B02;
+	Thu, 17 Dec 2026 15:57:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61F3960439;
-	Thu, 17 Dec 2026 15:57:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CCDD1103C1D3C;
-	Thu, 17 Dec 2026 16:57:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D537E60439;
+	Thu, 17 Dec 2026 15:57:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6A3D4103C19DD;
+	Thu, 17 Dec 2026 16:57:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797523051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797523053; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=jsJZa525mBlVYBkW6aIrDhUuxotj4KIz2tM9L/bDa7Y=;
-	b=OYBzRx9a9GGjH5DRz2o04tZhfHLcuWFt8uAU+yLmDB/kNt37i3TfdCMX2m/6N9l7x8ZtTE
-	P9qRpgq6jkG7GRrW+WY5zCDrs88AwBCZLstJPACxmn4B4b8Gh+ZEnm+KxVE+Atz3C/Q0dW
-	nWOzpEVT6goQQtM9NUOm+mXc/TDO2jNUNXHMneE1zU4TGvdu8WvjBtVpMa+COpR0CBcY1j
-	Y9kcEFZoRuJUex3c2oXkMrPBzx+Mq4L157+0P09g29bW28rNbSClnNvT53yfOsQoB3fLe+
-	hcOunYSeLsdaNCqcPxRH/RY+hsDqlz4d/Y1Alsk83jTRi+J5s+xN4QME1dJ31Q==
+	bh=bWYNUXplU4Ljl4kVoRZa6jRSgkucBtm+6F7s6qoGXWM=;
+	b=vrJr9+6zxSIK7fgAV1m6zGjs0M1ggdftJdEqkPK5ZZbVO9m2hvOHWbqa71PbSaaEL7AsZP
+	4TzdBMV6tjgwAma62LR3dMkhogQPn6OsazWotJE3PF9ofwPy7HgunS/vdtgT/Mp7h4Ecbb
+	Pth/1wkDx6tcGDiq5zx2Mi1n/0y80mTI3PFTGQxJ+2wZtIgFbkf7kNkD1ZCyxSFMTL7dRF
+	9qPSDP2+dEq30Pyypxit36hEwb0pSCoBeQNjffAlg56rF3jFvSvj/smGONchjpqpUM00Zk
+	VKkLoqT8016yLGJlaWPk5HMpI6C8SeIOlM03DEWl6mMKH2+zGJ50bH9NLucXMg==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Thu, 17 Dec 2026 16:57:06 +0100
-Subject: [PATCH bpf-next v2 2/3] selftests/bpf: make sure that the tested
- perf program had the opportunity to run once
+Date: Thu, 17 Dec 2026 16:57:07 +0100
+Subject: [PATCH bpf-next v2 3/3] selftests/bpf: drop duplicate close in
+ perf_event_helpers test
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-perf_event_helpers_testing_improvements-v2-2-01a32e058bfa@bootlin.com>
+Message-Id: <20261217-perf_event_helpers_testing_improvements-v2-3-01a32e058bfa@bootlin.com>
 References: <20261217-perf_event_helpers_testing_improvements-v2-0-01a32e058bfa@bootlin.com>
 In-Reply-To: <20261217-perf_event_helpers_testing_improvements-v2-0-01a32e058bfa@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -85,78 +85,40 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The small perf_event program introduced in perf_event_helpers test to
-exercize bpf_perf_prog_read_value is expected to run during a small
-usleep(100) window, which is fine in the nominal case. But if the kernel
-chooses to decrease the sampling rate (eg under high VM load), this can
-lead to the corresponding perf event not triggering between attach time
-and asserts, and so the corresponding program not running. Such issue
-has already been observed in other perf-related selftests: see commit
-ae24fc8a16b0 ("selftests/bpf: Improve reliability of
-test_perf_branches_no_hw()")
+The file descriptor passed to bpf_program__attach_perf_event is
+automatically closed by bpf_link__destroy, so there's no need to
+explicitly close it afterward.
 
-Apply the same fix as done in perf_branches test for perf_event_helpers
-test: use a loop that breaks either after a large timeout, or after we
-are sure that the attached program ran at least once. While at it, do
-not set the sampling frequency at the highest rate anymore; just set a
-lower value.
+Drop the duplicate close. While at it, move the bpf_link__destroy before
+the corresponding asserts, to make sure to have performed all the needed
+cleanup before testing that the program has been executed correctly.
 
 Fixes: b6ccf2c4f361 ("selftests/bpf: Add tests for other bpf_perf_ helpers")
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c | 7 ++++---
- tools/testing/selftests/bpf/progs/test_perf_event_helpers.c | 4 +++-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-index deada285c72b..d1c45c13aef6 100644
+index d1c45c13aef6..9d8d0a5e2d1a 100644
 --- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
 +++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-@@ -75,10 +75,10 @@ static void test_prog_read_value(struct test_perf_event_helpers *skel)
- 		.config = PERF_COUNT_SW_CPU_CLOCK,
- 		.sample_type = PERF_SAMPLE_IP,
- 		.freq = 1,
--		.sample_freq = read_perf_max_sample_freq(),
-+		.sample_freq = 1000
- 	};
- 	struct bpf_link *link;
--	int pfd;
-+	int pfd, i;
+@@ -94,13 +94,12 @@ static void test_prog_read_value(struct test_perf_event_helpers *skel)
+ 	for (i = 0; i < 10000 && !*(volatile int *)&skel->bss->run_cnt; ++i)
+ 		usleep(100);
  
- 	pfd = syscall(__NR_perf_event_open, &attr, -1 /* pid */,
- 		      0 /* cpu */, -1 /* group id */, 0 /* flags */);
-@@ -91,7 +91,8 @@ static void test_prog_read_value(struct test_perf_event_helpers *skel)
- 		return;
- 	}
- 
--	usleep(100);
-+	for (i = 0; i < 10000 && !*(volatile int *)&skel->bss->run_cnt; ++i)
-+		usleep(100);
- 
++	bpf_link__destroy(link);
++
  	ASSERT_OK(skel->data->read_prog_value_ret, "bpf_perf_prog_read_value");
  	ASSERT_GT(skel->bss->read_prog_value_counter, 0, "read_prog_value_counter");
-diff --git a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-index 2fc926327a87..aab244313b1f 100644
---- a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-+++ b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-@@ -48,7 +48,8 @@ int BPF_PROG(read_array_1_legacy)
- 	return bpf_perf_event_read(&array_3, 0);
+ 	ASSERT_GT(skel->bss->read_prog_value_enabled, 0, "read_prog_value_enabled");
+ 	ASSERT_GT(skel->bss->read_prog_value_running, 0, "read_prog_value_running");
+-
+-	bpf_link__destroy(link);
+-	close(pfd);
  }
  
--long read_prog_value_ret = 1;
-+int run_cnt = 0;
-+int read_prog_value_ret = 1;
- long read_prog_value_counter = 0;
- long read_prog_value_enabled = 0;
- long read_prog_value_running = 0;
-@@ -65,6 +66,7 @@ int read_prog_value(struct bpf_perf_event_data *ctx)
- 		read_prog_value_enabled = value.enabled;
- 		read_prog_value_running = value.running;
- 	}
-+	run_cnt = 1;
- 	return 0;
- }
- 
+ void test_perf_event_helpers(void)
 
 -- 
 2.56.1
