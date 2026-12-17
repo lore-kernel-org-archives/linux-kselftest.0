@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476865;
-	b=PC8zVc2RcIat5y6tZMIezgPjeDz2DfmNWV7NjfKVEHrc6vey/WGnqOfqrFKHSe0dYz4b
-	 ZLhBzCkG74oeVgBOH0gpySrrp6VRgJXLjebOWRdvem1A0CHfp3cVHhftAilktuW7h4Q3C
-	 G1erDqjnon1nVtmUSXB+JdBgfhfTJM9yrCZHlzn0s1S4ZRulLJ3vMfwbet4l92EPqfJ9D
-	 c9ftRbdcJesYWzvliZu4zTnXy/GFjCYoZqj7XFIMxKeq2CYR0HmjyTae7QwDdlh4tRYXi
-	 NDhCL3tae0FXl4ZoKu/dn/sJO19cmkXJJUupkmNvn50Y5z8Vg5mSrxluHVYi+wR/W3Q==
+	t=1797477122;
+	b=eVxfmu1ZgfWPKksN8yt4/CQI2qrou3TdSY1hdlj4HJMI5XCAHMy5c5y+x2/i2Rts1Uq8
+	 0POZ2I9FrT0k6gxnW1tA/P3LQzs/d5VqrvPBHZozs7nwSNlkTYGs5UaNPZwvBeJZXruxe
+	 tEjp3prtEoC1q83GzklY4+CJdWsH4x2kvcixi3iGSIxKMZt55z7YkVvT6OoM2rKtYjGni
+	 WLc8RJy4kxW1assYpyKcoN8GbzhixxODSqRYh9FC1nu1TWSwJ4YtKQKkZvtta6wgvqrR8
+	 MCMfQd4+VrAqgAmJT4fIOGOXNjZ+Uxn9a7T2vHLZJFtHOE/AOOzK0e0S1aHZ0QlYvyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476865;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477122;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Io/UZq6SJb1BXYO6dDniI29iyImbReo2p9I3gTQ0FbI=;
-	b=D11bCIdWwPagwiInL80XL75CvhtjAiPgixch0TIky73BmHT6bglk7WMUi0kgey6Y+Hny
-	 imOPr3aZ4n67hibxN/ynHxqhTtEHCk724RIw6ET1VAgvtpEsPv/VXch5SoWRbSgSZYFzU
-	 yO2nzT9Q1kYznP/ZjRgCaqz8cNhDKVSYvKdgJ4vklEwfgTSqGFLy5dVTWmkA0r14GgT6X
-	 rZaqoXvv0/3R2iQyXN1ioF9Up386riKP7N9Kv689X4NbkF3KUYzv4F7dho2Zjs5JPeCia
-	 MJuqCo9VC3HpdjSXDi+k8wAvMKjhvxk6OOB3pHQ12ITXRqqTNKnIAd0d5bVtzu/VkVQ==
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	b=m7EMrKYyWxy1nkPyiO7rWEJbquUJwOpT0eA38kzSW76CmWSUZQJ3bLswlh+zSDtx3cDl
+	 mvFGS/F15ha3m9ko5hj9N4xVwGq/8khPOneYqRND0QdVuXIF/c8SE+xCwLXSn4t51tHN7
+	 tloj6XUUm13g6ClK/3Rp2dLUrFtpjx08K57zUBvd8cpeYJiYxqYoo2v4Mcuvxlp2cyEeT
+	 +MebKsfm2F/BlZD8/BOkoan58woMZife8SOHAaAgNtcBkUo1O4hKVJI3eyrKEvFdO/msF
+	 L/sl25MjAehWzA6dkELliOUVQoWbFs9N9uDVQrI5V9AY7Hig0QHW5qmCVno3eT6E+Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxupWzYp;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AF8A606A31D;
-	Thu, 17 Dec 2026 03:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78288606A31D;
+	Thu, 17 Dec 2026 03:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxupWzYp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=AxupWzYpGTnyRvCvBHofv4I+7HIXc+fFkiCA369WRiR5KWo3gKCNA9y4djwgYmFIYbXvf2hhkiWEi
-	 3lxZIiVXT8sf5wbUfLeYlVVswaWa2vnfuVqW6aarLdrH7xqbtmqmJ5uSOvR+LitWm3eUvPuY/Ixqur
-	 1AjOxcX3JC2T/rxc=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b2351fbade-b71b5;
-	Thu, 17 Dec 2026 11:07:39 +0800 (CST)
-X-RM-TRANSID:2ee46b2351fbade-b71b5
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.44] (unknown[223.108.79.101])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b2351f9512-a2fda;
-	Thu, 17 Dec 2026 11:07:39 +0800 (CST)
-X-RM-TRANSID:2ee56b2351f9512-a2fda
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- willemb@google.com, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, skhan@linuxfoundation.org, tony.ambardar@gmail.com,
- bjorn@kernel.org, tsbogend@alpha.franken.de, matttbe@kernel.org,
- paul@crapouillou.net, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, linux-mips@vger.kernel.org, yana06070@163.com
-Subject: Re: [PATCH net-next] selftests: net: Add missing system defines for
- mips to bpf.mk
-In-Reply-To: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
-References: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
-Date: Thu, 17 Dec 2026 11:07:37 +0800
-Message-ID: <20261217030737.3d51c87e48eeb809.reply@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI3aHNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CA71F00936;
+	Thu, 17 Dec 2026 03:12:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797477122;
+	bh=dBKwznMbzu3B57lI8ry7aBhF8Q9kJddUyo1HUc3lapk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IoI3aHNiwcf7wpWZ69oxlEivw02l9XoVvZcI6VAtJZVYyExJWL4B6kLUHMpKLnlUf
+	 PoKV9NtaLuSgocMzr9y/AV4gIPNx0qLAyADecM4gDeZ5933RkyzUQgyfx64O2Of6Hs
+	 K7MFDZC8j10n4pP3UkKdL7EuFpeL+XFBjZfUd378soFJZ4IQx7dyBrSZWApU9o+sTy
+	 NJDIinRTqCSp57MgXSOj5yFnHvp5Lw4MOn0g3ewma4m/hSxlLM+HegqW58FGx/ZN2c
+	 9jRwz4n84wl0/kRMJisBGK0cYYHFmb4SCikXGiqJ7b+ez9axL5JWuWWf976N2y4l+J
+	 TNhT9Z1lv6xsA==
+Subject: Re: [PATCH net 1/9] sctp: send a FORWARD TSN for the unsent rest of
+ an abandoned message
+From: netdev-bot+sashiko@kernel.org
+To: austin.linux@gmail.com
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:12:00 +0000
+Message-ID: <179747712078.3147.15012062240315640166@kernel.org>
+In-Reply-To: <20261213211121.1036527-2-austin.linux@gmail.com>
+References: <20261213211121.1036527-2-austin.linux@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,22 +66,217 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Maxime,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
-> fails, as get_sys_includes is missing some MIPS definitions and fails
-> with:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Reproduced the asm/byteorder.h error building nk_forward.bpf.o
-with Clang 12.0.1 on x86_64. Your patch fixed it for mips and
-mipsel (o32) as well as mips64 and mips64el (n64).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Also checked riscv64. The object was byte-for-byte identical before
-and after the patch. Build tests only.
+- [High] The fix only covers one of the four places that abandon a sent
+  fragment, so the hang it claims to fix can still happen.
+- [Medium] sctp: assigning TSNs to all unsent fragments jumps next_tsn
+  past TSN map
 
-Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+--
 
-Thanks,
-Xia Yan
+sctp: send a FORWARD TSN for the unsent rest of an abandoned message
 
+When a SACK abandons the sent fragments of a partly sent message,
+sctp_check_transmitted() now also assigns TSNs to the unsent fragments
+and puts them on the abandoned list, so the FORWARD TSN that follows
+skips the whole message. The FORWARD TSN and I-FORWARD-TSN generators
+are limited to the peer's TSN map size. SCTP_SEND_FAILED now reports
+sent or unsent from sent_count instead of has_tsn.
 
+> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+> index 3dafa6e6cab3b..8523b6663e0af 100644
+> --- a/net/sctp/outqueue.c
+> +++ b/net/sctp/outqueue.c
+
+[ ... ]
+
+> @@ -1466,6 +1499,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+>  		if (sctp_chunk_abandoned(tchunk)) {
+>  			/* Move the chunk to abandoned list. */
+>  			sctp_insert_list(&q->abandoned, lchunk);
+> +			sctp_outq_abandon_unsent(q, tchunk->msg);
+
+[Severity: High]
+Is sctp_check_transmitted() the only place that needs this call? The
+commit message says:
+
+  The other places that abandon sent chunks only see ones above the
+  cumulative TSN, so a FORWARD TSN is sent for those already.
+
+Three other sites move sent fragments onto q->abandoned without calling
+sctp_outq_abandon_unsent():
+
+  sctp_prsctp_prune_sent()
+  sctp_retransmit_mark()
+  __sctp_outq_flush_rtx()
+
+Those fragments are usually still in flight when they are abandoned, so
+the next SACK can cum-ack them. generate_ftsn() is only called from
+sctp_outq_sack() and from the T3 case in sctp_retransmit():
+
+    if (reason == SCTP_RTXR_T3_RTX)
+        q->asoc->stream.si->generate_ftsn(q, q->asoc->ctsn_ack_point);
+
+Take SCTP_PR_SCTP_PRIO with a full send buffer as an example:
+
+sctp_sendmsg_to_asoc()
+  sctp_prsctp_prune()
+    sctp_prsctp_prune_sent()    <- sent fragments moved to q->abandoned
+    sctp_prsctp_prune_unsent()  <- unsent rest freed without TSNs
+
+Then the next SACK does this:
+
+sctp_outq_sack()
+  sctp_check_transmitted()  <- never sees chunks already on q->abandoned
+  sctp_generate_fwdtsn()
+      if (TSN_lte(tsn, ctsn)) {
+          list_del_init(lchunk);
+          sctp_chunk_free(chunk);
+      }
+
+adv_peer_ack_point stays equal to ctsn, so no FORWARD TSN is built. The
+peer is left holding the first fragments of the message.
+
+The PMTUD, T1 and FAST_RTX reasons in sctp_retransmit_mark() look the
+same. They skip generate_ftsn(), and the flush that follows frees the
+unsent rest in sctp_outq_flush_data():
+
+    if (sctp_chunk_abandoned(chunk)) {
+        sctp_sched_dequeue_done(ctx->q, chunk);
+        sctp_chunk_fail(chunk, 0);
+        sctp_chunk_free(chunk);
+        continue;
+    }
+
+__sctp_outq_flush_rtx() has the same problem. It can move expired
+chunks from q->retransmit to q->abandoned before any SACK arrives.
+
+Once another path has freed the tail, sctp_outq_abandon_unsent() returns
+early here, so it can't recover the message later:
+
+    if (chunk->has_tsn || list_empty(&chunk->list))
+        return;
+
+The T3 path has a weaker form of the problem. Suppose a spurious T3
+sends its single FORWARD TSN, that packet is lost, and the fragments were
+in fact received. The next SACK then cum-acks and frees them, and nothing
+sends the FORWARD TSN again. If the unsent rest had TSNs above ctsn,
+every later SACK would generate it again.
+
+Can the stream stall this patch fixes still happen through these paths?
+The later patches in the series seem to add only sctp_chunk_stop_rtt()
+at these sites, plus receiver-side changes. Neither helps when no
+FORWARD TSN is sent.
+
+Would it make sense to call sctp_outq_abandon_unsent() from every site
+that abandons sent chunks? Could the commit message also be corrected,
+so stable backporters know which cases are covered?
+
+>  
+>  			/* If this chunk has not been acked, stop
+>  			 * considering it as 'outstanding'.
+
+[ ... ]
+
+> @@ -342,6 +342,39 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
+>  		list_add_tail(new, head);
+>  }
+>  
+> +/* RFC 3758 A3: abandon the unsent rest of a message along with what was
+> + * sent, giving it TSNs so that a FORWARD TSN can skip the whole message.
+> + */
+> +static void sctp_outq_abandon_unsent(struct sctp_outq *q,
+> +				     struct sctp_datamsg *msg)
+> +{
+> +	struct sctp_stream *stream = &q->asoc->stream;
+> +	struct sctp_chunk *chunk;
+> +
+> +	/* Fragments are sent in order: nothing to do if the last one has a
+> +	 * TSN, or was already freed unsent by another path.
+> +	 */
+> +	chunk = list_last_entry(&msg->chunks, struct sctp_chunk, frag_list);
+> +	if (chunk->has_tsn || list_empty(&chunk->list))
+> +		return;
+> +
+> +	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
+> +		stream->out_curr = NULL;
+> +
+> +	q->sched->unsched_all(stream);
+> +	list_for_each_entry(chunk, &msg->chunks, frag_list) {
+> +		if (chunk->has_tsn || list_empty(&chunk->list))
+> +			continue;
+> +
+> +		sctp_sched_dequeue_common(q, chunk);
+> +		sctp_chunk_fail(chunk, 0);
+> +		sctp_chunk_assign_tsn(chunk);
+> +		/* Newest TSN, so it goes last. */
+> +		list_add_tail(&chunk->transmitted_list, &q->abandoned);
+> +	}
+> +	q->sched->sched_all(stream);
+> +}
+> +
+>  static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+>  				  struct sctp_sndrcvinfo *sinfo,
+>  				  struct list_head *queue, int msg_len)
+
+[Severity: Medium]
+Does giving every unsent fragment its own TSN here move next_tsn
+further than the FORWARD TSN is allowed to follow?
+
+For a message with K unsent fragments, this loop advances
+asoc->next_tsn by K in one step. The new limit in
+sctp_generate_fwdtsn() and sctp_generate_iftsn() only lets each
+FORWARD TSN or I-FORWARD-TSN reach ctsn + SCTP_TSN_MAP_SIZE - 1.
+
+Right after sctp_outq_sack() returns, sctp_outq_flush() queues the
+capped FORWARD TSN. sctp_outq_flush_data() then dequeues the next
+message on the queue. That message gets TSN ctsn + K + 1 from the
+advanced next_tsn and goes out immediately. On a Linux peer,
+sctp_eat_data() checks it with sctp_tsnmap_check():
+
+    if (!TSN_lt(tsn, map->base_tsn + SCTP_TSN_MAP_SIZE))
+        return -1;
+
+Once the FORWARD TSN has been processed, base_tsn is ctsn + 4096. Any
+DATA or I-DATA chunk at ctsn + 8192 or above is then silently dropped.
+If that FORWARD TSN is lost, reordered behind the DATA, or sent on
+another path, the threshold falls to ctsn + 4097. The unsent_tail_long
+cases in this series already use an unsent rest longer than the TSN
+map, so K this large is not hypothetical.
+
+The peer never gap-acks a chunk it dropped this way, so the sender
+has to wait for T3-rtx, and cwnd collapses on a link with no loss.
+If the following message has a short PR-SCTP lifetime, or uses
+SCTP_PR_SCTP_RTX with no retransmissions allowed, it is abandoned
+instead of resent. That message is then lost too, which is the kind
+of stall this patch is trying to fix.
+
+While this drains, each SACK only lets the FORWARD TSN advance by
+another 4096. All K skbs therefore stay on q->abandoned for several
+round trips. sctp_sack_update_unack_data() also derives a __u16 from
+next_tsn - ctsn_ack_point, which a large K can wrap.
+
+SCTP_TSN_MAP_SIZE is also only the Linux receiver's map size. The
+sender cannot know it for an arbitrary peer, so a peer with a smaller
+map could still drop the FORWARD TSN or the data that follows.
+
+The SSN or MID was already assigned to every fragment when the first
+one was sent. Would it be enough to give a TSN to only one of the
+unsent fragments and free the rest here with sctp_chunk_free()? The
+FORWARD TSN skip entry or the I-FORWARD-TSN MID would still cover the
+whole message, and next_tsn would advance by only one. This case
+would then no longer need the TSN map limit at all. Or is there a
+reason the peer has to see a TSN skipped for each unsent fragment?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211121.1036527-1-austin.linux%40gmail.com
