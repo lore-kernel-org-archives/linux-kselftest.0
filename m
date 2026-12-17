@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514122;
-	b=LDcw5eXMqsN+HICSs1vGFCzvtciU2ZhiFKwYwsmzSa134jTrEE2pJs/R7P988hhXGs3g
-	 WeNq52C1zXt2jR18tNQnm90PEpRm+cu55aWf900tB9VyF2Pj4Par8RgYMGoA9XSvlXeFg
-	 PsiYVI2cfMeWMR64eLWl7l9yb1keF/6IKkTCOhxrnXEHQeQf2868FBXmsfcVeqkGSmQhh
-	 U3S2E21yCeUTWT/hswR5B5W3xZgG+f9/ww9dxdp9M/saxLNGQGuZY36aVuLDN0tN0YJu7
-	 eK8fpnGGM1nVCrjV7UrnNWWMH5WbjFmvscciUjeaZc34F0a/vxMqpudgH5F3XUYqO0w==
+	t=1797514230;
+	b=yYoVbYpSr/RG6L3aWv40w+DVapq+3a7wGLYYQRzuJ3P0uvDr7dACnaxyhEfFxf5vDd68
+	 idlyaB3O3GtgCaH0oxmffx30jNbz7EouaK7fz11Qcr1vkw2nNwsCJIWgohrNHAOYcX/8I
+	 FqZdh5nIXazdtmrn3TGMgNqQf+YMnI/hMEw0B2whI5XkPKVfgA7kH2+cfnKh1FlG4Kf7q
+	 HRR1qBrLO4TssUsVhUyNXM0Y/tGPNDwHIJHS2bsdHaoTMDOIjmYA/l50aVEicGDH10YOj
+	 752h+/LY299SCHPppTxS9Zz8b35lOoDONce8eAFsN5/+mhEd+ctUJ9kXDqhTYT/o6AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514122;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VQyhAsLjuuIUFjYkzUSph1LNFBrrvp8SVNt+FXO2Ww4=;
-	b=XyBlIgv8cSVs8jFrFhDBvomE3er51AQKaav1+C1qogNfEm/7MLv5ia1MkAw2ZB9QnVQM
-	 GqtDK/emkK6AU6UAHX5km331+wEtDvY12bh7ubgcNTB2nffy8d3aaLqn3a44AwiaOMmNJ
-	 JzAfw/y0NTN7JO1H0LvEWOiegvJvidO8+I4A/hkzz0Jr9EX99wiJ9rCZfWV81vAhE3N5f
-	 Ii5mX2agCYIlrz/82WTShym/DxVzbC9NcImhQEd3VvNcoOuoBJD41fxCLbT1g4veIedRZ
-	 RdpyIPWddmPtIOfwnWQlSK47Y/xffG3i6g+s5ClDiNqQmZGV7EaDhpkmvJ1FkJEOw0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NfcnTq15G/I26WkApUINyJ6Art8DsrIg+2OocdoJaes=;
+	b=UB+Pyyw0L42Hx0mhtb7FUvwZxSC628NPbYw9TwVVly5M7WtQ8pmOrjO2XYZQAYGCIry9
+	 vEu4yGQQlx9vO7RnW7v9qUBl04Duw587grPgQuYHJT6OjsVUMXQHojMUVaGR/E0Ix2Bat
+	 TZF/EfLltRim7co2oCouLimD8pUtlVzgYMhlTWTH8+cILUpERVfz203dKIyvkOSVHZCNw
+	 4BDWZnAJPr1uRKpt2YYRRSHUuRABL1LIUy0YyC+QtJGRk7CtJZiZehTiPVXWLvZe1DheL
+	 8uBZyFGWwfRotvPkBo/Hu+DqJnZPqf1FlNtK/0ULhINCev6JngQBb3UV4zsdn514SpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5K9Gq6I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=brg4nuDK;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA45D606A31D;
-	Thu, 17 Dec 2026 13:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4837606A31D;
+	Thu, 17 Dec 2026 13:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4837606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5K9Gq6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBB91F00936;
-	Thu, 17 Dec 2026 13:28:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514122;
-	bh=VQyhAsLjuuIUFjYkzUSph1LNFBrrvp8SVNt+FXO2Ww4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P5K9Gq6IDxReBv9hFlxkeS9zB/An/vEb90NFx30HrDCYbAUKOorgKnC0f+FvuT2ZG
-	 qW8eb5mBY9vt0lSTggHtMjk2et3ImZWyOmCttTCm0UI/Q/3cvnHejIKOA7LrKvq7Uw
-	 HEe1uQrWcshlGbvvCAsDruYT/RTSbRicb3gp7xC0WeusE3cCdbiTazIMexcbKJU0+x
-	 /NuaUP0+ARQL31KQ9/hCcPGA1UngKkSOA38Cy7e8vAa0OSTnAaF0ZgJ8j26h70ymFw
-	 Yx35VX4baUhJa90yuFOYQfD3XXH+K1dCvuKxBwcVcdukZ8L/4N0p6f6xur67gkMCs8
-	 uN8bsP2yERb0g==
-Date: Thu, 17 Dec 2026 15:28:35 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	linux-kselftest@vger.kernel.org, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	kernel-team@meta.com
-Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
- the user size
-Message-ID: <ayPjg7YJobb-USVy@kernel.org>
-References: <cover.1796710977.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=brg4nuDK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797514229; x=1829050229;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=NfcnTq15G/I26WkApUINyJ6Art8DsrIg+2OocdoJaes=;
+  b=brg4nuDKimP1k1zpWtctrnNyTrMXcp6XiuoV1ol17VW9TFmOTq8eXdZz
+   aHu2yq3c+d+1AzqYMNSYl6j3TsHxp0Le8YDwRfIL4WVxaj8dI+82JGMDz
+   IOvVjx47z5XFMz2tqLOHD029ogGoY63tMHpcIUi7SvUW6hK8kPeP6d0Ty
+   80kHlhd7ZJ/eff/Fhr75+6s7gW2J3YWZpY6/+HbdeeQqBqUFb1pdQRoEH
+   WrkHrkLEeNnSKKwrPR41tPLyFPnIZ26iARoCqvJSG1EbMTVABNP5OwbDi
+   DKtA7fA/pfg91I6XZ/R8iPm8biAse9WlvwyWhZZACQe9zyWOuOeAb4MEm
+   w==;
+X-CSE-ConnectionGUID: FQuOc5nbQN+0GQREnOfomg==
+X-CSE-MsgGUID: nLLfvjIJS+29bIC9xdMX7g==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37111917"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 13:30:27 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:29808]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id dd62e3af-2d05-4a33-9268-8af19f4e4d97; Thu, 17 Dec 2026 13:30:27 +0000 (UTC)
+X-Farcaster-Flow-ID: dd62e3af-2d05-4a33-9268-8af19f4e4d97
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 13:30:26 +0000
+Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
+ (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
+ 13:30:24 +0000
+From: Fernand Sieber <sieberf@amazon.com>
+To: <mingo@redhat.com>, <peterz@infradead.org>, <juri.lelli@redhat.com>,
+	<vincent.guittot@linaro.org>, <shuah@kernel.org>
+CC: <dietmar.eggemann@arm.com>, <rostedt@goodmis.org>, <bsegall@google.com>,
+	<mgorman@suse.de>, <vschneid@redhat.com>, <kprateek.nayak@amd.com>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<nh-open-source@amazon.com>, <hborghor@amazon.de>, <fmubeen@amazon.de>,
+	<dwmw@amazon.co.uk>
+Subject: Re: [PATCH 0/2] sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
+Date: Thu, 17 Dec 2026 15:30:22 +0200
+Message-ID: <20261217133022.37910-1-sieberf@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261109194827.87349-1-sieberf@amazon.com>
+References: <20261109194827.87349-1-sieberf@amazon.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,40 +89,30 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 10:23:26PM -0800, Chris Down wrote:
-> luo_ioctl() and luo_session_ioctl() read the size field from the
-> argument before they check that the command is one of theirs. So
-> another driver's command whose number falls inside their ioctl table
-> fails with EFAULT instead of ENOTTY when its argument is NULL, eg.
-> TCGETS on /dev/liveupdate.
-> 
-> Patch 1 checks the command before calling get_user(), as fwctl already
-> does. Patch 2 extends the unknown_ioctl_number selftest with these
-> cases.
-> 
-> Chris Down (2):
->   liveupdate: Check the ioctl number before reading the user size
->   selftests/liveupdate: Test ENOTTY for foreign ioctls with a NULL
->     argument
+Hi Peter, Vincent,
 
-I queued these for the next cycle, after the merge window they'll appear in
-liveupdate-7.6
- 
->  kernel/liveupdate/luo_core.c                    |  7 ++++---
->  kernel/liveupdate/luo_session.c                 |  7 ++++---
->  tools/testing/selftests/liveupdate/liveupdate.c | 17 ++++++++++++++++-
->  3 files changed, 24 insertions(+), 7 deletions(-)
-> 
-> 
-> base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
-> -- 
-> 2.56.1
-> 
+Gentle ping on this series. Since 0b9ca2dcabc3 ("sched/fair: Always
+trigger resched at the end of a protected period"), core-scheduled SMT
+siblings can trade thousands of rescheduling IPIs per CPU per second
+while each keeps running the same task: a repicked entity keeps an
+expired protected period, and the core-wide pick's update_curr() on the
+sibling asks for a reschedule every time. Patch 1 renews the protection
+on a repick; patch 2 adds a selftest that reproduces it.
 
--- 
-Sincerely yours,
-Mike.
+Happy to rebase on tip/sched/core and resend, with Cc: stable, if that
+helps.
+
+Thanks,
+Fernand
+
+
+
+Amazon Development Centre (South Africa) (Proprietary) Limited
+29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
+Registration Number: 2004 / 034463 / 07
+
