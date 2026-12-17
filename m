@@ -1,60 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467404;
-	b=JlnaWUx6xC9ncAjgOa02CTlgPfMNZkkcyUShqfoPpjLPphTOZakspEqw7Zz/O3WUmYaJ
-	 TlCxuFeyyHPU4EPJZl5DcgKywp1mw1ZQYa3yohSt0wzYorTBalSuDjnMsV6EdJVOiZw6w
-	 JsKIVzOVlZz7z5tfVfNWxhCS5XO4xnKTL0yATlNwlXTCx1CJa1HIDg0cTIsTHYlQwVwow
-	 t4nQDTMAuID2WG3oHuYZGIf9yRJpMpfWVCUI/8/9u8G4trN8XHPFGFrU40sO2/wHJ2Po2
-	 m7nfYvpIuclyWbCR1P2WmquU7Hn9XIg7AOTgsDKZDv7TlwNnHEfAFE3s2315R5wPb4w==
+	t=1797467827;
+	b=BiaEWxuwEe4SyiHyrt/qeCk3V6A1Z9sXSdcF0J0zXa/bkW9yDqGdktNIgslnRBpa0DNG
+	 YV0v+Go2Eu7GI2eSXPIjVYOU3dvh9RAz0L4wtNpSxE3SebGAE5q+L0uVQfylfiAL84OOz
+	 Bb0uae1VbX1Bo/WDkiYKjX9wuvmFE2ijmCYBvnfpQ1h0fqpPJVup3m6BpgTyWKblngftN
+	 sWkyrMoVcDQ0RlzECdZz5WxxiyuKmOiXV+F+THQ8iMzZ+8+Sb2ks9NlDb+GFNEwKDY9Ef
+	 ljPvc8Fi/H4WJdCasu5y1TAA7EezHW16TeBu6NVeO0q0Bqea+GN5FKDY12mjx3p1n/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467404;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=L9VsmtyPEJ4vcOlfMQYFKhg0/j3NKv0aUrwa1oxAsMM=;
-	b=ZOFM4Jjm1GN8524ymQNQTp/XJ81rokFuMLLo6czN2Y0aHuM5niXJgs6vyOgldEKCfnJU
-	 xSRv01SA/h/xnDHImQ3lpNiWjXhQ9k+X95uNFlWM9qUPQ0gFqkR/pNYob2ZL0SXJKl335
-	 v147/3OI8m8uclAD18Wmjszg8ihC7Gwc18CX0aMmFy6hnLP4rhHjXZSDrtID1ra/oDv0+
-	 HKUCiivymUJ0szydhS0VwPuV39HtiKNhCp1q9kK2QmKL012cd/vtHWDbJwDEb6LQdIkZu
-	 LFv6S5z1pxnX/NeQexGd61P2w6ia32D1PEZnjWDa7Ku4bYLB9tDwE4tQkwxjA2f1+PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467827;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0oKhqGnaCu36V6iuEy1oOXDeXVsiSPvLtpKS9x+H+r8=;
+	b=gvObXzG2cv7HYorENfKaFtOXVur8u5e0gEYUC6z5quU+kM/8BQC3sjg7+Fi/wdamY896
+	 WnCVCpQyhmjBW9nh2tATyHcNi5WhQsHuVvs6xg1Ty8sSq7o61yraFGzzJ4HorB0SFWQ8N
+	 uDrdNIKkH7dhRtRClm1lSNdn8cEMsKgt56EE+VbydihIAqM7vx058MaLf8bKdcsXeKGp6
+	 V7X78E5g+uLOtLeZbRIHptOftwsZbuigsMZ332wUjJf712z+YRDIY/I0EJ79v+NSSFw+c
+	 K16FpESl8qZ9W/7+KT1zXdiv2LGC7kgi4jpQ3cTVfG5K1fODHdAYHSoC0RgVw5AcqPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lrw/AhJL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=haV44nc+;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF7E9606A33B;
-	Thu, 17 Dec 2026 00:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0016606A31D;
+	Thu, 17 Dec 2026 00:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0016606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lrw/AhJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200101F01566;
-	Thu, 17 Dec 2026 00:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467403;
-	bh=L9VsmtyPEJ4vcOlfMQYFKhg0/j3NKv0aUrwa1oxAsMM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Lrw/AhJLt7Hq6TagvJ3nvUbVuaGtYXWZ4+26ywV8fd5t3VlZEPBi65KDlbwTTAF1H
-	 swC2dYkpEBtRY81Zg9J4054sLEy8VW7seWc2PlOivu6QVs5bcx3cRH6Mb1T/HHEk6d
-	 LJDNbkhuQR1ftUvhRr60D+E7IBsHZq0twYmwP93k0uwGx0FhA+ipyNK9beTuFUt33J
-	 DhcWg0yUx9TmrfcobANTdof+MgqwP4FLJy4R4eZuTndxPxAFTjznt+bD773rXWHOgJ
-	 zSBzr9leZFsmCV4LV0vc8ytPZdlqf3BjqTTFH2T9IIawZQJqe5dTgClMEQ1uorfgmA
-	 DOCcLHjdq7tgg==
-Subject: Re: [PATCH net v7 RESEND 2/2] selftests: net: add a test for vxlan
- snooping moving a MAC
-From: netdev-bot+sashiko@kernel.org
-To: ilskdw@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kuniyu@google.com, mschiffer@universe-factory.net, nicolas.dichtel@6wind.com,
- willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 00:30:02 +0000
-Message-ID: <179746740266.3147.2475547361357345179@kernel.org>
-In-Reply-To: <20261213152746.1354-3-ilskdw@gmail.com>
-References: <20261213152746.1354-3-ilskdw@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=haV44nc+
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3D4B340E00C2;
+	Thu, 17 Dec 2026 00:37:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id lB3V5WPHIWOq; Thu, 17 Dec 2026 00:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797467820; bh=0oKhqGnaCu36V6iuEy1oOXDeXVsiSPvLtpKS9x+H+r8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=haV44nc+i3dpXOn2wSZNEv6wcQp0Ks1wRw9gQnzENaW+gv4JD8eqEDtG1WM1GC53M
+	 L+8NlJO6A9XkzGigl/+Zxcq8NR7E3qXI0yXYrKyMSDez9kVxstQGN8r5DO51OtW0P4
+	 CHCBq5/4lRjNbKlyl6Y5Ke5fGzzSoDDi3iv62Wa14xqzIeGb2NIZymMhfqV8vO9iUr
+	 NftMDhjU/qJQhziOZoXzclhSM+95UZFlEX3ggJPxPUBeWD4MSjkdHi3DkvjvnNnhoI
+	 nZyNjVhgHOK5ydmR6IqwVANKCih9f39PhGcX2X9KJin2V0HQxs29Hd2aATk7lm4MOC
+	 8/fWJQwIff7IYHjnGT2G+tJ4eLat6dYOQkJfgPMgds04gSLhjst6R0dfGYfFwv7rnp
+	 2k3nIW8AgJqnm3N4Q6C+j7lTEl43ld7H975MWwMrblnUMhVE6guiXbRpHhIU1fAdDR
+	 tYIZcBkJ2bUOXANhT8dUnHxSmi2XEEV3ErOtWGLdycJR6uidt3JL5BKvdh3mWZA2y9
+	 qpWz47+Rb09vU6KAgxiyEPHB+fbiqArj5z+RPzd2MGlV89KxmUdYcRiDX0lqNA0nhR
+	 x95iFb3SfvRyAtRb0fJZSvp2Kx4UQDtrq2Au2dfJoDvhWnWqMh4mjIScti6HHx/YAH
+	 K6yMHDEG2LVbVtZJzOfw6xA8=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2B44340E021D;
+	Thu, 17 Dec 2026 00:36:41 +0000 (UTC)
+Date: Wed, 16 Dec 2026 16:36:38 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: jim.cromie@gmail.com
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+Message-ID: <20261217003638.GBayMuloYqasoRSz19@fat_crate.local>
+References: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,89 +88,42 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 01:19:50PM -0700, Jim Cromie via B4 Relay wrote:
+> Enabling or disabling many tracepoints at once -- via events/enable,
+> set_event, or tracefs instance teardown -- currently sends separate
+> static_call and static_key text-poke IPIs for every tracepoint.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Stop spamming!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Dec 15   Jim Cromie via B4 Relay [PATCH RFC 0/5] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Dec 15   Jim Cromie via B4 Relay [PATCH RFC v2 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Dec 16   Jim Cromie via B4 Relay [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
 
-- [Medium] In tools/testing/selftests/net/test_vxlan_snoop_move.sh, line
-  217 sets `CPU=$(taskset -pc $$ | sed 's/.*: //; s/[-,].*//')`.
+From: Documentation/process/submitting-patches.rst
 
---
+Don't get discouraged - or impatient
+------------------------------------
 
-selftests: net: add a test for vxlan snooping moving a MAC
+After you have submitted your change, be patient and wait.  Reviewers are
+busy people and may not get to your patch right away.
 
-This adds a selftest for a learning VXLAN device that snoops a known MAC.
-It has three cases: an IPv4 move to a remote behind a router, with pings
-pinned to one CPU to hit the per-CPU route cache; an IPv6 move from a
-global to a link-local remote; and a dynamic entry that keeps its "via"
-device.
+Once upon a time, patches used to disappear into the void without comment,
+but the development process works more smoothly than that now.  You should
+receive comments within a week or so; if that does not happen, make sure
+that you have sent your patches to the right place.  Wait for a minimum of
+						     ^^^^^^^^^^^^^^^^^^^^^
 
-> diff --git a/tools/testing/selftests/net/test_vxlan_snoop_move.sh b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
-> new file mode 100755
-> index 0000000000000..e1f0ebb196a62
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/test_vxlan_snoop_move.sh
-> @@ -0,0 +1,222 @@
+one week before resubmitting or pinging reviewers - possibly longer during
+^^^^^^^^
 
-[ ... ]
-
-> +ping_pinned()
-> +{
-> +	local ns=$1; shift
-> +
-> +	taskset -c "$CPU" ip netns exec "$ns" ping -c 3 -W 1 -i 0.2 "$@" \
-> +		&> /dev/null
-> +}
-
-[ ... ]
-
-> +require_command taskset
-> +CPU=$(taskset -pc $$ | sed 's/.*: //; s/[-,].*//')
-
-[Severity: Medium]
-Can CPU end up empty or set to text that is not a CPU id here?
-
-This line parses the human-readable output of util-linux taskset,
-"pid N's current affinity list: 0-7". That message goes through gettext,
-and the script does not set LC_ALL=C. A translation without an ASCII ": "
-separator, a taskset that prints a different format, or a taskset that
-rejects -pc would all leave CPU empty or holding prose.
-
-require_command taskset only checks that the binary exists. Nothing checks
-the result of the sed pipeline.
-
-If CPU is not a valid CPU list, ping_pinned() fails inside
-taskset -c "$CPU" before ping starts, and the output goes to /dev/null.
-test_move_behind_router() then records it through:
-
-	ping_pinned "$ex" 192.168.0.10
-	check_err $? "ping before the move failed"
-
-and the same thing happens for "ping after the move failed". So the one
-case that exercises the stale route cache reports a hard FAIL that looks
-like a connectivity regression. It should be a skip.
-
-Other selftests set LC_ALL=C or LANG=C before parsing tool output, for
-example ftracetest, livepatch/functions.sh, wireguard/netns.sh,
-hsr_common.sh, mptcp_connect.sh and nft_fib.sh.
-
-Would it work to use LC_ALL=C taskset -pc $$, or to read
-Cpus_allowed_list from /proc/self/status? CPU could then be checked
-against ^[0-9]+$, with the case skipped if it does not match.
-
-> +
-> +trap cleanup EXIT
-> +tests_run
-> +
-> +exit "$EXIT_STATUS"
+busy times like merge windows.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213152746.1354-1-ilskdw%40gmail.com
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
