@@ -1,52 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500192;
-	b=e3lGXSGoQUTEs1VNG3xGCTLxwQRdmWwhg2aA/CWVtQtL46M8Bln1dZ2RqLgKxgbbX5Aw
-	 GRRoh5Pz1pocv+aXcnMtePM1f/PBXNQ3WHtL4ocftjwI194osK7eZS4iLaePjrW8Sh/XX
-	 I1MdN5PadvUo2zx/gn9c0a+ueya+b4T67c8A1dvt7g35phUGS8xveA4hlv1zG2fbljGSi
-	 5Z0lHKkirKd/uBqWQf8F49zfoIoAdd/5wYR9vwHkGT67V1ZFCh+gR+XQFA7Dn6ylzuNyt
-	 quucY0WkjEZG9MXCtWFZDyYKypVvF4qGinCjk6KYEMie9V5jsCpQL5SKiTWdY7JZl5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500192;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LtWLoqtZNtPhLj47hSqBacrJxXrKlcae3HJX9Isw3NY=;
-	b=rDyO0j4Ssuax7Y/NLQZd3a8doD+E8FDqYFpdgoYd7LWvnsMpu9yt4wLZI6tgneupYwsk
-	 mpYlcVDixM+e2JNpYKvERLrpXp7BKve8imoqfl8B7tz6smiSugemNZ7ChRAIbLieW6UFd
-	 OfxOqgw8cqbAtyy9t7DVnEJEh1iN2AeDkAAANQc0ue0xCv5+31m+wJQPcYaUcH2DO6EkG
-	 8CWz853juJFAs5Lz8UbwduZ0lJpZdDMyv0qMvmdCzdsrOijuGZKBbOX4YovOulzkywV5s
-	 HaJv9h7/ze54ZlWuQkchZVvLT4/2Z92moQpnlXl5XVD8LpsvqtgB6E3mP/iQKdXsICQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797500393;
+	b=2ggFQtIaoI5wVm6//F3S4nVoUZupVfDh/aSnxhJ6AB01Vgv9jBD9t3H6o5m+0uU+LFSC
+	 /kZcZY8VUARSQ9SQAsWzLKSvj7GHbadgGXvYWuytcHl1vBci34uoD5qCq7YpEsrS8/H7s
+	 2dWIs9Txiv/HER/cyo8zScAHX6nSlbctDKwFxBQbIl28nPgPQFyRxLfeGw8GJ2QuUyBj6
+	 CYo0q9DL7ylokQzFqTnqZyFOibGBCXd8Fg6f13a1k+K8ZvEe8DFSyNX0FIxg85LYqZxSl
+	 qkYO2EZArqVdAr0u4ujVkxN+V78CYDGBuMzyFDBCLmwDLpg/mfh5OhWLHdPxd/kpieQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UOTvpemzBzAspX3DdYzNE6r2X/UvHltJxcN96/RnTCw=;
+	b=UePb6XjzDefs3mVZQENe0Q7mN06+8b2R+yur/XfZfMB4og4etxZ7QcZf3MsN20Y77BEl
+	 tyyEdfrJiK+l/i86lbf+T9IZ/LY3u3DAEzH2I/3x/l4ujPvu5yl40SWJlNSFHyRv/A4I2
+	 GyQUdNqEVwOcK647kMgnpPx8KHrEw6JJz6YRusAhJEWg7j5nd3sdcDVO8//3qOJbxRYPc
+	 I7XXlrAI69NKtRaBeIpZKrZezXbAJvC95wUiQAeB7Qccdrlm60NbCXOj8M73JVXlq77uU
+	 GiZdDBOE52I9ir1QV0YhSlHkXpaYuRE3my7SLVdAbpSIrBuPhhTSRK2sjytLJjurbmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4SFKe6a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18B606A329;
-	Thu, 17 Dec 2026 09:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25349606A333
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25349606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797500190; bh=PwALUzoN2VFXa1YZA6ptYE6knrw0I/iIrJuws3pWwKA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cb5sQGLhK+6nHabTGR3JX5N0ZB9SSB0tQP1TGe9tYfAhR1wCTuDvLgwhLOINKM6qq
-	 vCFdAildIRCYX3+Rku+BeeUMelnIse7i7j+WjCFF9DF+2lrfyqnwYNazUzwH4QsjHE
-	 N/AQ9VR60oPov9bq37FiiMITejDF46EqallmBSnEIQeFARkb5EkkEJs2mJ1cS0Pyjj
-	 BX0zqc9iLku5lzuG+1kkYFTjGyxn8mReWFFuaw5G03Aump2f25jRHUekd39ylKEdyq
-	 yRVTyDzXqdGVaQ7hbDw3jTmIJ8oY7PHIw6zdnr0CTFqkMjGIHCzcqeEInGti5UDZTC
-	 QAUMTmRb7Vx8g==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 779B144C5A1B;
-	Thu, 17 Dec 2026 10:36:28 +0100 (CET)
-Message-ID: <080e0eba-c63d-4fc7-bc0f-ada0247205d3@corp.free.fr>
-Date: Thu, 17 Dec 2026 10:36:27 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4SFKe6a
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680a630db55so67732d50.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:39:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797500392; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N4FVAAN4aRpht7CCWBRtt+4DNHSB/IwcWp6K3SYYD13tQvyAKdmjIT0JV/1HxZgSWQ
+         vAPjuxe4YPJ7mka5w2Eit+kuPm/3jhTEFXRf/n5nZPtEQhN2b/odeZhPKZWrneoIguKm
+         Ugu3z1Bpn2zRhMMbVL4EyxGl8IM/6cgsZQo+vVoM1CijeofS9z1aXqyi271plr2Mjatn
+         Ud5+x0Eh3gc41bwMh7pVb+F23YDdj5ifYupWW4xbVqAWSJCnau9a/9XatVIKDDnJ++Mq
+         vEdmS2nznIIeXVY0al4Zd774Oc4+FLxvgMFG04zeEylp0hDemdwD5aGg15zac+pQx5ug
+         5OBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:from:mime-version:dkim-signature;
+        bh=UOTvpemzBzAspX3DdYzNE6r2X/UvHltJxcN96/RnTCw=;
+        fh=WSH/gyS9t7SMcMetUdmCkdJgCZ8p+40kBAq6KPCIouI=;
+        b=atHx80lFOJsSQS3Bx9x1wdwDZg3N5gL4H7U4EaMJGUk4mCvJ69Nd2+MDZEr8QguHtB
+         g2YiECJdZ+KGwelFqNljU7bH4IiTFoOYHazuhOWIq5Hl3yBEJdynSoTFpdwBN+MPn5w0
+         D0+IbQpuLL5KfFB5ijzofrDAbHe2lxqPlE7iHetfktkFSpRDN4/KsBrU1Y0SGTn8kI1w
+         qZBasU/6Q/dYTD8tA46hreOkUydp9wfAwB0d33VTwCTE60KXl5u1P3HBQiuSIXpVZb8C
+         50f5+rHya1AF2TliQfhELHpRS76EG5DzhFmRXYDhApfPHkf/zDB+XHMFY4fhEvRNrTjY
+         vo4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797500392; x=1798105192; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UOTvpemzBzAspX3DdYzNE6r2X/UvHltJxcN96/RnTCw=;
+        b=i4SFKe6ahghsRlU5Z9ZmRg6NhyaL6d8Z87kA7M8XwA+QnwAzLgyhEtM3ODcthZg3jq
+         29BEEa2y4GWeVdE3uqNjXj4SAisq1uRhT8Eg0edcsOY8zE15WLnxgOsp0B/59ipWYOEC
+         R0UObnNJEkR3Fwy6c5eJOX+uA4Hu0Ck10BjlKmRZj6ctonlbhhX0wbchvAIHQw2RstXx
+         0Y1sYJ/WQUtBpDCKLh0xvoeJbVqydmSctDVobQ0vShvBlz5gLUBWqUb9jqmAkpN2+hd/
+         QCNfomIs3Sdfvt8aZfnVo1ugnKyRQ92k0/BYgaumd1hKHl8T42OafAr44UcczZGs0cw2
+         TDKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500392; x=1798105192;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UOTvpemzBzAspX3DdYzNE6r2X/UvHltJxcN96/RnTCw=;
+        b=0NZSUoyrt+OSy7gJmWgOwwrF1/GdTkM4+hf1ABAX5qhFh5yZmPpGmrtAkZ/LPcfKDG
+         D1z9Ndh7x0jWyXASfXhRd+Xo4k+d2COHCcChGUEPTmTBPnGREB0jl550fk98JcAcnepz
+         XSopsb9hhWPskrRGBilYU6s8sn8cGz7cmqXeUE6T8n5Ve+cPAcpcC8ieIt56Z2yNpf2K
+         HspReOP8WJaVE9pkTBLFtmLVn6IpyuwEVA6hi+mEwFHswCHqJzJkSjnFsv97kI/kHwmF
+         dkBCPqYeEqZNbVGIyM8xTLm7WkTxxVVSwea+wx4RiZKfixS3A7IOoBFRiJ+Ab5FLXTAo
+         B6zA==
+X-Forwarded-Encrypted: i=1; AL+hErEqb3cQ0/18mjmlSiRQJ0y9xK8T4opgMPz5J2Xa9qRXh8fp/jCFSDqvb3HCGm2CUttMzPsAQMTrdxpyJQUQi/Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7OW/ZMb0yjiEbq8MX3jhLDnd1AjRkdrltExjHyTa3nodrwHBt
+	Al48sruFtKvJCXhzyZg1kwmMrhI2wO3+e+aBKDu+tO55WB8YlR41MGeKG9IMxYuQnZKe7d8XGHD
+	YEe5c+1+rKluehh22QKFl+9iloxf6wLU=
+X-Gm-Gg: AZFdTZdLx+Ca+BHkmpPbd+0kKNDAJ96ZPEwWrlRJFh3GuWz3l0OD09n+F9p61CamYpP
+	3IVtPHJAmPYP4esAnHC4tEAW1jR5WGtrf9n/b+4gb+qp+vLzJ8kbQLu68wPmPbXm+gslNl6Nuca
+	OUgR+zvFZg0PEKYcNgJU0vSoQtVMQK47dDKyuga39xFtPoUP3saRVQYc40e1iJTHL6DCb+7b+7b
+	ri5NkYHnUTpCA9wH2ncXI7MME/A55gt7K4lukaeoutm2cRU4tkAZMhwAfuql8NdOt7IoZ4aiRhH
+	2F+7JnmhhZn6EMAIsuNxv0ucL7s2v1jvRDtZeKYbR1UyZXWRFXyutBLibDkAYdjspQQjWbRgPuo
+	YRIl57Z3TdhjQtSVsUbt+XP6y63j0oeOZZXSAkOYWkYgeBBCvnwqfWrS+/i6sg2zJ/NXKHf3FNE
+	dtVA==
+X-Received: by 2002:a05:690e:190d:b0:67e:47eb:8f80 with SMTP id
+ 956f58d0204a3-680bd624abemr831855d50.5.1797500391901; Thu, 17 Dec 2026
+ 01:39:51 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 17 Dec 2026 01:39:50 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,63 +107,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
-Content-Language: en-US
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-3-acassen@corp.free.fr>
- <179746571930.3147.11158875256040973287@kernel.org>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179746571930.3147.11158875256040973287@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: cecwxf@gmail.com
+In-Reply-To: <CANOyQmG80mc7dde8xLatT0K-NQgjAGQE3hExojwHan7O1Lvxew@mail.gmail.com>
+References: <CALp19vf6zng32xdyXhDMGQWjuUd=KSNQ1bWXOyYHBX_xZTciHg@mail.gmail.com>
+ <CANOyQmG80mc7dde8xLatT0K-NQgjAGQE3hExojwHan7O1Lvxew@mail.gmail.com>
+Date: Thu, 17 Dec 2026 01:39:50 -0800
+X-Gm-Features: Aa3M54qJsGNEs7PTnl30w3yG65BDvKt6Zh4hR_5335Q36ua2r0poe2ItE4IDFT4
+Message-ID: <CALp19veX7GG0mgHnGQfK6La32zxf9qQo_JwL2xkoN6h3a-a-Cw@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests/damon/damos_quota_goal: warn about untested scores
+To: jm5905938@gmail.com
+Cc: sj@kernel.org, shuah@kernel.org, akpm@linux-foundation.org, 
+	damon@lists.linux.dev, linux-mm@kvack.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Aveline,
 
+Thanks for the reminder. I'll make sure to leave more time
+for review before posting future revisions.
 
-On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> __skb_flow_dissect_gtpu() pulls 16 bytes, the UDP header plus the
-> mandatory part of the GTPv1 header, but never looks at hdr->udp.len.
-> Can a truncated datagram be classified here using bytes that are not
-> part of it?
-> 
-> On TC ingress, flower runs the dissector from sch_handle_ingress().
-> That happens before ip_rcv_core() trims the skb to iph->tot_len, and
-> before __udp4_lib_rcv() or __udp6_lib_rcv() trim it to the UDP
-> length. __skb_flow_dissect() does not clamp hlen to the IP length
-> either.
-> 
-> Take a UDP datagram to port 2152 with a length between 8 and 15, sent
-> in a minimum size 60 byte Ethernet frame. It still has enough bytes
-> after nhoff for __skb_header_pointer() to succeed. The GTP flags and
-> TEID are then read from the Ethernet padding, or from trailing bytes
-> past the datagram, and key_gtpu->teid is filled from them.
-> 
-> __skb_header_pointer() keeps the read inside the skb, so this is not a
-> memory safety problem. It does mean flower can match a TEID that the
-> GTP driver would never see, since gtp1u_udp_encap_recv() only gets the
-> trimmed datagram. __skb_flow_dissect_tcp() already refuses a header
-> whose doff is smaller than struct tcphdr.
-> 
-> Would checking ntohs(hdr->udp.len) >= sizeof(_hdr) be enough here?
+Thanks,
+saiph.wang
 
-yes it can, as with every other key... The flow dissector checks no IP 
-or UDP length. flower even matches dst_port on an IP packet without a 
-UDP header when the Ethernet padding holds the ports. I will not add a 
-length check for this key alone.
-
-The check would not protect anything. A sender can put any TEID in a 
-valid header. The GTP driver still drops the short datagram.
-
-v6 will make the GTP version part of the key. An empty datagram with 
-zero padding then no longer matches TEID 0. Only a datagram that starts 
-like a GTPv1 header still does.
-
+On Thu, 17 Dec 2026 16:58:12 +1100, Aveline Noir <jm5905938@gmail.com> wrot=
+e:
+> Hi saiph,
+>
+> On Thu, Dec 17, 2026 at 4:51=E2=80=AFPM <cecwxf@gmail.com> wrote:
+>
+> > Changes since v1:
+> > - Warn about remaining scores instead of failing the test, as
+> >   suggested by SJ Park. Drop the workload exit status check and
+> >   the Fixes tag.
+> > - v1: https://lore.kernel.org/r/CALp19vetRnyis9hqRE-Mw0FXjYPn-0zDZXoc0x=
+iuJ6z-V0uUXA@mail.gmail.com/
+>
+> As has previously suggested, maybe we can leave more time for others
+> (say, one day) to review
+> and comment before posting a new version, unless there is a particular
+> reason to expedite it :)
+>
+> Thanks,
+> Aveline
