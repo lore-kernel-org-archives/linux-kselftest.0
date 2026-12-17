@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486743;
-	b=sbUjGtMjC4M72AwdSSfH/FTcQZNVWAsZ++vUJnIn6MvkC9kQASphe24pK7dle5ZKiIWl
-	 JFLTyUs9NyKLU0kgTonXsDmhA2dwqdDjcCpwcaBrrR4sd7OQraIpc1NhCMtrnW1aGaeVe
-	 h72jWhJLU+YLhFvGgyoeRjiy+3OADBX/SHsFTIB38kNwyDCRQ+bc3WIeUA1MNuokhMQyA
-	 qiwZgJA80FNGCzX2+JlxQFPWWE8QzWOzgEb8XtPklQ2ehv/gHemFFntHbB8Yn8XNzo/D3
-	 zu9aGGHvge8DxhvhfLZP8iiMF2Zi0Ofr18k4FnL/u54XTePZ3dUHavbBzayNKqwFC0g==
+	t=1797487052;
+	b=y6qEpbGuDv+WsGxik6GQM9qZ/740NZOuES7Ux0VAr4evRJtl7Xl87PtldOYUPKDw2ird
+	 UMHXbbzRKItpA26ZidIwcDdFeorugvGx+gq7OJYhHMOduPXYS+RZth/BNLAN8jPDLNIdQ
+	 K4oKTaKLpzHDuLZhJPDyJDlwGNIt8OU3HhApX6qDZ4WztyCOXNtj238dh7aD6XKsbdRk5
+	 PGVTaEjgVzZmK6LENDWg/IqiIn1uTOSPV7nlQtGNQIhd57i4KjHwy1noOVyKNMYxamGxV
+	 BQTaVGD4ykjXB26F1eCObpsV+SOuMKYMNOdj3c/BDPwXfP1uvLtQQ2Jr6jjRdyJ2Peg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486743;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=;
-	b=OdtujvCgn+rc1mROKmOgjnyy3MXhW1C6NKbNHYWbsFBVVMVdnxP48IcHmWkxZFrix+iH
-	 XCp/Nrr54sYC2iYaQ3KlDUSftaraxvYSZQ76r9uzumgHsDMZWPB/qQ0lJcB1jfba+WzLs
-	 6vQDR6EjGUgqw157ItEPOizViSL545K2eJYLP7KJb24Y0HbR+gHH9grb6rERLYfOaV46z
-	 k/PQK8UiLzZKIKeJ0hzgqd7Xcm9zGvEEjt9OqzOxkveaTjtstAeimpQnRJarFgy19WQ8K
-	 yIbm0N5aPKrH/6FUmYIB2MwLwEjNVr2CyaxLG0EZTvAS2iONywFBB8G21DzNtnevBjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487052;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	b=uFDZEcJFHi0sfsf+vix6DCem0YG4tGQsGtgCw8qfm1vsx1tqSk0OYq6nRbRmsaMtdHh9
+	 GjTYOFA6IAmOMSIm4ck536fY2+TkadS2iO/2h++S0YJnIzhAlW2Tty+yFcXAumwYAXn1a
+	 mE1ipwd4K6rOpaU7D3oSgr8xjUNw+g47ItedjxjCAiQ+BZ7VyvFfgWN9Uo3HM9aHU3z3W
+	 qj9JbCRzozrkaRAH1xZH3QWBAH4BaVqquByrpCtugv3oG4drKKtoWKezG9fBMcOUR0ebJ
+	 yu+LAu4B+TmcpXJ8G5ZvVmKaMC0kKTHtTbgmjsyZVsLhtZsQtfekT5bhVg74ko3HSfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hau9Covi;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621F1606A31D;
-	Thu, 17 Dec 2026 05:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621F1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 524F2606A31D;
+	Thu, 17 Dec 2026 05:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hau9Covi
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B565D40E00C2;
-	Thu, 17 Dec 2026 05:52:19 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kg5eABapL_Mp; Thu, 17 Dec 2026 05:52:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797486736; bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hau9CoviBpCxaJ3XWGDptfKR9UeDj0zjUSuK4/NlIGTlsEy5ZYtvUH7nsv0WBBRBw
-	 T0uCVQ1bqjxJD+bjWOYIBBCNOluRwn4cR71HlrnlrmtFFc7Vu56MpKGVH+stnA/OHb
-	 M2/2vza5EA2/4SN1X5dBdejJHmc7Xs5tSvSLBtNygPm7nxt3tyGlN2Ij9S+XKyacVa
-	 vNMWRi1Tm10ZTwf2QGqAfTFZi5xNepZBEfT8L1Qqcn4zkdVJlqXQaRLiSQK22XZT6A
-	 WQ0LBSeDVAW8kjLU5P4FixP7rdowJzK7dsUwTzMaHa42zLzN8juDMo6S8pTlMHY5Mv
-	 NTXTy3WV1fZ6uf7g8vhA9otPz9jzxV2CIPp7lkq2Hs12EBCK/zr/jqhUWeFFoXcJld
-	 m/QvcYgU86bfKg9/GDDxrySPxIo442Qohy/tqLtIsqzSHHa16abzJGMjAktssTAloz
-	 sOhgr8V7iZMPzxxRXx8G3DEUe9YtN9rqVYa9wMhJJvQLzA3nozGpzhy0KnwS7xWtuS
-	 dvPGOJ9uSkmnLjsP0gdawjtiKAZZ2pA/BhTUYm7+FuiMmXJqJVOJAO0HsI2+IvFrZ4
-	 VaiYij8949yiR3PoWpSt9bhMoPOtGEO1Fdolv/AP4q7qwP5A7uLoRFGNYdjHKtjir/
-	 vp1X4jzm/hxnR8LgiTkYRt9g=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 7D37F40E01B4;
-	Thu, 17 Dec 2026 05:51:36 +0000 (UTC)
-Date: Wed, 16 Dec 2026 21:51:33 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org,
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-References: <20261217054630.1711222-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 816CA1F00936;
+	Thu, 17 Dec 2026 05:57:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487052;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YUPwacMe9v1E0WTqxUrI03lhY6DslOyemCJ0Y9e1N57xCoVuaXu4cwB5NIJaFVuB5
+	 fDgqVB7Rz+/IeWldn7CltuYTFIi/5nIkoiD4TUcNakFi+ja4Rdd4e4AvOmYE5o+nV/
+	 FzAuAO9+pvoBMJYyijfk5YKsjoIV5V/7amZR+SRnGZeZ8CNzAEMgRjC17h+tPzewSw
+	 ihqKTaRc3/3V6hOXkgIoDmG59ZUCXh3YzOSq5IjPritVjQFo3tNMiVSxv1JslTlF4z
+	 Mwnx83WwerUUbt49BWdY799pdszeYvkG9fA+W0vaPLcN7RBPYsN9orgWYcoKtFjswY
+	 NOoCElRM/MLrw==
+Date: Thu, 17 Dec 2026 07:57:28 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN5yBOdiMQcgh_x@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,43 +83,43 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
+In-Reply-To: <20261217000802.3450604-38-jarkko@kernel.org>
 
-On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
-> Overview
-> ========
+On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> 
+> For modular trusted keys, also test recovery after reloading trusted.ko
+> and rebinding the TPM driver.
+> 
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
-C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+OK, so this could be whole a lot simpler if written in bash. I was just
+in mindset that I could not use tpm2sh command in it, and this is why
+the somewhat large C based kselftest.
 
-Stop spamming!
+If that is fine, I could do that, and this would become much more useful
+for review purposes. It would of course have `command -v tpm2sh` as the
+skip-gate.
 
-You're sending a new version every day!
+This is something I wanted to do but somehow ended up into this odd
+conclusion that I now regret.
 
-From: Documentation/process/submitting-patches.rst
+I mean this is whole a lot more digestable and easier to cross-check:
 
-Don't get discouraged - or impatient
-------------------------------------
+	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+	trap 'keyctl unlink "$id" @u' EXIT
+	sectors=$(blockdev --getsz /dev/vdc)
+	dmsetup create data --table \
+	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
 
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
+	# ...
 
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Br, Jarkko
