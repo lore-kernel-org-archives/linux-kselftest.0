@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533429;
-	b=1Mpf+P9idN4wgJkL3nMUYFOSZGXPp1E/mnI4G1NXLgvhvNLkZhuqjqcfKbUFdXEnQSWZ
-	 ejjaUDYZeuOul2i53ET2LQfsU1ncFwcva6aSWqSNHybbFSweDQBvAkKgafGqLjRkUbQiJ
-	 XC0iGc/3OpEC5OaG3lqmwwQHpXPWpBrZaUQ0pVXIxG2qZyWGaAinrlzs1qSmhT0ZPFOMh
-	 fw8iH2K8S6ZpxLHEq5a/3HzfLiFdqvHydog/Bko01Y7I4gq89GP1oKpfWwDDU9fehkNYP
-	 knehCiy/rY2kkA7OK0PLXRx/3nRuyANgkr5aLiV8+ZiozfRvuQKjlzm4S+aeVYLaNEg==
+	t=1797533658;
+	b=NFjWC5wjoG63tzef1iiGUXb64huLVcjqpPKWbnCkaePP3AlW3d6tpkZvgoZ9EXaY2JSF
+	 prm5CKzxh5W2sh2yYZyFPYVakYmVXor2c/nniGO1CvqeqpsidgZhKy3UVIjfEffIYTmZX
+	 4c5NliJSLWbSl1byaqdeXduA/CfMezoYXXtBQohY60cMV+UveloyDC4/bd3jHP9Vfbwya
+	 VtLXW9wKRUbTxDyf2iaa0fspBoRG8HH+Nkax1lhT8dOXPiJ2hQ/dbekc8B+q36qiJV0Ds
+	 T++cSGOF0CXlu9sCDlb/UypcoNwWVPIUg9P8MlyxWOipl9VLk+Q7jpUV2PvZisczGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533658;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-	b=KvZwCS9e00GDoqB3O2DYDoOQtT4zVhE2mrR3hxNfySC3PF4qHawkyAVpaU7ChxgEGZP5
-	 Fgh43Z8HBQrcQw6lANjeJWA3YGQnWjqO0tsxMHaqo26u2haHmjwGrk1KlMXxoAAbdzb0D
-	 CWHPGLmVCx5S5MHgkgdDMYyIcaAzLkKRNlHGW1iO9SVONjuiJaUPLGm6le6taCPNr76Ae
-	 sub1/F4mmbupuR9f3I7gQ642p41O3ATUVPpSiGZliab6inE4JOI+2aKNzvGqKXNV/3/oW
-	 l7uaEdnzF/XoiaSdvTDSWy8U3QSQoVD36PoHhGXjepDn8Oc6sYvYjogSutywh9zIhOQ==
+	bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
+	b=IEr6vyYMTurMC/YnvbDkAAiL3YoU6HUJKTeQWWEOykyMP3qjvGySJFqvGpQPGsUABjcg
+	 Hw09iAnupPAG6ad+5ASYCQmhe0MQmW6E36XGw1ylJnEcMfFGquh3ePS1itO3gtnb9QAPE
+	 dHT5KpenqY4WooXjxN1ZeF7QYcwBAI2/i6O1JPrd81g7NMFApuv5UjHnoSNLWAtXrSk8L
+	 3cchbMp/wrP6r6Wmsiv3U4GlBUSJAAgkDKY047WMsWVVfetpRq8SPpUE2Te+PL6MFb2a5
+	 ZQz7Q6wj+ftDdA63VQZsopQn07h/wuB9iNtdYQpa3HaNaSK8VMSC+4Z1H4CXDhnoBWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIXZapDX;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlqes8bj;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9DD606C994
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9DD606C994
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F55606B79C
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F55606B79C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIXZapDX
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1241691c88.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:50:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vlqes8bj
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so1298326eec.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:54:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533428; x=1798138228; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797533657; x=1798138457; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-        b=YIXZapDXJkWsxOkwlB/jLkIXOYqihYNU43VKbS3nDT2nv1R3Im6zkrIbcGBB9mXCGf
-         n+WCWU/anMbRZNmLpXCtxtq2vmX67kB/ToYXxNOv9bApCNwyKUoqI6DhPoDaWV+pDLW+
-         2rz3vd7l7V592OhihBtfKmFvJLEjOVYUqZDajtQbUfAX/aZrbMBKaOmV5IRLCjmsZxyh
-         OiPFdL6q84Hmx/M/649dF2ZQOwA1sgOSDfh91pbIsRFLCXjFECb7SE4gS3OU539jXkbQ
-         Fc3MhgwBAL/RbZTQfnvKQW2zsX9ebL3nbyZwy87fUprMmhUUsi6VVq/dkpXHdMXFTi3r
-         WE7A==
+        bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
+        b=Vlqes8bjv+KglgVGMTpcvVZ1mBHe+1aJyRuXN0D6t3LoJvn7Ys0tnCAn9YnKGX78Je
+         C4Bd5swRvxujXjcr9XeRAM8IwsE71G9Gee34cz6nb1la++ycKGR9djjpkX8gZEaqW+c9
+         IP9EF6jL5qRZyZ4xQJ9APOqs9JCJiPztFAdQ5YenZkJkCf4eIM0Wpr9xmtT7ZJ5wgQwm
+         knj1bN2nqa10frvf4IbE5iWvVhEXJaLSVpF4aQY4DxSzm0xoeI3J7fyBtqfKVse8DbSV
+         ra1Vhp25JobCTDJ/ScJxZ4cmpEUXL11qUxo9RGL4FE4zJ7TeIJV6wfYWhZhTVYo6zO9p
+         Hd7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533428; x=1798138228;
+        d=1e100.net; s=20260707; t=1797533657; x=1798138457;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zmSYOYYoWzOH7auSDB/u/83NYB2GQM9ODnJ8NGaaD3k=;
-        b=ltjJ7dK8HRTDED+fY3okbGQ7V0L4ukGODQTjrAifijpbaBYl0KZPFuIzuPIMVPF6U9
-         xT0tWJclnjdDxu8+7yDzuJ4w34Fjbm7b83RVDqn1Iao1v2MZV0WeuxQgBM/dUuKOpn1X
-         HErm2MN75qc5vv0uNHRowjkOOxGfKBxp4a3UD8ltchgDc0uuYM6gGGuKuRNWoi+Lj157
-         mlgNmV7XP8CquaE/ESPEJZLSGFsLFbGVWQl5VcBnHCzU9TAdRRAfYSHc+XQK0cJXHSFk
-         SEkqYImvSEhPSfCLZGyOJ1cDL8fcnp03tSo0Kof734IbwaXugRxShke5XBpfH/ivimZ3
-         +0hg==
-X-Forwarded-Encrypted: i=1; AL+hErFYjmuLSHvGEohKNyHkC99K4oU3Du4p0fvPPH21ORYWBZ8tnocYIDgs2GOD9fAym3yrqwAYPsO1j2LLBiqPxrQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExCj2vY/NsnzfSDkwT6SnocAbS2Oh7i8xHMspMAcl54H+x6Gmp
-	fKA0Me2zDjMBHoSXXKhiEhXA+bmPX4uvSoO0PuR6yZ9uAtzXK2ZxOomA
-X-Gm-Gg: AZFdTZc2DvYGSdgTsKDhfKq758ppzofZimy4cKg5uco3er494jD0XPObuUAyKAQCf5M
-	jP8Q3LW/D7Z7oIYHLrphs0wz3dXRvxWht2Ss/uPxI1H2fdsIqMieGJUiGvyUQdb26r9hPqEN3+R
-	Aa8A+F2UgG1/ux0xCZBWQ25uz0ZB8LqTtuyQOgZbP5BIShlEZgvsSefEyCohPC9WHZRi4PoJCQH
-	JVtoSAznU9A+CTJ8f+EVQdZe36XliI8tx/N3/5QAle7GiwhcZathWrOef1szm0V1XRPiZUpEAsZ
-	907he681DEdJwdJpm6AiGA2Jct94R5cs+nmJVnrQSoEKkRkSjqM6InbuiZkJx9P16S5ND1gCvDY
-	07IyU9+S2UYHYiXzCS9nJBifhqzGaIALFQm9L/rCIK1K3KbVrlwjpdEP3J55eZpMEZGIbJDRWuo
-	WbPjcTf4B65Mz71ag5jIjtGL4kLvZEamFqAOwC9Z99x+904oFud4+6SnUF2ZnvOBQEdjFaca/If
-	CQHvAdGENLmTvn2i9etAR2wlBQmCxGR9lHNOgkKWwDlGrhA/aWd8zNIDFpYjMA2/EbgCqbG1Fab
-	8RxWzFlIDGF7qVvRNpFQ744OHo5zp8lKdd19jNBo5kT9GwdfBJO0kksgXDnkcdjeO3T5yDQPNbO
-	fcGdDMBmx38s1fJcluQxnYkmDBKl8sq2dmxq49Av07OI=
-X-Received: by 2002:a05:7023:d209:10b0:1b7:7e58:263f with SMTP id a92af1059eb24-1bc0c20428amr2348852c88.31.1797533427682;
-        Thu, 17 Dec 2026 10:50:27 -0800 (PST)
+        bh=p9Cc5vlBLyPGbGaAGt0Rfhg3dtfmaYTu73KjFrekvXE=;
+        b=nwNwdrhWDfuehUvhvR8nrYYmWUwFX6dehdWtpYK8nJo7FP+96+1K5qQ6vBzvvKtM3m
+         eLlMVsUSuTwK2hH0DCRS+Z3Cb1YM7KtgpVAbCbb5FsgpqNum5wXbuXq6kWlrHYnZRv4T
+         btl7jRa51g86wKHYu+nWVUX4DehnQI0t3Xtn8au9X0sdMBdHgtqjEPVj9zeVe6MyTegj
+         e8jnu01bpgn877t7zSAODyVmFKLFZlFuZIbKXPexM6e4+TNXu7TAwTjSZmcjGZ4ddx/n
+         6z5q+j124VUye/vIB4QGHqml4D7OPIZ2YReOE+13wTq9btK0uZkfSaY2YDPfPgj0TJC4
+         NCjw==
+X-Forwarded-Encrypted: i=1; AL+hErG1eczZ6hG00tx/RSZbk+uTBTmE1uDa/JfkZSamTebAre6byMG7CVlx/huCDRSgqNNO13LNP4pYDIJLS6g64PA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJItNmhQxFTyIe8c1tFGhrziRSDEpOkGQ/xrsa0GaJaNNzKP7r
+	kIlRgyRdjTC0R+noNWyS8G5TQNW39mEXHVgXV0P25OjXOOidYeUvdkKI
+X-Gm-Gg: AZFdTZf823DJuOQ27L9ZDAZUk874louwENzM9gxI30no/CdEBFVEHKE7QOzBxi1BShK
+	a/f0X14fSRdmuSIemsUq2kBujrLkhepfqIxGrw/30wcK2PtcBXkERezwq6jyzEqfJFawOuUOQMu
+	v/vZvLalYx6PQtSr0zk0aM6WxT9q7sqLVGYUQsUlF40JnzWjirc/kziMchkGemDfDyfbQRwG3cI
+	+UNgHzfQ+jnQY5r99eXCnaLM7/IP2o4gJ9lDBOy5cCWbLpq2PT2mgD5I0eIoZs3M387s0hSghSf
+	+XQ1sSmG3hP7/9JO8Rv0TSY5hrbO0+gzg33EsuCzG43SkIkfGlulMmlBmhVmykBDd9uLPuxHLfg
+	IPnJQOLjCrqRWtTzFXYkojjncJGaJb6z1siwXpGadPGbJpzERX+A4REWjukM1kN7GXQqm+dQIln
+	8zseYpjjug6KGnNotr0FDXe3pPXhb4CGvcmw0/Pg28yCpChwlYT40/5nGndFdnPtZxipCJcjh4i
+	XMHLIQIcmqXffJSbTQRyJJOr3gEO6qJRpkHWztsW8i5RgCmI2ceGEPcuLMwGTu66KZOtVobuOCH
+	XSy6v6GJyFtgB9Y2IzxbS+ApAqf5zj0vm5UpyLleHQ12oKDDqfc56UDxJLkSgOpbp9MqUz1atbF
+	d3vrI7gbSRkC87hRb6iV0EFs735ZB3eZAxvWmsafI5h0Cy2fq9n0bBbgPvAuZS+SG
+X-Received: by 2002:a05:7300:80d2:b0:36f:202c:48 with SMTP id 5a478bee46e88-38a725d1881mr3424802eec.14.1797533657291;
+        Thu, 17 Dec 2026 10:54:17 -0800 (PST)
 Received: from ?IPV6:2601:646:a101:439d:1083:41d5:7d94:8824? ([2601:646:a101:439d:1083:41d5:7d94:8824])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm19310635c88.5.2026.12.17.10.50.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm21246165eec.7.2026.12.17.10.54.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 10:50:27 -0800 (PST)
-Message-ID: <105cd079-efe2-4a60-ac67-12296245c27c@gmail.com>
-Date: Thu, 17 Dec 2026 10:50:26 -0800
+        Thu, 17 Dec 2026 10:54:16 -0800 (PST)
+Message-ID: <bb5650e4-015f-47e5-b314-3ec783b3e1cb@gmail.com>
+Date: Thu, 17 Dec 2026 10:54:16 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,42 +94,56 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 03/11] selftests: drv-net: tc_flower_police:
- Test that rules do not leak
+Subject: Re: [PATCH net-next v3 04/11] selftests: drv-net: tc_flower_police:
+ Test the policed rate and its scope
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215234136.574254-4-mohsin.bashr@gmail.com>
- <179751860732.3147.3052125380687529423@kernel.org>
+References: <20261215234136.574254-5-mohsin.bashr@gmail.com>
+ <179751860853.3147.3273120040919427816@kernel.org>
 Content-Language: en-US
 From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <179751860732.3147.3052125380687529423@kernel.org>
+In-Reply-To: <179751860853.3147.3273120040919427816@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
+>> +def _dst_ip_rule(cfg):
+>> +    dst = _add_secondary_addr(cfg)
+>> +    return f"protocol ipv6 flower dst_ip {dst}", dst
+>> +
+>> +
+>>   def offload_flags(cfg):
+>>       """
+>>       Check that a skip_sw police rule is offloaded and reported in_hw, and
+> 
+> [Severity: Low]
+> If the iperf3 server has not exited within 5 seconds,
+> server.process() raises subprocess.TimeoutExpired out of this finally
+> block. Looking at cmd._process_terminate() in lib/py/utils.py, when
+> communicate() times out the child is neither killed nor reaped, and
+> proc.stdout and proc.stderr are never closed.
+> 
+> Nothing registers a defer() for the server either. The iperf3 -s -1
+> process can therefore outlive the test case. Since ksft_run() catches
+> the exception and moves on, police_rate and police_isolation would run
+> with a stray server and its pipes still around. The server could also
+> still be bound to an address that the deferred cleanup has already
+> removed.
+> 
+> On the error path, where done is False, the TimeoutExpired from the
+> finally block also replaces the KsftFailEx raised for the client
+> failure. The iperf3 client error then only shows up as implicit
+> exception context instead of being the reported failure.
+> 
+> Could you catch TimeoutExpired here and kill and reap the server,
+> similar to what kperf.py does? Or do you think this is better handled
+> generically in cmd.process(), so that other background users get the
+> same cleanup?
+> 
 
+The server runs with -1, so technically, it should only timeout if 
+iperf3 itself hangs. I believe this should be a separate fix in 
+cmd.process() instead of a test specific handling.
 
-On 12/17/26 6:43 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] police_no_leak() sends bulk hardware-offload work through the
->    shared cmd()/tc() helpers and never raises their fixed 20 s timeout.
-> 
-> --
-> 
-
-As responded on v1, any value we select would be arbitrary and hard to 
-justify across the variety of devices. IMHO we should use the default 
-and circle back if a device needs more. So far I have tested the series 
-on two different devices, and both finish well within the 20 s limit.
