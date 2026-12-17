@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510657;
-	b=4rvGfjSHRTllmVWZ7XHTK8/ayJ2vh4mfb1wBiM13xJ32dIhD8yMOlN+PvoFpzHaZZNWZ
-	 GG+XCxy3PH6wy3XHaZ0cTmTjhzbbpw9rRZJ3hr5GO+JkoBjwf8a6yT+EYw/HfHMDwR0Vg
-	 IS9pRzFxyjOZ880YxezI0F/muEQJAGS7eYot3BH6D9FDBREGN5uVwmqUj/zGtHFo1Ou8R
-	 zYG5vpWzHKxNpKh2oqZoWjysLGeyL0v0UVJrw4a4H6kcjszl9luKX0FH7lLFHjAiG2VQ/
-	 UhqkY6MpFoGvq8GeVYDYXWU/QR8EVey/9EgVoTns6lvzK3Ga8yEzq2gtQp3+E+NuR2w==
+	t=1797511038;
+	b=xiy67ycEGTDw0SRvy/Gj71WKXupbJJkD0tM6JPsHtHbUO4fsIUr8Ob2DBTAFdJ8M6cV4
+	 3VUzCn079LtEd8HqLPYBWDtA8VeZ3wSCmIiV+z4CoOSWlSNMnKcdHJYxwvPTRVhTvXCyY
+	 xZcdPrNwN53sHC6yjY5FsHWMicp/4nyWWqk+6AEznDSGVffa+dWxNsifBHtWJA9mR8tMt
+	 fh8cg2ZFbE2hJFFpjU2n4z/bwyFhPw50QY93KHhATrrMW03voUb4m/1y9J50/IavfvdwI
+	 3kHDZo2Ww1bU19HmKnF7yyLMs4vQj0wIQdzoSnO0ltUPI1vuLUM6lIku5wfwZhLUVdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510657;
-	h=DMARC-Filter:DKIM-Signature:Cc:In-Reply-To:X-Lms-Return-Path:
-	 X-Original-From:Content-Transfer-Encoding:X-Mailer:Content-Type:
-	 References:From:Subject:Date:Message-Id:To:Mime-Version;
-	bh=6p6TnIOuO9YmHeskkCa94HCMZ2sF6Q7hZXVjWxjtwAw=;
-	b=XowZ13CeaCgk/BxUIjqaeRmx7h5QUkBAiYLxg3nGj+LlM0yS+FU8mW0RlDN9gw+pDkUi
-	 omecgsto8HB+SN0UtVkbCnn5mlVvepzWTJCVw/VXEdOZaAgJ6euD1OA99wuavySgcx/jh
-	 68FCDdgoI3QcdUnyyrnkakDkVTbNwrTH63404cfJgBgLRTsBg4t3bEbVoyy9K+d7873Jc
-	 K7jyPMsZct7iqFCoOcU/ABfNFIcPghD/bUaH0tUk5cc/6TIiV3i9hHy5HtI+OPrYHosle
-	 Z8GIZcnG7rPaPdYr09N4V3VhJysXBeTU1MSvI1yVP/IX9KdoE/Xs3H/owQLCGu9I51g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511038;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=A0f0ctUGujAnAq21IHRuBEdBiidcjl2/XvndLrApsAA=;
+	b=puk1voIIvlu1btqVwe3DtS/xZdNWxbIRsslWN3L+6+yxMbSIXvi+BP2p5diMcrGpd0S9
+	 nWxBDbTy9d2SjMrnVvdlbuEYvkaf6qAHL+U4kOKn+OetPuhSfO8Pv6ajPeGfdbUUeiFzU
+	 hr+9AowMO+ksDrkGAPdMIxgh6cEYQ1Qv7+aR73WNzmaX4YR36ZByb0Q4tHx44yPUKjlQN
+	 JiJdUxeIT9B8iMDI2jAwp97qlNES9WFchvydyF6Dy9+8TCpr4LjhwBGFrvyabLE5Ye/0t
+	 POLfn+SsQfx258aj69PshvuJd9og3WIOKnfoWJPfplfxZsbPKk45ofmgb4LScIr5VaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=UJPi+ADl;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhOsnYQd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3FF606A329
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:30:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3FF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F373B606A31D;
+	Thu, 17 Dec 2026 12:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=UJPi+ADl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797510653; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=6p6TnIOuO9YmHeskkCa94HCMZ2sF6Q7hZXVjWxjtwAw=;
- b=UJPi+ADlmuwfaFRYT/RaFapt3qb9ISLZfjWhGmEDzqDKEfclLmuli+nzdASWLYCfLvUcsc
- 7FJ5o09KLzrlr9fLiSmVTT4jnPEyevnY3gZmT0l+BufgiSD3s0nXsotQs7KqbHA6vBruZd
- vdl55xB0ROj/i7odBtdDU+U6cIP124AHbU1uDbPGn2+FakZSWf3EEetQtd86foCcgCGyG0
- 24Qx9pfd4GTdnqPsGdv9RY9d5tYPIAIfMDWwFV2iATJKV3GnH9mRWlnwXAHosDHo8dRANq
- 7ZmOAGOR1gsFg4Fx6FZgJRYEFLP4N0MlP9jnluVxqp1t+CGyIiVgEw8ClS9FLA==
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <willemb@google.com>, 
-	<horms@kernel.org>, <shuah@kernel.org>, 
-	<linux-kselftest@vger.kernel.org>, 
-	"wangliang.w" <wangliang.w@bytedance.com>
-In-Reply-To: <20261217122929.38361-1-wangliang.w@bytedance.com>
-X-Lms-Return-Path: <lba+26b23d5fb+84c094+vger.kernel.org+wangliang.w@bytedance.com>
-X-Original-From: Wang Liang <wangliang.w@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset=UTF-8
-References: <20261217122929.38361-1-wangliang.w@bytedance.com>
-From: "Wang Liang" <wangliang.w@bytedance.com>
-Subject: [PATCH net v2 2/2] selftests: net: cover learned VXLAN FDB migration
-Date: Thu, 17 Dec 2026 20:29:29 +0800
-Message-Id: <20261217122929.38361-3-wangliang.w@bytedance.com>
-To: <netdev@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhOsnYQd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D40E1F00936;
+	Thu, 17 Dec 2026 12:37:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511037;
+	bh=A0f0ctUGujAnAq21IHRuBEdBiidcjl2/XvndLrApsAA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jhOsnYQdfuwzEJ7Cj2u/fCd5zGr6InAIlNkZtjUpdq6RfHm3X/iy/PPLSuU7I6VmN
+	 SNEBSz6CEg9PdbXSadbVe/PIwkGlVdYCkeMXredWlGmjbuc8bdAfTZY3CRKpIoWOO2
+	 hMFAfxitfW3nJrH+qfsMmW5Vc37QPw8MRpFxLhDkIthm0FA1PUMgWBLkd2Mlq7apBx
+	 XTRgPUQubZOsjWCNpXkPxF7P3bARYLYN3QnNIQGzXQcAPkYVZQ5qMMqtxRX70B8q2C
+	 Jh6kRUOPlItbJmUASevEpEtPcDfz7hmOwqkby/rORPrWJ1EX1pwV7lbcL8wW56PEQS
+	 m60dfheb/fTsw==
+Subject: Re: [PATCH net-next v7 1/2] ipv6: Cache pmtu for all paths of a
+ multipath route
+From: netdev-bot+sashiko@kernel.org
+To: deliran@verdict.gg
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Thu, 17 Dec 2026 12:37:16 +0000
+Message-ID: <179751103680.3147.11531654664156355952@kernel.org>
+In-Reply-To: <20261214093428.38906-2-deliran@verdict.gg>
+References: <20261214093428.38906-2-deliran@verdict.gg>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,349 +63,264 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 
-From: "wangliang.w" <wangliang.w@bytedance.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Exercise a learned MAC moving between VTEPs reached through different
-underlay gateways and interfaces. Warm the destination cache on up to
-two allowed CPUs, trigger migration with an Ethernet frame from the new
-VTEP, and check the FDB destination separately from unicast delivery.
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-Cover IPv4 and IPv6 outer tunnels and migration in both directions.
-Keep the underlay routes and neighbours unchanged during migration so
-route invalidation cannot mask a stale VXLAN destination cache.
-Disable DAD in the temporary IPv6 namespaces to avoid racing link-local
-address readiness during topology setup.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Initialize the namespace handles explicitly before setup_ns() assigns
-their generated names indirectly. This makes their assignment visible to
-shellcheck and avoids SC2154 warnings without suppressing diagnostics.
+- [High] ipv6: missing fdb_nh and family checks in
+  rt6_nexthop_update_pmtu()
+- [Medium] __ip6_rt_update_pmtu() used to have `if
+  (!rt6_cache_allowed_for_pmtu(rt6)) { in-place update } else if (daddr)…
+- [Medium] rt6_nh_update_pmtu() finds an existing exception on each
+  nexthop or sibling through an RCU lookup (rt6_find_cached_rt()).
 
-LLM assistance (TRAE) generated the test script, its Makefile
-registration, and this changelog. Inputs were the VXLAN migration
-proposal, kernel source, and existing networking selftest conventions.
-Prompt summary: construct a network-namespace topology with distinct
-VTEP routes, warm per-CPU caches with CPU affinity, check FDB migration
-separately from packet reception for IPv4 and IPv6, and handle IPv6
-address readiness.
+--
 
-The v1 test was run on two-CPU upstream kernel guests. Without the cache
-reset, both outer families fail the unicast check after migration from
-VTEP A to B. With the reset, all 12 checks pass, including delivery
-after migration back to VTEP A.
+ipv6: Cache pmtu for all paths of a multipath route
 
-Signed-off-by: wangliang.w <wangliang.w@bytedance.com>
----
-Changes in v2:
-- Initialize local_ns, a_ns, and b_ns explicitly to resolve NIPA SC2154.
-- Pass shellcheck -x -e SC2317 -e SC2329 without extra exclusions.
+This commit changes __ip6_rt_update_pmtu() so that a Packet Too Big
+updates the PMTU on every path of a multipath route, covering both legacy
+siblings and nexthop objects. On each path it either lowers the MTU of an
+existing exception in place or creates a new exception, mirroring IPv4.
 
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/test_vxlan_fdb_migration.sh | 283 ++++++++++++++++++
- 2 files changed, 284 insertions(+)
- create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
+Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..0ffc922cc08c 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -116,6 +116,7 @@ TEST_PROGS := \
- 	test_neigh.sh \
- 	test_so_rcv.sh \
- 	test_vxlan_fdb_changelink.sh \
-+	test_vxlan_fdb_migration.sh \
- 	test_vxlan_mdb.sh \
- 	test_vxlan_nh.sh \
- 	test_vxlan_nolocalbypass.sh \
-diff --git a/tools/testing/selftests/net/test_vxlan_fdb_migration.sh b/tools/testing/selftests/net/test_vxlan_fdb_migration.sh
-new file mode 100755
-index 000000000000..cd8d75a942c1
---- /dev/null
-+++ b/tools/testing/selftests/net/test_vxlan_fdb_migration.sh
-@@ -0,0 +1,283 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+# A learned MAC moves between two VTEPs reached through different gateways
-+# and interfaces. Warm the per-CPU destination caches before each move and
-+# check both the learned FDB destination and delivery of unicast packets.
-+# No underlay routes or neighbours are changed during migration, since that
-+# could invalidate the cached routes and hide the bug.
-+
-+if [[ $(uname -s) != Linux ]]; then
-+	echo "SKIP: This test requires Linux"
-+	exit 4
-+fi
-+
-+source lib.sh
-+
-+ALL_TESTS="ipv4 ipv6"
-+local_ns=""
-+a_ns=""
-+b_ns=""
-+LOCAL_MAC=02:00:00:00:00:01
-+REMOTE_MAC=02:00:00:00:00:02
-+PACKETS=10
-+CPUS=()
-+
-+cleanup()
-+{
-+	cleanup_all_ns
-+}
-+
-+select_cpus()
-+{
-+	local mask range first last cpu
-+
-+	mask=$(awk '/^Cpus_allowed_list:/ { print $2 }' /proc/self/status)
-+	for range in ${mask//,/ }; do
-+		first=${range%-*}
-+		last=${range#*-}
-+		for ((cpu = first; cpu <= last; cpu++)); do
-+			CPUS+=("$cpu")
-+			((${#CPUS[@]} == 2)) && return
-+		done
-+	done
-+}
-+
-+setup()
-+{
-+	local family=$1
-+	local ns addr
-+
-+	setup_ns local_ns a_ns b_ns || return $?
-+
-+	# Avoid waiting for DAD of automatically generated link-local addresses.
-+	if [[ $family == 6 ]]; then
-+		for ns in "$local_ns" "$a_ns" "$b_ns"; do
-+			ip netns exec "$ns" sysctl -qw \
-+				net.ipv6.conf.default.accept_dad=0 || return 1
-+		done
-+	fi
-+
-+	ip -n "$local_ns" link add veth-a type veth \
-+		peer name eth0 netns "$a_ns" || return 1
-+	ip -n "$local_ns" link add veth-b type veth \
-+		peer name eth0 netns "$b_ns" || return 1
-+	ip -n "$local_ns" link set veth-a up || return 1
-+	ip -n "$local_ns" link set veth-b up || return 1
-+	ip -n "$a_ns" link set eth0 up || return 1
-+	ip -n "$b_ns" link set eth0 up || return 1
-+
-+	if [[ $family == 4 ]]; then
-+		local_ip=203.0.113.1
-+		a_ip=203.0.113.2
-+		b_ip=203.0.113.3
-+		ip -n "$local_ns" addr add 192.0.2.1/24 dev veth-a || return 1
-+		ip -n "$a_ns" addr add 192.0.2.2/24 dev eth0 || return 1
-+		ip -n "$local_ns" addr add 198.51.100.1/24 dev veth-b || return 1
-+		ip -n "$b_ns" addr add 198.51.100.2/24 dev eth0 || return 1
-+		ip -n "$local_ns" addr add "$local_ip/32" dev lo || return 1
-+		ip -n "$a_ns" addr add "$a_ip/32" dev lo || return 1
-+		ip -n "$b_ns" addr add "$b_ip/32" dev lo || return 1
-+		ip -n "$local_ns" route add "$a_ip/32" \
-+			via 192.0.2.2 dev veth-a || return 1
-+		ip -n "$local_ns" route add "$b_ip/32" \
-+			via 198.51.100.2 dev veth-b || return 1
-+		ip -n "$a_ns" route add "$local_ip/32" \
-+			via 192.0.2.1 dev eth0 || return 1
-+		ip -n "$b_ns" route add "$local_ip/32" \
-+			via 198.51.100.1 dev eth0 || return 1
-+	else
-+		local_ip=2001:db8:3::1
-+		a_ip=2001:db8:3::2
-+		b_ip=2001:db8:3::3
-+		ip -n "$local_ns" -6 addr add 2001:db8:1::1/64 \
-+			dev veth-a nodad || return 1
-+		ip -n "$a_ns" -6 addr add 2001:db8:1::2/64 \
-+			dev eth0 nodad || return 1
-+		ip -n "$local_ns" -6 addr add 2001:db8:2::1/64 \
-+			dev veth-b nodad || return 1
-+		ip -n "$b_ns" -6 addr add 2001:db8:2::2/64 \
-+			dev eth0 nodad || return 1
-+		ip -n "$local_ns" -6 addr add "$local_ip/128" \
-+			dev lo nodad || return 1
-+		ip -n "$a_ns" -6 addr add "$a_ip/128" dev lo nodad || return 1
-+		ip -n "$b_ns" -6 addr add "$b_ip/128" dev lo nodad || return 1
-+		ip -n "$local_ns" -6 route add "$a_ip/128" \
-+			via 2001:db8:1::2 dev veth-a || return 1
-+		ip -n "$local_ns" -6 route add "$b_ip/128" \
-+			via 2001:db8:2::2 dev veth-b || return 1
-+		ip -n "$a_ns" -6 route add "$local_ip/128" \
-+			via 2001:db8:1::1 dev eth0 || return 1
-+		ip -n "$b_ns" -6 route add "$local_ip/128" \
-+			via 2001:db8:2::1 dev eth0 || return 1
-+	fi
-+
-+	for ns in "$local_ns" "$a_ns" "$b_ns"; do
-+		if [[ $ns == "$local_ns" ]]; then
-+			addr=$local_ip
-+		else
-+			[[ $ns == "$a_ns" ]] && addr=$a_ip || addr=$b_ip
-+		fi
-+		ip -n "$ns" link add vx type vxlan id 100 \
-+			local "$addr" dstport 4789 ageing 3600 || return 1
-+		if [[ $ns == "$local_ns" ]]; then
-+			ip -n "$ns" link set vx address "$LOCAL_MAC" || return 1
-+		else
-+			ip -n "$ns" link set vx address "$REMOTE_MAC" || return 1
-+			bridge -n "$ns" fdb add "$LOCAL_MAC" dev vx \
-+				self permanent dst "$local_ip" || return 1
-+			tc -n "$ns" qdisc add dev vx clsact || return 1
-+			tc -n "$ns" filter add dev vx ingress pref 1 \
-+				protocol all flower skip_hw src_mac "$LOCAL_MAC" \
-+				dst_mac "$REMOTE_MAC" action pass || return 1
-+		fi
-+		ip -n "$ns" link set vx up || return 1
-+	done
-+
-+	# Resolve the underlay neighbours before warming the VXLAN caches.
-+	for addr in "$a_ip" "$b_ip"; do
-+		ip netns exec "$local_ns" ping -"$family" -q \
-+			-c 1 -W 2 -I "$local_ip" "$addr" >/dev/null || return 1
-+	done
-+}
-+
-+fdb_check()
-+{
-+	local addr=$1
-+
-+	bridge -n "$local_ns" -j fdb show dev vx | \
-+		jq -e --arg mac "$REMOTE_MAC" --arg addr "$addr" \
-+		'any(.[]; .mac == $mac and .dst == $addr)' >/dev/null
-+}
-+
-+learn()
-+{
-+	local ns=$1 addr=$2
-+
-+	ip netns exec "$ns" mausezahn vx -a "$REMOTE_MAC" \
-+		-b "$LOCAL_MAC" -c 1 -p 100 -q || return 1
-+	busywait "$BUSYWAIT_TIMEOUT" fdb_check "$addr" >/dev/null
-+}
-+
-+packet_count()
-+{
-+	local ns=$1
-+
-+	tc -n "$ns" -j -s filter show dev vx ingress pref 1 | \
-+		jq -er '[.[] | select(.options.actions) |
-+			.options.actions[].stats.packets] | add'
-+}
-+
-+send_and_check()
-+{
-+	local ns=$1
-+	local cpu before after
-+
-+	for cpu in "${CPUS[@]}"; do
-+		before=$(packet_count "$ns") || return 1
-+		ip netns exec "$local_ns" taskset -c "$cpu" \
-+			mausezahn vx -a "$LOCAL_MAC" -b "$REMOTE_MAC" \
-+			-c "$PACKETS" -p 100 -q || return 1
-+		after=$((before + PACKETS))
-+		busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== $after" \
-+			packet_count "$ns" >/dev/null || return 1
-+	done
-+}
-+
-+migration_test()
-+{
-+	local family=$1
-+
-+	RET=0
-+	setup "$family"
-+	check_err $? "Topology setup failed"
-+	if ((RET)); then
-+		log_test "IPv$family topology setup"
-+		cleanup
-+		return
-+	fi
-+
-+	learn "$a_ns" "$a_ip"
-+	check_err $? "Failed to learn the MAC at VTEP A"
-+	log_test "IPv$family learn VTEP A"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	# The cache initialized with the FDB must survive its reset jiffy.
-+	sleep 0.1
-+	send_and_check "$a_ns"
-+	check_err $? "Failed to warm the caches with traffic to VTEP A"
-+	log_test "IPv$family warm VTEP A caches on CPUs ${CPUS[*]}"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	sleep 0.1
-+	learn "$b_ns" "$b_ip"
-+	check_err $? "The FDB did not migrate to VTEP B"
-+	log_test "IPv$family FDB migration A to B"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	RET=0
-+	sleep 0.1
-+	send_and_check "$b_ns"
-+	check_err $? "Unicast did not follow the MAC to VTEP B"
-+	log_test "IPv$family unicast after migration A to B"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	RET=0
-+	sleep 0.1
-+	learn "$a_ns" "$a_ip"
-+	check_err $? "The FDB did not migrate back to VTEP A"
-+	log_test "IPv$family FDB migration B to A"
-+	if ((RET)); then
-+		cleanup
-+		return
-+	fi
-+
-+	sleep 0.1
-+	send_and_check "$a_ns"
-+	check_err $? "Unicast did not follow the MAC back to VTEP A"
-+	log_test "IPv$family unicast after migration B to A"
-+	cleanup
-+}
-+
-+ipv4()
-+{
-+	migration_test 4
-+}
-+
-+ipv6()
-+{
-+	migration_test 6
-+}
-+
-+trap cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+for cmd in ip bridge tc jq mausezahn taskset ping; do
-+	require_command "$cmd"
-+done
-+
-+if ((EUID != 0)); then
-+	echo "SKIP: This test requires root privileges"
-+	exit "$ksft_skip"
-+fi
-+
-+select_cpus
-+if ((${#CPUS[@]} == 0)); then
-+	echo "SKIP: No allowed CPUs"
-+	exit "$ksft_skip"
-+fi
-+
-+tests_run
-+exit "$EXIT_STATUS"
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 7abf78b623384..dca8f8f771e63 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -2919,12 +2919,64 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
+
+[ ... ]
+
+> +static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
+> +{
+> +	struct rt6_pmtu_arg *arg = _arg;
+> +	struct fib6_result *res;
+> +	struct rt6_info *rt;
+> +
+> +	res = &arg->res;
+> +	res->nh = nh;
+> +	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
+> +	if (rt) {
+> +		/* Keep any gateway learned from a redirect. */
+> +		if (arg->mtu < dst6_mtu(&rt->dst)) {
+> +			rt6_do_update_pmtu(rt, arg->mtu);
+
+[Severity: Medium]
+Can this unlocked check-then-write race with a device MTU decrease?
+
+rt6_find_cached_rt() finds the exception under RCU. The compare and
+rt6_do_update_pmtu() then run without rt6_exception_lock. The MTU change
+path does take that lock:
+
+rt6_mtu_change()
+  fib6_nh_mtu_change()
+    spin_lock_bh(&rt6_exception_lock);
+    rt6_exceptions_update_pmtu()
+      dst_metric_set(&entry->dst, RTAX_MTU, mtu);
+
+For example, take an exception at 1450, a PTB reporting 1400, and the
+device MTU dropping to 1300 at the same time:
+
+CPU0 (PTB)                          CPU1 (NETDEV_CHANGEMTU)
+rt6_nh_update_pmtu()
+  1400 < dst6_mtu() (1450)
+                                    rt6_exceptions_update_pmtu()
+                                      dst_metric_set(..., 1300)
+  rt6_do_update_pmtu(rt, 1400)
+
+The exception is left at 1400 on a device with a 1300 MTU. ip6_mtu()
+returns the raw RTAX_MTU metric when it is set. Locally generated packets
+of 1301 to 1400 bytes would then be dropped until the exception expires
+(ip6_rt_mtu_expires, 10 minutes by default).
+
+A concurrent PTB with a lower MTU can be lost in the same way. That case
+recovers on the next PTB.
+
+rt6_insert_exception() re-checks the MTU against fib6_mtu() under
+rt6_exception_lock, because rt6_mtu_change() can lower it. The in-place
+path here has no such check.
+
+The held dst at the top of __ip6_rt_update_pmtu() already used this
+unlocked pattern before this patch. This patch extends it to every
+exception on every path of the route, including exceptions the caller
+never held.
+
+Should the in-place update be done under rt6_exception_lock with a
+re-check?
+
+> +			fib6_nh_update_exception(nh, res->f6i->fib6_src.plen,
+> +						 rt);
+> +		}
+> +		return 0;
+> +	}
+
+[Severity: High]
+Can this callback be handed a nexthop that is not an IPv6 gateway
+nexthop at all?
+
+rt6_nexthop_update_pmtu() only filters reject_nh. __ip6_rt_update_pmtu()
+checks f6i->fib6_node before it walks the nexthop. After that check,
+nothing keeps the nexthop's nh_info stable for this reader.
+
+On the route delete side, fib6_purge_rt() unlinks the route from the
+nexthop right away, without waiting for a grace period:
+
+inet6_rtm_delroute()
+  ip6_route_del()
+    fib6_del()
+      fib6_del_route()
+        fib6_purge_rt()
+          list_del_init(&rt->nh_list);
+
+Once old->f6i_list is empty, fib6_check_nh_list() returns 0 early and
+fib6_check_nexthop() is never called. replace_nexthop() then no longer
+checks the new definition against IPv6 routes. A replace can publish
+an FDB nexthop or an AF_INET nexthop through
+rcu_assign_pointer(old->nh_info, newi). replace_nexthop_grp() can do
+the same through old->nh_grp.
+
+CPU0 (PTB, softirq)                 CPU1 (netlink)
+__ip6_rt_update_pmtu()
+  rcu_read_lock()
+  f6i->fib6_node still set
+                                    RTM_DELROUTE
+                                      fib6_purge_rt()
+                                    RTM_NEWNEXTHOP NLM_F_REPLACE
+                                      replace_nexthop_single()
+  nexthop_for_each_fib6_nh()
+    rt6_nexthop_update_pmtu()
+      reject_nh is false
+      rt6_nh_update_pmtu()
+
+For an FDB nexthop, fib6_nh_init() and nh_create_ipv4() leave
+fib_nh_dev NULL. rt6_find_cached_rt() misses. When f6i->fib6_pmtu is
+0, fib6_mtu() then calls __in6_dev_get(NULL). When fib6_pmtu is set
+and is above the reported MTU, ip6_rt_cache_alloc() passes the NULL
+device from ip6_rt_get_dev_rcu() to dev_net().
+
+For an AF_INET nexthop, the nh_info union holds a struct fib_nh.
+rt6_find_cached_rt() and rt6_insert_exception() would then read
+rt6i_exception_bucket from whatever struct fib_nh stores at that
+offset.
+
+Before this patch the nexthop walk used fib6_nh_find_match(). It
+compares nh->fib_nh_dev against the non-NULL dst_dev_rcu(dst) and
+checks the gateway, so none of these nexthops could be selected.
+
+RTM_DELROUTE and RTM_NEWNEXTHOP need only CAP_NET_ADMIN in the netns.
+The PTB side runs in softirq from icmpv6_rcv(). This looks reachable
+from an unprivileged user namespace, and it would crash the whole
+host.
+
+The comment above the callback already says a concurrent replace can
+install a blackhole. Doesn't the same argument apply to FDB and IPv4
+nexthops? Should rt6_nexthop_update_pmtu() also skip nexthops where
+nhi->family != AF_INET6 or nhi->fdb_nh is set? Or does something else
+keep these nexthops off a route that is still visible here?
+
+[ ... ]
+
+> @@ -2955,47 +3007,44 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
+>  		/* update rt6_ex->stamp for cache */
+>  		if (rt6->rt6i_flags & RTF_CACHE)
+>  			rt6_update_exception_stamp_rt(rt6);
+> -	} else if (daddr) {
+> -		struct fib6_result res = {};
+> -		struct rt6_info *nrt6;
+> -
+> -		rcu_read_lock();
+> -		res.f6i = rcu_dereference(rt6->from);
+> -		if (!res.f6i)
+> -			goto out_unlock;
+> +	}
+>  
+> -		res.fib6_flags = res.f6i->fib6_flags;
+> -		res.fib6_type = res.f6i->fib6_type;
+> +	if (!daddr)
+> +		return;
+>  
+
+[Severity: Medium]
+Is the removal of the else here intended? It changes the behaviour for
+RTF_CACHE dsts.
+
+rt6_cache_allowed_for_pmtu() returns false for any RTF_CACHE dst. Before
+this patch, an RTF_CACHE dst was only updated in place and never caused a
+FIB exception to be created.
+
+Now every RTF_CACHE dst that has from set also takes the exception
+creation walk, keyed on iph->daddr or sk->sk_v6_daddr.
+
+This shows up most for the uncached clone that ip6_pol_route() builds for
+FLOWI_FLAG_KNOWN_NH lookups on gateway-less routes:
+
+net/ipv6/route.c:ip6_pol_route() {
+    ...
+	} else if (unlikely((fl6->flowi6_flags & FLOWI_FLAG_KNOWN_NH) &&
+			    !res.nh->fib_nh_gw_family)) {
+		/* Create a RTF_CACHE clone which will not be
+		 * owned by the fib6 tree.  It is for the special case where
+		 * the daddr in the skb during the neighbor look-up is different
+		 * from the fl6->daddr used to look-up route here.
+		 */
+		rt = ip6_rt_cache_alloc(&res, &fl6->daddr, NULL);
+    ...
+}
+
+ip6_rt_cache_alloc()->ip6_rt_copy_init()->rt6_set_from() still sets
+from on that clone. This path can be reached through raw IPV6_HDRINCL
+sends, seg6_local End.X with nhaddr, nf_dup_ipv6/TEE and IPVS.
+
+Suppose such a clone leaves through an ip6 tunnel. ip6_tnl_xmit() calls
+skb_dst_update_pmtu_no_confirm(skb, mtu) on it, with iph pointing at the
+inner header:
+
+__ip6_rt_update_pmtu()
+  rt6_nh_update_pmtu()
+    rt6_find_cached_rt()       /* misses for iph->daddr */
+    ip6_rt_cache_alloc(res, iph->daddr, ...)
+    rt6_insert_exception()
+
+Wouldn't this insert exceptions keyed by iph->daddr into the nexthop
+bucket of the route that was looked up for fl6->daddr?
+
+With raw HDRINCL, the user chooses iph->daddr independently of the
+sendto() address. This also affects single-path routes, not just
+multipath ones.
+
+Each successful insert:
+
+- calls fib6_update_sernum() under tb6_lock, which invalidates the cached
+  dsts under that node
+- adds the route to the gc list
+- can evict legitimate exceptions through rt6_exception_remove_oldest()
+
+If the mis-keyed address is not routed via f6i, its exception is never
+looked up. It only occupies the bucket until it expires.
+
+Socket-based updates (iph == NULL) are affected as well. Take a real
+exception dst whose rt6i_dst differs from sk->sk_v6_daddr, for example
+because of a routing header. Such an update would now create extra
+exceptions keyed by the final daddr.
+
+The commit message only describes spreading the update across the paths
+of a multipath route.
+
+Should RTF_CACHE dsts skip the exception walk as they did before? If the
+change is intended, should the commit message describe it?
+
+[ ... ]
+
 -- 
-2.50.1 (Apple Git-155)
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214093428.38906-1-deliran%40verdict.gg
