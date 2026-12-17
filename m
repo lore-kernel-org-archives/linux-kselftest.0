@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514036;
-	b=02MLplA55fo0DEqeMCWHhfRFRHM8rKcUtHK+AuQJL7RR8uk61ciku4CB0wX/5GmnI55l
-	 oETEOacnNXRRYAilmA7g9z0d63NmfUs3CVBtBI3Os1lzqXC0jg5jDZtKDSf0PbEF44MDF
-	 WBtFcxgHwsHDBm0fPC4Bk08/oMlY5gFnFzcvZ5nTVviKxR9V5fxCRmwfNS4u+ST27OmBs
-	 Nd9Ty/nU6mDSaJ73L14BtW/ufZ/ROO4FprfmAVYWFlbfJ6QX7WFLlYhr0FP+eCzYtY0iT
-	 72tt64F2WcvdN8qZM4j3Py8qpvSwDttBr4nYqCtHl7W/swXwPRAY0ab3O5zPpprYHPw==
+	t=1797514037;
+	b=04sFDwq9z03XD8NpPjSba2lu2iwllwy3+GBGOSxo6eRy3u2r5FT81oUDIaUXxKbQO3y2
+	 WYETGYRg2Af30TVe2hjbUFbSiq2wGOhVHTK6d6mruIxZMk2GYqbcjFum7wTXSR3aVX2G7
+	 jaUdE/llAr7/zCUaYbM1dePZYo8DAI2f79aZgG2oEI8YXtwq6JzSrJDe9nPMFIjtnwy5V
+	 JSPHh1mrO/nAAj4Gi/zpaDxky58T+IK167+lQOaAznV+j3QpBA3/RJowSA2Sl943d7gT/
+	 IHum6sGGDoOwdlncVXUXKwKDws6yN9zyEtzZGkD1u5hcUVH/xDXXmJ5fcH8tU72yzNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514037;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+GZ08wbAalM/fTL9SKnyBWw/EpMMezLqJb5oLitV/HA=;
-	b=dOSN7FCqoFT/wOVMtvn1uVzFD7XqKtiwxyI/i5n7/2OoglRlRnduP205AyoArwaa1IU8
-	 ZXebR9NWKI6xA6ZDgYl4Px35vToNQNaayuQBUur73TeEi3piFm9Zfz7FTbLH0B/3+ZuLT
-	 yAG9V3nQVN0+ZxPJFASH8EwQ08uGa8/3yVhkk8HMhILxvrDLHcWICprt4pZr9hphK1Suk
-	 4WU93n3OakVdfzhK/FYSA6ZuQxNBwTOqJQq86dvZ9s14xvo0Q2NyI+g6CuXmIgy+gqnNf
-	 YZ4jUCkeVwiZDfmMiscmIJE/Z9UuQxdWwW/aN5DH7OOVaQ+zOt9IWW7tHrflR1yDPrg==
+	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
+	b=eMN8D3G4kN4qeyX11YrQkVZWVGP/MtljEfNMcT+G8IwgqDBsU5TGfDwzpJ0fSxphA/Ln
+	 9VP9kB0kDTPlzhRTxORK1K0/aoPI6Kzm8CHDX7LIZPq4dKtTDcj+D2BlPpzwqc4Xlnghm
+	 78EfzxQ8Qdc7n42J4fS1AYGuZP5nUhHMPPC2cwAmT0GuqszmDiOjfqH2oiweeOq7FazSy
+	 IVAi8afglKoPV/3YAKMn5vF6LN3VL8IoZyIC3L55ES2u9qnw7GAzreEHmig1m+VZZDBB1
+	 SnzPkiG6AwtmOaWZEfygCH99n72L3kpqg5VpCgYJ0sTRpuO2Ekfg8pmQMgv9Dvi3m6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pn/jIOsP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F88B606A689;
-	Thu, 17 Dec 2026 13:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2442606A6A2;
+	Thu, 17 Dec 2026 13:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pn/jIOsP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF5D1F01571;
-	Thu, 17 Dec 2026 13:27:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNbQDIT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EF71F01805;
+	Thu, 17 Dec 2026 13:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514036;
-	bh=+GZ08wbAalM/fTL9SKnyBWw/EpMMezLqJb5oLitV/HA=;
+	s=k20260515; t=1797514037;
+	bh=O7hPzMP+k0z1BPWp0ng79zQEpY6AGN9ecyabThuW3OM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pn/jIOsPND3CZ3D+n1wiqtioLBR1bTo4ZBKbVgv7V7CQpyTZDcZTwxjxZnGoMKHaC
-	 jm/bHpJQafdsCeTR8HRJ822QQTRUIKqT4oE1NN+bgJRiqTC0LoVHSENqHi9du2v9Gb
-	 P3NxuCHZwtw38mKGP+XKlzCEupMWR0YAC6BcTE0J4Y1anRGmwHuQ8PZEJj30Qn1pCF
-	 IcQ8o2kVc+GXAk1oDQ8oMgzmIPnm4nmPE0hXLe8M0geFFFbhYLV+ajj/AxLRr3MHI6
-	 9BQuxaPsdlUsyhT9aHNtpa4tqUi3/9+v7Hevzyp/ZO5HibPGKj8tuGQ4WkXLBGKekZ
-	 geEF32d8PnmFA==
+	b=UKNbQDITS9cEfU3F234GNUyNiupVnaJOPQ3la6nan9COPGKlU9dXP60BxOFkhUUhZ
+	 AUuTFYvFGnkqY0NO+1iZfj9KcdRjPUann6xxMV1lZw7heLcvWTQev5j4G06bCscrx4
+	 2jncVL8dHtUtV/6ZgeRTsVQ30QfmCWixxXuyH/dHXrh2glbkGywkIdVQAs3StxxGf6
+	 u8Elo2Nz6O3oMMhzNmHKf6Zzy7/9JY/CK2OUj59D/kbqDhhGJ1vw/zw94Ggd6IQwuM
+	 8XeyQC/HldQ5nOV0MzHHFGswJwDHmr7ZGW2tMRtOhCFxXFdFWOlPovz2KuH7S/GD7t
+	 8sPcMNzcOcpYA==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 08:26:51 -0500
-Subject: [PATCH v2 7/8] nfsd: count a timestamp delegation the holder wrote
- through as modified
+Date: Thu, 17 Dec 2026 08:26:52 -0500
+Subject: [PATCH v2 8/8] selftests/nfsd: test timestamp delegations as a
+ local process sees them
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-wt-v2-7-6806816116be@kernel.org>
+Message-Id: <20261217-delegts-wt-v2-8-6806816116be@kernel.org>
 References: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 In-Reply-To: <20261217-delegts-wt-v2-0-6806816116be@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,257 +64,407 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8827; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=Qr87Xom8slt4tXwopAGgHyqhLjZnQNhHjsPgkMqMSwk=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+Ms7EmE6vmkVBs+LJR5U1NHQnaM+82Y8M3Yh
- z5NiIBLZo6JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjLAAKCRAADmhBGVaC
- Fdk/D/4yOdv8mIfQrZ7B/oiRr6EzJxZDaR0TgHaTsKos37Q4cX61tyTbrTyWqHd+8nQKCUs3G40
- n7BIYODRwqLZgGCH6k0rL17jPQQR/PUMDsBOPXtLJxj9lQYGxP0iJy2WJOrcgaN9hxbjmPfOHBl
- wCBbYftxiEScMTlXDEpeWy7oroetzYvM/i2tNQN4zCW3NgEyLxSnV+jxxwmt78GI6wLq0gy6MzJ
- FBwGw2TuLRmUEI9w7yRvoh1Fj0Fy5mDk22/r6JaXv210drqtWMQhKlO2JLmOJxIzkfNENBrmLl5
- JnsKHj9ojXNhAnSFN5RVl1cpfXUraXwNlxqluLXA2HbeowwV/mpYEtVFTymBaJwifSGtovOcqam
- uNQMatks4+CZoffDt91LR2ZkKGwLHeHtacqi7Wq6He2OH90fQKat2+88tPQgSs0uoIf4SrHBY6m
- BTOEZy+6TFxuPFDdImA+1YIRC5lXRcLUtT/WYkskW7dVz+rJljJ2Bsr2Nq3RxYWY+w7tQaQDf+U
- vlWjEhrf+mwYAoHCSigMtfsD10CdkeyEyypx+EoTGklQo/5vJ0QVklf050xKg9gMICKHbBTjRrv
- Eh9krzOwc8zpAn0y31kbBai02S4D1jPe76FyaD2cax8TgbKO7YqckAapG+XDL+6eG9DwQOn5bib
- mlzrDVSLk00Afqw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14938; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=zJ1Ho/BY64Xo17JWPUJS9/sCq9XBlPWQodkFxZBwZ8A=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrI+MsCrSemscE99R5GuaO5AJsCb/VGrrVeeog/
+ /NPNSF1HV+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayPjLAAKCRAADmhBGVaC
+ FbuYD/42Y/wqlbHs/3b2Df8NX3kGG3DqlSG/mWN7IWCHNFK5QXMPkzuf920b7stV4YvvjiwUDSD
+ oFtrR9Rwrk1fRmkRyZTokXkJy0tDr7Ne5RDNlj+kWCRPpUJFB15DBpYQzh20hZTtvekmKLsiBJu
+ CQsuk4wwryk0UFHi6Kdbu/Qmecjg+LzdN81cfrTzceVgZmCRivV1iCkC312LflUhZMY+NDCuB/4
+ az/nphM3u7j8spXjTgtNmaVsUPmGmGVY2LoRn/hd/YaCtPQ40iDCJ/seA71+ULzRJOO8IMmX8uh
+ m4uH/0fLjU1wpygH8+JhIerbMQXYeWSNH6Jc6VGJYFz8uuZXl72E7GDko7hTrJDEgNRZ2sgYtmt
+ GVIwlp9f248p0InDLBPPmp43FJgPsqqS9ESTldE5NHoutJi2YhvB7E8fbIQONm134BzXtEXuI88
+ CMHGoy+VTJXQk9GL95kTR/vHHNqzm78p0BK6BYJh3tOwHK2VL2hAcasWtth6mCO1/GyVQFSWOIy
+ GITcFGPZYsmkNip2YETDLCSVbd6mSCCp5PNS6J69hMEdzceeyCx48Fp1rHDHvz5IrsPgx/XTe03
+ KM+On1oPbsiUnUk3ZHdH/pEDhgg1Hr4hcyDEZDtOG2x3zADS1T3NWqk+lG5hpTFwTE3xuPAFkyn
+ ZoVkadO6bTD4x7A==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-When another client's GETATTR conflicts with a write delegation, NFSD
-asks the holder for its change attribute and size with CB_GETATTR. Per
-RFC 8881, section 10.4.3, the holder reports a change only while it
-holds data the server hasn't seen: the Linux client returns the change
-attribute it had at grant, plus one while it has writebacks
-outstanding. Data the holder has already written is meant to show in
-the server's own change attribute.
+In a private network and mount namespace, start an NFSv4-only nfsd that
+exports a tmpfs, mount it with the kernel's NFSv4.2 client over
+loopback, write files under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations,
+break the delegations with a local open, and stat the exported files
+directly:
 
-Under a timestamp delegation it doesn't. FMODE_NOCMTIME keeps the
-holder's WRITEs from moving ctime, and with it the change attribute,
-and NFSD reports the change attribute from grant unless a CB_GETATTR
-reply showed a different change attribute or size. After the holder
-writes and closes a file, which flushes its data, and keeps the
-delegation, a same-size overwrite never shows: every CB_GETATTR finds
-the holder flushed, and other clients see the change attribute from
-grant until the delegation is returned, even as the holder's newer mtime
-is applied.
+- flushed write: while the client holds the delegation, its flushed
+  WRITE doesn't move the file's mtime, and once the delegation is
+  returned, the file's mtime is the one the client gave its write. So
+  mtime never goes back below what a local process saw. Fails if the
+  client's own mtime didn't move with the write.
+- newer client time: a time the client sets past the server's mtime is
+  applied when the delegation is returned. Fails if the delegation was
+  returned before the recall.
 
-NFSD already notes in dl_written that the holder wrote through a
-timestamp delegation, for WRITE, ALLOCATE, DEALLOCATE and LAYOUTCOMMIT.
-Count a delegation with dl_written set as modified, so the change
-attribute other clients see moves past the one at grant. dl_written is
-now read without fi_lock, so annotate its accesses.
+The server, its exports, mountd and its lease and grace settings go away
+with the namespaces. nfs-utils runs there with empty configuration, so
+that the host's can't put the export table outside the private state
+directories or move the server's port or its lease and grace times. The
+run inside the namespaces checks that they are new, and that it holds
+the instance lock, before it touches anything. LOCALIO can only be
+turned off host-wide: the test turns it off while it runs, restores it
+first thing in its cleanup, and takes a lock so that only one instance
+runs at a time. The cleanup ignores TERM, which the kselftest runner
+doesn't follow with KILL, so it bounds the unmount itself. The test
+needs root, unshare, ip, flock and nfs-utils, and skips when leases are
+disabled, when it can't create the namespaces or mount nfsd in them, or
+when nfsd or the client lacks NFSv4 or NFSv4.2 support. A test whose
+client didn't get a timestamp delegation skips, and if neither did, the
+whole run reports a skip rather than a pass.
 
-CLONE and COPY don't set dl_written, as they stamp the destination's
-times themselves, and DELEGRETURN would replace those with the current
-time. Stamping moves the inode's change attribute, but not the one other
-clients see. So mark the delegation modified directly, through the
-destination stateid, once the checks pass and before the data changes,
-as one that fails part way may have changed some of the data. The
-marking returns early, without fi_lock, when the file has no delegation.
-
-Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4proc.c  | 62 ++++++++++++++++++++++++++++++++++++++++++++++-------
- fs/nfsd/nfs4state.c | 13 ++++++++++-
- 2 files changed, 66 insertions(+), 9 deletions(-)
+ tools/testing/selftests/nfsd/Makefile            |   3 +
+ tools/testing/selftests/nfsd/config              |   5 +
+ tools/testing/selftests/nfsd/nfsd_deleg_times.sh | 312 +++++++++++++++++++++++
+ 3 files changed, 320 insertions(+)
 
-diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index 0be61443e4cb..8ec40d0809a1 100644
---- a/fs/nfsd/nfs4proc.c
-+++ b/fs/nfsd/nfs4proc.c
-@@ -1587,12 +1587,38 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
- 							      struct nfs4_delegation, dl_perfile);
+diff --git a/tools/testing/selftests/nfsd/Makefile b/tools/testing/selftests/nfsd/Makefile
+index 25c9346954be..d671db3b330d 100644
+--- a/tools/testing/selftests/nfsd/Makefile
++++ b/tools/testing/selftests/nfsd/Makefile
+@@ -7,4 +7,7 @@ TEST_GEN_PROGS += nfsd_lockd_netlink
+ TEST_GEN_PROGS += nfsd_netns_isolation
+ TEST_GEN_PROGS += nfsd_netns_stress
  
- 		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
--			dp->dl_written = true;
-+			WRITE_ONCE(dp->dl_written, true);
- 	}
- 	spin_unlock(&fi->fi_lock);
- }
- #endif
- 
-+/*
-+ * CLONE and COPY stamp the destination's times themselves, which moves its
-+ * change attribute, but other clients' GETATTRs report the change
-+ * attribute from grant until a timestamp delegation counts as modified.
-+ * Mark it so before the data changes: one that fails part way may have
-+ * changed some. An unhashed delegation answers no more GETATTRs, so
-+ * fi_delegations will do.
-+ */
-+static void nfsd4_file_mark_deleg_modified(struct nfs4_file *fi)
-+{
-+	struct nfs4_delegation *dp;
++TEST_PROGS := nfsd_deleg_times.sh
++TEST_INCLUDES := ../kselftest/ktap_helpers.sh
 +
-+	/*
-+	 * A delegation granted after this check isn't the one the caller's
-+	 * operation was done under, so it needn't be marked.
-+	 */
-+	if (list_empty(&fi->fi_delegations))
-+		return;
-+	spin_lock(&fi->fi_lock);
-+	dp = list_first_entry_or_null(&fi->fi_delegations,
-+				      struct nfs4_delegation, dl_perfile);
-+	if (dp && dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
-+		dp->dl_cb_fattr.ncf_file_modified = true;
-+	spin_unlock(&fi->fi_lock);
+ include ../lib.mk
+diff --git a/tools/testing/selftests/nfsd/config b/tools/testing/selftests/nfsd/config
+index c6407806b58b..2ef032cabcd5 100644
+--- a/tools/testing/selftests/nfsd/config
++++ b/tools/testing/selftests/nfsd/config
+@@ -12,6 +12,11 @@ CONFIG_INOTIFY_USER=y
+ CONFIG_SUNRPC=y
+ CONFIG_NFSD=y
+ CONFIG_NFSD_V4=y
++# nfsd_deleg_times.sh mounts the export with the kernel client, all in
++# its own network namespace
++CONFIG_NFS_FS=y
++CONFIG_NFS_V4=y
++CONFIG_NFS_V4_2=y
+ 
+ # nfsd_netns_stress leans on lockdep to find anything; without these the
+ # soak still runs but proves very little.
+diff --git a/tools/testing/selftests/nfsd/nfsd_deleg_times.sh b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+new file mode 100755
+index 000000000000..cc97908204b7
+--- /dev/null
++++ b/tools/testing/selftests/nfsd/nfsd_deleg_times.sh
+@@ -0,0 +1,312 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Timestamp delegations (RFC 9754) as a local process on the server sees
++# them. An NFSv4.2 client mounts a tmpfs exported by an nfsd running in a
++# private network and mount namespace, over loopback, and writes files
++# under OPEN_DELEGATE_WRITE_ATTRS_DELEG delegations. A local process
++# stats the exported files directly.
++#
++# - The client is the authority for the file's times while it holds the
++#   delegation: its flushed WRITE doesn't move mtime, and when it returns
++#   the delegation, the mtime the client gave its write is the file's
++#   mtime. mtime never goes back below what a local process saw.
++# - A time the client sets past the server's mtime is applied when the
++#   delegation is returned.
++#
++# The server, its exports, mountd and its lease and grace settings live
++# and die with the namespaces. LOCALIO, which would bypass nfsd for the
++# client's I/O, can only be turned off for the whole host: it is off
++# while the test runs, and restored afterwards.
++#
++# Needs root, unshare, ip, and nfs-utils (rpc.nfsd, rpc.mountd, exportfs,
++# mount.nfs4).
++
++SELF="$(readlink -f "$0")"
++DIR="$(dirname "$SELF")"
++source "${DIR}"/../kselftest/ktap_helpers.sh
++
++# stat's decimal point and the messages matched below
++export LC_ALL=C
++
++NFSD=/proc/fs/nfsd
++LOCALIO=/sys/module/nfs/parameters/localio_enabled
++LOCK=/run/nfsd_deleg_times.lock
++NS_ARG=--in-private-namespaces
++WORK=
++MOUNTD_PID=
++NFSD_STARTED=
++SAVED_LOCALIO=
++DELEG=
++
++skip_all() {
++	ktap_skip_all "$*"
++	exit "$KSFT_SKIP"
 +}
 +
- /*
-  * An operation that changes the data of @nf's file, found with
-  * FMODE_NOCMTIME set, marks the timestamp delegation whose file it is
-@@ -1660,7 +1686,8 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- static __be32
- nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		  stateid_t *src_stateid, struct nfsd_file **src,
--		  stateid_t *dst_stateid, struct nfsd_file **dst)
-+		  stateid_t *dst_stateid, struct nfsd_file **dst,
-+		  struct nfs4_stid **dst_stid)
- {
- 	bool crossed;
- 	__be32 status;
-@@ -1696,7 +1723,7 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	}
- 
- 	status = nfs4_preprocess_stateid_op(rqstp, cstate, &cstate->current_fh,
--					    dst_stateid, WR_STATE, dst, NULL);
-+					    dst_stateid, WR_STATE, dst, dst_stid);
- 	if (status)
- 		goto out_put_src;
- 
-@@ -1712,6 +1739,10 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- out_put_dst:
- 	nfsd_file_put(*dst);
- 	*dst = NULL;
-+	if (dst_stid && *dst_stid) {
-+		nfs4_put_stid(*dst_stid);
-+		*dst_stid = NULL;
-+	}
- out_put_src:
- 	nfsd_file_put(*src);
- 	*src = NULL;
-@@ -1736,6 +1767,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 		union nfsd4_op_u *u)
- {
- 	struct nfsd4_clone *clone = &u->clone;
-+	struct nfs4_stid *dst_stid = NULL;
- 	struct nfsd_file *src, *dst;
- 	bool sync_failed = false;
- 	bool nocmtime;
-@@ -1744,10 +1776,14 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	int host_err;
- 
- 	status = nfsd4_verify_copy(rqstp, cstate, &clone->cl_src_stateid, &src,
--				   &clone->cl_dst_stateid, &dst);
-+				   &clone->cl_dst_stateid, &dst, &dst_stid);
- 	if (status)
- 		goto out;
- 
-+	if (dst_stid) {
-+		nfsd4_file_mark_deleg_modified(dst_stid->sc_file);
-+		nfs4_put_stid(dst_stid);
-+	}
- 	nocmtime = nfsd4_file_nocmtime(dst);
- 	host_err = nfsd_clone_file_range(src->nf_file, clone->cl_src_pos,
- 					 dst->nf_file, clone->cl_dst_pos,
-@@ -2231,18 +2267,21 @@ nfsd4_setup_inter_ssc(struct svc_rqst *rqstp,
- {
- 	struct svc_fh *s_fh = NULL;
- 	stateid_t *s_stid = &copy->cp_src_stateid;
-+	struct nfs4_stid *dst_stid = NULL;
- 	__be32 status = nfserr_inval;
- 
- 	/* Verify the destination stateid and set dst struct file*/
- 	status = nfs4_preprocess_stateid_op(rqstp, cstate, &cstate->current_fh,
- 					    &copy->cp_dst_stateid,
--					    WR_STATE, &copy->nf_dst, NULL);
-+					    WR_STATE, &copy->nf_dst, &dst_stid);
- 	if (status)
- 		goto out;
- 
- 	status = nfsd4_interssc_connect(copy->cp_src, rqstp, &copy->ss_nsui);
- 	if (status)
- 		goto out;
-+	if (dst_stid)
-+		nfsd4_file_mark_deleg_modified(dst_stid->sc_file);
- 
- 	s_fh = &cstate->save_fh;
- 
-@@ -2254,6 +2293,8 @@ nfsd4_setup_inter_ssc(struct svc_rqst *rqstp,
- 
- 	status = 0;
- out:
-+	if (dst_stid)
-+		nfs4_put_stid(dst_stid);
- 	return status;
- }
- 
-@@ -2303,11 +2344,12 @@ nfsd4_setup_intra_ssc(struct svc_rqst *rqstp,
- 		      struct nfsd4_compound_state *cstate,
- 		      struct nfsd4_copy *copy)
- {
-+	struct nfs4_stid *dst_stid = NULL;
- 	__be32 status;
- 
- 	status = nfsd4_verify_copy(rqstp, cstate, &copy->cp_src_stateid,
- 				   &copy->nf_src, &copy->cp_dst_stateid,
--				   &copy->nf_dst);
-+				   &copy->nf_dst, &dst_stid);
- 	if (status)
- 		return status;
- 
-@@ -2318,8 +2360,12 @@ nfsd4_setup_intra_ssc(struct svc_rqst *rqstp,
- 	 */
- 	if (file_inode(copy->nf_src->nf_file) ==
- 	    file_inode(copy->nf_dst->nf_file))
--		return nfserr_inval;
--	return nfs_ok;
-+		status = nfserr_inval;
-+	else if (dst_stid)
-+		nfsd4_file_mark_deleg_modified(dst_stid->sc_file);
-+	if (dst_stid)
-+		nfs4_put_stid(dst_stid);
-+	return status;
- }
- 
- static void nfsd4_cb_offload_release(struct nfsd4_callback *cb)
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 91f25f1fce2f..63013becb077 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -1503,7 +1503,7 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
- 	smp_mb();
- 
- 	/* was it never written? */
--	if (!dp->dl_written)
-+	if (!READ_ONCE(dp->dl_written))
- 		return;
- 
- 	/* did it get a setattr for the timestamps at some point? */
-@@ -11441,11 +11441,22 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
- 		status = nfs_ok;
- 		goto out_status;
- 	}
-+	/*
-+	 * The holder reports a change only while it holds data the server
-+	 * hasn't seen (RFC 8881, section 10.4.3). Data it has written to
-+	 * the server must show in the server's own change attribute, but
-+	 * under a timestamp delegation FMODE_NOCMTIME keeps that from
-+	 * moving, so a timestamp delegation the holder wrote through counts
-+	 * as modified too.
-+	 */
- 	if (!ncf->ncf_file_modified) {
- 		if (ncf->ncf_initial_cinfo != cb->change)
- 			ncf->ncf_file_modified = true;
- 		else if (i_size_read(inode) != cb->size)
- 			ncf->ncf_file_modified = true;
-+		else if (deleg_attrs_deleg(dp->dl_type) &&
-+			 READ_ONCE(dp->dl_written))
-+			ncf->ncf_file_modified = true;
- 	}
- 	/*
- 	 * The holder of a timestamp delegation is the authority for atime
++# Outside the namespaces: check what's needed, then run in new ones. An
++# argument marks the run inside them, which an inherited environment
++# can't do, and the run inside checks that they are new.
++if [ "$1" != "$NS_ARG" ]; then
++	ktap_print_header
++	[ "$(id -u)" -eq 0 ] || skip_all "must be run as root"
++	for cmd in unshare ip flock rpc.nfsd rpc.mountd exportfs mount.nfs4 \
++		   stat timeout touch; do
++		command -v $cmd > /dev/null || skip_all "$cmd not found"
++	done
++	# nfsd grants delegations only if leases are enabled
++	[ "$(cat /proc/sys/fs/leases-enable 2> /dev/null)" != 0 ] ||
++		skip_all "leases are disabled (fs.leases-enable)"
++	unshare --net --mount true 2> /dev/null ||
++		skip_all "can't create network and mount namespaces"
++	# One instance at a time: LOCALIO is shared by the whole host
++	exec 9> "$LOCK" || skip_all "can't create $LOCK"
++	flock -n 9 || skip_all "another instance is running"
++	exec unshare --net --mount --propagation private "$BASH" "$SELF" "$NS_ARG"
++fi
++
++# setup() overlays /run, /var/lib/nfs and the NFS configuration, and
++# starts nfsd: do that only in namespaces of this test's own, whatever
++# the argument says,
++for ns in net mnt; do
++	self=$(readlink /proc/self/ns/$ns) && init=$(readlink /proc/1/ns/$ns) &&
++		[ "$self" != "$init" ] ||
++		skip_all "$NS_ARG given outside new namespaces"
++done
++# and only with the instance lock, which the run outside passes on fd 9
++flock -n 9 2> /dev/null || skip_all "$NS_ARG given without the instance lock"
++
++cleanup() {
++	# Restore LOCALIO first, and even if the runner's timeout fires
++	# now, so that a stuck unmount can't leave it off host-wide
++	trap '' HUP INT TERM
++	[ -n "$SAVED_LOCALIO" ] && echo "$SAVED_LOCALIO" > "$LOCALIO"
++	exec 3>&- 2>/dev/null
++	if [ -n "$WORK" ]; then
++		# A plain unmount lets the client's last RPCs, such as a
++		# delayed CLOSE, finish while nfsd still answers them. TERM
++		# is ignored here and the runner doesn't follow it with
++		# KILL, so bound it, or a stuck one would hang the runner.
++		timeout -s KILL 60 umount "$WORK/mnt" 2>/dev/null ||
++			umount -f -l "$WORK/mnt" 2>/dev/null
++		exportfs -u "127.0.0.1:$WORK/export" 2>/dev/null
++	fi
++	# All in this test's own network namespace
++	[ -n "$NFSD_STARTED" ] && rpc.nfsd 0 2>/dev/null
++	# mountd ignores TERM while it starts, and has nothing to save
++	[ -n "$MOUNTD_PID" ] && kill -KILL "$MOUNTD_PID" 2>/dev/null &&
++		wait "$MOUNTD_PID" 2>/dev/null
++	if [ -n "$WORK" ]; then
++		umount "$WORK/export" 2>/dev/null
++		rm -rf "$WORK"
++	fi
++}
++
++# A file's mtime in nanoseconds, as stat(2) reports it
++mtime_ns() {
++	local t
++
++	t=$(stat -c %.9Y "$1") || return 1
++	echo $(( ${t%.*} * 1000000000 + 10#${t#*.} ))
++}
++
++ns_to_ts() {
++	printf '%d.%09d' $(( $1 / 1000000000 )) $(( $1 % 1000000000 ))
++}
++
++deleg_state() {
++	grep -h "type: deleg" $NFSD/clients/*/states 2>/dev/null | grep "\"/$1\""
++}
++
++# Open $1 on the client as fd 3 until the open gets a write delegation,
++# and set DELEG to its state line. Grace has to end first. Not run in a
++# subshell, which would close fd 3.
++open_with_deleg() {
++	for _ in $(seq 1 60); do
++		exec 3<>"$WORK/mnt/$1"
++		DELEG=$(deleg_state "$1")
++		[ -n "$DELEG" ] && return 0
++		exec 3>&-
++		sleep 1
++	done
++	return 1
++}
++
++# Break the client's delegation on $1 with a local open, which waits for
++# the client to return it, then wait until nfsd no longer lists it.
++return_deleg() {
++	timeout 60 cat "$WORK/export/$1" > /dev/null || return 1
++	for _ in $(seq 1 30); do
++		[ -z "$(deleg_state "$1")" ] && return 0
++		sleep 1
++	done
++	return 1
++}
++
++# Open $1 with a timestamp delegation, or report why the test can't
++# run. Returns 1 for a failure, 2 for a skip, after reporting either.
++open_with_ts_deleg() {
++	local name=$1 what=$2
++
++	if ! open_with_deleg "$name"; then
++		ktap_test_fail "$what: no write delegation"
++		return 1
++	fi
++	case "$DELEG" in
++	*"access: wa"*) return 0 ;;
++	esac
++	exec 3>&-
++	ktap_test_skip "$what: client didn't get a timestamp delegation"
++	return 2
++}
++
++setup() {
++	local err saved
++
++	ip link set lo up || return 1
++	# Private copies of the state nfs-utils keeps in files
++	mount -t tmpfs tmpfs /run || return 1
++	mount -t tmpfs tmpfs /var/lib/nfs || return 1
++	mkdir -p /var/lib/nfs/v4recovery
++	touch /var/lib/nfs/etab /var/lib/nfs/rmtab
++	# And empty configuration: the host's could put that state outside
++	# the masks (state-directory-path), reapply its own lease and grace
++	# times, or move the server or the mount off what this test expects
++	: > /run/empty.conf || return 1
++	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
++		if [ -e "$conf" ]; then
++			mount --bind /run/empty.conf "$conf" || return 1
++		fi
++		if [ -d "$conf.d" ]; then
++			mount -t tmpfs tmpfs "$conf.d" || return 1
++		fi
++	done
++
++	modprobe nfsd 2> /dev/null
++	# Without a mount of its own, $NFSD would be the host's
++	mount -t nfsd nfsd $NFSD 2> /dev/null || skip_all "can't mount nfsd"
++	[ -e $NFSD/threads ] || skip_all "nfsd not available"
++	[ -e $NFSD/versions ] && grep -q "+4" $NFSD/versions ||
++		skip_all "nfsd has no NFSv4 support"
++	modprobe nfsv4 2> /dev/null
++	grep -qw nfs4 /proc/filesystems || skip_all "no NFSv4 client"
++
++	if [ -e "$LOCALIO" ]; then
++		saved=$(cat "$LOCALIO") || return 1
++		echo N > "$LOCALIO" || skip_all "can't turn LOCALIO off"
++		# Restore only what was turned off
++		SAVED_LOCALIO=$saved
++	fi
++
++	WORK=$(mktemp -d) || return 1
++	mkdir "$WORK/export" "$WORK/mnt" || return 1
++	mount -t tmpfs -o size=64M tmpfs "$WORK/export" || return 1
++
++	echo 10 > $NFSD/nfsv4leasetime || return 1
++	echo 10 > $NFSD/nfsv4gracetime || return 1
++	exportfs -o rw,no_root_squash,fsid=0,insecure,no_subtree_check \
++		"127.0.0.1:$WORK/export" || return 1
++	# NFSv4 only: no rpcbind, no MOUNT protocol, no lockd. Without the
++	# instance lock, so that a mountd left behind can't hold it.
++	rpc.mountd -F -N 2 -N 3 9>&- &
++	MOUNTD_PID=$!
++	rpc.nfsd -N 2 -N 3 4 2> /dev/null || rpc.nfsd -N 3 4 || return 1
++	NFSD_STARTED=1
++
++	if ! err=$(mount -t nfs4 -o vers=4.2 127.0.0.1:/ "$WORK/mnt" 2>&1); then
++		case "$err" in
++		*"not supported"*) skip_all "no NFSv4.2 client: $err" ;;
++		esac
++		ktap_print_msg "$err"
++		return 1
++	fi
++}
++
++# While the client holds the delegation, its flushed WRITE doesn't move
++# the file's mtime. Once the delegation is returned, the mtime the client
++# gave its write is the file's mtime, so mtime doesn't go back below
++# anything a local process saw.
++test_flushed_write() {
++	local what="flushed write" before client during after
++
++	open_with_ts_deleg f1 "$what" || return
++	before=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	# A stamp of the WRITE would differ from the mtime at create
++	sleep 0.1
++	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
++	sync "$WORK/mnt/f1" || { ktap_test_fail "$what: sync failed"; return; }
++	client=$(mtime_ns "$WORK/mnt/f1") &&
++		during=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++
++	return_deleg f1 ||
++		{ ktap_test_fail "$what: delegation not returned"; return; }
++	after=$(mtime_ns "$WORK/export/f1") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	exec 3>&-
++
++	ktap_print_msg "local mtime at open $(ns_to_ts "$before")," \
++		"after the flushed write $(ns_to_ts "$during")," \
++		"client mtime $(ns_to_ts "$client")," \
++		"after return $(ns_to_ts "$after")"
++	if [ "$during" -ne "$before" ]; then
++		ktap_test_fail "$what: mtime moved while the client held the delegation"
++	elif [ "$client" -le "$before" ]; then
++		ktap_test_fail "$what: client's mtime didn't move with its write"
++	elif [ "$after" -ne "$client" ]; then
++		ktap_test_fail "$what: client's mtime not applied on return"
++	else
++		ktap_test_pass "$what: client's mtime applied on return"
++	fi
++}
++
++# A time the client sets past the server's mtime is applied on return.
++test_newer_client_time() {
++	local what="newer client time" server want before after
++
++	open_with_ts_deleg f2 "$what" || return
++	printf 'data' >&3 || { ktap_test_fail "$what: write failed"; return; }
++	sync "$WORK/mnt/f2" || { ktap_test_fail "$what: sync failed"; return; }
++	server=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	# Half a second past the server's mtime, and in the past by the return
++	want=$(( server + 500000000 ))
++	sleep 1
++	touch -m -d "@$(ns_to_ts "$want")" "$WORK/mnt/f2" ||
++		{ ktap_test_fail "$what: touch failed"; return; }
++
++	# The time must still be the client's alone, under its delegation
++	before=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	if [ -z "$(deleg_state f2)" ] || [ "$before" -eq "$want" ]; then
++		ktap_test_fail "$what: delegation returned before the recall"
++		return
++	fi
++
++	return_deleg f2 ||
++		{ ktap_test_fail "$what: delegation not returned"; return; }
++	after=$(mtime_ns "$WORK/export/f2") ||
++		{ ktap_test_fail "$what: stat failed"; return; }
++	exec 3>&-
++
++	ktap_print_msg "server mtime $(ns_to_ts "$server")," \
++		"client set $(ns_to_ts "$want"), after return $(ns_to_ts "$after")"
++	if [ "$after" -eq "$want" ]; then
++		ktap_test_pass "$what: applied on return"
++	else
++		ktap_test_fail "$what: applied on return"
++	fi
++}
++
++trap cleanup EXIT
++setup || ktap_exit_fail_msg "setting up the NFS export failed"
++ktap_set_plan 2
++test_flushed_write
++test_newer_client_time
++# If neither test got a timestamp delegation, nothing was tested
++if [ "$KTAP_CNT_SKIP" -eq "$KSFT_NUM_TESTS" ]; then
++	ktap_print_totals
++	exit "$KSFT_SKIP"
++fi
++ktap_finished
 
 -- 
 2.56.1
