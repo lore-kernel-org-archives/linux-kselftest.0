@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507844;
-	b=ULc6QG+aNkDPNOc3HVBax/O20DaH/+A5z24v3JTeMCrkmIpaKpmxA60KfF0VDVsXSGMH
-	 dp/GNmWM8+NF+uDSwrHv+k5ZTuxY6L2/tCu/OHojomRfWaj9EBe5cGuF6X6aTDy0KRipc
-	 z/6CLly82ApGsHBgHQCH1+LFDVumD29llGaedSPER4s8FJTpibqp+Lcph5Xp4jnCTu0si
-	 myrzt2/gchpqXJXqKxciLc0lM5NukqD0idX4wOh2MXk6YXoXlUavPgle7Iwl6TVOAkwgJ
-	 HVIjkvTxKDLYYiXPGR/2ww2us3kTz07T6CuBSKbPsI/hVTxxfAY3/Q3p6h91I+zub8A==
+	t=1797508964;
+	b=OGwZc7aNN+NUe98D6fmV3fHDhWEiuBRNEClFQQ2kDT1vZSOVPex6Ay7yY2NcBz3LO4tO
+	 jUonQo2MCpQvaCMVYhhqMbMuuNHgGLXSi3N+E8feydAc/Or7FMuwjvrEjTsEfQXeh1rLq
+	 tYjK22AlDZvxDfY4pQ9LCirVLMpNaSvPtTCkJLpjvheOBvt+CX0ThOdWiovXhqeZbSAqD
+	 NnBQSjEZ2Zcm96nAtWrYun/tYQnzPdqgcVwMTJ9ASRjdOYxQwdBHxwHfDjhrMNAOyqbyf
+	 44k2FJM8U+Eqd7eqhYgAcBsLvIr9MwGCcuzuFUhjCgJ5qh8SC7UPY5Q2mWE/HF4Hi1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507844;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
-	b=ShtcZdbKxitC50kMmPcLVfw30jnH5pFWVXPA8oddRbMPtKCAULTKugYI+AneQulWnnI5
-	 WUo1h/wujv4gORB9cIY1qj0i8ri5GNyErfnZr7YZWUVosiZeuVPO24n6+zGPZwh9VsX5e
-	 6PxAbX6qFIiDekDj5Iv09HFiN/SlxC2Wm+ilXuoHvx0aTAjbtlH1INsFna/p83jVQjM6w
-	 8qJZK5QegNWUi1ogcBEgOO/o9p6kOUpSTk6RqhQvq6G6VU7J+TUeekc8PYZSHifZHyjTs
-	 sM5eAgydQw2tmRu2b42RiNIXCTV/WvXhlWopiVVx58dFv4Cg/5vOuk04kYQSX79OlEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508964;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=Px+HWvmqSd7KqCfe3ECu8G6jtVRGT8meyLLMebgekG8=;
+	b=isx8/e8QCB2ngVMIkdN2rrFj7qaSxFKpctwzl63+uI3dmPFM1qqljynLKHSazn2KE2CW
+	 1CUnoh7vLgvih92y8K4dCXcERUxouAOkiULIykPOK+kazYhrrurPPy/mqCl0mlom+fMMZ
+	 iRMPetDq93O1ke749Z5X33mH+mPhlmrvhixXD+kZ4keQILAKNGJVtR38rr0rp3R1R+gve
+	 wpESGVmZlU4n89BQeOia8kz+tKIrdDy/dqSAfLN0o/QY/HBKckL36qbzK8ujZKbWT/5ds
+	 RyBckj/+5cU0kCiON8EXszGWMm9K6BH+ax4z21qOnl4aa+DxoM9bI3PxQCZkXOxVVhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=purgvft5;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B3C606A31D;
-	Thu, 17 Dec 2026 11:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8B1606A31D;
+	Thu, 17 Dec 2026 12:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9JT6T6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50CE71F00936;
-	Thu, 17 Dec 2026 11:44:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507844;
-	bh=9LDvFJb/hMoUHiPh1I1yLvRcuLJhLu64wdyfRUt00IE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=l9JT6T6BODFsdMqlJCAfzjqAsR9xa+KwWFh+uSnQENXjVjguCh2IzSCtNtwv1eqwU
-	 fHkjPEkZUJackJ62yWZ/uYqhkq/I1wIphwXHSAJ5dfJ02z9HifsHpv/kHjYJ3F+l5v
-	 wUjoqLwmahx2sZYyWC0xaQje4QUuxiM3jKFOZbTnL/JFN2QAtlKSh35rXTP20ZG5bD
-	 DeT7MN1WIznnVVbGFXwRoUw2MjAykoVQp1W2FpNZ58C38uuFFlIvo+/KB5QuiXNiuc
-	 AFmqNt4m11LnTaRyKWkaR8B8A5CDj/PJn6fKZjZPSMzFA370MJ3JqiFegLadvBBRLd
-	 o5kDzEr0LqUMA==
-Message-ID: <559b12e6-5c3a-421b-8c04-4aefacf03c53@kernel.org>
-Date: Thu, 17 Dec 2026 12:43:57 +0100
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=purgvft5
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 81EA8217B5;
+	Thu, 17 Dec 2026 14:02:33 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=Px+HWvmqSd7KqCfe3ECu8G6jtVRGT8meyLLMebgekG8=; b=purgvft5HStd
+	hUq/FZw3Hu0RaiI/xffMhomGr21Ghe1xNMuq1KNM+MjbKaIHc6xuyULLuLmAZOJd
+	xlJOPrIaxRQEWg8+Z8x8m+rsuCyolXu3gU2P+9En3BTg/pI9kazkoi+kWb5suGN9
+	8pdx8tGP/Dy8I1O/da5RFtWAohX8MbPHGmjktCV2oVazyHgECsjtgdD4mEf8gRKV
+	NOddbkSFh552Lna6fjufVlqRcg9Js/g7UXmP6aOw1VKpSF4Ft1AiFoTLGZjzcVZ3
+	y70mycCJ3zohDvB/yKXIUzU/Nw6G0Lc9wcQxRwd/ei/XnvvZMf74YE7AtLRgiW3J
+	sbm2TUhQk6/clVOjE+AZrHhBhayl6FFMz5NL7h8EfiQ2p5ZLE1FpGLI0fKVqEtZa
+	yb/RBTjUYs6FCwufVD2DRfrSTKmAlWs2Ace/BuBgPQFhl8SMHGpPORYxVMPQCUhg
+	OJX+/nPdYwjnrVRSXs3uHIfMG/NLoHVfGjIzIn4OriBADTcUfxeCkfceUhwinJSq
+	54EMYwjJeGrvAqap+9ozB9TmNSykIhngPnfiqiWrlJZKbmeKWD/rjcGPoh+9OP25
+	cY6dBXmzQZUuOfTKY2Fk9kh+YnHwYWzmHuraLNLZjUsqDk8mOsGE+sxgv2RrAft3
+	IRNVl7CgTy+3mBEwVTp1Bdvhp754/Yo=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Thu, 17 Dec 2026 14:02:33 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id B669A60708;
+	Thu, 17 Dec 2026 14:02:32 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BHC2QoA024807;
+	Thu, 17 Dec 2026 14:02:26 +0200
+Date: Thu, 17 Dec 2026 14:02:26 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: Star Chang <starchang@google.com>
+cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+        Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
+        Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        Donald Hunter <donald.hunter@gmail.com>,
+        Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v9 1/2] arp: Add arp_no_learn_l2_multicast
+ sysctl
+In-Reply-To: <20261217063105.1117356-2-starchang@google.com>
+Message-ID: <4dae0ad5-c0fb-916e-0163-66c8c50520a2@ssi.bg>
+References: <20261217063105.1117356-1-starchang@google.com> <20261217063105.1117356-2-starchang@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,111 +86,253 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when
- comparing IP_TOS
-Content-Language: fr
-To: Yuanhe Shu <xiangzao@linux.alibaba.com>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Florian Westphal <fw@strlen.de>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Yuanhe Shu,
 
-On 09/12/2026 08:51, Yuanhe Shu wrote:
-> test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
-> setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
-> byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
-> bits already held by the socket.
+	Hello,
+
+On Thu, 17 Dec 2026, Star Chang wrote:
+
+> On Wi-Fi, any station that knows the group key can inject frames as
+> group-addressed traffic ("Hole-196"). drop_unicast_in_l2_multicast
+> already drops unicast IP packets received in link-layer multicast or
+> broadcast frames, but ARP is not covered: a broadcast ARP request or
+> reply with sip set to the gateway address and sha set to the attacker
+> MAC still creates or updates the gateway neighbour entry, so the
+> attacker can poison the ARP cache of other stations. ARP requests are
+> legitimately broadcast and cannot simply be dropped, and
+> drop_gratuitous_arp only catches sip == tip.
 > 
-> mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
-> -> tcp_assign_congestion_control() whenever the default congestion
-> control sets TCP_CONG_NEEDS_ECN. That path does not consult
-> net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
-> part of the input, and the full-byte comparison fails:
+> This was found in an internal security review and reproduced in a lab
+> on a WPA2-PSK network: a group-addressed ARP reply injected by another
+> station changed the victim's gateway neighbour entry to the attacker
+> MAC, with no kernel messages.
 > 
->   tos 5c != 5e socklen_t 1
+> Extending drop_unicast_in_l2_multicast to ARP would change the
+> behaviour of an existing knob, so add a separate per-device sysctl,
+> arp_no_learn_l2_multicast, disabled by default. When it is set, ARP
+> packets received in L2 multicast/broadcast frames are not passed to
+> neigh_event_ns() or neigh_update(), so they can neither create nor
+> change neighbour entries. Requests for local and proxied addresses are
+> still answered, even if no neighbour entry could have been created for
+> the sender, and neighbours are still learned from ARP packets received
+> in unicast frames, such as replies to our own requests.
 > 
-> Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
-> applied to tos_in at generation time.
+> This is meant for stations that can send group-addressed frames but not
+> unicast frames to us, e.g. Wi-Fi with client isolation; it does not
+> protect against ARP sent in unicast frames. Gratuitous ARP and other
+> broadcast replies are no longer learned with the knob set, and
+> broadcast requests neither add nor update an entry for their sender;
+> this is documented.
 > 
-> Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
-> Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
+> These packets are consumed, not dropped: whether a packet would have
+> changed an entry depends on the path it takes in arp_process() and on
+> the state of the entry (locktime, NUD_PERMANENT, NUD_NOARP), so no drop
+> reason is reported for them.
+> 
+> Also add the new entry to the ipv4-devconf enum of the rt-link netlink
+> spec.
+> 
+> Suggested-by: Julian Anastasov <ja@ssi.bg>
+> Signed-off-by: Star Chang <starchang@google.com>
+
+	The patch looks good to me, thanks!
+
+Reviewed-by: Julian Anastasov <ja@ssi.bg>
+
 > ---
+>  Documentation/netlink/specs/rt-link.yaml |  2 ++
+>  Documentation/networking/ip-sysctl.rst   | 28 +++++++++++++++++
+>  include/linux/inetdevice.h               |  2 ++
+>  include/uapi/linux/ip.h                  |  1 +
+>  net/ipv4/arp.c                           | 40 ++++++++++++++++++------
+>  net/ipv4/devinet.c                       |  4 +++
+>  6 files changed, 67 insertions(+), 10 deletions(-)
 > 
-> Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
-> value of 2, by making DCTCP the default congestion control (needs
-> CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
+> diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
+> index 81b58633911..c633f184f4d 100644
+> --- a/Documentation/netlink/specs/rt-link.yaml
+> +++ b/Documentation/netlink/specs/rt-link.yaml
+> @@ -374,6 +374,8 @@ definitions:
+>          name: bc-forwarding
+>        -
+>          name: arp-evict-nocarrier
+> +      -
+> +        name: arp-no-learn-l2-multicast
+>    -
+>      name: ipv6-devconf
+>      enum-name:
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e1..9116f8d89d0 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2253,6 +2253,34 @@ arp_evict_nocarrier - BOOLEAN
+>  
+>  	Default: 1 (enabled)
+>  
+> +arp_no_learn_l2_multicast - BOOLEAN
+> +	Do not create or update neighbour entries from ARP packets that
+> +	are received in link-layer multicast or broadcast frames.
+> +	ARP requests for local and proxied addresses are still answered,
+> +	and neighbours are still learned from ARP packets received in
+> +	unicast frames, such as replies to our own requests.
+> +
+> +	This prevents stations that can send group-addressed frames but
+> +	not unicast frames to this host from changing its neighbour
+> +	entries, e.g. on Wi-Fi networks with client isolation, where all
+> +	stations share the group key. It does not protect against ARP
+> +	sent in unicast frames.
+> +
+> +	Note that with this set, gratuitous ARP and other broadcast ARP
+> +	replies no longer update existing entries or resolve pending
+> +	ones, and broadcast requests neither add nor update an entry for
+> +	their sender, so traffic to it may need its own ARP resolution.
+> +
+> +	The interface is considered enabled if either
+> +	conf/{all,interface}/arp_no_learn_l2_multicast is set.
+> +
+> +	Possible values:
+> +
+> +	- 0 (disabled) - Learn from ARP in multicast/broadcast frames
+> +	- 1 (enabled)  - Do not learn from ARP in multicast/broadcast frames
+> +
+> +	Default: 0 (disabled)
+> +
+>  mcast_solicit - INTEGER
+>  	The maximum number of multicast probes in INCOMPLETE state,
+>  	when the associated hardware address is unknown.  Defaults
+> diff --git a/include/linux/inetdevice.h b/include/linux/inetdevice.h
+> index 6032eea2539..4d933e05b6f 100644
+> --- a/include/linux/inetdevice.h
+> +++ b/include/linux/inetdevice.h
+> @@ -139,6 +139,8 @@ static inline void ipv4_devconf_setall(struct in_device *in_dev)
+>  #define IN_DEV_ARP_NOTIFY(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_NOTIFY)
+>  #define IN_DEV_ARP_EVICT_NOCARRIER(in_dev) IN_DEV_ANDCONF((in_dev), \
+>  							  ARP_EVICT_NOCARRIER)
+> +#define IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev) \
+> +	IN_DEV_ORCONF((in_dev), ARP_NO_LEARN_L2_MULTICAST)
+>  
+>  struct in_ifaddr {
+>  	struct hlist_node	addr_lst;
+> diff --git a/include/uapi/linux/ip.h b/include/uapi/linux/ip.h
+> index 5bd7ce934d7..52a44d7aae6 100644
+> --- a/include/uapi/linux/ip.h
+> +++ b/include/uapi/linux/ip.h
+> @@ -189,6 +189,7 @@ enum
+>  	IPV4_DEVCONF_DROP_GRATUITOUS_ARP,
+>  	IPV4_DEVCONF_BC_FORWARDING,
+>  	IPV4_DEVCONF_ARP_EVICT_NOCARRIER,
+> +	IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST,
+>  	__IPV4_DEVCONF_MAX
+>  };
+>  
+> diff --git a/net/ipv4/arp.c b/net/ipv4/arp.c
+> index 3bc8db6ccd6..57fe1d16f0b 100644
+> --- a/net/ipv4/arp.c
+> +++ b/net/ipv4/arp.c
+> @@ -711,6 +711,7 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  	struct in_device *in_dev;
+>  	u16 dev_type = dev->type;
+>  	unsigned char *arp_ptr;
+> +	bool l2_bmc_no_learn;
+>  	bool is_garp = false;
+>  	struct neighbour *n;
+>  	struct arphdr *arp;
+> @@ -802,6 +803,14 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  	if (sip == tip && IN_DEV_ORCONF(in_dev, DROP_GRATUITOUS_ARP))
+>  		goto out_free_skb;
+>  
+> +	/* Any station that can send group-addressed frames (e.g. any
+> +	 * station that knows the Wi-Fi group key) can forge the sender
+> +	 * of such ARP packets, so optionally do not learn from them.
+> +	 */
+> +	l2_bmc_no_learn = (skb->pkt_type == PACKET_BROADCAST ||
+> +			   skb->pkt_type == PACKET_MULTICAST) &&
+> +			  IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev);
+> +
+>  /*
+>   *     Special case: We must set Frame Relay source Q.922 address
+>   */
+> @@ -853,14 +862,19 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  			if (!dont_send && IN_DEV_ARPFILTER(in_dev))
+>  				dont_send = arp_filter(sip, tip, dev);
+>  			if (!dont_send) {
+> -				n = neigh_event_ns(tbl, sha, &sip, dev);
+> -				if (n) {
+> -					arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
+> -						     sip, dev, tip, sha,
+> -						     dev->dev_addr, sha,
+> -						     reply_dst);
+> -					neigh_release(n);
+> +				n = NULL;
+> +				/* Still answer, but do not learn the sender */
+> +				if (!l2_bmc_no_learn) {
+> +					n = neigh_event_ns(tbl, sha, &sip, dev);
+> +					if (!n)
+> +						goto out_consume_skb;
+>  				}
+> +				arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
+> +					     sip, dev, tip, sha,
+> +					     dev->dev_addr, sha,
+> +					     reply_dst);
+> +				if (n)
+> +					neigh_release(n);
+>  			}
+>  			goto out_consume_skb;
+>  		} else if (IN_DEV_FORWARD(in_dev)) {
+> @@ -869,9 +883,11 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  			     arp_fwd_pvlan(in_dev, dev, rt, sip, tip) ||
+>  			     (rt->dst.dev != dev &&
+>  			      pneigh_lookup(tbl, &tip, dev)))) {
+> -				n = neigh_event_ns(tbl, sha, &sip, dev);
+> -				if (n)
+> -					neigh_release(n);
+> +				if (!l2_bmc_no_learn) {
+> +					n = neigh_event_ns(tbl, sha, &sip, dev);
+> +					if (n)
+> +						neigh_release(n);
+> +				}
+>  
+>  				if (NEIGH_CB(skb)->flags & LOCALLY_ENQUEUED ||
+>  				    skb->pkt_type == PACKET_HOST ||
+> @@ -890,6 +906,10 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  		}
+>  	}
+>  
+> +	/* Do not learn from L2 multicast/broadcast ARP either */
+> +	if (l2_bmc_no_learn)
+> +		goto out_consume_skb;
+> +
+>  	/* Update our ARP tables */
+>  
+>  	n = ipv4_neigh_lookup(dev, &sip);
+> diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
+> index ab56ef5ee56..56a398521a2 100644
+> --- a/net/ipv4/devinet.c
+> +++ b/net/ipv4/devinet.c
+> @@ -2096,6 +2096,8 @@ static const struct nla_policy inet_devconf_policy[IPV4_DEVCONF_MAX + 1] = {
+>  		NLA_POLICY_RANGE(NLA_U32, 0, 1),
+>  	[IPV4_DEVCONF_DROP_GRATUITOUS_ARP] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
+>  	[IPV4_DEVCONF_ARP_EVICT_NOCARRIER] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
+> +	[IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST] =
+> +		NLA_POLICY_RANGE(NLA_U32, 0, 1),
+>  };
+>  
+>  static int inet_validate_link_af(const struct net_device *dev,
+> @@ -2697,6 +2699,8 @@ static struct devinet_sysctl_table {
+>  		DEVINET_SYSCTL_RW_ENTRY(ARP_NOTIFY, "arp_notify"),
+>  		DEVINET_SYSCTL_RW_ENTRY(ARP_EVICT_NOCARRIER,
+>  					"arp_evict_nocarrier"),
+> +		DEVINET_SYSCTL_RW_ENTRY(ARP_NO_LEARN_L2_MULTICAST,
+> +					"arp_no_learn_l2_multicast"),
+>  		DEVINET_SYSCTL_RW_ENTRY(PROXY_ARP_PVLAN, "proxy_arp_pvlan"),
+>  		DEVINET_SYSCTL_RW_ENTRY(FORCE_IGMP_VERSION,
+>  					"force_igmp_version"),
+> -- 
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
 
-Thank you for this fix, it looks good to me:
+Regards
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-
-
-@net maintainers: if it is not too late, please apply this in net-next
-directly (non-urgent fix).
-
-
-@Yuanhe Shu: please next time use the 'net-next' (or 'net') prefix with
-the same people in cc. Or ;for more complex fixes or new features, keep
-the 'mptcp-*' prefix, but only send the patch to the MPTCP ML, without
-netdev@ and net maintainers in cc.
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+--
+Julian Anastasov <ja@ssi.bg>
 
