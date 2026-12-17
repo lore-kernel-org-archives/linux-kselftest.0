@@ -1,85 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545102;
-	b=H1eUflb7ZFRHMr5LhXBgO44CXzooygLLDr7TCaGbPMtoIyuAgECU1EensQoZ4Bb1UV2e
-	 n7ZPgLMS/QYe9dnkZj2Wv77Ef5WROO0TtBZDsqIoLdThI1EGfZmrFt3Iix0Q9o95tgqt2
-	 K2yzXvomxPMK8KbYBHcx2DQK56rEPVF9WqL+fyoFBUUHzZLR0txQJddzlqtF+hJ6S/yGe
-	 ccPKI3te9y3+7ii5o39fKZ+xftnm8bjJxZMvWRIbJETqGrKUdfJISwdi7NYgN9Z3uyef/
-	 yfNRRiLDjK8rrGn/hioJAZeE9+SX/lQi1iG5r2Hjqu2VqvcQTmxYd0oXwDB0HKnlE8w==
+	t=1797546765;
+	b=n7AId+9khtzaE3u7w+gqbYnmid+p+4YUZbOmf30YHAnOd6Ttdp7x3Ov34PJr1GjFRPMS
+	 zDFL4J4RPOr6Z3+0Jyk4oamGVM197WmiStaBupgPwlJgUzPVo8Gc3K/HEfUIKXk63pNdA
+	 bVKEz7sM9G3dMRLV9EYYXCNwXPF8fPRTlprxmSVcIr8qYSPdNRzbYtBCcSHLBl8aAGYjS
+	 /901+RG/UQmoBznxGi650OcGGaLfwZxmtzb59m2NM6KgBilfLU4y6s37J4lVQGRobcQgI
+	 2kq8oBHAbrxpHH93Bg0jnf2yWhYQ7qaJN4BExOBX7hurtgMp51WksKC46RNhPN2LJyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-	b=JSyzfpYCx4PwWbkkcRDbdnmCDL1HGf8FWt3OII9ovbU9Ah5tGmFZG9E6ia1GvUBcalBQ
-	 3VNN8Y7a0REBIsWsgWsQLIQJOq2KygWizrs91TlY5b9wjLztD/nEmMBRQG5FCrpjyg5ey
-	 O72VEV+bC1G+7aYqJYikFJpO9zwK0xhVYQIRa2vyd2G9+NZc6JUQvzgb8+bgtIgDyXl+M
-	 sWSRlNL9mcA28l6YIVsQ9fEgFHgKrTtuFzV3Sw3h4vCnxLVhig/fBl7aw4QA+/kTSL4fM
-	 MHzDNArcSJg5n+iuLqk55iwG4TCqnlqhh1xFidIB0dMG7bjq5rl5/o9yLrO72I/1/dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546765;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=kXcq5bulL6og4mhZhBeL3vfx+kVgd3gOlH+k8GHItOI=;
+	b=kVrn6RAIHUS0GLBvJah/PrLBx95jAK/g29F0+tBKk4LGclPX2JMbpQLNU1B0y6oqxPN9
+	 HvDtnHroJ6CgGzIjkfMYWeRuGNpEYh23ZbFNECnEfofB6cpLQbOrirlBPRtHtB8fcZAQ1
+	 7DKEHlVh/FLyhy2qFxJ06WM+avXkBd2beRsGzRgY29fe8WtiNXc1QEc4byzyE0BSy8reb
+	 mZufy8cDrq5DYZxdMQ6tmpX2o0vaYXDZad9j4Sz+fngvVU7LzyNboK+RlJVrjaaWoGwN/
+	 dSBoqRWYcTsYS8vJzvlihjnjSu6n38hr0t9oK/jNgfHcUPco1HXbvSzOSnuWZSEpVDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Z/z+btr6";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=baArimes;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA49B606A323
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 22:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA49B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893CF606A31D;
+	Thu, 17 Dec 2026 22:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 893CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z/z+btr6
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1ded16011so738037a12.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 14:05:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797545101; x=1798149901; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-        b=Z/z+btr62D60nC42d6Pd90hXDHXhNIbBPn4HOnbItUrrnYC3aSokue3v6rCAdp4Jmc
-         olG3GjGXkKepgKsbmcfqsIyyKkdz/VgIYdvrF8D1EKhSrCNml3I/hjkgh4EsmSY5LB1g
-         NF7oSRq17b99ddKjVNo/QGpudAPVV9CIITdBpAPMCbid9nKMpKCu64E24gwVC7yIkBGY
-         Cv07HrvN30rzoBZuecCxHxknU/KefwP+Yqnn/JSJToz4k0KkZoIBTywPANCGAAAjIDbt
-         /ikZDfx1DWBpcgEh5YKV57FS1qUVe0jycE0KQHFaMXYgDO/aH8ey/OA7HfBVFzH5BON0
-         PGbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545101; x=1798149901;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-        b=l10NRCaGPt9HqE8ZUFYovo2B9ELnhcXe2YmETInB028KkRz6yctUjoydcJg8qFDD3C
-         5i0co+hAGIgcDAh4uRBsiu8G1+A9jKvhoHvffQ1qbP4UC9QWNziLPHiyaT991GppkIs2
-         KvDp1XoxPm/bEsbegvAgu8EXAT5P2/phdzZxHYwvMVAunPGjrWkUG2uLFHxR2dkgy2a1
-         4stwrnp7PQHhXUE4SJ87O2rqiy/GXt/TXqgHKba4HIsjdGc0vRbrjFJoTQznUk/LobXB
-         apf5Unq7Ajugrhv4xymipyq2FTSAJO1yGrjyYE3MxdKLvY7YT8chommXycs6qGDWWdEE
-         fUzg==
-X-Forwarded-Encrypted: i=1; AL+hErFZm7rQnJQvhB4Od+oVMJUsZq/w26oLkpZiEknhrub0GcWkLMS1iXDJ5BAP2QnKZArXW/lTPyybhx0RKGThIEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsU8FVhQXWm5YlVXIQlJxypzZnu+xMx12CyeO3pZ0h1MRMgyE/
-	Qna1lubztALQQAi2wo0zpyABe36DICtOZcVCICTwZEFe67QFjb4F693IHHsaUVOvOA==
-X-Gm-Gg: AZFdTZd+9zJZdEnwzqhly7n2B7G6vwAKjUnK9vfHqyjbGFjMeMd37oDybZ8hEH1lNJv
-	xDbZEwQSc6N8ADhRF882Ui0byNKqT4HO0vaqBVLF7sXUv3zc58LefuElOsh86yHMhu0XX5r6Kz+
-	wPsjxSJ95/YMbeXtHSRXYDmJ6dndsT3NkJXYnw66tGiMDp7CkeICa1TtxxVxcBm0HcFW/f5gfr8
-	dEUfflkPtiMFIrzk+BxL8839mFD1VYXqFvmiyWCHa3/9KT6KL6bFYlnVCoSC6t3WIY15hzNGoG6
-	ButDzREZMU3ghr9K7rnlXmf7Hw2BwkxsX1WLmwCpyUk7/JU9exm2lBl5zGmOqxIBXtkXDPnTBpU
-	808sZ3iEbwFort+e82nB65D3LEIq6Zg84LbiVCuEYU/YOaOXvfTYAE6hZsf9O+FVXJrj0Gz4BLA
-	TiVhjLuz3C2OLP/HA+xfz834fDa1v1NFajDtUxtMX4FJgST7ak5XadaT9H0pxc6EUlhfp0R4912
-	kWC79Z7SxQeamlvA63tdxjcehOBw6zCzHPcThFWJPOj+ao6iqHWcvKHLs27qPfq2FEYrMFFevao
-	evCelOzXqgtqDoHZUpSJXHcpw+eXvbCM64ykRHS4q3x6ZhJndB0wlfxMU5KcB1NRnI++iWZctR9
-	n6oyJDhKUkNHdmlF5eYlVBOGXkIDuUC8BYwDI
-X-Received: by 2002:a05:6a21:8b0b:b0:3e2:5d77:4bf3 with SMTP id adf61e73a8af0-429e301af8dmr3451732637.0.1797545100796;
-        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
-Received: from localhost (192.150.203.35.bc.googleusercontent.com. [35.203.150.192])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce403c9413csm692360a12.8.2026.12.17.14.04.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=baArimes
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMPn4109558;
+	Thu, 17 Dec 2026 14:32:30 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=kXcq5bulL6o
+	g4mhZhBeL3vfx+kVgd3gOlH+k8GHItOI=; b=baArimesdXb8IGJZWKSasY1Pjmv
+	r68qGTvU/HUUaU2g8/BT3LM+aN/hSeXnBdxps2Qpxop3S9KI/nAaFOP+pst6/HU9
+	3kSYQy828zoZ3jYb2oNog+973SenCgScZ9pBtK71TFCU9oBNXUu4fkISY/pSN5Sm
+	zkyREt7C4TfSNXBk3hLnZVrfst+v50ZWD/vaKBJHw3m4ozBZWUXLDB4l8MFIQVgV
+	KgqYty/c/J1DO3Y7r+BWX62yV9D/W8ScONhMXWjdbsXhyMtLLS1LIs0A4xIia59O
+	UF2p+Npr3eYTMsxyCR4Agrrkvpdcbq5kCi3UjapKRlMWvctBy2m4PP/hPyQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83q1gn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 17 Dec 2026 14:32:30 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::c847) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
+ 2026 22:32:29 +0000
+Date: Thu, 17 Dec 2026 14:32:29 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>, Shuah Khan <shuah@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo
+ Abeni <pabeni@redhat.com>,
+        Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH net-next 0/3] selftests/vsock: support virtme-ng >= 1.41
+ in vmtest.sh
+Message-ID: <ayRi/fVczH3MQ2n4@devvm29614.prn0.facebook.com>
+References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
+ <514eb697-ae40-48aa-95df-97ab292bfae2@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,43 +79,53 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 14:04:59 -0800
-Message-Id: <DNNCK2PV921P.2YTQQAOX6VEWX@google.com>
-Cc: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-doc@vger.kernel.org>
-Subject: Re: [PATCH 0/2] vfio: selftests: Add kernel config fragments
-From: "David Matlack" <dmatlack@google.com>
-To: "Vipin Sharma" <vipinsh@google.com>, "David Matlack"
- <dmatlack@google.com>, "Alex Williamson" <alex@shazbot.org>, "Shuah Khan"
- <shuah@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-X-Mailer: aerc 0.21.0
-References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
-In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <514eb697-ae40-48aa-95df-97ab292bfae2@rbox.co>
+X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b2462fe cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VabnemYjAAAA:8
+ a=m8j3ItAjtsq9JDymNfoA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: HkKlRJgHcYbHgz5wkHasfjDCfcXQz76n
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX2K7TOZaw3Ztd
+ Go5Btm+yIJBvehlcv0FY9cRKGPqwHMy1QSmr7wTHl8WzXZtWtWt3T0EDfiRAjpEJjgFqxmhRd1s
+ LdhCNSfBwe9OkvrxGPZuLdp+Ye0eiBwAfpM/xXqdt02YgGURxPBAIikAoXywrSRGm2ScVP8ymEA
+ RdDkKzN99yc1M3gOcRO1bv6iHOoiyhALa4ZDokDO+LlX04ZCt/UbFSvtmDV/++DPRusKtjFAXHT
+ rvy/sjACmhsMd1lvVJ6xUNGeijx9hhhH4W+wUvfnI7lxvilXIhUKFexaErnsrIrbaq1avEzI2hB
+ jMtM6siig6c8nYCj6NXzDf3WEQywTfYQx9Sr3Sw39rc+fGJlFpMKFb+iCjuiuF0zx7FITSN0XdS
+ bJ0s5lyb7y6HQTlCsDIpepZ1g1WbrqmKp9vN7+lXXDVCEVZwq6IAuTd4GIB2CLE3IOioFYLXeML
+ LiPc4bjlmV/uW0c0f7w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX4VAeFP1jFkQN
+ sfZs3n2n4hMbiLen9s+7gGNem/bLLDXCGP2GClVsqGABD8lhv1H8Esh+hwf9ZuWt1TjdP2vuuOw
+ XbhRU7K8flyAx1oSWTG4B4iVJcYtWoo=
+X-Proofpoint-GUID: HkKlRJgHcYbHgz5wkHasfjDCfcXQz76n
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-On Mon Dec 14, 2026 at 11:06 AM PST, Vipin Sharma wrote:
-> Add kselftest kernel config fragments for VFIO selftests and document
-> how to merge them into a kernel .config. Having these fragments in place
-> also gives upcoming VFIO selftests with extra Kconfig requirements --
-> such as the BAR write-fault test [1] (CONFIG_MEM_SOFT_DIRTY,
-> CONFIG_TRANSPARENT_HUGEPAGE) -- a place to declare them so they do not
-> silently skip.
+On Tue, Dec 15, 2026 at 05:00:06PM +0100, Michal Luczaj wrote:
+> On 12/8/26 02:19, Bobby Eshleman wrote:
+> > vmtest.sh doesn't work with virtme-ng 1.41 and later. It sets up guest
+> > ssh by hand using virtme-ng's private kernel cmdline variables, which
+> > 1.41 changed, so no sshd starts in the guest and every test that needs
+> > a VM times out waiting for ssh.
+> > 
+> > This series makes vmtest.sh work with 1.41 and later by switching to
+> > virtme-ng's own ssh support. virtme-ng sets up the guest ssh server
+> > ("--ssh --ssh-tcp") and vm_ssh() connects with "vng --ssh-client", so
+> > vmtest.sh no longer depends on virtme-init internals. The vsock_test
+> > control port gets a slirp network of its own. Older virtme-ng versions
+> > keep the existing path.
+> > 
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> 
+> Works great under 1.42.
+> 
+> Tested-by: Michal Luczaj <mhal@rbox.co>
+> 
 
-> Vipin Sharma (2):
->       vfio: selftests: Add kernel config fragments
->       vfio: selftests: Document kernel configuration fragments
+Thanks for testing it!
 
-Thanks!
-
-Reviewed-by: David Matlack <dmatlack@google.com>
-
-Some more things we could do to make VFIO selftests easier to run would
-be to handle the vfio-pci module parameters, e.g.:
-
- - Make vfio_pci.disable_denylist writable from userspace.
- - Have setup.sh enable vfio_pci.disable_denylist and
-   vfio_pci.enable_sriov automatically, and cleanup.sh restore them back
-   to their original values.
+-Bobby
