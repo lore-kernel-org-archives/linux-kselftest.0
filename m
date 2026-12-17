@@ -1,77 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548062;
-	b=cxNGWWpuWnKF50NCqKGjkqMlYX0BpEls+ac8f5QPTaG5KKaR23tW9DU8hgIbgxdeLVjj
-	 dBYdIzfI1Hg1YAgLDoxt08vMGfg3IzMOePz6QTbqU6PA1v9HkLkzzbjT3i+CoUVS+w1Uu
-	 3Pqd64fg5UghCWChhCqquJEsu2fiejEJgcRxXeMA+Gyd80ST7x6HUV+MIHecohU7nDFVG
-	 dFqq0ZRHoAGIQlI9m8hm02ss5bKR96gcp6BGizNdfqCG0fSta1CAWAn0cFXyBGNmGeM3q
-	 bmRX8kYUUhTt9WP6j09xJ77htGo/C7zbboEQ/VRioodKTsoOvAuT+XfRXHZfxw9uwGg==
+	t=1797550197;
+	b=OuIa85KpCT+QKNCjtNghfNiYCCb/NTZL4maxcPCRruJJbSxsZrHdtsvEwB2AaZl8JfyF
+	 /MW4B+iZNBQ2RpyjNveujyH4em+X8H8Z+tGSTLQRevhwdZohKG6ugVlX0BrgD4nPBrJez
+	 ejCYh0v6LY7TyX9KisdqrZvr36D8Q9sqnrz4Lj9/EeANN8eh5p4IC+JTv7lve3NK+Ycav
+	 cCqtoj+lXcerIm+wf6A7/A+IFrwqEmrA81LWB7CTM6gEf33sawXv5KFxhor0YzBGQr4Oy
+	 bMAgcOpQDg7JsDWqN7K52teI9JoOIXiSXDqsFnd52j2Re+r5gt5EBOEJNb+D7fsCzPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548062;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CXF+kpRhBiu1/3z4RK6yJnEMI80zpHRENHYqgNtX6/Q=;
-	b=OR/7V8qZ+CjCvZIYCBGS+bXrHp+6TlKqrAFixluiTG6zOwePDboO+mCohicOXg8aKqKR
-	 cwDdPiSodtn5XfaCU4bCigyeyOYWl4BKAi6OYQqOSebGgu4AMNBVmjdPadJwJDbE4pZUR
-	 TMfS+/jQtOvUIjU92rfiDgyGzBbI9smmnZw8WLB+9NHSK2Hb/knW2tE0tWaWGT62E4vyK
-	 ykR5JhQK5AgGe7qiIjdNOnQYpJowa/hNt3DRKKXeqs/LLNc532j4BqwIHpYitXHN6+Yg5
-	 fisKDgqLYsKSR/oqZXtxV8THP79HEjBjmNe8W8KKYwKUkIcc+wUWChK87oG/UkeOIjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550197;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+	b=1TdMW2wijoYJhnCph698bUGE2Rom2aU5iF05Z30CH6TgPgSAS3M0PuDbHTDJ7Z6ZQiLU
+	 ZRC8G5EnEl0fD3SXP6YeRrgLufBSVXpRP0xhPZZhkmtQkzajxnBFq8hrZwDVwcOizPRao
+	 fmuJxat+y3iUkxwjncCAmgWPLo1psJeBzPXej1c9/B9ZffGi9cRC0W894ekZqB3jjBAVi
+	 lrocdikVjnHEl4AvwwX0fj+EHwfiI18QtqDfLPNxOTKhlCXXGyDyFu6WRHa+FOmaC5FmP
+	 1zRc2xlqj1FgizJd6MaH46/Y71tbEK/nCSyNQ0ti/oZOrd0sxSlcNTkTNIXEY7Homug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pGgRA2ds;
-	arc=none smtp.remote-ip=95.215.58.86
-Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB334606A323
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 22:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB334606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6231606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 23:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6231606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pGgRA2ds
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J7V64SFhmVdO1Qx9Kk683RboHpNEy0fI1dE9UuS1ag4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797548059; v=1; x=1798152859;
- b=pGgRA2dsUaDsRbiUilKW7Cl1uJFSNdnHNz0AAg2W5dlpT++mKUj9qGk2z7stESnc4OPuQsif
- LmdzfOqjhLk5G55SUjM92cVU6HK3ugTF1b2K3tQamzbaR1mIntgxMUWfNd3VphQtJCpL40i4YFR
- PCP1Q1pv2zrHeNZkGyQ5Kky0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e1503bea41210b49;
-	Thu, 17 Dec 2026 22:54:17 +0000
-X-Mizu-Trace-ID: e1503bea41210b49
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Hui Su <sh_def@163.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v3 4/4] bpftool: Show struct_ops attached to a cgroup
-Date: Fri, 18 Dec 2026 06:51:04 +0800
-Message-ID: <20261217225220.14115-5-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217225220.14115-1-jiayuan.chen@linux.dev>
-References: <20261217225220.14115-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SOKYudNy
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so3317190eec.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 15:29:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797550195; x=1798154995; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+        b=SOKYudNy532RBsBU1LrmEWMIMLhILD81OayR1KlM3KThE3pg81poqEAk28J04bJ/QB
+         t80oYuBjGdjLPuJFdpL0tjO8O071S3gt5ZGb47Uw3oKT3Wd8XwyEAptf5+bi4jgPjtxL
+         LCxv0KQtsYnM7TXKeKn/PzoqpPL8Pt4ZmGtblEOaO5YkN/10PbrCLUQ++8gYLjLmd/Vx
+         dlQmDqs2ZjlJYJ/2sFvSFA228Y48orlrIAyLIBw718zr9nJnT/fiWCEG4WXF1rKjP1dp
+         jgZTSZz7BXrrvEd317HRE9ZIwgi28o5UWev19VID8rtFhd3LWveiVD91RUF1cfUoKdGN
+         cbaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797550195; x=1798154995;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2yjNWt41t0hXaghW7GMw9hGw+40wSAAETqj9T3FACkc=;
+        b=BR+/yt6wmOjvJGVEU+k5wiLLDFl9k4dpo+rh0LQbustXQwLhFDtvRk9s8oDhcG89XE
+         nHlrDBX7PihJK9M6it4hF+8LjGHw2YsWl39eBSpyxnLhcrwAHfmCvV+67ylZ5Uye/dTb
+         4/3iIKi+BKaYU4lAvGk+3p9wGXcGODO4P+zDdWXijxtwzqG6MeZE/GK+3vqvxdogksh2
+         uuz9tPUK9s97tblumWTtY6FiEsdJb1qmy32cZ/veSaS/4+sE1TPQitXwU7qE+afmb7NR
+         mwJWKlaKASzL05iRO6rXEO74LaWhTW3PSHgnyGLW6cBwj2NJ+O/wgVt4XMSzm85EMtYd
+         le0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEFK321gx+r6J+lusEVuaBvDXw+Cly32udWkj3K3u0edNfEcq+H3LS1/vU+uWws4rjTaR2m+QXUJuBAOzwM2eY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMz27WpNgYMzWDR/vmlrfcX23ruCVqLuZUgIPvnjvF9J8+s+b+
+	MB4V6LWnRHXAXAAg2b7tEcUWg3/KfFolu+3ojS3eKreaW0wLkSIm53qWkiHOTrYUEFg=
+X-Gm-Gg: AZFdTZfx0s2e8Iy2rFyzpG5EWAWraCFMO570pcEWUjCBheFn0cGC85AGEK7f/84g//c
+	X/LDaAyQg3L1yNYFFKoLlIC6H6lAv9FN1AbLg5+mh+Aoud/wKqcwL8zV1xENAA3QxII7Xmu3CZD
+	QoGIcJ2wU6f9L2t+7lxuHYG4fam70RzEz7dIFPH1nozRlkHlp3KpEKbHK9L95xQEv/qu7Wm+zOP
+	AdgEgd9dXxodk3EIMtcHf0/Fzq3Rg3aGHuCnLTWjzxwXDx9KurEV76XtllNtHfaQr5Wl1suHnAJ
+	R+lBx6+CM0FqQ/dNVDkn/PiO3zK/AFITPHK53ScXn7c5Z2bRtHGBz5P25mY5OQXFC4AzDq3NzUF
+	iiMQ5rh5jEbrnvKLPX/liATKNq2VOmYPRmZcGePwzdMov7oYXdO9yHRgrUa3vRRMeeTpfdc9A/R
+	So8B9h3TuTF5P+o0FY4tW3It9GFBr/k+QlMgmdln+C7UdrdeacrgXZBkYkEMsRwW4gl4MXRgtE7
+	AVKrnsRNFe+2+/KUD0mffpgzNGdikOimNGgjzwMQlLJkuw750H7JMErLIlOue+8VnFERkFbJ5G4
+	rvp44gtn/t2F7VxqbdHPuEjTy50PlGL4o3zcek5Gh6MqofXkOXjg3WouZMxpKaeFFRAoE3sHymf
+	QxnbR8BUoMyVDIVJ2IaVuxK2iVkrfL+isZ/UcJ+AsAjMCDUba2bdZu9huJldP07KUnEgIFqg=
+X-Received: by 2002:a05:7300:7244:b0:389:acac:40f1 with SMTP id 5a478bee46e88-38a7264cc68mr4609459eec.29.1797550194582;
+        Thu, 17 Dec 2026 15:29:54 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm22517728eec.5.2026.12.17.15.29.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:29:53 -0800 (PST)
+Message-ID: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+Date: Thu, 17 Dec 2026 16:29:53 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,196 +91,238 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+From: Jens Axboe <axboe@kernel.dk>
+To: Mateusz Guzik <mjguzik@gmail.com>, Christian Brauner <brauner@kernel.org>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+Content-Language: en-US
+In-Reply-To: <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-"bpftool cgroup show" and "bpftool cgroup tree" only walk a fixed list
-of prog attach types, so a struct_ops map attached to a cgroup (e.g.
-bpf_tcp_ops) never shows up. A cgroup with nothing but struct_ops
-attached prints nothing at all.
+On 12/17/26 8:58 AM, Jens Axboe wrote:
+> On 12/16/26 7:48 AM, Mateusz Guzik wrote:
+>> On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+>>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+>>>> On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+>>>>> So yes, I do think io_uring is the right interface for this, and your
+>>>>> refactoring is certainly useful for the last few io_uring optimizations.
+>>>>> Not strictly needed, but they do get us further.
+>>>
+>>> I don't think it has to be one or the other. Multishot waitid makes a
+>>> lot of sense for anything that already runs a ring.
+>>>
+>>> So I'm fine with having both. Both can easily sit on top of the same
+>>> code and report the same thing. IOW, the claim/finish split goes in once
+>>> and the system call and multishot waitid are just two ways to get at it.
+>>> That's how sys_waitid() and IORING_OP_WAITID work today.
+>>>
+>>>> Thank you, so so so sooo much for trying my series and deciding io_uring
+>>>> should be the home, I have one short question tho, what about rusage? Have
+>>>> you tested/accounted for that? Since it seems you've got a better rig(s)
+>>>> then me :)
+>>>
+>>> waitid_batch() always collects rusage for every child and there's no way
+>>> to turn it off. Rusage needs to be opt-in in both.
+>>>
+>>> For the system call it can just follow the model where the array size is
+>>> determined by userspace and we have a reasonable cap in the kernel.
+>>
+>> I don't know if there are real programs where this helps and I'm not
+>> going to argue otherwise.
+>>
+>> I'm going to argue that the first order of business is removal of read
+>> locking in the waitpid path and whatever further work should build on
+>> top of it. Note this would also help the new machinery. Worst case,
+>> whatever new code must make sure to not get in the way of removing said
+>> lock acquire.
+>>
+>> Everyone's favourite workload of building stuff does have the following
+>> characteristic: first call to waitid & co after fork finds there is
+>> nothing to reap. If the call is blocking, the wakeup finds someone to
+>> reap. This can happen on all CPUs in parallel leading to quite a bit of
+>> contention on tasklist_lock when paired with fork and exit paths.
+>>
+>> The first iteration which typically does not find eligible processes
+>> justifies taking tasklist_lock for reading. Even then, actual reaping
+>> requires a write lock.
+>>
+>> While the fact that the lock is global puts a ceiling in scalability,
+>> the read -> write usage pattern exacerbates the problem.
+>>
+>> I have not seriously looked into this in the Linux kernel and it may be
+>> there is nasty stuff making it complicated.
+>>
+>> However, chances are decent this is solvable with a per-process (not
+>> task!) sequence counter updated on every reaping, reparenting and
+>> whatnot in lists the caller would look at. The fast path should be able
+>> to reliably walk the list and "consider" all threads without resorting
+>> to taking the tasklist_lock at all as long as the counter did not
+>> change.
+>>
+>> This is my $0,03. I am not signing up to doing any work here.
+> 
+> Promising idea imho, I'll take a look at that.
 
-Add BPF_STRUCT_OPS to that list. The query has no type_id, so it returns
-the maps of all struct_ops types. They are printed with the same columns
-as progs: the ID is the map id, the attach type is struct_ops, the name
-is the map name and the struct_ops type comes last. In JSON the key is
-"map_id" instead of "id", since it is not a prog id.
+OK, so I did that, and ran some testing too. One interesting fallout is
+that the mutex of the percpu allocator in mm_init() is the limiting
+factor for a plain fork(). That's kind of sad, honestly. Taking a look
+at that separately, not included in the below, just worked around it
+with vfork()/exec
 
-7.4 returns ENOENT for a query without type_id, so ignore it like
-EINVAL.
+Find the mix of patches here:
 
-The type name helper is shared with struct_ops.c. btf__type_by_id()
-returns NULL for a type in module BTF, so check it there.
+https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- .../bpftool/Documentation/bpftool-cgroup.rst  |  4 ++
- tools/bpf/bpftool/cgroup.c                    | 54 ++++++++++++++++++-
- tools/bpf/bpftool/main.h                      |  2 +
- tools/bpf/bpftool/struct_ops.c                | 17 ++++--
- 4 files changed, 72 insertions(+), 5 deletions(-)
+A wait takes tasklist_lock for reading to look at its children. Each
+fork, exit and reap takes it for writing. With many CPUs, a workload
+that makes and reaps tasks spends most of its time on that one lock.
 
-diff --git a/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst b/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-index d1b8193dc576b..aaf4897315fa3 100644
---- a/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-+++ b/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-@@ -55,6 +55,10 @@ bpftool cgroup { show | list } *CGROUP* [effective]
-     Output will start with program ID followed by attach type, attach flags and
-     program name.
- 
-+    struct_ops maps attached to the cgroup are listed as well, with attach
-+    type **struct_ops**. For those, the ID is the map ID, the name is the map
-+    name, and the struct_ops type comes last.
-+
-     If **effective** is specified retrieve effective programs that will execute
-     for events within a cgroup. This includes inherited along with attached
-     ones.
-diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
-index fee1a260f6d1a..8710eae9a3d9b 100644
---- a/tools/bpf/bpftool/cgroup.c
-+++ b/tools/bpf/bpftool/cgroup.c
-@@ -52,7 +52,8 @@ static const int cgroup_attach_types[] = {
- 	BPF_CGROUP_SYSCTL,
- 	BPF_CGROUP_GETSOCKOPT,
- 	BPF_CGROUP_SETSOCKOPT,
--	BPF_LSM_CGROUP
-+	BPF_LSM_CGROUP,
-+	BPF_STRUCT_OPS,
- };
- 
- #define HELP_SPEC_ATTACH_FLAGS						\
-@@ -196,6 +197,51 @@ static void show_attach_flags_json(__u32 flags)
- 	jsonw_end_array(json_wtr);
- }
- 
-+static int show_struct_ops_map(__u32 id, __u32 attach_flags, int level)
-+{
-+	const char *attach_type_str = libbpf_bpf_attach_type_str(BPF_STRUCT_OPS);
-+	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts, .open_flags = BPF_F_RDONLY);
-+	struct bpf_map_info info = {};
-+	__u32 info_len = sizeof(info);
-+	char attach_flags_str[64];
-+	int map_fd;
-+
-+	map_fd = bpf_map_get_fd_by_id_opts(id, &opts);
-+	if (map_fd < 0)
-+		return -1;
-+
-+	if (bpf_map_get_info_by_fd(map_fd, &info, &info_len)) {
-+		close(map_fd);
-+		return -1;
-+	}
-+	close(map_fd);
-+
-+	if (json_output) {
-+		jsonw_start_object(json_wtr);
-+		jsonw_uint_field(json_wtr, "map_id", info.id);
-+		jsonw_string_field(json_wtr, "attach_type", attach_type_str);
-+		if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
-+			show_attach_flags_json(attach_flags);
-+		jsonw_string_field(json_wtr, "name", info.name);
-+		jsonw_string_field(json_wtr, "kernel_struct_ops",
-+				   struct_ops_type_name(btf_vmlinux, &info));
-+		jsonw_end_object(json_wtr);
-+	} else {
-+		printf("%s%-8u %-15s", level ? "    " : "", info.id,
-+		       attach_type_str);
-+		if (query_flags & BPF_F_QUERY_EFFECTIVE)
-+			printf(" %-15s", info.name);
-+		else
-+			printf(" %-17s %-15s",
-+			       format_attach_flags(attach_flags, attach_flags_str,
-+						   sizeof(attach_flags_str)),
-+			       info.name);
-+		printf(" %-15s\n", struct_ops_type_name(btf_vmlinux, &info));
-+	}
-+
-+	return 0;
-+}
-+
- static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
- 			 __u32 attach_flags, int level)
- {
-@@ -207,6 +253,9 @@ static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
- 	__u32 info_len = sizeof(info);
- 	int prog_fd;
- 
-+	if (attach_type == BPF_STRUCT_OPS)
-+		return show_struct_ops_map(id, attach_flags, level);
-+
- 	prog_fd = bpf_prog_get_fd_by_id(id);
- 	if (prog_fd < 0)
- 		return -1;
-@@ -292,7 +341,8 @@ static int cgroup_has_attached_progs(int cgroup_fd)
- 	for (i = 0; i < ARRAY_SIZE(cgroup_attach_types); i++) {
- 		int count = count_attached_bpf_progs(cgroup_fd, cgroup_attach_types[i]);
- 
--		if (count < 0 && errno != EINVAL)
-+		/* 7.4 returns ENOENT for BPF_STRUCT_OPS without a type_id */
-+		if (count < 0 && errno != EINVAL && errno != ENOENT)
- 			return -1;
- 
- 		if (count > 0) {
-diff --git a/tools/bpf/bpftool/main.h b/tools/bpf/bpftool/main.h
-index b1eb4b5d991b8..3198b6c51417b 100644
---- a/tools/bpf/bpftool/main.h
-+++ b/tools/bpf/bpftool/main.h
-@@ -149,6 +149,8 @@ int cmd_select(const struct cmd *cmds, int argc, char **argv,
- #define MAX_PROG_FULL_NAME 128
- void get_prog_full_name(const struct bpf_prog_info *prog_info, int prog_fd,
- 			char *name_buff, size_t buff_len);
-+const char *struct_ops_type_name(const struct btf *kern_btf,
-+				 const struct bpf_map_info *info);
- 
- int get_fd_type(int fd);
- const char *get_fd_type_name(enum bpf_obj_type type);
-diff --git a/tools/bpf/bpftool/struct_ops.c b/tools/bpf/bpftool/struct_ops.c
-index 05b6d1f85d343..974c15d50789e 100644
---- a/tools/bpf/bpftool/struct_ops.c
-+++ b/tools/bpf/bpftool/struct_ops.c
-@@ -48,23 +48,30 @@ static const struct btf *get_btf_vmlinux(void)
- 	return btf_vmlinux;
- }
- 
--static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
-+const char *struct_ops_type_name(const struct btf *kern_btf,
-+				 const struct bpf_map_info *info)
- {
--	const struct btf *kern_btf;
- 	const struct btf_type *t;
- 	const char *st_ops_name;
- 
--	kern_btf = get_btf_vmlinux();
- 	if (!kern_btf)
- 		return "<btf_vmlinux_not_found>";
- 
- 	t = btf__type_by_id(kern_btf, info->btf_vmlinux_value_type_id);
-+	if (!t) /* the type is in module BTF */
-+		return "<unknown>";
-+
- 	st_ops_name = btf__name_by_offset(kern_btf, t->name_off);
- 	st_ops_name += strlen(STRUCT_OPS_VALUE_PREFIX);
- 
- 	return st_ops_name;
- }
- 
-+static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
-+{
-+	return struct_ops_type_name(get_btf_vmlinux(), info);
-+}
-+
- static __s32 get_map_info_type_id(void)
- {
- 	const struct btf *kern_btf;
-@@ -464,6 +471,10 @@ static int __do_dump(int fd, const struct bpf_map_info *info, void *data,
- 	 */
- 	struct_ops_type = btf__type_by_id(kern_btf,
- 					  info->btf_vmlinux_value_type_id);
-+	if (!struct_ops_type) {
-+		p_err("can't find the type of %s id %u", info->name, info->id);
-+		return -1;
-+	}
- 	struct_ops_name = btf__name_by_offset(kern_btf,
- 					      struct_ops_type->name_off);
- 	value = calloc(1, info->value_size);
+This series has two parts. The first part removes tasklist_lock from
+the wait path. The second part lets io_uring reap many children at a
+time.
+
+The kernels
+-----------
+A is mainline at 7.4-rc7 and later, commit d74658b96e25.
+
+B is A, plus for-7.5/io_uring, plus patches 1-13:
+
+  1      Add signal->wait_lock, a spinlock for each process.
+  2-9    Take that lock where a child or a tracee changes: fork,
+         exit, release, reparent, ptrace attach and detach, and
+         exec. The lock that is taken is that of the parent and of
+         the tracer.
+  10     A wait holds ->wait_lock of its own process. It does not
+         take tasklist_lock for reading.
+  11-12  Preparation: pidfs_exit() can run with interrupts off, and
+         release_task() is split into a locked and an unlocked part.
+  13     A task that nobody waits for releases itself when it exits.
+         It did that with two write acquisitions of tasklist_lock,
+         now it is one. This applies to threads and to children of
+         a parent that ignores SIGCHLD.
+
+C is B plus patches 14-21:
+
+  14-15  Helpers: free a batch of pids, and get the CPU time of a
+         thread group once for accounting and rusage.
+  16-17  Split release_task() and the wait helpers into a claim
+         step and a finish step.
+  18     Add __do_wait_batch(). It claims many children in one
+         scan and releases them with one write acquisition of
+         tasklist_lock.
+  19-20  io_uring helpers for the next patch.
+  21     io_uring multishot waitid reaps in batches.
+
+Setup
+-----
+AMD EPYC 9754, 2 sockets with 128 cores each. The test runs in a KVM
+guest with 128 vCPUs and 32G of memory. Each vCPU is pinned to its
+own core on one socket. Guest memory is bound to that socket. The
+guest uses 3.2G at most and has no swap.
+
+Each kernel ran 8 times, in the order A B C. Each data point is a
+10 second run. The tables show the mean of the 8 runs.
+
+"k/sec" is thousands of operations per second. "sys" is system time
+of the full guest for one operation, in microseconds.
+
+The children share the mm of the parent. Thus the tests measure the
+cost to make, end and reap a task, and not the cost of an mm.
+
+Syscall results
+---------------
+                              k/sec               sys
+                          A     B     C      A      B      C
+vfork + waitpid(pid)
+   16 procs             218   255   254    73.3   59.3   59.6
+   64 procs             190   231   230   302.7  226.0  224.6
+  128 procs             235   293   290   301.2  236.5  238.1
+
+16 children per proc, wait for any
+   16 procs             240   282   282    94.8   84.7   85.7
+   64 procs             213   258   257   293.5  242.8  243.3
+
+thread create + join
+   16 procs             372   372   373    35.4   35.1   35.2
+   64 procs             302   413   424   190.8  132.5  127.8
+  128 procs             310   427   429   202.4  142.7  141.7
+
+vfork, parent ignores SIGCHLD
+   16 procs             342   358   356    54.2   44.7   45.1
+   64 procs             269   322   322   223.5  159.7  159.8
+  128 procs             315   396   385   228.0  170.8  172.2
+
+Job server results
+------------------
+32 procs. Each proc keeps 64 short lived children in work and reaps
+them. "idle" adds 2000 children per proc that never exit. Mainline
+has no multishot waitid.
+
+                              k/sec               sys
+                          A     B     C      A      B      C
+no idle children
+  waitpid(-1)           212   251   252   229.3  201.7  200.7
+  io_uring waitid       218   259   264   225.5  197.4  185.5
+  io_uring multishot      -   241   240       -  213.6  212.0
+
+2000 idle children per proc
+  waitpid(-1)            24   104   104  1773.2  450.7  458.3
+  io_uring waitid        25   106   105  1653.5  438.1  447.5
+  io_uring multishot      -   211   226       -  240.6  224.7
+
+Summary
+-------
+B against A:
+
+- A parent that waits is 17% to 24% faster.
+- Thread exit is 37% to 38% faster at 64 procs and more.
+- Children of a parent that ignores SIGCHLD are 20% to 26% faster
+  at 64 procs and more.
+- System time for one operation is 10% to 30% lower.
+- With 2000 idle children per proc, a wait for any child is 4 times
+  faster. That wait looks at all children. In A, all procs do that
+  with tasklist_lock held. In B, each proc holds its own lock.
+- 16 procs that only make threads do not change.
+
+C against B:
+
+- The syscall results are the same. The claim and finish split has
+  no cost there.
+- Multishot waitid with idle children is 7% faster.
+- The other results are less than one standard deviation apart.
+- In this job server the children exit 20 usec apart, so one wakeup
+  finds few children to reap. A load with bursts of exits shows more
+  from the batching.
+
+The standard deviation is 1% to 6% of the mean at 16 and 64 procs,
+and 10% to 16% at 128 procs.
+
+Testing
+-------
+- A stress test of wait4 and waitid against fork, exit, reparent,
+  ptrace, stop and continue, process groups, exec from a thread,
+  and ignored SIGCHLD. It ran for 180 seconds on a kernel with KASAN
+  and lockdep. It passes, and dmesg is clean.
+- The pidfd, clone3 and ptrace selftests give the same results as
+  mainline.
+- The liburing waitid and waitid-mshot tests pass.
+
+All done in a 128 cpu vm, no bare metal testing done just yet.
+
+Known change in behavior: a wait holds ->wait_lock with interrupts
+off while it looks at its children. Before, it held tasklist_lock
+for reading with interrupts on.
+
 -- 
-2.43.0
-
+Jens Axboe
