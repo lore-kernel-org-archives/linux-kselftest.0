@@ -1,92 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488912;
-	b=IdvLY+8WQaYKf5SR1SmJjIMcYG9iyTGIZGhRlKuTVEmaGTWm4ycrifW1wClzTmajK6w5
-	 pmDJgavVe1I/+naX5bTi4+kVO2kQu7EcpWVKI5fwkn6bhgdkErZCVtWar/QO5CJNc+rMU
-	 VNjAzACu5uTz9/Mw8LXROu3HS2bq1Ywo69LeiEl52y0A59M18anKM3IelqkHGT/NF0YZr
-	 92XfjkHlZT1HIqq1RcKgSTzNLUKF6fIPKHoclTNfvJbdKCxnT6/eR7MPPNaEgEKpxxGHp
-	 dXa10Wm6kXniOduv0a6+AuPPhFbb8ErjPUPu5QOW9WwVUaL4UMyXc7/O6L/GQUKhIBg==
+	t=1797489059;
+	b=T1jye+kE9r7po9LCfaHztejY9K3m6RLpy6EppZQARbAe7O9iFTAsKTHXP1xQnu7TmAfI
+	 +MCdTtK7rvSutE3Nu6yFo7zdbFZNxAQmp6jjlGY2W7Zf5fhLOaFURIiBe5ZRhDQ9W9ec0
+	 MbdqpLyP7sTSuUWPwq21C2DH5dxqnFJe4/bRooKhq/1KnfRDOK+KdtXD9NGsTSdAsac4G
+	 O99rGRBOUIJoaJUfNbaoZL3YEbXXieploN0Ok5szYiUG5TYfOWcUUinTMh2KGi3HXss6y
+	 TUOkSeXNcIGchLVidn3OAET0p4U0PV5v4nJRzUAgJE+G0Y+kW1LYrBvGm6+P4DFYzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488912;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pWumDRE7ODl4kEJKPDgf+7zO4Utio6PMhZrxm9LU4xY=;
-	b=1yv2+S7QSn4EDPQ7h62xrT8LKWa5X8iuTjlENd4OBCdt91/VDg5X0tFPhB/VH1fprVQn
-	 ZRHxnT+h96S6YCUk3MZ0XlMIBhucusy62a3YfEvyK790KQnY4nhfkoMP7UvNMhCx9ZLI6
-	 Mnr/gyeS7ONdRPOHM9o0HiF1ZnE7OP4D8NNozRuVeIjLkYT3oUEhVHMTbJHMGRdd8u26V
-	 Db91Es+EngUJeV5EcxDGtsWsu5dQuIWaliJBtGVLolHE7hSVLumFsFFmf3cAqvwZPekfW
-	 nhbMSbOY1tv7F4cjNAEeXq4pKYTsPXLib4c/FKXeAXTbvYHO36IRJ3UZpb1O3Kw0n2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=galbKilydif1+DV7+Yc5ncotHhy/BAjXvYvsK/MRYOA=;
+	b=NhCMA+yLlk6z/wauMt5Xm5F1ZPGkN55/4NbhEjrB1OeUz+aiVllHr6AS+Ex0/S5mcwrv
+	 yiR7+iUt88o+o/vUw/LXiuYmxm1gDN73skKoGWH5V8Z0klXxzS9hQaJyK006jCiaigmiU
+	 ciJ3Ft+O8Eyw6j0P1QfxK/dEa6pGcqLgpH7KGlbRRCuvNVEGjfV2xI08rsi42HuIYVHh+
+	 oIVUixJoI4iDNoMeX6JfjQlgIgu0oyKPdFJWlVTbpIN39fy9heLoohRAGCU2ff2VoSsOY
+	 BmcMHqvq69XGlHXGvRxPbqxDz1bVgvAay5PSWg7mcbumXGzkkeYQ8tOv4ce/dpbxnKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V9nuHNjQ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kpx3KxLJ;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D685E606A31D;
-	Thu, 17 Dec 2026 06:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D685E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B04F606A320
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:30:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B04F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V9nuHNjQ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3853A40E023A;
-	Thu, 17 Dec 2026 06:28:29 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id pqsztuo29WZk; Thu, 17 Dec 2026 06:28:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797488905; bh=pWumDRE7ODl4kEJKPDgf+7zO4Utio6PMhZrxm9LU4xY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=V9nuHNjQ/jCXt6Apj1irMnLjCsE/iK5TXWXiUzw2bCiPTWLhSBufgBb+Gb5/k5blQ
-	 dCM4rIthKOneoOfXVtylhbl8BFTFt+0ZQxYdPvZzP2aQvRwPvaDW8mLApybQj0AMkv
-	 rp4ZyNPc9C0skHUKHn+TisSYDaWB8kfPcWTdT6o1yxKb7mSFJrRyNnYWME4sTSPdW2
-	 grS3JSQzrLpYkj8Od1ZxRWxQDqR6MIl+UXKga40M4YmeDU1C3vQrvTRGD3f4nJnQKv
-	 JNolQICNuCCUbQK/xYFrr2mJQiyX4WdJo4HOTjXkJr9DlkApkH1R2K3DIQrE+Ugi1E
-	 m/TNQ3Dnr9lnWolZcQSKerBFW65A8AaDkzQ4eNwdDu9aiSmwt6iPyuP3Fwix2l8BSO
-	 M3Zz0v+IkGPyVoKQwv0WaVbSYvyXZVypeOZOpz6Ve4Yo9S2Ny/JVFcKXsea41FOiqE
-	 jxGxyJcTU7Z3N9ucB2mOzmo8VdPzraWVOeFRGWujP0A9/XoWR4wgkDaE1fCAkI8S0l
-	 rgCy7hbFrRZkoG8TjA9UR8v6DGLveDWijlzXk81dxBlP4CjimK48MEvAe7ZFO/i4Nb
-	 TzMVnw8NuwgVqgga3kW2aog6YP4Q2jhyCTsW7qu11dKANrEwztz/x/G/YCDIvMUdPg
-	 f+KxSo3jCjlAbrV9SW4s1xsA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1217140E01B4;
-	Thu, 17 Dec 2026 06:27:45 +0000 (UTC)
-Date: Wed, 16 Dec 2026 22:27:41 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org,
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217062741.GFayOA3aCpz4LdI0Jl@fat_crate.local>
-References: <20261217054630.1711222-1-irogers@google.com>
- <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
- <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kpx3KxLJ
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b5e3b5daffso526610b3a.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 22:30:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797489058; x=1798093858; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=galbKilydif1+DV7+Yc5ncotHhy/BAjXvYvsK/MRYOA=;
+        b=Kpx3KxLJjcKGxDCGXwcWBNMGe0/ufTk8C6jQuHHPBEXn/xpjPDrN5A+movZ15PTaz9
+         Kz8el3vO1D2QAEh1LWQ2TwyYpLgOgJDchpTcKrFHSMwknhdJQdUQ0QQyJYQcLmnOuNY6
+         qZpiGXg+Cv3QnSI7P5cbCzPFlomKNSoMPHI5UStV1BfWar/T+Y598m4Z8igZKBBitX0G
+         MKE0NFQVgajzOaVm+3YXdPYPS1KA5kpu3Dt94c6xWxzXa/V3hxEhsTydKpXqbYnj4OZ1
+         iH9BmjmXJT9x83DdExkcFKsq3YYFXrSdkPJHR18+aMpjUipNGX5sqAlxekcCVvjltBC8
+         56GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489058; x=1798093858;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=galbKilydif1+DV7+Yc5ncotHhy/BAjXvYvsK/MRYOA=;
+        b=srhWXki98VuE1imGrHh2IlPJAdCqs4KCLPCp/TNkUatmKgq3oFQBKdCKSPTxiax6gu
+         ZLE/N382c3+RD5tvrleKAj0+fi74aqgqs2H2FYtK77qz0YfE/fc2QEnK1pqXmNqKsPQS
+         sgWVepDuM5N+lD6Ho2xEsziwG2EH90xOoyq55e7JaUH4stcbdV/DcLBtEuW80gso5Z9u
+         gh3ULWB7FiXwIqRSdgIFVTgeO3fVOzSuGVFh72LGlFU1WT2QSiXQu27dWT6/dmOCDtcr
+         bg+zL0iXySjXUCJFAYgjufHsjIsqVn19pS+8XeqeTdy+EKDI19P1nGwRTgJRNYzDgxZ4
+         3CmA==
+X-Forwarded-Encrypted: i=1; AL+hErGv3rGHybkHrumzVpZp0W7Z+gdpWlk5THsX9kawtdi2CbgTiBZS7AH//QxX8306u0QnsvUg5/M4b2cRqnKdG24=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWVqM5+PpCZHkj6+l2eZ3m3BqppJ59mKj6qLsRfnXMmYpLU145
+	wCC+uXLUdFooJKUaeLrAaHtiDvkDyei5LfmP8iP+MfNtuvzn+uyDc+MRj9Ponjmk9sj8udRPmqk
+	m6B9fpT6wPxKfwTIX4Q==
+X-Received: from pffj4-n1.prod.google.com ([2002:a05:6a00:c2c4:10b0:8b6:29f9:ce4c])
+ (user=starchang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4198:b0:8e0:e442:687a with SMTP id d2e1a72fcca58-8f212b9f2b0mr623789b3a.38.1797489058115;
+ Wed, 16 Dec 2026 22:30:58 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:30:55 +0000
+In-Reply-To: <179731075149.3136.8756434883537302489@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,32 +78,37 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+Mime-Version: 1.0
+References: <20261211021618.3608436-2-starchang@google.com> <179731075149.3136.8756434883537302489@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217063055.1117134-1-starchang@google.com>
+Subject: Re: [PATCH net-next v8 1/2] arp: Add arp_no_learn_l2_multicast sysctl
+From: Star Chang <starchang@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg, 
+	corbet@lwn.net, rdunlap@infradead.org, skhan@linuxfoundation.org, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 09:59:52PM -0800, Ian Rogers wrote:
-> This follows up on today's SFrame meeting and was requested by those
-> attending. I'm happy to drop you from future emails.
+Thanks for the review. All four points are valid; v9 addresses them:
 
-Yes, please.
+1/2 [Medium]: Agreed. The drop accounting did not cover requests for
+local and proxied addresses, and it ignored NUD_PERMANENT/NUD_NOARP.
+Learning is suppressed on every path, so v9 consumes these packets and
+no longer reports SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST for them; the
+commit message is updated accordingly.
 
-> You are quoting guidance on resubmitting the same series or pinging
-> reviewers about the same series. This isn't the same series as made
-> clear in the cover letter. Indeed, your quote above shows a differing
-> number of patches. Anyway, don't let the content of a series of
-> changes get in the way of wanting to shout at somebody on LKML. You
-> may want to watch the youtube talks from LPC on AI code review where
-> the expectation of slower feedback was called out as being
-> unreasonable.
+1/2 [Low]: v9 adds arp-no-learn-l2-multicast to the ipv4-devconf enum in
+Documentation/netlink/specs/rt-link.yaml.
 
-Oh, ofc you would come up with some bullsh*t arguments how the community rules
-do not apply to you. Well, IDGF what you think - rules are rules and we all
-- including you - get to adhere to them.
+2/2 [Medium]: v9 clears conf/{all,default} arp_no_learn_l2_multicast,
+drop_gratuitous_arp, arp_ignore and arp_filter in both namespaces
+before creating the veth pair, so the results do not depend on the
+host settings.
 
--- 
-Regards/Gruss,
-    Boris.
+2/2 [Low]: No longer applies, since the drop reason is gone.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+pw-bot: cr
