@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501716;
-	b=kwBkabANQBnLyzMKi9PIPetgKwVxkKXWKSMIACpATH4cpiyBPE25XJCEGO1KMpl617Be
-	 uZwBIEAqIqSNOLGAkQez1xazBAWMVzbkvcMkoMD3kYwdMC0ISK56OdBx7MlVmBabhFLKU
-	 MWgHOsBAjLy7aw66oVsAzoUpq8nXlp3+NVxdUHFFYKkcb/t30Z2BrBoZCQFwVbjNDNjIL
-	 A8jzXpw72M6Quzb2DjQlmQcBy01+1fJ3N/3AmB5OHTIvBX4eQlPHN3mt7Ct2fCBDBUVgO
-	 Z+vN0d4HZpZCpnx2EXmJ91dot7Gtlb9fAAy1yIB3/FWJtA4DTSf1OxDa86aMA1dk57Q==
+	t=1797502201;
+	b=SGvbZVYoDHTohZ0V/7amHHBf5WqM6657Q9NxqhxAVPD2+vCh3LR6i5JHCC9jjYg0iEzn
+	 WRxg16Bsd0qBro8ItXol97ZNd0qJXDTdzMqTHyecIq7XrYeSjaMZ+Xe5+WZj+kqvJ3pXZ
+	 yt8NrhSt3XUj9zR/5Dsjf7m2FtscZT04Ma7QSKk+xckdrYzAKX/kgTU4Vw1AyrzroIVxV
+	 ykg2xYF+buKfSt/UTsgjJqdQPv096yHB3TTirCKZQcvLxp/93w5DGI9oU40j88AumLFX3
+	 OiHEJ0Oa5hIXvLIbaoo0fr3i/OaRCoKt5gpHbDlVKT7kqzZCCBBGsQtdBFvcWhqt4AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501716;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
-	b=4D3GHJUwHZA9UQIkwEMYMaS08NFCxmgONvw0A/6HWV10rwQXVtVHnEXgKaoeUvJvFcLL
-	 GJA992cy/mmr04E0ggp71Ffdht/iQwYFU2mnYoKK1WhKxIPqpt9yC/jB91mpIGz9v3Xuw
-	 gNDQ6d/7S5MXOyA0Y8XaLpURvN7TD8aElXpSicAnotV+Hyx+0WnPMW8mVGQD4dlpDXil/
-	 FOrlYC6To8SNac3sd7PCv9b0zd3ed8WN4QRN9OqYxDcw3YIh7RPTzkNF7mQibbxNzuimh
-	 foVQVaVgqJmP2VhbjW8ubaOsHXbibw/DxjMHzb/H72Ba8CXVKp4ij3M0zhSFNxaAz1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502201;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YmpS98qDDuzM4sYO8iWM/JabXFlQJznZ9ka7fUH2n0s=;
+	b=QYy8vJf2avaEf1G8kp3pR47pLOf9zEl0XtMN2sxyrljkdhtM4+05GxtT0oKBFJuOKC6B
+	 Vs2OyvxWCpz6mJcKK8q7Vu/b6HZ9V43LrJuuTbvD2H+YGCJrhW/2ZdIxYqYDJVEzduYjh
+	 PUD9FM3r4yjryOukJH2oppUmcoXqiMvllt3zfopAxJZssy25PwAGNKKAwMN7gLiJlQtVB
+	 IjMbPZ2dGB4xgLz5m42uo8ZdedMkUApaAT7lI5lMKabGX32c02WKzYWeYR0y5wrqHlWqh
+	 Uwhdj+MNIjBxQdoT2rjsUYMvBQUHYyAOsmjyg5y58zm4q/Qvd47eGD+eGuFbuHAF7Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="kBm5wwH/";
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61210606A32C;
-	Thu, 17 Dec 2026 10:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61210606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38038606A31D;
+	Thu, 17 Dec 2026 10:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38038606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jqmXY07f7z5vvT;
-	Thu, 17 Dec 2026 11:01:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797501709;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
-	b=l0dqIQCqE2jSn00HtCQgGGsjARjbrwTkTB/v3Y1G6Y0KvXT5uMwjj4Q/BNlmcOy6jpSVg6
-	QdObyIJ8u+V0sEoxnjFriNnPwBXWk8qRPHFiCtXkNwXbzkiWUbvFUGei9CO24D5EdB1N9J
-	YCSrvCm6DogJkz0xtdSVJ2nH+/dJc7Bzmkr2XHyrujpCVoTOCHOhhZfzgFjSG9j9icxj3r
-	9JQvtSPYkj7ogPA49Uae+ei57tZ0vTnzUANq8utb0Nl8uuO+JdyPZULKL8cOithqLJQ653
-	VE8ep9Kvh4Zkcxpjv4ODtWvkRhORMlw/mLja03D/KKX4+4V5b83v14B+u7qr0Q==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=kBm5wwH/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797502198; bh=UPLorxq21eOIKTC8CwTHCrErdsseHDG0kFLjaqCwg2o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=kBm5wwH/Wp50Xj2WOWulurzT/SGEkxcYiTLSd/6byBAHiLmNoI1XQ2dEBeNj6UvbX
+	 psOzb6AfEC2h+qNaHKsz4i4UqRomEtfKQFFXh6rmX0OzHO3n0mR73pYLvbYH0lxvs8
+	 hy42B3bcmrdTDCnL7TtbIN/n0dlHUxp/wErzkC5GLjf87AlbS7KQf0fU+c8hEo+1ia
+	 dscsZJfmAYv0AnOvGiid4hbki5UMsM5U4tQA9E1TkkOkpDkQI5PrSsIjGmNTyWAl3Y
+	 3OFXnUp8B2cbQG5/peWaRBtfX1cjh97p2aEl5XiRbVFfFnBsrf6iScTnZb1giqbFQX
+	 wzeMLLrXs5Uwg==
+Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 424F544C011A;
+	Thu, 17 Dec 2026 11:09:58 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
 	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec-next v5] selftests: net: add a test for xfrm policy removal
-Date: Thu, 17 Dec 2026 11:01:31 +0100
-Message-ID: <20261217100133.209580-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next v6 2/7] net/mlx5e: TC, offload RX queue mapping in NIC flows
+Date: Thu, 17 Dec 2026 11:09:46 +0100
+Message-ID: <20261217100953.1155893-3-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217100953.1155893-1-acassen@corp.free.fr>
+References: <20261217100953.1155893-1-acassen@corp.free.fr>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,220 +87,190 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqmXY07f7z5vvT
 
-Check that a socket that cached its route while an allow policy matched
-its flow stops sending in plaintext once that policy is deleted, deleted
-by index, expires or is flushed.
+skbedit queue_mapping steers a flow to one RX queue. ice, hns3 and
+octeontx2 already offload it. Add it to mlx5e NIC flows. The rule points
+to the direct TIR of the channel and skips the VLAN and MAC filters, like
+ethtool steering rules.
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+The direct TIR takes over the destination of the rule. The action must
+come last and cannot follow a terminating action such as ok, goto or
+mirred. A goto would also unbalance the reference count of its chain
+table.
+
+Removing the channel of a rule drops its traffic until the channel
+returns. ethtool refuses such a change for its own rules, not for TC
+rules. A channel change racing with the range check of a new rule has
+the same result. The check reads real_num_rx_queues. A read of
+num_channels can be torn by the struct copy that writes it.
+real_num_rx_queues never exceeds the number of direct TIRs.
+
+Tested on ConnectX-7 with firmware 28.48.1000.
+
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
-Without "xfrm: advance the route generation when policies are removed",
-posted to ipsec, all eight cases fail:
-https://lore.kernel.org/netdev/20261217094054.175616-1-ralf@mandelbit.com/
+A lock would not help the range check. The channel count can still drop
+right after it.
 
-Changes since v4 https://lore.kernel.org/netdev/cover.1796810617.git.ralf@mandelbit.com/
-- Split from the fix and sent to ipsec-next. (Steffen)
-- Rewrite the test in Python with the net selftest library, which opens
-  the socket in the namespace directly. (Sabrina)
-- Drop Nicolas's Reviewed-by, since the test was rewritten.
+rx_res cannot change during a rule add. Unload and reload wait for it,
+an eswitch mode change is refused, and suspend freezes the tasks first.
 
-Changes since v3 https://lore.kernel.org/netdev/cover.1796200887.git.ralf@mandelbit.com/
-- Add Nicolas's Reviewed-by.
+ .../net/ethernet/mellanox/mlx5/core/Makefile  |  3 +-
+ .../mellanox/mlx5/core/en/tc/act/act.c        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/act.h        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/rx_queue.c   | 68 +++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   |  4 ++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  2 +
+ 6 files changed, 78 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
 
-Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
-- Pass nodad for IPv6 only and give the expiring policy a longer
-  lifetime. (Nicolas)
-- Fail rather than skip when a policy is rejected or the first datagram
-  fails, and wait for the deferred invalidation after an expiry.
-  (Sashiko)
-
-v1 had no selftest.
-
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/xfrm_policy_removal.py      | 146 ++++++++++++++++++
- 3 files changed, 148 insertions(+)
- create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.py
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index c80dabbcc907..3ab9c5247dab 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -138,6 +138,7 @@ TEST_PROGS := \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
- 	xfrm_policy.sh \
-+	xfrm_policy_removal.py \
- 	xfrm_state.sh \
- # end of TEST_PROGS
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Makefile b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
+index a1871259210d..f8d1696ab5eb 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/Makefile
++++ b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
+@@ -56,7 +56,8 @@ mlx5_core-$(CONFIG_MLX5_CLS_ACT)     += en/tc/act/act.o en/tc/act/drop.o en/tc/a
+ 					en/tc/act/vlan.o en/tc/act/vlan_mangle.o en/tc/act/mpls.o \
+ 					en/tc/act/mirred.o en/tc/act/mirred_nic.o \
+ 					en/tc/act/ct.o en/tc/act/sample.o en/tc/act/ptype.o \
+-					en/tc/act/redirect_ingress.o en/tc/act/police.o
++					en/tc/act/redirect_ingress.o en/tc/act/police.o \
++					en/tc/act/rx_queue.o
  
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index dab62cdfa27b..a9db5294a365 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -19,6 +19,7 @@ CONFIG_DUMMY=y
- CONFIG_GENEVE=m
- CONFIG_GTP=m
- CONFIG_IFB=y
-+CONFIG_INET6_ESP=y
- CONFIG_INET_DIAG=y
- CONFIG_INET_ESP=y
- CONFIG_INET_ESP_OFFLOAD=y
-diff --git a/tools/testing/selftests/net/xfrm_policy_removal.py b/tools/testing/selftests/net/xfrm_policy_removal.py
-new file mode 100755
-index 000000000000..7dd087e66973
+ ifneq ($(CONFIG_MLX5_TC_CT),)
+ 	mlx5_core-y			     += en/tc_ct.o en/tc/ct_fs_dmfs.o
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
+index 0380a04c3691..9b5d7d5ee271 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
+@@ -41,6 +41,7 @@ static struct mlx5e_tc_act *tc_acts_nic[NUM_FLOW_ACTIONS] = {
+ 	[FLOW_ACTION_ADD] = &mlx5e_tc_act_pedit,
+ 	[FLOW_ACTION_CSUM] = &mlx5e_tc_act_csum,
+ 	[FLOW_ACTION_MARK] = &mlx5e_tc_act_mark,
++	[FLOW_ACTION_RX_QUEUE_MAPPING] = &mlx5e_tc_act_rx_queue,
+ 	[FLOW_ACTION_CT] = &mlx5e_tc_act_ct,
+ };
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
+index 2e528b2c34d6..e6df5f0f27a7 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
+@@ -94,6 +94,7 @@ extern struct mlx5e_tc_act mlx5e_tc_act_sample;
+ extern struct mlx5e_tc_act mlx5e_tc_act_ptype;
+ extern struct mlx5e_tc_act mlx5e_tc_act_redirect_ingress;
+ extern struct mlx5e_tc_act mlx5e_tc_act_police;
++extern struct mlx5e_tc_act mlx5e_tc_act_rx_queue;
+ 
+ struct mlx5e_tc_act *
+ mlx5e_tc_act_get(enum flow_action_id act_id,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+new file mode 100644
+index 000000000000..23b115afe582
 --- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_policy_removal.py
-@@ -0,0 +1,146 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
 +
-+"""Test that removing an xfrm policy invalidates the routes cached under it."""
++#include "act.h"
++#include "en/tc_priv.h"
++#include "en/rx_res.h"
 +
-+import re
-+import socket
++/* No action runs after a terminating one */
++static bool
++tc_act_rx_queue_is_reachable(struct flow_action *flow_action, int act_index)
++{
++	struct mlx5e_tc_act *tc_act;
++	int i;
 +
-+from lib.py import (
-+    CmdExitFailure,
-+    KsftNamedVariant,
-+    KsftSkipEx,
-+    NetNS,
-+    NetNSEnter,
-+    ip,
-+    ksft_busy_wait,
-+    ksft_eq,
-+    ksft_exit,
-+    ksft_run,
-+    ksft_variants,
-+)
++	for (i = 0; i < act_index; i++) {
++		tc_act = mlx5e_tc_act_get(flow_action->entries[i].id,
++					  MLX5_FLOW_NAMESPACE_KERNEL);
++		if (tc_act->is_terminating_action)
++			return false;
++	}
 +
-+KEY = "0x0102030405060708090a0b0c0d0e0f1011121314"
-+PORT = 5002
-+COUNT = 10
-+
-+ADDRS = {
-+    4: (socket.AF_INET, "10.0.0.1", "10.0.0.2", "24"),
-+    6: (socket.AF_INET6, "2001:db8::1", "2001:db8::2", "64 nodad"),
++	return true;
 +}
 +
++static bool
++tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
++			    const struct flow_action_entry *act,
++			    int act_index,
++			    struct mlx5_flow_attr *attr)
++{
++	struct net_device *netdev = parse_state->flow->priv->netdev;
++	struct flow_action *flow_action = parse_state->flow_action;
++	struct netlink_ext_ack *extack = parse_state->extack;
 +
-+def setup(ns, family, mode):
-+    """Set up a dummy device with an ESP state and the policies.
++	/* The direct TIR takes over the destination of the rule */
++	if (!flow_action_is_last_entry(flow_action, act) ||
++	    !tc_act_rx_queue_is_reachable(flow_action, act_index)) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "RX queue mapping must be the last action and cannot follow a terminating action");
++		return false;
++	}
 +
-+    The allow policy lets UDP to PORT out in plaintext. Everything else
-+    needs ESP, or for the flush, is blocked by the output default.
-+    """
-+    _, src, dst, plen = ADDRS[family]
++	if (act->rx_queue >= READ_ONCE(netdev->real_num_rx_queues)) {
++		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
++		return false;
++	}
 +
-+    ip("link add dummy0 type dummy", ns=ns)
-+    # Adding link-local routes would advance the route generation
-+    ip("link set dummy0 addrgenmode none", ns=ns)
-+    ip("link set dummy0 up", ns=ns)
-+    ip(f"addr add {src}/{plen} dev dummy0", ns=ns)
++	return true;
++}
 +
-+    try:
-+        ip(f"xfrm state add src {src} dst {dst} proto esp spi 0x1000 reqid 1 "
-+           f"mode transport aead rfc4106(gcm(aes)) {KEY} 128", ns=ns)
-+    except CmdExitFailure as e:
-+        raise KsftSkipEx("no ESP support") from e
++static int
++tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
++		      const struct flow_action_entry *act,
++		      struct mlx5e_priv *priv,
++		      struct mlx5_flow_attr *attr)
++{
++	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
++							       act->rx_queue);
++	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
++	attr->flags |= MLX5_ATTR_FLAG_RX_QUEUE;
 +
-+    if mode == "flush":
-+        # The flush also removes the ESP policy
-+        ip("xfrm policy setdefault out block", ns=ns)
-+    else:
-+        ip(f"xfrm policy add src {src} dst {dst} dir out priority 100 "
-+           f"tmpl src {src} dst {dst} proto esp reqid 1 mode transport", ns=ns)
++	return 0;
++}
 +
-+    limit = "limit time-hard 3" if mode == "expire" else ""
-+    ip(f"xfrm policy add src {src} dst {dst} proto udp dport {PORT} "
-+       f"dir out priority 10 action allow {limit}", ns=ns)
-+
-+
-+def esp_packets(ns):
-+    """Return how many packets the SA has encrypted."""
-+    out = ip("-s xfrm state", ns=ns).stdout
-+    return int(re.search(r", (\d+)\(packets\)$", out, re.M).group(1))
-+
-+
-+def allow_policy_gone(ns):
-+    """Return whether the allow policy is no longer listed."""
-+    return f"dport {PORT}" not in ip("xfrm policy list dir out", ns=ns).stdout
-+
-+
-+def remove_allow_policy(ns, family, mode):
-+    """Remove the allow policy as mode says and wait until it is gone."""
-+    _, src, dst, _ = ADDRS[family]
-+
-+    if mode == "delete":
-+        ip(f"xfrm policy delete src {src} dst {dst} proto udp dport {PORT} "
-+           "dir out", ns=ns)
-+    elif mode == "index":
-+        out = ip("-s xfrm policy list dir out", ns=ns).stdout
-+        index = re.search(rf"dport {PORT} .*\n.* index (\d+) ", out).group(1)
-+        ip(f"xfrm policy delete dir out index {index}", ns=ns)
-+    elif mode == "flush":
-+        ip("xfrm policy flush", ns=ns)
-+
-+    # An expiring policy is removed by its timer
-+    ksft_busy_wait(lambda: allow_policy_gone(ns), sleep=0.1, deadline=10,
-+                   comment="the allow policy was not removed")
-+
-+
-+def try_send(sock):
-+    """Send a datagram on sock and return whether the send succeeded."""
-+    try:
-+        sock.send(b"x")
-+    except OSError:
-+        return False
-+    return True
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant(f"ipv{family}_{mode}", family, mode)
-+    for family in (4, 6)
-+    for mode in ("delete", "index", "expire", "flush")
-+])
-+def test_removal(family, mode):
-+    """Check that removing the allow policy stops plaintext on a socket."""
-+    af, _, dst, _ = ADDRS[family]
-+
-+    with NetNS() as ns:
-+        setup(ns, family, mode)
-+        with NetNSEnter(ns), socket.socket(af, socket.SOCK_DGRAM) as sock:
-+            # Cache the plain route in the socket
-+            sock.connect((dst, PORT))
-+            sock.send(b"x")
-+            ksft_eq(esp_packets(ns), 0, "the allow policy did not apply")
-+
-+            remove_allow_policy(ns, family, mode)
-+            if mode == "expire" and family == 6:
-+                # On expiry, the IPv6 routes are only invalidated once a
-+                # work item has run, so send until a datagram is encrypted
-+                ksft_busy_wait(lambda: try_send(sock) and esp_packets(ns),
-+                               deadline=5,
-+                               comment="the datagrams were not encrypted")
-+
-+            esp = esp_packets(ns)
-+            sent = sum(try_send(sock) for _ in range(COUNT))
-+            if mode == "flush":
-+                ksft_eq(sent, 0, "datagrams were not blocked")
-+            else:
-+                ksft_eq(sent, COUNT, "sends failed")
-+                ksft_eq(esp_packets(ns) - esp, COUNT,
-+                        "datagrams were sent in plaintext")
-+
-+
-+def main():
-+    """Run the policy removal tests."""
-+    ksft_run([test_removal])
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
-
-base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
++struct mlx5e_tc_act mlx5e_tc_act_rx_queue = {
++	.can_offload = tc_act_can_offload_rx_queue,
++	.parse_action = tc_act_parse_rx_queue,
++	.is_terminating_action = true,
++};
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 6fff9a16b28c..a9b0cbf3458f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -1270,6 +1270,10 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+ 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
+ 		dest[dest_ix].tir_num = nic_attr->hairpin_tirn;
+ 		dest_ix++;
++	} else if (attr->flags & MLX5_ATTR_FLAG_RX_QUEUE) {
++		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
++		dest[dest_ix].tir_num = nic_attr->rx_tirn;
++		dest_ix++;
+ 	} else if (attr->action & MLX5_FLOW_CONTEXT_ACTION_FWD_DEST) {
+ 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+ 		if (attr->dest_chain) {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
+index 53b6043e33d2..f5573a1e857a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
+@@ -67,6 +67,7 @@ struct mlx5e_tc_update_priv {
+ struct mlx5_nic_flow_attr {
+ 	u32 flow_tag;
+ 	u32 hairpin_tirn;
++	u32 rx_tirn;
+ 	struct mlx5_flow_table *hairpin_ft;
+ };
+ 
+@@ -117,6 +118,7 @@ enum {
+ 	MLX5_ATTR_FLAG_CT            = BIT(6),
+ 	MLX5_ATTR_FLAG_TERMINATING   = BIT(7),
+ 	MLX5_ATTR_FLAG_MTU           = BIT(8),
++	MLX5_ATTR_FLAG_RX_QUEUE      = BIT(9),
+ };
+ 
+ /* Returns true if any of the flags that require skipping further TC/NF processing are set. */
 -- 
-2.56.1
+2.43.0
 
