@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540460;
-	b=yUYkMXgloui5dYcNDuQuokJWWo0W1V1Qbrl6FoswL0ToiaqAD0kewE+xyXuyWcEaAv9D
-	 IC8Yxs4I3LGjfsKyELy4d5ViD7vlXbD9tCLnx5my+Fb4uVX63gPyOv8cdzOXU3j5d4CQJ
-	 NJYIVS1T5iOqc9h8EhA5kDbs+cZQLoJ5GpDtBrEm8RQNW94lgmcKI3m1/U5w45pLWlG2G
-	 IoiZScPKRXIlwwm/VlKdQAVI3yR+GpEjrX8AMEUEY1FYwoKKB+VFck6T+kjVg+7WSgBvU
-	 in3vv4IMe8X+sOOoAParpuSvtkqcDtLLqmpzDJ0QcmzGbmWWccxshSYKjU33NnMJu6g==
+	t=1797540463;
+	b=QJOsxyZVcGX1u94eg5RQcWSo3uXwq5v+lGvO4bqKctm533pjZeQT/cshD7qyqr8zXctQ
+	 mMUON4+F+T7Yq6AeiVeNPkAthu3WmnAfVMbcdK/hLq0Nxqb7/gLMIbIFredOeP+tUO2JU
+	 wPZ/YyyzJFjaI2I+wNB/jhQatpaS4xtDjp0v7igG88h0V+QMAXtuyGqG/qkqftr7z4CO8
+	 a50sQ9zkKT4u8DqhjIhL33yT2uIS0/yGos5fYv//kXpXYjEKd5SrMfX5k0p93ATeAUsTU
+	 RqKM1ouMJVp4DEELeSiHaCVzgb6xo7MrxjbN6Yjs253VGTSDz5fuvdk6qrc62eER75A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Xn2X5TNjmiuVPFMWGQ9HLFssRQwyCe/2WHGQMPGS4U8=;
-	b=UmF3utBZwoZHGQEhnhhVvAJG7D7vjA6hhFAWeAfrDAfa3f0J7G5pOvkDIYundPBkhMdD
-	 X+TFrn+3DX6k/FRP5W5hT7FxksdX73cB6k5Ei0slqmNCgBLejEBGoHQjHycqkBVpSCfEQ
-	 xC4qYSuD5PlOu8Byuy82mNoGit3pYQbqcPMfb+ighpywFTU0FqsXw2qAnFAkPLdRf+iQG
-	 meX/MBnkce1/qen+sETGzHlpJFoBUfzVbRaT1OX1s7R/rnFf6Sm8/tpREZJHoCkGGKjzV
-	 ZWFaucWopZu96d+7UrSIb1Y6EkowmhDo2ZbzV+cbvWtz9RmZI4/kO8Y5rJPb1le9b8w==
+	bh=Zv0bxVshdDjREYb8WAyit1ZcgQdbKW7ZVe47eUh/5E8=;
+	b=cWob8XvDZD0LbnPA5CxzvlNiYzlgF9AkL1CV2ZSryVykGs7ftB7Q8wFg5UwzqhcO9GLO
+	 XJ2VZFrDMfTTZRyj0v6OdwlPNosmYbHD+NE3DPAhz0e2qrjbV7nnB4dgWCkxqJ0Hc3TMB
+	 fCXpgQyY/NjDFBbatovWir4v0ytHz1KlDW69JbBOli8GBYsn3VlrK5lUB+L9hA8Cr15qU
+	 2oHspBd1ZEupaYFmHOTfzJHlC58i1bZZS/9MKKEk+Q7OEG+Q9MOxvYhPPKtf83xZKI1bH
+	 20k3A/h4w/K9uhowfP3BneNOeDyF8C5gZrVHS7r3nelEV2du/hjZYEH+rou7i4zwRAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerAFPZN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrSnGPf0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B33606A6A1;
-	Thu, 17 Dec 2026 20:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5790A606A68E;
+	Thu, 17 Dec 2026 20:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WerAFPZN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC7B1F000DA;
-	Thu, 17 Dec 2026 20:47:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrSnGPf0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696691F000D9;
+	Thu, 17 Dec 2026 20:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540460;
-	bh=Xn2X5TNjmiuVPFMWGQ9HLFssRQwyCe/2WHGQMPGS4U8=;
+	s=k20260515; t=1797540463;
+	bh=Zv0bxVshdDjREYb8WAyit1ZcgQdbKW7ZVe47eUh/5E8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WerAFPZNSvmLZcZHXADHRWYxQqtHp1IHMZK1td1pjjxXJ/K+98jgN+o+JK+CzWWXY
-	 1ZdMcomH9ub67W3jAd0Nos3S2LeZNw8Uc6MHwbyulFXZkFNZ9yu0fdWhkwwGUmEvj/
-	 1Rc2QaB0KZz9RjAMnEZbTzvaoJ7OM2kLyMStqsNME6B52VKRUfZWD6R8zSkshOzUXl
-	 hTUSGMpKte/WevkgSG/HwQm4rM3wfRmSyL2TgbM6xKS8+JaJNLAff2PHUI0XnJUXTy
-	 4wJIQftK1PwUimUANELalskeT19VOwWMWVcFYXMH6k6iXEMRV/xAd3+zJ8KVB8JmE+
-	 Zx3esOuHms3BQ==
-Subject: Re: [PATCH net-next v7 07/10] net: add dev_addr_set_sync() for driver
- address updates
+	b=jrSnGPf0QD60BziSosaWVNAeXsUY3LQEMBqd4zM1XIXBnwnFSA+d5/RySXcPcA+dX
+	 zvRwJDUP77lBWM1wsxopSOqVRt6Xj3cqzxeuPUE7fyPBvGy179Y6LUH6HXYKMEMPb1
+	 yWTkAyR/Ki5GKbui3crO/hEVmv6O+2phpFj4XwvyAexskbnz0r1LiKnsrSyL56plKh
+	 IvQjvURG1X31fLAYo282PF3JWuZND5Tzh75V1PWy1aG8QYDl/0ubh/MtLgnN0f4rDY
+	 7GsSb2BL0MYwKW+knyV7dj6ejc2MDem0UtqHBvYePCIrC7atrgY+NnXuA9pa71CiIZ
+	 SCBbKchIPWSCw==
+Subject:
+ Re: [PATCH net-next v7 10/10] enic: configure V2 VF receive mode over mailbox
 From: netdev-bot+sashiko@kernel.org
 To: satishkh@cisco.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,10 +49,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
  aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:39 +0000
-Message-ID: <179754045905.3147.12422127988378471022@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-7-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-7-242d103cf9dc@cisco.com>
+Date: Thu, 17 Dec 2026 20:47:42 +0000
+Message-ID: <179754046200.3147.7245313341584141652@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-10-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-10-242d103cf9dc@cisco.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,125 +77,231 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dev_addr_set_sync() (net/core/dev_api.c:99-108) changes
-  dev->dev_addr and the dev->dev_addrs rbtree while holding only RTNL…
-- [Low] The kernel-doc for the newly exported dev_addr_set_sync()
-  (net/core/dev_api.c:88-98) calls it a way to 'publish a driver-…
+- [Medium] A permanently rejected secondary address keeps taking an
+  exact-filter slot on every update and can push a valid address out of…
+- [Medium] When enic_set_vf_rx_mode() needs to enable a new broad mode
+  and that request fails, it returns before exact-filter synchronization.
+- [Medium] In enic_set_vf_rx_mode(), any error from
+  enic_vf_sync_mac_filters() other than -EACCES returns before the final…
+- [Low] enic: duplicate broad-mode denial logs in enic_set_vf_rx_mode()
 
 --
 
-net: add dev_addr_set_sync() for driver address updates
+enic: configure V2 VF receive mode over mailbox
 
-This commit adds dev_addr_set_sync(), an exported helper for callers
-that already hold RTNL. It takes dev_addr_sem for writing around
-dev_addr_set(), so drivers that update the MAC in response to firmware
-are serialized with sysfs and SIOCGIFHWADDR readers. Notification and
-hardware programming are left to the caller.
+This adds an asynchronous ndo_set_rx_mode_async callback for V2 VFs. The
+callback sends unicast/multicast exact filters and packet-filter flags to
+the PF over the mailbox. It orders broad-mode enable and withdrawal around
+the exact-filter sync, tracks per-address results from the PF reply, and
+replays receive mode after internal reopen.
 
-> diff --git a/net/core/dev_api.c b/net/core/dev_api.c
-> index 437947dd08ed5..d632614f6eafe 100644
-> --- a/net/core/dev_api.c
-> +++ b/net/core/dev_api.c
-> @@ -85,6 +85,29 @@ void dev_set_group(struct net_device *dev, int new_group)
->  	netdev_unlock_ops(dev);
->  }
->  
-> +/**
-> + * dev_addr_set_sync() - publish a driver-selected device address
-> + * @dev: device whose address is being updated
-> + * @addr: new address, with dev->addr_len bytes
-> + *
-> + * Serialize the update with sysfs and SIOCGIFHWADDR readers.
-> + * The caller holds RTNL and must hold neither dev_addr_sem nor the
-> + * device instance lock.
-> + * An ops-locked driver's ndo_work() callback holds the instance lock
-> + * and cannot call this helper directly.
-> + */
+Link: https://lore.kernel.org/r/179648809991.3146.3389639661633696532@kernel.org
 
-[Severity: Low]
-This isn't a bug in the current series, but the kernel-doc only covers
-locking. It doesn't say what the caller still has to do after
-"publishing" the address.
-
-The peer path netif_set_mac_address() in net/core/dev.c does these steps
-around the address change:
-
-	err = netif_pre_changeaddr_notify(dev, ss->__data, extack);
-	[ ... ]
-	dev->addr_assign_type = NET_ADDR_SET;
-	call_netdevice_notifiers(NETDEV_CHANGEADDR, dev);
-	add_device_randomness(dev->dev_addr, dev->addr_len);
-
-Only the changelog says "leave notification and hardware programming to
-the caller", and the changelog doesn't end up in the tree.
-
-The ENIC caller later in the series sets addr_assign_type and calls
-call_netdevice_notifiers(NETDEV_CHANGEADDR) itself, so nothing goes stale
-in-tree today.
-
-Could the kernel-doc list these caller duties? A future user of the
-exported helper might otherwise leave uppers such as bridge, bond,
-macvlan or addrconf with stale state, and leave addr_assign_type wrong.
-
-> +void dev_addr_set_sync(struct net_device *dev, const u8 *addr)
-> +{
-> +	ASSERT_RTNL();
-> +	lockdep_assert_not_held(&dev_addr_sem);
-> +	lockdep_assert_not_held(&dev->lock);
-> +
-> +	down_write(&dev_addr_sem);
-> +	dev_addr_set(dev, addr);
-> +	up_write(&dev_addr_sem);
-
-[Severity: Medium]
-Should this helper also take the instance lock inside the dev_addr_sem
-section, like the other writers of the primary address?
-
-dev_set_mac_address_user() in this file does:
-
-	down_write(&dev_addr_sem);
-	netdev_lock_ops(dev);
-	ret = netif_set_mac_address(dev, ss, extack);
-
-do_setlink() in net/core/rtnetlink.c uses the same order:
-
-		/* dev_addr_sem is an outer lock, enforce proper ordering */
-		down_write(&dev_addr_sem);
-		netdev_lock_ops(dev);
-
-On ops-locked devices, ndo_set_rx_mode_async() and ndo_work() run with
-only the instance lock and without RTNL. For example,
-__fbnic_set_rx_mode() in drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-copies netdev->dev_addr into the hardware MAC table while holding only
-the instance lock.
-
-The update in dev_addr_mod() takes several steps and is not atomic:
-
-	rb_erase(&ha->node, &dev->dev_addrs.tree);
-	memcpy(&ha->addr[offset], addr, len);
-	memcpy(&dev->dev_addr_shadow[offset], addr, len);
-	WARN_ON(__hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len));
-
-Suppose an ops-locked driver calls dev_addr_set_sync() from a worker
-that holds RTNL. Could one of those callbacks then read a half-written
-dev->dev_addr, or see dev_addr and dev_addr_shadow disagree, and program
-that into hardware?
-
-Documentation/networking/netdevices.rst also says the dev_xxx/netdev_xxx
-functions take the instance lock themselves, and every other dev_*
-wrapper in dev_api.c calls netdev_lock_ops()/netdev_unlock_ops(). Would
-calling netdev_lock_ops() between down_write(&dev_addr_sem) and
-dev_addr_set() follow that convention? It would also keep the
-RTNL -> dev_addr_sem -> instance lock order that do_setlink() uses.
-
-The only caller in this series, ENIC, is not ops-locked, so
-netdev_lock_ops() would be a no-op there and nothing in the series is
-affected today. The gap is in the exported API, for future callers.
-
-> +}
-> +EXPORT_SYMBOL_GPL(dev_addr_set_sync);
+> diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
+> index 3ec26f9b1231e..b031301dc8b95 100644
+> --- a/drivers/net/ethernet/cisco/enic/enic_main.c
+> +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
 
 [ ... ]
+
+> @@ -1669,17 +1671,482 @@ static int enic_set_mac_address(struct net_device *netdev, void *p)
+
+[ ... ]
+
+> +static int enic_vf_collect_mac_ops(struct enic *enic,
+> +				   struct netdev_hw_addr_list *list,
+> +				   const struct netdev_hw_addr_list *other,
+> +				   bool add, unsigned int *projected_uc,
+> +				   unsigned int *projected_mc,
+> +				   struct enic_mac_addr *macs,
+> +				   struct enic_vf_mac_op *ops,
+> +				   u16 *num_ops)
+> +{
+
+[ ... ]
+
+> +		peer = enic_vf_link_local_peer(other, ha);
+> +		if (add) {
+> +			if (ha->sync_cnt || !enic_vf_addr_wanted(ha) ||
+> +			    *projected >= limit)
+> +				continue;
+
+[Severity: Medium]
+Can a permanently rejected address keep pushing a valid address out of the
+exact-filter table here?
+
+Every ADD collected here increments *projected, whatever the PF later
+answers. When the PF returns a PERMANENT_MASK result (OVERFLOW,
+NOT_PERMITTED or INVALID), enic_vf_sync_mac_filters() only records:
+
+	if (flags & ENIC_MAC_ADDR_FLAG_PERMANENT_MASK) {
+		if (add)
+			permanent_add = true;
+		...
+		continue;
+	}
+
+ha->sync_cnt stays 0 and the filter counter is not raised.
+enic_set_vf_rx_mode() then maps -EACCES to 0, so the core does not retry.
+
+On the next callback the same address passes the check above again and
+takes a projected slot again. enic_vf_count_addrs() also keeps counting it
+in uc_count/mc_count.
+
+Take 31 valid unicast addresses plus one NOT_PERMITTED address that comes
+first in dev->uc. The rejected entry and 30 valid addresses fill the
+31-entry projection, so only 30 filters are installed. The last valid
+address is never tried, even though the PF has a free slot.
+
+Because uc_count is 32, PROMISCUOUS is requested. If PF policy denies it
+(an untrusted VF), is traffic to that untried valid address silently
+dropped? Multicast behaves the same way with 32 valid addresses plus one
+rejected address.
+
+The all-zero exclusion in enic_vf_secondary_addr_valid() covers only one
+INVALID address:
+
+	!is_zero_ether_addr(ha->addr) &&
+
+The commit message acknowledges this limitation ("a rejected ADD can leave
+an exact filter slot free while a later eligible address remains
+untried"). It says the problem was reproduced with a mocked PF and that
+reproduction with a supported PF is still pending.
+
+Could permanent ADD denials be remembered per address, so they are not
+collected and counted again on every update? As it stands, every
+receive-mode update also resends ADDs that the PF has already denied
+permanently.
+
+[ ... ]
+
+> +	broad_enable_needed = flags & broad_modes & ~applied_broad;
+> +	broad_withdrawal = applied_broad & ~flags;
+> +	if (broad_enable_needed) {
+> +		/* Establish newly required broad coverage before an independent
+> +		 * exact-address rejection can block it. Retain currently applied
+> +		 * broad modes while establishing the newly required modes.
+> +		 */
+> +		prefilter_flags = flags;
+> +		prefilter_flags |= applied_broad;
+> +		err = enic_vf_set_pkt_filter(enic, prefilter_flags,
+> +					     &applied_flags);
+> +		if (err) {
+> +			/* A combined transition retains the old applied broad mode
+> +			 * until the new one is established. If that request fails, the
+> +			 * stale mode may remain active outside the requested policy.
+> +			 */
+> +			if (broad_withdrawal &&
+> +			    !READ_ONCE(enic->mbox_tx_poisoned) &&
+> +			    !READ_ONCE(enic->vf_mbox_reconnect_required))
+> +				enic_mbox_vf_require_reconnect(enic);
+> +			return err;
+> +		}
+
+[Severity: Medium]
+Should this early return apply only when broad_withdrawal is set?
+
+If broad_enable_needed is set and broad_withdrawal is not, there is no
+stale broad acceptance to fence. A failed enable still skips
+enic_vf_sync_mac_filters() for this snapshot.
+
+enic_mbox_vf_handle_set_pkt_filter_reply() maps an ENIC_MBOX_ERR_GENERIC
+ret_major to -EIO without requesting reconnect. Suppose the PF keeps
+rejecting the broad request as a whole-request error instead of returning
+a reduced applied mask. Then every callback fails here while
+IFF_PROMISC/IFF_ALLMULTI is set or a class overflows. The core gives up
+after a bounded number of retries:
+
+net/core/dev_addr_lists.c:netif_rx_mode_schedule_retry() {
+	...
+	if (dev->rx_mode_retry_count >= NETIF_RX_MODE_RETRY_MAX) {
+		netdev_err(dev, "rx_mode retry limit reached, giving up\n");
+		return;
+	}
+	...
+}
+
+Would new multicast joins or macvlan unicast addresses then never get
+their exact filters installed, even though installing them could only add
+coverage? This assumes the PF answers SET_PKT_FILTER with a whole-request
+error rather than an applied mask.
+
+[ ... ]
+
+> +	err = enic_vf_sync_mac_filters(enic, uc, mc);
+> +	if (err == -EACCES) {
+> +		/* Do not spend the core retry budget repeating an exact operation
+> +		 * that the PF rejected permanently. Finish any independent packet
+> +		 * policy change below before returning success.
+> +		 */
+> +		err = 0;
+> +	}
+> +	if (err)
+> +		return err;
+> +
+> +	if (!target_filter_updated && filter_needed) {
+> +		err = enic_vf_set_pkt_filter(enic, flags, &applied_flags);
+
+[Severity: Low]
+With dynamic debug enabled, doesn't this report the same PF denial
+more than once per callback?
+
+enic_set_vf_rx_mode() calls enic_vf_report_pkt_filter_denial() three
+times:
+
+- after the broad-enable phase
+- after the broad-withdrawal phase
+- unconditionally here
+
+When either earlier phase ran, target_filter_updated is true, so both
+final branches are skipped. applied_flags still holds the mask from the
+earlier phase, so the same flags/applied_flags pair is reported again.
+
+A standalone broad enable, or a partial withdrawal, that the PF denies
+therefore logs "PF policy denied promiscuous receive mode" twice. A
+combined transition, for example promiscuous to all-multicast, logs it
+three times.
+
+The else-if branch that copies enic->vf_pkt_filter_applied into
+applied_flags is also effectively dead. It runs only when filter_needed
+is false. That requires (flags & broad_modes) == 0, so the report that
+follows can never print anything on that path.
+
+This is only debug noise. Would it be simpler to report once, for
+whichever phase last set applied_flags? For example: drop the two
+intermediate calls, remove the else-if branch, and make this trailing
+report conditional on target_filter_updated || filter_needed.
+
+[Severity: Medium]
+Can the other exact-sync errors block packet-filter changes that are only
+applied in this final phase?
+
+Only -EACCES is cleared above. These errors all return before this
+enic_vf_set_pkt_filter() call:
+
+- -EAGAIN from a SKIPPED ADD
+- -ENOMEM from the kcalloc() calls
+- -EOPNOTSUPP
+- a whole-request ADD-only -EIO
+
+Changes that are only applied here include:
+
+- clearing CMD_PFILTER_MULTICAST or CMD_PFILTER_BROADCAST, for example
+  "ip link set dev X multicast off"
+- narrowing a broad mode that was requested earlier but denied by the PF.
+  In that case applied_broad is 0, so neither broad_enable_needed nor
+  broad_withdrawal is set. filter_needed is true only because
+  vf_pkt_filter_requested != flags.
+
+The bounded retry recovers from transient errors. If the PF keeps
+answering an ADD with SKIPPED, every later callback returns at this point.
+Would the PF then keep the stale flags indefinitely? For example, it could
+keep delivering multicast after the user disabled it, or keep a
+PROMISC/ALLMULTI request the VF no longer wants.
+
+The -EACCES path already aims to "Finish any independent packet policy
+change below". Could the other ADD-side errors take the same path before
+returning?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
