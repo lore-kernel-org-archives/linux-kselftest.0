@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510104;
-	b=XbGK7T5eTwCjYv9wgVh1pMmx1JwXz6TtpGDdns03WvxcLI1kYxn8x5YVqFUBDwyJ35qV
-	 6xAcnSgyJzklfuCXI+Hn9gDezeh5aCqUG2g6j5NZndmTu4+EbSrxzlfZr/wsGaFXEARM/
-	 WTFX9mtoVV6MyWOGIrPjWBBRKHLfnwzh9A+xIaAJ6U5XiDqnelghYpmkaEEEyePUs0cpr
-	 KToTTxTwY+MxNqnZi1wRGAW71aquo4vWaEz7p1JrmrmwKOi3HDoCEVhqnYsVxB10t3eJb
-	 /D2QKuLhxbUIQY3kyRo68564I0/819+T4I+jgByfmtlDEwKCVLqIxWIrFfEnZLq3iAA==
+	t=1797510583;
+	b=2b3Sl8H1r8RnAshyboiLfQaHKmuGgGERzbga884FmDqqnW5fsBOoGTnOhZjejrdwczTm
+	 NXQELaLUYDJsHgcAVoz+go8PhFyoCGl0w9VlhfatL4a/aKMBQVgVce4aonF5NYVo6RoGk
+	 QFnx7nJc8HQXbSSUABMHdqSx5JnWWmwmac5UCDibm3pXnxhfcGeYTyFgeZEU20hib7yi8
+	 pypVxHsqGJyYS8+ENL9jH3rP9jBLFnAUfKmz+sjTrVGnue7U7fJPoTqF/fbp5NZFjiS7j
+	 qeZPUB+15VYWEWDBT5e1iteUOJYQpr3VNSfrhXqTfPzwE4AC1n/L8rqfo0T27WY2ArA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
-	b=BgVyfTNKEILbxbYzFhPI9g2sQZzk82APVBTqKLl71fvAPG/cAQyfqUGRdBA47iZCODdQ
-	 fEfi7qveoRcvY03Soj5S3yLYC1sASJpVXfZDmH7pvfVKYn0BpfSF4EROIt0xxIbLhwpM5
-	 m1N4IOR0uWYnqAPdlhDUTS6nGkHNa86ZxjHxIrf+0FtZG7qcOfVbtpe21IFW/7V06JcgU
-	 0fIEJTN7HkxmlGNj/QwcxnX3a9CrKtRI8UP31ue0KVcIHW0+V9dDf9Fmh1nmgFG8YB8c8
-	 6VO4IJaiJEBq3Swz0teNqmJujx/q/ek4eX3Bdg2bGeC0J+DoEQdEgQpliLFc0d875eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510583;
+	h=DMARC-Filter:DKIM-Signature:Cc:X-Lms-Return-Path:Date:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:X-Original-From:To:Message-Id:
+	 Mime-Version:From:Subject;
+	bh=Iy+6tkgyTPsJzuXs+CRWhmdULEHHMsHkbjxtTTA6NRM=;
+	b=mpSQOryssagNU5kKdJzX3uOBswlV/wd2P3sg39Lx8XIIWV1vn6Lw/DB1oUhYl4YXqAGz
+	 H+rd7JcvHhM0aYKSRrcL6Kkfpt0xGwmXVML2LcxMCuZIjh0cZ+V4umoIgqnx4rmoAFAdT
+	 GDuWGTrL6HuHjtysIYPSdYlHD5EWdW4fh/G2SrLac2/19Gpll473jd2ZJwJeHyAh0j/DU
+	 nbhjIpOxcHXmfsmhK67eRGhoPr7Mji1D2Q0k/XGsa9npI6F6AJClMvQzCkXgS8d/umi4m
+	 +ZJnVOA8tbUQcmIWjEIRxeuqARx4Hrt51pERlcgFbWZgaLeBaVHFWMwzktbg6HAa4RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ci3sG7cd;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b920WgpZ;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AE4606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AE4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B148606A339
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B148606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ci3sG7cd
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20b304c0so57533585a.3
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 04:21:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797510103; x=1798114903; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
-        b=ci3sG7cdkhlLJbmgg4DN8I5edFrFGbBA724ZsPjiPrk8hrvGNfk/f9EgfnZ8wJ8BM2
-         XdioZiO2Vh0+Cm51s3GcnoBYB6dFaoqbd8TSB50xsX4m88rPEeG/Se8/1D6Vch4QcZwD
-         hxGNpqQaFubxSw7xbcGw/WWT3iPzavvA+h04hIVDNONYxWTkLTHCslP9/zmZKy/ONoJU
-         bTtrRv51Zt5Kap9/vMptqwlmr9WBY7QqdN07AhQC59Y9cbJY/a+ybVLdS7Z+f8IItf2t
-         kT/FiQ3Caut2ltKWgDEUnAguYpnqhghdEoor5NJK5gUzWo5LEWA612rWx8p6vLfOzJHV
-         1vOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510103; x=1798114903;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
-        b=YZL7dZyNtrI9qEOBTAZEpW/RyXoUtmHRKdkifn24NTgNbjmuxuIp+jFjIkEbTUoOHd
-         QamMnRf8SjCp+a/8On7+jRZJp0NuwBX5TsVIe4fARSMnKfRDXlJJXj/8CTwE+Hvra5Wz
-         Ulu4RDsyuwD+yyU23qj5bOciII1jB7NIYhmR8G9pWxp/8zPGUZGPN4Air6gj+oU3Fnpd
-         YyEk/jL8CwdCaa0zM0Sk9Zga7StyMHABk57FNQLGqN9yB+yzG3DYeJrmSbgi735IaHvQ
-         CmzDubwASUglksCwX4DREXuYcYWy0afkUAaQLs8FfYRjmYyKqw4u1CSwJEe0r9TJh6Ph
-         OeHw==
-X-Forwarded-Encrypted: i=1; AL+hErEgZHgScLRh2qD1pafx1HvYKzt1NqGk4gMlTD5Zm3KE4b+hby5i+9ljSfcdo9YlVAjQqCNqJcFP+fh+dWNwg1c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGg5twrPBQWMmNLMeZGY1bo1VVbL7At4r19MkPsdGtFMMePLzm
-	K6rM3XZTokPFfhSuBrCa/a6/FtSxMtboMBMCqLqF5poAYFmhJM253WTP
-X-Gm-Gg: AZFdTZfOtUj3wfumDQz2wpSSIWoAVxIej72OXH+ZgkLbSKoK5oETw0Mdq/VU+JAULhi
-	afPd1lbK1N/537ErqXzUUp0tVGz8Tlnq/qAw7prBwSD19CXZz4u/0FGeeCWraitMC/65FQJkdP7
-	mHvfqYVQRvIkb7pNF9XydrO7m7HBXMJZKiJUhQzpI4ix4IxpLd7pOZESLgjfWXT9B13/awkqPiP
-	5LkgVJhCh6e1u0szB9bCwxAL6WY5PSBXPw5hYVUFT+jIvGoXiySO22GxVDFv6/ayNxsXXSzrsJS
-	mkKNcTnLZ7mB+apCNR+uSiQTIowWOxVGL3zdDCr86672zVQhIvwg0sGWmamnbvs6gzWD2bTqVdE
-	qkLSZWZs7xvHWDrsBf78cA060fQTto/ndOKHUrTKwhyLyL6mQl4wectZNocln7OoCfv3z3V2rqI
-	NFa6+PQtmD6Q0t9jNUgzQPLBPVExY8JeiBvRXsNFmWJ7vboM3HI0Uu+ac1BPXtqCIEdiu5mtX7l
-	veYK6lv1K9vnzYXLBOA8kGTu/sCaRxHzdPXn42E8Cvtk3A6befYixVm3C9ceSdUBs5BYxnaQA4+
-	paWHAH4m9Ytc9Yjxhr1kQJEaX4lTfmzqQ10nf6T6BNStIIlqRNhZ7ejjJIjWh8seLXtq0Z3nAoA
-	B1i0LKQ==
-X-Received: by 2002:a05:620a:a881:20b0:949:75de:b222 with SMTP id af79cd13be357-94f1161e0d0mr190006485a.26.1797510103119;
-        Thu, 17 Dec 2026 04:21:43 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:15::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d1b4bsm42790356d6.14.2026.12.17.04.21.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:21:42 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:21:42 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, Wei Xu <weixugc@google.com>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/6] mm/mempolicy: respect the size of the last input
- bitmap word
-Message-ID: <20261217121958.500509-10-joshua.hahnjy@gmail.com>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-1-25d5529aa0d6@gourry.net>
- <20261214113136.500509-2-joshua.hahnjy@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=b920WgpZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797510578; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Iy+6tkgyTPsJzuXs+CRWhmdULEHHMsHkbjxtTTA6NRM=;
+ b=b920WgpZvnEsrZLiuik/04bLMzbh/douUZzBnTGct1JOdPU4f/iGpHUKl3fdCL0w0oUKfr
+ vi5kGv7ZaTbgyMWqxpVwaff1FyrXHZZqspJEgja+dj/TqOij2KrABZT/xVwqaF9sQZMg4B
+ sDUfHd8kqCXXYZLhT+ldHw0onadPHv/KMXLqbIsEbA1XZGzQUuzlqXlppbVgB8hZaJe5y4
+ dnm0IiZ6W/IMguFp0ywTaU1OcJMrleaW6l+lh+MM0o3KwAdLvqFpmGHbCaUDek0Xw605Kq
+ f7qkt2ueqcXTchRwzv/Z6W3/j2ledRwYaL2sswaUSnrCU7Y7z+bgkQ5G40hXPA==
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <willemb@google.com>, 
+	<horms@kernel.org>, <shuah@kernel.org>, 
+	<linux-kselftest@vger.kernel.org>, 
+	"wangliang.w" <wangliang.w@bytedance.com>
+X-Lms-Return-Path: <lba+26b23d5b0+2641ae+vger.kernel.org+wangliang.w@bytedance.com>
+Date: Thu, 17 Dec 2026 20:29:27 +0800
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Original-From: Wang Liang <wangliang.w@bytedance.com>
+To: <netdev@vger.kernel.org>
+Message-Id: <20261217122929.38361-1-wangliang.w@bytedance.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,43 +64,113 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214113136.500509-2-joshua.hahnjy@gmail.com>
+Mime-Version: 1.0
+From: "Wang Liang" <wangliang.w@bytedance.com>
+Subject: [PATCH net v2 0/2] vxlan: invalidate cached routes on learned MAC migration
 
-On Mon, Dec 14, 2026 at 03:35:52AM -0800, Joshua Hahn wrote:
-> On Fri, Dec 11, 2026 at 11:38:37AM -0500, Gregory Price (Meta) wrote:
-> > set_mempolicy() and mbind() can return EINVAL for nodemasks with nonzero
-> > padding beyond the requested size. On a 64-bit kernel, a compat call
-> > with a 1056-bit zero mask ending at a guard page returns EFAULT because
-> > it reads four bytes past the mask.
-> 
-> I the issue is actually even bigger than is presented, since the window
-> is not aligned properly I think this also means some nodes aren't
-> checked.
-> 
-> > Validate only the significant bits in the last word. Keep the backwards
-> > walk word-aligned so it also checks unsupported bits on small-node-limit
-> > configurations.
-> > 
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Closes: https://sashiko.dev/bug/linux-63f6e8fb-3a25-4aa5-94b3-1e1eaacf85f1
-> > Fixes: e130242dc351 ("mm: simplify compat numa syscalls")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-> 
-> Looks good to me, have a great day Gregory!
-> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+From: "wangliang.w" <wangliang.w@bytedance.com>
 
-I also tested this and reproduced the bug / fix in a VM.
-- set_mempolicy() with a 1056-bit mask ending at a guard page returned
-  EFAULT, and
-- set_mempolicy()/mbind() with a stray bit past maxnode in the last word
-  returned EINVAL.
-With this patch both succeeded:
-Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Changes in v2:
+- Initialize local_ns, a_ns, and b_ns before setup_ns() assigns their
+  namespace names indirectly, fixing the three SC2154 warnings reported
+  by NIPA. No additional shellcheck suppressions are added.
+- The kernel fix in patch 1 is unchanged. Patch 2 changes only the three
+  empty namespace-variable initializations; its test flow is unchanged.
+- Re-ran the exact requested shellcheck command, bash syntax validation,
+  and whitespace checks. Prior runtime/build results are retained.
 
-> Orthogonally get_nodes() was pretty dense to understand, a bunch of
-> bitwise operations that I didn't really understand :p (but maybe that's
-> just all bitwise operations)
+v1: https://lore.kernel.org/netdev/20261208051402.62287-4-wangliang.w@bytedance.com/
+NIPA report: https://netdev-ctrl.bots.linux.dev/logs/build/1235284/15065600/shellcheck/summary
+
+A learned MAC can migrate to another VTEP while its per-CPU destination
+cache retains a route to the old VTEP. When the two VTEPs require different
+underlay gateways or interfaces, the FDB shows the new destination but
+subsequent unicast traffic fails to reach it.
+
+Patch 1 resets the remote destination cache in vxlan_snoop(), matching the
+existing reset in vxlan_fdb_replace(). Patch 2 adds a network-namespace
+regression test covering IPv4 and IPv6 outer tunnels and both migration
+directions after warming caches on two CPUs.
+
+The issue was validated on the upstream base below using two-CPU x86_64
+QEMU guests with the same kernel configuration and test initramfs. No
+kernel instrumentation or delay injection was used to trigger the bug.
+The unpatched kernel passes learning, cache warming and FDB migration,
+then fails unicast delivery for both outer families. With the one-line
+fix, all 12 checks pass, including migration back to the original VTEP.
+The reproducer also fails as expected on a BSK 5.15 host kernel.
+
+Validation:
+- v2: shellcheck -x -e SC2317 -e SC2329 with ShellCheck 0.12.0: pass.
+- v2: bash -n and git diff --check: pass.
+- The runtime and compiler results below were obtained for v1.
+- GCC 12.2.0 runtime kernel builds with W=1: pass, no compiler warnings.
+- Upstream unpatched regression: both outer families fail at delivery.
+- Upstream patched regression: all 12 checks pass on CPUs 0 and 1.
+- Clang 19.1.7 full allmodconfig with W=1: fails in unchanged Coda code
+  due to unused-but-set-variable warnings promoted by WERROR.
+- Clang 19.1.7 VXLAN directory under allmodconfig with W=1 and WERROR:
+  all four sources compile and the module object links without warnings.
+- Clang 19.1.7 full allyesconfig with W=1: fails in the same unchanged
+  Coda code due to unused-but-set-variable warnings promoted by WERROR.
+- Clang 19.1.7 VXLAN directory under allyesconfig with W=1 and WERROR:
+  all four sources compile and built-in.a is assembled without warnings.
+- Strict checkpatch with human sign-offs: fix clean; selftest has only the generic
+  new-file MAINTAINERS warning. Existing entries cover the new test.
+- Both email patches apply with git am and reproduce the final files.
+
+An initial GCC allmodconfig build encountered a pre-existing
+-Werror=format-truncation diagnostic in kernel/locking/lockdep_proc.c.
+That file is unchanged from the upstream base. Clang 19 allmodconfig
+also encounters pre-existing unused-but-set-variable errors in Coda.
+These files match the upstream base, and no warnings have been suppressed.
+Both Clang full configurations failed in unchanged Coda code. The
+focused VXLAN builds passed for CONFIG_VXLAN=m and CONFIG_VXLAN=y,
+retaining W=1 and CONFIG_WERROR=y. Whole-kernel build validation remains
+limited by these baseline failures; no warnings have been suppressed.
+
+AI assistance and inputs: TRAE provided LLM assistance. The input was a
+supplied proposal to invalidate the per-remote VXLAN destination cache
+on learned-MAC migration, together with the VXLAN/dst_cache
+implementation and existing networking selftests.
+
+Prompt summary for this extended session: review the proposed failure
+mechanism and the introducing commit; implement a minimal upstream fix
+and a CPU-pinned network-namespace regression test; validate unpatched
+and patched kernels on a two-CPU VM; prepare the patch series,
+descriptions, and AI-assistance disclosure.
+
+For v2, the additional input was the NIPA SC2154 report. The requested
+update was to correct the shellcheck warnings and resend the series. LLM
+assistance affected the three explicit namespace-variable
+initializations, their explanation, and the v2 submission metadata.
+
+Affected content: the one-line kernel fix, the shell regression test and
+Makefile registration, both changelogs, this cover letter, and the local
+validation report and test harness. Validation used network namespaces,
+mausezahn, taskset, traffic-control ingress counters, QEMU guests,
+compiler builds, and checkpatch in validation mode. The observed
+outcomes and full-build limitations are listed above.
+
+The human Signed-off-by lines are preserved as the final trailers.
+The human submitter retains full responsibility for reviewing the
+generated content, confirming GPL-2.0-only compatibility, certifying
+the DCO, and defending the submission during review. AI assistance
+is disclosed in prose following generated-content.rst. Upstream commit
+1e035297ffda ("docs: remove Assisted-by references") removed the
+Assisted-by trailer requirement in October 2026.
+
+wangliang.w (2):
+  vxlan: reset destination cache on MAC migration
+  selftests: net: cover learned VXLAN FDB migration
+
+ drivers/net/vxlan/vxlan_core.c                |   1 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/test_vxlan_fdb_migration.sh | 283 ++++++++++++++++++
+ 3 files changed, 285 insertions(+)
+ create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
+
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+-- 
+2.50.1 (Apple Git-155)
