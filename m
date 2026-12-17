@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518607;
-	b=NCOTLZVnhKou1z2C9f1kFVzSWPHt1bw9KWUWe8IFufBHKu6FH1naUX8mXgtvrP99FoNc
-	 LPSgN4xpzeP10ya5/+lLPzR5FnjZpco5HFEyYVMmKELZpW35tmUcp8zZjp0j+uWRikQZ5
-	 04SPLt2E4uhmjvbLzZ1if14Kne3EzeQY6WcQQ0Czim/dsVbvpOqISUNIdZdTeduV6/oYf
-	 QX9s63S/BX/y2CqBoamSR7WPO6RiCNSuC6soHNOjDO+YMy4vnoQsutQ0KAiyH7Vh1YgAg
-	 7nMAPhgEAJB5GDFExXpjBbyh6s00klIqdL078LDG1/Y9YNzZngd0PfGg3zzyeWwg1bw==
+	t=1797518608;
+	b=4WmlhU+97yjy/Bh+LVvclO7iphoNstZDKb7mmZXHjhK/TG3LME8narpWjeh+BPSdr3lR
+	 /A15Wn0M4v4KyYbo9Vhmnl+1R5JjkWqgf5MPSj/w1VSFpG2AismB0vHBf4fXKK4/InrjZ
+	 qRxsLcLe/3NSXhBbQOUR7ApwcWMah8/CGfsbtQCZALQzIbOvp1PY0Ax+OZm7NEspZO/OH
+	 a6cdDL7XETl5sHWpcJ14UWJMuecmvXVtPZ/MNTfVs0Jad8CkWgWcoNljdchaNgd7aEbO9
+	 IZ9hgzTrRTU5NUFOg2XJYWU9nLrMZyjTpWjuGgqGAJWrSxDFGgsvrHyi90iRh6LXJIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518608;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=GyBMi1gm5LKsAaqSpHUWTdz/Qxme0afpopcK3w/ANxo=;
-	b=hsstVKuSKyJVGbMvsYyCsCZNDpmBFuPcxBiwPu01Ox4pjWzneSBybumI6hIvGTSVztoF
-	 AWdN4NoWOcuJ9KopDbdlP7pyMepYDoDJXrUjC/VEAKeT+8fCdjHOrOQZ5lCdlkxE6MfrF
-	 yD+GjziZqvtZgLfgbidq7KU7nuSmsRua4Xdy5HJQzchaAd4lUVr1TCGXCqMod3j15qdsZ
-	 kSjCDNC4AvGTKULZzEDx4KP/65XbBRvpxpls+vpE0FXJylEqViR63SUV7KaAT0j+8A+n1
-	 JBOSzgnCvwLd31B8HY+RlOxU9LpwICiXsISnlcTeoQ9AK9rHeDLUpHAYY+bqT8gjJ0g==
+	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
+	b=Yo/8ku4FC12KgAwQ5ITJ8Io+sgvbYRKg4yg7IL9R2KpG5OnZG0FMKcIXaKAJWKVg4MS0
+	 zINHi3uSHrB2xOZQpucsjIvWg6v1D0cqy0JMNEiIMgwQRyhEFCPd7bgg57EJbUR0YpnvZ
+	 YJann5ghEw182+o25GepneOEiRN0jQVWU72kBG/KylQ1GfIWhtBLveahfda62IyLyha+j
+	 Wz249kDnsqEFlVFC8aNop2eJU3tOzlRzQAJwkllhAYZu7bPrsgbljW8RndyLVP2ToQOwB
+	 Cf0BrLcoyBY3guSfrZcFpr+APMYP29E8Vj9gFT0JN4TsfvttDxBOJmFogaVVt4+11Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vmXWuO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DF6606A31D;
-	Thu, 17 Dec 2026 14:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7E8606A332;
+	Thu, 17 Dec 2026 14:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vmXWuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4E71F01565;
-	Thu, 17 Dec 2026 14:43:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdzFWKAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F971F01567;
+	Thu, 17 Dec 2026 14:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518607;
-	bh=GyBMi1gm5LKsAaqSpHUWTdz/Qxme0afpopcK3w/ANxo=;
+	s=k20260515; t=1797518608;
+	bh=LzqWSgQTQT3DVbFzo+RrwzCL45XCd8SiBUhuAS0EvHs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F6vmXWuO43sPSjT/HYIUzoPCDTm+7cCz/dUP5VvSxjpuSaKTajecke/t3wGkY8U3o
-	 7ErxvHW0pioYfQ7JMX84VBCexurlpnfa5umjG5bkAkTHR58f6gL1ARvJEQqq8kO4fj
-	 W0jjh6RSV13s9wq6Y1HejfbEc40QKKwkbLrY8PzXX6bOHJTGCRIKJhKj5bQfGZTqF5
-	 glCgLW0k55BW5JA92JOH3eH3kOAEVVBANfBZNVX/RCcrzMtAaVWywm0h3RR+ddr/LE
-	 mblVCwB5GPpKL824VxZf59Qtl1x8g7m9fjUIH61t7p9Yff7NioQEqYJ9MKE74Mbr8z
-	 FUjcMlGepo4zA==
-Subject: Re: [PATCH net-next v3 02/11] selftests: drv-net: Add tc-flower
- police offload test
+	b=GdzFWKAL5e0umtQ32oYddiRWysknuc+pLUETTYc1PtdUp+ULwR9YDVlliiSXGUKa7
+	 p0wPPSOsi7Ams0YHkSj3sk51OCremEzunfefe1RRFG2NlC+JlUgwjGSOTZ4wpa77Vu
+	 eM73VJ0h3CxYZGqkr5ChDI7DfidVWHvuOmPv7Q1tmX4VxARkzNO/VvfaOQtAMZXbSk
+	 Q3hk5c4lZ3yQSRFhuw8HeznANn3OXYsXqwsj4soP9i4Ol5vrqKPSReEbQzQveJ23d1
+	 8rgsiphUX342TyJ5eXq9U1PrZ7D2N65BhQI9/XIDkC1cJ4JskIhK4BRNA41WzI1Dyz
+	 mzd7Z92uAbGIA==
+Subject: Re: [PATCH net-next v3 03/11] selftests: drv-net: tc_flower_police:
+ Test that rules do not leak
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:26 +0000
-Message-ID: <179751860610.3147.11892701455219500924@kernel.org>
-In-Reply-To: <20261215234136.574254-3-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-3-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 14:43:27 +0000
+Message-ID: <179751860732.3147.3052125380687529423@kernel.org>
+In-Reply-To: <20261215234136.574254-4-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-4-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -65,87 +65,94 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
-  _add_filter() (lines 51-54) raises KsftXfailEx("Rule not offloaded")…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] police_no_leak() sends bulk hardware-offload work through the
+  shared cmd()/tc() helpers and never raises their fixed 20 s timeout.
 
 --
 
-selftests: drv-net: Add tc-flower police offload test
+selftests: drv-net: tc_flower_police: Test that rules do not leak
 
-This adds tc_flower_police.py, a selftest for tc flower police offload.
-The first test, offload_flags, checks that a skip_sw rule is reported
-in_hw and that a skip_hw rule is not. Tests report XFAIL when the device
-does not offload the rule or hw-tc-offload cannot be enabled.
+This adds a police_no_leak test to tc_flower_police.py. The test fills the
+device with skip_sw flower+police rules using tc -batch, flushes them, and
+then fills the device again to check that it takes the same number of
+rules. It skips if the device takes all 1025 rules or if LOCAL_PREFIX_V6
+is too small.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> new file mode 100755
-> index 0000000000000..fb4fe2ec6901b
-> --- /dev/null
+> index fb4fe2ec6901b..25839a7131701 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> +def _try_filter(cfg, rule, action, pref):
-> +    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref {pref} handle 1 "
-> +              f"{rule} skip_sw {action}", fail=False)
-> +    if res.ret == 0:
-> +        defer(cmd, f"tc filter del dev {cfg.ifname} ingress pref {pref}",
-> +              fail=False)
-> +    return res.ret == 0, res.stderr.strip()
-> +
-> +
-> +def _add_filter(cfg, rule, action, pref):
-> +    added, err = _try_filter(cfg, rule, action, pref)
-> +    if not added:
-> +        raise KsftXfailEx(f"Rule not offloaded: {err}")
+> @@ -92,10 +94,72 @@ def offload_flags(cfg):
 
-[Severity: Low]
-Can this report XFAIL for failures that have nothing to do with device
-offload capability?
+[ ... ]
 
-_add_filter() raises KsftXfailEx whenever the skip_sw "tc filter add"
-exits non-zero, and it never looks at the error. The commit message says
-XFAIL means "the device does not offload the rule". The same path is also
-taken when:
+> +def _scale_fill(cfg, count):
+> +    with tempfile.NamedTemporaryFile("w") as tmp:
+> +        for i in range(count):
+> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
+> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
+> +                      f"{_police(100)}\n")
+> +        tmp.flush()
+> +        res = cmd(f"tc -batch {tmp.name}", fail=False)
 
-  - act_police or cls_flower is not built or cannot be loaded
-  - the tc binary cannot parse the police syntax
-  - a driver that used to offload this rule now returns an error
+[Severity: Medium]
+Can this tc -batch run take longer than the default cmd() timeout?
 
-The last case hides a driver regression. A FAIL would be the expected
-result there.
+This call does not pass a timeout, so cmd() uses its default of 20 seconds:
 
-offload_flags() adds the software-only sanity rule after the skip_sw rule:
+tools/testing/selftests/net/lib/py/utils.py:cmd.__init__() {
+    ...
+                 background=False, host=None, timeout=20, ksft_ready=None,
+    ...
+}
 
-> +    _add_filter(cfg, hw_rule, _police(100), pref=10)
-> +    _check_in_hw(cfg, 10)
-> +    # A software-only rule only needs flower and act_police
-> +    tc(f"filter add dev {cfg.ifname} ingress pref 11 {sw_rule} skip_hw "
-> +       f"{_police(100)}")
+The batch has 1025 skip_sw flower+police adds, and each one is a separate
+driver offload request. A device that averages more than about 20 ms per
+rule would go over the limit. That could happen if each policer install
+goes through firmware, or on a debug kernel.
 
-So a kernel config or tc userspace problem stops at the XFAIL in
-_add_filter() and never reaches the skip_hw rule. It never gets reported
-as SKIP or FAIL.
+If the limit is hit, cmd()->process()->_process_terminate() calls:
 
-This is still present at the end of the series. offload_flags() does not
-change, and police_rate, police_isolation, police_dst_prefix,
-police_independent, police_delete, police_channels, police_ring_size,
-police_rss_ctx and police_link_flap all reuse _add_filter().
+    stdout, stderr = self.proc.communicate(timeout=timeout)
 
-The later commit "selftests: drv-net: tc_flower_police: Test police
-parameters" already handles this in police_params(). It adds a skip_hw
-rule first and skips if that fails.
+This raises subprocess.TimeoutExpired. cmd() does not catch it and does
+not kill the child. ksft_run() then reports a generic failure instead of
+a leak result, and the orphaned tc -batch keeps adding rules. Passing
+fail=False only changes the exit code check, not the timeout.
 
-Could offload_flags() and the other users of _add_filter() do the same?
-Adding the skip_hw rule before the skip_sw one would work. So would a
-software check that the action can be created, done before a skip_sw
-failure is treated as XFAIL.
+The same 20 second limit applies to other calls in police_no_leak(). One
+is the flush:
+
+    tc(f"filter del dev {cfg.ifname} ingress")
+
+Another is the refill through _scale_fill(cfg, full + 1). The last is the
+deferred cleanup:
+
+    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+
+The deferred flush could run while the orphaned tc process is still
+installing rules. That would leave the device in a state that is not
+clean.
+
+Would it make sense to pass these calls an explicit timeout that scales
+with the rule count?
+
+> +    if res.ret and "Command failed" not in res.stderr:
+> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
 
 [ ... ]
 
