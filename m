@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489077;
-	b=fW4bCDjDS1Fub50/TU7LtI4UVO9wBdgiwd6hZ8/7tG8fHanFqJiBYQgvIO99ky7z2t1M
-	 jIItG//Zo89C7gB+lHQf6Sc/rAhjxG2ZN4QBh8+WxmtgINYsvE8MH9TtoIzqS/L93xW+J
-	 nu9vM9ykvdAXj90KGLoQuKSsHWo3LYzTssr/U6Mb7nISyiwg6HUmk0I7CK0OyLmAnO4vc
-	 7q60vYVZMBX1gkcNWjvNr6KK9MAoKquHt4karE2W8GFq+jHG/2FpVriR0bxMlJIP+1KUZ
-	 pXyTmaqG1DbznDAcSG/SnyZRDfd6v4ypI4uxlW4RpFVsZoDszT8zZnQfuaLGWny0jWg==
+	t=1797489925;
+	b=eeJzg8l3kINvROBoUpVoXZCskpri4M/KjPM6w/+2wa5zG+qoAlXoG/WPyR8rpWQpOSja
+	 BaynJ3jdOFxgl6Qc2wHnJ0wiqPB9CZp0gAF2R6uKbBSAE1CzuqkjmmNXGElo7fXUAEYK4
+	 cr6UYXzJaOBNqSyi+Kqcl9p81eurhC46tT+L0IANrdK9L6DDAxyZZSeDytaszY7Tx0GYt
+	 P2R9pXYn/V9Zg9s60RomQXtRvri+uLrqmCNN2B05yMyVSe0vOiM2NCKdZFQwf/h9c2Ozl
+	 d/NziPEQqYX88Gwjn5Sw6KXBYSpx55RPs41ovtShRT2Lr2do0WWFlUbwaFcA8GybsfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-	b=5UDCXEIukYIczFKzaqjf2+wcgntlChoSLEnm8+y4U5hZVTWqb1xXnE2B0q+1S87tvdGC
-	 S0Xgc5SGnJxBJS/FKm4NubBIuMOEhUltfttz6obLLuTK9JAOtnYqrjLxECt0ztqMDLQgl
-	 Fh8LJMhSv/aKfvHKbEzLRx8VztOinJubEi7JFg/L3vZhu1FZNBcMlMP+p8O6X3dqO9CPQ
-	 3XitqwHrWSqyRoWZdQmr4G6HMuEU3IPJX+hRw0yy+2pzrQwePD4ixWtXM2FZuT+P/nLpk
-	 3piI3eedhr1YFP0RD2m4rYomWOuDf1B8G6bbYIBPJ3/Qy3kP+PwvCmnaYzF9xeGhOkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489925;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cDAIUCBeYqATqpNy2w0TfDd5ol1lfA6BKow6RKGexKI=;
+	b=3YrimbViwqqTYfCilhLfoF0vWoHXJ3aq/dnBSzCA11qsy/rLbmi7nr6GN3vMgYA00mrC
+	 7QCHlj3Xrr1y6yR2cdwGJ1KLpiIIsgpIBHr3AZxexVrfi2/XILgnL8zqln91o+IiZaRkN
+	 OsXA++liie7ftz+AR4OpcYQ9DAamtEUpuuIptZGOagvZ2thqGSuYmu4JRhaWjw1Ikkeep
+	 JBzt7bxAKjCBToGyZGtRmN9/RwiBEY5DLXsQ7gEv5ci0GH60V7O67mVYunYbzFmKlPIST
+	 3rNwj0jhqaqAL5QS3MRE7wHOhvVJup8YWhrKUrokJ+4Ji1koOltLN5ycocImX1GtiQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfYnIQx4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BA7606A321
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 06:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33BA7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED374606A337;
+	Thu, 17 Dec 2026 06:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fc242db57so286956b6e.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 22:31:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797489076; x=1798093876; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-        b=ecmclftyCtonVfZJb1rinnrnvua/5FTdrjGvGUdIA0+CY/1iNS4Ll9LCVIArZanjQu
-         ERB7JNCOIDcPd683z4bwh7s4TwOsKHHgGKHSvbUN3CKO8eblAuTIwm2qgRm9Qiup/CPD
-         +9bzUTCqarkxRtzscyVERLEO2owPnnMgQKkFdZLl3JyR7tuwfafDF4PY8aVP+ACcSvgn
-         e903oi0mgsHCocNwVOrisJYLBAdafVGOvFm1Cmclvo8HbPFYThzdRF0ApGkHtBeX1Vq+
-         CslDZ33CEKeuPGwQcAFXElzfRocw5kW7ZKlvSs/wn7Eyb4gOhZTTKkOChWH/wLjA1xwu
-         bdKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489076; x=1798093876;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-        b=LwERBRJm2rFmaHu438QaMSK8xq81eYFA/5twTcOIs5xpuqX/AdAyBPySEblNDEITgU
-         aRjGt6wE9O7tVgav38K1/MLsscV8uTuvheSZ8BX5AcmF2bQgCRg79liB3tFhguW5vNdI
-         a3MyZrHSfsK7mLoDN4/WDQof0P4U1L5omLBtqcsMxr9zTcs3L6cpbxA7ezp41r+o7Vu1
-         UuBPHE4jersoP8YUU3RhUoKvVaPPiXx2gVAH1/OhsktA2ebZ8I7MgcQlqs75EL798rES
-         4sic6gbQogkH1nJt1V7Bf4d+ea7KvjwdoTnV0uSKFHRbmKrllQDaY7qYw6LMaCTf27dS
-         DcTw==
-X-Forwarded-Encrypted: i=1; AL+hErFzrEMcIxz5bj/b7IVSOUhSPYsQ46U1BX2pyStfI8BPYm2dBZaSqdtuYeok/nQ2RzqMXKuLODJCTcJlmVNeQrI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6uY8W8vk+QRIPJlDd11ULXo9PKXe1HZgAaJzILB1TQF/g2Z/f
-	RV49eud0jxdCjEGjEFStMKWoV7+j7YfUgAMv5Vyw07L1cvoV5CwmiH8hp85w/Ax63WDQLUjS+vv
-	FVwj1gtICVn5S3xqlKA==
-X-Received: from jafm6-n1.prod.google.com ([2002:a05:6638:8c46:10b0:624:94c5:dc69])
- (user=starchang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:179f:b0:573:4ad5:7e4d with SMTP id 5614622812f47-582730cb554mr497711b6e.35.1797489075841;
- Wed, 16 Dec 2026 22:31:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:31:05 +0000
-In-Reply-To: <20261217063105.1117356-1-starchang@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfYnIQx4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A7C1F01566;
+	Thu, 17 Dec 2026 06:45:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797489924;
+	bh=cDAIUCBeYqATqpNy2w0TfDd5ol1lfA6BKow6RKGexKI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nfYnIQx4hkmNGoFf4xL1pYkQKXiXrjZt8lSi/T0MRapwxFcMnYH98GNGvyCj33SSm
+	 cExRrlEnnkHb+bNmpcqsluUif2MopUmMZ1g6RCY9u1xwsAB+3Dhm9dfVPfQW0o9EFj
+	 NpyC9Ub7Cf3xvuLtAr5OL2UNOJkwwOmE4y9Rg6XUn6j7b7prhT69XtlVsy3LIDaEWl
+	 mkZseR8VBObXJIknW33UaroQgef5Z+7RHYY3HF4MPI9hikQ94S0RaZSSv4noo2cQlB
+	 gcSM0ul7QK9rMUpRpf+OTR5+ZeWkowz/TTo6xLiMCOCO//tQVE+N1R9FW3Z95v3fWz
+	 TG1FKP8jyIJKQ==
+Subject: Re: [PATCH net 2/2] selftests/net: packetdrill: add a TSecr test for
+ ACKs of a request socket
+From: netdev-bot+sashiko@kernel.org
+To: tobias@hueske.digital
+Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Thu, 17 Dec 2026 06:45:23 +0000
+Message-ID: <179748992328.3147.10971007227406017785@kernel.org>
+In-Reply-To: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
+References: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,244 +63,146 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217063105.1117356-1-starchang@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217063105.1117356-3-starchang@google.com>
-Subject: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast test
-From: Star Chang <starchang@google.com>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Julian Anastasov <ja@ssi.bg>, 
-	Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-Check that with the knob cleared a broadcast gratuitous ARP updates an
-existing entry, and that with net.ipv4.conf.<dev>.arp_no_learn_l2_multicast
-set:
- - a broadcast gratuitous ARP does not change an existing entry,
- - a broadcast request for a local address is still answered, and
-   neither changes nor creates an entry for the sender,
- - a unicast reply to our own request is still learned.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The settings in conf/{all,default} that affect these checks are cleared
-in both namespaces, so the results do not depend on the host.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Signed-off-by: Star Chang <starchang@google.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../net/arp_no_learn_l2_multicast.sh          | 185 ++++++++++++++++++
- 2 files changed, 186 insertions(+)
- create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f8c..e85134c884b 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -11,6 +11,7 @@ TEST_PROGS := \
- 	amt.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
-+	arp_no_learn_l2_multicast.sh \
- 	bareudp.sh \
- 	big_tcp.sh \
- 	big_tcp_tunnels.sh \
-diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-new file mode 100755
-index 00000000000..a15fcb426e8
---- /dev/null
-+++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-@@ -0,0 +1,185 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check that with arp_no_learn_l2_multicast set, ARP packets received in
-+# link-layer broadcast frames do not change neighbour entries, while
-+# requests for local addresses are still answered and unicast replies
-+# are still learned.
-+#
-+#   victim (veth0, 192.0.2.2) <-> attacker (veth1, uses gateway 192.0.2.1)
-+
-+source lib.sh
-+
-+VICTIM_ADDR=192.0.2.2
-+GW_ADDR=192.0.2.1
-+GW_MAC=02:00:00:00:00:01
-+ATTACKER_MAC=02:00:00:00:00:66
-+
-+ret=0
-+
-+cleanup()
-+{
-+	cleanup_ns "${VICTIM_NS}" "${ATTACKER_NS}"
-+}
-+
-+setup()
-+{
-+	local conf knob ns
-+
-+	setup_ns VICTIM_NS ATTACKER_NS || exit "$ksft_skip"
-+
-+	if ! ip netns exec "${VICTIM_NS}" sysctl -q \
-+		net.ipv4.conf.all.arp_no_learn_l2_multicast >/dev/null 2>&1; then
-+		echo "SKIP: arp_no_learn_l2_multicast is not supported"
-+		exit "$ksft_skip"
-+	fi
-+
-+	# A new netns may inherit conf/{all,default} from init_net, and the
-+	# veth devices inherit conf/default. Clear the knobs that affect the
-+	# checks below so that host settings cannot change the results.
-+	for ns in "${VICTIM_NS}" "${ATTACKER_NS}"; do
-+		for conf in all default; do
-+			for knob in arp_no_learn_l2_multicast drop_gratuitous_arp \
-+				    arp_ignore arp_filter; do
-+				ip netns exec "${ns}" \
-+					sysctl -qw "net.ipv4.conf.${conf}.${knob}=0"
-+			done
-+		done
-+	done
-+
-+	ip link add veth0 netns "${VICTIM_NS}" type veth \
-+		peer name veth1 netns "${ATTACKER_NS}"
-+	ip -n "${VICTIM_NS}" addr add "${VICTIM_ADDR}/24" dev veth0
-+	ip -n "${VICTIM_NS}" link set veth0 up
-+	ip -n "${ATTACKER_NS}" link set veth1 address "${ATTACKER_MAC}"
-+	ip -n "${ATTACKER_NS}" addr add "${GW_ADDR}/24" dev veth1
-+	ip -n "${ATTACKER_NS}" link set veth1 up
-+}
-+
-+set_knob()
-+{
-+	ip netns exec "${VICTIM_NS}" \
-+		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
-+}
-+
-+seed_gw()
-+{
-+	ip -n "${VICTIM_NS}" neigh replace "${GW_ADDR}" lladdr "${GW_MAC}" \
-+		dev veth0 nud stale
-+}
-+
-+gw_lladdr()
-+{
-+	ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0 | \
-+		awk '{for (i = 1; i < NF; i++) if ($i == "lladdr") print $(i + 1)}'
-+}
-+
-+check_lladdr()
-+{
-+	local desc=$1
-+	local expected=$2
-+	local got
-+
-+	got=$(gw_lladdr)
-+	if [ "${got}" = "${expected}" ]; then
-+		echo "TEST: ${desc} [ OK ]"
-+	else
-+		echo "TEST: ${desc} [FAIL] (got '${got}', expected '${expected}')"
-+		ret=1
-+	fi
-+}
-+
-+# Gratuitous ARP (sip == tip), which overrides an existing entry regardless of
-+# locktime when it is accepted. The exit status is not checked: the arping
-+# variants differ there (Thomas Habets' arping exits 1 when no reply comes
-+# back), so the knob=0 test serves as the positive control instead.
-+send_garp()
-+{
-+	ip netns exec "${ATTACKER_NS}" \
-+		arping -A -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
-+	# A fixed delay, since the negative checks wait for an update that
-+	# must not happen
-+	sleep 0.5
-+}
-+
-+test_disabled()
-+{
-+	set_knob 0
-+	seed_gw
-+	send_garp
-+	check_lladdr "knob disabled: broadcast ARP updates entry" \
-+		"${ATTACKER_MAC}"
-+}
-+
-+test_bcast_garp_ignored()
-+{
-+	set_knob 1
-+	seed_gw
-+	send_garp
-+	check_lladdr "broadcast ARP does not update entry" "${GW_MAC}"
-+}
-+
-+test_bcast_request_answered()
-+{
-+	local desc="broadcast request for local address is answered"
-+
-+	set_knob 1
-+	seed_gw
-+	if ip netns exec "${ATTACKER_NS}" \
-+		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
-+		echo "TEST: ${desc} [ OK ]"
-+	else
-+		echo "TEST: ${desc} [FAIL]"
-+		ret=1
-+	fi
-+	check_lladdr "broadcast request does not update entry" "${GW_MAC}"
-+}
-+
-+test_bcast_request_no_create()
-+{
-+	local desc="broadcast request does not create entry"
-+
-+	set_knob 1
-+	ip -n "${VICTIM_NS}" neigh flush dev veth0
-+	# The reply shows that the victim processed the request
-+	if ! ip netns exec "${ATTACKER_NS}" \
-+		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
-+		echo "TEST: ${desc} [FAIL] (no reply)"
-+		ret=1
-+	elif [ -n "$(ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0)" ]; then
-+		echo "TEST: ${desc} [FAIL]"
-+		ret=1
-+	else
-+		echo "TEST: ${desc} [ OK ]"
-+	fi
-+}
-+
-+test_unicast_reply_learned()
-+{
-+	set_knob 1
-+	ip -n "${VICTIM_NS}" neigh flush dev veth0
-+	ip netns exec "${VICTIM_NS}" ping -c1 -W2 "${GW_ADDR}" >/dev/null 2>&1
-+	check_lladdr "unicast reply is learned" "${ATTACKER_MAC}"
-+}
-+
-+if [ "$(id -u)" -ne 0 ]; then
-+	echo "SKIP: Need root privileges"
-+	exit "$ksft_skip"
-+fi
-+
-+if [ ! -x "$(command -v arping)" ]; then
-+	echo "SKIP: Could not run test without arping tool"
-+	exit "$ksft_skip"
-+fi
-+
-+trap cleanup EXIT
-+setup
-+
-+# Positive control first: without the knob, broadcast ARP does update entries
-+test_disabled
-+test_bcast_garp_ignored
-+test_bcast_request_answered
-+test_bcast_request_no_create
-+test_unicast_reply_learned
-+
-+exit "${ret}"
+- [Medium] In
+  tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt…
+- [Low] tcp_ts_tsecr_reqsk_ack.pkt does not pass
+  `--tcp_ts_tick_usecs=1000`, so packetdrill never checks the outbound…
+
+--
+
+selftests/net: packetdrill: add a TSecr test for ACKs of a request socket
+
+This commit adds a packetdrill test in which a request socket is held in
+SYN_RECV by TCP_DEFER_ACCEPT. The request socket answers a keepalive probe
+with an ACK that carries a new TSval. The test then sends data that echoes
+that TSval and expects accept() to succeed.
+
+> diff --git a/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
+> new file mode 100644
+> index 0000000000000..0910fdf367d2d
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
+> @@ -0,0 +1,30 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +//
+> +// A request socket answers an out-of-window segment, such as a keepalive
+> +// probe, with an ACK that carries a new TSval. A segment that echoes it
+> +// must pass the TSecr check of the request socket.
+> +
+> +`./defaults.sh`
+
+[Severity: Low]
+This isn't a bug, but is the TS val 300 on the outbound reqsk ACK further
+down actually checked?
+
+The script does not pass --tcp_ts_tick_usecs=1000. Without it, packetdrill
+uses the outbound TSvals only to learn the script-to-live offset and does
+not compare them.
+
+The other timestamp tests in this directory start with that option for this
+reason. Examples are tcp_ts_recent_fin_tsval.pkt,
+tcp_ts_recent_reset_tsval.pkt, tcp_old_ack_ts.pkt and
+tcp_accecn_tsprogress.pkt, eight files in all.
+
+The test still tells fixed and unfixed kernels apart, but only indirectly,
+through whether the later data is accepted. The step described as "gets an
+ACK with a newer TSval" is not asserted.
+
+Adding the option would not fix the rounding concern on the data segment
+below, because packetdrill's TSval tolerance would accept 299.
+
+> +
+> +    0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+> +   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+> +   +0 setsockopt(3, SOL_TCP, TCP_DEFER_ACCEPT, [5], 4) = 0
+> +   +0 bind(3, ..., ...) = 0
+> +   +0 listen(3, 1) = 0
+> +
+> +   +0 < S 0:0(0) win 20000 <mss 1000,sackOK,TS val 100 ecr 0>
+> +   +0 > S. 0:0(0) ack 1 <mss 1460,sackOK,TS val 100 ecr 100>
+> +
+> +// TCP_DEFER_ACCEPT drops the bare ACK: the request stays in SYN_RECV.
+> +  +.1 < . 1:1(0) ack 1 win 20000 <nop,nop,TS val 200 ecr 100>
+> +
+> +// A keepalive probe, one byte below the window, gets an ACK with a newer TSval.
+> +  +.1 < . 0:0(0) ack 1 win 20000 <nop,nop,TS val 300 ecr 100>
+> +   +0 > . 1:1(0) ack 1 <nop,nop,TS val 300 ecr 100>
+> +
+> +// Data that echoes that TSval completes the connection.
+> +  +.1 < P. 1:11(10) ack 1 win 20000 <nop,nop,TS val 400 ecr 300>
+
+[Severity: Medium]
+Can this data segment be dropped on a fixed kernel now and then?
+
+The ecr 300 here sits exactly on the upper bound that tcp_check_req()
+accepts. packetdrill learns one script-to-live TSval offset from the
+SYN-ACK. The live TSecr sent here is therefore the live SYN-ACK TSval + 200,
+not the live TSval of the reqsk ACK.
+
+On the kernel side, both TSvals are truncated to whole milliseconds. The
+SYN-ACK TSval is skb_mstamp_ns divided by NSEC_PER_MSEC. The reqsk ACK
+TSval comes from:
+
+include/net/tcp.h:tcp_rsk_tsval() {
+    return tcp_clock_ts(treq->req_usec_ts) + treq->ts_off;
+}
+
+The previous patch stores it in tcp_v4_reqsk_send_ack(), and the same
+happens on the ipv6 side:
+
+    if (inet_rsk(req)->tstamp_ok)
+        WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
+
+The SYN is injected at script time 0, but only after socket(), the two
+setsockopt() calls, bind() and listen() have run. The keepalive probe, in
+contrast, is spin-waited to exactly +0.2s. So the real gap between building
+the SYN-ACK and building the reqsk ACK can be slightly under 200ms.
+
+If a millisecond boundary falls inside that shortfall, snt_tsval_last ends
+up as SYN-ACK TSval + 199. tcp_check_req() then rejects the echoed
+SYN-ACK TSval + 200:
+
+net/ipv4/tcp_minisocks.c:tcp_check_req() {
+    ...
+    tsecr_reject = !between(tmp_opt.rcv_tsecr,
+                            tcp_rsk(req)->snt_tsval_first,
+                            READ_ONCE(tcp_rsk(req)->snt_tsval_last));
+    ...
+}
+
+The segment is dropped as TCP_RFC7323_TSECR. No ACK is sent, because the
+probe ACK set last_oow_ack_time 100ms earlier and the reply is
+rate-limited. The accept() below then returns EAGAIN on the nonblocking
+listener.
+
+The chance per run is probably a few percent. The script runs three times
+(ipv4, ipv4-mapped-ipv6 and ipv6), so this could show up as an occasional
+CI failure.
+
+The other SYN_RECV tests only echo the first SYN-ACK TSval, which maps
+exactly.
+
+Would echoing a value with some margin below the ACK TSval avoid this? For
+example, ecr 250 maps to SYN-ACK TSval + 150. On an unfixed kernel,
+snt_tsval_last equals snt_tsval_first, so that value is still rejected.
+With the fix it is within range.
+
+> +   +0 accept(3, ..., ...) = 4
+
+[ ... ]
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-tsecr-reqsk-ack-v1-0-de83533e284d%40hueske.digital
