@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518612;
-	b=TN4kU8I2hLJnUd4/T8SNL65rrUU4ulgLlcslROcoVSKkLzWz87ghUFrmPTMZHwEnIxAU
-	 4C06NIOIf/932L3O22DgTqduoc9ZHvWyt6Qup89sPzRiM01AOYj44GaqujKoilGB2Y588
-	 0MXQ14t/LYdIrbEHY7wc1Q1kvJO7o61HDqCXNYf+Zya51nUH4nE5XIXJVFok0GkZgRuVL
-	 NiH5+Zk5zaMrXqhlzKCttwZjDGJAqrk56GpPUNsEdi2JPQ4BP8inbpe2jQs+uBEkJLr9i
-	 OFXad+kk9QBWclaHEZQ7qzZkEHvJ1jHa8cutdoFTXEwz1Atts+sLc/0fFXU/jAIecSA==
+	t=1797518613;
+	b=x5Ugk78df2USKltkgYTBBwBQWklP+T3bjhpe/e+xHP/pXp7v5e+qLSqHaeuwB5vyd49M
+	 59LTEaT3tB54T0hArknPAxqqgmQAwhKhNlxj6ZPEdU2Gqy10s94eIypVJbYBZrJYEMXot
+	 W767mdTQNOj6YzPSFWJP+HO8XMUFpaGIO0r1kme89vcPuwNL0oMIV5nRm7AQOHwBSDMh5
+	 KYEH8D0a0aAvxK4qZDJrxroSgK5fTbFpE3JbPyCUvjpaT0weRw9OjpHCPVPF2r7JSmNf6
+	 1nYTkPz8slLZTL+KXX8pJ7hocvkSIgG4jlg9tnCbig2k9yOAU8KSRDyeyT0FVsJD5Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518613;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7iWRTN4xGDixjpk/AJ0/4uBzC0V+AwpWA19BdsVVz8A=;
-	b=N8NyPk7i479iiPbqAej9M7VXWfVSBzyZr8DDrsWR4oqA9nfWVsP2P3NYZ9So3y5jTg3T
-	 G9pavUCQb8JoE+hl3ar4Kjt7inPKjwSNh7iv9D8Tzdi53uxSzHuRgKLsb0kwHPk4Ira84
-	 vH3iiuPJIBC2u76dBBcEFRVYX2bW2ENqv8pY2TV8qqOctWX0TP0XU+99OhIk1H01AQgrn
-	 hTnL1/4Uau9igX57kD2sU/R9D0zwqn5dtSnmk3PSo/105i902fteuNDOwQiYIDVIsqSn1
-	 BYP6W3nutboerdiZmGRr2g2McTwWE7wZSOycyNoUU0m0PNOAB2sBMnEVvdNHnKLyb8Q==
+	bh=9ZZEFCDFs3WoD2SIwyWi/ePchm5uX0socYTvTqsdQbU=;
+	b=pHB09yKe8665uSR8xcvbb4jVjE5yV/HoOzZnI518Nu4ZBgB+HfkyR6wSvdXmklnEPS+j
+	 +pJ7PmMeRwXvC7tAKKD/5WIpxnf83dAFVf6rZzlRWJOKfrAMbXJLLVdGbOtXbJtM2PhXk
+	 9ZUzUstUviDy207qnSxwT8N8NoszT6xUzy4EvHVZ4n/g2X1K0wJtUCZxRQJNoLngkryUx
+	 IhyHbcljRaai37XwAhlEzvj86VJeYVrIdz6IppHOHm3kcnk3XthhxaHD7bfMCQnTzh0s/
+	 uhme37s9JcVFcQOmr0tEFtsZC1KlV7ymlnZVZOlaDYrKiPSc1qeq+patD9CBThbdqHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf5Lr0JA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqwTVvGM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784D3606A687;
-	Thu, 17 Dec 2026 14:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55AE606A68D;
+	Thu, 17 Dec 2026 14:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf5Lr0JA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3E81F01570;
-	Thu, 17 Dec 2026 14:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqwTVvGM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03121F01573;
+	Thu, 17 Dec 2026 14:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518612;
-	bh=7iWRTN4xGDixjpk/AJ0/4uBzC0V+AwpWA19BdsVVz8A=;
+	s=k20260515; t=1797518613;
+	bh=9ZZEFCDFs3WoD2SIwyWi/ePchm5uX0socYTvTqsdQbU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kf5Lr0JAI0ivtF8yNIAre9sm08nq2wxTI4W+lj+GJwd7+wynl3ZfVrrGshVxk7cvp
-	 SYhPANT8Cbt5WHw4yGwUMOBndLCBbduCPQA2TyTcOTDYpXVolbBycFrktAN4qNrWxj
-	 SGYxq0QPmGrBHTC99B2ZCbu5w3/ImMCjc8Pob2XChrhNc7e0cyxQj/A5aorjuomG4h
-	 4PAekxyA+8Kp2Ic2u8r3KqC/I90rmkURnuARMpLA5LyiWhdSmD8uNE2dfxiQGT562X
-	 wsm0jxCLNfkeTT3cjytm2tZnj0ihMWzRYm3jKJtwLtEk6HLFkcI7jPw4+c8DEbZKh+
-	 aJLGTWVRaCjIg==
-Subject: Re: [PATCH net-next v3 07/11] selftests: drv-net: tc_flower_police:
- Test multiple policers
+	b=nqwTVvGMsy4n5p/FJH8CLyQO1lXnMTeuF1OabIdITNm9HpMURmIfMQwIBaUhd1eV6
+	 3FZEVRWO9Xmd7nPd5jOl4PbkArVrhAmra05HV3JztA/46/tLaB/nAWhxmEdwTdTsl2
+	 k69fUPI5xK56lpPQSuNGPoaJFTBIWrlZzJ7UFmHm3RogzpbEkhBtnjYjrmu9TncOTm
+	 VzWR0HA5t0euG/wDdGl0qbHxJJJwbS1YSbK7RMCfMmzr4yyC7kW2nE5aEuNKs8NHlN
+	 yV96aE2ROz8MymIHHxlV9djiMggqQVvBpTh62aIq2k8TKtHP3jhHCWMQ6KVWm5FBAk
+	 8sAc/rhMw3xhg==
+Subject: Re: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police:
+ Test policing across reconfiguration
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:31 +0000
-Message-ID: <179751861128.3147.1161313515664534011@kernel.org>
-In-Reply-To: <20261215234136.574254-8-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-8-mohsin.bashr@gmail.com>
+Date: Thu, 17 Dec 2026 14:43:32 +0000
+Message-ID: <179751861251.3147.4921095422360279164@kernel.org>
+In-Reply-To: <20261215234136.574254-10-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-10-mohsin.bashr@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,92 +76,131 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] police_shared_action() in
-  tools/testing/selftests/drivers/net/hw/tc_flower_police.py checks the…
+- [Medium] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
+  police_ring_size() computes the new RX ring size as `cur * 2`.
+- [Low] selftests: drv-net: unretried ping in _link_up() fails on
+  transient IPv6 errors
 
 --
 
-selftests: drv-net: tc_flower_police: Test multiple policers
+selftests: drv-net: tc_flower_police: Test policing across reconfiguration
 
-This commit adds three tests to tc_flower_police.py: police_independent,
-police_shared_action and police_priority. They check that a device keeps
-separate policers apart, shares a policer when rules use the same action
-index, and applies overlapping rules in priority order. A new helper,
-_iperf3_flows(), runs two iperf3 UDP flows at the same time.
+This adds tc_flower_police test cases that check a policing rule still
+limits traffic after a channel count change, an RX ring resize, and a link
+flap. It also checks that a rule added while the link is down takes effect
+once the link comes back up. A device that refuses a reconfiguration is
+reported as an expected failure.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 95f99bf0e1991..0940a25c29f3c 100755
+> index 2dbe10eb9535d..be4f1e204870e 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> @@ -381,6 +382,99 @@ def police_params(cfg, action, expect):
->      _check_rate(got, expect, "policed flow")
->  
->  
-> +def _iperf3_flows(cfg, dsts, bw_mbit):
-> +    runners = [Iperf3Runner(cfg, port=port, server_ip=dst)
-> +               for dst, port in zip(dsts, rand_ports(len(dsts)))]
-> +    servers, clients = [], []
+> +def police_ring_size(cfg):
+> +    """
+> +    Check that a police rule keeps working after the RX ring size changes.
+> +    """
+> +    _setup_clsact(cfg)
+> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
 > +    try:
-> +        for runner in runners:
-> +            servers.append(runner.start_server(json=True))
-> +        for runner in runners:
-> +            clients.append(runner.start_client(background=True,
-> +                                               duration=MEASURE_SEC, omit=1,
-> +                                               udp_mbit=_payload_mbit(bw_mbit),
-> +                                               length=UDP_PAYLOAD))
+> +        rings = cfg.ethnl.rings_get(ehdr)
+> +    except NlError as ex:
+> +        raise KsftXfailEx("ring-get not supported by device") from ex
+> +    if "rx" not in rings or "rx-max" not in rings:
+> +        raise KsftXfailEx("Device does not report its RX ring size")
+> +    cur = rings["rx"]
+> +    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
+> +    if not new:
+> +        raise KsftXfailEx("Cannot change the RX ring size")
+> +
+> +    rule, dst = _dst_ip_rule(cfg)
+> +    _check_baseline_rate(cfg)
+> +    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
+> +    try:
+> +        cfg.ethnl.rings_set(ehdr | {"rx": new})
+> +    except NlError as ex:
+> +        raise KsftXfailEx(f"Cannot change the RX ring size to {new}: "
+> +                          f"{ex}") from ex
+> +    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
+> +          lambda x: x.strip() == "1", deadline=30)
+> +    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
+> +    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +              lambda x: x.strip() == "1", deadline=30)
+> +    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
 
-[ ... ]
+[Severity: Low]
+Can this single ping give a false failure right after the link comes
+back?
 
-> +    return [_rx_mbit(server.stdout) for server in servers]
+_link_up() only waits for carrier to read 1 and then runs one ping with
+-w 10. The -w deadline covers lost echo replies. It does not help if
+ping cannot pick a source address or find a route when it starts. In
+that case it exits straight away with ENETUNREACH or EADDRNOTAVAIL and
+never uses the rest of the 10 seconds.
 
-[ ... ]
+That state is easy to hit just after ifup. addrconf_ifdown() flushes
+the routes via rt6_disable_ip() and drops the link-local address, even
+with keep_addr_on_down set. It also marks any permanent address without
+IFA_F_NODAD as tentative again, and NetDrvEpEnv only warns when
+LOCAL_V6 lacks nodad.
 
-> +def police_shared_action(cfg):
+Until DAD finishes, LOCAL_V6 can't be used as a source. Also,
+addrconf_rs_timer() won't send a router solicitation until the
+link-local address is no longer tentative. So on a routed setup that
+learns the route to REMOTE_V6 from an RA, there is no route yet either.
 
-[ ... ]
+In both cases police_link_flap() and police_add_while_down() raise
+"Cannot reach the remote after the link flap" on a device that works
+fine, and the policing check never runs.
 
-> +    total = sum(_iperf3_flows(cfg, [dst1, dst2], RATE_MBIT * 4 // 5))
-> +    _check_rate(total, RATE_MBIT, "aggregate of shared action")
+test_rss_context_persist_ifupdown() in rss_ctx.py handles the same
+situation by retrying a short ping in a loop, with a sleep between
+attempts. Would something like that work here?
 
 [Severity: Medium]
-Can this check fail on a device that shares the policer correctly?
+Will this ksft_eq() give a false failure on drivers that round the
+requested ring size up to a descriptor multiple?
 
-Each value that _iperf3_flows() returns is a _rx_mbit() average taken over
-that server's own non-omitted intervals. The two clients are started one
-after the other with background=True. On a remote host each one gets its
-own ssh Popen and its own iperf3 control handshake, so nothing limits the
-start gap d between them.
+The cur // 2 fallback ignores any step the hardware needs. Some drivers
+accept a request that isn't aligned, round it up, and return success, so
+the KsftXfailEx path above never runs. For example:
 
-Once the first flow stops, the later flow runs alone for about |d| seconds
-at its full 80 Mbit/s offered rate. That is below the 100 Mbit/s policer,
-so none of it is dropped, and all of it falls inside that flow's measured
-window. The sum then comes out at roughly:
+drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
+    ...
+	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
+    ...
+}
 
-    100 + |d| * (80 - s_late) / MEASURE_SEC
+drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
+    ...
+	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
+	if (new_rx_cnt != ring->rx_pending)
+		netdev_info(netdev, "Requested Rx descriptor count rounded up to %d\n",
+    ...
+}
 
-Here s_late is the later flow's share of the policer while both flows are
-running.
+Both multiples are 32.
 
-The commit message says:
+Take an XL710 or E810 port with the RX ring set to the maximum of 8160.
+Doubling would go over rx-max, so the test asks for 4080. The driver
+programs 4096 and returns 0. rings_get() then reports 4096, and
+ksft_eq(4096, 4080) fails before any policing traffic is sent. E830 does
+the same thing: its max is 8096, the test asks for 4048, and the driver
+programs 4064.
 
-    The second flow starts slightly later, so with a shared
-    action the sum reads a few percent high, within the 10% tolerance.
+In general, any ring size above rx-max / 2 that is an odd multiple of 32
+hits this. The result is a FAIL unrelated to police offload, and the check
+that the policer survives the resize never runs.
 
-That seems to hold only when d is small and the split is roughly fair.
-The docstring itself notes that a shared policer does not guarantee a fair
-share.
+Could the test compare against the size the device reports after the set,
+or pick a new size that is still aligned?
 
-With s_late = 50, the 110 Mbit/s upper bound is crossed once |d| is above
-about 1.67s. With s_late = 20, it is crossed once |d| is above about
-0.83s. If |d| is above 1s, the earlier flow also runs alone for part of
-its own window, which adds to the bias.
+> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +    _check_rate(got, RATE_MBIT, "after ring resize")
 
-Would it be more robust to measure both flows over a common time window,
-for example by trimming the intervals to the overlap, or to synchronize
-the client starts?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
