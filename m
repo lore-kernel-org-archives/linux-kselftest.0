@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544806;
-	b=4ZK/j4hY/VWtk3a8UXtRao4jsJijbdWdNKMiCIVp6wKtY7iS1l+JZ8BOI+9Ykusl6V4R
-	 JXQviKfvLb+MMmYfKObHVux2KFtjXMZ3dylG80N837cQcbBDMAALV/BejpeV+O3uVjdGv
-	 XUIL7lpTX69vplEDf89IVsnGP+Q2ZfDM9FGD/sLtE1KVnZNwnVLn6M4UJpfaV456PkZd7
-	 balegMqPeaGdwpjzOtqLe6zEmjp09w9KhH8nlFP56axBUOslWOg5qUapjscOVkzgE9ntL
-	 +ME93GUNhgR2eQrck6DUJEoscIR9HlYPWzLMdPb1dPoDAMsGgWXpdrNY4YoxjCgXrew==
+	t=1797545102;
+	b=H1eUflb7ZFRHMr5LhXBgO44CXzooygLLDr7TCaGbPMtoIyuAgECU1EensQoZ4Bb1UV2e
+	 n7ZPgLMS/QYe9dnkZj2Wv77Ef5WROO0TtBZDsqIoLdThI1EGfZmrFt3Iix0Q9o95tgqt2
+	 K2yzXvomxPMK8KbYBHcx2DQK56rEPVF9WqL+fyoFBUUHzZLR0txQJddzlqtF+hJ6S/yGe
+	 ccPKI3te9y3+7ii5o39fKZ+xftnm8bjJxZMvWRIbJETqGrKUdfJISwdi7NYgN9Z3uyef/
+	 yfNRRiLDjK8rrGn/hioJAZeE9+SX/lQi1iG5r2Hjqu2VqvcQTmxYd0oXwDB0HKnlE8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544806;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
-	b=ZC9ss82TgZIiene0jrKvSSWv6WQgU+D+yuk30SYtKXULH1UCERe+/XBI6zr0IflNr0P0
-	 +3XeAD4g6WDW2mLgItFRYppERiyRn0c3V+rKJo7aleUVqyPan9dpWe6hgwKHXlRbfQSAB
-	 OL1iXHE5sbJ2oOe5UuIi8+bPDCeGWYnVQf2pzM0Y5XFWsk8KR5XGtHVW/lXcWBQFtIyEN
-	 NHRcrMBnaRdkae5UzZUkocXAOfr2IMH0Fm3JvIcU29mYT1s4YoaPux6OOEEwYFQGnON42
-	 vIW8d1x5fPUFAh/kfmjy/NHBbqGh1SdHrHO357OCoawuN26Z8M/8PvZ5J7l79wa0U7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
+	b=JSyzfpYCx4PwWbkkcRDbdnmCDL1HGf8FWt3OII9ovbU9Ah5tGmFZG9E6ia1GvUBcalBQ
+	 3VNN8Y7a0REBIsWsgWsQLIQJOq2KygWizrs91TlY5b9wjLztD/nEmMBRQG5FCrpjyg5ey
+	 O72VEV+bC1G+7aYqJYikFJpO9zwK0xhVYQIRa2vyd2G9+NZc6JUQvzgb8+bgtIgDyXl+M
+	 sWSRlNL9mcA28l6YIVsQ9fEgFHgKrTtuFzV3Sw3h4vCnxLVhig/fBl7aw4QA+/kTSL4fM
+	 MHzDNArcSJg5n+iuLqk55iwG4TCqnlqhh1xFidIB0dMG7bjq5rl5/o9yLrO72I/1/dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Z/z+btr6";
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D29606A32F;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA49B606A323
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 22:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA49B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A33A1F000DB;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797544806;
-	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VopSnG0OyxQLiSmiJpM9OC4fmLD7fEeSbNWMUUPwSZ6BVAIWCE9e1YAHMRZdO22XC
-	 xxbWOgc+xYH3WXoX6ECnxiJMTXzWOnncsoMmRDN/yJor3awyiS5l/9vTRMXxIanIBy
-	 aWSP+gSAvC2zbtWrbOf9kH4iBUncjNtD/i5EvPAAuRll5cNGbOHG3Bmrc9KnTZgCXw
-	 6VDMYfyT4cCeIXMSKrdTS/liaB2hQMvwwFA6EqtsIK5NhPdNc0nkqozXv1mMZHY0Iw
-	 fWgz/Di5gOy5BOoRbLELrDfovHfM8RqJ6qR2cXGFwjJpPfXUhJPykwxoRLZIyRTnY8
-	 2ozgOB5QWVXuQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBC4380823D;
-	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z/z+btr6
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1ded16011so738037a12.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 14:05:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797545101; x=1798149901; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
+        b=Z/z+btr62D60nC42d6Pd90hXDHXhNIbBPn4HOnbItUrrnYC3aSokue3v6rCAdp4Jmc
+         olG3GjGXkKepgKsbmcfqsIyyKkdz/VgIYdvrF8D1EKhSrCNml3I/hjkgh4EsmSY5LB1g
+         NF7oSRq17b99ddKjVNo/QGpudAPVV9CIITdBpAPMCbid9nKMpKCu64E24gwVC7yIkBGY
+         Cv07HrvN30rzoBZuecCxHxknU/KefwP+Yqnn/JSJToz4k0KkZoIBTywPANCGAAAjIDbt
+         /ikZDfx1DWBpcgEh5YKV57FS1qUVe0jycE0KQHFaMXYgDO/aH8ey/OA7HfBVFzH5BON0
+         PGbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797545101; x=1798149901;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
+        b=l10NRCaGPt9HqE8ZUFYovo2B9ELnhcXe2YmETInB028KkRz6yctUjoydcJg8qFDD3C
+         5i0co+hAGIgcDAh4uRBsiu8G1+A9jKvhoHvffQ1qbP4UC9QWNziLPHiyaT991GppkIs2
+         KvDp1XoxPm/bEsbegvAgu8EXAT5P2/phdzZxHYwvMVAunPGjrWkUG2uLFHxR2dkgy2a1
+         4stwrnp7PQHhXUE4SJ87O2rqiy/GXt/TXqgHKba4HIsjdGc0vRbrjFJoTQznUk/LobXB
+         apf5Unq7Ajugrhv4xymipyq2FTSAJO1yGrjyYE3MxdKLvY7YT8chommXycs6qGDWWdEE
+         fUzg==
+X-Forwarded-Encrypted: i=1; AL+hErFZm7rQnJQvhB4Od+oVMJUsZq/w26oLkpZiEknhrub0GcWkLMS1iXDJ5BAP2QnKZArXW/lTPyybhx0RKGThIEQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsU8FVhQXWm5YlVXIQlJxypzZnu+xMx12CyeO3pZ0h1MRMgyE/
+	Qna1lubztALQQAi2wo0zpyABe36DICtOZcVCICTwZEFe67QFjb4F693IHHsaUVOvOA==
+X-Gm-Gg: AZFdTZd+9zJZdEnwzqhly7n2B7G6vwAKjUnK9vfHqyjbGFjMeMd37oDybZ8hEH1lNJv
+	xDbZEwQSc6N8ADhRF882Ui0byNKqT4HO0vaqBVLF7sXUv3zc58LefuElOsh86yHMhu0XX5r6Kz+
+	wPsjxSJ95/YMbeXtHSRXYDmJ6dndsT3NkJXYnw66tGiMDp7CkeICa1TtxxVxcBm0HcFW/f5gfr8
+	dEUfflkPtiMFIrzk+BxL8839mFD1VYXqFvmiyWCHa3/9KT6KL6bFYlnVCoSC6t3WIY15hzNGoG6
+	ButDzREZMU3ghr9K7rnlXmf7Hw2BwkxsX1WLmwCpyUk7/JU9exm2lBl5zGmOqxIBXtkXDPnTBpU
+	808sZ3iEbwFort+e82nB65D3LEIq6Zg84LbiVCuEYU/YOaOXvfTYAE6hZsf9O+FVXJrj0Gz4BLA
+	TiVhjLuz3C2OLP/HA+xfz834fDa1v1NFajDtUxtMX4FJgST7ak5XadaT9H0pxc6EUlhfp0R4912
+	kWC79Z7SxQeamlvA63tdxjcehOBw6zCzHPcThFWJPOj+ao6iqHWcvKHLs27qPfq2FEYrMFFevao
+	evCelOzXqgtqDoHZUpSJXHcpw+eXvbCM64ykRHS4q3x6ZhJndB0wlfxMU5KcB1NRnI++iWZctR9
+	n6oyJDhKUkNHdmlF5eYlVBOGXkIDuUC8BYwDI
+X-Received: by 2002:a05:6a21:8b0b:b0:3e2:5d77:4bf3 with SMTP id adf61e73a8af0-429e301af8dmr3451732637.0.1797545100796;
+        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
+Received: from localhost (192.150.203.35.bc.googleusercontent.com. [35.203.150.192])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce403c9413csm692360a12.8.2026.12.17.14.04.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,47 +88,43 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] selftests: bonding: fix shebang of
- bond-break-lacpdu-tx.sh
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179754480524.737902.16106999323654213912.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 22:00:05 +0000
-References: <20261211053509.544014-1-wangyan01@kylinos.cn>
-In-Reply-To: <20261211053509.544014-1-wangyan01@kylinos.cn>
-To: Wang Yan <wangyan01@kylinos.cn>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- hangbin.liu@linux.dev, przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 14:04:59 -0800
+Message-Id: <DNNCK2PV921P.2YTQQAOX6VEWX@google.com>
+Cc: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH 0/2] vfio: selftests: Add kernel config fragments
+From: "David Matlack" <dmatlack@google.com>
+To: "Vipin Sharma" <vipinsh@google.com>, "David Matlack"
+ <dmatlack@google.com>, "Alex Williamson" <alex@shazbot.org>, "Shuah Khan"
+ <shuah@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
+X-Mailer: aerc 0.21.0
+References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
+In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
 
-Hello:
+On Mon Dec 14, 2026 at 11:06 AM PST, Vipin Sharma wrote:
+> Add kselftest kernel config fragments for VFIO selftests and document
+> how to merge them into a kernel .config. Having these fragments in place
+> also gives upcoming VFIO selftests with extra Kconfig requirements --
+> such as the BAR write-fault test [1] (CONFIG_MEM_SOFT_DIRTY,
+> CONFIG_TRANSPARENT_HUGEPAGE) -- a place to declare them so they do not
+> silently skip.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+> Vipin Sharma (2):
+>       vfio: selftests: Add kernel config fragments
+>       vfio: selftests: Document kernel configuration fragments
 
-On Fri, 11 Dec 2026 13:35:09 +0800 you wrote:
-> bond-break-lacpdu-tx.sh declares '#!/bin/sh' but uses two bash-only
-> features: it sources net/forwarding/lib.sh (which uses 'declare -A')
-> and uses the '&>' redirection. When /bin/sh is dash, 'source' is not
-> a builtin (dash only supports the POSIX '.' command), so loading the
-> library fails; in addition, dash parses '&>' as a background command
-> followed by a redirection, making the test's 'if' condition always
-> true and the test falsely report PASS. Change the shebang to
-> '#!/bin/bash', consistent with the ten other scripts in the same
-> directory that source the same library.
-> 
-> [...]
+Thanks!
 
-Here is the summary with links:
-  - selftests: bonding: fix shebang of bond-break-lacpdu-tx.sh
-    https://git.kernel.org/netdev/net-next/c/4ff805cf4b87
+Reviewed-by: David Matlack <dmatlack@google.com>
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Some more things we could do to make VFIO selftests easier to run would
+be to handle the vfio-pci module parameters, e.g.:
 
-
+ - Make vfio_pci.disable_denylist writable from userspace.
+ - Have setup.sh enable vfio_pci.disable_denylist and
+   vfio_pci.enable_sriov automatically, and cleanup.sh restore them back
+   to their original values.
