@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541129;
-	b=Ct/pXgjPibmtoVZIWvQLIl51g5NllVsVr87XLRRlx7VLMVPhJYF8Y6H5pHiMYjXYuEo5
-	 PJng4nSewCygii9QYyEsEjr2NOubLTiZnVlSS+BeJUkFPEMq+MmcmlN4V6AUwozoYvYNk
-	 5Xf+IJlpZRfyruDjT1cjcp5ZySi7Jjp4CeKv5s+3JzPGbXzP2vx3obSmRmfu1DUiladoe
-	 sQaNnXreNURe028Zk+7hO0JO6H+NFgXC7VedKm+QhuJdoOsE4VqYhUFPUPhtsnyrWpp+0
-	 DSvAKjdrZXFvKB6H82nybC3Fb0drlJYAgNVFMRYm0hso4CBOy7FD9+H45EGNs95AM8w==
+	t=1797541130;
+	b=XLjN6qc4Y7LItiVzD+YY3k3z/P+dp141iKgrgg4db9d23QvbrsrJzRrxZ22cfPV10Isw
+	 P2pTCsUNkgnnSUH2OHIykD4LW+DY68IvnhHWJR1xU9pc7/ilzm94yiLe39Hq2/Ys5gfTH
+	 2TqWc5kdIlcA/KYHOSOtiAJq/py0cZOrsWQocA55dhmSS7gXlw5jYCEFB8n/Y8DIGj8Vx
+	 9KUMSaaEr21DPIvWo6oBaAnXgDmd2UkPnir0AxF+UxqqiLgNV+s6S7xNmAEY3P5HD/Ndq
+	 YTbjVZ+Bm93q5KsvycJL2kUTXG9pJjjjsn/PsNeXjwrD3Bvt2moHhFdqzvVoaF5BOew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6DkfxdlswOWUs16FICJhr5vVCIEwgTc+WHJgR9gGUbo=;
-	b=OrrYsnH7zpxq8t2iezcWrzeJPm86I2ByPg3ZVBIMrvSZ05dTQYCc+8WnSTCLP5C9s0cr
-	 HmO3ZN1XYuMb5RW7kbXX+6M2p7L9+QSStmM6fDbW00oBnKvlFOPjPx2bpiSq2bcGCS6Sy
-	 Jcl6O7E8qv48ph+NiAyuliFFwxJbKGJakj43HYfxtp5pmQPikgnKdDXl0IFjVL0dKGLkc
-	 njdFOq51ZLQu50Xs6K7+FAKLUT4ag+qHetPvwxVfxXr4uDr0pBCScRepIGkDFLTTPoG0L
-	 s4+ybisdor+M2zCnl/n4Yfb+GYK/SkRcW9uTMmYJKOylfamEYKvbSLr6xAYfGVws5vA==
+	bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
+	b=S4P9SV718h/gJFiNKNAunS1v70mAk86+Su5WAxd6Lr2/ZyijKE3AI3bjTUBCKgRGPbce
+	 LTCWTtKO7OHHxp0fP/toaTEmB0vcFuEIGKpDXDnxFP9RnoEldr5joJBxMnihE6Bq3pauQ
+	 PLgUC57M1JZ3f7yS9KAtjLumX85RNR9OJ0YHl2wcx99vWWISztt/i2u/oNu5VHyNBarTx
+	 kY6n8DmOlTbYZacEP55MwAEa1y0+AGzypcNKHRjtbN0wnRnYvay0GluW3JLhb4kvXEqhV
+	 Fq3IsRieFCeN0GeXyHdcZ+m5n1FGtxJChLwFs9n8m8VFFGfSyVeTC/3YPgRxqVFA07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xqNtDthH;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfZ1d6tw;
 	arc=none smtp.remote-ip=74.125.224.134
 Received: from mail-yx2-f6.google.com (mail-yx2-f6.google.com [74.125.224.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FAD606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 20:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79FAD606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CD6606A32C
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 20:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CD6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xqNtDthH
-Received: by mail-yx2-f6.google.com with SMTP id 956f58d0204a3-67a1a96329cso370488d50.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:58:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfZ1d6tw
+Received: by mail-yx2-f6.google.com with SMTP id 956f58d0204a3-67a1a96329cso370492d50.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:58:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541128; x=1798145928; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797541129; x=1798145929; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6DkfxdlswOWUs16FICJhr5vVCIEwgTc+WHJgR9gGUbo=;
-        b=xqNtDthHrYxNuzMuLs+0cDG+Cpe6gwbVd1RPjX+nK+jQeKckQL4o/RMkiAjjM+kWbh
-         NFAaXQpX8v/VZmWrUGNld4hVpiVZ4PIF1+YPUbBJmcKGhJQ4qctyRhOJBacdyUwnErIw
-         l+QW11PUNdVocE1jTqu4TksV5XbZ3N+49ss/28PE8URd7pKNKEFJI3JqM95ndepjVB1O
-         wh5qICwKaoMh3i9KrhK4gb5FWXwX7+aUsu6tmZvVutjt8e85n/nrvILexj409C2rl8ew
-         P4102UPUmfDl19FE5vbj0Ttzs7PN1k0DzikcDCtuvH9m+Lw2cBFbTLGh4Nz8qYpnAFw2
-         H2pg==
+        bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
+        b=PfZ1d6twXWh9qRl8JlTn126SgwXHDKoqUApiXl59JynA/u9582hyoajKqhxOGrnWbu
+         T9KFJplHmtayJRO2PYgzSpsKOB9OEG2DPzG4J5jGGMYcHzJ7kIdfeYdJEo+aVMrKW4l1
+         AyLXe96jsnBfHHiRYOfVTMuAqIhupybiK216DFzTmak3DrrUGaelHFulPuKdbC7o6gzU
+         e7ihhCtuoHMln4isTrkYkYMe6pp+nb2aj7uiaf6zcjOlwqvY+1CFQEboM57sXAbN4BW3
+         zQs8BE1KxkouHvLqNI6jwBij9CDZEy899ohP2svYNp9+c9mMWUk6Pl8qnIKQjHp1+29q
+         ++fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541128; x=1798145928;
+        d=1e100.net; s=20260707; t=1797541129; x=1798145929;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6DkfxdlswOWUs16FICJhr5vVCIEwgTc+WHJgR9gGUbo=;
-        b=2O+tM9RijnTpifGLjPOu56CVdiEPzdRlX1RDubtpZcdxdEJQm13qLXa23Ujne+60HJ
-         OXbgvV8TX3V6Pl5+Ewh1B/K64ZtUiPYO6O9kuOwMUyHAFTF8Vjx6Q1DDjtc8OJ2r+52M
-         E2x88ihvrx3IYZQyJk2ARYUC+uTMX1Mlhf/L21zoLFUFo9kFOaqFXcMG2+XVu8VZEIma
-         9NHxvZwtPBj3sUovAoWG0WkQihc+/iKfWRVNh6KDRjLdFSq8Z/9wbLYCausNj0+7OeCD
-         RgxKCEHrwaxd8htt46uohzu51gZuoN9i4xku3agGpM+eQTvXPFDizarSQGN6kC/IsX52
-         vu5w==
-X-Forwarded-Encrypted: i=1; AL+hErHQE/nqvEyEZILTQzFf+ZVeUCSZVzny58eQo6LUQLk1DCET1KLgb6Lr6pzPA2dJoAZtundyiQFFJqkMWwnAb7M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTSZg/LRnTQmQ/OCaNiNnwgq+67SWYPsWLCOlcDUwFIf4qYH25
-	ceL4+iDRiF9vADW0sCh8kSiUbC4a2+4VRBkFk42t4qwGvuMSQO/fjQY=
-X-Gm-Gg: AZFdTZdvtj/AAqCjL15h06zc0SRch+MdRAwQq+A4/mz68m4VzuKhNb31thvBNtGr9MI
-	gmHFHTzhI5wSpqWwzOBO10ca/Y7VSgFwxSphlz/p+uy816BmW+W02GwBTAzbKyy7YOenBEY5ooQ
-	17p1zOi8QbRnzyY/XbDSl691AzuLp7Z6X8nJrRMBxgSKYgRkaCXR1RL3zlyyP6PLlrCl8lZvU4U
-	YdwjIhWbxbyPODCSSTpdzppOUUDreWqUR0uRvUGUQ4RfCMBsM92Zz9SoQuCC+ZykqG7c/lARWzr
-	n3OByDInF/kVia4627MJys+vqibRANACyG8yjQ5ErEA7Enfa8+t6VYKM8/xepmNcThSmg0KOSFf
-	QXlaxRExN9ptxDkQcfFD3Z0m1hJpJztmsCsqIZBI62PK3Yd+HFjX+DxxuC1djfbzFBxd/wvDHGe
-	dg7tjgwQDCszkEfV65GpB4EQBCHp5wIRLFfXviaKwGCGwIWEJhlOwFS6DDDRqsadj+INiZokLn9
-	EWHjpVrgmfA0DXOdAdGkG7VHQGJioUB7tcNmttwJxkwK/aTncZG3SbegDIJ88rLvTkx560U48X5
-	kKlrrw4vFgfRToKteEYBIwhGi0uWP9tKIpEMXMgGWRWcE0oVALT3jFeCYmfnXHqBm+Wdq/bYBT+
-	dSQnzyVNkkO/ZK5yFBQ==
-X-Received: by 2002:a05:690e:1c09:b0:680:a2b9:521 with SMTP id 956f58d0204a3-680bd5ba6c9mr1102220d50.60.1797541128345;
-        Thu, 17 Dec 2026 12:58:48 -0800 (PST)
+        bh=FeiRSn9LI9QMoUv6LSTI1ctprd5sGTfnXfV3CACPhgg=;
+        b=P/MT1kY/8a5KmTFT2PlpjiCzQRoK91yMApg1QW95/xq78pYHEDS1KSzOJHT6F1vrq8
+         gzOy39D6nNPCvR8TopF4kDnYJyCFd9o5OggbMJ/B7IGXcSN9zkKTSqqnGUheE1IOGxxY
+         hcu7kDgXOVgBzUJiFsIFPLFGmZ8LAh2J06hOSkttAvDmeYQmQ6m1wpqcREgX5U4tN3zR
+         u5LrQ7imSFpfLEL75mnCnRB5HRx0a3nOq3VPIpwuiOfGupQYaWPZffG+XRI6UHvBmToJ
+         cmHaT1ThhyZWFYorfwuJ0u00k6wxvBBOMghi8vDICn4Q2QGIJThuuSGsvWGuWEAjEd7M
+         m/Ww==
+X-Forwarded-Encrypted: i=1; AL+hErGMo4Qes95YzQWQWkbl3RyX10/+bSqOTHIMGFTXFtlL7Fc9iI5qOXKnJFGNsRrktcKW7NtskToFDUK3d3OV5Ic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx5eDIrgLzOypc0K7iKE5064WCrvm4KgG/Op4hhAjJoCy2nZ9g
+	iyjwiXMh5EJsCfcqUIfmPOZjgS1+g3CyU6GEuygo4fOnnpexWdIQfbU=
+X-Gm-Gg: AZFdTZeJFzI2o11USDp33nbSoitz9gkq/MRV8smbtC9SnzU3m9kYG4mn9l1+WSbxD+W
+	A7fPZ9o9K3H0YFgev/DYIEP8KEGLcGbV5vDsQEzzzwTOy/20C+D/9+QTx4ouxebvKUjNKkRz8Ol
+	o1oCTKpn6FGRD+nt/zFuWOsSslrzukMLiazI4WY3twddy27U5hg5Vva7yQCFp1AdKXGci0hy7Av
+	h6j0AK9QyqCgZ2mDNnfuORZ97Ck1IHN5OzljiIObjALbI1Sp4W3sEPtgPKXrkyy+NA/TQS4xED5
+	AFlwcVwZseUCIQGqMm7JGKJ4VSkZPpxOTX1d9uI9SIJ+mdZ30KwVz4JGfO+b5AsExFmoq+uPIQp
+	A6Fls+zXlaBNn1iSthWazCVnMSvcwdacznpYsQ0KxzApDAXmktisaSHFsnLZRXT7UP2qrww1jlF
+	bXkXUNEIbaB4z0Wkb9u/F2z7P7J1iRbYIMflBxnjEaU+vjGxORL822pZuhxHdDkhKCdmQO2COgr
+	vt5/KdF6xgQruxfRV7R7dflE4dBosztJAS8t7K5jD8tSoURU8j90thv5WGp9xFWUZmvgqO3uwwD
+	Frn4QGVMuDZGC0WqBJj5EIVthCoBmkLYpTEhDN8LGifydvzFErQXsL4YNHu2u9uNl3N88zVN5Xn
+	UEisHyVFTjKv+12i9DOU0Ai1clqGC4NqJpQym4YU=
+X-Received: by 2002:a05:690e:4792:20b0:67b:efba:9b8c with SMTP id 956f58d0204a3-680bd5cf777mr884736d50.90.1797541129416;
+        Thu, 17 Dec 2026 12:58:49 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.47
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.48
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:58:47 -0800 (PST)
+        Thu, 17 Dec 2026 12:58:49 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org
@@ -86,9 +86,9 @@ Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH 1/4] mm/damon: expose busy report submission count
-Date: Thu, 17 Dec 2026 12:58:42 -0800
-Message-ID: <20261217205845.42772-2-ravis.opensrc@gmail.com>
+Subject: [PATCH 2/4] mm/damon: reject empty and inverted report ranges
+Date: Thu, 17 Dec 2026 12:58:43 -0800
+Message-ID: <20261217205845.42772-3-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
@@ -103,164 +103,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Report producers receive -EBUSY if the global report queue is locked,
-but users cannot inspect how often this occurs.  Successful submissions
-can also overwrite older reports; that is a different condition.
+Report submission accepts ranges whose end is not greater than their
+start.  These do not describe a nonempty interval, yet consume queue
+entries.  The manual sysfs producer does not validate their ordering.
 
-Count busy submissions and expose the global count through the
-owner-read-only (0400) reports/nr_dropped sysfs file, matching adjacent
-DAMON admin stat files.  Document the file in the DAMON sysfs ABI and
-usage guide and verify its existence and mode in the sysfs selftest.
+Reject such reports with -EINVAL before stamping their time or taking
+the queue lock.  A range starting at zero with a greater end remains
+valid; this check does not validate physical address resolution.
+
+Update the DAMON sysfs selftest so submitting from an untouched [0, 0)
+producer, an equal [start, start) range, or an inverted range is
+expected to fail, and verify submission succeeds once addr_start <
+addr_end is set.
 
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- Documentation/ABI/testing/sysfs-kernel-mm-damon | 10 ++++++++++
- Documentation/admin-guide/mm/damon/usage.rst    | 13 +++++++++++++
- include/linux/damon.h                           |  1 +
- mm/damon/core.c                                 | 16 +++++++++++++++-
- mm/damon/sysfs.c                                | 10 ++++++++++
- tools/testing/selftests/damon/sysfs.sh          |  1 +
- 6 files changed, 50 insertions(+), 1 deletion(-)
+ mm/damon/core.c                        |  3 +++
+ tools/testing/selftests/damon/sysfs.sh | 14 ++++++++++++--
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-mm-damon b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-index 125b615e32ec..1996310df3a5 100644
---- a/Documentation/ABI/testing/sysfs-kernel-mm-damon
-+++ b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -745,3 +745,13 @@ Description:	Writing an integer to and reading from this file sets and gets
- 		the end address of the report to manually generate and submit,
- 		depending on the type of the report producer.  Note that the
- 		end address is exclusive.
-+
-+What:		/sys/kernel/mm/damon/admin/reports/nr_dropped
-+Date:		Dec 2026
-+Contact:	SJ Park <sj@kernel.org>
-+Description:	Reading returns the number of report submissions rejected with
-+		-EBUSY because the global report queue was locked.  The counter
-+		is global, starts at zero at boot, and wraps at ULONG_MAX.
-+		It excludes reports overwritten by later successful submissions
-+		and invalid submissions rejected with -EINVAL.  It is
-+		owner-read-only (mode 0400).
-diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation/admin-guide/mm/damon/usage.rst
-index 9312db5973ae..ea4aa0c65fed 100644
---- a/Documentation/admin-guide/mm/damon/usage.rst
-+++ b/Documentation/admin-guide/mm/damon/usage.rst
-@@ -740,6 +740,19 @@ Please note that it's highly recommended to use user space tools like `damo
- <https://github.com/damonitor/damo>`_ rather than manually reading and writing
- the files as above.  Above is only for an example.
- 
-+.. _damon_usage_sysfs_reports:
-+
-+reports/
-+--------
-+
-+Under the ``admin/`` directory, ``reports/`` directory exists.  In this
-+directory, ``nr_dropped`` file and ``producers/`` directory exist.
-+
-+Reading ``nr_dropped`` returns the number of report submissions rejected with
-+``-EBUSY`` because the global report queue was locked.  It is owner-read-only
-+and excludes both reports overwritten by later successful submissions and
-+invalid submissions rejected with ``-EINVAL``.
-+
- .. _damon_usage_sysfs_reports_producers:
- 
- reports/producers/
-diff --git a/include/linux/damon.h b/include/linux/damon.h
-index 99ae4a05ee05..c44562f356ce 100644
---- a/include/linux/damon.h
-+++ b/include/linux/damon.h
-@@ -1203,6 +1203,7 @@ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
- int damos_walk(struct damon_ctx *ctx, struct damos_walk_control *control);
- 
- int damon_submit_report(struct damon_report *report);
-+unsigned long damon_report_drops_count(void);
- bool damon_report_exist(enum damon_report_type report_type,
- 		struct damon_addr_range *addr_range,
- 		unsigned long jiffies_old);
 diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 9995df4d9a61..a80fd1425d94 100644
+index a80fd1425d94..9e3dfbc54753 100644
 --- a/mm/damon/core.c
 +++ b/mm/damon/core.c
-@@ -2348,6 +2348,7 @@ int damos_walk(struct damon_ctx *ctx, struct damos_walk_control *control)
-  * struct damon_report_queue - &struct damon_report queue.
-  *
-  * @lock:	Represent if this queue is being used by someone.
-+ * @drops:	Number of submissions rejected because the queue was busy.
-  * @tail:	Tail of the queue.
-  * @size:	Size of the queue.
-  * @nr_reports:	Number of reports stored in the queue.
-@@ -2355,6 +2356,7 @@ int damos_walk(struct damon_ctx *ctx, struct damos_walk_control *control)
-  */
- struct damon_report_queue {
- 	atomic_t lock;
-+	atomic_long_t drops;
- 	unsigned int tail;
- 	unsigned int size;
- 	unsigned int nr_reports;
-@@ -2379,8 +2381,10 @@ int damon_submit_report(struct damon_report *report)
+@@ -2378,6 +2378,9 @@ int damon_submit_report(struct damon_report *report)
+ 	struct damon_report_queue *queue;
+ 	int lock_old_val;
+ 
++	if (report->addr_range.end <= report->addr_range.start)
++		return -EINVAL;
++
  	queue = &damon_report_queue;
  	report->jiffies = jiffies;
  	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
--	if (lock_old_val)
-+	if (lock_old_val) {
-+		atomic_long_inc(&queue->drops);
- 		return -EBUSY;
-+	}
- 
- 	if (queue->tail == queue->size)
- 		queue->tail = 0;
-@@ -2393,6 +2397,16 @@ int damon_submit_report(struct damon_report *report)
- 	return 0;
- }
- 
-+/**
-+ * damon_report_drops_count() - Read the number of busy report submissions.
-+ *
-+ * Return: Number of submissions rejected with -EBUSY since boot.
-+ */
-+unsigned long damon_report_drops_count(void)
-+{
-+	return (unsigned long)atomic_long_read(&damon_report_queue.drops);
-+}
-+
- /**
-  * damon_report_exist() - Find if a report of a given condition exists.
-  *
-diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 2273b9645d5b..81a8cebd3750 100644
---- a/mm/damon/sysfs.c
-+++ b/mm/damon/sysfs.c
-@@ -3398,7 +3398,17 @@ static void damon_sysfs_reports_release(struct kobject *kobj)
- 	kfree(container_of(kobj, struct damon_sysfs_reports, kobj));
- }
- 
-+static ssize_t nr_dropped_show(struct kobject *kobj,
-+			       struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%lu\n", damon_report_drops_count());
-+}
-+
-+static struct kobj_attribute damon_sysfs_reports_nr_dropped_attr =
-+		__ATTR_RO_MODE(nr_dropped, 0400);
-+
- static struct attribute *damon_sysfs_reports_attrs[] = {
-+	&damon_sysfs_reports_nr_dropped_attr.attr,
- 	NULL,
- };
- ATTRIBUTE_GROUPS(damon_sysfs_reports);
 diff --git a/tools/testing/selftests/damon/sysfs.sh b/tools/testing/selftests/damon/sysfs.sh
-index 577953ee4e63..8a090b73c4e1 100755
+index 8a090b73c4e1..d18fff859356 100755
 --- a/tools/testing/selftests/damon/sysfs.sh
 +++ b/tools/testing/selftests/damon/sysfs.sh
-@@ -558,6 +558,7 @@ test_reports()
- {
- 	reports_dir=$1
- 	ensure_dir "$reports_dir" "exist"
-+	ensure_file "$reports_dir/nr_dropped" "exist" "400"
- 	test_producers "$reports_dir/producers"
+@@ -520,8 +520,8 @@ test_producer()
+ 
+ 	ensure_file "$producer_dir/producer_state" "exist" "600"
+ 	ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
+-	ensure_write_succ "$producer_dir/producer_state" "submit" "valid input"
+-	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
++	ensure_write_fail "$producer_dir/producer_state" "submit" \
++		"empty range"
+ 	ensure_write_fail "$producer_dir/producer_state" "foo" "invalid input"
+ 
+ 	ensure_file "$producer_dir/addr_start" "exist" "600"
+@@ -533,6 +533,16 @@ test_producer()
+ 	ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
+ 	ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
+ 	ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
++
++	ensure_write_fail "$producer_dir/producer_state" "submit" \
++		"empty range"
++	ensure_write_succ "$producer_dir/addr_end" 122 "valid input"
++	ensure_write_fail "$producer_dir/producer_state" "submit" \
++		"inverted range"
++	ensure_write_succ "$producer_dir/addr_end" 456 "valid input"
++	ensure_write_succ "$producer_dir/producer_state" "submit" \
++		"valid input"
++	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
  }
  
-
-base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+ test_producers()
 -- 
 2.56.1
 
