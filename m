@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540457;
-	b=BRhXVgmTXFoZsrrUiqEQFIvB0k8geQb1WBOPuU7geqyxGTUhAk2z6zbiJtujHKYACWu+
-	 +Y6ur3wczZ+L70yC8s07BYwuAEgRCgMAiwX6NcGUKkzVkTLi35SNCjODUXjE3dNjjMuJA
-	 W3ISVRM+lEVevqPEONSFLS9mKkmbalAh1YUG4WaYYiS/+EZCB8KLrahHH8SkcdTFoFA9z
-	 60UYTXEjx0CeuKxJYC7u12q7Lzhwn39t6X5NWpyNyLO3LqpTRxTWIJ1BaTicncJWJr03I
-	 DPWsHtGPpJyW2uKSK51cxt6w6gskbK9kiIvv/lVtKy6rjyP7daeXIFal/B+Rdu4vZ3A==
+	t=1797540459;
+	b=Jgj2gbve1j2ACGJUdjA6delPqZpKjX1FA9tKiyVlHi0X3b6xPmkdL2ao0m9izGKdhKno
+	 8ScLAj/vXYaZjU2cYe8uFTAXWN/HBtaNwLWrw6IeXXn9Y1BlOcivt1XoxC+iZzUO/ljrO
+	 xlu7X/qQ/i4PRKvSoIf38q2Ahbt6yK8+vgd6ctgO9rixB9/n3u3lamcyCo7EnYwVhz0mJ
+	 bRQSIweip2wdgP6IVRbSm8PQqWTwTCiBxMW4McQJ1tTd7xyxbu8XnY6Fckg5wOwyZA4TX
+	 urYJB/cx+4Sy8Hi1pcEEX+M9U82lqewZWcQ+DLvG2v75TUqFEkB3bgGXaOGpq7TW/dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540459;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nxrJ1AQ0C70E1LUCi3t869EATJpqSHPhLZ1Y4nOhzrI=;
-	b=aix0NtuDoeeI6mZhR5ilw41RrAHbi4S34cDdZzPOYbUkk/vauam0qnnngcu7Bwwmcr9J
-	 TgkWmD1y6U8lnZE7bGc71Aw39Kwd+PQNns6xZEQ+zH7UPBKtMG3UD/Y2sCwf8GjasljM/
-	 RNZS9AWewufZ3ctLgGNKAqV1g37IuYz0KkMaDms39ndAsD8wv69kE48WoG0KAHUddSK8b
-	 0tqcGzRJxFD7qVXcwB4lgJVLpWoHLBLzWT4CQSyAxEpag8ZWBQCwRchtCuo6cRXOxK6hq
-	 96esjh5PUM5RubCVsty0H6zPh+5CEBnW/B2oyQUT7+/ffG2YS6cD5ECUjf8Tufx6rmg==
+	bh=AQgbOpIkTjUW2d4WvT2S4ant/pYJyS7r4paa0u4/rbo=;
+	b=at1hDx7DG4k4YU9pGFlOQt/UPssnGnJKWDJ9c+Ie5Tc8xqt4Uy6nWbkvzK/48HuLYa5g
+	 0NjSyYabd5S12u6fKMYeP3ppjEh6AC4B02/VjmgLfjpkoIls0Oqs2gEa4S/QWp+4P4pSC
+	 MGf/v3mY3B+QSSFhAIalr9H6G/SItSxEsEqTTI7FaqrQ6zkpDsGqSU7Cv/T0gZ023dXaX
+	 xBvvkqLCUlkoPTPFudH4fc2m2wWfp9yHdFAxNyYICcWPyfqlY4/Z0YgwMETKNdWx4pISo
+	 uQBcw2410UsfJTcg4GKXPsKvfsYRbFJ1mKSyySMX8nrAPRQkaX21LKinLsPMCbRDqQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEOAfDsZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyvePhs1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A458D606A33D;
-	Thu, 17 Dec 2026 20:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08894606A68B;
+	Thu, 17 Dec 2026 20:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEOAfDsZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89BE1F000D9;
-	Thu, 17 Dec 2026 20:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyvePhs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8971F000D9;
+	Thu, 17 Dec 2026 20:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540457;
-	bh=nxrJ1AQ0C70E1LUCi3t869EATJpqSHPhLZ1Y4nOhzrI=;
+	s=k20260515; t=1797540458;
+	bh=AQgbOpIkTjUW2d4WvT2S4ant/pYJyS7r4paa0u4/rbo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gEOAfDsZypYMpoe2/RsKPTEE8lBFiV0ins/tRnlqTV6tGVjRxFwkjbr52Gvbqn0nz
-	 R9H72SEjOChR+NrNAjWTuIdk91aOl8Ss2TSRzvd0rBF6SRypal8s+3+8lLa2xvPyJZ
-	 rnOoHPoWcc7/5VfZmPhXzv2PAYR7kG4DPg21RfW28hPIlPEc+rdfsCx9clDphra3Qt
-	 sj7exonFjdPJnH3rz6vmKpID9LRpmPf1HpVDx3h0Y/qwDmAb4pFwOzQhzRNgui3C9B
-	 0RbOisnLtqk0rXw9Re8GguZaXVsz6Dgp6L9WHW5GqLDReANP5TknqbJ12G8zu87jkO
-	 eyLNBBaLUcbhQ==
-Subject: Re: [PATCH net-next v7 05/10] enic: recover V2 VF mailbox after
- request failure
+	b=lyvePhs15Iwu+aEYIPZksWNa+fmcd6uMrIdqdvjyeopXj7eKtjixSGaQF+YUfatU7
+	 uFxhzkZeSBvtuZsjNFbz5A+KGqUlLcJDXnVoTrqk1ZGX79m/f7OLCCgGU2286ElmHq
+	 HaEb/3vZVJJTkIl+QewPExQ2ARenB0aIu4hlH/cKpUnR302XF07EQKSqvinFkvI2Lv
+	 P0hFnYIBwARqCaNRH6maMHt3b3ZgNnqFQU/VhtLLVACGBLnAv3vcogqeiZjy5jpFMo
+	 8NwZpf5ivCM4bIhkmIkerEY/8k5muPTuJ8qDaRPsvgA0m+w+jyTqeVOnaknFWozser
+	 6akriQNOJ+yzA==
+Subject:
+ Re: [PATCH net-next v7 06/10] enic: validate V2 VF configuration replies
 From: netdev-bot+sashiko@kernel.org
 To: satishkh@cisco.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,11 +49,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
  aradhana@cisco.com, rfaucett@cisco.com, sdf@fomichev.me, shuah@kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 17 Dec 2026 20:47:36 +0000
-Message-ID: <179754045624.3147.4336355136682688644@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-5-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-5-242d103cf9dc@cisco.com>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 20:47:37 +0000
+Message-ID: <179754045769.3147.10764678836344556173@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-6-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-6-242d103cf9dc@cisco.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,234 +66,224 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] For a V2 VF, enic_dev_hang_reset_start() now sends
-  `vnic_dev_cmd(vdev, CMD_HANG_RESET, ...)` directly and…
-- [Medium] enic: CMD_INIT issued before CMD_IG_VLAN_REWRITE_MODE in
-  enic_reset()
-- [Low] In enic_reset() and enic_hang_reset() (formerly
-  enic_tx_hang_reset()), drivers/net/ethernet/cisco/enic/enic_main.c,…
+- [Low] enic_mbox_vf_reply_claim() in
+  drivers/net/ethernet/cisco/enic/enic_mbox.c takes…
+- [Low] Concern: at this commit, ENIC_MBOX_MAX goes from 8 to 16.
+- [Low] Concern: enic_mbox_vf_set_pkt_filter() always adds
+  CMD_PFILTER_DIRECTED to `required`.
+- [Low] Concern: enic_mbox_vf_set_pkt_filter() and
+  enic_mbox_vf_add_del_mac() look like replacements for the atomic-safe…
 
 --
 
-enic: recover V2 VF mailbox after request failure
+enic: validate V2 VF configuration replies
 
-This patch recovers the V2 VF mailbox after a lost or inconsistent reply
-or a send completion timeout. Recovery uses a new vf_mbox_recovery_work
-item that shares the Tx hang reset sequence. VF reset now registers with
-the PF before the datapath is reopened, an RX quarantine flag is added,
-and PF notification ACKs are deferred to a work item.
+This adds the VF side of the V2 mailbox operations for adding and deleting
+MAC filters and for setting the packet filter. It also adds the
+administrative MAC protocol definitions. Before signaling completion, the
+reply handlers now check framing, echoed request fields and result
+counts. If a reply is malformed or the PF reports that the VF registration
+was lost, the VF is forced to reconnect.
 
-Link: https://lore.kernel.org/r/179648809418.3146.9244959051160965661@kernel.org
+Link: https://lore.kernel.org/r/179648809576.3146.12133041257712035106@kernel.org
 
-> diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
-> index e0908adfa7f0d..99ec17ac44da9 100644
-> --- a/drivers/net/ethernet/cisco/enic/enic_main.c
-> +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
+> diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+> index 3579d2980a246..117f8798f988f 100644
+> --- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
+> +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
 
 [ ... ]
 
-> @@ -2072,10 +2149,18 @@ static int enic_dev_open(struct enic *enic)
->  static int enic_dev_hang_reset_start(struct vnic_dev *vdev, int arg)
->  {
->  	struct enic *enic = vnic_dev_priv(vdev);
-> +	u64 a0 = (u32)arg, a1 = 0;
->  	int err;
+> @@ -397,6 +398,82 @@ static void enic_mbox_vf_request_finish(struct enic *enic)
+>  	mutex_unlock(&enic->vf_mbox_request_lock);
+>  }
 >  
-> +	/* A V2 VF recovers with the hang-reset pair; issue CMD_HANG_RESET
-> +	 * directly to skip the generic helper's CMD_CAPABILITY round-trip on
-> +	 * the VF command path.
-> +	 */
->  	spin_lock_bh(&enic->devcmd_lock);
-> -	err = vnic_dev_hang_reset(vdev, arg);
-> +	if (enic_is_sriov_vf_v2(enic))
-> +		err = vnic_dev_cmd(vdev, CMD_HANG_RESET, &a0, &a1, 1000);
-> +	else
-> +		err = vnic_dev_hang_reset(vdev, arg);
->  	spin_unlock_bh(&enic->devcmd_lock);
->  
->  	return err;
-> @@ -2084,10 +2169,18 @@ static int enic_dev_hang_reset_start(struct vnic_dev *vdev, int arg)
->  static int enic_dev_hang_reset_done(struct vnic_dev *vdev, int *done)
->  {
->  	struct enic *enic = vnic_dev_priv(vdev);
-> +	u64 a0 = 0, a1 = 0;
->  	int err;
->  
-> +	*done = 0;
->  	spin_lock_bh(&enic->devcmd_lock);
-> -	err = vnic_dev_hang_reset_done(vdev, done);
-> +	if (enic_is_sriov_vf_v2(enic)) {
-> +		err = vnic_dev_cmd(vdev, CMD_HANG_RESET_STATUS, &a0, &a1, 1000);
-> +		if (!err)
-> +			*done = a0 == 0;
-> +	} else {
-> +		err = vnic_dev_hang_reset_done(vdev, done);
-> +	}
->  	spin_unlock_bh(&enic->devcmd_lock);
-
-[Severity: Medium]
-For a V2 VF, enic_reset() now sends CMD_INIT through
-enic_vnic_dev_init() straight after enic_dev_soft_reset(). The ingress
-VLAN rewrite mode is still set further down, by
-enic_dev_set_ig_vlan_rewrite_mode() after enic_init_vnic_resources()
-and enic_set_rss_nic_cfg(). On this path CMD_IG_VLAN_REWRITE_MODE
-therefore reaches the firmware after CMD_INIT.
-
-Commit 69161425800a ("enic: Bug Fix: Reorder firmware devcmds -
-CMD_INIT and CMD_IG_VLAN_REWRITE_MODE") made the firmware's ordering
-rule explicit: the rewrite mode has to be set before CMD_INIT.
-enic_probe() still follows that rule, and its comment says so ("Set
-ingress vlan rewrite mode before vnic initialization").
-
-enic_reset() ignores the return value of
-enic_dev_set_ig_vlan_rewrite_mode(). If the firmware rejects or ignores
-the late command, the recreated VF LIF runs with its default rewrite
-mode and nothing reports it.
-
-Could the rewrite mode be set between enic_dev_soft_reset() and
-enic_vnic_dev_init() for a V2 VF, as probe does? If so, should its
-error be checked on this path too, given that probe treats a failure
-as fatal?
-
-[ ... ]
-
-> @@ -2139,9 +2232,13 @@ static int enic_dev_hang_reset(struct enic *enic, bool *needs_init)
->  {
->  	int err;
->  
-> +	*needs_init = false;
->  	err = enic_dev_wait(enic->vdev, enic_dev_hang_reset_start,
->  			    enic_dev_hang_reset_done, 0);
-> -	*needs_init = !err && vnic_dev_hang_reset_uses_soft_reset(enic->vdev);
-> +	if (!err && !enic_is_sriov_vf_v2(enic)) {
-> +		*needs_init =
-> +			vnic_dev_hang_reset_uses_soft_reset(enic->vdev);
-> +	}
-
-[Severity: Medium]
-For a V2 VF, enic_dev_hang_reset_start() and enic_dev_hang_reset_done()
-no longer go through vnic_dev_hang_reset() and
-vnic_dev_hang_reset_done(). Those helpers check the capability first.
-When the native command is not supported, they fall back to SOFT_RESET:
-
-drivers/net/ethernet/cisco/enic/vnic_dev.c:vnic_dev_hang_reset() {
-	vdev->hang_reset_uses_soft_reset = false;
-	if (vnic_dev_capable(vdev, CMD_HANG_RESET)) {
-		return vnic_dev_cmd(vdev, CMD_HANG_RESET,
-				&a0, &a1, wait);
-	}
-	...
-	vdev->hang_reset_uses_soft_reset = true;
-	return vnic_dev_soft_reset(vdev, arg);
-}
-
-Here *needs_init is also forced to false for a V2 VF. That means the
-CMD_INIT the soft reset fallback needs can no longer run.
-
-What happens if firmware or the PF rejects CMD_HANG_RESET for a V2 VF?
-enic_dev_wait() would fail in the start callback, and enic_hang_reset()
-then does:
-
-	err = enic_dev_hang_reset(enic, &needs_init);
-	if (err) {
-		enic_detach_after_recovery_failure(enic);
-		goto hang_reset_out;
-	}
-
-Two paths reach this code. One is the Tx watchdog:
-enic_tx_hang_reset()->enic_hang_reset(enic, false). The other is every
-mailbox fault: enic_vf_mbox_recovery_work()->enic_hang_reset(enic, true).
-Either way, the VF would stay detached with carrier off. Before this
-patch, the generic helper would have fallen back to SOFT_RESET plus INIT.
-
-The commit message states the dependency ("That path needs a PF which
-permits the reset, status and INIT commands"). Is it guaranteed that
-every V2 VF firmware and PF combination accepts the native
-HANG_RESET/HANG_RESET_STATUS pair?
-
-enic_reset() still uses SOFT_RESET followed by INIT for the same device
-type. So the two recovery entry points now assume different firmware
-capabilities. Could the VF path keep the capability check, or fall back
-to the soft reset sequence?
-
-[ ... ]
-
-> @@ -2373,46 +2500,104 @@ static void enic_admin_chan_reopen(struct enic *enic)
-
-[ ... ]
-
->  static void enic_reset(struct work_struct *work)
->  {
-
-[ ... ]
-
->  	if (enic_has_admin_chan(enic)) {
-> -		enic_admin_channel_close(enic);
-> +		int close_err = enic_admin_channel_close(enic);
+> +/* Return with mbox_state_lock held when this handler owns the reply. */
+> +static bool enic_mbox_vf_reply_claim(struct enic *enic, u8 reply_type,
+> +				     u64 msg_num, u8 *expected)
+> +{
+> +	spin_lock_bh(&enic->mbox_state_lock);
+> +	*expected = enic->mbox_expected_reply;
+> +	if (*expected == reply_type &&
+> +	    enic->mbox_expected_msg_num == msg_num)
+> +		return true;
+> +	spin_unlock_bh(&enic->mbox_state_lock);
 > +
-> +		if (close_err && enic_admin_channel_is_quarantined(enic))
-> +			netdev_err(enic->netdev,
-> +				   "Admin queue did not stop: %d\n", close_err);
-> +		else if (close_err)
-> +			netdev_warn(enic->netdev,
-> +				    "Admin QP disable returned: %d\n",
-> +				    close_err);
->  		/* Channel close has drained registration replies. */
->  		if (enic_is_sriov_vf_v2(enic))
->  			WRITE_ONCE(enic->vf_registered, false);
->  	}
-> -	if (enic_admin_channel_is_quarantined(enic)) {
-> -		/* Core close excludes netpoll and clears __LINK_STATE_START first. */
-> -		dev_close(enic->netdev);
-> -		goto reset_out;
-> -	}
-> +	if (READ_ONCE(enic->datapath_open))
-> +		stop_err = __enic_stop(enic->netdev);
->  
-> -	stop_err = enic_stop(enic->netdev);
->  	if (enic_is_sriov_vf_v2(enic))
->  		enic_mbox_vf_link_state_reset(enic);
->  	if (stop_err || enic_control_dma_unresolved(enic)) {
-> +		err = stop_err ?: -EBUSY;
->  		netdev_err(enic->netdev,
->  			   "Recovery blocked after close (datapath stop %d)\n",
->  			   stop_err);
+> +	return false;
+> +}
+
+[ ... ]
+
+> +static void enic_mbox_vf_reply_complete(struct enic *enic)
+> +{
+> +	lockdep_assert_held(&enic->mbox_state_lock);
+> +	enic->mbox_expected_reply = 0;
+> +	enic->mbox_expected_msg_num = 0;
+
+[ ... ]
+
+> +	complete(&enic->mbox_comp);
+> +	spin_unlock_bh(&enic->mbox_state_lock);
+> +}
 
 [Severity: Low]
-Now that dev_close() is gone, what state should the netdev be left in
-when enic_admin_channel_close() leaves the admin channel quarantined?
+On a match, enic_mbox_vf_reply_claim() returns true with mbox_state_lock
+still held from spin_lock_bh(). enic_mbox_vf_reply_complete() then releases
+a lock it never took. Neither helper has a __cond_acquires(), __acquires()
+or __releases() annotation.
 
-In that case the worker calls __enic_stop() only if datapath_open is set.
-enic_control_dma_unresolved() then returns true and the reset is
-abandoned with -EBUSY. The netdev keeps IFF_UP and __LINK_STATE_START
-with carrier off. Before this patch it was taken administratively down.
+Will sparse (make C=1) report context imbalances for both helpers?
 
-enic_hang_reset() has the same change. Both workers also drop the
-post-reopen dev_close() for a quarantined V2 VF. The enic_has_admin_chan()
-branch covers a V2 PF as well as a V2 VF.
+This split lock/unlock is now used in enic_mbox_vf_handle_reply(),
+enic_mbox_vf_handle_add_del_mac_reply(),
+enic_mbox_vf_handle_set_pkt_filter_reply() and
+enic_mbox_vf_malformed_msg(). Each of them must leave the claimed region
+only through enic_mbox_vf_reply_complete().
 
-The commit message only says that the VF "can remain administratively up
-with carrier off" after a second mailbox fault interrupts datapath
-reopen. Could it also say that any admin channel quarantine during reset
-now leaves the device up?
+Today every caller reaches the unlock. However, the validation loop in
+enic_mbox_vf_handle_add_del_mac_reply() has several break statements and
+status assignments inside the claimed region. A return or goto added there
+later would leak a spinlock held with BHs disabled, and the build would not
+catch it.
 
-The removed comment said dev_close() was used because core close
-"excludes netpoll and clears __LINK_STATE_START first". Is that netpoll
-exclusion still needed? While IFF_UP stays set, it looks like
-enic_poll_controller() can still be called on the stopped device.
+Would annotating these helpers, or keeping the lock and unlock in the same
+function, make this easier to keep correct?
 
 [ ... ]
+
+> @@ -700,6 +931,34 @@ static bool enic_mbox_vf_payload_ok(struct enic *enic, u8 msg_type,
+>  	return true;
+>  }
+>  
+> +static void enic_mbox_vf_malformed_msg(struct enic *enic, u8 msg_type,
+> +				       u64 msg_num)
+> +{
+> +	u8 expected;
+> +
+> +	switch (msg_type) {
+> +	case ENIC_MBOX_PF_LINK_STATE_NOTIF:
+> +	case ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF:
+> +		enic_mbox_vf_require_reconnect(enic);
+> +		return;
+
+[Severity: Low]
+ENIC_MBOX_MAX goes from 8 to 16, so type 12 now gets past the unknown-type
+check in enic_mbox_recv_handler().
+
+At this commit, a malformed ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF forces
+enic_mbox_vf_require_reconnect() here. A well-formed one falls into the
+default branch of enic_mbox_vf_process_msg():
+
+	default:
+		netdev_dbg(enic->netdev,
+			   "MBOX: VF unhandled msg type %u\n",
+			   hdr->msg_type);
+
+It is never ACKed, because nothing sends ENIC_MBOX_PF_SET_ADMIN_MAC_ACK
+yet.
+
+Is this asymmetry intended for the intermediate state? The next patch in
+the series, "enic: manage V2 VF station and administrative MAC", appears to
+fix it. It adds the enic_mbox_vf_process_msg() case that calls
+enic_mbox_vf_handle_admin_mac() and queues the ACK.
+
+So this matters only for bisection. Only an external PF could trigger it,
+since the in-tree V2 PF path is dormant.
+
+[ ... ]
+
+> @@ -900,14 +1192,182 @@ int enic_mbox_vf_unregister(struct enic *enic)
+
+[ ... ]
+
+> +int enic_mbox_vf_add_del_macs(struct enic *enic,
+> +			      struct enic_mac_addr *macs, u16 num_macs)
+> +{
+
+[ ... ]
+
+> +	req = kzalloc_flex(*req, mac_addr, num_macs);
+> +	if (!req)
+> +		return -ENOMEM;
+
+[ ... ]
+
+> +	err = enic_mbox_wait_reply(enic, 3000);
+
+[Severity: Low]
+enic_mbox_vf_add_del_macs() allocates with GFP_KERNEL, takes
+vf_mbox_request_lock and waits up to 3 seconds for the reply.
+enic_mbox_vf_set_pkt_filter() does the same apart from the allocation.
+
+These look like mailbox replacements for enic_dev_add_addr() and
+enic_dev_packet_filter(), which are called from the atomic
+ndo_set_rx_mode path.
+
+Can these helpers be reached from atomic context?
+
+Later patches in the series seem to wire the V2 VF up through
+.ndo_set_rx_mode_async = enic_set_vf_rx_mode. netif_rx_mode_run() calls
+that after dropping netif_addr_lock_bh, and it starts with might_sleep().
+The other callers (enic_open, set_mac_address and enic_vf_admin_mac_work)
+run in process context under RTNL.
+
+If that is the intended contract, would a might_sleep() in these helpers
+help keep them off the atomic rx_mode path?
+
+[ ... ]
+
+> +int enic_mbox_vf_set_pkt_filter(struct enic *enic, int directed,
+> +				int multicast, int broadcast,
+> +				int promisc, int allmulti, u16 *applied_flags)
+> +{
+
+[ ... ]
+
+> +	if (directed)
+> +		flags |= CMD_PFILTER_DIRECTED;
+
+[ ... ]
+
+> +	err = enic_mbox_wait_reply(enic, 3000);
+> +	status = READ_ONCE(enic->mbox_reply_status);
+> +	if (!err && !status) {
+> +		applied = READ_ONCE(enic->mbox_reply_filter_flags);
+> +		/* Directed, multicast, and broadcast are not policy-gated.  The PF
+> +		 * may only withhold the two broad receive modes, and may add directed
+> +		 * reception because it is mandatory for a usable VF.
+> +		 */
+> +		required = (flags | CMD_PFILTER_DIRECTED) &
+> +			   ~(CMD_PFILTER_PROMISCUOUS |
+> +			     CMD_PFILTER_ALL_MULTICAST);
+> +		if ((applied & ~(flags | CMD_PFILTER_DIRECTED)) ||
+> +		    (applied & required) != required) {
+> +			netdev_warn(enic->netdev,
+> +				    "MBOX: invalid packet filter reply %#x for request %#x\n",
+> +				    applied, flags);
+> +			enic_mbox_vf_require_reconnect(enic);
+> +			status = -EIO;
+
+[Severity: Low]
+required always includes CMD_PFILTER_DIRECTED, even when directed == 0.
+Suppose the PF honours a directed == 0 request exactly. The reply would
+then fail this check, call enic_mbox_vf_require_reconnect() and return
+-EIO.
+
+Is the directed argument still needed? The comment above says directed
+reception is mandatory for a usable VF.
+
+Later in the series, enic_vf_set_pkt_filter() is the only caller, and it
+always passes directed set: enic_rx_mode_to_pkt_filter() starts from
+CMD_PFILTER_DIRECTED. So this cannot be triggered today.
+
+Would dropping the parameter, or always setting CMD_PFILTER_DIRECTED in the
+request, make the API match the validation?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc%40cisco.com
