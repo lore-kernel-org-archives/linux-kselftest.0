@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518613;
-	b=x5Ugk78df2USKltkgYTBBwBQWklP+T3bjhpe/e+xHP/pXp7v5e+qLSqHaeuwB5vyd49M
-	 59LTEaT3tB54T0hArknPAxqqgmQAwhKhNlxj6ZPEdU2Gqy10s94eIypVJbYBZrJYEMXot
-	 W767mdTQNOj6YzPSFWJP+HO8XMUFpaGIO0r1kme89vcPuwNL0oMIV5nRm7AQOHwBSDMh5
-	 KYEH8D0a0aAvxK4qZDJrxroSgK5fTbFpE3JbPyCUvjpaT0weRw9OjpHCPVPF2r7JSmNf6
-	 1nYTkPz8slLZTL+KXX8pJ7hocvkSIgG4jlg9tnCbig2k9yOAU8KSRDyeyT0FVsJD5Cg==
+	t=1797518610;
+	b=M6/Xn5NHG85Y20rA15YnClbt6r8xy+7qza5dIHYVZxpmY9quaZShywVqJYzktnIREotm
+	 72AseGMsqd3KCBkkxA+3uVhJokY1nKf13j2fJScFaSwRUkf7VxgzJIH1WwOn9LeaQNido
+	 EmkAF/NU9EikGhzxoCYdSJ5y+1ytFG2whh1DEE2/JE+27kdTVnoRo8fyRDi9kz304Yp3Z
+	 4RuBJzdBItEpIIZAIhDQ/J3PnGJ8EBQxiObbfhDNKS62VmOcjwLatO/mTloBvG8zeWuFo
+	 /fpwIUe/SkRPENOO4W6+84VrEUrS+4bIoEDdfTUB0u8QdE1cykPEzWhgURlgcWCjt1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518610;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9ZZEFCDFs3WoD2SIwyWi/ePchm5uX0socYTvTqsdQbU=;
-	b=pHB09yKe8665uSR8xcvbb4jVjE5yV/HoOzZnI518Nu4ZBgB+HfkyR6wSvdXmklnEPS+j
-	 +pJ7PmMeRwXvC7tAKKD/5WIpxnf83dAFVf6rZzlRWJOKfrAMbXJLLVdGbOtXbJtM2PhXk
-	 9ZUzUstUviDy207qnSxwT8N8NoszT6xUzy4EvHVZ4n/g2X1K0wJtUCZxRQJNoLngkryUx
-	 IhyHbcljRaai37XwAhlEzvj86VJeYVrIdz6IppHOHm3kcnk3XthhxaHD7bfMCQnTzh0s/
-	 uhme37s9JcVFcQOmr0tEFtsZC1KlV7ymlnZVZOlaDYrKiPSc1qeq+patD9CBThbdqHw==
+	bh=pO5KUnbcR8aKdE1Suz86K9nUCC7ahsp3iY61rcaAeKY=;
+	b=1n/lz2yqPfiv5wk2/wJfQH7W05ugCFb1Q0Ss+vh0gvREbQ9wVb+sF3tndMCK2xe767sl
+	 uvFibgSMtHPfw4jgER+p/kkyLttsR7T15wy56lkoeXgASRwIUjxE9o0tIytNB1Kp8m1S9
+	 Tg7MEE4fl0+9W64GmL0ol+6J79ZsGXJCweUImXTQTC7WaDIvtBnCjapKie15GUrVVvtsy
+	 j0lQGCAc1LAm9hhOUMwofSRlx99qxMzGkWsdgSzNccl7OPRj7+m5PVhI1LUQQvbbAudIU
+	 uqRnlm9CIgLN8gOwgO2sYpWcihicQwDRhbzswYmPDXfoUNe52aJ7N1uA+wJSgws3A/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqwTVvGM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzfgZ2Pd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55AE606A68D;
-	Thu, 17 Dec 2026 14:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED97606A33B;
+	Thu, 17 Dec 2026 14:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqwTVvGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03121F01573;
-	Thu, 17 Dec 2026 14:43:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzfgZ2Pd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056A11F01564;
+	Thu, 17 Dec 2026 14:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518613;
-	bh=9ZZEFCDFs3WoD2SIwyWi/ePchm5uX0socYTvTqsdQbU=;
+	s=k20260515; t=1797518609;
+	bh=pO5KUnbcR8aKdE1Suz86K9nUCC7ahsp3iY61rcaAeKY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nqwTVvGMsy4n5p/FJH8CLyQO1lXnMTeuF1OabIdITNm9HpMURmIfMQwIBaUhd1eV6
-	 3FZEVRWO9Xmd7nPd5jOl4PbkArVrhAmra05HV3JztA/46/tLaB/nAWhxmEdwTdTsl2
-	 k69fUPI5xK56lpPQSuNGPoaJFTBIWrlZzJ7UFmHm3RogzpbEkhBtnjYjrmu9TncOTm
-	 VzWR0HA5t0euG/wDdGl0qbHxJJJwbS1YSbK7RMCfMmzr4yyC7kW2nE5aEuNKs8NHlN
-	 yV96aE2ROz8MymIHHxlV9djiMggqQVvBpTh62aIq2k8TKtHP3jhHCWMQ6KVWm5FBAk
-	 8sAc/rhMw3xhg==
-Subject: Re: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police:
- Test policing across reconfiguration
+	b=QzfgZ2PdiKxX8qvw0wz5oJqqp2PLogpKXuBGN4zkkRW61mxQmONR023x6JMoSHL2n
+	 MWFMrNl0KFUn2alXhOkCIiMeLY8tZYvyh0JJHPGpb7Sxys28tKuJspWab4HvTHQ4zU
+	 9DxmJMxrLtTx5zncklvMvZwxWvd8YAz6FFPSBOlvZPiYqk8l6XcwhgIoCX3d960Xr/
+	 QA49CAMtxArQgJQuWYafKbBKIMQs0f6FdYdWAa7nGbIHTu9Q/Dhjc2nfRtcfAdbtbw
+	 SWwJhzvPyz6UY/jHbxmF2HPJXMrGTETfJJgsxwVjzJCs7ki7Qs9BPdLMTGWILhhfkG
+	 JP6LZp3OigZ8Q==
+Subject: Re: [PATCH net-next v3 04/11] selftests: drv-net: tc_flower_police:
+ Test the policed rate and its scope
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 17 Dec 2026 14:43:32 +0000
-Message-ID: <179751861251.3147.4921095422360279164@kernel.org>
-In-Reply-To: <20261215234136.574254-10-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-10-mohsin.bashr@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 14:43:28 +0000
+Message-ID: <179751860853.3147.3273120040919427816@kernel.org>
+In-Reply-To: <20261215234136.574254-5-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-5-mohsin.bashr@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -65,142 +65,125 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
-  police_ring_size() computes the new RX ring size as `cur * 2`.
-- [Low] selftests: drv-net: unretried ping in _link_up() fails on
-  transient IPv6 errors
+- [Low] selftests: drv-net: _iperf3() leaks server process and pipes on
+  timeout
 
 --
 
-selftests: drv-net: tc_flower_police: Test policing across reconfiguration
-
-This adds tc_flower_police test cases that check a policing rule still
-limits traffic after a channel count change, an RX ring resize, and a link
-flap. It also checks that a rule added while the link is down takes effect
-once the link comes back up. A device that refuses a reconfiguration is
-reported as an expected failure.
-
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 2dbe10eb9535d..be4f1e204870e 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-
-[ ... ]
-
-> +def police_ring_size(cfg):
-> +    """
-> +    Check that a police rule keeps working after the RX ring size changes.
-> +    """
-> +    _setup_clsact(cfg)
-> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
-> +    try:
-> +        rings = cfg.ethnl.rings_get(ehdr)
-> +    except NlError as ex:
-> +        raise KsftXfailEx("ring-get not supported by device") from ex
-> +    if "rx" not in rings or "rx-max" not in rings:
-> +        raise KsftXfailEx("Device does not report its RX ring size")
-> +    cur = rings["rx"]
-> +    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
-> +    if not new:
-> +        raise KsftXfailEx("Cannot change the RX ring size")
+> @@ -79,6 +110,80 @@ def _ctrl_rule(cfg, i=0):
+>      return f"protocol ipv6 flower dst_ip {net[i + 1]}"
+>  
+>  
+> +def _payload_mbit(mbit):
+> +    # iperf3 rates only count the UDP payload
+> +    return round(mbit * UDP_PAYLOAD / IP6_PKT_LEN, 3)
 > +
-> +    rule, dst = _dst_ip_rule(cfg)
-> +    _check_baseline_rate(cfg)
-> +    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
+> +
+> +def _iperf3(cfg, dst_addr, bw_mbit):
+> +    runner = Iperf3Runner(cfg, server_ip=dst_addr)
+> +    server = runner.start_server(json=True)
+> +    done = False
 > +    try:
-> +        cfg.ethnl.rings_set(ehdr | {"rx": new})
-> +    except NlError as ex:
-> +        raise KsftXfailEx(f"Cannot change the RX ring size to {new}: "
-> +                          f"{ex}") from ex
-> +    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-> +          lambda x: x.strip() == "1", deadline=30)
-> +    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
-> +    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-> +              lambda x: x.strip() == "1", deadline=30)
-> +    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
+> +        runner.start_client(duration=MEASURE_SEC, omit=1,
+> +                            udp_mbit=_payload_mbit(bw_mbit),
+> +                            length=UDP_PAYLOAD)
+> +        done = True
+> +    except CmdExitFailure as ex:
+> +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
+> +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
+> +    finally:
+> +        server.process(terminate=not done, fail=False, timeout=5)
+> +    return _rx_mbit(server.stdout)
+> +
+> +
+> +def _rx_ivals(out):
+> +    try:
+> +        res = json.loads(out)
+> +        if "error" in res:
+> +            raise KsftFailEx(f"iperf3 server: {res['error']}")
+> +        return [(i["sum"]["seconds"],
+> +                 i["sum"]["bytes"] * IP6_PKT_LEN / UDP_PAYLOAD)
+> +                for i in res["intervals"]
+> +                if not i["sum"].get("omitted")]
+> +    except (ValueError, KeyError) as ex:
+> +        raise KsftFailEx(f"iperf3 server output: {out}") from ex
+> +
+> +
+> +def _rx_mbit(out):
+> +    ivals = _rx_ivals(out)
+> +    secs = sum(secs for secs, _ in ivals)
+> +    rx_bytes = sum(rx_bytes for _, rx_bytes in ivals)
+> +    return rx_bytes * 8 / secs / 1e6 if secs else 0
+> +
+> +
+> +def _check_rate(got, expect, what):
+> +    low, high = expect * (1 - TOLERANCE), expect * (1 + TOLERANCE)
+> +    ksft_ge(high, got, f"{what} above the expected {expect:.0f} Mbit/s")
+> +    ksft_ge(got, low, f"{what} below the expected {expect:.0f} Mbit/s")
+> +    return low <= got <= high
+> +
+> +
+> +def _check_unpoliced(got, rate_mbit, what):
+> +    ksft_ge(got, rate_mbit * (1 + TOLERANCE), f"{what} looks policed")
+> +
+> +
+> +def _get_baseline(cfg):
+> +    if cfg.baseline is None:
+> +        cfg.require_ipver("6")
+> +        cfg.baseline = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
+> +        ksft_pr(f"Unpoliced UDP rate {cfg.baseline:.0f} Mbit/s")
+> +    return cfg.baseline
+> +
+> +
+> +def _check_baseline_rate(cfg):
+> +    want = OFFERED_MBIT * (1 - TOLERANCE)
+> +    baseline = _get_baseline(cfg)
+> +    if baseline < want:
+> +        raise KsftSkipEx(f"Baseline rate {baseline:.0f} Mbit/s too low, "
+> +                         f"need {want:.0f} Mbit/s")
+> +
+> +
+> +def _dst_ip_rule(cfg):
+> +    dst = _add_secondary_addr(cfg)
+> +    return f"protocol ipv6 flower dst_ip {dst}", dst
+> +
+> +
+>  def offload_flags(cfg):
+>      """
+>      Check that a skip_sw police rule is offloaded and reported in_hw, and
 
 [Severity: Low]
-Can this single ping give a false failure right after the link comes
-back?
+If the iperf3 server has not exited within 5 seconds,
+server.process() raises subprocess.TimeoutExpired out of this finally
+block. Looking at cmd._process_terminate() in lib/py/utils.py, when
+communicate() times out the child is neither killed nor reaped, and
+proc.stdout and proc.stderr are never closed.
 
-_link_up() only waits for carrier to read 1 and then runs one ping with
--w 10. The -w deadline covers lost echo replies. It does not help if
-ping cannot pick a source address or find a route when it starts. In
-that case it exits straight away with ENETUNREACH or EADDRNOTAVAIL and
-never uses the rest of the 10 seconds.
+Nothing registers a defer() for the server either. The iperf3 -s -1
+process can therefore outlive the test case. Since ksft_run() catches
+the exception and moves on, police_rate and police_isolation would run
+with a stray server and its pipes still around. The server could also
+still be bound to an address that the deferred cleanup has already
+removed.
 
-That state is easy to hit just after ifup. addrconf_ifdown() flushes
-the routes via rt6_disable_ip() and drops the link-local address, even
-with keep_addr_on_down set. It also marks any permanent address without
-IFA_F_NODAD as tentative again, and NetDrvEpEnv only warns when
-LOCAL_V6 lacks nodad.
+On the error path, where done is False, the TimeoutExpired from the
+finally block also replaces the KsftFailEx raised for the client
+failure. The iperf3 client error then only shows up as implicit
+exception context instead of being the reported failure.
 
-Until DAD finishes, LOCAL_V6 can't be used as a source. Also,
-addrconf_rs_timer() won't send a router solicitation until the
-link-local address is no longer tentative. So on a routed setup that
-learns the route to REMOTE_V6 from an RA, there is no route yet either.
-
-In both cases police_link_flap() and police_add_while_down() raise
-"Cannot reach the remote after the link flap" on a device that works
-fine, and the policing check never runs.
-
-test_rss_context_persist_ifupdown() in rss_ctx.py handles the same
-situation by retrying a short ping in a loop, with a sleep between
-attempts. Would something like that work here?
-
-[Severity: Medium]
-Will this ksft_eq() give a false failure on drivers that round the
-requested ring size up to a descriptor multiple?
-
-The cur // 2 fallback ignores any step the hardware needs. Some drivers
-accept a request that isn't aligned, round it up, and return success, so
-the KsftXfailEx path above never runs. For example:
-
-drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
-    ...
-	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
-    ...
-}
-
-drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
-    ...
-	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
-	if (new_rx_cnt != ring->rx_pending)
-		netdev_info(netdev, "Requested Rx descriptor count rounded up to %d\n",
-    ...
-}
-
-Both multiples are 32.
-
-Take an XL710 or E810 port with the RX ring set to the maximum of 8160.
-Doubling would go over rx-max, so the test asks for 4080. The driver
-programs 4096 and returns 0. rings_get() then reports 4096, and
-ksft_eq(4096, 4080) fails before any policing traffic is sent. E830 does
-the same thing: its max is 8096, the test asks for 4048, and the driver
-programs 4064.
-
-In general, any ring size above rx-max / 2 that is an odd multiple of 32
-hits this. The result is a FAIL unrelated to police offload, and the check
-that the policer survives the resize never runs.
-
-Could the test compare against the size the device reports after the set,
-or pick a new size that is still aligned?
-
-> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +    _check_rate(got, RATE_MBIT, "after ring resize")
-
-[ ... ]
+Could you catch TimeoutExpired here and kill and reap the server,
+similar to what kperf.py does? Or do you think this is better handled
+generically in cmd.process(), so that other background users get the
+same cleanup?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215234136.574254-1-mohsin.bashr%40gmail.com
