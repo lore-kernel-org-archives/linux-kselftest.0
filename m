@@ -1,66 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493474;
-	b=xz1OO1M50LJLbrA/sNleg/byC3GIKc6R0c98b1lfG5lIRcZPSrmYPTvvSzUxRFLnfDT5
-	 KMUtRIRaBXxq0yKOVl956f546drtgR4AW9yWOXqgiEMgOHoNkcjH12Cs857HK73FJQ1/t
-	 x/sYSAtX62p5hy8nlmnl4DnTgB/F/eFq6LcyRd4iqAzayj/ylnLuFx+vL/JeLS/2KkUer
-	 rsDEzS1s1iedvsIRQ3fFRQHfJw3eBvmNZw3ydkU1uGoRdeA5mObZArYXHWF2S5hkOAcHb
-	 OnFMzFWsideFXb91MbE53i5DCWHqgrpEthEx7Tg/8IOnAPpo8nQq7w8CDNZB54k+hlg==
+	t=1797493481;
+	b=BQPD/oaI7bMmH7OUyjhL3W+eOcB1SO/sCIS4pItZpzmZ9Z//AxBbA06ZoqOaOskiP8fh
+	 ag2ck8esmnFpGqP7L05Cn4c8ATDSMXKfoVRIC2IfaWU4jnJQqOO4qbWtL8DKJIZZQFLlg
+	 N0ZYnegonxlmVNY4VSo/MR/s/MzLkF8F/xrDibWcMMiXaH9E+JWiKCNhQysOfHfuyMVl9
+	 m0t01iRtfRI6QSQ/rASagXvxWQ1pSzIz31TCGZ0/Ic18pB6pXV8fVB7pvl0e4tRcNs2CZ
+	 LLAk9ua0VsWcORdIuEi/H+NJfCkDJZQvCEAX885LAwBq25iSEjbDRahStKFglX1MP5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493474;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dIk8UdK5yBeTZA4oRO9NcF6bdYSn8BN/l1BvMdgozBE=;
-	b=DWCo6SIsPtBiYhjNd+hd1pte/EIton+kPg/4Ofvbos4rORx/VrdiVS7it86KzjoLfUyX
-	 6licg2RXz0uaWqIFeoyqeax9Mueb8OYa+rA3GgdoNOv/+oRbm9l2jCm+gOrmAv2Ydu/RC
-	 +TO25sz+PArOes1AfZqOeJbEnHQ8GxM7aoH1lS8pjUcHlWvr2ecpe3tf59u4TUNzYAvHX
-	 uxofgY1EZFxME9AA325lX1qZb+0GMuIfcAnJ81q+Lex+Lw0y/vu/ARgykO8seBqOFyuly
-	 kXjznnHGarj6Mf7RKmiuFuLHH2MAjcSKGMy2ETwETpPZNMt8tRmALQjaXYf2qrYKB0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493481;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=ecC0/i9vc3/Ge+/cmK+eq4WLi6cxcVENL1rt8WFy3Gs=;
+	b=iSiYYvFol0xXBSYv6kyIntR1KbbhVrwBd3NqM+3sgsQ1gC1SiiyhPEENwWr0Ii25BzfN
+	 2v42pYIFv46Ru6DqHqsd7eWkkmFE3WU4PyKGff4NSZGPfPFMh6pzSyV6wVC3qTBqKh16D
+	 gNg2v9TEc+oNHJm4lCyQjjefvIXTYZY5gf82RsY5rRcgRbkEKoKF88VFA0PX5Yw56ZDFX
+	 kZrgijew/1nVn1dCyPL2ZF+h+G1o8A2h/ccp6I7mJqD22UN22xOrqrMXfCwStfqg285cX
+	 1TVxwnEaB+1Ephw/sKHUqYbVvh1zHUAlfHrWJmhIEXgpN4ouWeaMERocY44CkJvl4wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTLU932I;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVrP1eSW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C3946606A690;
-	Thu, 17 Dec 2026 07:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51264606A68A;
+	Thu, 17 Dec 2026 07:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTLU932I
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 99C4D1F01565;
-	Thu, 17 Dec 2026 07:44:33 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVrP1eSW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B75B1F01564;
+	Thu, 17 Dec 2026 07:44:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493474;
-	bh=dIk8UdK5yBeTZA4oRO9NcF6bdYSn8BN/l1BvMdgozBE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eTLU932IWGZsn1zYYcP+J8O9vvD/P4HWf/A8gDxJMH9vAeUWAiERspXk59HNGq/re
-	 tg3ZyYYWMqDiI2p4ttNhmZffMCgqpaakScV7eVvbfCbzkZWr/xFzh2wE1ez5PYPAkK
-	 aS9NHk/VFdfkyaH19eVzYCVmidMO7UhsTbTwsGzw3zADLycNRB+gXthPIqgbFO+ZES
-	 CZwQh2MDOeWHX2W7eK0AV7/mJZp+6Kxon7qhgW6v+xAor4cwx2eS8lfU6oRoltr501
-	 9lzE0kxc2k3jo1Bn7n2GlzKyxuM7joJcy5/c51rG7cl6MVeryB0fK7bOVilQ6OumXP
-	 D9AikyRzlgKZA==
-Date: Thu, 17 Dec 2026 09:44:31 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayOS3wBg816YgUDh@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
+	s=k20260515; t=1797493480;
+	bh=ecC0/i9vc3/Ge+/cmK+eq4WLi6cxcVENL1rt8WFy3Gs=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=XVrP1eSWJGRIHHBzRS5IgKEBNWkuuOT+xNBTLAuQ3CabrMAa3EU5GqxhwsMX9C/FW
+	 pz8aGLR96fGKjbCs7CucfSdRpq2J1Mn6rYrEp7Gjs/HonSTmdfD8fSjVxMpiXpBh7P
+	 NpjhEI1OVJb854hW/uKD578uMInyr3Rt6AbNfZj10rNu5vHYQXTtGFrI6o94P5Ye4Q
+	 yEYTu8Gf9BT3ZX680kYXshuF8jB6K+gVxy9h8L0jr6RpWbGZMMYlIty34mHY1YncFd
+	 VjKjQSWkhanDnoDy5g0/7iAluX10lHBqyBhRwRDkckOKumj2VgNrpvF4g0i6N36cgx
+	 vnew7wHt1Xm3w==
+Content-Type: multipart/mixed; boundary="===============2727818492791952956=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -70,28 +49,69 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217074342.237968-1-jarkko@kernel.org>
+Message-Id: <ac977711749526747a37fb0797f2a439e5ae2a68bebf0471433cca3fc999f9cf@mail.kernel.org>
+In-Reply-To: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+References: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+Subject: Re: [RFC PATCH bpf-next v3 4/6] selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+From: bot+bpf-ci@kernel.org
+To: hui.zhu@linux.dev,ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,hannes@cmpxchg.org,mhocko@kernel.org,roman.gushchin@linux.dev,shakeel.butt@linux.dev,muchun.song@linux.dev,jp.kobryn@linux.dev,akpm@linux-foundation.org,shuah@kernel.org,davem@davemloft.net,kuba@kernel.org,hawk@kernel.org,sdf@fomichev.me,kpsingh@kernel.org,chen.dylane@linux.dev,yatsenko@meta.com,leon.hwang@linux.dev,a.s.protopopov@gmail.com,ameryhung@gmail.com,tklauser@distanz.ch,eyal.birger@gmail.com,rongtao@cestc.cn,haoluo@google.com,peterz@infradead.org,ojeda@kernel.org,nathan@kernel.org,kees@kernel.org,tj@kernel.org,jeffxu@chromium.org,mkoutny@suse.com,kernel@jfarr.cc,brauner@kernel.org,rdunlap@infradead.org,brgerst@gmail.com,masahiroy@kernel.org,willemb@google.com,kerneljasonxing@gmail.com,paul.chaignon@gmail.com,lance.yang@linux.dev,jiayuan.chen@linux.dev,emil@etsalap
+ atis.com,ihor.solodrai@linux.dev,baohua@kernel.org,geliang@kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org
+Cc: zhuhui@kylinos.cn,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu, 17 Dec 2026 07:44:34 +0000 (UTC)
 
-On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> 
-> Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> tests if tpm2sh 1.4.6 or newer is unavailable.
-> 
-> For modular trusted keys, also test recovery after reloading trusted.ko
-> and rebinding the TPM driver. Run these tests before dm-crypt pins
-> trusted.ko and look up the default TPM again after a rebind.
-> 
-> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+--===============2727818492791952956==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This makes so much more sense.
+> selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
 
-Br, Jarkko
+TL;DR: Comment, file header and commit message may be inaccurate: the kernfs
+notify worker likely holds only kernfs_supers_rwsem, not both kernfs locks.
+The test itself still works.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+
+[ ... ]
+
+> +	/*
+> +	 * The notify worker delivers with both kernfs locks held for read, and
+> +	 * inotify_init1() records the memcg this task is in as the one that
+> +	 * pays for the delivery.
+> +	 */
+> +	if (watch_memory_events())
+> +		_exit(1);
+
+Is this comment accurate for the tree this series is based on?  The same
+wording appears in the file header ("while it holds the cgroupfs locks") and
+in the commit message ("the kernfs notify worker delivers the events holding
+cgroupfs read locks").
+
+Commit 23985e2b1f31 ("kernfs: don't hold kernfs_rwsem across notification
+delivery") is an ancestor of this commit, and kernfs_notify_workfn() now
+takes only kernfs_supers_rwsem around the fsnotify() delivery:
+
+    down_read(&root->kernfs_supers_rwsem);
+    list_for_each_entry(info, &root->supers, node) {
+        ...
+        fsnotify(FS_MODIFY | FS_EVENT_ON_CHILD, inode, ...);
+        ...
+    }
+    up_read(&root->kernfs_supers_rwsem);
+
+kernfs_rwsem is only held on the child's own mkdir()/rmdir() churn path, so
+the deferrals seen from the worker come from kernfs_supers_rwsem alone.  The
+test still works since the sample tracks both addresses, but should the
+comment, the file header and the commit message say that the worker holds
+kernfs_supers_rwsem rather than both kernfs locks?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49999737771
+--===============2727818492791952956==--
