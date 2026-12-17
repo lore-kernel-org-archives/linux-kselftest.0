@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472725;
-	b=OsKkuIhPCE9PGB4pDiDDUBtXvK3L6GWKjOK6UbgxcBwgwU2UhYIhgILqwxBph5fp4Kdf
-	 T+VvTYWuw1ghvYH/nzinKKP1xRrLfDVWb9Zxmzas31JWSWZsJMlhPtuP1so+F7my9Mfo6
-	 pSE4O80hbP4u0KUS12uLODidXkO0Meu+CJwFTTngtLyQXaj5ybh9epidnPs9+uk02WS79
-	 KlphrMDTBSUxALgNPGuIV2PKUY3w6XR0wvvaAwN0Xusr0XSdFKII115qDRulGMf/aiXYL
-	 moRiD+VnYxXgxM5uvEAFuLyqc0IFsOz0q4ob8smjlZX6n5VA8Eth9HNIP+bqJuSsxsg==
+	t=1797472748;
+	b=nq2/tyKz3voWALwx7nI+xjmyF0n2yA5EkOYwqIMib/4pvVGNMSCKT9n21gTLH/2wdjUX
+	 FblmjIa5bBW0sbAKZRyDyH9wa7LEeXlnEio4spAszlPj96F7L/ChguC7BJJvmimWcpF/j
+	 Cg9Xq4g2khy3VcClrNNvfwBXusgj9zxXmKGcArZzBZ5je2qI+ityYcGtd7vTLDsdyjgsE
+	 d+ZDFJSVvth6vhw1NObZcevCIjrEoaSyh7ChDpWeAsU2UhbVY+7AgBCdlZZIvnB/wOhBI
+	 Z51WEuvigCWpGAgVEeLN50vEsG8aSFRNfriXHBXewVqe9wtG5E5g/IOGjqIPsuU12MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472748;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=V2tWrhuf1Wal1HYuKwJstbRmCKygSm2StCksYbpFZ9U=;
-	b=YEaqoTd2vrRKAWhWlsrf4ysnYvwES3Mdph4kYR5FqLcAU44+og8lczSSC3byeS//8I5O
-	 EPY9vDm9/Z/qSXResh6auW5nLaZq3PG+wgc4Gq2u5yhVoWEciWfMUH4S2Pz9P9CgDIX0B
-	 HBzWLlPFwQeGNTgeyZoEHfPDFVLev2dvcrErspIH0BJyJhGshxo8yA5pGanQUNbVfGtk2
-	 dukaSq96ReUoTwCf9e5zCT8Jlya8IsiKtJZktMNtfNUmHsvrVI8nFpi30nN46Q7ZNvjJU
-	 3kfXzJGpiADmlt/20zTuaS7DyPytTI6FFm50xlY4gtBsRjplMIqWMmQNwM7UedIYhNQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OMuXBN8v9GB7m3szseNehzxhZLrlR8i+ef2HgS8/IOA=;
+	b=1FyKUpoBAfPk2wuAyLgEGDd99HvpAsxkiyVMSok3Umcw6Tl8YEuIlIrM/8hEUZKenKtu
+	 AI16FOnEEz89cg+2SS8cPLldRc5/Elt73rgrkYS6lPpSlxgstgoIrvnawwKJFl7lt7gwK
+	 XMedNRhDH2W738M8xEXzfujWwOt5nB9NjnKIffqNhGLM45EO1G0YExuVI6cffn+5CFogx
+	 FiwdR+X5gN9NuPxSSBUV/AUWX6/i09Dnzz41Uka2KcDyj1EW0xwWEmt43YOI/NJDD1DuX
+	 DIJAkea/ShYlqRBIFdYlfAfN0HkDhKA10Z00DEsPe/yl7aQLgFNPOjzEJTmehfuJBcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LdxZoY50;
-	arc=none smtp.remote-ip=91.218.175.168
-Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DKzJ5ELM;
+	arc=none smtp.remote-ip=95.215.58.43
+Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3ED606A320
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3ED606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793AD606A320
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793AD606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LdxZoY50
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DKzJ5ELM
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=e42LpWla5n3TuqahIuY/JH6WLsp+Cxd+LtSZYyXgZIU=;
+DKIM-Signature: a=rsa-sha256; bh=H559mdsIynONVRtg22lxPR+7rPGUJaPTBhe50hch2Zc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797472722; v=1; x=1798077522;
- b=LdxZoY50/h80cJKVMm5+SS4ytCL5050EgDcbPbLgb2weD1HKereEQx9h0wVczy+yKNyNhpG8
- mm0zqz4mZPkCJGij5uc03o8aFZq/rVK9cR5vvmzyZfh2RDuISZWEI7/5FNrQ6GhZAV7zYNB0pZJ
- QhgoGhcEdyKCEizgPmxI7bd0=
+ t=1797472745; v=1; x=1798077545;
+ b=DKzJ5ELMqTO/PUVqrOJ9UGvDQG8hczYZJNdkUVAdoRqKHUwUuz6X+QCXEtWiWAPsQOqWvmyl
+ 1md1i5eJLGFtOAMlBERMEq/4J4NhAMnuip3FqaIaOAq9wF3pvX3pPosrEbzEb/EFJUI4IIei1oz
+ uAh9y+Rgs3Eq8IOlMcg7qzBM=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 64090459111fe941;
-	Thu, 17 Dec 2026 01:58:41 +0000
-X-Mizu-Trace-ID: 64090459111fe941
+Received: by smtp.migadu.com with ESMTPS id be766e05c7a18768;
+	Thu, 17 Dec 2026 01:59:05 +0000
+X-Mizu-Trace-ID: be766e05c7a18768
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
@@ -65,10 +66,12 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Hui Su <sh_def@163.com>,
 	Amery Hung <ameryhung@gmail.com>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v2 0/4] bpftool: Make per-cgroup struct_ops visible
-Date: Thu, 17 Dec 2026 09:57:00 +0800
-Message-ID: <20261217015817.189369-1-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf-next v2 1/4] bpftool: Show the cgroups a struct_ops is attached to
+Date: Thu, 17 Dec 2026 09:57:01 +0800
+Message-ID: <20261217015817.189369-2-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217015817.189369-1-jiayuan.chen@linux.dev>
+References: <20261217015817.189369-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,44 +83,194 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since we support per-cgroup struct_ops (e.g. bpf_tcp_ops), we still have
-no way to see where they are attached from bpftool. This series makes
-three commands show it:
+"bpftool struct_ops show" lists the struct_ops maps but does not tell
+where they are attached, so a map attached to a cgroup (e.g. bpf_tcp_ops)
+looks the same as a global one, and there is no way to see which cgroup
+it is on.
 
-  bpftool struct_ops show
-  bpftool cgroup show
-  bpftool cgroup tree
+There is no way to get the cgroups from a map: the map info does not have
+them, only the link info has both the map id and the cgroup id. So do
+what "bpftool btf show" does for its prog and map ids: walk all the links
+once to build a table first, then print the cgroup ids under each map.
 
-bpf_tcp_ops is only the first user, more per-cgroup struct_ops are
-expected (e.g. from mm). Nothing here is specific to bpf_tcp_ops,
-so a new type shows up without touching bpftool again.
+Printing cgroup_id in "bpftool link show" would be simpler, but people
+look at struct_ops, not links, to see what is running, so show it here.
 
-Patch 1 makes "struct_ops show" print the cgroups a struct_ops is
-attached to.
-Patch 2 lets BPF_PROG_QUERY return all struct_ops attached to a cgroup
-when no type_id is given.
-Patch 3 adds a selftest for patch 2.
-Patch 4 makes "cgroup show" and "cgroup tree" list the attached
-struct_ops.
+Only the id is printed. Turning it into a path takes a lot more code,
+and the id is the inode number of the cgroup directory, so find(1) can
+do it.
 
-v1 -> v2:
-  - address the issues Sashiko reported
-v1: https://lore.kernel.org/bpf/20261215101923.12874-1-jiayuan.chen@linux.dev/
+  # bpftool struct_ops show
+  6: cubic           tcp_congestion_ops
+  26: tcp_ops1        bpf_tcp_ops
+  	cgroup_id 2698
+  27: tcp_ops2        bpf_tcp_ops
+  	cgroup_id 2698
 
-Jiayuan Chen (4):
-  bpftool: Show the cgroups a struct_ops is attached to
-  bpf: Allow querying all struct_ops attached to a cgroup
-  selftests/bpf: Test cgroup struct_ops query without type_id
-  bpftool: Show struct_ops attached to a cgroup
+  # bpftool -j struct_ops show id 26
+  [{"id":26,"name":"tcp_ops1","kernel_struct_ops":"bpf_tcp_ops","cgroup_ids":[2698]}]
 
- kernel/bpf/cgroup.c                           | 20 +++-
- .../bpftool/Documentation/bpftool-cgroup.rst  |  4 +
+  # find /sys/fs/cgroup -inum 2698
+  /sys/fs/cgroup/demo
+
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
  .../Documentation/bpftool-struct_ops.rst      |  3 +-
- tools/bpf/bpftool/cgroup.c                    | 93 +++++++++++++++++++
- tools/bpf/bpftool/struct_ops.c                | 92 ++++++++++++++++++
- .../selftests/bpf/prog_tests/bpf_tcp_ops.c    | 10 ++
- 6 files changed, 217 insertions(+), 5 deletions(-)
+ tools/bpf/bpftool/struct_ops.c                | 92 +++++++++++++++++++
+ 2 files changed, 94 insertions(+), 1 deletion(-)
 
+diff --git a/tools/bpf/bpftool/Documentation/bpftool-struct_ops.rst b/tools/bpf/bpftool/Documentation/bpftool-struct_ops.rst
+index e871b9539ac75..bc7c19da863ac 100644
+--- a/tools/bpf/bpftool/Documentation/bpftool-struct_ops.rst
++++ b/tools/bpf/bpftool/Documentation/bpftool-struct_ops.rst
+@@ -43,7 +43,8 @@ bpftool struct_ops { show | list } [*STRUCT_OPS_MAP*]
+     system.
+ 
+     Output will start with struct_ops map ID, followed by its map name and its
+-    struct_ops's kernel type.
++    struct_ops's kernel type. If the struct_ops is attached to cgroups, their
++    IDs are listed as well.
+ 
+ bpftool struct_ops dump [*STRUCT_OPS_MAP*]
+     Dump details information about the struct_ops in the system. If
+diff --git a/tools/bpf/bpftool/struct_ops.c b/tools/bpf/bpftool/struct_ops.c
+index 835e5e561f7fc..05b6d1f85d343 100644
+--- a/tools/bpf/bpftool/struct_ops.c
++++ b/tools/bpf/bpftool/struct_ops.c
+@@ -3,6 +3,8 @@
+ 
+ #include <errno.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ #include <unistd.h>
+ 
+ #include <linux/err.h>
+@@ -16,6 +18,14 @@
+ 
+ #define STRUCT_OPS_VALUE_PREFIX "bpf_struct_ops_"
+ 
++struct cgroup_attach {
++	__u64 cgroup_id;
++	__u32 map_id;
++};
++
++static struct cgroup_attach *cgroup_attachs;
++static unsigned int nr_cgroup_attachs;
++
+ static const struct btf_type *map_info_type;
+ static __u32 map_info_alloc_len;
+ static struct btf *btf_vmlinux;
+@@ -316,6 +326,81 @@ static struct res do_work_on_struct_ops(const char *search_type,
+ 	return do_search(search_term, func, data, wtr);
+ }
+ 
++static void free_cgroup_attach_table(void)
++{
++	free(cgroup_attachs);
++	cgroup_attachs = NULL;
++	nr_cgroup_attachs = 0;
++}
++
++/*
++ * A struct_ops map does not know the cgroups it is attached to, its links
++ * do. Collect them from all struct_ops links.
++ */
++static int build_cgroup_attach_table(void)
++{
++	struct cgroup_attach *tmp;
++	struct bpf_link_info info;
++	__u32 len, id = 0;
++	int fd, err;
++
++	while (!bpf_link_get_next_id(id, &id)) {
++		fd = bpf_link_get_fd_by_id(id);
++		if (fd < 0)
++			continue;
++
++		memset(&info, 0, sizeof(info));
++		len = sizeof(info);
++		err = bpf_link_get_info_by_fd(fd, &info, &len);
++		close(fd);
++		if (err || info.type != BPF_LINK_TYPE_STRUCT_OPS ||
++		    !info.struct_ops.cgroup_id)
++			continue;
++
++		tmp = realloc(cgroup_attachs,
++			      (nr_cgroup_attachs + 1) * sizeof(*tmp));
++		if (!tmp) {
++			p_err("mem alloc failed");
++			free_cgroup_attach_table();
++			return -1;
++		}
++
++		cgroup_attachs = tmp;
++		cgroup_attachs[nr_cgroup_attachs].cgroup_id = info.struct_ops.cgroup_id;
++		cgroup_attachs[nr_cgroup_attachs].map_id = info.struct_ops.map_id;
++		nr_cgroup_attachs++;
++	}
++
++	return 0;
++}
++
++static void show_cgroups(__u32 map_id, struct json_writer *wtr)
++{
++	bool first = true;
++	unsigned int i;
++
++	for (i = 0; i < nr_cgroup_attachs; i++) {
++		if (cgroup_attachs[i].map_id != map_id)
++			continue;
++
++		if (!wtr) {
++			printf("\tcgroup_id %llu\n",
++			       (unsigned long long)cgroup_attachs[i].cgroup_id);
++			continue;
++		}
++
++		if (first) {
++			jsonw_name(wtr, "cgroup_ids");
++			jsonw_start_array(wtr);
++			first = false;
++		}
++		jsonw_lluint(wtr, cgroup_attachs[i].cgroup_id);
++	}
++
++	if (!first)
++		jsonw_end_array(wtr);
++}
++
+ static int __do_show(int fd, const struct bpf_map_info *info, void *data,
+ 		     struct json_writer *wtr)
+ {
+@@ -325,10 +410,12 @@ static int __do_show(int fd, const struct bpf_map_info *info, void *data,
+ 		jsonw_string_field(wtr, "name", info->name);
+ 		jsonw_string_field(wtr, "kernel_struct_ops",
+ 				   get_kern_struct_ops_name(info));
++		show_cgroups(info->id, wtr);
+ 		jsonw_end_object(wtr);
+ 	} else {
+ 		printf("%u: %-15s %-32s\n", info->id, info->name,
+ 		       get_kern_struct_ops_name(info));
++		show_cgroups(info->id, NULL);
+ 	}
+ 
+ 	return 0;
+@@ -347,9 +434,14 @@ static int do_show(int argc, char **argv)
+ 		search_term = GET_ARG();
+ 	}
+ 
++	if (build_cgroup_attach_table())
++		return -1;
++
+ 	res = do_work_on_struct_ops(search_type, search_term, __do_show,
+ 				    NULL, json_wtr);
+ 
++	free_cgroup_attach_table();
++
+ 	return cmd_retval(&res, !!search_term);
+ }
+ 
 -- 
 2.43.0
 
