@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541133;
-	b=FhyGFUxf9mIFw0Rlx7dFtyGyIbgt5ukdtcvlGMvw3F/5lV477YG8kZcGLLyZfO+KBAiF
-	 B9HpryCeFlPqqoFOzZg4BDT/BEEBSAs1MxeY2N4v4nBT+Hl02wPPw7WgAX+E/nABi8d6V
-	 YJGrwsNdoe4oL1CaAzxByfxVMfflgNB2Pg+J8D0TMqf80opki6sEEaCOjhVbicjfcEQIB
-	 83lMldxvqRdU4MTa8HXt1iMcA6IfhVtyoijb715ZXT6uUDQjTmERkUAwpujUAmIxtxkK1
-	 Mk1HBan9we98oMEdTkksY+zb/ggVRduEusGQ5NSM+08TpKISUlEsfowDjvds7oljfGw==
+	t=1797542207;
+	b=pbkJCiHQDw6DDKAc4SRIlqCTb/l4yX3r/oX1+j64CUuuXVYj8hm6M0LrRz3XVu+sZNH1
+	 3keYP4Co0fyzICKpZ8Nlve3JUG3Rp+N6HTtgVVHVk/A9rMK+uTjx65XBYPE4VcyaNRj9h
+	 ORvjQT+aRligVXE7dZaXjQpmp9pyLYhSGOqMgTsHcqPHcL834KAwINzjzZ48rSlKZW89l
+	 dYEPL4KCLJXOPR/pOKQUTVn4sWxekTij6QIctmvQ6o7TGStxvdGSFbAVXEVsAXVYeh1MC
+	 qPEBBYVj+Fe3iUbwEMPMsr4QlBgViOS5Qnn3aNo6UB+bIxolniba8TFeWlFj7W3VzKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tkayRUlYv2DZvEfGqpcP91KOuU4EcVGs+8oG/YG9KcU=;
-	b=VBgWfbpW1vuQz8hmGMPoxdDkyLOLc+zPwwt7A6irpt/hFXCD1C9vkALVU/mmVYGsaoN7
-	 Yt/JEWPmZer3sghGhybddxvR2sIfpO1EnrAhnnTa61WsVM6V2PBTLnIMn08l5moqLvf4F
-	 U6GtKgXWxMM0Y5THfMA6NYTut/2NYyQdbx4Fk3xeoYaF/s6JW4msT0v0MwR8ORwvJaepu
-	 CjXDC4pI3yTNdnKCm/fPBzFXXW94bs0Bw+rKN4IoZ15wWBgiwQEaTtComAlrF5QDaMJxh
-	 pOy1AZx1/dtat1AdcCTLrLFrv2lQgLfXGZXQyuN1cnLWCeaFGqaEsrPNoRYpLiXmRBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542207;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
+	b=DPH5RZaiRecZr8Q3jtJvWBchDpBUp5qMA+JEr+zbLevCUqVYnBD+HNqvO6mipEtRmEsr
+	 shqs5Xk7FX5VvnoMPyM2+w1dRZYdsOKHje/RxuSwpccn89na3uYvfybF45wC565ZXPuRv
+	 BAHSkVMK/n7qwmb19KeIgEHsz3jYkJqikVerYxHuJCbx8bTRXIeWtpySgtoDBcgwqLLsj
+	 Se4OL0Yd01rR2ZFq5/3wZLFmA7O3KXnQ43ANhCK1VMWV34vdbxMFPesEX5czwIAA4TCpI
+	 5lv4w4/MPa/BCio63CcKAr+G2vrlOkgdkcM4UJm3tp2mGmBT7TiqFNTC4zMN0cpmavw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRrrt8pv;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LSI/cZlr";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD90D606A329
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 20:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD90D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314CC606A68C;
+	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRrrt8pv
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7c62a4bcdso2962037b3.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 12:58:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541132; x=1798145932; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tkayRUlYv2DZvEfGqpcP91KOuU4EcVGs+8oG/YG9KcU=;
-        b=GRrrt8pvbPG/QHMgBDRUlayAkH5xf32iQ8KJuFdmHQjyYOOMNRGXKsYzzRGkQx/4LD
-         ht9qapsRn/BffUbfeUaRG3TKHlXYdmTJydg9etEtPtegQn1XiL/zf9EpbHFwNJOF94kH
-         21v3VB+Zmxc3HrDk9RXQ4As7oj6aAHA4FQSk07mULFJtxU1PDWvUmaC3i86uIaqws2Jy
-         wwnPXwqUrYLLXVvm/GFimsDVsOoSio8mmEzLeVRMg4FOrBCXPWcfUxz+3cs7VlbWTz/j
-         U3iDqXdYKufig05RVqvUw7FWWVlGiTeBzyp47kljKuKPwh/GBs7SQR6kfphRVGKL1bW3
-         0sOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541132; x=1798145932;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tkayRUlYv2DZvEfGqpcP91KOuU4EcVGs+8oG/YG9KcU=;
-        b=nSgx1DIXhtk+WnGJWOjlZiHlQ5yw7Wx1PFaI4CMigzr5PjqzBPXVNs56pFA/fHW+8S
-         JrKR5RrfW5Lj6dMUUEVI+JFaLwRs6w32fKrbrJyqvqb8rFu8TJ5OU9T5ydp2PpBB0nxX
-         dmUU5g+NJapd0LKzq9Nirs5Gjt6um429rapzHBf7W9d7E0V5qbZePWLIf65oMsjBffRB
-         7mmppz2IdkW/KQgTNbJPw07V0GQH2CuN5KO0B18XEn805gCVjNmBIIYYXBB06zq+C2Qt
-         fwsvK9z8Mt9wMhVsDn8NrGarernkiLT1kk8SxIWuNEx4Vp/afeXANTxiUfzLQ3WuCcb3
-         YqNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGd95veMW2PCjSsAbS4NkJ487gbxporIyao0IgruzF93psBMcokU5eYJljzK80MJ8gGnoug4M0bIk+XKqPOCXY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF61bw+zUsUEIrzFF6rXyplrxNE0QWTat5N2r59P1BQJWTxooZe
-	w3+FxteAFvbkdd1vXpF9VbcwlTYp4SgQO7c9QhDSjZ9TbcXoi8NV4ng=
-X-Gm-Gg: AZFdTZcmIirO4Ya4fAHwOPF+V0ztpyQDYYnGYgLfRXYdh0C6jbNStFlDDvz+Ax3Ogdq
-	d2hBRFZGba8gGMCpzIbAinq/PcS6l6mAX69BynXsdxugvYBdebqIL52doI56VMwiog/x++5BtHN
-	SHf/jzKCyPQWzyAsxe+3wZod2wAqvrZxVWTXJaw6dmyXhV3iPZWmt8Wteh8nD7VNvV9ytzFaNHR
-	cHv/ojv76Rv4LJi/tCI7YJNI9yZM7rPi/6O0RevVtTV287FqC5Hq2buftm0ZmucXFepcmZCVA+1
-	QEF5LxhyYVijukz+Wwy39HowMxHINWbD6i3osU+GzcFsDtlEsqmOByNNIu5rLs+bbzAkwfkB5TM
-	RlNKbcD6RQYwBTX1+SfAEPsA0QU/BmNcXbuV+XUWCbpiEcFA8j3xf0oiYNcdMAIpsPsWbPq9D2M
-	IsOU5r6YMq7IvXXfMw8mRvB+t5+kx3KqNMqcwOvO5et1hS9oZnYMOuxSt3HG33M/qBAQeP2ZJKM
-	nbQZG1JApzcZnD3Q8Neh/IVikkE0X8RMkPqq0wkCNTABnKXTOn8FvTGawHn+nC2cd5bNnnt38Dj
-	ciOGGsQdi8Lb3nXDvAxb/4E3mVLSD2L8AIlKWmRSM/36w4nRPbvMaXnNj4v5AmOqPnQDL7JccqE
-	7Yc5PAuBazcd3pD8f1Q==
-X-Received: by 2002:a05:690e:4007:b0:680:c218:7d7a with SMTP id 956f58d0204a3-680c2187faamr1085886d50.8.1797541131915;
-        Thu, 17 Dec 2026 12:58:51 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:24ea:629f:b005:f95b])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680a76a7dcesm2435802d50.23.2026.12.17.12.58.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:58:51 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: sj@kernel.org,
-	akpm@linux-foundation.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH 4/4] mm/damon: add KUnit tests for report rejection and queue behavior
-Date: Thu, 17 Dec 2026 12:58:45 -0800
-Message-ID: <20261217205845.42772-5-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217205845.42772-1-ravis.opensrc@gmail.com>
-References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSI/cZlr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7FB1F000E7;
+	Thu, 17 Dec 2026 21:16:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797542206;
+	bh=YyK2PMo21ld1L74dHzOolCzUDHjsfM2AGImw89lt+Mo=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=LSI/cZlr3+osyWLIa7HIO7On8ZG97jLmmRaDHgvD7FOfshEKzIaNT8T166Fd2HQgb
+	 NvVjt1sAsZ2NqH9tNTuNDVUbq/ObfsWKkSbSGNUvp5NyqbzkEs8az6/u2BP7KA+Gbw
+	 wglBdHFWap3DE8qSn1m/WST+rIm1kyndF5w8BK41KnhxcHKtQly1SpwFYCHuUUysJ1
+	 a47JMOSTA9/Qza4u902lIgKiFUthxJPpkm42lPEy5NtX1PC6gS/Js6RsIzZy6tVvtm
+	 q4JlTXwjFp2ioPIKxagb1FdKUps+5CG6Iorn6Vq+ihi3LO9sxjjkrp+wrkLILhi18A
+	 Zxb+8V3JXakrg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 9A1ADF40069;
+	Thu, 17 Dec 2026 16:16:45 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:16:45 -0500
+X-ME-Sender: <xms:PVEka-IxD3-JGwh2o6KYG8N4APB_wtkfwhNbRuBHeEBUFNSgWgeCgg>
+    <xme:PVEkaw8dMJQR679jhw1K-ZjrudjNLMtNgI1vZGwqJqCW6RWJdxu3EtnE8zt_CVnEI
+    -4NZ38dlvfhC7Z-JSx4w35SmVvb9Iu-Yw29vAoPBHOxGw4YQfBFAA1q>
+X-ME-Proxy-Cause: dmFkZTF+nVnyUooPHUlr3UcTOQjtIoN6MtE0rNnicffVz8dmVYN1JeBRY0z8MUvf5ZHLzB
+    v95i5z1kWi2LduEgnNfRs6MMzBO1D7t5aeqOrWdxNrpjedX3B/zW0xqWB9itJe8bSyx6zF
+    FyeFH5m/WJHsywr319O9zeXUnVTOJI+8cvJ4aHIW9GzhsnBlzGv5QeoNV6k8x4dsbKP1fR
+    lhEcCNJP5A506fkgTTOdPQs5XIDnAmscmYUkHI2f5m0Lr+MzfTQHj+5PuD4ly00PAO964T
+    /HyOOThmmaCdNZZ6XoXfbrqrZxP0bOp8DQcwblysJ+KVnAmqChwFRYNAdzSvIsG4o01FEJ
+    kf4GU8yP3xmOpcZqJl/ByTjT00+3H6Q+Bn7ANIMQ5KIj/hrZ+Xkpd5z7XIwsSwZyaYiLjR
+    NnSCeChdS8jEcaA9x1oiTSLeJP5Ko+gVkxKvHW2NzLMDss4ENzPG/NqesPLN4d3l6ISse1
+    IC+s6YQw9FTW6ISC2+OwSDz5BkJww8aKOZ7Tr4QWPMtHi1UrBLOFiU3ujHfSz7L+g+tSoG
+    JZedhoqnaenfXcVrot/+4+QXCcgWoekDv6XXvpRY30QXdvszHllzqpKJxfpwKoI69hcoLb
+    m94n9eRluh++hhzYB/7RwjVBG2KKwUe32//K3Q7FWlz20g2+vCt+RH8s2mjQ
+X-ME-Proxy: <xmx:PVEkawqsCHTfPYIb9evMPNXipuXtpgBOJt_kjRB6uFCJX5JEDh9LnA>
+    <xmx:PVEkazMjRu_e5qEOgBYcN-YDR6KG7uipbfJ0pkeJPBK6gMxNTYhJcg>
+    <xmx:PVEka5oHJwXlTjUUS95I5UXhPamsDTwyqp1Gr1jnSppdvsy4AGR3Eg>
+    <xmx:PVEka-uZ3wCzoQd6gddzi-KUsz0MITPgoMfn_MSl5Y5dAWu18s7oFA>
+    <xmx:PVEkaw2DP04mkelRPa7UslXnC11ah6yVLvaBPzbC9n1s7cIcVJWcsVK5>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 75387780070; Thu, 17 Dec 2026 16:16:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,112 +77,77 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A7qP0WizZUco
+Date: Thu, 17 Dec 2026 16:16:25 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Message-Id: <06b9edae-f89c-48e1-9602-66963463813e@app.fastmail.com>
+In-Reply-To: <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
+References: <20261217-delegts-wt-v3-0-8381903a3380@kernel.org>
+ <20261217-delegts-wt-v3-1-8381903a3380@kernel.org>
+Subject: Re: [PATCH v3 1/8] nfsd: don't wait for a frozen filesystem when unlocking it
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-The report queue currently has no KUnit coverage for range validation,
-timestamp cutoffs, ring wraparound, or busy-submission accounting.
 
-Add damon_test_report_reject_ranges() to verify public API rejection of
-empty and inverted ranges without altering timestamps, and
-damon_test_report_queue() using a private four-entry queue to verify
-zero-based ranges, timestamp cutoffs, ring-wrap replacement, and -EBUSY
-drop accounting under a deterministically held lock.
+On Thu, Dec 17, 2026, at 1:48 PM, Jeff Layton wrote:
+> Revoking an open stateid can drop nfsd's last reference to an unlinked
+> file. nfsd closes files with __fput_sync(), so the final iput runs in
+> the revoking task, and ext4_evict_inode() waits in sb_start_intwrite()
+> for the filesystem to thaw. Writing a path to
+> /proc/fs/nfsd/unlock_filesystem while that path's filesystem is frozen
+> then blocks until it thaws, holding nfsd_mutex and the stateid's
+> st_mutex:
+>
+>   ext4_evict_inode
+>   evict
+>   __fput
+>   nfsd_file_free
+>   release_all_access
+>   revoke_ol_stid
+>   revoke_one_stid
+>   nfsd4_revoke_states
+>   write_unlock_fs
+>
+> NFSD_CMD_UNLOCK_FILESYSTEM blocks the same way. NFSD_CMD_UNLOCK_EXPORT
+> also closes cached files directly, in nfsd_file_close_export(). Before
+> revoking anything, unlock_filesystem cancels async COPYs on the
+> filesystem and waits for their threads, which may themselves be waiting
+> in sb_start_write() for the thaw.
+>
+> Return -EBUSY instead when the filesystem is frozen:
+>
+> - unlock_filesystem refuses up front if it can't get freeze
+>   protection, before touching locks, COPYs or state.
+> - nfsd4_revoke_states() and nfsd4_revoke_export_states() get freeze
+>   protection before they look up each stateid, and hold it until they
+>   have revoked it and put their reference, either of which can drop the
+>   last reference to an unlinked file. That covers a freeze that starts
+>   after the up-front check. If they can't get it, they stop and return
+>   -EBUSY without a reference to put; stateids already revoked stay
+>   revoked. While SB_FREEZE_WRITE is held, a freeze can't go on to
+>   SB_FREEZE_FS, so neither the final iput nor a task holding st_mutex,
+>   which takes at most SB_FREEZE_FS under it (an OPEN's truncate, the
+>   final fput of a CLOSE), can wait for the thaw.
+> - nfsd_file_close_export() holds freeze protection while it closes the
+>   export's cached files, and returns -EBUSY if it can't get it.
+> - nfsd4_cancel_copy_by_sb() cancels nothing, and returns -EBUSY, if an
+>   async COPY on the filesystem has its other file on a frozen one: a
+>   COPY between two filesystems can be waiting for the other's thaw.
 
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
- mm/damon/tests/core-kunit.h | 72 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+If a freeze starts before kthread_stop() returns, the copy thread can
+still block in file_start_write().
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index e7cef4792923..ed5efa05233c 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2537,6 +2537,76 @@ static void damon_test_call(struct kunit *test)
- 	damon_destroy_ctx(ctx);
- }
- 
-+static void damon_test_report_reject_ranges(struct kunit *test)
-+{
-+	struct damon_report report = {
-+		.type = DAMON_REPORT_TYPE_USER_REPORT,
-+		.addr_range = { .start = 2, .end = 2 },
-+		.jiffies = 123,
-+	};
-+
-+	KUNIT_EXPECT_EQ(test, damon_submit_report(&report), -EINVAL);
-+	report.addr_range.end = 1;
-+	KUNIT_EXPECT_EQ(test, damon_submit_report(&report), -EINVAL);
-+	KUNIT_EXPECT_EQ(test, report.jiffies, 123UL);
-+}
-+
-+static void damon_test_report_queue(struct kunit *test)
-+{
-+	struct damon_report reports[4] = {};
-+	struct damon_report_queue queue = {
-+		.lock = ATOMIC_INIT(0),
-+		.drops = ATOMIC_LONG_INIT(0),
-+		.size = ARRAY_SIZE(reports),
-+		.reports = reports,
-+	};
-+	struct damon_report report = {
-+		.type = DAMON_REPORT_TYPE_USER_REPORT,
-+		.addr_range = { .start = 0, .end = 1 },
-+	};
-+	struct damon_addr_range first = report.addr_range;
-+	unsigned long first_jiffies, last_jiffies;
-+	unsigned int i;
-+
-+	KUNIT_ASSERT_EQ(test, damon_report_queue_submit(&queue, &report), 0);
-+	first_jiffies = report.jiffies;
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_report_queue_exist(&queue, report.type,
-+						   &first, first_jiffies));
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_report_queue_exist(&queue, report.type,
-+						    &first,
-+						    first_jiffies + 1));
-+	for (i = 0; i < queue.size; i++) {
-+		report.addr_range.start = 10 + i;
-+		report.addr_range.end = 11 + i;
-+		KUNIT_ASSERT_EQ(test,
-+				damon_report_queue_submit(&queue, &report), 0);
-+	}
-+	last_jiffies = report.jiffies;
-+	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
-+	KUNIT_EXPECT_FALSE(test,
-+			   damon_report_queue_exist(&queue, report.type,
-+						    &first, first_jiffies));
-+	KUNIT_EXPECT_TRUE(test,
-+			  damon_report_queue_exist(&queue, report.type,
-+						   &report.addr_range,
-+						   last_jiffies));
-+	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 0L);
-+
-+	/* A private queue models a held lock without disturbing producers. */
-+	atomic_set(&queue.lock, 1);
-+	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
-+			-EBUSY);
-+	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
-+	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
-+	report.addr_range.end = report.addr_range.start;
-+	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
-+			-EINVAL);
-+	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
-+	atomic_set(&queue.lock, 0);
-+}
-+
- static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damon_test_target),
- 	KUNIT_CASE(damon_test_regions),
-@@ -2583,6 +2653,8 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damon_test_last_region_quota_reset),
- 	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
- 	KUNIT_CASE(damon_test_call),
-+	KUNIT_CASE(damon_test_report_reject_ranges),
-+	KUNIT_CASE(damon_test_report_queue),
- 	{},
- };
- 
+Also, nlm_fclose() defers the final fput() to syscall exit, so a freeze
+starting after the check can stall the caller. nfsd_mutex isn't held by
+then... Is there a plan for dealing with lockd?
+
+It might be easier if you split this patch into smaller pieces.
+
+
 -- 
-2.56.1
-
+Chuck Lever
