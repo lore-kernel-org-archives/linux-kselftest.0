@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526460;
-	b=FB+i5xiEy3zyImBQ9AuUPQbOQ1KlSGbxy6QsAbQI08m/d3OqVlseIxs2R8wcnoLGvz/f
-	 H6DIkMIBqOOteTwdWu41YkLlJooOygAXWSqE05hnA+1dwBGLViyXOTgC9w9PXJeZAMz4A
-	 2cYSWoWCU/SHV7XA62jlJs2j6Af/CTxPVsHbO2ufSWzfDY7UeR8xMbzajjsBzgNF2tWxA
-	 v8NaVMiOdn5IjtX0U7x/cZnBW1ZW2HY66WLzLl3mYAfv38aQG5KONaA5yx7eBWBNsr8xN
-	 QqP2MBt6Ok9p83w4ha6dymzD+6NsS6fNCs4K+1sqNSchI0K+9SEWwcTKfCbnQU4iX6Q==
+	t=1797527486;
+	b=2icy2AZ7bWfRrZHdY6RRf1vK4AWtJr/WVRrQWY7jcX4069YynFigS+0BML/jACmCSJf8
+	 PtQrFSEeGZIpNkkyflZrXUmHKR3zanzEmaCHASJNPolBJ4ZfB9vyU5oipHoX287FleptE
+	 Py2ySzRHrlX4aM50eSKuyoBq4i8Nom8+AwnDC/5ysTaEV3/gTuvt9TOgALGZDFBIeamRe
+	 JSGfcpembMcX+7H2Xu5QfRX7We3WrvMnCZ1ucL7AUD8BpTJnG1Cbl39FMRtK0QSIUS81J
+	 VmUjs3mWbWquu/tWANWJ5giPlv9y4SjoOBMYoBUUOeQvbL+g0Cyl2x4dWKnl94Yk+4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526460;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=epml04JLgcENDLSR4zmOsGpy8ihbTHade6M9e6UHh4g=;
-	b=eM1UdhrPvdcWaeKbloXp1a3lbwBkoJZj1BjwOcIYdg3GFPxz4w04Tp0HSo7l1y7Amnms
-	 iB1218ICW409f4BHI5a5Uc/J/EIUwabZNUhoJVTX2377g4gnnENCCWiucu9UqSylJNATW
-	 6uKVsmW2cwcmgzlHndVPIaTV4qZFAWextoxSuY/Nzpngd7e7X+qzxgd+GJZIQO1Thl/A9
-	 F7o+JYzGvEssljANoBgkNE9qgxIxamZwMVf1kKewITuEWPCeLB00wl1paF5NLwIZ9xvnY
-	 CqUY6WsGVrIIXEN3sGp1jGMoRG+QLFzliuvM3cNeLtAX/81TfGFC5eRZ2fXREfYdtZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=fJ205B2WNU4uMGrbZBxBtRN3YEyqJAmz9EFEtX5c8Ik=;
+	b=I3jp1OjGqwOJcPqscYqyMEardidjn3pt/Kch/ivlaW72XGJguYO5pMO5VqgyjQMMmTr0
+	 ejwlzfcQU50wxmVQPOV5QgNp9xCmCO3QEajtJDHKwIKlUrNJClyAARwR70q68WtTO9Cgo
+	 4vxuOxa4iuPeaj3Ycmbv2D8JyZd8OVPx/lDfTXUPVQCLuCJxVw/WlSEsIHcTteZyExEey
+	 4rgJSkWRCpqSxs7nn9YtijX84pPwgkwDRaxie4S2WCGtNPDQxiZsUoLPiMO+1lbxuLd1V
+	 5ooKGbEZw1MFqhKDj3sZ9kjcGV2JDQkFmRv8qTLVSOjd3Hkh+OGqFiN25+jvwTZONaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73F06606A6AB;
-	Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F06606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 91C97C935A; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 08/15] net: resolve uncommon partial checksums at ingress
-Date: Fri, 18 Dec 2026 01:54:08 +0900
-Message-ID: <20261217165415.20980-9-zakinko@snowrabbit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
-References: <20261217165415.20980-1-zakinko@snowrabbit.org>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SASv4q15;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE1F606A323
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE1F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SASv4q15
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so10523905e9.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527484; x=1798132284; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fJ205B2WNU4uMGrbZBxBtRN3YEyqJAmz9EFEtX5c8Ik=;
+        b=SASv4q1569ElZcPAhEPz9Jx2xr2kPP0zZcbycJkS/V7gRuTiityF6rpKj7zfqS9F72
+         KX02qeYF89Xr9kmO5f0ktMzEjRshR2bf2RFhO2JqkZpqe3C2gY6ATal5BUxSMBZHykFI
+         Kj3ONqs30Onz4l3mzmDOCuM/oqEFjy3gClXCEaNnG8VpjU3iOr3gqK5BxDS9YoRZEYHp
+         i/pZA7U2RxJbBIxoDKvE4BWDW9aCku7EoG/QHvlLyBB+fhfdOqX86ArKSNvRxP+OhVky
+         XkNoqVU9d0pcWLXPgjoCPhoZDVg1aaPjZxjHrB9z28uiQp3T6zTNmxWqVn3YKsdcGe7l
+         JBZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527484; x=1798132284;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fJ205B2WNU4uMGrbZBxBtRN3YEyqJAmz9EFEtX5c8Ik=;
+        b=KaUbaweLnZgc2KajrxLGQfvaQQfNCAfaXEa7zxN5MyHT0u74o3VHu9Rys1qQQuq71+
+         tDag5pyDlkzSkbDJPwGS4FyJa1BEQXmbSDCpTDma1MrjIBV+YHkmGd2lIqhjFMlsYwL9
+         zfqByJ5qt6GIYWTCRzkZlAUyz7JTWIWaMuYiYu8Lyu/4GXCVVNuUhSkipN9jxI2TNMfE
+         IGU3wzW/bJNjWSODZtaoEKHP+dFmwaBBERIwn+BGza6XKczIBcZW6lA7+8/uWRTkLi5t
+         tkyu+Zdps5iYo6hpU7k0Mvg+809rX9s7/NxLguCNTVrHIW9r0Vo7newGHbB4CX548P8Y
+         sC5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFTMV8Y2HTh7TvT775TWSFk/gb/L5ENbfQhqu3N3n/eBPTvNrmNeFfRH8EBi/VEDABOpHqOjXW0wsncNSygdHU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+RKCHhlc8gC/DQUMoxldkkPOjpCJBXv+sbNEWWrtZYjeccBeF
+	UNfLBjaMSeUzYk3ocz209qT69RB23daQEiVIGb5fZNKgnmdhPhLUTMqa
+X-Gm-Gg: AZFdTZfCapnSzz/i/5Vj3hTYJhnZjRTKxTs58NJh/SBxxQFh1fmJNbZNEY4uLbzFp1V
+	wV1ryd2i5FecCOgG2ulYIzuDJKVoAbDJ5EStcu0LFfdAEtumCwghhtE0pS07WG5CwWzFGu8u7s1
+	VegkkXO0SX5ZCoPqB3QHvTE1UbxaixgKht1XBf9Y6LO60KPc71bK2G0W2znFBq0vY31wvNksSlY
+	clbFLCcME5mVSEpRFw+lBVhk96NyKjkxFMZkErOIS1m2tMhU5C6gLlFK75mIM3XxODZ6OIuPFVE
+	bIqYcxyyD2Czx/jEm6oXrx3K8hf8NA7+Qj/YnvDPDi9eKy9orombttgVtkOc66cZzbxrncowpFP
+	wipY9HR19mRSxpdIcUllA7N0ZLC96mX70bVFR14Ful8O7baIEzgaJKyKGZv5dTAX2mpBZdHQ19L
+	NjeXgUxdxSZxwoC21Wk+Rp6qcnWTm7+aayiaWlj+9QIZQH4eZy9eDaMuajdN5ho5a9+VUc0hk/e
+	5R7wUiYochD25k+WAy7FJ8TPgQ4L1aNjP/LgOJUDlxncHX3TvLyT2cvN+ZuY2Ffu5aIcD1jWRzq
+	FXnv5hrVR6XKiXIIUtF++qCLtO4a4B2RDPjPx6bCp0CxqstDU4Ib44espEV3YSa2KtlpTBEljBb
+	i01ZM+339+OimfKkG8iXK
+X-Received: by 2002:a05:600c:4e12:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bd9e0ced1bmr47107555e9.23.1797527483708;
+        Thu, 17 Dec 2026 09:11:23 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm14807814f8f.7.2026.12.17.09.11.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:11:23 -0800 (PST)
+From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
+Subject: [PATCH v3 00/27] landlock: Selftest fixes and cleanups
+Date: Thu, 17 Dec 2026 18:10:50 +0100
+Message-Id: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,496 +92,143 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WPwW7CMBBEfwX5zEbrtUuAU/+j4mDcdeJCYmSbC
+ ITy77XTA1w49DjanTczD5E4ek5iv3qIyJNPPoxFqPVK2N6MHYP/LloQ0kZK1JD47DKnnCCyMza
+ HCLrV8sioibUTxXgpF39boF+HP52uxx+2uZLqh4thgNxHNk844lZq2qBu1E5iCwTdGIw9KUT87
+ Abjz40NQ3X3PpXY+9J5kjXlX4RaaaKn7c2qiQDBfpAj5VrLSr0i5nn+BeE3H/Y7AQAA
+X-Change-ID: 20261104-selftests-refactor-4741be042e4f
+To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
+X-Mailer: b4 0.15.2
 
-From: "Michael S. Tsirkin" <mst@redhat.com>
+A collection of Landlock Selftest fixes
+=======================================
 
-As reported first by Paulos Yibelo <habte.yibelo@gmail.com> (after which
-others, credited below, found more ways the bug can affect users) a
-virtio net header can place CHECKSUM_PARTIAL at any in-packet offset.
-If that state is retained, later checksum completion can modify the
-packet after protocol processing has made decisions from it.
+This patch set is bundled together to be slightly less spammy,
+but the patches are mostly independent.  The commits are ordered
+such that the simpler and more orthogonal patches come earlier.
 
-Let's fix that: let's validate csum_start and csum_offset and only keep
-CHECKSUM_PARTIAL when csum_start and csum_offset match a parsed TCP or
-UDP header, while handling VLAN headers, IPv4 options and IPv6 extension
-headers.  Complete other non-GSO checksums immediately, before any
-protocol processing runs.
+The patch set is LLM-assisted (and that turned out to be very useful
+for spotting errors).  Needless to say, I have verified all commits by
+hand, and reworked them where necessary.
 
-We can't easily "complete the checksum" for GSO we don't recognize - GSO
-assumes knowledge of the protocol. We could segment ignoring the
-checksum then do whatever csum_start and csum_offset say, but that
-seems like an overkill for something that shouldn't happen.
+The last few patches are a bit more cross-cutting and probably more
+prone to merge conflicts, as they correct cases where we have been
+using EXPECT and ASSERT in the wrong way (details in the commit
+messages).  I believe that the rationale for each of these is
+reasonable, but I am happy to discuss.
 
-There's some risk here:
-- non-gso packets which can't be parsed get checksum calculated in
-  software, adding performance overhead
-- gso packets which can't be parsed get dropped
+Motivation
+==========
 
-Note that for zero copy, userspace can change the data after the
-checksum has been calculated.  This is fundamental to zero copy by
-design, and the only outcome is a bad checksum and a packet drop.
+LLMs (and humans ;-)) have an unfortunate tendency to pick up and
+replicate bad coding style patterns, so I hope that a broader cleanup
+of the test style will avoid this spreading further.
 
-To mitigate the risks, a later patch will add a sysctl knob to
-bypass the resolution. This is reasonable if the setup is such that
-there is no protocol processing at all.
+–Günther
 
-UDP tunnel headers get the same handling on the inner header.
-
-Packets without VIRTIO_NET_HDR_F_NEEDS_CSUM are unaffected.
-
-Note a fundamental limitation of this approach: an nf/BPF program
-that tweaks the payload of a packet in flight may rely on the
-checksum being fixed up later, assuming the packet carries
-CHECKSUM_PARTIAL.
-
-For metadata that fails validation the checksum
-is now completed at input, so such edits leave a stale checksum
-and the packet is dropped at the receiver.  Protocols whose
-transport header we cannot parse (anything but TCP and UDP) are
-affected even when the metadata is self-consistent.
-
-The sysctl added later in the series is the escape hatch for these setups,
-but it is a very blunt tool.
-
-Reported-by: Paulos Yibelo <habte.yibelo@gmail.com>
-Reported-by: Chris Arges <carges@cloudflare.com>
-Fixes: f43798c27684 ("tun: Allow GSO using virtio_net_hdr")
-Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[showta: rebased, the parsing helpers are in the tree already; has_eth
- is passed in by the caller, as TUNSETLINK can change the device type
- either way; af_packet takes it from the header_ops, the type and the
- hard_header_len the frame was laid out with, for a bond or team from
- its ports, and holds the RCU read lock until the frame is queued; a
- device whose link layer header is not Ethernet is not validated;
- skb->protocol is recorded during validation and put back when that
- fails; the tnl_csum_negotiated check stays ahead of the validation; a
- tunnel packet with bad inner metadata is dropped here, a later patch
- handles the ones too small to segment; a checksum completed here is
- taken again at egress by a later patch if something wrote to the bytes
- it sums on the way, so from then on a hook can see other bytes at
- csum_offset than leave]
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- arch/um/drivers/vector_transports.c |   2 +-
- drivers/net/tun_vnet.h              |   4 +-
- include/linux/virtio_net.h          | 165 ++++++++++++++++++++++++++--
- net/packet/af_packet.c              | 104 ++++++++++++++++--
- 4 files changed, 253 insertions(+), 22 deletions(-)
+Changes in v3:
+- Rebased onto master (v7.4-rc7-58-gdb76e4b3b62c).
+- "Fix stale comment in audit.h" (was "Fix stale comments in common.h
+  and audit.h"): Dropped the common.h comment fix, which landed in
+  the meantime with commit 2c709fccbac5 ("selftests/landlock: Test
+  capability checks outside the capable hook").
+- "Use EXPECT for checks that later steps do not need": Use ASSERT for
+  a series of renames and exchanges which actually depend on each
+  other.
+- Link to v2: https://patch.msgid.link/20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com
 
-diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
-index 6cab3485d82c..be7724922890 100644
---- a/arch/um/drivers/vector_transports.c
-+++ b/arch/um/drivers/vector_transports.c
-@@ -207,7 +207,7 @@ static int raw_verify_header(
- 		);
- 	}
- 	skb_set_network_header(skb, ETH_HLEN);
--	if (virtio_net_hdr_to_skb(skb, vheader,
-+	if (virtio_net_hdr_to_skb(skb, vheader, true,
- 			virtio_legacy_is_little_endian()) < 0)
- 		return -1;
- 	return 0;
-diff --git a/drivers/net/tun_vnet.h b/drivers/net/tun_vnet.h
-index 3364e08dd6e0..5411258eeef6 100644
---- a/drivers/net/tun_vnet.h
-+++ b/drivers/net/tun_vnet.h
-@@ -180,7 +180,9 @@ static inline int tun_vnet_hdr_put(int sz, struct iov_iter *iter,
- static inline int tun_vnet_hdr_to_skb(unsigned int flags, struct sk_buff *skb,
- 				      const struct virtio_net_hdr *hdr)
- {
--	return virtio_net_hdr_to_skb(skb, hdr, tun_vnet_is_little_endian(flags));
-+	/* Only tap.c, where a frame always starts with an Ethernet header. */
-+	return virtio_net_hdr_to_skb(skb, hdr, true,
-+				     tun_vnet_is_little_endian(flags));
- }
- 
- /*
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 3135dae031a4..5ffb7075e8ea 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -111,6 +111,12 @@ virtio_net_l3_start(struct sk_buff *skb, bool has_eth, int *nhoff,
- 		 */
- 		if (skb->protocol && skb->protocol != h_proto)
- 			return false;
-+		/* Fill in a missing claim from the frame, so that a later
-+		 * guess (virtio_net_hdr_set_proto()) cannot disagree
-+		 * with what is validated here.
-+		 */
-+		if (!skb->protocol)
-+			skb->protocol = h_proto;
- 		*nhoff = ETH_HLEN;
- 		*proto = h_proto;
- 		if (eth_type_vlan(*proto)) {
-@@ -141,6 +147,8 @@ virtio_net_l3_start(struct sk_buff *skb, bool has_eth, int *nhoff,
- 			return false;
- 		if (skb->protocol && skb->protocol != *proto)
- 			return false;
-+		if (!skb->protocol)
-+			skb->protocol = *proto;
- 	}
- 	return true;
- }
-@@ -190,6 +198,81 @@ virtio_net_l4_start(struct sk_buff *skb, unsigned int nhoff, __be16 proto,
- 	return false;
- }
- 
-+/* Does checksum metadata match a known TCP or UDP header? */
-+static inline bool
-+virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
-+				     unsigned int nhoff, __be16 proto)
-+{
-+	unsigned int thoff;
-+	int ip_proto;
-+
-+	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
-+		return false;
-+
-+	if (skb_checksum_start_offset(skb) != thoff)
-+		return false;
-+
-+	/* No header field is read here, and __virtio_net_hdr_to_skb() made
-+	 * the checksum field linear: check the length without pulling the
-+	 * rest of the header into the head.
-+	 */
-+	switch (ip_proto) {
-+	case IPPROTO_TCP:
-+		if (skb->csum_offset != offsetof(struct tcphdr, check) ||
-+		    skb->len < thoff + sizeof(struct tcphdr))
-+			return false;
-+		break;
-+	case IPPROTO_UDP:
-+		if (skb->csum_offset != offsetof(struct udphdr, check) ||
-+		    skb->len < thoff + sizeof(struct udphdr))
-+			return false;
-+		break;
-+	default:
-+		return false;
-+	}
-+
-+	switch (hdr_gso_type & ~VIRTIO_NET_HDR_GSO_ECN) {
-+	case VIRTIO_NET_HDR_GSO_NONE:
-+		return true;
-+	case VIRTIO_NET_HDR_GSO_TCPV4:
-+		return proto == htons(ETH_P_IP) && ip_proto == IPPROTO_TCP;
-+	case VIRTIO_NET_HDR_GSO_TCPV6:
-+		return proto == htons(ETH_P_IPV6) && ip_proto == IPPROTO_TCP;
-+	case VIRTIO_NET_HDR_GSO_UDP:
-+	case VIRTIO_NET_HDR_GSO_UDP_L4:
-+		return ip_proto == IPPROTO_UDP;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static inline bool
-+virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
-+			   u8 hdr_gso_type)
-+{
-+	int nhoff;
-+	__be16 proto;
-+
-+	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
-+		return false;
-+
-+	return virtio_net_csum_partial_ok_at_offset(skb, hdr_gso_type, nhoff,
-+						   proto);
-+}
-+
-+/*
-+ * Handle a packet whose checksum metadata does not match the packet:
-+ * GSO packets are dropped, as segmentation needs one checksum per
-+ * segment; others are completed in software.
-+ */
-+static inline int __virtio_net_resolve_csum_partial_mismatch(struct sk_buff *skb)
-+{
-+	if (skb_is_gso(skb))
-+		return -EINVAL;
-+
-+	return skb_checksum_help(skb) ?: 1;
-+}
-+
- static inline int __virtio_net_hdr_to_skb(struct sk_buff *skb,
- 					  const struct virtio_net_hdr *hdr,
- 					  bool little_endian, u8 hdr_gso_type)
-@@ -336,11 +419,59 @@ static inline int __virtio_net_hdr_to_skb(struct sk_buff *skb,
- 	return 0;
- }
- 
-+/*
-+ * @can_validate: false when the caller cannot tell how the frame will
-+ * be parsed.  The checksum metadata is then handled as if it did not
-+ * match.
-+ * @has_eth: the frame starts with an Ethernet header, see
-+ * virtio_net_l3_start().
-+ *
-+ * Return value:
-+ * 0 - success
-+ * >0 - checksum was completed in software (slow path)
-+ * <0 - failure
-+ */
-+static inline int
-+virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
-+			      const struct virtio_net_hdr *hdr,
-+			      bool can_validate, bool has_eth,
-+			      bool little_endian)
-+{
-+	int ret = __virtio_net_hdr_to_skb(skb, hdr, little_endian,
-+					  hdr->gso_type);
-+	__be16 old_protocol;
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	old_protocol = skb->protocol;
-+	if (likely(skb->ip_summed != CHECKSUM_PARTIAL ||
-+		   (can_validate &&
-+		    virtio_net_csum_partial_ok(skb, has_eth, hdr->gso_type))))
-+		return 0;
-+
-+	/*
-+	 * Here we do not trust the checksum metadata.
-+	 * __virtio_net_hdr_to_skb set the transport header to csum_start
-+	 * from virtio hdr: unset it, so that it is probed later.  Not the
-+	 * value from before, which on an skb recycled by napi_reuse_skb()
-+	 * is the previous frame's.
-+	 */
-+	skb_unset_transport_header(skb);
-+	/* virtio_net_l3_start() may have filled in skb->protocol from a
-+	 * frame that then failed: leave the protocol as the caller had it.
-+	 */
-+	skb->protocol = old_protocol;
-+
-+	return __virtio_net_resolve_csum_partial_mismatch(skb);
-+}
-+
- static inline int virtio_net_hdr_to_skb(struct sk_buff *skb,
- 					const struct virtio_net_hdr *hdr,
--					bool little_endian)
-+					bool has_eth, bool little_endian)
- {
--	return __virtio_net_hdr_to_skb(skb, hdr, little_endian, hdr->gso_type);
-+	return virtio_net_hdr_to_skb_checked(skb, hdr, true, has_eth,
-+					     little_endian);
- }
- 
- /* This function must be called after virtio_net_hdr_from_skb(). */
-@@ -447,6 +578,12 @@ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
- 	return ip_proto == IPPROTO_UDP && outer_th == thoff;
- }
- 
-+/*
-+ * Return value:
-+ * 0 - success
-+ * >0 - checksum was completed in software (slow path)
-+ * <0 - failure
-+ */
- static inline int
- virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 			  const struct virtio_net_hdr_v1_hash_tunnel *vhdr,
-@@ -459,16 +596,20 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	unsigned int inner_nh, outer_th, inner_th;
- 	unsigned int inner_l3min, outer_l3min;
- 	u8 gso_inner_type, gso_tunnel_type;
-+	__be16 inner_proto;
- 	bool outer_isv6, inner_isv6;
- 	int ret;
- 
- 	gso_tunnel_type = hdr->gso_type & VIRTIO_NET_HDR_GSO_UDP_TUNNEL;
- 	if (!gso_tunnel_type)
--		return virtio_net_hdr_to_skb(skb, hdr, little_endian);
-+		return virtio_net_hdr_to_skb(skb, hdr, has_eth, little_endian);
- 
- 	/* Tunnel not supported/negotiated, but the hdr asks for it. */
- 	if (!tnl_hdr_negotiated)
- 		return -EINVAL;
-+	if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM &&
-+	    !tnl_csum_negotiated)
-+		return -EINVAL;
- 
- 	/* Either ipv4 or ipv6. */
- 	if (gso_tunnel_type == VIRTIO_NET_HDR_GSO_UDP_TUNNEL)
-@@ -521,12 +662,20 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 			return -EINVAL;
- 	}
- 
--	skb_set_inner_protocol(skb, inner_isv6 ? htons(ETH_P_IPV6) :
--						 htons(ETH_P_IP));
--	if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
--		if (!tnl_csum_negotiated)
--			return -EINVAL;
-+	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
- 
-+	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL.  A packet whose
-+	 * inner metadata does not match cannot be segmented, and completing
-+	 * the inner checksum alone would leave the outer one to the seed
-+	 * the sender put there.
-+	 */
-+	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
-+							   inner_nh,
-+							   inner_proto)))
-+		return -EINVAL;
-+
-+	skb_set_inner_protocol(skb, inner_proto);
-+	if (hdr->flags & VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM) {
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL_CSUM;
- 	} else {
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL;
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 930e85e4bf73..9fbfbcba19ae 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -2778,6 +2778,71 @@ static int tpacket_parse_header(struct packet_sock *po, void *frame,
- 	return tp_len;
- }
- 
-+/* Does a port of a bond or team not build an Ethernet header? */
-+static int packet_lower_no_eth(struct net_device *lower,
-+			       struct netdev_nested_priv *priv)
-+{
-+	return !dev_has_eth_header(lower);
-+}
-+
-+/* The device says how its frames start.  dev->type alone does not:
-+ * TUNSETLINK can make an IFF_TUN device ARPHRD_ETHER while its frames
-+ * still start with the L3 header, and such a device has no link layer
-+ * header to create.  It can also make an IFF_TAP device something
-+ * else, while the device still builds and parses Ethernet headers.
-+ *
-+ * A link layer header that is not Ethernet is the sender's to fill in
-+ * and the device's to read: ipgre takes the protocol of the outer IP
-+ * header from it, and for a short frame the network header is left on
-+ * it.  What such a frame becomes cannot be told here, so its checksum
-+ * metadata is not validated.
-+ */
-+static int packet_vnet_hdr_to_skb(struct sk_buff *skb,
-+				  const struct virtio_net_hdr *vnet_hdr,
-+				  int hard_header_len)
-+{
-+	const struct net_device *dev = skb->dev;
-+	/* RTNL is not held, and team changes these on a live device
-+	 * (team_setup_by_port()): read each once.
-+	 */
-+	const struct header_ops *ops = READ_ONCE(dev->header_ops);
-+	unsigned short type = READ_ONCE(dev->type);
-+	bool has_ll = ops && ops->create;
-+	/* @hard_header_len is the value the caller laid the frame out
-+	 * with, read once: the device's can have changed since, with its
-+	 * type.  An Ethernet header needs room for one.
-+	 */
-+	bool has_eth = has_ll && hard_header_len >= ETH_HLEN &&
-+		       (type == ARPHRD_ETHER || type == ARPHRD_LOOPBACK ||
-+			ops->parse_protocol == eth_header_parse_protocol);
-+	bool can_validate;
-+
-+	/* A bond or team has the Ethernet header_ops, type and
-+	 * hard_header_len of an Ethernet device whatever its ports are,
-+	 * and hands them the frame as it is.  Over an IFF_TUN device that
-+	 * TUNSETLINK made ARPHRD_ETHER the frame is L3 from offset 0: the
-+	 * device is Ethernet only if every port builds an Ethernet header.
-+	 * The callers hold the RCU read lock, and bond and team wait for
-+	 * them before such a port transmits.
-+	 */
-+	if (has_eth && netif_is_lag_master(dev) &&
-+	    netdev_walk_all_lower_dev_rcu((struct net_device *)dev,
-+					  packet_lower_no_eth, NULL))
-+		has_eth = false;
-+
-+	/* Without header_ops the frame is L3 from offset 0 only if the
-+	 * device has no link layer header at all.  ppp and teql have a
-+	 * hard_header_len and do not strip it, and for a frame shorter
-+	 * than that packet_snd() leaves the network header at offset 0
-+	 * all the same: go by the length, not by where the network
-+	 * header is.
-+	 */
-+	can_validate = has_eth || (!has_ll && !hard_header_len);
-+
-+	return virtio_net_hdr_to_skb_checked(skb, vnet_hdr, can_validate,
-+					     has_eth, vio_le());
-+}
-+
- static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
- {
- 	struct sk_buff *skb = NULL;
-@@ -2940,8 +3005,24 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
- 			}
- 		}
- 
-+		/* Allocated before validation: from there until the frame
-+		 * is queued the RCU read lock is held (see packet_snd()).
-+		 */
-+		uarg = kmalloc_obj(*uarg);
-+		if (unlikely(!uarg)) {
-+			if (likely(len_sum > 0))
-+				err = len_sum;
-+			else
-+				err = -ENOMEM;
-+			goto out_status;
-+		}
-+
-+		rcu_read_lock();
- 		if (has_vnet_hdr) {
--			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
-+			if (packet_vnet_hdr_to_skb(skb, &vnet_hdr,
-+						   hard_header_len) < 0) {
-+				rcu_read_unlock();
-+				kfree(uarg);
- 				tp_len = -EINVAL;
- 				goto tpacket_error;
- 			}
-@@ -2951,15 +3032,6 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
- 
- 		if (has_vnet_hdr)
- 			virtio_net_hdr_set_proto(skb, &vnet_hdr);
--
--		uarg = kmalloc_obj(*uarg);
--		if (unlikely(!uarg)) {
--			if (likely(len_sum > 0))
--				err = len_sum;
--			else
--				err = -ENOMEM;
--			goto out_status;
--		}
- 		uarg->po = po;
- 		uarg->ph = ph;
- 		uarg->ubuf.ops = &tpacket_ubuf_ops;
-@@ -2975,6 +3047,7 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
- 
- 		status = TP_STATUS_SEND_REQUEST;
- 		err = packet_xmit(po, skb);
-+		rcu_read_unlock();
- 		if (unlikely(err != 0)) {
- 			if (err > 0)
- 				err = net_xmit_errno(err);
-@@ -3162,10 +3235,16 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
- 	if (unlikely(extra_len == 4))
- 		skb->no_fcs = 1;
- 
-+	/* Validation decides from the device type: keep it until the
-+	 * frame is queued (see team_dev_type_check_change()).
-+	 */
-+	rcu_read_lock();
- 	if (vnet_hdr_sz) {
--		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
--		if (err < 0)
-+		err = packet_vnet_hdr_to_skb(skb, &vnet_hdr, hard_header_len);
-+		if (err < 0) {
-+			rcu_read_unlock();
- 			goto out_free;
-+		}
- 		len += vnet_hdr_sz;
- 	}
- 
-@@ -3175,6 +3254,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
- 		virtio_net_hdr_set_proto(skb, &vnet_hdr);
- 
- 	err = packet_xmit(po, skb);
-+	rcu_read_unlock();
- 
- 	if (unlikely(err != 0)) {
- 		if (err > 0)
--- 
-2.54.0 (Apple Git-157)
+Changes in v2:
+- Rebased onto master (v7.4-rc1-132-g05441d697f7f).
+- Dropped the "Assisted-by: LLM" trailers (not required any more).
+- Applied the same ASSERT/EXPECT rules to the test code that was added
+  in the meantime (cap_test.c and ns_test.c, plus new checks in
+  base_test.c and trace_test.c):
+  - "Assert tracefs_extract_field() results that are used": also the
+    new handled_permissions check in trace.create_ruleset.
+  - "Assert audit initialization in fixture setups": also the
+    cap_audit, ns_audit and ns_proc_open fixtures.
+  - "Assert audit_count_records() before using its result": also in
+    cap_test.c and ns_test.c.
+  - "Use ASSERT for syscall failures before errno checks": also in
+    cap_test.c and ns_test.c.
+  - "Use EXPECT for checks that later steps do not need": also the
+    errno and WEXITSTATUS() checks in cap_test.c and ns_test.c, and the
+    errno check in base_test.c's ruleset_with_unknown_permission.
+- Dropped the note about depending on Wang Yan's snprintf() fix, which
+  has landed as commit 8e4c736cffdd ("selftests/landlock: Fix snprintf
+  truncation checks in test files").
+- Link to v1: https://patch.msgid.link/20261008142604.39107-2-gnoack3000@gmail.com
+
+To: Mickaël Salaün <mic@digikod.net>
+To: Günther Noack <gnoack@google.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: linux-security-module@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Günther Noack (27):
+      selftests/landlock: Propagate grandchild failures in unix_scoping
+      selftests/landlock: Propagate EXPECT failures from forked children
+      selftests/landlock: Check the thread result in audit.thread
+      selftests/landlock: Zero-initialize the buffer in inconsistent_attr
+      selftests/landlock: Fix the openat() success check in fs_bench
+      selftests/landlock: Fix the reported clock tick rate in fs_bench
+      selftests/landlock: Fix the ruleset_fd check in empty_or_same_ruleset
+      selftests/landlock: Handle a missing control message in recv_fd()
+      selftests/landlock: Assert tracefs_extract_field() results that are used
+      selftests/landlock: Assert audit initialization in fixture setups
+      selftests/landlock: Assert helper results that are used afterwards
+      selftests/landlock: Assert audit_count_records() before using its result
+      selftests/landlock: Fix memory leak in audit_init_filter_exe()
+      selftests/landlock: Make audit_message large enough for any exe filter
+      selftests/landlock: Close leaked file descriptors
+      selftests/landlock: Check errno for combined VERSION and ERRATA flags
+      selftests/landlock: Fix SIGURG handler setup in scoped_signal_test
+      selftests/landlock: Fix regex_escape() error handling in matches_log_fs_extra()
+      selftests/landlock: Fix off-by-one in regex_escape()
+      selftests/landlock: Fix the snprintf() error check in matches_log_fs_extra()
+      selftests/landlock: Use _exit() in the named_pipe_ioctl child
+      selftests/landlock: Fix messages and comments in helper programs
+      selftests/landlock: Fix stale comment in audit.h
+      selftests/landlock: Use ASSERT for syscall failures before errno checks
+      selftests/landlock: Assert WIFEXITED() before checking the exit status
+      selftests/landlock: Use EXPECT for closing FDs and stopping threads
+      selftests/landlock: Use EXPECT for checks that later steps do not need
+
+ tools/testing/selftests/landlock/audit.h           |   20 +-
+ tools/testing/selftests/landlock/audit_test.c      |   56 +-
+ tools/testing/selftests/landlock/base_test.c       |  192 +--
+ tools/testing/selftests/landlock/cap_test.c        |   70 +-
+ tools/testing/selftests/landlock/common.h          |   30 +-
+ tools/testing/selftests/landlock/fs_bench.c        |    5 +-
+ tools/testing/selftests/landlock/fs_test.c         | 1308 ++++++++++----------
+ tools/testing/selftests/landlock/net_test.c        |   64 +-
+ tools/testing/selftests/landlock/ns_test.c         |  124 +-
+ tools/testing/selftests/landlock/ptrace_test.c     |   44 +-
+ .../selftests/landlock/sandbox-and-launch.c        |    6 +-
+ .../selftests/landlock/scoped_abstract_unix_test.c |   45 +-
+ .../selftests/landlock/scoped_signal_test.c        |   23 +-
+ tools/testing/selftests/landlock/scoped_test.c     |    2 +-
+ tools/testing/selftests/landlock/trace_fs_test.c   |    8 +-
+ tools/testing/selftests/landlock/trace_test.c      |   28 +-
+ tools/testing/selftests/landlock/tsync_test.c      |   22 +-
+ .../testing/selftests/landlock/wait-pipe-sandbox.c |   16 +-
+ tools/testing/selftests/landlock/wait-pipe.c       |    2 +-
+ 19 files changed, 1054 insertions(+), 1011 deletions(-)
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261104-selftests-refactor-4741be042e4f
+
+Best regards,
+--  
+Günther Noack <gnoack3000@gmail.com>
 
