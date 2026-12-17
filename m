@@ -1,102 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503849;
-	b=d6QfUEb7D6bgVeqPDteVUtqHp9HmIeVDl8QcXTDKq9OBxDtCWMjXZeqL/pETTBC8AS7J
-	 w9VkccC33FhiYjpDFA1eRQSjMLaZZwKe45GwvSZltPMgqced4cTgmLpo1date+I/IBn6c
-	 k6DQEOYxgmT+yf0Gpii3vXKaVjJr39Q4jxTDQwFnssqoXd1JWpcVSd3OAGMKhTHwMD+NZ
-	 YNrmbLY8ywWwoRiqDzIH3aTMdDYQPcbiY45cVa/rQR7xoTqZzoxBl9J9cnx/nqYJE4dbx
-	 gIjxYbMXpieJMLW8KjyXzdynn53gcnTSx9qezW32CyNVNnZTVdM9Bi5bAyV89YSNdFA==
+	t=1797504679;
+	b=HchMkMNdB5R6dN43aZdncM7d0PAInMoMXCBdb31s/x/VKgUkD9tJPb7UL6mILuprtaDA
+	 LOUxXfK9yoe53j+Nzslktjyww+Mx9SaOEzDxUGLMUs6+ZFVc6WmBZb5RpjDd21hBTmHN8
+	 4KPDUlhv9WqMJAgkzDmbSV64xff2QgAgUf0ftfY8Wae2p1aCVIUT1lERbL/NSBu/JhtF2
+	 K3BvLxgc7YPxc2wW0KrGZiBTlAEqJ70m7m8sVhRI4oA6P6t9EEqubg1G1xXkjCgayVuEP
+	 HlgqimxOlIKADD+2SBqCtwJ1Kox+FmTQFyPZvNX0hzbbY0zIjqEK02ypL5Z/M1havWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503849;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
-	b=y4lko/UUDbaNZN4VsIonbIZ/CKSbcVOUmkQBWgb/OzHG3Tarknou3PuWZYoxoNllP8Zz
-	 x5mTNzUBahqBFeb0AGWQ/XFoalnflAUoIQGV5sJrzTt77scuEwwhH2gL7mwJrElOMHYyz
-	 tKPp/kQSsA+PWPIlxC6Y2nX6am10inunq8DmyezkTm/kR50VjY65G8sfCEO+PPR8Sn6hi
-	 qISZ3Gd+ZaQwxEde1YH3RhXmdf52bl6mPvcIotpQgTCjHmLHXbDkU6S87RfXMLD7eSIUR
-	 rkpNxgDcF1APWoENYy3nvAxVS65nEOPRPvnE/MigpRuXbvo3Fo5atFI/XZutbyLL84g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504679;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
+	b=FeiOFxEa2ze/tVqn/dCTpsHINYCqG78iYJt8vGxHEOL8f5xI/GVcTGL1scNo3Y0nN6dN
+	 WxzOijMjV8q7XebbXDn8eqey1JYPzDGsWaa7wpHgNWh1jOpDkPIT1Z/vW7DlJ59LvjNHz
+	 NzhQrnOHuMQOzNSE0wDD0W15LdFm/8sNfoBz6hC/0blKCluNbuNFUXCgHU55rJfzTwwL/
+	 a3enybi800dEgVFs708BXH2e1qO5LWNVE3uS2+2k0fpyu6qSMUEJn5nJ5KJVDhXQXMIls
+	 IYfdWRvLOEXjKYsRFa5w8st50mNd72rWIh0tGrTGE56TGu8hDlPsC++oc54pMeOyFag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=oMGcMTiF;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ciQlxpuu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F6mfAJ7E;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9575A606A32E
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9575A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD851606A681
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 10:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD851606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=oMGcMTiF
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9243cfe7ea3so4817736d6.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 02:37:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ciQlxpuu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F6mfAJ7E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797504677;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
+	b=ciQlxpuuMNelVrdCpUi9ZwGaZz9H0Tg2zJcbuabari7Z5Uz7zQFBES/19zn0l4REUaIV6e
+	XLGOWbIxkqFfsICo7I1KZ7Mu+0QJi+gitX3PU8ZBZCr6GpVgDihTaZePvfKl3iUX2CnOrJ
+	X7ltHEQDuiDyvARAwChIqnMunfDpHII=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-207-0iRjvaM5NH-mKLkWnzYkGQ-1; Thu, 17 Dec 2026 10:51:16 +0000
+X-MC-Unique: 0iRjvaM5NH-mKLkWnzYkGQ-1
+X-Mimecast-MFC-AGG-ID: 0iRjvaM5NH-mKLkWnzYkGQ_1797504675
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso5453295e9.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 02:51:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797503847; x=1798108647; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
-        b=oMGcMTiFFEYTyE1CVD6WucODcUSX1rQLT6T7QvRCA29C5oGgTeNcF0r6aLhSnF2zvU
-         N3TQFeN/aYkq5+ZN71ngExLHvMLv5XudX+EB0m/o+UEFfETZ7kzW/SAkRFPrnD74uW7l
-         g/iQDpbMNxXJuZ92a+rFnlkz7uSB/7CoAFaO4=
+        d=redhat.com; s=google; t=1797504675; x=1798109475; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
+        b=F6mfAJ7EzhX84Db9hfVcMlzs8bKyExRyaNlVINieK7+KF4ENfqdor9WgquIWtmHl5x
+         n2Fww5U6hEFOZmwvDadWwn7IajKXNB47XoiHdtY8J67rcMEP8m97TrrwVV1waW2HUeuA
+         L2aDJ488uY7/LJeI9Ow+zfSY1N8HZaxLDVE3tK2U8tEcoe6MxNyY1coo6Dx1s5zuIQdN
+         Ur8dOdcACK7cUtmSPoPOMDXhbrrIepWoZ8w5PbPc0iYQYY35LBtFhX/dEPMZcSTNk3wu
+         F2hwyW+7YF1JEn8Xzrv7lOLhEMiADzRBrp7Jv34+EZIcnM6D2fKh9wTRlROGGQkYpYtd
+         y8sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503847; x=1798108647;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w9MSWk6I372y7vkAvuP4XK5rUcxL4OkXVymJkZ+isjg=;
-        b=C1U3EAvUQO7hbYdyLUDXHcIfjPMlZX9YG2bOF7esW9o373vkPpx2nBGyB598cLrk1S
-         lKWatuQiIFpxRr+26jVbS/rpp+Zu9uBaRjCnfPaVaCTuVbbWuw500yzh/0swDHwPiHQR
-         D0ikpZ903T3OTKJMmRv3qIkrlkLZzyiq5Kq0jFXqccaChioZj7k4yNbdI3nC0abSBw5t
-         xcdOqJXtEtgod2FnYk/EW2W8LXiIDLCx8Lr3dJGIky0R5EqiKu6DsZJAgRP7vEs9wdzu
-         xCJTnUW35kLGBeSopUz8kcSN/PuQbBU0LZTRdW66MZHDW5qqr4zxJ+DVjpBzu+55atB5
-         d3xA==
-X-Forwarded-Encrypted: i=1; AL+hErG9a2RG6QjwmnbkwvMzm5JADBZULdUZWcUiMyj9k4XcbS+g8tKmgo8BuBrkQP9Ztb1LWs6j0Rh+yNfBlWVO+A8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6bH0cD8ZO3DqjtMKakt0Zv//xsCr3ik0VsfEQ/g/eZTE4cCeC
-	lkWCmtxjfD3qF32g4kWmVT1I1CvqHwBDjj9j/WjftZveU2OtqJJo+hClo4Iq89DXZQ==
-X-Gm-Gg: AZFdTZcKEaLUPPrsxsl14LZKg5utagDQG6f4QLirmoDYsN/PrZbfXc3JC2+EbxD1CC0
-	kP8SLHF2/dbYORBPU5g9hdOrdnoXHkluOncMEjAwHJ2Y/8b0kJfGnVIB8pAlzQf1A5CVHQ/WGDr
-	B1m2mC35Nc5p3u8z/RtQBv7vq3QANX4I5dhLgu4chUWNO5hqKsw2G0EbIoAhGw9qlD9GUHCTJFu
-	k5uclnCphCbxW1iaar8BgteV7a1/kTzC56eK+ibzAOeEDo6qx5blizlYk9t5AKKclguz0qW0Fvv
-	ARhIJoFOYfyan6/2qseSKIi7BWTJn2gsIXvKEusmxgFZdfKkQqdAMYVheoziFw5f3FYltDrKhFQ
-	5anSu2KJ4a+m8rJ0UNWoE8KZwf/M/OdS4LNlTZlAmkOEhkuPzMYsCGmd/L8tyPA/PvfQTgML5fu
-	1T2H3toKKhwdgEm4P83/cUyZmf0DmLAPinAR9lqKZcx/l1k69FvAqgePxudoEqT/iia0KQL+7jf
-	LcJBhM1oZtoXWEL5+rgul3SuVwV/NxK4yUk7qU8gmaGXMiZATqkvZBPgUYWjbkcu1+OzNKvxgUj
-	nL4/gynt0EFhDNpUg7z8m8znUoDm2LnojRZMQtg7QX1w2qTqoKBrrcMA2rH/jzVOassb1F8MHg/
-	p/h1wlou87sp4SOKht9ZFPhXmrvMDaPr+TD7cMYSrZZ2EnpL1P/sgtPMtKv+wO4nArXXcW+j9BJ
-	odFrpHeRnpSgjGkQ29gzgJzj2iQdOxMUbOQ4x79o7G6NwCfxNTjpyzPVBpwerRvJJ7FpG01S7zT
-	EvJHk6PQsZKnQ==
-X-Received: by 2002:ad4:594d:0:b0:923:e25e:722a with SMTP id 6a1803df08f44-9245335e8ecmr27741966d6.15.1797503847456;
-        Thu, 17 Dec 2026 02:37:27 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92443d00f62sm24374816d6.28.2026.12.17.02.37.26
+        d=1e100.net; s=20260707; t=1797504675; x=1798109475;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=btbojqlDamWwI5FLzM7YQsYJ5c1WNlbtEO14Mn4nocQ=;
+        b=tKhfAWGNmB4iXbOR5pSckF9ie9CtNYOfdYRjfvfUeF4CZ0dG5Q3R2B+1TTHeKnOabi
+         zdE9Ofb7b4o9cEs2C8cGjosxIMJMvWwaoi9/UfolgkyStgKX7pDNYv+58X3cmAVnWWBE
+         rjoIMe63f1yBpfetNQJzpAA0RvvpbZdfwHsJdE7TiQEwqeKfk0xbnj1Pq5i2R2pWpTXM
+         9zlayIvzxRj31yCna7n5Rl7Cjya8J7Vj9wrAUKO5NCEQgHYBqkb05dDHZtRD0oT8X6tX
+         3uO2q+hG7aNfuD8/Z8tlvxzPdTTQgPFyCQ7yxnRHiQaGEn3KplM/kvBfIByUCEQA7NLk
+         6Zhg==
+X-Forwarded-Encrypted: i=1; AL+hErGPwlYLhzYCAxiNOsuY/xgejF9P7o+D1T1XhHc+/Rg7fb8j2CBFgLO3q2rnadHXNMMaCsBQQu4sAYrWo7exms8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6fOuQ2VRRWXB7UAdMOkqUPTgLTINpWRFEuLM8uREa2MSoVTt9
+	kHBII87qqP+IkhXQnblvPVkSkgZwCose20cfrVp83vGyA9MUves78uuBof5t7uLTRszbX6m69NU
+	WwcY0E8FeBrWHqtRIcBmWWEyGUZxvsFYtYgC6iYQgicKM59+wSuc5BmmrF2zBqXPqha32TA==
+X-Gm-Gg: AZFdTZfrDCJjBoOBkA9c3vQgOKmjW7XIJvmMqvOGtxTMG6ai0uS5WXqmuYiGeTwHC+J
+	bEabcBn07qN9u+3mAq3dCo5xvL+wjZP6/7T6CIjpq1y947Jb2ME3THnROVHmfMqVbcphYxG7TlM
+	Dp9DC6Swt41clZRx1EdegromE94XBdxwvLdlX1CVSUS9caH0FXNqHDJubl00k+s8VX27UhKezH7
+	7fV85qL3KlTgShlJGvI7dq6yDK7y8wdLVaL2DO6fM0gplik3lof3fxszEvocdLml17EZKaeKXQf
+	fNLo/wl5G6zl06DxENCgiUCW3jkg2WPuEDPr9F1rOw+vytwWS0GxHu7X5OZKpNOsmKoAZkvqoLC
+	tXL+xYewE1ry26oc7zaNKKYp3/FOc/jPwldn56CZLVxyyQj6U/l4Tws+XIxsq55/Qox55txEfvZ
+	ZmmiEJpX76bDiCig==
+X-Received: by 2002:a05:600c:8b6d:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bd9e0eaa05mr21730005e9.35.1797504672434;
+        Thu, 17 Dec 2026 02:51:12 -0800 (PST)
+X-Received: by 2002:a05:600c:8b6d:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bd9e0eaa05mr21729505e9.35.1797504671937;
+        Thu, 17 Dec 2026 02:51:11 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm295599385e9.15.2026.12.17.02.51.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:37:26 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [RFC PATCH net-next v2 2/2] selftests: netdevsim: exercise the modelled transmit ring
-Date: Thu, 17 Dec 2026 05:36:59 -0500
-Message-ID: <netdevsim_tx_ring_model.v2.r0.20261217053601-2@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
-References: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
+        Thu, 17 Dec 2026 02:51:10 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:51:07 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
+ chain
+Message-ID: <ayO-mwcdEeex7ks0@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+ <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
+ <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,351 +131,169 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fd14cc3f-67ec-4714-a9b1-034b28a6daf9@efficios.com>
 
-The selftest:
+Hello,
 
-Add a selftest for the modelled transmit ring in its own network
-namespace: size a ring and check that a plain -G does not park traffic,
-turn the hold on and check that the queue stops with the qdisc holding the
-excess, drive completions and check that every frame is delivered, then
-force NETDEV_TX_BUSY and check that the skb is requeued rather than
-dropped and is delivered once tx_busy is cleared.
+On 16/12/26 17:20, Mathieu Desnoyers wrote:
 
-The last case clears tx_busy with no ring armed, where a completion write
-is refused and clearing the fault is the only thing that can restart the
-queue.
+...
 
-Context note:
+> The next version carries your patch as 01, in place of mine, with you
+> as its author. Can I add your Signed-off-by? Here is the changelog I
+> wrote for it. Please correct anything you see wrong.
 
-Each step reports through log_test, so a failure fails the run.
+Sure, thanks for writing it up.
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
-v1 -> v2:
- - Run in its own network namespace.
- - Report every step through log_test, so a failure fails the run.
- - Drain to an empty ring before the busy step and assert delivery and a
-   requeue rather than only the backlog.
- - Add the no-ring tx_busy and the hold-release cases.
- - Skip cleanly when a prerequisite is missing; enable CONFIG_NET_SCH_FQ_CODEL
-   in the netdevsim config fragment.
+I found the changelog a bit hard to follow, mostly because the checks
+come before the chain they apply to. Below is a reworked version: the
+example moves right after the first paragraph, and the rest is a
+little shorter. The content is the same, except for the cost paragraph
+(see after it). It carries my Signed-off-by. I left yours out, since I
+changed your text: please add it back if you're fine with the result.
 
- .../selftests/drivers/net/netdevsim/Makefile  |   1 +
- .../selftests/drivers/net/netdevsim/config    |   1 +
- .../drivers/net/netdevsim/tx-ring.sh          | 278 ++++++++++++++++++
- 3 files changed, 280 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
+  rtmutex: Do not stop the chain walk early at a deadline task
 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/Makefile b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-index bb90fe89d9a1..4b77a2adf669 100644
---- a/tools/testing/selftests/drivers/net/netdevsim/Makefile
-+++ b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-@@ -15,6 +15,7 @@ TEST_PROGS := \
- 	peer.sh \
- 	psample.sh \
- 	tc-mq-visibility.sh \
-+	tx-ring.sh \
- 	udp_tunnel_nic.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/config b/tools/testing/selftests/drivers/net/netdevsim/config
-index 5117c78ddf0a..dc74c706d0ff 100644
---- a/tools/testing/selftests/drivers/net/netdevsim/config
-+++ b/tools/testing/selftests/drivers/net/netdevsim/config
-@@ -5,6 +5,7 @@ CONFIG_MACSEC=m
- CONFIG_NETDEVSIM=m
- CONFIG_NET_SCH_MQPRIO=y
- CONFIG_NET_SCH_MULTIQ=y
-+CONFIG_NET_SCH_FQ_CODEL=y
- CONFIG_NET_SCH_PRIO=y
- CONFIG_PSAMPLE=y
- CONFIG_PTP_1588_CLOCK_MOCK=y
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-new file mode 100755
-index 000000000000..0867a4506010
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-@@ -0,0 +1,278 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Exercise netdevsim's modelled transmit ring.  A ring sized with ethtool -G
-+# must not change the behaviour of a caller that did not ask to hold it; with
-+# the tx_hold knob set, the queue stops when the ring runs out, the qdisc
-+# parks the excess, an explicitly written completion frees slots and delivers,
-+# and a forced NETDEV_TX_BUSY is requeued rather than dropped.  The last case
-+# clears tx_busy with no ring armed, which must still restart the queue.
-+
-+source "$(dirname "$0")/../../../net/lib.sh"
-+
-+NSIM_PATH=/sys/bus/netdevsim
-+DEBUGFS_PATH=/sys/kernel/debug/netdevsim
-+PORT=ports/0
-+RING=8
-+NS=txring
-+
-+DEV1_ID=$((256 + RANDOM % 256))
-+DEV2_ID=$((512 + RANDOM % 256))
-+DEV1=""
-+DEV2=""
-+CREATED=""
-+
-+cleanup()
-+{
-+	[ -n "$DEV1" ] && ip netns exec "$NS" tc qdisc del dev "$DEV1" root \
-+		2>/dev/null
-+	ip netns del "$NS" 2>/dev/null
-+	for id in $CREATED; do
-+		echo "$id" > "$NSIM_PATH/del_device" 2>/dev/null
-+	done
-+}
-+trap cleanup EXIT INT TERM
-+
-+nsim()
-+{
-+	ip netns exec "$NS" "$@"
-+}
-+
-+qlen()
-+{
-+	local q
-+
-+	q=$(nsim tc -s qdisc show dev "$DEV1" | \
-+	    sed -n 's/.* backlog [0-9]*b \([0-9]*\)p.*/\1/p' | head -1)
-+	echo "${q:-0}"
-+}
-+
-+requeues()
-+{
-+	local r
-+
-+	r=$(nsim tc -s qdisc show dev "$DEV1" | \
-+	    sed -n 's/.* requeues \([0-9]*\).*/\1/p' | head -1)
-+	echo "${r:-0}"
-+}
-+
-+tx_packets()
-+{
-+	nsim cat /sys/class/net/"$DEV1"/statistics/tx_packets
-+}
-+
-+# wait_for_qlen <op> <value>: poll the qdisc backlog, true once it matches.
-+wait_for_qlen()
-+{
-+	local op=$1 want=$2 i
-+
-+	for ((i = 0; i < 250; i++)); do
-+		[ "$(qlen)" "-$op" "$want" ] && return 0
-+		sleep 0.02
-+	done
-+	[ "$(qlen)" "-$op" "$want" ]
-+}
-+
-+send()
-+{
-+	local n=$1
-+
-+	nsim bash -c '
-+		i=0
-+		while [ "$i" -lt '"$n"' ]; do
-+			echo x > /dev/udp/10.10.0.2/9 || exit 1
-+			i=$((i + 1))
-+		done'
-+}
-+
-+complete()
-+{
-+	echo "$RING" > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_complete" \
-+		2>/dev/null
-+}
-+
-+# Drain the qdisc, then free whatever slots are still held.  The extra
-+# completions matter: the last batch of frames fills the ring again, so a
-+# backlog of zero alone does not mean the ring is empty.
-+drain()
-+{
-+	local i
-+
-+	for ((i = 0; i < 250; i++)); do
-+		complete
-+		[ "$(qlen)" -eq 0 ] && break
-+		sleep 0.02
-+	done
-+	complete
-+	complete
-+	sleep 0.2
-+}
-+
-+port_name()
-+{
-+	local id=$1 name
-+
-+	name=$(find "$NSIM_PATH/devices/netdevsim$id/net" -maxdepth 1 \
-+		-type d ! -path "$NSIM_PATH/devices/netdevsim$id/net" \
-+		-exec basename {} \; 2>/dev/null | head -1)
-+	[ -n "$name" ] && echo "$name"
-+}
-+
-+require_command ethtool
-+require_command tc
-+
-+if [ ! -d "$NSIM_PATH" ] && ! modprobe netdevsim 2>/dev/null; then
-+	echo "SKIP: netdevsim is not available"
-+	exit $ksft_skip
-+fi
-+
-+if [ ! -d "$DEBUGFS_PATH" ]; then
-+	echo "SKIP: debugfs is not mounted at $DEBUGFS_PATH"
-+	exit $ksft_skip
-+fi
-+
-+RET=0
-+if echo "$DEV1_ID" > "$NSIM_PATH/new_device"; then
-+	CREATED="$DEV1_ID"
-+else
-+	check_err 1 "cannot create netdevsim$DEV1_ID"
-+fi
-+if echo "$DEV2_ID" > "$NSIM_PATH/new_device"; then
-+	CREATED="$CREATED $DEV2_ID"
-+else
-+	check_err 1 "cannot create netdevsim$DEV2_ID"
-+fi
-+log_test "create the netdevsim devices"
-+
-+RET=0
-+command -v udevadm > /dev/null && udevadm settle
-+DEV1=$(port_name "$DEV1_ID")
-+DEV2=$(port_name "$DEV2_ID")
-+[ -n "$DEV1" ] && [ -n "$DEV2" ] || \
-+	check_err 1 "cannot find the netdevsim ports"
-+log_test "find the netdevsim ports"
-+[ $RET -eq 0 ] || exit "$EXIT_STATUS"
-+
-+RET=0
-+ip netns add "$NS" || check_err 1 "cannot create the test namespace"
-+ip link set dev "$DEV1" netns "$NS" || check_err 1 "cannot move $DEV1"
-+ip link set dev "$DEV2" netns "$NS" || check_err 1 "cannot move $DEV2"
-+exec {NSFD}<"/var/run/netns/$NS"
-+IF1=$(nsim cat /sys/class/net/"$DEV1"/ifindex)
-+IF2=$(nsim cat /sys/class/net/"$DEV2"/ifindex)
-+echo "$NSFD:$IF1 $NSFD:$IF2" > "$NSIM_PATH/link_device" || \
-+	check_err 1 "cannot link the two ports"
-+log_test "set up an isolated namespace with two linked ports"
-+[ $RET -eq 0 ] || exit "$EXIT_STATUS"
-+
-+# IPv6 duplicate address detection would emit unsolicited frames on these
-+# ports and land in the delivery counts below.
-+nsim sysctl -q -w net.ipv6.conf.all.disable_ipv6=1
-+nsim sysctl -q -w net.ipv6.conf.default.disable_ipv6=1
-+nsim ip link set dev "$DEV1" up
-+nsim ip link set dev "$DEV2" up
-+nsim ip addr add 10.10.0.1/24 dev "$DEV1"
-+nsim ip neigh add 10.10.0.2 lladdr 02:11:22:33:44:55 dev "$DEV1" nud permanent
-+# Let any remaining stack traffic (link-local setup, timers) settle before
-+# the first delivery baseline is taken.
-+sleep 0.5
-+
-+RET=0
-+nsim tc qdisc add dev "$DEV1" root fq_codel limit 1000 || \
-+	check_err 1 "cannot install fq_codel (is CONFIG_NET_SCH_FQ_CODEL set?)"
-+log_test "install a qdisc that can hold the excess"
-+[ $RET -eq 0 ] || exit "$EXIT_STATUS"
-+
-+# A ring sized by a plain -G must not park traffic: only tx_hold turns the
-+# modelled slots into backpressure.
-+RET=0
-+nsim ethtool -G "$DEV1" tx "$RING" || \
-+	check_err 1 "cannot set the tx ring size"
-+sleep 0.2
-+TX0=$(tx_packets)
-+send $((RING * 4)) || check_err 1 "cannot send"
-+wait_for_qlen eq 0 || check_err 1 "qlen stayed above zero: $(qlen)p"
-+sleep 0.2
-+TX1=$(tx_packets)
-+[ $((TX1 - TX0)) -lt $((RING * 4)) ] && \
-+	check_err 1 "only $((TX1 - TX0)) of $((RING * 4)) frames were delivered"
-+log_test "an armed ring does not park traffic while tx_hold is off"
-+
-+# With the hold on, the queue stops at the ring size and the qdisc parks the
-+# rest; the frames are delivered only as completions are written.
-+RET=0
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
-+	check_err 1 "cannot set tx_hold"
-+sleep 0.2
-+TX0=$(tx_packets)
-+send $((RING * 4)) || check_err 1 "cannot send"
-+wait_for_qlen gt 0 || check_err 1 "the qdisc parked nothing with a full ring"
-+log_test "a held ring stops the queue and parks the excess"
-+
-+RET=0
-+drain
-+[ "$(qlen)" -eq 0 ] || check_err 1 "the qdisc did not drain: $(qlen)p"
-+TX1=$(tx_packets)
-+[ $((TX1 - TX0)) -ne $((RING * 4)) ] && \
-+	check_err 1 "$((TX1 - TX0)) of $((RING * 4)) frames were delivered"
-+log_test "completions drain the ring and deliver every frame"
-+
-+# A forced busy return leaves the skb with the qdisc, which requeues it; the
-+# requeue counter proves the BUSY path was taken, and clearing tx_busy must
-+# deliver the frame without a completion.
-+RET=0
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
-+	check_err 1 "cannot set tx_busy"
-+sleep 0.2
-+RQ0=$(requeues)
-+TX0=$(tx_packets)
-+send 1 || check_err 1 "cannot send"
-+wait_for_qlen gt 0 || check_err 1 "the busy return dropped the skb"
-+RQ1=$(requeues)
-+[ "$RQ1" -le "$RQ0" ] && check_err 1 "the skb was not requeued"
-+log_test "a forced NETDEV_TX_BUSY requeues the skb"
-+
-+RET=0
-+echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
-+	check_err 1 "cannot clear tx_busy"
-+wait_for_qlen eq 0 || check_err 1 "the requeued skb did not drain"
-+TX1=$(tx_packets)
-+[ $((TX1 - TX0)) -ne 1 ] && check_err 1 "the requeued skb was not delivered"
-+log_test "clearing tx_busy restarts the queue and delivers the skb"
-+
-+# With no ring armed, tx_complete refuses the write, so clearing tx_busy is
-+# the only thing that can restart the stopped queue.
-+RET=0
-+nsim ethtool -G "$DEV1" tx 0 || check_err 1 "cannot disarm the tx ring"
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
-+	check_err 1 "cannot set tx_busy"
-+sleep 0.2
-+TX0=$(tx_packets)
-+send 1 || check_err 1 "cannot send"
-+wait_for_qlen gt 0 || check_err 1 "the busy return dropped the skb"
-+echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_busy" || \
-+	check_err 1 "cannot clear tx_busy"
-+wait_for_qlen eq 0 || check_err 1 "the queue stayed stopped: $(qlen)p"
-+TX1=$(tx_packets)
-+[ $((TX1 - TX0)) -ne 1 ] && check_err 1 "the skb was not delivered"
-+log_test "clearing tx_busy restarts a queue with no ring armed"
-+
-+# Releasing the hold must give the parked slots back.
-+RET=0
-+nsim ethtool -G "$DEV1" tx "$RING" || \
-+	check_err 1 "cannot re-arm the tx ring"
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
-+	check_err 1 "cannot set tx_hold"
-+sleep 0.2
-+TX0=$(tx_packets)
-+send $((RING * 2)) || check_err 1 "cannot send"
-+wait_for_qlen gt 0 || check_err 1 "the qdisc parked nothing with a full ring"
-+echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/$PORT/tx_hold" || \
-+	check_err 1 "cannot clear tx_hold"
-+wait_for_qlen eq 0 || check_err 1 "qlen stayed above zero: $(qlen)p"
-+TX1=$(tx_packets)
-+[ $((TX1 - TX0)) -ne $((RING * 2)) ] && \
-+	check_err 1 "$((TX1 - TX0)) of $((RING * 2)) frames were delivered"
-+log_test "releasing the hold returns the parked slots"
-+
-+exit "$EXIT_STATUS"
--- 
-2.43.0
+  A task boosted by a SCHED_DEADLINE task runs on the parameters of its
+  donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
+  priority inheritance with multiple scheduling classes"),
+  rt_mutex_setprio() copies the donor of the top waiter to the owner,
+  not the waiter itself: a waiter in the middle of a chain can be a
+  SCHED_OTHER task, with no deadline parameters of its own. So the
+  owners along a deadline-boosted chain all point at the deadline task
+  at the head of the chain, unless they have an earlier deadline of
+  their own.
 
+  For example, O and M are SCHED_OTHER tasks, and A and B are
+  SCHED_DEADLINE tasks. A task points to the lock it waits on, and a
+  lock points to its owner:
+
+      A --> L1 --> M --> L2 --> O
+                   ^
+                   |
+      B --> L1b ---+
+
+  A has the earlier deadline, so M and O run on the parameters of A.
+
+  When a waiter changes, the chain walk passes the change down the
+  chain, one owner at a time. At an owner in the middle of the chain,
+  the walk stops early in two cases, because nothing below can change
+  then:
+  - the owner already waits on its lock with its current priority and
+    absolute deadline;
+  - the waiter which the walk followed to the owner is not its top
+    waiter.
+
+  These checks compare only priorities and absolute deadlines. Since
+  that commit, the walk also passes down the donor, and the checks
+  don't look at it. In the example, the donor of M can change while M
+  keeps its priority and its absolute deadline: M sleeps on L2, so it
+  is not replenished meanwhile. The walk then stops at M, and O keeps
+  the old donor. Each of two events gives M the donor B, and leaves O
+  with the donor A:
+  - The wait of A on L1 times out. The walk from M stops at the first
+    check.
+  - Another task switches A to SCHED_OTHER. The walk from A stops at M
+    at the second check: A is no longer the top waiter of M.
+
+  O keeps the donor A until it releases L2. This goes wrong when A
+  leaves the class or exits:
+  - If A switches to SCHED_OTHER, its parameters are cleared at its
+    0-lag time. replenish_dl_entity() then gives O a deadline of now,
+    and the deadline tasks on its CPU miss their deadlines.
+  - If A exits, O reads its parameters from freed memory.
+    "sched/deadline: Hold a reference on the deadline donor of a
+    boosted task" keeps them readable, and the first case applies.
+
+  The locks can be PI futexes. Only setting up the deadline tasks
+  needs CAP_SYS_NICE: timed FUTEX_LOCK_PI calls and a switch of one's
+  own task to SCHED_OTHER need no privilege.
+
+  Fix this by not stopping the walk early at an owner with a deadline
+  priority.
+
+  sched_setscheduler() can also change the donor of a blocked task, and
+  then calls rt_mutex_adjust_pi(). That function makes the first check
+  before it starts a walk, so skip the check there as well.
+
+  The cost: a walk through a deadline-boosted chain always goes to its
+  end, and calls rt_mutex_setprio() at every owner. Such chains should
+  be rare and short, and max_lock_depth still bounds the walk. A
+  following patch keeps those calls from replenishing an owner whose
+  donor did not change.
+
+  Both outcomes were reproduced in a VM with one CPU, with a third
+  deadline task running 3ms jobs every 50ms while O held L2. Without
+  this patch, it missed 1 or 2 of every 3 deadlines. Without the
+  reference patch too, KASAN reported a use after free in
+  replenish_dl_entity(). With this patch, the third task met its
+  deadlines and KASAN reported nothing, with and without the reference
+  patch.
+
+  Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
+  Cc: stable@vger.kernel.org
+  Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
+
+About the cost paragraph: the walk also calls rt_mutex_setprio() at
+every owner, and for a deadline priority that re-enqueues the owner with
+ENQUEUE_REPLENISH, also when nothing changed for it. That is the refill
+Sashiko asked about [1]. You answered there that tip already does this
+to M on a no-op sched_setscheduler(). That's true, but only for M, and
+the caller needs the right to change the scheduling of M. With this
+patch, any FUTEX_LOCK_PI on a lock of the chain does it to every owner
+below, and futex PI waits always walk the full chain. A SCHED_OTHER task
+looping timed locks on L1 is enough to keep refilling O.
+
+That's why I'd add a small patch on top, which only replenishes an
+owner when its donor changes:
+
+---8<---
++/*
++ * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
++ * is? It picks the donor of @pi_task when @p has no deadline parameters
++ * of its own, or when @pi_task has the earlier deadline, and @p itself
++ * otherwise.
++ */
++static bool dl_donor_unchanged(struct task_struct *p, struct task_struct *pi_task)
++{
++	if (!dl_prio(p->normal_prio) ||
++	    (pi_task && dl_prio(pi_task->prio) &&
++	     dl_entity_preempt(&pi_task->dl, &p->dl)))
++		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se);
++
++	return p->dl.pi_se == &p->dl;
++}
++
+@@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 	/*
+ 	 * For FIFO/RR we only need to set prio, if that matches we're done.
++	 * For DEADLINE the donor must match too. A chain walk calls in here
++	 * at every owner of a deadline-boosted chain, and the re-enqueue
++	 * below would replenish the owner for nothing.
+ 	 */
+-	if (prio == p->prio && !dl_prio(prio))
++	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
+ 		goto out_unlock;
+---8<---
+
+It makes the same choice of donor as the boost branch below it, so a
+change of donor still goes through. I tested it on top of 01, with and
+without 02, under KASAN, with the reproducer on one CPU. I added an
+external SCHED_OTHER process looping 50us timed locks on L1. Without
+the guard, O was re-enqueued once per lock attempt (about 45k times in
+2.5s). With it, O was re-enqueued twice, at boost and at release, as
+on tip. The switch and exit cases still pass, and so do the deadline
+selftests. I couldn't turn the refill into a missed deadline for C,
+though, so this is about closing the path more than about a failure
+I've seen.
+
+If it makes sense to you, feel free to carry it as a separate patch
+after 01, or to fold it into 01, whichever you prefer. If you fold it,
+the last sentence of the cost paragraph needs adjusting.
+
+Thanks,
+Juri
+
+1 - https://lore.kernel.org/all/20261216222630.904622-1-mathieu.desnoyers@efficios.com/
