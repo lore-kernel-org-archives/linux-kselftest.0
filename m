@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797469938;
-	b=IXRpGp+sgL1O3HEMxypD3ScABA6aCkvKttHAG3YjSLPuEhxdmdk3IahSOKA33b5YWn2P
-	 zb7HjDY1xM2HFeoWX881VoaixfbdZTAQbPcU/xgeh+hvxdTjUzpRpI3SDrSvXQLE1SHtq
-	 D/faewjf4e4A9hrgveT2AfC+5Ukd/0i8y7xxWbv1qGUG2FjZraRwYbLJ/uSyJB11E2CpD
-	 +1V53QXrF6uoK+SvGh6PkPoj7o+53mH/qE9YoxJkHe9dEhAfr0kvG4UBu2B6xsXKLuaq6
-	 JeETENEdM3EdyUHx1tY2AD6NOLFNW71NZTpakIReSmwf2+s1e+vX5kMY4rEMrujliVw==
+	t=1797470601;
+	b=xP0UhTQ0us1Ksrz75tJl15BTL2CVH78MmXuyI1DS7pOqSckJjOow59QMlrzfOqNT7i12
+	 NWJqRODHOq4WfiEIhxc+StHUDAF0CWmqChHlow8qLDj/+wlpa1oMppAZIWuwSXvq0pt5P
+	 gNFMyfRPUSecoOOEJKRzTo9fxNEayabMqleYLR3jj8b79q31fWl7f+YJEnOj4/G4nAAyx
+	 eq1GBVEPpKHSj6m8JlI6rnOuXdFMWN9Gmz1JE07hz6vS71An4ddcAzD/QFhuWxqZt8zor
+	 CKrvyeONlq+c52pEdv4mCCMMBB2ekcMP6LCO7IZvAU6iiw7d32upR8G113ZRf79Wn0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797469938;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=l6SIky73d1Xd478bCWQBaqKlP5FtVgupeCHWRHQIe3s=;
-	b=pnKwL2BLiAZdUPPurAHqTsLE54YwYMww5SlYzZ2Ak7KEuREr1U0LD789C70Ijnt1TLNm
-	 CZn29M2si+vhNQfBeM27QfXMjJLB9pJjLqDi1XkUyND5CEgR3P1xYttGLuInIJU4UihyT
-	 3zBC9XfELlPqEJZ0ZQFvRIEmLmhQzAeSHCiwtIEarwEA9QjhMUafo9adDTFpGG5H0y3+g
-	 WyqQzHEE+xNH7vXSSKTSS1gvmm7L9lBTny04CvfUARHSzMUknu8VlKoYc920j31+oeBs5
-	 tJulT82+cvNunV1QNw6DUSLMiaVpmfdU9/PEejZxRRXgMIVBK1s9d24BCmVWN/5Jh3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=H42VQCdiNXWzywd0xB78hLHSvRDXwXfwdUeeSXJwsRM=;
+	b=iWF8s/e9+ewKHGCd7Zs+kgL/lOYihtMBJEelizQ85icB+yjE7NRPwwcOArCrq8MDzovX
+	 TInoHVdd3ziYusS7yNJLNyUGo5v/XCdygIcUvjfloPHmS2+Snk/fT30Q4BgxEOzwK/N1E
+	 55VU1nUjDJHXVAoHumyAatr1Lk92mOgMSBJ3QgKPkFWpR1ZFgEQMhIBZ5XEB+gks8TouO
+	 hbkAjyiGloydj2zGsw3y641t+UVIb4KS8VPnjE8RhfM4fGKD/18QeTej+58sB/qcDs6Yc
+	 p8UjxsEfvBzruplfEc49I91zqdpOe9bnlDAoar++X8cP+fdLZVGwoyotiVjnU27ABzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r3sNguum;
-	arc=none smtp.remote-ip=91.218.175.95
-Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--avagin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vz+rv4n4;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3332A606A320
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3332A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB05606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 01:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB05606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r3sNguum
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Gkbds1R42j9EzR7ZYpLRwOAUqhDm4SEZqsuNf5+5qyc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797469935; v=1; x=1798074735;
- b=r3sNguumPtmX4w/NZK57tdkvGy8uJOqw2YHlouA8CHyfe19ielMf49xfynwQJRLDrYWmoNTn
- pyjUJjkRKtT7Vo1tylkYuEOSMXL4ko4DLNebTbDQ4rXW/SSWV+f02p7r0lT0NSS34fNIncDROkw
- ZhKc5seu/ES77SpUGhti1d0o=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 5c0b27713816e7d9;
-	Thu, 17 Dec 2026 01:12:15 +0000
-X-Mizu-Trace-ID: 5c0b27713816e7d9
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 09:12:07 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: sstamou@redhat.com, davem@davemloft.net, edumazet@kernel.org,
-	horms@kernel.org, kuba@kernel.org, linux-kselftest@vger.kernel.org,
-	netdev@vger.kernel.org, pabeni@redhat.com, shuah@kernel.org,
-	willemb@google.com, liuhangbin@kylinos.cn
-Subject: Re: [PATCH net-next v3] selftests: net: nat6to4.sh: clean up network
- namespace on exit
-Message-ID: <ayM256VCGvU11Rde@fedora>
-References: <20261215110149.39630-2-sstamou@redhat.com>
- <179742154379.3136.8403880183898524793@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vz+rv4n4
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57fc242db57so168929b6e.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 17:23:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797470600; x=1798075400; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H42VQCdiNXWzywd0xB78hLHSvRDXwXfwdUeeSXJwsRM=;
+        b=Vz+rv4n4NoIm0frigc7jSSwhsJzFRHQgqQVVP1RgkZQu1PCP9Bm/jxUQLY3JYYjzLq
+         +GvjHiBcOZKf9UmTLfawtFnrkC2I7afscXqhAustHL1YU0llTAX7XimrjfPqr9W8aYEV
+         vC6fYTiJoC0wDrGp1yc2CKEGnfBUvTl2Mo+aZ3Bhef+iNb7Uq6VXeoUXLJQNbd9QC8OD
+         TcY7ZID7ejtsltFprOf0Pt0GPh71foWDVk8DpT48qESuvP6UuT+h1agU/ZE+PqF8xu+g
+         6GOYXANZ7Enl+FWtk+CZNHuIwWSWvSeydwm0MnxNlIsJOKMmXSQ9wPyiAtd8HRtbRF+g
+         6Zkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797470600; x=1798075400;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H42VQCdiNXWzywd0xB78hLHSvRDXwXfwdUeeSXJwsRM=;
+        b=LqRtMe9FzG/utbRukB1nSu1hVoE7Jim9asBGE1gzIFBczX7USIn1gy6tZXkjxxP1x+
+         zICX6DZi+9X9S0Lay+LJQPE4AvSQeDzfJBGej5ROO5y/pkjbIHFpQOwverMWrE2aJppm
+         mb+fDwjOWpoqckTBS9sn6LCDqLVEhJwdZYei3ClhDqqjSBq6/WXlIRCjg5ZGxrQksCiV
+         FtwKLKNOXso5+wMKAOpjZ+aOq4bzSbluCEKPNoWWfEW0EaUGiZIIdULNGugC8XW9ZRCC
+         wxi2bhLNXXCArL7rb/Z6XNSd6cdGEw0mX46IX9aSCpi4Gk0jQJoxuq54hF3pJwWYb/r4
+         Ol/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHn13HqGWLfCJNuVuMMttANf1lkWK7JnSpx+2STGkIpvZ0zTIojC5F7GzVbUHl2JMS2oWa8VJf62hYkQyANZMo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZraOFn6frT4S7OFFn5c4ZvWSF6fqGVQXwHO078kM0YKAq/x93
+	RqpRw27Sd1mk23zXyje6sCkJSdSqBY/XH6Gs+atNDsY889As5u6biyhJLuUyZQnlDfkCPrGBn5X
+	CUqSqlQ==
+X-Received: from iobl3.prod.google.com ([2002:a05:6602:28c3:b0:9ea:223a:6eb3])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:318b:b0:57d:108f:2461
+ with SMTP id 5614622812f47-58272db3fffmr158058b6e.30.1797470599515; Wed, 16
+ Dec 2026 17:23:19 -0800 (PST)
+Date: Thu, 17 Dec 2026 01:23:03 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,108 +75,70 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179742154379.3136.8403880183898524793@kernel.org>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217012307.1618576-1-avagin@google.com>
+Subject: [PATCH v3 0/3] selftests/mm: a few minor fixes in soft-dirty and
+ mremap tests
+From: Andrei Vagin <avagin@google.com>
+To: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Andrei Vagin <avagin@google.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 11:45:43AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The EXIT trap is installed even when `ip netns add` fails,
->   which contradicts the patch's own v3 changelog.
-> - [Low] The patch fixes a real, user-visible bug: every run of
->   tools/testing/selftests/net/nat6to4.sh leaves a 'ns-peer-XXXXXX'…
-> 
-> --
-> 
-> selftests: net: nat6to4.sh: clean up network namespace on exit
-> 
-> This patch adds a cleanup() function and an EXIT trap to nat6to4.sh. The
-> ns-peer-XXXXXX network namespace that the test creates is then deleted
-> when the script exits.
-> 
-> > Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> > Signed-off-by: Stella Stamou <sstamou@redhat.com>
-> 
-> [Severity: Low]
-> Should this patch carry a Fixes: tag?
-> 
-> All lines of nat6to4.sh at the baseline come from the commit that added
-> the test. That version ran ip netns add "${NS}" and never deleted the
-> namespace. The script is listed in TEST_PROGS in
-> tools/testing/selftests/net/Makefile, so every run of the net selftests
-> leaves a namespace behind.
-> 
-> Something like this would help route the fix to net and stable:
-> 
-> Fixes: 567766954b2d ("selftests: net: add test case for NAT46 looping back dst")
-> 
-> > diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-> > index 0ee859b622a4b..8d275b6d78a61 100755
-> > --- a/tools/testing/selftests/net/nat6to4.sh
-> > +++ b/tools/testing/selftests/net/nat6to4.sh
-> > @@ -1,9 +1,15 @@
-> >  #!/bin/bash
-> >  # SPDX-License-Identifier: GPL-2.0
-> >  
-> > +cleanup() {
-> > +   ip netns delete "${NS}"
-> > +}
-> > +
-> >  NS="ns-peer-$(mktemp -u XXXXXX)"
-> >  
-> >  ip netns add "${NS}"
-> > +trap cleanup EXIT
-> 
-> [Severity: Medium]
-> The v3 changelog says:
-> 
->   v3: Set the trap after "ip netns add" succeeds, so a failed
->   namespace creation doesn't try to delete a namespace that was
->   never created.
-> 
-> Does the code do that?
-> 
-> The return status of ip netns add is not checked, and the script has no
-> set -e. So trap cleanup EXIT is installed whether or not the namespace
-> was created.
+This series fixes three issues in the mm selftests:
 
-OK, set -e looks a good choice.
+- __get_smap_entry() only matches VMAs that start at the given address,
+  so softdirty_supported() can fail to find the VmFlags of its test page
+  if the page is merged with an adjacent VMA.
 
-> 
-> If ip netns add fails, for example with EPERM when run without root, the
-> script keeps going. At exit, cleanup() runs ip netns delete "${NS}" and
-> prints a spurious error.
-> 
-> If ip netns add fails with EEXIST because a namespace with the same
-> mktemp -u name already exists, can cleanup() delete a namespace that
-> this script did not create?
-> 
-> Would something like this match the changelog?
-> 
->     ip netns add "${NS}" || exit 1
->     trap cleanup EXIT
+- map_fixed_noreplace and mremap_test don't build with older glibc
+  (MAP_FIXED_NOREPLACE needs 2.28 and MREMAP_DONTUNMAP needs 2.32).
 
-And with this change.
+- madv_populate's test_softdirty() fails when THP is enabled and
+  transparent_hugepage/use_zero_page is 0.
 
-Thanks
-Hangbin
-> 
-> If a skip code is preferred instead, note that this script does not
-> source lib.sh, so ksft_skip is not defined here.
-> 
-> [ ... ]
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215110149.39630-2-sstamou%40redhat.com
+Changes in v3:
+- In __get_smap_entry(), skip continuation chunks of lines longer than
+  the buffer and also match the permissions field in VMA headers so
+  split long file paths cannot be misparsed as a new VMA header
+  (reported by Sashiko).
+
+Changes in v2:
+- Reworked __get_smap_entry() to find the VMA containing the
+  given address instead of avoiding VMA merging in
+  softdirty_supported() (suggested by David Hildenbrand).
+
+v2: https://lore.kernel.org/all/20261214233158.1683994-1-avagin@google.com/
+v1: https://lore.kernel.org/all/20261208234322.886919-1-avagin@google.com/
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: linux-mm@kvack.org
+Cc: linux-kselftest@vger.kernel.org
+
+Andrei Vagin (3):
+  selftests/mm: find the VMA containing an address in __get_smap_entry()
+  selftests/mm: include linux/mman.h in map_fixed_noreplace and
+    mremap_test
+  selftests/mm: disable THP in madv_populate test_softdirty()
+
+ tools/testing/selftests/mm/madv_populate.c    |  7 +++
+ .../testing/selftests/mm/map_fixed_noreplace.c        |  1 +
+ tools/testing/selftests/mm/mremap_test.c      |  1 +
+ tools/testing/selftests/mm/vm_util.c          | 53 ++++++++++++-------
+ 4 files changed, 43 insertions(+), 19 deletions(-)
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
