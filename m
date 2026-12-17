@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527521;
-	b=wKegmmuJxvG+Ka45NuZDNcQOh1qsdhBye7a+fJUA0rgPQXXHYs7sE1OvGafR9bnKZnhG
-	 TSBQIXNUESp1otydsSBCWGw3Ha9oGoDEJ1vpHnWkFuKz5wA+w4Wi1ZYoOTFSPWaGnZGgZ
-	 6ANUEUFPwpMfDXSLBPni+4NuDR4Kv0317nvxCSZTDVuBkpZF0/2SHP4+evPXn65EoDZqn
-	 AXLbNqxJPJUJ2LKDE3nAh9tmN8bZjrv2PwXpaMa6HFPPJ+CLqrK/0Nb7cCzdJEuYSiwwP
-	 cGZMN5JCa4wsK+B/7xFbEX3tGBat8/qN/h5GkhJXSs9jhdUQ8XPkcKJQzjp0d5PzMiw==
+	t=1797527522;
+	b=yEOj8KOlVav9/KHzeH9gcGhXwNt7ikVkTkqDMTL+5RKgTkT8NfZhv95LnJg1SEa3rzMl
+	 xSZ5KZxH7ShbxV3CdV8N1WnKcyogDVTwmW/gQSzpaUxktALfR1AwwXMZmVxa8WpGCCyVO
+	 yWRqM4ekhWTOGyq/TEE5c67iiXLHVHmnbQlPmehBa+GxtPoxnXcO1IOT/sTYjlSLzX20P
+	 lkiMqW4zigetLvfpU33TO6Eayye/XFwHN7K45vHb36Q93rHl9FuQIecD8gHz9xB1pe9El
+	 bH89OOevF1LUOX3KFNsCuTyKlociaC6fefcwO/PySfWx7zvwotqZsXKEAwiryOrwLrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=h6GPL6nI07Sn60ia7W9Gupm81HETbkDyOuofRdY4NXM=;
-	b=U1HyBnAZeyb4sQOB0s7+WzSOJKLS9Punaf4v29uiR/pMpk/nmnD7Nev7+2TE1pLarKPQ
-	 I58YwdnMma6F7RUtcS/9NtWawwJMel+ejHTU4Xc660usMxK2r3g1p/u1K70J7FNtFrN4e
-	 qrq52dsNvOpkHqWpsTBOhMJBWCFqFkvlE/SP8h7w72tI5UQGZciJ4LGb2h7xoMJEUo+pV
-	 WiREitIZdVFPVnAk2aE04eka9KOt4s+9YBmwF/sAjxA3ur76SMs5tTG0RMCpRrKVbXlqs
-	 HsVmnfuGDsiD0Ly0xdqSHrlZNSVbURVdiV1ES2HvVilH9JcHASyuLiOt3G6K9Ea+Bbw==
+	bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
+	b=5hipccgazPsC4QdYD3JpV7kbp/amUtBccaKeItQ9qx2VtQ9OwfDWUyevjwOCFZ26Vbbd
+	 6tN9tG/Yyb528Ntrq9bUJpLqIc0mQuQIippTTpZtsjhPSUhPDXMsFtbAd3KAR+hWiGMf1
+	 bF4ZQwetwalMMRfPjS+CPQz0+7gt6Xv2111KIX3UYOkty2Vj2NgyethdwpkISMY3F/+Qq
+	 L4ZKXDC0Zl5953L+I8gKCoSGRKxFDehlQP+21mY8/+1M+KI654SrOVcOljwuPqLmwaAJy
+	 CuNhEToB6l3hHen/cZ+baVKzmae9wnbZeJB+625HIPHaNZh59SZXnj28J5okHnOrN7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKbBU1Q5;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz+b3v2Q;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F923606B4C1
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F923606B4C1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAC9606B4FD
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:12:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAC9606B4FD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKbBU1Q5
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso9077515e9.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:12:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz+b3v2Q
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so7858165e9.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:12:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527519; x=1798132319; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527521; x=1798132321; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h6GPL6nI07Sn60ia7W9Gupm81HETbkDyOuofRdY4NXM=;
-        b=JKbBU1Q5qHbEQXddd/fbWlac1g71KtdGQpx5o8cVA4rO3ssRDYY3+KvXZpeMQO3+lJ
-         NEVXgEKcoQphS4WPdGsTtFxBfBsfrtrZS6EKVMBb3Vguiyvl/hbKyQ2Z/u1MBSY0CBCQ
-         PKpHY1PDmz+RjHxQd1nynelTdm+luAe/cG9Ev7r1/BSyaMnk9DTcFf0jxdIltBFlQTBr
-         +3ioDP8WdkQm5cmO75nv13mVna+K2b2Kzup6h/5QB54wkC6+aeEyZbz9n+b//C8eQUd3
-         gI8Uc1huAMehG2bh1knaAeiIBXuiwPgNJxgIyiQy5u+bXgxGL+1ze6rXZW6aY4POTLlh
-         Zofw==
+        bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
+        b=oz+b3v2QGTcvA6/vdIbCIgd6SW/QWX18889A92NhUjNCPS/mLIJECWJB6dgFXT1x9W
+         EBVV4NwTHpcv+jQNWoMjxUtWkWn1ii+bPaxfGEWiH7/3tnkWR5wxC3mB3Wlsz47FawJU
+         D2OM+JDgjOHtmMPXz0ZXRWxXrhQMOms4lEh1Ma5Y4u9zxhhV4V2D/EPRJi3xCryNfxWA
+         DiHUf03y372a/4IgLfw3s3CFg/guz9cmtOC5Yebga8+jCpLW1zxh1gxff7stnbzPyAaz
+         VphPfhktTYM5HbCSKoU1xIJvfLBZgAOWXiOv0Oc5klYF2u6c3TvXtvoq4byi3E+BaL6i
+         Livw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527519; x=1798132319;
+        d=1e100.net; s=20260707; t=1797527521; x=1798132321;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h6GPL6nI07Sn60ia7W9Gupm81HETbkDyOuofRdY4NXM=;
-        b=dozl5iDaiu3HW0purHAFOydos6QP6+F0t36mShhRTDF+XiIM/80We33gYIwX54aBRi
-         /wSmzMFIafIQzXTIDQsE97ODWnJlCBSHObdteOz8rI8XilZIBKhOsMbtJqLN+ckbFGvn
-         fWTHogl6rW5XyioU65JqQISckG9SETPYS4NSw9Yi292H+tgyp1DKoD6CEX+WhL5bDrlo
-         Pvv7FHmxDE6nQSwcgOLAfGcLefJb7jaIrEKUEr4oqevFARLRf+dOPYNew13fH/BewT9u
-         jt+Ot7dpFjAXJsbgPMwy70EtHHu5O05tD3U/aSu7/m1HIqOYJgHbvL9/GtKisTlQ3K9p
-         2H7A==
-X-Forwarded-Encrypted: i=1; AL+hErEEQBLU5qdBig/kjbPWlbd+l3V6WBCRYO5rUnBtwA+HOU46ty2AIDIe6Xz6/5T2azt1EArM/QfZ9VHxKOT6ElQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbLjQCjv2SqLFrwI9sHI9zQcCkxsO57+esZSeCRO03gqtHJKma
-	wm7mHhdVVnlr0C/Ka7tHp0sgnb+kJtWeM0NoCcwSiG5e15kf4pWYtFPL
-X-Gm-Gg: AZFdTZdRoG4sQfriJ2a2gcVcfJSVoVW7vCta/pkxPNCzn1sv0IDOG10bvxYcgOV9+lO
-	xq4nlTD2an328NHWQO+QfAcF6rXmcZGNblr2+WiUFf23/C0DVokqY7UxyVWR1r+wU6OikGykjGQ
-	D6Fjli8Lj9C2wKsn7cTzKPdKNG9LmJf2XRavhdOLCgfvkBnt6hSs1OmUiQm/5MwWZdsEeYuDdb9
-	24xqWGXN9NFwYJV0ubBd2flqR7ClCBjYI0pSjwm/niOW+1sLOr6jV9xe4NPYG7ZG0PZzO1KE1E7
-	sB7ACIFd3kg9nG5Ju5trOJE8wUTMErf5VXqXECD6NN1k+uERnZyMbLWiO297n8xhtbNGyuPLmAG
-	UtS8BXC8962Mk4uUa07D+cPLxi/ZcX+Hv3Vm+V+DwdLExr5kKXGaccwd1sCdGwVySmWVJdFJRv2
-	5dTePRzUCGaaAjlwa1jZi0YFErjJS+2bgzdCMJQ9FhWwQ1JqixjZAee+2WTiSK2x/Wb0L6m+cCP
-	IQuCpOZAbwqsUozfQ0li38V0aFTjhav6G1yyRY+j3H0mSHAu5GisM/CfpCY5k/psRrLTjO9Zzrv
-	fWXO7hxwyZvulcDa6WSQJ5c7R4lUbtAoHoZz2Nu1TaqmEqx/QXHRT/6FGYrBfqQ+1f3s9HST2Mw
-	=
-X-Received: by 2002:a05:600c:4e03:b0:4bd:8f32:ac1a with SMTP id 5b1f17b1804b1-4bd9e0ba925mr46521555e9.13.1797527518695;
-        Thu, 17 Dec 2026 09:11:58 -0800 (PST)
+        bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
+        b=RQNgPHMakvj7ZQXO8xO+oUQoCAhXwW7UsqK+jWEY9h8pLWIFMrwFu332frGx93jL2j
+         A0wKXqSKTn1ZGfrNZKxLrMKjIsn8UCUDy+p7gTNv3KauDYPxh9BljpGDkqUnHv/bOJ5Z
+         0tTHZEr9qdzBk5OwxBK05f6q68e9vqtZPU6vazRBWL/m25ZBuL8qzya/p5CmeUS5whqx
+         hzi1y68I6G9yNfVJ50uUotqtIx0p8f0OEUHvD1Ie5fnnwSB8EUwR2szISLmYE4DpzT1E
+         +zpDfTGLGiHFfsXkmfL2RfqPJekMwBvHTqFHaWS0WP8u3DoTiT2tugv/oIoNeJrJbhcA
+         IJzA==
+X-Forwarded-Encrypted: i=1; AL+hErGcb/hED7+4u+Izi0HuuOQTt1qdob0C13HgWdY0Aadr5AIqHvwg0I7DmL4oaRGd6pk8UTqCREXYxajd6X9ZX2E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF88d98SEdUM/xHNjpgj69t5Qd7gsfnx+2Uin2rVZJtMa/1O6JA
+	JotZ2dYC9WgTVeqRd7vu9t9wbqJyv7f5YEaUf3qgLWzPJVTrc39iP3IORnrfaw==
+X-Gm-Gg: AZFdTZfCgn92pQvGmICqA+FN8qDiOylW/8WRZ2OIAXH8r6vdXkQWKAyG26nuPRlnCv3
+	kb+xbQhFBnlvLPLJj2OV+aA0PRPv6Rix5bg8xbln7cXDmBuJmUPq1rlxQgwNiU3aCL6JqfcvZ/8
+	fJzC0BqNhv9OwfM6VY1sxUYboYuEOnT3RAjxiLnd75m7EkdcfkIbHVXVHlNWMYcf8DlmIbk9EBZ
+	A0Tb72xIQJWTGkyl1y+65htKV/oqnYNb/AzVjDKRNpj3ZaECNgyjtBgl9s5OYBY6f94X8Y/ZSCp
+	vyInpzEAQ2carayY3Am8ZKtDNQiotmp6tFy6fW9hNshknWovUqKSZ/sG9ehpjEdVmeK3wXiq58h
+	UyxoRKcl/TV/2qLXxY9iL8TnsUTzWu4f+C5msZ0r/E/v1v1YqaEcjww4PE0a5lJ2LorULJKM5G2
+	2WjqRWs85LZwDmEIKcdeY+A4OeP1L0xA1PIMz2DdBRSVww5N8IRKKM+a09evZ89a/QD4HYyr114
+	5Ypl/yE9c1yEn++B+INAOp2mIrbZaDcCt7kj5MI87F7zvUeq6uOe0MnaHfKQKoCCt9whpiU6nYJ
+	2y1dJVZsBOnz3Njz/V5lwoaa8vlbVXUjgVs2GYbFU4SUhcx21FNHGd2IU6xsMopM9nAk1hGJfc2
+	2Ae9ovCYtJuPo8KCWsf47
+X-Received: by 2002:a05:600c:3b8f:b0:4bd:93ee:fd9e with SMTP id 5b1f17b1804b1-4bd9e0ce0e6mr40679645e9.21.1797527520508;
+        Thu, 17 Dec 2026 09:12:00 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm13671699f8f.31.2026.12.17.09.11.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3704aaasm4040435e9.1.2026.12.17.09.12.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:58 -0800 (PST)
+        Thu, 17 Dec 2026 09:12:00 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:11:10 +0100
-Subject: [PATCH v3 20/27] selftests/landlock: Fix the snprintf() error
- check in matches_log_fs_extra()
+Date: Thu, 17 Dec 2026 18:11:11 +0100
+Subject: [PATCH v3 21/27] selftests/landlock: Use _exit() in the
+ named_pipe_ioctl child
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-20-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-21-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -106,29 +106,26 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-By storing the snprintf result in a size_t, the chunk_len < 0 check
-could never be true.  Store it in an int instead, matching the return
-type of snprintf().
+In the named_pipe_ioctl test, use _exit(2) like in other places.
 
-Fixes: 316d06b01130 ("selftests/landlock: Add audit tests for filesystem")
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
  tools/testing/selftests/landlock/fs_test.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index e78e1483e7cb..a982db01a87f 100644
+index a982db01a87f..dee91d942061 100644
 --- a/tools/testing/selftests/landlock/fs_test.c
 +++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -7504,7 +7504,7 @@ static int matches_log_fs_extra(struct __test_metadata *const _metadata,
- 				     (extra ? strlen(extra) : 0) + 1;
- 	char log_match[log_match_remaining];
- 	char *log_match_cursor = log_match;
--	size_t chunk_len;
-+	int chunk_len;
- 	ssize_t escaped_len;
+@@ -4327,7 +4327,7 @@ TEST_F_FORK(layout1, named_pipe_ioctl)
+ 	if (child_pid == 0) {
+ 		fd = open(path, O_WRONLY);
+ 		close(fd);
+-		exit(0);
++		_exit(0);
+ 	}
  
- 	chunk_len = snprintf(log_match_cursor, log_match_remaining,
+ 	fd = open(path, O_RDONLY);
 
 -- 
 2.56.1
