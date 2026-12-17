@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526335;
-	b=kEZ9Cj2jQX1l6Y/kMzQO9sSWQryR6o4nF0O82yrdhk9qWxB0isknRVI8yfL7mfM2lJyX
-	 /Ec4V/o4QwrECzglYXPQypp4XNfk8H9/P4Yk7PEYCSDptSoNmLzDBTKYpxBxuXK3jMFcc
-	 spqnuxHwOqkCUZCmgtKQfFU6vr7YVueP6sl8zEXSj9z2ksN7Bh61RsAYptvoaPIHh7Bz/
-	 R/Zuvlak2cYYBS6kdGqs9ARPe/PG5iX9qnvR5JbtqNbj/xD6s+NFuZ59ZqzUZYDgGUFzT
-	 j8o6XpfPLdsH6D9YrRNLqpCpESh0ObSjkn4CdVrmqKrJbRRlVuembkQDYh7bFHKPjtg==
+	t=1797526457;
+	b=quP2gRL0j+P53mtSifzlgw9qz/FcJCfice+VovMRVM05JF+G9USurenFe6QKjgFSqakF
+	 BeaZytvZBubVe4mUagQsuqMXIlRN4MPzG1mp1pMe0f/1sqSBeyBayKAYyJFYUspt8wCQb
+	 d9JgCNVyD5o9yu4JkcmxTLMLpKRuD1WnvePgaJGlix1S74dBO+Zy3KgwvEfQZiwA1f+/S
+	 dF8SJ2cm6Rx6AOiUnODs1i8ezDk0B5JBOtpUU6M6WDTVISh+QvCBX4Rs/MTft74tdOn+u
+	 rsBWuWc86netc2iI60I5eOwJiQOHt/S6fW0JiuN81vOLkjyV1uPgao8dhSK0k1YCL5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=oTORN+sPK9/maHKL38uJ+kFyMXaHCiRDtaw5bth7BvA=;
-	b=uJUs2Nl+vTVnSRkdKAGtkYLJB1K2jmrKIAmvAPDmS9Yn4hKxGbXUAuJTJW4feRtVqXHL
-	 yrZ4EYskDwAV34hdUJjHmxVjlVal24zozqaMEYeUskVFPv5NTd0p1BUtv6Vsb+DzE/noU
-	 1pqOMqXwHNyITVsVFPkDcaqqljgIDPZnkrwbSLIblCuIeFnoz19GRsuSipLi1vFjtxV3y
-	 kHl9HTer4UCIiytebJDlATom1sx+9seQOGSMnvA+vGXv4sT3f4vOPngQjhSCQzNlzx8Nr
-	 K0tuxorLvbjpKw7x6XntKkDiWCglNGUZL7eDTJV3hELLQSUID20CD/Uu3GOpThodbsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526457;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=N7QpULzlKo1vu8ya1iAeQN+xjp0mZ8HYYI5dkVLxCNA=;
+	b=Qt6dK4d3uCwZ3C5VciNZDjD93zhndz1ogrKmLFYPAoXDu/Gz6LzeWIVDdUwXNIQXA5iB
+	 IDyxBDyV9yOrbpoc3o3o02/ODf+JCrLfML2Cu0IIvN/7pE0sJalfPgsuimQ4lko6ZTA2c
+	 pgO3RJ4SYcVIEyItUiGj9a+jXw0bTIXm96iJz6JA6104wntKbFM47aYP1+s5+uIwD3hWg
+	 iFBOVNupUjEQv3i9TX8f6dr08zNS7MlfhfrcNJEzBDq0WzDEx+rzqND2IjkeDxo/l+qQ0
+	 ISeRQCd1Ju6qoFpO9yBaR7pMLUTduBudJkHP3iNBVbQJmz4SLfCEkSFV2QeenBcBy/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WEB0nJf2;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D388606A323
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 16:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D388606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WEB0nJf2
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-949dcf80821so102694685a.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 08:52:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797526334; x=1798131134; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oTORN+sPK9/maHKL38uJ+kFyMXaHCiRDtaw5bth7BvA=;
-        b=WEB0nJf2qjBWjbxmgMI0JnDp8UT3BzB9tNKFCmCxNkmkw/qEnso1tKmBcLh/9LCQvn
-         Gg3Y89pByn5OaJJvRI3ndhanzSIdXhZ29sBikTJzKQwGeM+FWyLLNDLxS0FJEso7+Dz4
-         thaFI2VzRheKgkzCVbSkLhj782MBdipksPCJ4DsaigcGQaWe5jBoQGAGElYYjwZCD17U
-         AGA5bNR//DsiuIDbu6nydmDFdrJzZ1bo4IflvGr9YuRxurUh2M+RzoHPQcqOxpoGvN0k
-         jIp5NhxNK+wHZySYSF2ogyUPVLzgIhjQy3iaQ7C/sv6uCplPWpUaQdBG9OmCdLpi74B8
-         wnbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526334; x=1798131134;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oTORN+sPK9/maHKL38uJ+kFyMXaHCiRDtaw5bth7BvA=;
-        b=PpPWJxxCs9Cv22nR89cQgI5r9GkMcJ1Q8ZcJef1ClLy1Vbx/EDVZCNdQVCkKF734kr
-         4OkbssNGG3Tt3F7LWbwyo3ObbNp3NBEQ1NeAEcwM1dgHnUxrBFbaEUjNwyBqSXBXa1an
-         padS0PG0S/TrDGnGN7qSkQb3/Fg587vGIbbMA5gMmlnJy+taDd9r4A33U0uNzP3UWJkD
-         GnC5244ACyxwzNs4hG0ITJ91C9gV/pe2AvOMmzeK6ZgnrVuG/ejwmQWsgv0qTCNC6Baw
-         gfcyu9kBED0jejAt8I/bo2g+6o2+uWiTExaBVR6/TF2pXUQyFydPcuRzAL9azUf4GQp1
-         R3lA==
-X-Forwarded-Encrypted: i=1; AL+hErEhK/+JtWa58tOK5QtnWS8HEwSOegObLedxBEmgBD3etu5VwFlSqX1dp35iFzrKokcpWACOA/1WtO7cyLshMoA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4iYOjpXFoY1zpobZwgcIDfgafH2uZ7eYFqvZuzJO2TOIEPVBa
-	h1/aXWNt1l7qXLN4X45EJCgez4DUxglylii2sVy2RrHNG9jUh4kU0KKe/YsPWsENxOI=
-X-Gm-Gg: AZFdTZfgcb6PQwqPd9+9RmAYPh/vtRZKPmtTSnmnKt5A3Q0U9c9CSMex8ENpEEmViEP
-	Oc/b9Gc5PQkBajHDoky5jJ6N1w7TiIrnaE0aNvC60sF3ls4ZEVFRSOVZo72mC/Rh3CnfSuaYutK
-	+hKzHw662rEAxQEVMSF/ixGs58zJtPZ5wh8eZiES3avMFd3TwK9ZPgKRIpbvKozlM5EBz762xFZ
-	oaDrKN4kJD5fY7q4WAcRhEdbhjLBry+SGYBwaIaag7ufqmrEUptolxH5yca1lPXKhQpU8Xac3Zc
-	RqxonyOeToUSSUM/JmOM448QnEkT3+qN+bdwUawhv2rWNnHobmKn/olkBNMBtoodGTr1v03EH0J
-	/jIaZsbGGfMRbZXhBOkWkMEWmc4iOeoPPVkw0OuXriMXx4hLW654nzv+InzYXcgmCmmuJRgMIWC
-	hG42EDSUYZsGDj/CgdbjTGw/WQ3x8C6FY3cBmb7PWiY4rHfmZTKpSygmZ6Bj5vTWEgFwaHK6hAv
-	pmpYObBO6YIAZye8LCetM0e+7qtrsgL5keQEPt+kzJGBRxlcthiBD94MLYC8hwUE+XYUiQpm/7n
-	mSc6ubsikHkBrI1IyJgojSR99tskpOXOivOvVuh1XNOJVz+9wm7lNHHTrZa01FpIBJI6O0gxZYE
-	5jSJ02iyXPMVk7JYMIj748jK5qJI=
-X-Received: by 2002:a05:620a:ac08:b0:94c:bf77:50d9 with SMTP id af79cd13be357-94f11d04f38mr322248285a.18.1797526334225;
-        Thu, 17 Dec 2026 08:52:14 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f269e10sm449920085a.40.2026.12.17.08.52.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:52:13 -0800 (PST)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B772B606A333;
+	Thu, 17 Dec 2026 16:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B772B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 6275FC9341; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 04/15] virtio_net: parse tunnel csum_start little-endian
+Date: Fri, 18 Dec 2026 01:54:04 +0900
+Message-ID: <20261217165415.20980-5-zakinko@snowrabbit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
+References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,58 +72,49 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 4/6] mm/mempolicy: check the output bitmap size before
- rounding
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
- Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
- Wei Xu <weixugc@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-In-Reply-To: <20261217124627.500509-13-joshua.hahnjy@gmail.com>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-4-25d5529aa0d6@gourry.net>
- <20261217124627.500509-13-joshua.hahnjy@gmail.com>
-Date: Thu, 17 Dec 2026 11:52:13 -0500
-Message-Id: <179752633302.2329398.3391106635218851222.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-> >  static int copy_nodes_to_user(unsigned long __user *mask, unsigned long maxnode,
-> >  			      nodemask_t *nodes)
-> >  {
-> > -	unsigned long copy = ALIGN(maxnode-1, 64) / 8;
-> > +	unsigned long copy;
-> >  	unsigned int nbytes = BITS_TO_LONGS(nr_node_ids) * sizeof(long);
-> >  	bool compat = in_compat_syscall();
-> >  
-> > +	if (maxnode - 1 > PAGE_SIZE * BITS_PER_BYTE)
-> > +		return -EINVAL;
-> > +	copy = ALIGN(maxnode - 1, 64) / 8;
-> 
-> Nit: Not sure this move was necessary but I guess we can skip some
-> unnecessary calculations? (But maybe same for nbytes?)
-> 
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-it's just code cleanliness.  compiler should produce basically the same
-code tbh.
+All tunnel related virtio features are > 32, so none of this
+functionality can be enabled on legacy mixed-endian device.
 
+Accordingly, all tunnel header fields, csum_start included, are
+little-endian.
+
+The nested virtio net header import parses csum_start that way, but the
+inner transport offset is parsed with the endianness specified by the
+interface.
+
+If tun is misconfigured to legacy big-endian mode while the tunnel
+features are enabled, the two parses of this field disagree, and the
+value stored in skb->inner_transport_header - which is only
+bounds-checked from below - can point past the end of the packet, where
+GSO segmentation later dereferences it.
+
+To fix, parse the field little-endian in both places.
+
+Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+Cc: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ include/linux/virtio_net.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index fc9667176f23..3135dae031a4 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_l3min = virtio_l3min(inner_isv6);
+ 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+ 
+-	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
++	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+ 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+ 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+ 	if (outer_th < outer_l3min ||
 -- 
-Gregory Price (Meta) <gourry@gourry.net>
+2.54.0 (Apple Git-157)
+
