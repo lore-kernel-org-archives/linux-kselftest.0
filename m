@@ -1,75 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476099;
-	b=D95uecNzyRJn5o3+k/s1/ulVEXF504IYtGOUPIu2OCcZ9WCHRU42J+jhvp18H606UFRH
-	 XMXtngMhS75mW/ZXC39YU6TObpFmZmXGuLda1t/s7YX3uYxz1M+2zEdGIFXVBAZKZokcY
-	 zOfVpzw9+wcRpiXqW6wZ2KKOvNdX5ht071be8M5lD8LNTBC3/bhWnRA/IASwKjUNNFHFX
-	 aIKgN32YrZuQGtVg+9JTSluOKL5nN54amjnGK9OC8YmVMJhpQMXcDod/dCjuPgnJo4d2V
-	 qvkbqx3HudnfcWTvmLiG/12idXm+NHXzv2KdyFJ+7ZhD8gwwxJMFjZx+ISzmvaqmtxg==
+	t=1797476636;
+	b=LxR5XHuyY/PwWFsNtN2faUsTZ0SGxcQTpxp9lCru1NXvfT22ozApJGhbtWHdWb5ECN9z
+	 IKBlFHgZDbdqQirZO5U9a2FeO6dkB4YXghrXhV2vAQFDAotv90RYIMy8zlBu3DpasmPLd
+	 ukcNO7+eneAC1KCq/BcV/M5+Id2qyIgVVUd07yfGqWyiwsniyyITYDm26NYM6N/c2uuHi
+	 om6/qlW6hUd9BDeePU2CipofzgQ2szqGqU9GmC+ZY4oU9sNrXp25fyo1nP/YDn76ZSXSc
+	 hSF8YeNV/csHig6WmofVeF1MCD76Tg4uGRLP4dh5lEzF7+qn5Y/qCv/I+s234GSN1bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476636;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
-	b=b+HI9y/e4TEAEYO8PvBpuJgD4G+/ZIjGO/wKolQ2fgpVlq74WSwAFuY4gq9wHbSttc9N
-	 JtjXQcj8DLQqluPzCrbUHUodC7PbNOIaIqA0caH218+pxHfbOGz6aqVR+GMx0Iw9xiPon
-	 KwHRl7Mw4deO9f2YtNhWxrho0uJNutr5zJaWM2b/38fT1HfuiErJrvlUW/OGidNwOu+yO
-	 wgDbNh+wJ55mCtIeS0FlnyJF0+FisehYN5geCXH/q1lzrlDXzRFiFfVWAGhqmhbYxeKQm
-	 ndCO2s4CqPo4F16a6WnWFEkUXMQLFx7MyVZt3+i0DIvwaEqiGmgVgpA707j3O/6oZLw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+	b=kw/BDdHCONfuQ73da4jriQ74CjGogfTs4/vYebnAy7zt0XWWq5r5hMsDfqQkNU8zbUUt
+	 g3eVYLnSVkoQYvIXMqrSEsp0D6RZTsufbEyA54Bsw1GB/T7EWSRxaSGCzdPl74HQZB55L
+	 NPGHMXaa+tO+d4BjZ5zej6JNJ//orfqLXpsAITUkMccfwfxr6p2EDYVSv8+laecF8t4wx
+	 s5na8G5jH+y9KPgnaxyORbGrpJrEvEsl7q6xWO6iZnZriAsHKNbRj/ev+MxT2bp5z2ljA
+	 UcvGzhPDG1u7HEzrS7KBCGDQU5PhfohHT+xv4teJaaRRTxpzv8aesr8YVXeu2xafU6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TFWtGsmr;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnNUNMp+;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C78606A320
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 02:54:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6C78606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00048606A320
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 03:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00048606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TFWtGsmr
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94c91069873so65902285a.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 18:54:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnNUNMp+
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f19b562441so133256e0c.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 19:03:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797476098; x=1798080898; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
-        b=TFWtGsmrjdpCrbplT/t0EQWrONee4kfRAYFjHuFF00x6oFlqHt98QCo+Jb1MD8aWtk
-         T0sYcn3H3iKK35wJNSA4MQiXHOnJ9bVztlaTvpXRJzJV7anvdR5PO6YRlI30DEorW9Z3
-         moBSURCLGYBy69gDDkcS3JUE9AzDOzc0011eE7lHObdXiP6+IDSZGomWjmZfrJzs+7Xi
-         F2npC101ppqQXXufHCsJ3NSWVnreSyKxMJeiJHSy3ZASYyaiciCrEP2ZWDWKBIeOt/tG
-         Uc/Kd7Hi7x04TTtYtJ3ucYksU/mZgV1PBOw+lb4vuHYujsPd1jbgOztkzPDuukeztDlJ
-         TaYA==
+        d=gmail.com; s=20260707; t=1797476635; x=1798081435; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+        b=UnNUNMp+zcDLfBCwc/CBtKQctnSZXlF2A1RdwgZsawFYKXRZFEqBUUw4cgCmlmrOLk
+         GOrnKEhubsBbuhy1Z86JAEa8QwSfFyYNDOBnpVdTQB4RX/dpa4t5wts+EaCeMrQO4MP3
+         Abe6Ky/SEQajBNfHNJItNTw3MfvALtFDTxg2eDP2mhFsqDSkVxSm85mSjF0YJR+3iCUl
+         q8N+cgCUyt2yXpYPx4s68NH04saHln2LX96/azE46STMyN1TnmZ8Im1oplixQ+5B+/6W
+         O0UgrIMQwZyPU8hq5VFHiKgNAoPLlbigbY5XPpRolMA3sNwME4B8DVD5uadsA97cWZ4G
+         i+OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797476098; x=1798080898;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uYFKfqh3A2PWHp5YbxBVUWkJRU5ZiAqwRBsyUM6n4mE=;
-        b=JJ12tFSMeAgyFuO6SwEAgZkqfz0ylCC4VJrNTTiQ7N16hI6b4FOFq15DuQ8n5jGu0L
-         iTzxErQ3MWzPzM1vAOf12OccWNFfxc1ZHgGs1z+3l4bkLPjCgaGTMIN7z4dVPKuPm9Ge
-         ask29udGTovXzyc0ZL8aF6CpG3ZOpL6VZX7J2dZuIIO1s4kN/1xKrDvJQYwxWUBTiE27
-         1ke36RrpCS5p4C7/Eh2gKMhaRc+2+eYrYxtwMsiDWKd2STwx54eT8mDNTKFanhg+EYlu
-         WcXCFaq0aKurvvO+iA4JD1W+AxcvP6hexijEf8Hsd1aT5WBovqxGk+GBbWrjL9aflWo2
-         k2zw==
-X-Forwarded-Encrypted: i=1; AL+hErE95OXB1o8gSNoMmGB4sPSlNEvBn5x6wDyNdIagadudaDljjcBgg3dWuTks2ChMqdk5w2R8Ym6to089wdU+cO0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7URQXkIFsx9Mv8oPo0vMXno1vWHuhQ8kAfYcqzMC0LWBPZ6pw
-	fD1Wf2t58DC4+2sWtnUnK1R14apTyZdQznsltwHCgdugJSKYjNhPyy7uVGRI56qbQK4XTLjfomy
-	zVIHkKqzShg==
-X-Received: from qkbg5.prod.google.com ([2002:a05:620a:a345:b0:94c:950b:3678])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:307:b0:947:b201:faba
- with SMTP id af79cd13be357-94f1355f8d0mr45977885a.66.1797476097574; Wed, 16
- Dec 2026 18:54:57 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:54:56 -0500
-In-Reply-To: <20261208051402.62287-4-wangliang.w@bytedance.com>
+        d=1e100.net; s=20260707; t=1797476635; x=1798081435;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+        b=AQHznIobnklCUpzd+CmGk7LLIQx+FP9phAm/dlDS3FGqDQZC5OlImDluWW1Att4ALw
+         afW7BARDvjmTux++rb2EyyNCd8tGaOtxrEsfoejGecYr7w8oIoaByQPk2RrgMbYSnTYp
+         q/oAfkkWyhEkF32kNnK+R25hZ/+rFdYhd4gQ7II2KjCve1RuR6cTcWwk5+uhCChbXZut
+         cYeb5sJL88CvnJvM1zPSJCuB1Jiog2EuJ6en4TMmMv9RdtGOobdYOXy0ywR0WVL+uk3r
+         sOcTNCNnOJ1cTjXdLKboJuK+jcjczB3yEYiwBXbXnuYizAMVGIx6YWaj0i/DQ+qwW5T5
+         y5Mw==
+X-Forwarded-Encrypted: i=1; AL+hErGn43GAJeHH/rJrQQodSh/ASHm/TFYyeOlEVPSAC5qrDS9BG19TVIUCy4jliwVNjz0Nt7ejlh5V7BU8K6EgA8k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKWSbp7LZJHPjAqHKez66HejNojIXJeyqmeFaXeUDuyt5IfMe7
+	wFv9NhV82z1Z9PIYIrMwRWGsnxKk6UU5x+gRESYTu/8OjNJIMKSh/86l
+X-Gm-Gg: AZFdTZcnzznTNXdzEwAhXHbsv+wNuqC4SssaFpKFs2jFvWHIEkxOdN8HY3yeNfbNgbQ
+	K3zF6/3NcmcAcTTI2nnM+F3y7/77tDN1DpF/ZXiGoMGQJzgqQXRDcUppJpbc0Jf20Ei6dkSbuqv
+	oqMiGPhM5njZGwa1BS6UA5ejq4rmuxY2ohkJrC4XF5pBZh2jfnZHaudWGsyB37aDSSCX1xKzvjC
+	XSzOgArbrgDLC+py+4qM0G7EZ51PddkdNdrj6HR5+kKohwQnM4g9c9TX9Zx5h3mbTg2LlmH7jIO
+	3FO+v5j6ORokV7BO0MiQdFVGyE79WKCDmo+2o0BGvrWGs7JI8NFiOBVqlz/UtU1id4jnc/Ajcdk
+	49slNhTh6ktblXEzZYaGOklr+pCL4ItWspouqmBWCUXUeHoamGjwxJ0XjCL+UzFDW2mLpii4rSn
+	k+KgI1k4Stxe//ebSgvkm9lwZXwYzianMfj7UV/fOF3U9j0bimRRrsvIvvJVxA9kO6OU9DFn/D+
+	+A+D4aDABYUUn762k8OyFfij4Ic0DRYzkdr/HFNPH4cuTCx8c3wgvxp7xp2/5M8Juf7DO+9ony3
+	ZzYZF22lb5l26e1fj395tZ+0mxj+mHBZbOVk0iPa2bkRk+vKv+Bor5bdxqYMrCdg1R6AOM1VqhZ
+	uMV+tH+twIL0uGQUG9fadiFvslu6cn1P7KK1XCiRs/Oek3k6ycM8nl1O7HABoDX4ZO8eplutLDw
+	Rg
+X-Received: by 2002:a05:6122:3a06:b0:5f0:5036:2fe3 with SMTP id 71dfb90a1353d-5f1bfaaea88mr157519e0c.1.1797476634519;
+        Wed, 16 Dec 2026 19:03:54 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1ae88d0sm2027892e0c.4.2026.12.16.19.03.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:03:53 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 19:03:49 -0800
+Message-Id: <DNMOABT0RT0X.1576OWVK4RBVG@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Quentin Monnet" <qmo@kernel.org>, "Shuah Khan"
+ <shuah@kernel.org>, "Hui Su" <sh_def@163.com>, "Amery Hung"
+ <ameryhung@gmail.com>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 4/4] bpftool: Show struct_ops attached to a
+ cgroup
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <20261217015817.189369-5-jiayuan.chen@linux.dev>
+References: <20261217015817.189369-1-jiayuan.chen@linux.dev> <20261217015817.189369-5-jiayuan.chen@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,107 +108,183 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208051402.62287-4-wangliang.w@bytedance.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217025457.748033-1-willemb@google.com>
-Subject: Re: [PATCH net 0/2] vxlan: invalidate cached routes on learned MAC migration
-From: Willem de Bruijn <willemb@google.com>
-To: Wang Liang <wangliang.w@bytedance.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-On Tue, 08 Dec 2026 13:14:03 +0800, Wang Liang wrote:
-> A learned MAC can migrate to another VTEP while its per-CPU destination
-> cache retains a route to the old VTEP. When the two VTEPs require different
-> underlay gateways or interfaces, the FDB shows the new destination but
-> subsequent unicast traffic fails to reach it.
->
-> Patch 1 resets the remote destination cache in vxlan_snoop(), matching the
-> existing reset in vxlan_fdb_replace(). Patch 2 adds a network-namespace
-> regression test covering IPv4 and IPv6 outer tunnels and both migration
-> directions after warming caches on two CPUs.
->
-> The issue was validated on the upstream base below using two-CPU x86_64
-> QEMU guests with the same kernel configuration and test initramfs. No
-> kernel instrumentation or delay injection was used to trigger the bug.
-> The unpatched kernel passes learning, cache warming and FDB migration,
-> then fails unicast delivery for both outer families. With the one-line
-> fix, all 12 checks pass, including migration back to the original VTEP.
-> The reproducer also fails as expected on a BSK 5.15 host kernel.
->
-> Validation:
-> - GCC 12.2.0 runtime kernel builds with W=1: pass, no compiler warnings.
-> - Upstream unpatched regression: both outer families fail at delivery.
-> - Upstream patched regression: all 12 checks pass on CPUs 0 and 1.
-> - Clang 19.1.7 full allmodconfig with W=1: fails in unchanged Coda code
->   due to unused-but-set-variable warnings promoted by WERROR.
-> - Clang 19.1.7 VXLAN directory under allmodconfig with W=1 and WERROR:
->   all four sources compile and the module object links without warnings.
-> - Clang 19.1.7 full allyesconfig with W=1: fails in the same unchanged
->   Coda code due to unused-but-set-variable warnings promoted by WERROR.
-> - Clang 19.1.7 VXLAN directory under allyesconfig with W=1 and WERROR:
->   all four sources compile and built-in.a is assembled without warnings.
-> - Strict checkpatch with human sign-offs: fix clean; selftest has only the generic
->   new-file MAINTAINERS warning. Existing entries cover the new test.
-> - Both email patches apply with git am and reproduce the final files.
->
-> An initial GCC allmodconfig build encountered a pre-existing
-> -Werror=format-truncation diagnostic in kernel/locking/lockdep_proc.c.
-> That file is unchanged from the upstream base. Clang 19 allmodconfig
-> also encounters pre-existing unused-but-set-variable errors in Coda.
-> These files match the upstream base, and no warnings have been suppressed.
-> Both Clang full configurations failed in unchanged Coda code. The
-> focused VXLAN builds passed for CONFIG_VXLAN=m and CONFIG_VXLAN=y,
-> retaining W=1 and CONFIG_WERROR=y. Whole-kernel build validation remains
-> limited by these baseline failures; no warnings have been suppressed.
->
-> AI assistance and inputs: TRAE provided LLM assistance. The input was a
-> supplied proposal to invalidate the per-remote VXLAN destination cache
-> on learned-MAC migration, together with the VXLAN/dst_cache
-> implementation and existing networking selftests.
->
-> Prompt summary for this extended session: review the proposed failure
-> mechanism and the introducing commit; implement a minimal upstream fix
-> and a CPU-pinned network-namespace regression test; validate unpatched
-> and patched kernels on a two-CPU VM; prepare the patch series,
-> descriptions, and AI-assistance disclosure.
->
-> Affected content: the one-line kernel fix, the shell regression test and
-> Makefile registration, both changelogs, this cover letter, and the local
-> validation report and test harness. Validation used network namespaces,
-> mausezahn, taskset, traffic-control ingress counters, QEMU guests,
-> compiler builds, and checkpatch in validation mode. The observed
-> outcomes and full-build limitations are listed above.
->
-> The human Signed-off-by lines are preserved as the final trailers.
-> The human submitter retains full responsibility for reviewing the
-> generated content, confirming GPL-2.0-only compatibility, certifying
-> the DCO, and defending the submission during review. AI assistance
-> is disclosed in prose following generated-content.rst. Upstream commit
-> 1e035297ffda ("docs: remove Assisted-by references") removed the
-> Assisted-by trailer requirement in October 2026.
->
-> wangliang.w (2):
->   vxlan: reset destination cache on MAC migration
->   selftests: net: cover learned VXLAN FDB migration
->
->  drivers/net/vxlan/vxlan_core.c                |   1 +
->  tools/testing/selftests/net/Makefile          |   1 +
->  .../selftests/net/test_vxlan_fdb_migration.sh | 280 ++++++++++++++++++
->  3 files changed, 282 insertions(+)
->  create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
->
->
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+On Wed, Dec 16, 2026 at 05:57 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
+> +	map_fd = bpf_map_get_fd_by_id(id);
+> +	if (map_fd < 0)
+> +		return -1;
 
-This series fails the NIPA shellcheck check. Please fix the shellcheck
-warnings/errors (you can verify locally with "shellcheck -x -e SC2317 -e
-SC2329") and resend as v2.
+This hides a map that an LSM protects from writes:
 
-  patch 2/2: https://netdev-ctrl.bots.linux.dev/logs/build/1235284/15065600/shellcheck/summary
+  bpf_map_get_fd_by_id()
+    bpf_get_file_flag(0)    O_RDWR
+    bpf_map_new_fd()
+      security_bpf_map()    denies FMODE_WRITE
 
--- 
-pw-bot: cr
+"cgroup show" prints no row for it and exits with 0.
+Use BPF_F_RDONLY, like "map show" does.
+
+> +static void show_struct_ops(int cgroup_fd, int level)
+> +{
+> +	LIBBPF_OPTS(bpf_prog_query_opts, p);
+> +	__u32 attach_flags[1024] = {0};
+> +	__u32 map_ids[1024] = {0};
+> +	int saved_errno = errno;
+
+This repeats show_attached_bpf_progs() and show_effective_bpf_progs().
+Like them, it prints nothing above 1024 ids.
+Let's use those two. They pass type_id == 0 already.
+Then no need for show_struct_ops(), saved_errno and the extra query in
+cgroup_has_attached_progs().
+
+The diff has all three changes and replaces this patch, except the doc.
+
+diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
+index fee1a26..8710eae 100644
+--- a/tools/bpf/bpftool/cgroup.c
++++ b/tools/bpf/bpftool/cgroup.c
+@@ -52,7 +52,8 @@ static const int cgroup_attach_types[] = {
+ 	BPF_CGROUP_SYSCTL,
+ 	BPF_CGROUP_GETSOCKOPT,
+ 	BPF_CGROUP_SETSOCKOPT,
+-	BPF_LSM_CGROUP
++	BPF_LSM_CGROUP,
++	BPF_STRUCT_OPS,
+ };
+ 
+ #define HELP_SPEC_ATTACH_FLAGS						\
+@@ -196,6 +197,51 @@ static void show_attach_flags_json(__u32 flags)
+ 	jsonw_end_array(json_wtr);
+ }
+ 
++static int show_struct_ops_map(__u32 id, __u32 attach_flags, int level)
++{
++	const char *attach_type_str = libbpf_bpf_attach_type_str(BPF_STRUCT_OPS);
++	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts, .open_flags = BPF_F_RDONLY);
++	struct bpf_map_info info = {};
++	__u32 info_len = sizeof(info);
++	char attach_flags_str[64];
++	int map_fd;
++
++	map_fd = bpf_map_get_fd_by_id_opts(id, &opts);
++	if (map_fd < 0)
++		return -1;
++
++	if (bpf_map_get_info_by_fd(map_fd, &info, &info_len)) {
++		close(map_fd);
++		return -1;
++	}
++	close(map_fd);
++
++	if (json_output) {
++		jsonw_start_object(json_wtr);
++		jsonw_uint_field(json_wtr, "map_id", info.id);
++		jsonw_string_field(json_wtr, "attach_type", attach_type_str);
++		if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
++			show_attach_flags_json(attach_flags);
++		jsonw_string_field(json_wtr, "name", info.name);
++		jsonw_string_field(json_wtr, "kernel_struct_ops",
++				   struct_ops_type_name(btf_vmlinux, &info));
++		jsonw_end_object(json_wtr);
++	} else {
++		printf("%s%-8u %-15s", level ? "    " : "", info.id,
++		       attach_type_str);
++		if (query_flags & BPF_F_QUERY_EFFECTIVE)
++			printf(" %-15s", info.name);
++		else
++			printf(" %-17s %-15s",
++			       format_attach_flags(attach_flags, attach_flags_str,
++						   sizeof(attach_flags_str)),
++			       info.name);
++		printf(" %-15s\n", struct_ops_type_name(btf_vmlinux, &info));
++	}
++
++	return 0;
++}
++
+ static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
+ 			 __u32 attach_flags, int level)
+ {
+@@ -207,6 +253,9 @@ static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
+ 	__u32 info_len = sizeof(info);
+ 	int prog_fd;
+ 
++	if (attach_type == BPF_STRUCT_OPS)
++		return show_struct_ops_map(id, attach_flags, level);
++
+ 	prog_fd = bpf_prog_get_fd_by_id(id);
+ 	if (prog_fd < 0)
+ 		return -1;
+@@ -292,7 +341,8 @@ static int cgroup_has_attached_progs(int cgroup_fd)
+ 	for (i = 0; i < ARRAY_SIZE(cgroup_attach_types); i++) {
+ 		int count = count_attached_bpf_progs(cgroup_fd, cgroup_attach_types[i]);
+ 
+-		if (count < 0 && errno != EINVAL)
++		/* 7.4 returns ENOENT for BPF_STRUCT_OPS without a type_id */
++		if (count < 0 && errno != EINVAL && errno != ENOENT)
+ 			return -1;
+ 
+ 		if (count > 0) {
+diff --git a/tools/bpf/bpftool/main.h b/tools/bpf/bpftool/main.h
+index b1eb4b5..3198b6c 100644
+--- a/tools/bpf/bpftool/main.h
++++ b/tools/bpf/bpftool/main.h
+@@ -149,6 +149,8 @@ int cmd_select(const struct cmd *cmds, int argc, char **argv,
+ #define MAX_PROG_FULL_NAME 128
+ void get_prog_full_name(const struct bpf_prog_info *prog_info, int prog_fd,
+ 			char *name_buff, size_t buff_len);
++const char *struct_ops_type_name(const struct btf *kern_btf,
++				 const struct bpf_map_info *info);
+ 
+ int get_fd_type(int fd);
+ const char *get_fd_type_name(enum bpf_obj_type type);
+diff --git a/tools/bpf/bpftool/struct_ops.c b/tools/bpf/bpftool/struct_ops.c
+index 835e5e5..87ae6c2 100644
+--- a/tools/bpf/bpftool/struct_ops.c
++++ b/tools/bpf/bpftool/struct_ops.c
+@@ -38,23 +38,30 @@ static const struct btf *get_btf_vmlinux(void)
+ 	return btf_vmlinux;
+ }
+ 
+-static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
++const char *struct_ops_type_name(const struct btf *kern_btf,
++				 const struct bpf_map_info *info)
+ {
+-	const struct btf *kern_btf;
+ 	const struct btf_type *t;
+ 	const char *st_ops_name;
+ 
+-	kern_btf = get_btf_vmlinux();
+ 	if (!kern_btf)
+ 		return "<btf_vmlinux_not_found>";
+ 
+ 	t = btf__type_by_id(kern_btf, info->btf_vmlinux_value_type_id);
++	if (!t) /* the type is in module BTF */
++		return "<unknown>";
++
+ 	st_ops_name = btf__name_by_offset(kern_btf, t->name_off);
+ 	st_ops_name += strlen(STRUCT_OPS_VALUE_PREFIX);
+ 
+ 	return st_ops_name;
+ }
+ 
++static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
++{
++	return struct_ops_type_name(get_btf_vmlinux(), info);
++}
++
+ static __s32 get_map_info_type_id(void)
+ {
+ 	const struct btf *kern_btf;
+@@ -372,6 +379,10 @@ static int __do_dump(int fd, const struct bpf_map_info *info, void *data,
+ 	 */
+ 	struct_ops_type = btf__type_by_id(kern_btf,
+ 					  info->btf_vmlinux_value_type_id);
++	if (!struct_ops_type) {
++		p_err("can't find the type of %s id %u", info->name, info->id);
++		return -1;
++	}
+ 	struct_ops_name = btf__name_by_offset(kern_btf,
+ 					      struct_ops_type->name_off);
+ 	value = calloc(1, info->value_size);
