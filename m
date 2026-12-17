@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527492;
-	b=yckcRkFeFNEIybYCdk8CaF9QxRO6iUIULy4TtcRkWoniOLhTygG88qi3Eewjf7eRvI6k
-	 OHrsbWhbVFMy53LTEuLakPpNBthiA6XSSV9yRybWvOF0dPkm8PsIp7SNrFkaPIUq471R6
-	 rHFuaaW8iFpnV6oYv0zuuO3rzsHfp5whcaYJQQeEVQLmKfa+EQg27FEmtQW7TmW4gbf4i
-	 Ex2KjFnO+cDLl4FnNj1Q1RLrcXD/tg5D4oMh1r+gvKyG5mf/y4Mqlm67xk10LjG2adq1d
-	 Qk8YuQd+OzPySYzYtzo3VXBmoLhIGf5ljXQssjNJmcDAqdQo0W6OaiwUgubHuRmEh7Q==
+	t=1797527494;
+	b=mqDJCWNa6aNpOhjHdK5McWIm6u9l9XLs9M2UGeCXmD6g8fNkydzddPFF2olCFQIDaETs
+	 faTqglEYV/+CoeAbBD5AoWEVpq6VrUAN2LwHr3dq27rLthFanEke3pnPcMNYRds34oP3Q
+	 bPGO7fkEK3Xb9jjNDO5s/QsWMQAKzcQpeqieqwZgdegoc4WaZIKat4d3bHRr/gz4qh8ve
+	 upw4+0ps1GZPCcYSxy5D+gJbl7tmn4B+rnK/yXCrUNlc/qiM7Wkz1POJxA4yEGjOCDes1
+	 mfc7jIM6x6NVu1nx/ti8UXHt6IjkoBCvse/wEEKq9uYS0e/fSFIkDY1A8BRCPimVfgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527494;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=b9tuEJM5R1+6ylELPIWk8kJsKJxf7IQcxYuE5tIqN5c=;
-	b=JTduN0dIkDLYwwyhMHZPXGXzQ/G5LmgJifZzwBVwrORHo3p++TmlieKV73cdJ7Vwflrd
-	 9s3arF0WZFFixzBI8oXuoT9qLU/x7O3alpR+tz1CQOVucoT3Otc0pNXu9xN3mf6i9AMJv
-	 0LsFMsJHstENekxf8zcO2sl3eWp05jCFAC4oTM1tDKS8LUiGx7lu3IoLd955vWBuiqRc9
-	 PnSMnsgsxs94NNxEWUblarktFLVaMs55H9W3BJyqiXRi9R1t8m02/tWctxkscqTGmVQSi
-	 NRpZMePYBC4wTc97H1YZXlrjkXk6E0guaT/WxCOf3EnWru34PiXEYsFJErd5e2hXexQ==
+	bh=sOCKuqKAoUyLn4a4F7GbOPzt8V1RUliEGP/IFBKuRj0=;
+	b=oK07cwtJ1YWkDxF/yCFCG2bY/19fi5bpJ+oEkpkyAAot8tlIIEncdAP8lT5p1heNEGlK
+	 q+TD1oUblTvw3sScZwXoI1tk7Nw/h4NFCKT4SW14mf/BO2rtAaZ4/SyXL1+2QRvOMYSo4
+	 3SCk68/MY/FgfenXr45XA+oGIVAdsFKruwO1liR8TXnOhLuqsBKcg1H1CBNfTizVlNOdl
+	 BFyXYwwDD7zWwjknvR6ZT+Z9UolRxcBVJc+J92JyRiN27oxKTIyUGe/MXKy6TtCZaDGhK
+	 H0lDi+IBv3DpRFpRxQib6Krds3T3ZgKXk+zSYfjtUX4oG1C4lwjexiwtlfiSbSrPf6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upme29bR;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHXtTcot;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355FC606A6B7
-	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 355FC606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23696606A685
+	for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 17:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23696606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upme29bR
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so8863155e9.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHXtTcot
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so7537295e9.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 09:11:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527491; x=1798132291; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527492; x=1798132292; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b9tuEJM5R1+6ylELPIWk8kJsKJxf7IQcxYuE5tIqN5c=;
-        b=Upme29bRynwk2pt4Q0GADBvDaAnb25bG+0z4P/EMjZScaTa7rnrUzZpEplOmltdZ7x
-         VPzj7fxulgo86clIBd0xDBxT9LVCHe4xC8RSU93wz1QD6PHVTgXcWxGO2qUj3mDtL5XP
-         RQT6oJDOno9OaGBQYCWUnpQ/f4VRAB13+24+Wimr2wJqOaDuI0aN4Q1iQhPjYLAZq78Q
-         nrqxRALRgmLxHptZ3DVjdUWSzdxi1+E6l2Sk9wV1qvNLjFuYmrHroCG27kciHHESu22W
-         RI5420NOu0ntc1nJsQuXvGlRzdAFaFp39Anrc6tJGz9OpDSu16CakBoQdDDaQLDhDUh+
-         Zaeg==
+        bh=sOCKuqKAoUyLn4a4F7GbOPzt8V1RUliEGP/IFBKuRj0=;
+        b=wHXtTcot/9YJoNXIHftcCYplz104ZnI04RlwIbgQSxOug0t7tVw5o1tq1SZ5lh3XoU
+         BkQFO+n+Bm7XE7A8wc4ukW+O1evilxdGBDyPeIqOtgrLVtwQcTt3fLWiJMoQxRzO+mfs
+         rwhcz39DgQ6yEU3ZnuaNqcV1luQr5VAL+mGjKjQx9P616Jkbwiv+xpyACfJCxVOgAI5F
+         hjX0VOe6wr2Hcb6MHz7mPfPqLnmZBNzfPY3HaESOpJC/PPnx8eCMATpDhXVhtddN84tT
+         /DRbzgFl4Z+Ej9QBRC+athxsKW56kC8gWsFuECAGo4FgBE4VTR4AxPzGHq5rPQapS8JZ
+         CBNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527491; x=1798132291;
+        d=1e100.net; s=20260707; t=1797527492; x=1798132292;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=b9tuEJM5R1+6ylELPIWk8kJsKJxf7IQcxYuE5tIqN5c=;
-        b=SKiM9ns4in/y3EO9XRBDkZU3nnk6ihDg6wv2+UnVIJOdHHy1gY9SqUMnd5dN+I/JIw
-         +d7ZqoSV5YPUj+yEkc7t8q6YDDh/qcbXdq+0T/3O5a7hsAfNsncwJYZH4P3xEBZS1vHI
-         H67c3HE3W8IqYgBbTma/5PDMSVCoGQe6fbU1jGulI9i8De5NLbr1YrrZBaXi3FlpY/9z
-         N901suPDBIa+yiWEITccu61pCZNr++0GTl+OrBZAtCPGvfwUKvw/d/raW0QakIwJ5/6X
-         1ihwdUSNQwTRd78jqMARBmHLAl9NPkpzlfrY5hjhKHL98ookKsUZvfDcf3+sbYlm8fR7
-         +/tA==
-X-Forwarded-Encrypted: i=1; AL+hErFUfx/Fq7KzXfCrLVYXKNa1izRvU5voCHX3SP37zkpiwjv8LmB19XftJeNnwggv6M6PRWXOwIepMLlc3ixz+9s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uER56eHt87YOsrgKJOytQ75W7PTdc81azHEUy/mGqdp0dvQWoC7
-	HE1nX6QzqKswZvcNY/fgxCmY7AK5Su8sHMQpQdlB7l8Mu0btHlfV8Kox
-X-Gm-Gg: AZFdTZdhVJqwbq27JhJmVsKWxL9M3o4LJY6Kiy9llXRZm+yuxAGN0l5Kvr4gTM3Zbz6
-	h8Wt12I3B2ndMNCLXl8ytS/1Njcijs5bGnnaZbA6djhjKdv6F1e/6aIfesSTe+nGxLRB3vU89D1
-	83LNbyK9jEdSUtTIyFmvNdLlwzzdxQKHkglXcGArjvUqVqERLl40DKuwHWiHzHTJ/w6ckrdooX+
-	H1N26QnsuTdZFHnwNTngzfxOr9HXHmSgwKSW2oORwW/BAXjirrnCy40yc1RQ8vp6dsu0N2nskS1
-	7b1W4wMr20aCmwIOM7uH0txADveE2iW83XUdVsFp3mFA/LSyG8Dq6g587VuRSPFPc62PcAg75lW
-	qp1bN0Sjt5tHzYlI0n8zitELsyBjYaERhAijh4tEyNEvnKrcNlkY7agkuYTv6NW84nLuhusKAWb
-	0hJYTXNv4oHSj/CeIIbfHmQxJpGInuxp6DdJU1eKQiI7YVr5bkzx3aQUG/1rya0bEV+nvwt61L4
-	roKYR+stszR5ipiyoTvjvia72Rels6SPESLTV8tu3PH/LOz0DScO+sxCiqiMf4QRZKRc/2GTyIT
-	GOyXjy95Mdn+DmcHby1/X7ar7k7BqGAacPKQD3Gw8x0U0td2W9fkw7gdj4aRa2+6lAwID4rBwnA
-	=
-X-Received: by 2002:a05:600c:8b2a:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bd9e0d8af4mr49807615e9.27.1797527490509;
-        Thu, 17 Dec 2026 09:11:30 -0800 (PST)
+        bh=sOCKuqKAoUyLn4a4F7GbOPzt8V1RUliEGP/IFBKuRj0=;
+        b=QYZnextLWst0HRGgYgJuRqFmf3UiABvuCdtb1soQwa8f8CEKrJHScNkn8i23YMzE+/
+         zByJu5A9yF+aYujpr2JWLaBq32/BjTYHk2EPtBYKL6qDmQe/RW5Iq3eZrgJ3YFm7g0LN
+         SPHLv9vvB2PCag1ms+rF5LAemJkrP9ie51Z06w2YyAPJXgqaYWzBWXWtn/cUGnEGpMFp
+         F7yuNKYCFtvb1JINimW96eUdAA+Ubl599Fen+6i7BEeWlk4PJPxFpy2Wbuo6GPke6tVE
+         fI33uSgQ91ld3+AMLCVBqIoMZJbdqxs2AfrxnLIQM5YCrTl8gyVAQ463gdnpZJt53C4k
+         psTw==
+X-Forwarded-Encrypted: i=1; AL+hErGJPYocFJNeW6XhtfWVHW3OgTcqP5NDvxWB2DyS0Ykq/zb7p3BlYQtrbE6dA0g0lr/Dygefb/TppNpxWPGSyHU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzygpy817Ppj/vhXRyeVohYtxWjGJCsvwj7iovS7ICp72ugEbb
+	6iXuhAUDIVzLcBCgb/693IBtjJkGA599vEanvus2QI0qdfKmUfVIQAnk
+X-Gm-Gg: AZFdTZc6RZAKsjAyGBLcGHOY0IRGKEe6RWgQ+Q3n9alBrk/kXa2AxtuFYbRyUJ7JBbJ
+	OLYxxhvaxJ3AhW0OW94XR2OLSgLExuX54Vy0D5NawR4GAA+ZkQcFrwmBG2d6PAgtp32E+Bp29/Y
+	RAYDMCagNzoY657yy63607CfWsO19X+BXCNemw3dDitBD99NMeR98maB4WiyIZzjZBy5Dl7KFOi
+	w4lGRjf2wGlUBuToKu/U/yUQSrhkYrKbw1WQ3cXrFa3uuuGZJwoW2uGxyjtkYrUuEQHx/pjZPJR
+	54Z7DDM4EyWRKsoXMTEJOjfqh1bI0+nBofchp9uvEy4uh7emEaWg5XF1GeNAkcxWdU2cx+Lya8b
+	skkWTbwGdjmaOwac9ToNmKVehLu3vYoH+GcyNP9OvRpBtFNTmYbCcmwmCKj2mhvtnuwsEnqhImb
+	MWxJ/DpvMBGznHlqdFsABFImRpGnN43CoomHb6Qtbckc2Bt2Q1cO+7A4NVj8AdCKB4a2pQThh2h
+	SQBVRATTaf1OYGCJbDcISbXRsgSpf986j9ZSiTCkx8V+n5PCBieY/ottLmnSSpKYotlZ6oezbl9
+	VvGvverT7BDZHCJUHmDUVjtkrStDGearRY/9d5A0AMA7SBjXs8JMR2fKYPHJU0kVfmLZM5uNnDP
+	6
+X-Received: by 2002:a05:600c:4694:b0:4bb:e5d9:d4f with SMTP id 5b1f17b1804b1-4bd9e0cc8camr45125705e9.21.1797527492212;
+        Thu, 17 Dec 2026 09:11:32 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3687802sm2937265e9.2.2026.12.17.09.11.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm230207905e9.14.2026.12.17.09.11.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:30 -0800 (PST)
+        Thu, 17 Dec 2026 09:11:32 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:10:54 +0100
-Subject: [PATCH v3 04/27] selftests/landlock: Zero-initialize the buffer in
- inconsistent_attr
+Date: Thu, 17 Dec 2026 18:10:55 +0100
+Subject: [PATCH v3 05/27] selftests/landlock: Fix the openat() success
+ check in fs_bench
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-4-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-5-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -106,28 +106,30 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-This buffer is passed to landlock_create_ruleset() a bit further down,
-expecting an ENOMSG error.  This is only guaranteed when the buffer is
-zero-initialized.
+fs_bench expects openat() to be denied when Landlock is enabled, but
+only treats a returned FD of 0 as success.  Any other valid FD falls
+through to the errno check, which then reports a stale errno value.
+
+Check for any non-negative FD instead.
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/base_test.c | 2 +-
+ tools/testing/selftests/landlock/fs_bench.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/landlock/base_test.c b/tools/testing/selftests/landlock/base_test.c
-index 89c0d96607de..0bf8632b725f 100644
---- a/tools/testing/selftests/landlock/base_test.c
-+++ b/tools/testing/selftests/landlock/base_test.c
-@@ -25,7 +25,7 @@
- TEST(inconsistent_attr)
- {
- 	const long page_size = sysconf(_SC_PAGESIZE);
--	char *const buf = malloc(page_size + 1);
-+	char *const buf = calloc(1, page_size + 1);
- 	struct landlock_ruleset_attr *const ruleset_attr = (void *)buf;
- 
- 	ASSERT_NE(NULL, buf);
+diff --git a/tools/testing/selftests/landlock/fs_bench.c b/tools/testing/selftests/landlock/fs_bench.c
+index d13a88dcd1ed..78d1efcb2d20 100644
+--- a/tools/testing/selftests/landlock/fs_bench.c
++++ b/tools/testing/selftests/landlock/fs_bench.c
+@@ -189,7 +189,7 @@ int main(int argc, char *argv[])
+ 		fd = openat(curr, "file.txt", O_CREAT | O_TRUNC | O_WRONLY,
+ 			    0600);
+ 		if (use_landlock) {
+-			if (fd == 0)
++			if (fd >= 0)
+ 				errx(1, "openat succeeded, expected EACCES");
+ 			if (errno != EACCES)
+ 				err(1, "openat expected EACCES, but got");
 
 -- 
 2.56.1
