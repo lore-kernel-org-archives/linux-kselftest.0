@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543347;
-	b=U1gzesg2PjlLN3Btu4IAgCHG6tOqZSy1aEapIU7RQG9PenyWYN98aRvU6sVF0qnsZmtM
-	 svg7H8r3ScoSdO7rDIG2AINEqvpnN1Ipra6l0ZJaGheaSc23IyxSWM0L7v8TomWwgWmT8
-	 EbEUmqRcPyQOt6VlAhw37IExrdhhhPksNL41i9ZjRbQsTYKgWYW6Kze3q2RKdS3Ef8lpR
-	 jiMwdSlhAWonAQEEmvluNKj9YvVj3NQxaxIRNFJq35pqFicDsh/qhPHxKudVUvYXKkabq
-	 SnSCvEPEiuNeWDjp8Zat3sqKNNojGXm7fQxU0rfx0gKzB9PfaNGFDkdsS0rDkpmjmsA==
+	t=1797544806;
+	b=4ZK/j4hY/VWtk3a8UXtRao4jsJijbdWdNKMiCIVp6wKtY7iS1l+JZ8BOI+9Ykusl6V4R
+	 JXQviKfvLb+MMmYfKObHVux2KFtjXMZ3dylG80N837cQcbBDMAALV/BejpeV+O3uVjdGv
+	 XUIL7lpTX69vplEDf89IVsnGP+Q2ZfDM9FGD/sLtE1KVnZNwnVLn6M4UJpfaV456PkZd7
+	 balegMqPeaGdwpjzOtqLe6zEmjp09w9KhH8nlFP56axBUOslWOg5qUapjscOVkzgE9ntL
+	 +ME93GUNhgR2eQrck6DUJEoscIR9HlYPWzLMdPb1dPoDAMsGgWXpdrNY4YoxjCgXrew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543347;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3jzJM3b80QxbNyT1+nPySAYNz2rV/78eE1nfwiZM+1w=;
-	b=cVT5U/knICsU9JKBwW6ayBVa7s+xolwJ5An98Ej40FnnUNLLE/te3AAJlaJKZl1I7xwd
-	 OuIh2qI8v0IAdB/BO5V+ZUfgVzHXU/Fn5zQZ9D/vYHUpfskfF1zZf/tb4mklYWIQibHBJ
-	 A3RJyxsZ9bSbeJFD6SL3fpWUcA9D4NvLUP3Z9RbIfN+eLhMaIivx+xSN2DiEf1vH5v0+O
-	 kdk1n2rgzZKH/HDZj4dNbDARDeiZSTEPZrmWbBargxxXOebQ/3DPahpq58dRi1AXwLtSF
-	 aBWAB27F+O2r0uBsZgHDUOSM0BFKG7VgG9K/JSIj8Y14T4hm6Zjpkcf2oieMgOvB0jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544806;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
+	b=ZC9ss82TgZIiene0jrKvSSWv6WQgU+D+yuk30SYtKXULH1UCERe+/XBI6zr0IflNr0P0
+	 +3XeAD4g6WDW2mLgItFRYppERiyRn0c3V+rKJo7aleUVqyPan9dpWe6hgwKHXlRbfQSAB
+	 OL1iXHE5sbJ2oOe5UuIi8+bPDCeGWYnVQf2pzM0Y5XFWsk8KR5XGtHVW/lXcWBQFtIyEN
+	 NHRcrMBnaRdkae5UzZUkocXAOfr2IMH0Fm3JvIcU29mYT1s4YoaPux6OOEEwYFQGnON42
+	 vIW8d1x5fPUFAh/kfmjy/NHBbqGh1SdHrHO357OCoawuN26Z8M/8PvZ5J7l79wa0U7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=YUlwXJIW;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD260606A689;
-	Thu, 17 Dec 2026 21:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD260606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D29606A32F;
+	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=YUlwXJIW
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8Y-00AnFq-2o; Thu, 17 Dec 2026 22:35:42 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
-	bh=3jzJM3b80QxbNyT1+nPySAYNz2rV/78eE1nfwiZM+1w=; b=YUlwXJIWSVIy7ARCWIT/HinR2N
-	zsfGs2jM/C9IMJ6XnJQO5p1de7EVBT9sUFux/v5xHSXfaWcy4vX1Mdc7spTSNOm4KY5lQP7Jp/pTw
-	0fsxeigYx4dZ7WEqj42V7daqQW0hkQHfqgyi3i7UkIjJnn4aC92U2Lhk3yab4QhroNDjWkpSnDRI6
-	aRj6vyYR6iVuTQGdJM3Ap/kEzOpLGr2VvdBdIP+KjlwmkGuQ3CY9aYjw98gdeRlkdqbbbBEUrvBn8
-	DMVDA7ymFX3a0T65b/4KfrGGJuZMISz5SI9PwOmKRsJVh+XL4p7tZmmk4B1sDr6RpCTirU5dwf9VK
-	euCZ7Gng==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xeJ8S-0006Fj-Ma; Thu, 17 Dec 2026 22:35:36 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xeJ8N-00DD8I-Ba;
-	Thu, 17 Dec 2026 22:35:31 +0100
-Message-ID: <2c9b9dd8-76aa-4a09-af9c-644c747b9433@rbox.co>
-Date: Thu, 17 Dec 2026 22:35:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopSnG0O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A33A1F000DB;
+	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797544806;
+	bh=LOEKLBMsMl/kAeiYj/rSY/EnWSTnztUABto+gH207l0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=VopSnG0OyxQLiSmiJpM9OC4fmLD7fEeSbNWMUUPwSZ6BVAIWCE9e1YAHMRZdO22XC
+	 xxbWOgc+xYH3WXoX6ECnxiJMTXzWOnncsoMmRDN/yJor3awyiS5l/9vTRMXxIanIBy
+	 aWSP+gSAvC2zbtWrbOf9kH4iBUncjNtD/i5EvPAAuRll5cNGbOHG3Bmrc9KnTZgCXw
+	 6VDMYfyT4cCeIXMSKrdTS/liaB2hQMvwwFA6EqtsIK5NhPdNc0nkqozXv1mMZHY0Iw
+	 fWgz/Di5gOy5BOoRbLELrDfovHfM8RqJ6qR2cXGFwjJpPfXUhJPykwxoRLZIyRTnY8
+	 2ozgOB5QWVXuQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBC4380823D;
+	Thu, 17 Dec 2026 22:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,29 +53,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/4] selftests/vsock: parametrize
- __test_loopback_two_netns()
-To: netdev-bot+sashiko@kernel.org
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, mst@redhat.com, shuah@kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] selftests: bonding: fix shebang of
+ bond-break-lacpdu-tx.sh
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179754480524.737902.16106999323654213912.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 22:00:05 +0000
+References: <20261211053509.544014-1-wangyan01@kylinos.cn>
+In-Reply-To: <20261211053509.544014-1-wangyan01@kylinos.cn>
+To: Wang Yan <wangyan01@kylinos.cn>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ hangbin.liu@linux.dev, przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org
-References: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
- <179743753868.3136.16097254421691873001@kernel.org>
-Content-Language: pl-PL, en-GB
-From: Michal Luczaj <mhal@rbox.co>
-In-Reply-To: <179743753868.3136.16097254421691873001@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/16/26 17:12, netdev-bot+sashiko@kernel.org wrote:
+Hello:
 
-> [Severity: Medium]
-> Is SOCK_STREAM=1 correct on every architecture this script can run on?
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Fri, 11 Dec 2026 13:35:09 +0800 you wrote:
+> bond-break-lacpdu-tx.sh declares '#!/bin/sh' but uses two bash-only
+> features: it sources net/forwarding/lib.sh (which uses 'declare -A')
+> and uses the '&>' redirection. When /bin/sh is dash, 'source' is not
+> a builtin (dash only supports the POSIX '.' command), so loading the
+> library fails; in addition, dash parses '&>' as a background command
+> followed by a redirection, making the test's 'if' condition always
+> true and the test falsely report PASS. Change the shebang to
+> '#!/bin/bash', consistent with the ten other scripts in the same
+> directory that source the same library.
 > 
-> MIPS has its own socket type values in arch/mips/include/asm/socket.h:
+> [...]
 
-Fair point. Fixed in v2.
+Here is the summary with links:
+  - selftests: bonding: fix shebang of bond-break-lacpdu-tx.sh
+    https://git.kernel.org/netdev/net-next/c/4ff805cf4b87
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
