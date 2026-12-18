@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601329;
-	b=aEeKhbJ/7tiCPQyqoDGVpcO3pAQWEwr1wFdaNTNruf78pwH/EU9nydVxiGv49ZrcKkNe
-	 bEEfodgBTB8gj+aSSuSKtttb/F2e/qD4OJ1QcAEVnFJBW+BZ3wyhHzUXhptm0nMd6Y3bv
-	 ISkqACQsVa7bHN7NNjzDF2fCNTutVacg3EvTf7uaOj35Uup+z0+ZO0AvIuLkF/hTomCcH
-	 7A1RWwPxDHYWVtdO6OacKGoTniRK5oTnA93h5AAQgi6SJuzo/Jp4u3feZ7YLJXeTi96kQ
-	 KYIXQhFPbXLMUFv+m7YjnDc1yVtsTHN11qkjDel3AImNXBG5iezFY8ty2oZTM/wsx4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601329;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iko/uYSGRVzwmvESpZ5vqdHbzNTwoq5MsXGhqgy5B3I=;
-	b=UU1mqfYBjfevgB6+D7/R3bzONqCKpIgSutibsVAt2qSZYA1XEXLMunkf1U5CcZ/FV+SS
-	 zJme6WO+HMeW6RT/rt0dzwNl3W+7fxz+7JFQvExpdKK6+7ztghd07X53lUznOCOPNXNnx
-	 IQMC5bD1JddzflCq4o+TmawSZon4w0gyAI1HezW6/H1jwwlbtSJQXFtpKmDfJT/ubIzcl
-	 +reS6UoOyDCU3jdGEbd5LxhWBv3JcWm8wWmlcTy+O+9uLKmiZ7V/izuKII2KdPPJiIc9Y
-	 RJzfo3T0SYcqIs4GjVhZcovdq1tnIssD2aaxHmpAp588pwg9pPKCh9DbTRKrVQ3GO1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3gOB9Mw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797602389;
+	b=k9MXdlcIKut9KnTfC6G7Z3gcq03hJEaQQXwI44wFz5IKpNsypagpPIPvWUFNLJ6xeLRX
+	 jysBedjU0QShYeyM16YVN1dropDRQcwcI11VQerYKGsfoXxqi4mIK0IT+8AynP1amwXzW
+	 aOCc13V/xP5wasuB995TrHwDICzT5WloS+Ln4e0cAjIQTc3dTtelOjm3raS+6gKuyvP7/
+	 SrN7hppGI11gfbCwzm+CSqYiDI+sjJ5qfGJ9foNGtXiYKfdFj6iS5VvVmmVT3R2uscwOv
+	 IMuedYao8sIH3bEIX66B9RDVDfuM/ceHvl2QCgi2skNgwDisxDj6xScJmEuObfY5k6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
+	b=JdLd9ewgqQw5LtgKE0SVOPlN8rrXl3L9jNlaXHPTGKNYtN6AZ3NDka4ZBYt3QfPtvZLV
+	 +EKIfXZ4x6DYfUNg5xUsiUmYq20HV02gtEP3wKVg2PfwNHGRKTWk4LSqCkwoWWiBMcPAg
+	 uxeu/1wkWCx91N40Set6JG1uc2kJJrkLs6irXdRLLk6qTFmBEi2oVzTH+CsViA2e1TPeS
+	 wHOrIXCFQQvT2qtHWdmw/tdTG3Lgl92iE7FelPGwCG2PLRydDzO/e4A1YWX6iWv5AS38c
+	 aeux7uEwtqoXRQF5VPXmyGECp3GOH+nwWUqjdOyrp8sJyqZKcIULKR0ZLw+ySLHPvuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYA7h6Mw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C407606A33C;
-	Fri, 18 Dec 2026 13:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B8C606A331
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 13:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43B8C606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3gOB9Mw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39FEF1F000E4;
-	Fri, 18 Dec 2026 13:42:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601329;
-	bh=iko/uYSGRVzwmvESpZ5vqdHbzNTwoq5MsXGhqgy5B3I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E3gOB9Mw3UMSMQ+XrE/XQ2pl2b5HGBRsi/66dHqFDUGXwVIGFDfXPpszyOCzCvtTx
-	 +MmRqaklLVF7P8b2JfaYAoP12gSHzDfjmcaKih9oEg7p135khqARFdFFBVp9ZIou+H
-	 IMwCH/a0+JKJwKXmIrzD+tXfrlYCeUPx7VSyGoX8uI7benPBJ+d/FNi/XAZMnhyE9e
-	 Ct22/6j4APIWVjGDcO8g7amck24KjV6ETCyOWGV8+7muDA/YRdPR9VhsKQX56owaez
-	 eYeN5MTSjtKO3W97pVK+fs1kpd9COAS0nGHhgCoxfe2WfTJh4c1b1aHEdjG1TENxME
-	 RRIoz3jxfitDg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: Stuart Clark <stuclar@meta.com>,
-	Richard Patel <ripatel@wii.dev>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Mina Almasry <almasrymina@google.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	kernel-team@meta.com,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 15/15] Documentation: xsk: Describe explicit chunk return
-Date: Fri, 18 Dec 2026 14:38:40 +0100
-Message-ID: <20261218133846.1145413-16-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
-References: <20261218133846.1145413-1-bjorn@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYA7h6Mw
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so2429932c88.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 05:59:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797602387; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DnBjUjkf/xUbLtGYeLEKEOczYXhRgPw5sXfl2Th+gxIWsaflVB1TpFd0lZNMhEkbZr
+         TJ1p+OqksKXhkMpbz6p3jxra1fomJ3S8cNkIW3ky8Lwtk7AjbWRlwJ+qEldEFo+0fEJM
+         8hl+KJ5x8eSrIGVOb1bP3SDhoMSzIbXaUhxJPZ2S+rktFanceaCZxs+L7r04ecI3DTCP
+         7U0eqwyZLWOQfUMtp2FxLMTVN9IUtRJ4gQ9tfxxQLek9D3bCHNkAbiT6NYwp4kj+g3BC
+         ouI8WMwsnDEgQ9yOyM/zUqeVIMlciyGfHOko+qO6TIGhpIMHB1IHeefVlf9bhKZiQNpv
+         7Img==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
+        fh=FIo68vbot2HghU1zzkl58a61PhOvby15LjztMJ/L2DU=;
+        b=GQZ84d/7EojHgHEQfCTXB5RbQMokXjkiqCHSkXlfS+hQ8f0dq8TA6j3bGxjg4+C/YO
+         F8AJ0WuG82IpM2PObQNKibu/zOprqlJnMTgd/JCE0spvGaZrgxslECCIJA1r5OSVC+Dj
+         luZ96ol2FV4Jh3vlX+KbxgbHbsjkfQuBYwcEilO4DztDWxSnocr8fOjmXkT+lmErrNwE
+         EiBW7+uXdQIG7siJjoA9kKHSzh6zy2BIVpsYUnfnHEkc0XgyCphWgwRlZnvUJu4uPRIX
+         CUniHLe5qdu1LwmybvJdf9bD4DbgmILNJAXa3vHT2MMPsh/shFd7nBuJAhghC2Q0P9KY
+         4wYg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797602387; x=1798207187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
+        b=jYA7h6Mw0DNWGBrHuT2rEKWV+WrB3lj8gREsdeka4dPCuPpHmpGJMlOn3eypJBU8bj
+         8eShYvHxWiqGZX8u3Xg9v7b07NYLEpUeSJDcKsw28/BGPp3B4FI+TGMX6dXM+/20lSgY
+         zmVFIes9+K3F2nopSVC8bkYWoyZGhweRJNXRWxMBKgLVrBQ38Jqa2ZmmbTqmg9jH5/Xl
+         W7TDKKiI5vIuqk3VaZvMkEtTgbNF5amjymEpaOJUxQE6Hbwv9XxjgmzidMHUSEis3/vy
+         WTmXOghbAC1bvSWNApyyiglZdtHnUhHloH643KOS3g3fufOgg95qyzs4OVw17cd67ueR
+         2mjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602387; x=1798207187;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
+        b=v3anQHoIYVpVQByJO4EYlArvrGDBzc4PE7XJMSlW+nGuNFFahVYQ6cDQQr8szn30rH
+         799KJ761A9Hs4sx5nBCqvZIW7J0Y1MH7CoxBqtDvjo8mC+qtf7Uk3C7KiZyRjU80sdvu
+         LUQBizvCoU/8z4NvqhLX/4mPkpD2kaCDsneUzj3D1vBfkQ9fv7AVOPR2xpHr74nK5MOh
+         kutNoDqjj3Asi3AUNtYT6k2qjR5/RvcN7HxB6W6gmBzsYO8clmlefTllw05ELMOsm6ri
+         cJWjC9lbwsEYRhpxgARVF/7bkMSsW1f1kq66o3OwT0XV+ki+RtQFlheg3O55hFE1sf39
+         0/6g==
+X-Forwarded-Encrypted: i=1; AL+hErHks3rHnimmfwsmmnMYEi4c98lY7A+rniGMe1MweJeInKMxIS6CprBWwjEapk82Tv4d0xF0Rcjuwk460fYkLCA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdkzlgoJWpweLDJxffy1g8z0A6g0cZ6SmmdIb4rbqRK/bPhPpY
+	NuICwtZYY7lcep5hBnH+MoSHOVAMAJvDUNpERWKcpSt4vrCKctQ7RcLwD2YOrPLwheP7QL6bb2S
+	FqemwuCPEGx+/YmX2zdbJWPPE1uLEacA=
+X-Gm-Gg: AZFdTZfKc2WeWALRh5DIeFiiLJK53ovt8gJ0iOBiFNnJFd72cs2nXnzmd/wffcaWywP
+	bC2teeh4aZ4HU2cThgtQ/ZvvCV4M8pGa2quaDvOorqZ8tJkr8jztcB17IccPtRnTANVleWseBDP
+	tGXzptCz8Bf5CGUs2XOz2nJaIx8cPnM2JVcTLg7HDfRx2nHZ6wbT6asEyzzfeVMByzpSSx/bAbR
+	gwkyLdNjaf2BrDDkRRZF2ohk0yOz1ZvfNAnL3Pgphcs/kl7aJCP95ZtoxZz/02zG7CySAPSgUna
+	y4klkPLMNYMS0cGXE6QvesWtypT9rBbWfRprwzKxsa5Ok/4K4ANufzveuHnNR8FHouUUWYkuZ6D
+	Q+vU2ZWZldx+NN3o72PShAO9nqWL1zieXu126+5gXNJxXw9LyF4iZahuVXN9t4szwIKlCTmSnKq
+	kz6iHyCsuRYDF4MKiWARH2srGXJTr4KRd/5thKlWoST+UbJ8BSAu900wbDmWaJQOmh+In2300=
+X-Received: by 2002:a05:701a:cc05:10b0:1b3:ac53:da84 with SMTP id
+ a92af1059eb24-1bc09c51a0emr5083966c88.32.1797602387168; Fri, 18 Dec 2026
+ 05:59:47 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,256 +105,278 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk> <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+In-Reply-To: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+From: Mateusz Guzik <mjguzik@gmail.com>
+Date: Fri, 18 Dec 2026 14:59:34 +0100
+X-Gm-Features: Aa3M54oqAq87A-OhdQz7_nw6ewGGa1mciLushnxVCVUPoAF3sSNoAfkguR-FplA
+Message-ID: <CAGudoHFf5ed7R=t7XR1-BLB0DUYkv5d4_Hj=DFRxTWz7S9nj7A@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christian Brauner <brauner@kernel.org>, Bradley Morgan <bradley.morgan@linux.dev>, 
+	linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, oleg@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-XDP_UMEM_EXPLICIT_RETURN changes who owns a chunk and when, what the
-program may do, and how chunks come back. None of it is documented.
+On Fri, Dec 18, 2026 at 12:29=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote=
+:
+>
+> On 12/17/26 8:58 AM, Jens Axboe wrote:
+> > On 12/16/26 7:48 AM, Mateusz Guzik wrote:
+> >> On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+> >>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+> >>>> On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote=
+:
+> >>>>> So yes, I do think io_uring is the right interface for this, and yo=
+ur
+> >>>>> refactoring is certainly useful for the last few io_uring optimizat=
+ions.
+> >>>>> Not strictly needed, but they do get us further.
+> >>>
+> >>> I don't think it has to be one or the other. Multishot waitid makes a
+> >>> lot of sense for anything that already runs a ring.
+> >>>
+> >>> So I'm fine with having both. Both can easily sit on top of the same
+> >>> code and report the same thing. IOW, the claim/finish split goes in o=
+nce
+> >>> and the system call and multishot waitid are just two ways to get at =
+it.
+> >>> That's how sys_waitid() and IORING_OP_WAITID work today.
+> >>>
+> >>>> Thank you, so so so sooo much for trying my series and deciding io_u=
+ring
+> >>>> should be the home, I have one short question tho, what about rusage=
+? Have
+> >>>> you tested/accounted for that? Since it seems you've got a better ri=
+g(s)
+> >>>> then me :)
+> >>>
+> >>> waitid_batch() always collects rusage for every child and there's no =
+way
+> >>> to turn it off. Rusage needs to be opt-in in both.
+> >>>
+> >>> For the system call it can just follow the model where the array size=
+ is
+> >>> determined by userspace and we have a reasonable cap in the kernel.
+> >>
+> >> I don't know if there are real programs where this helps and I'm not
+> >> going to argue otherwise.
+> >>
+> >> I'm going to argue that the first order of business is removal of read
+> >> locking in the waitpid path and whatever further work should build on
+> >> top of it. Note this would also help the new machinery. Worst case,
+> >> whatever new code must make sure to not get in the way of removing sai=
+d
+> >> lock acquire.
+> >>
+> >> Everyone's favourite workload of building stuff does have the followin=
+g
+> >> characteristic: first call to waitid & co after fork finds there is
+> >> nothing to reap. If the call is blocking, the wakeup finds someone to
+> >> reap. This can happen on all CPUs in parallel leading to quite a bit o=
+f
+> >> contention on tasklist_lock when paired with fork and exit paths.
+> >>
+> >> The first iteration which typically does not find eligible processes
+> >> justifies taking tasklist_lock for reading. Even then, actual reaping
+> >> requires a write lock.
+> >>
+> >> While the fact that the lock is global puts a ceiling in scalability,
+> >> the read -> write usage pattern exacerbates the problem.
+> >>
+> >> I have not seriously looked into this in the Linux kernel and it may b=
+e
+> >> there is nasty stuff making it complicated.
+> >>
+> >> However, chances are decent this is solvable with a per-process (not
+> >> task!) sequence counter updated on every reaping, reparenting and
+> >> whatnot in lists the caller would look at. The fast path should be abl=
+e
+> >> to reliably walk the list and "consider" all threads without resorting
+> >> to taking the tasklist_lock at all as long as the counter did not
+> >> change.
+> >>
+> >> This is my $0,03. I am not signing up to doing any work here.
+> >
+> > Promising idea imho, I'll take a look at that.
+>
+> OK, so I did that, and ran some testing too. One interesting fallout is
+> that the mutex of the percpu allocator in mm_init() is the limiting
+> factor for a plain fork(). That's kind of sad, honestly. Taking a look
+> at that separately, not included in the below, just worked around it
+> with vfork()/exec
+>
 
-Describe the setup and its errors, the program, receive and chunk
-return, need_wakeup, TX of received buffers, and the driver rule.
+That's a known problem I ranted about at length. It has some
+experimental solutions, but the work has stalled.
 
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
-Changes in v3:
-- A descriptor that only gives a chunk back no longer says why the
-  kernel posts it (Magnus).
-- Say when the chunks the kernel owes come back after the receiving
-  socket goes, how much RX ring room a packet needs, and the driver
-  rules on locking and pool size. Add the netif_close() fallback,
-  MSG_DONTWAIT, XDP_OPTIONS and the bind of a device that is down
-  (Sashiko).
-- Say that a bind on a device that is down fails with ENETDOWN or
-  starts the queue at the open, depending on the driver (Sashiko).
-- Ask for a full barrier between the FILL producer and the need_wakeup
-  read, give the locking rule of the flag contract, and say that a
-  bind on a queue with another DMA device than the queues sharing its
-  UMEM fails (Sashiko).
-- Say that a driver may refuse a larger RX ring or MTU while the
-  device is down, and keep the text within 80 columns (Dragos).
-- The EOPNOTSUPP for another DMA device covers the queues of the same
-  device that share the UMEM, as DMA maps are kept per device
-  (Sashiko).
-- Rename XDP-only to AF_XDP memory provider, see Mina's review of v2
-  02/15.
-- Name no driver, drop the page pool cache sizes and the description
-  of how the program works on the packet, and cut the section by about
-  a third.
+See https://lore.kernel.org/all/CAGudoHHeqvtK83ub1FPuc4JYk4XMxPM+Es=3DPp3V0=
+Zq-EKGBs5A@mail.gmail.com/
 
- Documentation/networking/af_xdp.rst | 193 +++++++++++++++++++++++++++-
- 1 file changed, 192 insertions(+), 1 deletion(-)
+You can probably add this to get rid of the bottleneck for the
+benchmark purposes.
 
-diff --git a/Documentation/networking/af_xdp.rst b/Documentation/networking/af_xdp.rst
-index 538e71adb759..6434b9605ea4 100644
---- a/Documentation/networking/af_xdp.rst
-+++ b/Documentation/networking/af_xdp.rst
-@@ -429,7 +429,9 @@ There is also an option to set the headroom of each single buffer in
- the UMEM. If you set this to N bytes, it means that the packet will
- start N bytes into the buffer leaving the first N bytes for the
- application to use. The final option is the flags field, but it will
--be dealt with in separate sections for each UMEM flag.
-+be dealt with in separate sections for each UMEM flag. With the
-+XDP_UMEM_EXPLICIT_RETURN flag, chunks are pages that the device fills in
-+its own layout, see the "Explicit Chunk Return" section.
- 
- SO_BINDTODEVICE setsockopt
- --------------------------
-@@ -761,6 +763,195 @@ processing. Note that the Tx batch API guarantees that it will provide
- a batch of Tx descriptors that ends with full packet at the end. This
- to facilitate extending a zero-copy driver with multi-buffer support.
- 
-+Explicit Chunk Return
-+=====================
-+
-+In the classic zero-copy mode, the driver fills one UMEM frame per
-+buffer, at the UMEM headroom, and each RX descriptor gives its frame
-+back to the application. The driver needs a receive path of its own
-+for AF_XDP.
-+
-+With the XDP_UMEM_EXPLICIT_RETURN UMEM flag, an RX descriptor does not
-+give its chunk back. The device places buffers in UMEM chunks as it
-+places them in the pages of its page pool. Several buffers may share a
-+chunk, a packet may span chunks, and the device picks the offsets. A
-+chunk comes back only when an RX descriptor carries
-+XDP_RX_CHUNK_RETURNED, and the application must not reuse it before.
-+The kernel stores none of its own structures in the chunks.
-+
-+The UMEM backs the page pools of the bound queue through a memory
-+provider, so the driver needs no AF_XDP code. A driver supports the
-+mode if it runs native XDP with XDP_REDIRECT, takes its receive
-+buffers from a page pool that allows such providers, and can restart a
-+queue.
-+
-+Setting up
-+----------
-+
-+* Register the UMEM with XDP_UMEM_EXPLICIT_RETURN, aligned chunks of
-+  PAGE_SIZE, and no headroom. The UMEM must hold more chunks than each
-+  page pool of the queue and its cache can hold, or the bind fails
-+  with ENOSPC. The driver sizes its page pools from the ring size and
-+  the MTU. While the device is down, a driver may refuse a larger RX
-+  ring or MTU with EBUSY.
-+
-+* Before the bind, attach a native XDP program to the device itself
-+  through netlink, or the bind fails with ENOENT. A program attached
-+  through a BPF link or to an upper device such as a bond does not
-+  count. While the UMEM backs the queue, the program cannot be detached
-+  (EBUSY), and only netlink can replace it. The UMEM stops backing the
-+  queue shortly after the last socket of the queue is gone, its fd
-+  closed and its rings unmapped, so a tool that detaches the program
-+  right after closing its sockets should retry on EBUSY. If the queue
-+  cannot restart without the UMEM, the kernel closes the device, as
-+  the old queue may still use the UMEM.
-+
-+* Put chunks on the FILL ring before the bind. The bind starts the
-+  queue with the chunks it finds there, and the queue drops packets
-+  while it has none. On a device that is down, the bind fails with
-+  ENETDOWN or the open of the device starts the queue, depending on
-+  the driver.
-+
-+* Bind with XDP_USE_NEED_WAKEUP, or the bind fails with EINVAL. Bind
-+  with XDP_USE_SG to receive packets that the device splits over more
-+  than one buffer.
-+
-+* The bind needs CAP_NET_ADMIN in the initial user namespace, or it
-+  fails with EPERM, as the program of the queue then drops every packet
-+  that it does not redirect to the socket, and cannot be detached.
-+
-+* XDP_COPY and XDP_ZEROCOPY fail with EOPNOTSUPP, as this mode is
-+  neither, and XDP_OPTIONS reports no XDP_OPTIONS_ZEROCOPY. The bind
-+  also fails with EOPNOTSUPP on a device without native XDP_REDIRECT
-+  or queue management, with XDP_USE_SG on a device without
-+  multi-buffer RX, on a queue without an RX queue or one that the
-+  device leases from another device, and on a queue without a DMA
-+  device or with another one than the queues of the device on the
-+  UMEM. It fails with EBUSY on a queue that the device leases to
-+  another device, and with ENODATA on a queue whose page pools do not
-+  take the provider. A driver may refuse with EBUSY settings that
-+  would keep the queue from restarting while the provider is bound. A
-+  queue id beyond both the RX and the TX queues fails with EINVAL.
-+
-+* A socket that binds with XDP_SHARED_UMEM to the same queue takes the
-+  setup of the first, and passes no flags of its own.
-+
-+* One socket per queue receives, the first one with an RX ring.
-+  Another socket with an RX ring gets EBUSY, also once the receiving
-+  socket is gone. Sockets that share the UMEM may transmit.
-+
-+The XDP program
-+---------------
-+
-+Buffers of the bound queue may only go to its receiving socket, through
-+an XSKMAP entry. Every other verdict or redirect drops the packet,
-+XDP_PASS included. A queue without a receiving socket drops every
-+packet.
-+
-+Receiving
-+---------
-+
-+A FILL entry hands a whole chunk to the kernel, by its address. Each
-+buffer of a packet becomes one RX descriptor that points at the data,
-+anywhere in a chunk, and XDP_PKT_CONTD chains the buffers of a packet
-+as described in the multi-buffer section. The device leaves the
-+headroom of native XDP in front of the first buffer, and metadata that
-+the program wrote sits in front of it. A packet whose metadata does
-+not fit in front of its first buffer, in the same chunk, is dropped.
-+
-+The kernel gives a chunk back with XDP_RX_CHUNK_RETURNED in the options
-+of an RX descriptor:
-+
-+* On a descriptor of a packet, the kernel is done with the chunk of
-+  that descriptor, and the application owns the whole chunk again.
-+
-+* A descriptor with length zero and without XDP_PKT_CONTD, at the
-+  address of a chunk, only gives that chunk back. It comes after the
-+  descriptors of the buffers in the chunk and is never part of a
-+  packet.
-+
-+A first descriptor of length zero with XDP_PKT_CONTD is an empty head.
-+It carries no bytes, and its address anchors the metadata in front of
-+it. The kernel posts one, on a socket bound with XDP_USE_SG, when the
-+device put every byte of a packet in fragments and the program wrote
-+metadata. XDP_PKT_CONTD tells the two apart, never
-+XDP_RX_CHUNK_RETURNED:
-+
-+=========  ==============  ======================  ==========================
-+Length     XDP_PKT_CONTD   XDP_RX_CHUNK_RETURNED   The descriptor
-+=========  ==============  ======================  ==========================
-+non-zero   either          either                  carries data of a packet;
-+                                                   with the flag, its chunk
-+                                                   came back
-+zero       set             either                  is an empty head; with the
-+                                                   flag, its chunk came back
-+zero       clear           always set              only gives a chunk back
-+=========  ==============  ======================  ==========================
-+
-+A TX descriptor that carries XDP_RX_CHUNK_RETURNED is invalid.
-+
-+A chunk may go on the FILL ring again once it came back and the
-+application is done with all its buffers. The kernel never gives back
-+single buffers. Chunks whose buffers all stayed in the kernel, as for
-+dropped packets, stay with the kernel. Once the UMEM stops backing the
-+queue, every chunk that the queue had not returned is the
-+application's again, without a descriptor. The chunks that the
-+kernel still owes when the receiving socket goes, while another socket
-+keeps the UMEM on the queue, are the application's again only then.
-+
-+The kernel keeps room in the RX ring for one descriptor per chunk that
-+it still owes back, so a return never waits for room. A packet of n
-+buffers needs room for up to 2 * n + 1 descriptors and one per chunk
-+owed, so an RX ring of one entry receives nothing. A packet that would
-+leave less room is dropped and counted in rx_ring_full. A queue
-+restart returns the chunks that the old queue owes.
-+
-+Within a queue, the kernel skips a FILL entry of a chunk that it still
-+holds. Across queues that share a UMEM it does not check, as with
-+classic zero copy, so a chunk on the FILL rings of two queues may be
-+written by both devices.
-+
-+The kernel sets the need_wakeup flag of the FILL ring at bind and when
-+the queue finds no chunks to take, and clears it once the queue took
-+chunks. Check the flag, not the FILL ring. recvmsg() with MSG_DONTWAIT
-+or poll() then schedules the NAPI of the queue. Put a full barrier,
-+such as __atomic_thread_fence(__ATOMIC_SEQ_CST), between the store of
-+the FILL producer and the read of the flag. The kernel puts one
-+between setting the flag and its last look at the FILL ring, and a
-+wakeup can be lost without both. Returns need no wakeup. With
-+preferred busy polling, the poll of the application runs the NAPI of
-+the queue.
-+
-+Drivers
-+-------
-+
-+The provider takes no lock. A driver that lets it back a page pool,
-+with PP_FLAG_ALLOW_XSK_NETMEM, lets one context at a time use the
-+buffers of the queue, its NAPI or an operation that runs only while
-+that NAPI cannot use the rings. It fills the rings outside the NAPI
-+only under the instance lock of the device, runs the NAPI once after
-+the queue starts, and sizes each page pool in the pages that its rings
-+may post.
-+
-+Transmitting
-+------------
-+
-+Sockets in this mode transmit in copy mode only. A buffer that the
-+application received may go on the TX ring, within these limits:
-+
-+* TX takes no descriptor of length zero. A forwarder skips the empty
-+  head of a received packet.
-+
-+* With XDP_UMEM_TX_METADATA_LEN, every TX descriptor needs that much
-+  room in front of it, in its chunk, so forwarded buffers cannot carry
-+  TX metadata. A received buffer may start anywhere in a chunk, and
-+  the room in front of it may hold another packet.
-+
-+* A TX completion returns the address of the descriptor, not its
-+  chunk. A chunk may go on the FILL ring only once an RX descriptor
-+  returned it and every TX descriptor that points into it is on the
-+  COMPLETION ring.
-+
- Sample application
- ==================
- There is a xdpsock benchmarking/test application that can be found at
--- 
-2.53.1
+> Find the mix of patches here:
+>
+> https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=3D=
+io_uring-waitid-ms
+>
+> A wait takes tasklist_lock for reading to look at its children. Each
+> fork, exit and reap takes it for writing. With many CPUs, a workload
+> that makes and reaps tasks spends most of its time on that one lock.
+>
+> This series has two parts. The first part removes tasklist_lock from
+> the wait path. The second part lets io_uring reap many children at a
+> time.
+>
 
+The seqcount idea did not work out?
+
+Adding a per-process lock to protect reaping is certainly a legitimate
+option. For the nerds out there, DragonflyBSD did that several years
+ago, but I never benchmarked how it pans out in that kernel.
+
+That said, thanks for looking into it. I don't have the time to review
+right now, but have an immediate feedback anyway: all the acquires of
+the new lock should land in one commit. It is very much an
+all-or-nothing kind of deal with it.
+
+> The kernels
+> -----------
+> A is mainline at 7.4-rc7 and later, commit d74658b96e25.
+>
+> B is A, plus for-7.5/io_uring, plus patches 1-13:
+>
+>   1      Add signal->wait_lock, a spinlock for each process.
+>   2-9    Take that lock where a child or a tracee changes: fork,
+>          exit, release, reparent, ptrace attach and detach, and
+>          exec. The lock that is taken is that of the parent and of
+>          the tracer.
+>   10     A wait holds ->wait_lock of its own process. It does not
+>          take tasklist_lock for reading.
+>   11-12  Preparation: pidfs_exit() can run with interrupts off, and
+>          release_task() is split into a locked and an unlocked part.
+>   13     A task that nobody waits for releases itself when it exits.
+>          It did that with two write acquisitions of tasklist_lock,
+>          now it is one. This applies to threads and to children of
+>          a parent that ignores SIGCHLD.
+>
+> C is B plus patches 14-21:
+>
+>   14-15  Helpers: free a batch of pids, and get the CPU time of a
+>          thread group once for accounting and rusage.
+>   16-17  Split release_task() and the wait helpers into a claim
+>          step and a finish step.
+>   18     Add __do_wait_batch(). It claims many children in one
+>          scan and releases them with one write acquisition of
+>          tasklist_lock.
+>   19-20  io_uring helpers for the next patch.
+>   21     io_uring multishot waitid reaps in batches.
+>
+> Setup
+> -----
+> AMD EPYC 9754, 2 sockets with 128 cores each. The test runs in a KVM
+> guest with 128 vCPUs and 32G of memory. Each vCPU is pinned to its
+> own core on one socket. Guest memory is bound to that socket. The
+> guest uses 3.2G at most and has no swap.
+>
+> Each kernel ran 8 times, in the order A B C. Each data point is a
+> 10 second run. The tables show the mean of the 8 runs.
+>
+> "k/sec" is thousands of operations per second. "sys" is system time
+> of the full guest for one operation, in microseconds.
+>
+> The children share the mm of the parent. Thus the tests measure the
+> cost to make, end and reap a task, and not the cost of an mm.
+>
+> Syscall results
+> ---------------
+>                               k/sec               sys
+>                           A     B     C      A      B      C
+> vfork + waitpid(pid)
+>    16 procs             218   255   254    73.3   59.3   59.6
+>    64 procs             190   231   230   302.7  226.0  224.6
+>   128 procs             235   293   290   301.2  236.5  238.1
+>
+> 16 children per proc, wait for any
+>    16 procs             240   282   282    94.8   84.7   85.7
+>    64 procs             213   258   257   293.5  242.8  243.3
+>
+> thread create + join
+>    16 procs             372   372   373    35.4   35.1   35.2
+>    64 procs             302   413   424   190.8  132.5  127.8
+>   128 procs             310   427   429   202.4  142.7  141.7
+>
+> vfork, parent ignores SIGCHLD
+>    16 procs             342   358   356    54.2   44.7   45.1
+>    64 procs             269   322   322   223.5  159.7  159.8
+>   128 procs             315   396   385   228.0  170.8  172.2
+>
+> Job server results
+> ------------------
+> 32 procs. Each proc keeps 64 short lived children in work and reaps
+> them. "idle" adds 2000 children per proc that never exit. Mainline
+> has no multishot waitid.
+>
+>                               k/sec               sys
+>                           A     B     C      A      B      C
+> no idle children
+>   waitpid(-1)           212   251   252   229.3  201.7  200.7
+>   io_uring waitid       218   259   264   225.5  197.4  185.5
+>   io_uring multishot      -   241   240       -  213.6  212.0
+>
+> 2000 idle children per proc
+>   waitpid(-1)            24   104   104  1773.2  450.7  458.3
+>   io_uring waitid        25   106   105  1653.5  438.1  447.5
+>   io_uring multishot      -   211   226       -  240.6  224.7
+>
+> Summary
+> -------
+> B against A:
+>
+> - A parent that waits is 17% to 24% faster.
+> - Thread exit is 37% to 38% faster at 64 procs and more.
+> - Children of a parent that ignores SIGCHLD are 20% to 26% faster
+>   at 64 procs and more.
+> - System time for one operation is 10% to 30% lower.
+> - With 2000 idle children per proc, a wait for any child is 4 times
+>   faster. That wait looks at all children. In A, all procs do that
+>   with tasklist_lock held. In B, each proc holds its own lock.
+> - 16 procs that only make threads do not change.
+>
+> C against B:
+>
+> - The syscall results are the same. The claim and finish split has
+>   no cost there.
+> - Multishot waitid with idle children is 7% faster.
+> - The other results are less than one standard deviation apart.
+> - In this job server the children exit 20 usec apart, so one wakeup
+>   finds few children to reap. A load with bursts of exits shows more
+>   from the batching.
+>
+> The standard deviation is 1% to 6% of the mean at 16 and 64 procs,
+> and 10% to 16% at 128 procs.
+>
+> Testing
+> -------
+> - A stress test of wait4 and waitid against fork, exit, reparent,
+>   ptrace, stop and continue, process groups, exec from a thread,
+>   and ignored SIGCHLD. It ran for 180 seconds on a kernel with KASAN
+>   and lockdep. It passes, and dmesg is clean.
+> - The pidfd, clone3 and ptrace selftests give the same results as
+>   mainline.
+> - The liburing waitid and waitid-mshot tests pass.
+>
+> All done in a 128 cpu vm, no bare metal testing done just yet.
+>
+> Known change in behavior: a wait holds ->wait_lock with interrupts
+> off while it looks at its children. Before, it held tasklist_lock
+> for reading with interrupts on.
+>
+> --
+> Jens Axboe
