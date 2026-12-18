@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564432;
-	b=0wiBpxovXnhdX/v4P2ZG3u9T4yxbOFhcHiCRJidAhX/TBA+A6DtmAGuqWUc4FiU4eTJL
-	 WhPKFDuZQBzy04onlQd0phIgxyOrX+rImpmf/UDriYFQZDRPMuobV0XVZjXe6AfsqzULe
-	 XN78kU5ciiUISS9MgAROtCMqF/hKiL8jnxYpMHxkZkCv5Y4AToLDBZ/GbllRusp9Sox2b
-	 /DYDHkaEJJK+6VcLb9A/gEqKc/4ZXw1QxSaJ3RlXVQ59TpZBiWL/Bnsy5stz2AhY+t9Ve
-	 5S0YHq+fXBQdbf17FK1lnJTIXhsYDYDQsuhre+EI/+wc+QgSb237EE46Z5fT7xkwpWA==
+	t=1797564523;
+	b=oXg0sBHCTJ3ZXn6E0mrmaxcDv7g31FnuilJW/eArqip9qiAMoiymbUZZXm2eBfgGX7yM
+	 46r4WPFDbuPOSeQ54mXH8fDY5mPuA604yB7CR8/+qYP+c3N+7qDts6+HrBSG07oUHPHiQ
+	 ovpIzQFUUkGuG6D3sXG4BC293DD1JeBfZAWtoh2ihtsfJqrXATo0i4fHRotDq581Md+rG
+	 0EeyKwuvjdDw8CMU5r3pLruTwzjMbK3gop+Plo2dZOOeuCBD0PybvtPKlASpRy8pVBdB0
+	 rYTIKw6HvkG6N4MsKY/KZU3J4yeM+SbjfRnOX8OCq9qLU16qKbrySFwx1ru4ETUWp6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-	b=fWviEVdjFGG+0GZgQGvib6AbL8TJ5dLDHvoMMzywalzO8/Ey6cxdSlnxr+UW7Pe5G6PG
-	 m5GVn8A776irpsJUxVl5juhLUcKlJKIixNm07n1PBCwDs3xQ/SZm4de32qMQAWtmYcDyc
-	 6ju6ohRcMTDtR3XaALh2/43QoGO5UH1novhYUbVzlfcj0Gy9hCLbtdIxRTvtJpC6EGBFY
-	 UkBOKHoxat64pgNeFRjna9lsgBbSzYQ3rkimcc6pYj8S8+41+MXgI0YeapJaQE8V9dA9+
-	 seMtqD+2CefLycdiTt6yJUi8dKQXpXTo161zmi3W6HvTlBG+vFQN76KqU3IXWnRwqiw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+	b=WWgJF8XPTJnM9zTmw09vnpgs/iPERXbzHAC8os6578jI2x8oOTNLey099pLO/WjnX4G4
+	 zZbHcpZlILEx7Fc7UO3mAqDa4Icsb6FSSdCmi8dOrbm8dpx38L0rKMYTEXlyISawqM+VZ
+	 lwOZLL1Kel1jSuc8JGWziGdJ19QALYNkNCuP+7TG5qkdNNJZTQJtNaVwByklTZ2Cla7/x
+	 OSrQ1DaVdNJYkEvqjwTfl6y0Z9XDyYp0gF/C6zLdDDAofxSnIX6IExjC4mupsSqe5zAnh
+	 Ar7j87VdUpWDlxCtrxzstp8mt9WaeQ+Y2hC+RNh5oixpJL19F+gp01cZXqGZwgTjMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f/Q5STLH";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGuGvey4;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6608606A31D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 03:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6608606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6C4606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 03:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E6C4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f/Q5STLH
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2462091eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 19:27:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGuGvey4
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1759650c88.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 19:28:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564431; x=1798169231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-        b=f/Q5STLHwqSv2oP//biGxjOuJNl1K6CRroMDnKt/DwzxGHLDNPCy0LTDhxsLnoNNbq
-         ynP5bw7otSfNPItc/Mf7flJ51qmO1oCsoBNc6VjcBwDmqD9WbA4VIK6sN8r9W4PACXQv
-         2a6Le9a8n8bGwIKinMiSwk7Zxk2l/d9dQruaaQthAXG7Vs1FK098FTrkw10oJ8XmtJoT
-         p5FGWFREw8KEt2SvBien23PYFtl+L0OCtsFcdnjHqMTRFPPqYneqarupn90Kf5CuU9zF
-         8BnJB2sDpYhD9uvmvOsqJ1H5aYrpBVQQoPSINtLgF9astX2bAD1lThPuDfEcEqC9UBh1
-         MYMw==
+        d=gmail.com; s=20260707; t=1797564521; x=1798169321; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+        b=JGuGvey4mDog3RuKChYbxoyJPMpTciNJ/hqBQaFeqYI3fRYmCVNlzyPDMni/rCw2Dz
+         3MvJsbnNes9lQ/yT46xOU3wLDNv4WHgEgTUxpGs01UqiN1Pv0uggTuZHcvvqd/fo8QHA
+         r/8Ap9ivOzRmzKiJWivj3F4StCxCaJQNIV2XyZRuyKCWht7YmVxFF+IVqaoEm2j5S5Ii
+         I3NKpw2BeNEGSAw3lIETVKZlOcfujpwU8kl12sjQl231AF7d1pzqdehJHstYvCrm8DDC
+         xn1bU6D/kvdauLcugOuFaS5k1eao/Pwo/Um76tZjsiWBln/z0gyw6zzAlW89iWkY20KU
+         bdUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564431; x=1798169231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b6FPhGXd+4ne8LPh0UKZhI8BuORBJAnTWd2fY7Vvscw=;
-        b=aL11F9i+HNqZ6lpIQkwA54kZnSv9Me43kq0plWutxB3PlylazOvWgByUTUbicNlOW5
-         pO9oWxZWT6ueyBia01EvJ8MHLaQqcXAQAfq0uQQeeXU2UUr4pTLVkoNUriUqhw/kWAw2
-         iojDfGJ8B/K/8WtMVgxLcCG2qSSqa31280C0f5RYkMu2ajFtu6X8M7pBzODorMnpwz9H
-         BdkCpLZ8Ig2EqdYAeSbLYIigIzjRZP8JpbOU1+5dd4hU3T3knYgRfqWjME6eUXKsWLnR
-         Hgip5VCjpDSVAiIvc2bcr3YawYtwAaJfO+22aeSVXJGmzW/WOxdQ1VTpoWQwZRDBiK/G
-         fSbw==
-X-Forwarded-Encrypted: i=1; AL+hErERxH8z9awiWVKYApJFEsmnVNAL1R8rVhE5Kkl5vbEm5hLoS9p0K4yCFSjuCl12kyUSe6f+VT+L7Zj20u2cCPo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuKUOypD2Vnsw7/clzMEwYK/o86D/27lthZ0RuSVwCI2AEKPWn
-	doOI4CEcHwo2qxeDXrDOOhNRce2ZdERM2ZldcM8n8PYbrP5qh4bXUTcv
-X-Gm-Gg: AZFdTZelha9hw3gTBVmFY8UByKDZu5cD0S0ufIaD3Loss2oaZ0L0xWPk9+cXpI2FL/N
-	nacX5iOsm5KXL1mGVPhemKQLia2ToRH/K3DOnByMFmbksPUmkqgJcTiO3Ct+Zp+0qFP3x7NpfHN
-	dHMrG/uMM9Yi0sGtSE/+nwUifvZOGzrC48O9WvCwLavq8pOpXbJyyXCaRWVT/U/BYFF4/Rue3xj
-	x4gY9VlMuXMrOtvmhHKvfLzLWgQx89TE+ERoGhNHgWe5gObNyAecY2UfjskUyWbx0q7sXbHn33t
-	HuFNjKDK0bAGQ08egsX4TVzDlBURfEmbMnuT2hV855BII6DAvQlXM3BnscfxZm53Ph/Nww3Dw33
-	+5U15r5LWh7k/yVsHd2lIoGonnFZuK0gtDiN+6B485btNOjOS2O7E7H2zBB/w/Q1cNPQ8AC7gUg
-	m8eOkg2ObmdEuSlqhjG15VuAKlSI6mWad8ggILnzoSJNYcsyBXiwPdyZSVEyDeP0YKEIQ/ki3ZZ
-	KzKXuL5Asn7/Qyn0cxgQaFCAvfxB/lxaP5AaXTcRkpF9y3xlQbB3+WVfr2UmpL1OnWeHhIgF0QB
-	Jvqy2PM/a8k918o3xpH/WwjZlibItmLPAEoPWExILzjc8eT/YxszD2tZrVpRvNAComtEA2AaOph
-	4bN47BknvjNeKe8S/aFp1yff4dq9eFecAFeoyc/C/Kg==
-X-Received: by 2002:a05:7301:e22:b0:386:b070:6f1c with SMTP id 5a478bee46e88-38a72670a66mr5311509eec.21.1797564430810;
-        Thu, 17 Dec 2026 19:27:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797564521; x=1798169321;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gi9iANhV3OLklfOCzuH4XRFZnIVBUmw4+uvABxb55V4=;
+        b=svCH14luhBzQDqoqa3k/984lzfRZmHgWk6feN2ay/Oz5aaXYBf6SW3Ec790VP0QxQ6
+         rvIbkZj30l6Pf7eir51RV6AJoxR+Xu57nvIhV92IiGtznZQ+oXRXZ47aRo6spLGaBmc5
+         4YTdXtRYEjbu0mNb5Ap5MNqkrtF6DMWSoYwt6kSVALWEqE9qAzPYjQmUWPXW+OD6hMoG
+         0QGLYYu7PUYrORwcChdMvbdO5Q280rh3b9gqqY6OPDbGWn1/7o/yBXlfAIrxT60ykE2L
+         hULAQhbR9FykCGT5Tqi4aTXuHxmKPeVx6ZuEV0VusthIeF1Hh7TJkJib6ynubFP0OTCu
+         DNGA==
+X-Forwarded-Encrypted: i=1; AL+hErFu0kwtWocsr8oG10zzeBkZmcoYlpGCf9OKP8bQXty5ytdzQrwy+xTDecZ1RNn006z2RNbYKEaqy9BII+LSS2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHqQtuD/P/YUPPC2yfYfA5UH5lgHss25zRG453EESBaCXdZNvv
+	m9S3hXVWydg154QboJ4zl+7ikhzh6VVhU7Gkkwv1eWNAtpiZqzLZh/+a
+X-Gm-Gg: AZFdTZcbZdNkK9nD9kjf21P6JNumVtpJioDbMnlInzQt5flMObfl8jyXySFAcAZnIzJ
+	D4eqZrEwA+1QX4u5y0eRtYKjoVUCBA9KK27nGiIMOy0ccJDzwBxSFsXkkbOA5XC2ym9IQNNir0/
+	qniLhqr0zJGt3a35GN9mv79i9tWCPBMsLG5P+kpOMBbdo/CXbOSQxYpEPdAspcLd/eP1Ni2vOmR
+	tJXCQ4Hh26SNtdSfQw9iimMoWtRnQz8hWtTBHZpfMcFIWDt1ImbWMpYFpaFkfHL2/0lUM06WS1H
+	x5PFc+TfvnSdqkWYICcAs+uWF+bdMtIYRe0V0FydBBuMEf4r19Fxo+23ZcxDkCEIsqNcQBzgfaw
+	32TF/MdzyqKfwYsktDM8DEfux6NCEZG3uQPIBRnQfm0Dqq4cFURWftYfX4T/u9G64FUHYueq1qr
+	uWwR9ZDxxt45nJE+c52N7Oy4BEB9bWBo2TlCVMr5WLDvrtQ5jjdOHVWZq/ug2UkmdtPWZ/WcE6j
+	sWTvW26VQJLx2EYMgO40YajJQVd5OQF00AjBQx028YcjrxHW54rGJtORe0/IqhEpc5AYIpNJ4qR
+	rT+k2CVkOthCkjouNaRVZPku9Kab15oGTzhOHXThwtzQZNJRrPT0PADJKetxcbXpWXPyj4ybtP5
+	YHhWa3+6rAJnlZnRnnI1TLeylLSl7D5HBEZ9Liz4t9A==
+X-Received: by 2002:a05:701a:6950:20b0:18c:e014:6f1d with SMTP id a92af1059eb24-1bc05ab9044mr3922065c88.1.1797564521235;
+        Thu, 17 Dec 2026 19:28:41 -0800 (PST)
 Received: from cmgs-mbp14.turtle-clownfish.ts.net ([116.88.205.165])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a003basm23536505eec.14.2026.12.17.19.27.05
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm3321203c88.2.2026.12.17.19.28.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 19:27:10 -0800 (PST)
+        Thu, 17 Dec 2026 19:28:40 -0800 (PST)
 From: Zhefu Peng <ilskdw@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
@@ -94,12 +92,10 @@ Cc: netdev@vger.kernel.org,
 	willemb@google.com,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v7 RESEND 2/2] selftests: net: add a test for vxlan snooping moving a MAC
-Date: Fri, 18 Dec 2026 11:27:02 +0800
-Message-ID: <20261218032702.21626-1-ilskdw@gmail.com>
+Subject: [PATCH net v8 0/2] vxlan: reset the remote's dst cache when snooping moves a MAC
+Date: Fri, 18 Dec 2026 11:28:30 +0800
+Message-ID: <20261218032832.26394-1-ilskdw@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179746740266.3147.2475547361357345179@kernel.org>
-References: <20261213152746.1354-3-ilskdw@gmail.com> <179746740266.3147.2475547361357345179@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,8 +107,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [Severity: Medium]
-> Can CPU end up empty or set to text that is not a CPU id here?
+When a learning VXLAN device snoops a known MAC from another VTEP, it
+rewrites the remote's IP address in place but keeps the remote's
+dst_cache and remote_ifindex. Traffic to the moved MAC can then use the
+route cached for the previous remote and be blackholed. Patch 1 updates
+the remote the way vxlan_fdb_replace() does, under vxlan->hash_lock,
+and compares remote_ifindex in the early return only for link-local
+sources, so a "via" device set on a dynamic entry is kept. Patch 2 adds
+a selftest.
 
-Yes. v8 reads Cpus_allowed_list from /proc/self/status and skips the
-cached-route case unless the first entry is a number.
+Results on net with 1, 2 and 4 CPUs, per selftest case (move behind a
+router, move to link-local, via kept):
+- without patch 1: 0/7, 0/7, 7/7
+- with this version: 14/14, 14/14, 14/14
+- with this version and CONFIG_PROVE_LOCKING: 7/7 for each case, no
+  lockdep splats
+
+v8:
+- print the migration message after dropping vxlan->hash_lock, as the
+  code before this series did (Sashiko)
+- selftest: read the allowed CPU from /proc/self/status instead of
+  parsing taskset output, and skip the cached-route case if it is not a
+  number (Sashiko)
+
+v7 RESEND: https://lore.kernel.org/netdev/20261213152746.1354-1-ilskdw@gmail.com/
+v7: https://lore.kernel.org/netdev/20261126182329.91058-1-ilskdw@gmail.com/
+- share all checks between the lockless path and the locked recheck in
+  one helper, which also makes their order the same, and drop the
+  redundant lockdep assertion (Paolo Abeni)
+
+v6: https://lore.kernel.org/netdev/20261119095256.42005-1-ilskdw@gmail.com/
+- update the remote under vxlan->hash_lock and check the entry again
+  once the lock is held, so concurrent snoops cannot mix remote_ip and
+  remote_ifindex (Sashiko)
+- selftest: pin pings to an allowed CPU instead of CPU 0, skip when
+  setup_ns fails, and drop the CPU pinning from the IPv6 case, which
+  does not test the route cache (Sashiko)
+
+v5: https://lore.kernel.org/netdev/20261115040609.61134-1-ilskdw@gmail.com/
+- compare remote_ifindex in the early return only for link-local
+  sources, so traffic from the same remote no longer resets a "via"
+  device to 0 (Sashiko)
+- selftest: add a case for the above and keep lines within 80 columns
+
+v4: https://lore.kernel.org/netdev/20261113155133.75090-1-ilskdw@gmail.com/
+- add the selftest (Nicolas Dichtel)
+
+v3: https://lore.kernel.org/netdev/20261111180001.2475-1-ilskdw@gmail.com/
+- use my real name in From: and Signed-off-by:
+
+v2: https://lore.kernel.org/netdev/20261110153020.9635-1-ilskdw@gmail.com/
+- also update remote_ifindex and clear offloaded, as vxlan_fdb_replace() does
+- add the IPv6 link-local case to the changelog and a second Fixes tag
+
+v1: https://lore.kernel.org/netdev/20261106144406.66035-1-ilskdw@gmail.com/
+
+Zhefu Peng (2):
+  vxlan: reset the remote's dst cache when snooping moves a MAC
+  selftests: net: add a test for vxlan snooping moving a MAC
+
+ drivers/net/vxlan/vxlan_core.c                |  86 +++++--
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/test_vxlan_snoop_move.sh    | 228 ++++++++++++++++++
+ 3 files changed, 298 insertions(+), 17 deletions(-)
+ create mode 100755 tools/testing/selftests/net/test_vxlan_snoop_move.sh
+
+-- 
+2.54.0
+
