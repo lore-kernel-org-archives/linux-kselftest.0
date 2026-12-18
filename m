@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583814;
-	b=4QSPn3KOUzhed+zmcW7EzETdOe/nDSHW7SfSWRu2HHu80UU4Ze3C1ih7bTCGrjIlaiRn
-	 CQp56xuAFcTYWHPxfe7bLXlw5RAzUECtyiSHyjIVYaOmHtArnlawT5/7Pp5fPVjoWGl2C
-	 kK3kBnUouxm7P4DM7+5asm02FthBDGKWP5S1wUl2M8n4y4KmhMxs/L6dfWeshjdqu+h/m
-	 cb6f2pY4n9/+MCGp7b4XzCF7l2ZF3qbJh7ssWtyHzBvs+90iQmHT/ItJZli10h+klbhze
-	 oMcHZMi0X0s+RY2N9pnGstzPSZMLmPj+DwgV28DVYCzVq1ubKeSSjvg7yKhhzDSJNgw==
+	t=1797585644;
+	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
+	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
+	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
+	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
+	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583814;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cgmX0x0nCEcVvMWRabrtdvug/mMezY/ydapkgDvPHek=;
-	b=NhCZpr5oBSH2BRspecjaM1VnPfRAL15gTR9oA0i/+iToSsMXEDb8hGSTy5Vr9skASmD7
-	 uzlBdd5FEXEMw5nvobAwSgH1UhjOb2e+l0ugzVIewLJqi/ZLbtPaBzzefdTh5HekEa5um
-	 iZFLZrSk1IQXVmZXuwFHyEdoMiMIBrglUtE5gdhTsRjzrNNboBGaGg7P2y3uOYOP8O5jh
-	 5KFgAt18ieNxcay+FcP6dAju3e7nL8aF2f7GuwU90erN6g7NlxTxsNtjXvcAazAqoomTb
-	 z9ig/p4e45HAwzrMZ4xC0UoEsCJSOy9NY44h0QKeR/vhHlpxQ2rn+5SCphzHmNjp28Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
+	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
+	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
+	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
+	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D731606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 08:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D731606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:adf614e8513113d62fdbd49f6ac8020a,BulkI
-	D:261215171216SDZEQX7Z,BulkQuantity:12,SF:17|19|64|66|78|80|81|82|83|102|1
-	27|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,R
-	T:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
-	:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_OBB,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 280328345; Fri, 18 Dec 2026 16:50:02 +0800
-Message-ID: <abd1914a-afc8-4582-8c41-8d2dab62a396@kylinos.cn>
-Date: Fri, 18 Dec 2026 16:49:48 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
+	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
+	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585644;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
+	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
+	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
+	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
+	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
+	 mZyfJxXOjGXkw==
+Date: Fri, 18 Dec 2026 10:20:35 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
+	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,57 +70,33 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
- missing
-To: SJ Park <sj@kernel.org>
-Cc: shuah@kernel.org, damon@lists.linux.dev, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-References: <20261217145457.170728-1-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261217145457.170728-1-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 
-On Thu, Dec 17 2026 at 6:54:57 AM -0800, SJ Park wrote:
-> On Thu, 17 Dec 2026 21:33:03 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
 > 
-[...]
 > 
-> Thank you for clarifying, Enze.  But what I am suggesting is changing the drgn
-> error handlings.  E.g.,
+> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
+> > 
+> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
+> >> I'm thinking that this isn't a problem (except with LSMs, and I have
+> >> that covered).  So I actually suggest relaxing the rule so that
+> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+> >> allowed, mostly for consistency.  (I'm less comfortable with it
+> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+> >> least the way I've structured it.)
+> >> 
+> >> What do you think?
+> > 
+> > Yeah, that sounds totally fine. The caller owns the new user namespace.
+> > Which means they have CAP_KILL over everything. So they can already
+> > kill(2) whatever autokill would kill.
 > 
-> '''
-> --- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-> +++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-> @@ -51,7 +51,7 @@ def main():
->              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
->          if err is not None:
->              print('before-commit status dump failed: %s' % err)
-> -            exit(1)
-> +            exit(_damon_sysfs.ksft_skip)
-> 
->          kdamonds.kdamonds[0].commit()
-> 
-> @@ -59,7 +59,7 @@ def main():
->              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
->          if err is not None:
->              print('after-commit status dump failed: %s' % err)
-> -            exit(1)
-> +            exit(_damon_sysfs.ksft_skip)
-> 
->          if before_commit_status != after_commit_status:
->              print(f'before: {json.dumps(before_commit_status, indent=2)}')
-> '''
-> 
-[...]
+> I feel silly :)  I came up with a far more elaborate argument that the
+> caller could still kill the target, but yours is much more
+> straightforward.  I’ll update the comments and such and send it out.
 
-You're right, I tried your approach and it behaves the same, with a
-small diff.  I'll use it in v2.
-
-Regarding sashiko's point about 'which' being unavailable on minimal
-systems, I'll fix that in a separate patch to keep this one focursed.
-
-Thanks,
-Enze
+An LLM might be the only thing left able to understand all the reasons
+for why X holds privilege over Y. ;)
