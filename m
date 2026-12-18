@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613426;
-	b=QG6C5l+zjUy5HZIki9fcCzwW/j+JmEfet38vOj+PvrPgfwoaVgHGazbUIjn1TiRk08/z
-	 hyQmcjFNci6IZy1JmpOfJUP0gjOTl6RW6lAVjK4PTSeKDKlFMPqhQPIslbjlwr5H32T/f
-	 UVY8I/UJBAN6kjSzD+DeT8mSkAxcUK6FPqowylh2Bc0a87ZEDmhaTnK+mEl44q0agZFsg
-	 Q8z2kx2uvZ8Y/w0Kpg7PxZRIcRTwn+k6eTkYkUsmUnp9wvqdo1mfWlppJ+gNfpNmX1BB9
-	 +/630AUio8QZsHR8UWckHC1URKOJLyisW3T7JMvUYBMAYKeBaw+zBYMuevJ+54ozlNA==
+	t=1797613424;
+	b=4vn5ihKKKmNkfHbBQVJK/9pRlJKp1UeTW3wI1lBS6voSpi7yEadQTQ66AqgqdmCU78o+
+	 n31U4qQmQjWgQbvWkKHvoACFCIU9Pho6qGbgkqJhk4I87RNJHBXshbdi+0xqnFtwLZGsB
+	 gI46YzKWYcR1MFK/QwXmw1eRcLPn09dYIfE8I5Yu/HPZ6mHdWIJvyEY10fGfXwArT+pm6
+	 +0wH91f3UHR/bf/uRIxpyPTsH4b7M/Z3RrqVZtiNEgKACBVQuNUR5YN9a71vRMdLLt5Fv
+	 xY3FCS7CQaZQE9Dmxv4UxWKF1k7CSMGBjukdcbC/ZaOp+hOhGJV8TKfl+XHs+vpZRMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613424;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=10hdUcrZlZoAyPkpuAeV2Nwq3do1gU1H7y84XyN9nUg=;
-	b=yfEZxrGXyNkZTZCKx06ErQHEFC2FPj4LNiHdtSk1mkKqn9WOV0Lhc/t5eT7L/8sw3RPq
-	 6uODB4t/X79oAZ1qTxWW6ElGpExAp+CcZq9ihYKMtflIZJStkqcKxL9mDRYFkBo9IDxT8
-	 F8tBRHRWoMmnqKkdpihm36Xm+NYxkf+XjY+AJ6OqWrZpRnywdWVx4Gbpt4uzjr58GV7f8
-	 iSvWyCkb6V+6O1edY8eR1eNbpL4pZpUKPvmt/OfrGFjYSEnpIPSXb60tIhxJRhAgq20f2
-	 sK8lSb1jDktsT8tikwHok3XP8ae8StQxJ0N5JHZJ7zXgMPkbmdk7nNjBiBB6x1SPhOQ==
+	bh=qOwqLCUYMHQH+uAQQJGKgLYyNM9pC1GR2KgE4Pbr1P0=;
+	b=umjoQ7Yo+wxaZHr8xhBcBbbmgmZFnK7n0Q3NUbeYUh/uIWm+Z7tl554XXOSEFMaXbAtt
+	 0rn8vhRmBgr+vtju+we+iNFH5Ci/CMJ7Gqq9I0tBHUXeWuQ8bnm1OC8Ngd68n6SPY/8f3
+	 zTpXZx31/5j4PtfHbCzp3vEUN/kzAGo/cSQ4FXq38AyIvfr3lNFyibvZ7XvouGtBArUbM
+	 06pNPLcyr7c6ygypKD4XfJDfWqo4Ow00ETsm/ZHzKpWX1a0kWmlmz0iawg1Xbmqs01FR5
+	 qJbLBrmPyltgTSwBnWVyKief7TcGIkYfZQMXtBZ4VWiLwmN8xeuS/0Pn6qQZg7qoAiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LY0GSRGW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rg+AxX6Q;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A326606A6A9;
-	Fri, 18 Dec 2026 17:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A326606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D096606A332;
+	Fri, 18 Dec 2026 17:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D096606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LY0GSRGW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Rg+AxX6Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797613423;
-	bh=10hdUcrZlZoAyPkpuAeV2Nwq3do1gU1H7y84XyN9nUg=;
+	s=smtpout1; t=1797613422;
+	bh=qOwqLCUYMHQH+uAQQJGKgLYyNM9pC1GR2KgE4Pbr1P0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LY0GSRGWeTl3nHJLVEUfzss7MbCiL7yYmxDvhEmbAvKGecgTiKiJhdl4B1DqDMaK1
-	 06qdiYxXRVoYIy5+WN8Yoy4fnLRp4qtMOMCkPscGMstzCwxiOIx1/CO2L/d0L++4cU
-	 fm+U7PNKOAJp5LiF5mrDZmTMqkL/RFDDCoRP+4AJ2nYc7/es3C7Veu9majLYUc1s8I
-	 FerdgyUlKevloG93ls1QkoyYkR4NoIO3G+ZX8XD5pTj1r8YuH27gvHPoe9Xvceq+xP
-	 W/BK2LTHAAMehH3SeZkBywfYl248QMbKQ0+9D4q5UY1J8wXUUKgB/1PfBeOu1k6hgq
-	 XlBb+265rMOWw==
+	b=Rg+AxX6Qm2TAG8N370JMmDwJpEI6mkEzF63tIiF0Xq/RbA9O9JLN4WLumMSTbGtCV
+	 1QUeSOovwo4U9evP/QhY5xw1edAfD0QFYNU3Y2nyJRUF8No7d3MJxsaNlPC8YtbaJg
+	 cgUHqT6S44k/pKm3aF8utj5LNOtJtjCkHqq5vYItLsNpGKsbED+AOB4Vpka6jC+CaV
+	 1EGr2Ntb1YtBFqmWKsWNLfos3lBG3q0VwQWER8Wg7XFaXHCx8TJCGpI2xf43sThKr+
+	 1jdH3XRjPYYBL8ALPGQa11Rc/TKauAnrwdbui2n2bylcpzAF9omvNWx4U1feXn/tMF
+	 4lbDAtoEDLujw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrv5NM6zhZQ;
-	Fri, 18 Dec 2026 12:03:43 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrt4PdgzhgZ;
+	Fri, 18 Dec 2026 12:03:42 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -85,12 +85,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: Re: [PATCH v1 15/17] selftests/sched: Test returns and parameter changes in deadline_bw_test
-Date: Fri, 18 Dec 2026 12:03:39 -0500
-Message-ID: <20261218170341.1008468-7-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
+Date: Fri, 18 Dec 2026 12:03:33 -0500
+Message-ID: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-278163@kernel.org>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <8562865a3cf2350272f9d384f87b02ef45c615a2.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278163@kernel.org>
+In-Reply-To: <sashiko-outbox-278129@kernel.org>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,260 +102,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does probing after T returns mask lost bandwidth as KSFT_SKIP?
+> Can the walk still stop early when a middle owner is deboosted from a
+> deadline priority to a non-deadline priority?
+[...]
+> Should dl_walk also check dl_prio(waiter->tree.prio)?
 
-Yes, by reading. The probe runs after the return, with T's 60% in P. If
-the return lost T's 60%, P would admit six probe tasks or more, and the
-case would skip. measured() then skips its own check too. Only another
-bug on the return path would lose T's 60%. The case should still fail
-on it, not skip.
+Yes, by reading, when B is not a deadline task. M then loses its
+deadline priority, so dl_walk is false at M. The walk stops there at
+the top waiter check: A is no longer the top waiter of M. Tip stops at
+the same check in the same case, so this is not new. It is not specific
+to deadline tasks either. With SCHED_FIFO tasks, O keeps
+the old priority in the same way.
 
-Something like this, on top of this patch:
+The rtmutex series posted on 2026-12-17 fixes it, in patch 4 [1]:
+"locking/rtmutex: Do not stop the chain walk at an owner whose top
+waiter changed". That patch removes this top waiter check. At M, the waiter
+of M on L2 still has a deadline priority, and M no longer has one. So
+the walk requeues that waiter and deboosts O. With that patch, dl_walk needs no check
+of waiter->tree.prio.
 
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..47c8ddf69a48 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -1507,10 +1507,21 @@ static void *runs_half_then_sleeps(void *arg)
-  */
- static int params_return_full(void)
- {
--	int ret = KSFT_PASS, err;
-+	int ret = KSFT_PASS, base, err;
- 	uint64_t slept;
- 	pthread_t t;
+The cover letter of this series names the conflict between that patch
+and this one, and the fixup.
+
+[1] https://lore.kernel.org/all/20261217184253.949709-5-mathieu.desnoyers@efficios.com/
+
+> Does skipping these early exits with !dl_walk break transient
+> ww_mutex cycle termination on CONFIG_PREEMPT_RT?
+
+Yes, reproduced. The setup is a kernel module on a PREEMPT_RT kernel
+with CONFIG_DEBUG_RT_MUTEXES and CONFIG_PROVE_LOCKING, in a guest with
+4 vCPUs:
+
+- P1 holds mutex A and ww_A.
+- P2 holds ww_B and waits on ww_A.
+- P1 asks for ww_B, wounds P2 and waits.
+- A kthread spins with preemption disabled on the CPU of P2 for 300ms.
+  P2 cannot run and back off, so the cycle stays. The test forces this
+  stall to hold the window open.
+- A SCHED_DEADLINE kthread P3 then locks A.
+
+On tip af472be82873, P3 gets A once P2 backs off, about 300ms later.
+With this patch, the kernel prints three things in turn:
+
+- "Maximum lock depth 1024 reached task: wwc_p3";
+- "rtmutex deadlock detected";
+- a WARNING in __rt_mutex_slowlock_locked().
+
+P3 never gets A. It is still blocked in rt_mutex_schedule() 3s after
+the cycle resolved. Each kernel gave the
+same result on 3 boots.
+
+On tip, the walk stops on its second lap. P1 and P2 are blocked, so
+their deadline does not change, and the waiter priority check ends the
+walk. dl_walk skips that check. The deadlock check at step [6] of the
+chain walk does not fire, because A and P3 are outside the cycle. So the walk goes round the cycle until
+max_lock_depth. The message of this patch says that max_lock_depth
+still bounds the walk. That is true, but here reaching it is an error.
+
+Juri, one way to fix it: keep the early stops at a task which waits on
+a ww_mutex on PREEMPT_RT. The walk then ends the cycle as on tip. The
+cost: on PREEMPT_RT, a change of donor is not passed down past a task
+which waits on a ww_mutex. So the bug which this patch fixes stays for
+chains through such a task. Something like this, on top of this patch:
+
+diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
+index 8f43b9d0b0da..fc8cd9ce76e8 100644
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -808,8 +808,13 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
+ 	 * the same, and the checks below cannot see it. Until deadline
+ 	 * inheritance is reworked, do not stop the walk early at a task
+ 	 * with a deadline priority: walk to the end of the chain.
++	 *
++	 * On PREEMPT_RT, a walk through a transient ww_mutex cycle ends
++	 * only at these checks (see above). So keep them at a task which
++	 * waits on a ww_mutex, even if a change of donor then stops there.
+ 	 */
+-	dl_walk = dl_prio(task->prio);
++	dl_walk = dl_prio(task->prio) &&
++		  !(IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx);
  
-+	/*
-+	 * P must have no room for two tasks of 60%. Check it before T
-+	 * starts. Once T is back, the probe below counts what T holds.
-+	 */
-+	base = probe(NULL);
-+	if (base < 0)
-+		return KSFT_FAIL;
-+	if (base >= 12) {
-+		ksft_print_msg("P has room for two tasks of 60%%\n");
-+		return KSFT_SKIP;
-+	}
- 	t_state = 0;
- 	rt_t_slept = 0;
- 	if (sem_init(&t_exit, 0, 0)) {
-@@ -1544,16 +1555,9 @@ static int params_return_full(void)
- 			       (unsigned long long)(slept / NSEC_PER_MSEC));
- 		ret = KSFT_SKIP;
- 	}
--	if (ret == KSFT_PASS) {
--		int n = probe(NULL);
--
--		if (n < 0) {
--			ret = KSFT_FAIL;
--		} else if (n >= 6) {
--			ksft_print_msg("P has room for two tasks of 60%%\n");
--			ret = KSFT_SKIP;
--		}
--	}
-+	/* T holds 60% again: six probe tasks of 10%. */
-+	if (ret == KSFT_PASS && admits(base - 6, "after T's return"))
-+		ret = KSFT_FAIL;
- out:
- 	stop_sleeper(t);
- 	return ret;
+ 	/*
+ 	 * Drop out, when the task has no waiters. Note,
 
-The case now probes P before T starts. It skips there if P has room for
-two tasks of 60%. After the return, P must admit six probe tasks fewer
-than before. So a return that loses T's bandwidth, or counts it twice,
-fails the case.
-
-> Can proc_state_of() report 'R' indefinitely for a sleeping task when
-> /proc/<pid>/wchan exists under CONFIG_KALLSYMS=y?
-
-Yes, by reading. proc_pid_wchan() prints "0" when get_wchan() returns 0
-for a task off its runqueue. On openrisc and microblaze, __get_wchan()
-always returns 0. There, each wait for S would run to its time limit. No
-wait hangs, but the cases that wait for S would fail on a correct
-kernel.
-
-proc_pid_wchan() also prints "0" when ptrace_may_access() fails. An LSM
-cannot deny that check for a thread of the caller's own process. Of the
-cases, only move_zero_bw() waits for S in another process. The check
-below does not cover that case.
-
-Something like this, on top of this patch:
-
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..cb6ab3e822e8 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -453,14 +453,17 @@ static uint64_t cpu_time_of(pthread_t t)
- 	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
- }
- 
-+/* Set by main() with wchan_works(). */
-+static int use_wchan;
-+
- /*
-  * Return the state letter of @pid in /proc, or 0. Return 'R' for a task
-  * in state S that is still on its runqueue. A task shows S from the time
-  * it sets its state, before schedule() takes it off its runqueue. The
-  * cases that wait for S then change the task, and need it off its
-  * runqueue. The kernel gives a wait channel only for a task off its
-- * runqueue, so read /proc/<pid>/wchan too. Without that file, return the
-- * state letter.
-+ * runqueue, so read /proc/<pid>/wchan too, if use_wchan is set. Without
-+ * that file, return the state letter.
-  */
- static char proc_state_of(pid_t pid)
- {
-@@ -472,7 +475,7 @@ static char proc_state_of(pid_t pid)
- 	p = strrchr(buf, ')');
- 	if (!p || p[1] != ' ')
- 		return 0;
--	if (p[2] != 'S')
-+	if (p[2] != 'S' || !use_wchan)
- 		return p[2];
- 	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
- 	if (read_file(path, buf, sizeof(buf)))
-@@ -480,6 +483,56 @@ static char proc_state_of(pid_t pid)
- 	return strcmp(buf, "0") ? 'S' : 'R';
- }
- 
-+static int wchan_fd[2];
-+static _Atomic pid_t wchan_tid;
-+
-+/* Sleep in a read of wchan_fd[0], until wchan_works() closes the pipe. */
-+static void *wchan_sleeper(void *arg)
-+{
-+	char c;
-+
-+	wchan_tid = gettid_();
-+	while (read(wchan_fd[0], &c, 1) < 0 && errno == EINTR)
-+		;
-+	return NULL;
-+}
-+
-+/* Return 1 if /proc/<pid>/wchan names a wait channel, or 0. */
-+static int wchan_shown(pid_t pid)
-+{
-+	char path[64], buf[256];
-+
-+	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-+	return !read_file(path, buf, sizeof(buf)) && strcmp(buf, "0");
-+}
-+
-+/*
-+ * Return 1 if /proc/<pid>/wchan shows a wait channel for a sleeping
-+ * thread, or 0. On an architecture that does not report the wait
-+ * channel, the file reads "0" for a task off its runqueue too.
-+ * proc_state_of() would then take every sleeping task as on its
-+ * runqueue, and each wait for S would fail. So start a thread that
-+ * sleeps in a read of a pipe, and wait up to 1s for its wait channel.
-+ */
-+static int wchan_works(void)
-+{
-+	pthread_t t;
-+	int ret = 0;
-+
-+	if (pipe(wchan_fd))
-+		return 0;
-+	wchan_tid = 0;
-+	if (!pthread_create(&t, NULL, wchan_sleeper, NULL)) {
-+		ret = !wait_for(1000, wchan_tid && wchan_shown(wchan_tid));
-+		close(wchan_fd[1]);	/* wakes the thread */
-+		join(t);
-+	} else {
-+		close(wchan_fd[1]);
-+	}
-+	close(wchan_fd[0]);
-+	return ret;
-+}
-+
- /*
-  * Wait a period. Then return the CPU share, in percent, that @t uses
-  * over the next @ns.
-@@ -5669,6 +5722,9 @@ int main(void)
- 		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
- 	shm_lock = (pthread_mutex_t *)((char *)mv_state + 256);
- 
-+	use_wchan = wchan_works();
-+	if (!use_wchan)
-+		ksft_print_msg("/proc/<pid>/wchan shows no wait channel: not used\n");
- 	ksft_set_plan(N_P_CASES + N_HP_CASES);
- 	server_init();
- 	run_p_cases();
-
-main() checks once that a thread asleep in a read of a pipe shows a
-wait channel. If it shows none within 1s, proc_state_of() returns the
-state letter and does not read wchan.
-
-asleep() in deadline_rebuild_test.c, the test of a later patch of this
-work, reads wchan the same way. It has the same problem.
-
-> Does pthread_mutex_init() with PTHREAD_PRIO_INHERIT actually detect
-> kernels built without CONFIG_FUTEX_PI?
-
-Yes, on glibc. With PTHREAD_PRIO_INHERIT, pthread_mutex_init() tests
-the kernel once with FUTEX_UNLOCK_PI. It returns ENOTSUP when the
-kernel answers ENOSYS, and the case skips. A C library without that
-test would get a FUTEX_LOCK_PI error in rb2_t(), and a fail.
-
-> Also, when FUTEX_LOCK_PI fails in rb2_t(), rb2_t_locking stays 1
-> instead of being set to -1, so the main thread's wait_for() loop spins
-> until its 1-second timeout expires.
-
-Yes. The case then fails after 1s, where it could fail at once.
-
-Something like this, on top of this patch:
-
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..d03e5906ca4c 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -2256,6 +2256,7 @@ static void *rb2_t(void *arg)
- 		    0, NULL, NULL, 0)) {
- 		ksft_print_msg("FUTEX_LOCK_PI: %s\n", strerror(errno));
- 		set_other(0);
-+		rb2_t_locking = -1;	/* the main thread stops waiting */
- 		return (void *)1;
- 	}
- 	rb2_t_got = now_ns();
-
-> Does calling reap(pid) right after w->stop = 1 race SIGKILL against
-> the child's counter updates?
-
-Yes, but it gives no false result. This was answered on an earlier
-posting, and the code is the same here. A lost count needs the only
-failing write to be the last one. The bug that the case tests makes
-total_bw of the default root domain grow at each rebuild. So once a
-write fails, the writes that land in the later rebuilds fail too. w->writes == 0 needs the writer to never run during 300
-rebuilds.
-
-> Can out: call set_other() on a dead or zero TID?
-
-Yes. Both paths already fail the case. On a dead T, set_other() gets
-ESRCH, which is ignored. Another thread would need T's TID reused in
-the few microseconds before the call, after a full wrap of the TIDs.
-TID 0 needs T to not reach gettid() in 1s. set_other(0) then sets the
-main thread of the case to SCHED_OTHER, which it already is. The call
-should still be skipped.
-
-Something like this, on top of this patch:
-
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index ffdd8918f1b0..762dadfeaa1e 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -2595,7 +2595,9 @@ static int reenter_runnable_case(int yield, int at_ms)
- 	sleep_ns(50 * NSEC_PER_MSEC);
- 	ret = KSFT_PASS;
- out:
--	set_other(rr_t_tid);
-+	/* T may have exited, or not have stored its TID yet. */
-+	if (rr_t_ready > 0)
-+		set_other(rr_t_tid);
- 	rr_stop = 1;
- 	if (pthread_join(t, &t_ret) || t_ret)
- 		ret = KSFT_FAIL;
-
-The next version of this series will carry these four fixes.
+With this change, the same test passes in 3 of 3 boots: P3 gets A once
+P2 backs off, as on tip, with no warning.
 
 Thanks,
 
