@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.106
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797609364;
-	b=HjbuMOcE6kr2rAwy2F8vKgDM7z2aCAmhcT2pv5n6aAlxtegHb9Iz9QPjy2d8cO50hRxm
-	 /OhMyOwQ9KXEis2xWW3YpoTKLzeLNbKsqg/79fVQJ9FwaolDaCAz4IsDCMeSEeAKSuaeL
-	 fiapbJqD8p2gMMyVF3uqQNwX82Boh1qFd6VzarC7gubby5iWkeshovcLLDEUqXUJUU67J
-	 DBF+KD4A8e2oAhKxf30NXbKSt2p3BF4rKWYOMUSTwQbpZcf9ctHhJCtaANgcFP622nAhu
-	 VjPZViFqp2kSOuhCZ0zxqxlPIzvYl43/EDQodTcUWkozfDLLMB3EyEPj3JArNiamG7Q==
+	t=1797609921;
+	b=vr/RUdOS5JeLtN5AYxDU2Ay9wfVdGCMZdcVNXjUV1w8ehhCS3lnMrzmQgtNFTqEmcMr3
+	 OdIIA8XJoes9bXzc9vCahX7VIKj46/U5vmD6ibSF1lNXIjkdwrnYA3/hl7wftQf0bo8Py
+	 d2aY6n12fWLvMCGtF74dOaQTcG+a7Na1hPwMBvoKANFHq2bkSmnwmjluRia5CaSF13dMH
+	 8/xfCFINAhT8QyzzKdGe/T7bzPcGT61RnQTcbNaDB2B1tk25KMLz55wsMsrvdM+XpLkMj
+	 sFdW2KBT6eLYOC2seNEy4UjIO9pdx3qZrg8rMB8S3HCEAGtHcLl1j8yEIHB9AqSpFIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609364;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
-	b=JJUY6JacEDvzgAZoY4BpBHXFo/Nb5aucm2U3zpQu0xyb6bRK/ujBkFBatQLqjiv30A8V
-	 ypn0zn0w35jxypT4Niv1wuvePL1dX5YqIxYudMqYKeC9hO1//Fy06FLO+8NEPXnCjDzRn
-	 VyrAqV8Hs2GPZxOVp5O+WegyDYmlRFqj8uqVFQuhiNQVhl/nVLu6ZQ2DaBOFnqR+p5rEb
-	 ILO2isqQuFz3J2iGpNGHNy50gxNKT/9zltIOBOs+EvesZtrscF5i5lYRyYk9OQlqyQN3G
-	 /Vr7CI00u2HbwBVjYTP/gLJLDhI0+NPQiXMdt0EliZCgjo1gxIpkLFDw3j9v3C7HXUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EPG2J60tNceRQ0AQUafXNCndMAjKsG7LX2Kg09/oDsg=;
+	b=Q0sfG6XH1Zu2vB+XDtuhRabkLOm81jSYto/LgXejoB9hRHXLNuMAXFX25uCa9eWTCp2R
+	 YW91sI4ZFh6MZkR/0lAeYhM5qKSfjXSSqmeM9/rBHzzsjlp7qRajy/+/9ddLdqv8PtTb9
+	 KjcfkissmZPO5Nu76pABin/KqW3S+YdUP3BN7AyKTuOePSB/caZ0vC+X7f5cEV5Xi0p4e
+	 E4NvguOaSX6kxr1xOkex9fTXLdXIDXzkHFtoEzVCQF0FR3n4FUfoCS0fyvPU76XFJucw0
+	 YzE2NigTFnIbmVzv35iKd52UbttKyF9/O8+2Iw4aHAEhJDjQkcQlVRmJHE0bWvVezJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hLaLW3cM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.106
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020106.outbound.protection.outlook.com [52.101.189.106])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lwhFAn6e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867C6606A32D;
-	Fri, 18 Dec 2026 15:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867C6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2775606A337
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 16:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2775606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=hLaLW3cM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H3TG97z8rhDq+4YqpoYzDdC0i6qvsvw/Rb+W48nmvlhv9SIRMlUoMvakaixKCTC+f8tNtV4b5kcZKd+sNIw34dhmnF7Fvt/soVe0jUljYd/iVGNSmId0K+Z+H4GlKxcQzCAkyzhGIR02h9lOqWAd+KRyGDXZKpNDkDVl8ayAM1GNHe5FF5h5ku0O9I9AlDHAy8jgqqynfsTEUEZXcsBqZc5/PF4fPPgpwXReSRFVEwSHTdb/ebPxz3s64DlANW88d85xAZFRPSIgVy75GE3VcKyYVZ/XVV42vHlbW6rBooUpiuqZ/31H4E4yXClXI0SExXoyz3h+t9de6WQwT1s1Jw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
- b=xKqngjuI92lIsjjoo/SWW4FbEpfwxTYxpZZK5v26WQKvDffv3WTbrghpXay1A4ggEV8A1o+y6x4mQNkYBgFtJqCN+geZsLz4nLZOyOM8U4zKIhdWqHj+1v9B2rYiRDy/QDYkMyUAdLapWb0uIIUsOssXlwq+2sdJcP9DYfyOmfRC6zcQ3BTGQ8Y3gmjME8RvWeKONiOA1bLFOHAY4Cu5M9pgFvJejqkvaljdvjvlE9rhu/epTBAthv1leBXaI6TvKHyYR9k+qroqQJSYGXvO2Fm6Lok91vYVWVDvWpYXZ8aa3vFnHOoU69HWMpL5rJtWLJ6IzMqARPjlB/4MTdy0hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jxEzTt6OO/o5O01L0AL/tag6Xt0/W1c3pBv5DJW5uYc=;
- b=hLaLW3cMSiSF4xNEeRzVLSwK7n5P+dkVlGMuQ/NAZgYWya4HJ8DBWmmjQdszE0omH9Eb3ltLEFGb4okmBRsoM5RpsntfPjItzcHG9OPPELXpKJlG6xDeZDKYhAUdxuJJZUtaBRrUzX+09I/cXUCW40fx1Pv7kw26URTl2ryfx4N2e+YcTWavzHECLpSzCApa0F6qihbyiTCES8XfPIkg/6XnvCpOrVBTI9LyNlvsuY4gJ78X7nVlz6fmZgDsULg+FB6BAI1EjUr/DXAUhcFOCK7CFelN0Hie7Yyoh5muRdtlxpVgn12cYVfH+FemP5oYnRLBoVQn7Kyw3U0ec4CANg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by TO1PPF789A845F2.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b08::65c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 15:56:00 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 15:56:00 +0000
-Message-ID: <cec52f4d-e697-46e2-a85c-7c2d2b043bd4@efficios.com>
-Date: Fri, 18 Dec 2026 10:55:58 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 00/58] sched/deadline: bandwidth accounting fixes and
- selftests
-To: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org
-Cc: tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
- will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
- ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
- weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0236.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:66::33) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lwhFAn6e
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55df91cf1e0so11461cf.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 08:05:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797609920; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iKOrOBZ2nDbK0zjacUdsOmEz4ZXFWsRyNC9epNf4hx1/Di+Fmv4eAnCjGyJvdedTTV
+         dLNHtcJw+6V4Fmmth3S8WgVUeqKOaNTjgLomkFJhI/tJXYGW3YzTJnO4V7wPU51gOtY1
+         FHTT7p5Syu1z6ORocCK0vcg+Ici3+bO+UzdZVkKQVoFo3CoS5eJ939uodrDU5fANmV4v
+         yi4wPjfyRwlbJ8D7A5IoDFyTwMUR9GiFpV+mmQ/erxiZmQbCJqmRppwM1KRTlKEOgQej
+         T0KzuMt1wkpNtTzXuGORB/JmcBuWN8sKmxFX12xv4n3R4YGzSXEXK37RzO9Ss1rTmuES
+         S1kA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EPG2J60tNceRQ0AQUafXNCndMAjKsG7LX2Kg09/oDsg=;
+        fh=ZUWDGwa/U4K+KlJc1ZufYShGhjNZe3lPOyuJUxbxopw=;
+        b=pP74S3+DbjSx7T/9H4kjP0BlSd4vQFemtGDosxtSM0jnwWpV+W3Nd9OHXYRvoOMxFh
+         ohIGxqbUXDBFeAt9YBoVyeMB3FQx5tjbY0Syvwq7Rf+JLP4tIVkiqLIAAc2QdRdeuQCf
+         25KbM5F1jqjiGwU0+OOQ8MFaF2IjIqmMwtl+8gnuMhZVWUXOdEWyYfLk4+9coSk9d5uR
+         9+s5MMs2EzPAI+VN/P7LdgNLz9+1LZ5QMTdaNW0/g6b/cgMI+vlX6fUPxCeFnyK5AafC
+         TG2zI/S5ahxREIp0OUf3LGkUsnVPw+zQfMhzMCz5koVvLqNL23djQ45llj3QGoMYlhrA
+         Y+dQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797609920; x=1798214720; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EPG2J60tNceRQ0AQUafXNCndMAjKsG7LX2Kg09/oDsg=;
+        b=lwhFAn6eLYnJSDseYbgBqs8rlRR8AK4HJHrpuUt0vSagyz8kliSzWxaoSzUVJXurjh
+         ZDfYT0n93xPn/u8/OAxmxSc8fbxsp1uz3i1ypIUFhSKEw5H+dCN/IPiIM6lRCgVVTh1+
+         pa6AfXM7JoqrPQa5CkNz9/icW2uVnAHUjY5VETP0whTruKzRra96x66UzsFk5HDS74S8
+         PWIBy3dOLZvZSdhJLYHdgM6dBGtaMX3ZdKbylgYCmRjq9w1SIUxxiDv65Bbt+tE2gBgk
+         ASYPwcc7XyQiPeHJ3y9Jwo8YoTODC5UVg3v9MmERgrcKSeqlUOu+eX/wrSDBQr2Y7m9m
+         +OCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797609920; x=1798214720;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EPG2J60tNceRQ0AQUafXNCndMAjKsG7LX2Kg09/oDsg=;
+        b=CQ/A6FYZkQBFILU7rgz6iYTpOOuK3o78SovDqiHIGunABs4tMa8twTVHOfD5ev5Qig
+         DLPyEely1usLLmnGnYrkj+DEYA+l+RuGaBAAd/KZ60U3JaNl4l1R5iRGranLNClqaStM
+         /pHgdWSZQCybTu6PDFb/4Jp83qHB8e9FIwTo1h18odlftyE8EECUuuFDb3TqSaDtn9gC
+         d7nqYy2rhrjoxAshvmrJlGiM/Ru/fmzbE/9g8AY7yHhWLORW3JfHbTlQp2lLPrzMf7+s
+         c4y03o5VWDr8enrSRix9F6dsDPl5D7r/oiMiKuaK19kEh77JoLy3mMxplDQrn5/42CIJ
+         HeWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrUPTUgmyh1ZxbsJHnzT3tH8uZYHAWPMA3x+22YweZDSFpmeGxNYjTOabPCm0w2b91wN+W+TF/YEWZMxLUcs8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgb29QQW0W++YIfT84pxdhci41noGeBFkekms6MvIo/STrISxh
+	3o2nofPt80pV0tm/sur7zyw7nWkIEtqUf/p/xwYFzDYQDH0hn1K/JDPmuMz/afXlsUI16q4LB3n
+	yympUTqU6kfuex/ycuOgbcY+rkL5tojkEXtXoVVXR
+X-Gm-Gg: AZFdTZfokpRIyJvXRKcLAbdmMpZMBLwwF69AUohFITN8m2LhmH5rhdnxZNKei+0RJEA
+	zPdj2jeAaRE3MoZlop71dnve+4K0G8yKZDcO1CklRuC3vbCu6G0RJcDvCjAVfS2wwHMFa4ADsuj
+	OyiGQdJdiDPImp3n+kvW+IrclYjep/EWzNi8l/0RnSQ84MvYty5ZIUzZoSNJx+5ZKbVjNdcw8eH
+	ZDwMMvSVexMEnVTY+PSYxCK8k6XjnhAQsqx8sA4NDZfkH5h74ar6v+GfvtdGv3zeTz8UAUxghiw
+	T7azSdesKRJJLZAyesFYwE/ZGzYw2LJcAfbjpaHdf1oS2yrLRue5UPKKApZJAECTPRDOR1Q1bhF
+	7UcCGryEZrwWCtwmfR6Dd3S/VGdmp7lfV3aFJNB3I7jUbXs/pkQxkWEmNrU270WxhU5wB6IPMo2
+	+P0CpsqPKSOKUjVuWlCbhS4eyKguwVAhhNZkR8OxHJeG5vl3hg
+X-Received: by 2002:a05:622a:5814:b0:55e:ac38:d3c with SMTP id
+ d75a77b69052e-5605c383ee6mr9875831cf.29.1797609919065; Fri, 18 Dec 2026
+ 08:05:19 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,96 +105,249 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|TO1PPF789A845F2:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9223f834-69e2-4131-1c9f-08df5d1f6921
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	o5qZ9NykPp650iEEiw7dSvcBYj40BEYuRbHWjHfqLoCxZbyAR1XYq04H7wMO1bCZUkBOwVsUdeY5AaG4E40xlQhgycdfu2w8M+LIiUeapkd+kobb8R6vQHYBNXWqNw2ts95c9btUc5mqn4tmix/rCWOEQFK/EwpmJWxaqZOxg8YfBOzqjCZw5NYxbkn33tdjs3vdekexkgq4eCpuIlU85/bbuXlDunKhc9Cr9mrIX/tVv6LSxTSovczDGFSNR4qqk+zKRFXDGP3jqEhnvw+h9ZffqHNm6MZMaEa60lmo7PTva6GLhJHQ1oFuSIY0/zGweIf5dB+/fgObvh9i00sDARWD1YqkHHFngV0MPZV8JiQcCRlSLRmoxDMojCVz+rus+HFdX8S+Ofb6rD86QQvQHB49XhxO6kxICrYfRICA7KJWZin+IsgL54/Tl8bbIf+jGi1FSYQ9hf2LDcw7SfTTev8v9dwQop3r2qqN3/9KNmskPIm672/WjFLrKk1r829cMkoUUtia9s/dxFfOU/bEDV7Wi0VNEkuVFndIiUOPUlWdq8nwxv52GvE53WP/lpecM6tVfZDn8jQ+xyGFBxLLH19DlnnXw5jLIbA4y0n0qTU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bnJwZmxKU1gzMVV4RE1Fc0dtNk5JekxBS3FkTnpwaWI1bGpHdXF6U1pjUTJ2?=
- =?utf-8?B?RzQ4RVZoa3RhT0hudjEvWHVMaFg3aWZ2N2kzNkFDUVZ3NHo5Uk9oWDFGV2Zr?=
- =?utf-8?B?eGZzODF2ZUVOVmFweEJJeXltbG5SQWNKU2pwL1g4QTdpMGpRc1c0T0NKVmdH?=
- =?utf-8?B?cWc5SWx3RkNKTmlybys0WkpYb3NiemVBaExKcUIyYzBuNjhrTVAzM3Z0NHRN?=
- =?utf-8?B?emJSUFg2b1MrSzNiejA0b1pQVmZ4TG1Pd1pBb1hiT2hXQmtXRVBWdUN0bS8w?=
- =?utf-8?B?dzFMYkJxclFIcHk5RGRBU08wSDRNcGVuRGwwa0xucFVqNkhQVHNoUXpxWGF5?=
- =?utf-8?B?K3drS1FmL3JZMjNlNnZ6S1ZhT1pRTTAyQTdaZmh3eWJyaW51anphM1pzNFQ3?=
- =?utf-8?B?WmFlL0h2MENpRVZKVDU5SWhmS1hiTnZpaG5xSzQ3bWx1Mm04MVlYTHRpRURM?=
- =?utf-8?B?V1lJUENscTBzUW1jUnRPdk1TRFIvbnUzeDlIMnIzc1JvTHZiNUVFOEZuNlpQ?=
- =?utf-8?B?TEx1bVFlamJFYXc2L2M5YUt5Z2F0QkRIWHBHRWpROExXRUF6NTJIOTQxRi90?=
- =?utf-8?B?NlRoL1JFb0FUV29GOERjK09Zcy9XbFZ4QVlUODZFNk9xdFpqeDFFQVA3WERN?=
- =?utf-8?B?OTc4ck5tMXdaL2JaYWVVdTkrYUxnTEVGTVF4SUY4cTMzOXAzbCtyR1dnVzVM?=
- =?utf-8?B?NVBMb0ZNaGFXTEs4ZlVKVGV5K3NHVGtHRkcyZGg4VWwvYmpOdTVmY1RYMTBE?=
- =?utf-8?B?aWJaNURDNFF6T2prTjYranJmaUFUanlBakFKL3o0NDNnNnMvbE9iZlhLSnlt?=
- =?utf-8?B?WDdCOXNndVNmUjhSN21CclhPNlFEU0ora09GSGR0RTlweTVQOHFBc3A1bXgr?=
- =?utf-8?B?ZExvb2RETkx0NFZ6Sy9kSHRwWjdxSDRPV3ZHUTZXV0hBS00rMm9kTmFad3NU?=
- =?utf-8?B?VUNtZEtVaW9rUU5YYUNJLzMvREtwSktreDJoVFY3RjZRcFdlRFJpSmlLN2NR?=
- =?utf-8?B?UnV3LzU1VmJlbTdETFNOZ1ZTbVBtTmRYcWdqY3hha3dsQjFtQXU5TE1razBp?=
- =?utf-8?B?aEZkeEl0VVRlQXM5RHo1L0xIMGhESXMxMG1nUFU2dDNTbFBXQ1Z5Ykc2ZEk2?=
- =?utf-8?B?c1dyNTB6QXVpTENnc0gwcXgvWG9xd1VJaTRQbHh4MlpVa0VzUGJ2bmJSZmpD?=
- =?utf-8?B?d0IxVWRoMkZ2OU8zUVhUK29BbkRLMGxXOUt4TlJxSXBtQTVlaU1ZdlZXbnl3?=
- =?utf-8?B?czJhNUJ3MnNacVU4b0VVY3F6Q2cxY2lhaHYxREpIMG1hdFRRbVl0TklZdk9N?=
- =?utf-8?B?SmN3UXB1VlliaW9RdldJa0xOMU80OHR4TFgrZERzNFdkd3ZYdXFpaDcwNm5k?=
- =?utf-8?B?cy9WTU5EZmFabSsxb0lLbGNidFBkdVFxcllCb1c2MDlwZnltOWhSYTdpNi9k?=
- =?utf-8?B?eVVnTEx0a0Z6azdJeHFrRXE2QXNqeStZS3cwYU1zS2Y3Wm5tQjFLZHp3cUNo?=
- =?utf-8?B?azVuQVpraGpSSGs5OWxhODdXSHpjQ1JUK2pZdnMvNE9nOW5IZnFSREhPajRu?=
- =?utf-8?B?SDN6MnlDUFhuY0cxdWttSlNBLzZBc0IyMzMyOGlUWThQTXdua0w2RmVQT0ts?=
- =?utf-8?B?Rzl0KytJRTk2RVMxUUFYVUZiQTNGSUJhVi9sQ2tXcnNhMjlQN0dpOEh1SUFL?=
- =?utf-8?B?bEhVcEUwUzh5V1ZMcWlXb2F4NktKQmNxNStvODdEUnRaQmpKaUt5L3lWMDFD?=
- =?utf-8?B?U1lqcnZMcnBhdkRzUzFCUzZJZGlFdTdJenNhTnpyTGRieXo1bk9KcWVqYWxI?=
- =?utf-8?B?UWFiTUtYWVErWFc4STltYjM4MlFSbjFsd2loT1VSakhoaFMrdGI5eTluQnJs?=
- =?utf-8?B?VGtvSU1GVEtPU281VlUvZXJlcUUxOGNIeHNpU3M2Ry9WUVNuZXZlQW1ReEk2?=
- =?utf-8?B?RkliOW9OaVhIbXh3SUFFMHJHN21mWGczckpPM1VqZUNzRGE2NWNBdmFCRkw0?=
- =?utf-8?B?RnN3OGFza1ROeGhKZUYwWkpaUnhjUU56cjgrMk90RjlLcUZUWjRPUWVhUUZa?=
- =?utf-8?B?WXJoaUlLOExOazEyR0dTdXY5ZDRJWlBMWDVrSW00R3pRZmFQbVZJd24vYUN2?=
- =?utf-8?B?emNVM1h1WEZqSk9ta1lvOG1qVEV4alRITXlDek1EZTg3b0NZbE9TTVdFZzdW?=
- =?utf-8?B?azREQ2V1LzJNWkFGRElPRkVmMXNOOS9vcFU4VzNLbFprMjlpeUp4dWVPTFdN?=
- =?utf-8?B?dWJQaEdUZHU1Z1FIMng4QlprcTk2ZkkvQnJwTGtyREdTNnE2SUVnalF2bU5x?=
- =?utf-8?B?TWNZLzRCbSsyaHcxdU1SRjk5anNEMXdkUFNpaFZBeG1GOXZTYzdxNkkwS1Ay?=
- =?utf-8?Q?wmIESSDJAi/UGjns=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9223f834-69e2-4131-1c9f-08df5d1f6921
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:56:00.0001
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: w9Aq788u6VavbHAOUXfP5T6BVhLE4ZYtgoRorsVcSWP3DdIFCqRVmhchM6UFwQ7ZiWvi1hCV82uGgDFWT+mQyro8RA60XU5fjefp6xEa3z4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TO1PPF789A845F2
+References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev> <20261214062028.1840087-2-xuanqiang.luo@linux.dev>
+In-Reply-To: <20261214062028.1840087-2-xuanqiang.luo@linux.dev>
+From: Neal Cardwell <ncardwell@google.com>
+Date: Fri, 18 Dec 2026 11:05:00 -0500
+X-Gm-Features: Aa3M54oNRXnPHm5tUm94ozVBXlS6YvCSaiIOz3prH2YD3gc62du55kFesKTE_U8
+Message-ID: <CADVnQy=Rbttcsp+XoQ_yDYCoE6pv+E3zkvCLQ9gHyGPH3=X_+Q@mail.gmail.com>
+Subject: Re: [PATCH net v2 2/2] selftests: net: packetdrill: add test for
+ post-FIN segments
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Eric Dumazet <edumazet@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+On Mon, Dec 14, 2026 at 1:21=E2=80=AFAM Xuanqiang Luo <xuanqiang.luo@linux.=
+dev> wrote:
+>
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>
+> Add a packetdrill regression test covering post-FIN segment handling in
+> TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING:
+>
+> - Overlapping segments with after(end_seq, tp->rcv_nxt), with or without
+>   FIN, are ignored without advancing tp->rcv_nxt or SIOCINQ and without
+>   sending an RST.
+> - Pure retransmitted FINs (seq < tp->rcv_nxt && end_seq =3D=3D tp->rcv_nx=
+t)
+>   still trigger D-SACK and an immediate ACK.
+> - TCP_FIN_WAIT2 with RCV_SHUTDOWN set still accepts an overlapping
+>   retransmission carrying the peer's initial FIN.
+>
+> The test fails without the fix (the post-FIN segments advance tp->rcv_nxt
+> and SIOCINQ) and passes with it via ksft_runner.sh across IPv4, IPv6,
+> and IPv4-mapped IPv6.
+>
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> ---
+> Changes:
+> v2:
+>   - Send a second overlapping post-FIN segment in TCP_LAST_ACK so an
+>     unfixed kernel advances SIOCINQ past the SOCK_DONE adjustment.
+>     (Sashiko)
+>   - Clarify the TCP_CLOSE_WAIT comment describing the second segment.
+>     (Sashiko)
+>
+> v1: https://lore.kernel.org/all/20261208085242.826100-2-xuanqiang.luo@lin=
+ux.dev/
+>
+>  .../net/packetdrill/tcp_rcv_post_fin.pkt      | 159 ++++++++++++++++++
+>  1 file changed, 159 insertions(+)
+>  create mode 100644 tools/testing/selftests/net/packetdrill/tcp_rcv_post_=
+fin.pkt
+>
+> diff --git a/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt=
+ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
+> new file mode 100644
+> index 000000000000..1ab9cb426cef
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
+> @@ -0,0 +1,159 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +//
+> +// Verify that TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK ignore
+> +// overlapping segments extending past tp->rcv_nxt (RFC 9293 section 3.1=
+0.7.4),
+> +// while pure retransmissions up to tp->rcv_nxt still trigger D-SACK and=
+ an
+> +// immediate ACK, and TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts an
+> +// overlapping retransmission carrying the peer's initial FIN.
+> +
+> +`./defaults.sh`
+> +
+> +// ------------------------------------------------------------------
+> +// Test 1: TCP_CLOSE_WAIT and TCP_LAST_ACK
+> +// ------------------------------------------------------------------
+> +   0 socket(..., SOCK_STREAM, IPPROTO_TCP) =3D 3
+> +  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) =3D 0
+> +  +0 bind(3, ..., ...) =3D 0
+> +  +0 listen(3, 1) =3D 0
+> +
+> +  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
+> +  +0 > S. 0:0(0) ack 1 <...>
+> ++.01 < . 1:1(0) ack 1 win 32792
+> +  +0 accept(3, ..., ...) =3D 4
+> +
+> +// Peer sends 5 bytes + FIN; server enters TCP_CLOSE_WAIT with rcv_nxt =
+=3D 7.
+> +  +0 < F. 1:6(5) ack 1 win 32792
+> +   * > . 1:1(0) ack 7
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE_WAIT, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [5]) =3D 0
+> +
+> +// Overlapping 1-byte payload + FIN (seq =3D rcv_nxt - 1, end_seq =3D rc=
+v_nxt + 1)
+> +// must be ignored: rcv_nxt and SIOCINQ must not advance. Follow up with=
+ a
+> +// second segment at seq =3D=3D 7 to exercise repeated post-FIN injectio=
+n on an
+> +// unfixed kernel (where the first segment advances rcv_nxt to 8) and th=
+e
+> +// seq >=3D rcv_nxt check on a fixed kernel.
+> ++.01 < F. 6:7(1) ack 1 win 32792
+> ++.01 < F. 7:8(1) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE_WAIT, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [5]) =3D 0
+> +
+> +// Overlapping multi-byte payload + FIN ending at rcv_nxt + 1 must be ig=
+nored.
+> ++.01 < F. 2:7(5) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE_WAIT, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [5]) =3D 0
+> +
+> +// Overlapping post-FIN payload without FIN must also be ignored (no RST=
+).
+> ++.01 < P. 6:8(2) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE_WAIT, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [5]) =3D 0
+> +
+> +// Pure retransmitted FIN (seq < rcv_nxt, end_seq =3D=3D rcv_nxt) must s=
+till
+> +// trigger D-SACK and an immediate ACK.
+> ++.01 < F. 6:6(0) ack 1 win 32792
+> +  +0 > . 1:1(0) ack 7 <nop,nop,sack 6:7>
+> +  +0 ioctl(4, SIOCINQ, [5]) =3D 0
+> +
+> +// Drain the 5 bytes and verify clean EOF with SIOCINQ =3D=3D 0.
+> +  +0 read(4, ..., 100) =3D 5
+> +  +0 ioctl(4, SIOCINQ, [0]) =3D 0
+> +  +0 read(4, ..., 100) =3D 0
+> +  +0 ioctl(4, SIOCINQ, [0]) =3D 0
+> +
+> +// Transition to TCP_LAST_ACK and repeat post-FIN checks. After EOF
+> +// (copied_seq =3D=3D rcv_nxt =3D=3D 7) with SOCK_DONE set, tcp_inq() su=
+btracts 1
+> +// when answ > 0, so a single 1-byte advance is masked; send two segment=
+s so
+> +// an unfixed kernel advances rcv_nxt to 9 and SIOCINQ becomes non-zero.
+> +  +0 shutdown(4, SHUT_WR) =3D 0
+> +  +0 > F. 1:1(0) ack 7
+> +  +0 %{ assert tcpi_state =3D=3D TCP_LAST_ACK, tcpi_state }%
+> +
+> ++.01 < F. 6:7(1) ack 1 win 32792
+> ++.01 < F. 7:8(1) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_LAST_ACK, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [0]) =3D 0
+> +
+> ++.01 < P. 6:8(2) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_LAST_ACK, tcpi_state }%
+> +
+> +// Pure retransmitted FIN in TCP_LAST_ACK still gets D-SACK and ACK.
+> ++.01 < F. 6:6(0) ack 1 win 32792
+> +  +0 > . 2:2(0) ack 7 <nop,nop,sack 6:7>
+> +
+> +// Final ACK completes TCP_LAST_ACK -> TCP_CLOSE.
+> ++.01 < . 7:7(0) ack 2 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE, tcpi_state }%
+> +  +0 close(4) =3D 0
+> +  +0 close(3) =3D 0
+> +
+> +// ------------------------------------------------------------------
+> +// Test 2: TCP_CLOSING (simultaneous close)
+> +// ------------------------------------------------------------------
+> +  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) =3D 3
+> +  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) =3D 0
+> +  +0 bind(3, ..., ...) =3D 0
+> +  +0 listen(3, 1) =3D 0
+> +
+> +  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
+> +  +0 > S. 0:0(0) ack 1 <...>
+> ++.01 < . 1:1(0) ack 1 win 32792
+> +  +0 accept(3, ..., ...) =3D 4
+> +
+> +  +0 shutdown(4, SHUT_WR) =3D 0
+> +  +0 > F. 1:1(0) ack 1
+> +  +0 %{ assert tcpi_state =3D=3D TCP_FIN_WAIT1, tcpi_state }%
+> +
+> +// Simultaneous FIN from peer transitions server to TCP_CLOSING (rcv_nxt=
+ =3D 2).
+> ++.01 < F. 1:1(0) ack 1 win 32792
+> +  +0 > . 2:2(0) ack 2
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSING, tcpi_state }%
+> +
+> +// Overlapping post-FIN segments in TCP_CLOSING must be ignored.
+> ++.01 < F. 1:2(1) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSING, tcpi_state }%
+> +  +0 ioctl(4, SIOCINQ, [0]) =3D 0
+> +
+> ++.01 < P. 1:3(2) ack 1 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSING, tcpi_state }%
+> +
+> +// Pure retransmitted FIN in TCP_CLOSING still gets D-SACK and ACK.
+> ++.01 < F. 1:1(0) ack 1 win 32792
+> +  +0 > . 2:2(0) ack 2 <nop,nop,sack 1:2>
+> +
+> +// Final ACK transitions TCP_CLOSING -> TCP_TIME_WAIT (socket closes).
+> ++.01 < . 2:2(0) ack 2 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE, tcpi_state }%
+> +  +0 close(4) =3D 0
+> +  +0 close(3) =3D 0
+> +
+> +// ------------------------------------------------------------------
+> +// Test 3: TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts overlapping
+> +// retransmission carrying the peer's initial FIN.
+> +// ------------------------------------------------------------------
+> +  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) =3D 3
+> +  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) =3D 0
+> +  +0 bind(3, ..., ...) =3D 0
+> +  +0 listen(3, 1) =3D 0
+> +
+> +  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
+> +  +0 > S. 0:0(0) ack 1 <...>
+> ++.01 < . 1:1(0) ack 1 win 32792
+> +  +0 accept(3, ..., ...) =3D 4
+> +
+> +  +0 < P. 1:11(10) ack 1 win 32792
+> +   * > . 1:1(0) ack 11
+> +  +0 read(4, ..., 100) =3D 10
+> +
+> +  +0 shutdown(4, SHUT_RDWR) =3D 0
+> +  +0 > F. 1:1(0) ack 11
+> +  +0 %{ assert tcpi_state =3D=3D TCP_FIN_WAIT1, tcpi_state }%
+> +
+> ++.01 < . 11:11(0) ack 2 win 32792
+> +  +0 %{ assert tcpi_state =3D=3D TCP_FIN_WAIT2, tcpi_state }%
+> +
+> +// Retransmitted last byte + initial FIN (end_seq - fin =3D=3D rcv_nxt) =
+must be
+> +// accepted without RST and move to TIME_WAIT.
+> ++.01 < F. 10:11(1) ack 2 win 32792
+> +  +0 > . 2:2(0) ack 12 <nop,nop,sack 10:11>
+> +  +0 %{ assert tcpi_state =3D=3D TCP_CLOSE, tcpi_state }%
+> +  +0 close(4) =3D 0
+> +  +0 close(3) =3D 0
+> --
+> 2.43.0
 
-Juri proposed to split this series, and Peter agreed. v16 patches 1 to
-10, 42 and 43 are fixes which do not depend on the questions of the v16
-cover letter. With changes, they are now a series of their own [1]:
-"sched/deadline: second bandwidth accounting fixes and selftests (Xmas
-edition)". It went to the same people as v16. v16 patch 11 goes to the
-sysrq-n series [2], as Juri asked.
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
 
-The rest of v16 still has design questions under review. It will 
-continue as an RFC series, sent to Juri and Peter, with lkml in Cc. A
-patch which changes cpuset, cgroup, kernel/exit.c, sched_ext or
-selftest code will also go to the maintainers of that code. This way,
-those who care about a few patches do not get all of them. The others
-in Cc of v16 will not get the RFC series. If you want to get it, please
-let me know!
+Also looks good to the LLM I asked to review.
 
-[1] https://lore.kernel.org/all/cover.1797608828.git.mathieu.desnoyers@efficios.com/
-[2] https://lore.kernel.org/all/20261210144311.615876-1-mathieu.desnoyers@efficios.com/
-
-Thanks,
-
-Mathieu
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Thanks!
+neal
