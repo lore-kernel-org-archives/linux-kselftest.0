@@ -1,120 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595485;
-	b=full4o1W60UkBX510bZarNvOuWxV+HdVgw1YlwaLEQG8IydCN940WrxByvPI4A+R9FLR
-	 PIzzcs1Ud4jSn7qOMFWSfIDOirbFLDPzU+EDpYcCNgD/2Iiu1WVyJTkjxgwZldOmbD4Qq
-	 lNU4MsPOjZdIrlHZni7owfTICRZNmaBnZtqdM99Pkk8Atb77seC+ePthoavlq/RxdEB3l
-	 Xf2hJ3U48wKoW9qZYYZ3Z9rSicavKVf6It4UMtFSXvXgovwdqINArA41aVsu2dmyaSDFG
-	 fHp4H+f/4WNx336n25Xx4K3Gf0mxarSgb4UsPLvQGakH5THkmDPlIZ3DwEpD6lMkqLg==
+	t=1797595720;
+	b=oo1ibEjltmJmyfDoK294WNVsNA+B6J88ai7dz//LEUBThUo9P9o3KlGDDUDObBi5B5ZS
+	 oFZyFJTXga/RjMAlFZ+USdqVvRf9avhqfga4LYveQA84OymREXYP2FVFN7r2IzrS1jiwS
+	 WMmiYqzCVWZIj4HnH6/r9MN9kJWBC2OVtJWFpusfJVHb/ryhKhNzr6Gncyo2bTVkx3wIi
+	 6NCUB5CEpI2qjF5VQnaFD51I0Z699yxfMREtfPBGv9flikSr+w08n5bMUqZltZH+HEuNn
+	 fbp2SsDKjKgxGvVfj47qUkUkWeCTzjj9YtPixI5JSCpEz4BW5KuxBs+8HWyoB0a6E5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595485;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/UFAnslkDr4Vl8tx3YeE/hVhmrd/xFA0DWA4yjhAA6o=;
-	b=ataA7PfTbCUjy6AP8h0mxzGVsa7K5rTt0922YU19Fk3KiYMCQgo7W2KRumC2o2a2hU1G
-	 YMMnPKwCtT88sUOnAZHp1yj2Vxj8BJXh2eVC7nT4UYSbPsb2a5hv6OTPsYcHOMlB9W1nH
-	 lEmZx3J4BAdlNwzB13gUfAXlKn/tTWxcdOzmORss80j74uIryA3blH4+YhSFF1g8dRiSS
-	 9rXqJjFlMfCY6r5dDU2mQDM1jxF+7mSwDopbH/T85o1ZQYClhuVS4epwvfEuMy2hyjwAQ
-	 3R0M8Q9MCc1oUcG5OvTTK4WNKKS/XOz4enRCNnmUkaB9Z1dc7VnvdfG6rHiplRBIBuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
+	b=omGSuFYNGUfhxxOqbB4kcz+br/fNxpYsHhBVlMgzwyQgA24gVmYMXWTdxo6b6qz7ufjM
+	 eOyEIHhMZFvQ63Ub4TeKO9ZPfb6jNaEe7LpaRp7NxeY2AurU1q0mMUEU03ijrFVmgZUT1
+	 6Cqnnc5tBu/k0qZYYcCYAVz1SumU5Fibelw/SFf+eeHpui8kSsMvr5bY59X7D/wD7tVMS
+	 kgR8p4/FN2LTxzxIO3vVXRsIPMj37X9X/4i2BfyS2L3d6vJmdRw363TMlsRu2wVMH/stP
+	 qDQsdEheZKbJFJ+JHuI6ZErTFTQWWuh7HtolPe5b1OQMZYMaREid9GyB7SB3nrfEnzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W9hQFAjn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F0eV6fFu;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=p2ETvxzV;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94BD606A32E
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 12:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94BD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533C1606A32E
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 12:08:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533C1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W9hQFAjn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F0eV6fFu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797595483;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/UFAnslkDr4Vl8tx3YeE/hVhmrd/xFA0DWA4yjhAA6o=;
-	b=W9hQFAjnrXssNZZQPE7NDsztCGwb46PJEx71CJF8bA7DwdBrTIELjg3+r4EyAuFzHNdAgd
-	0L6V6F8EbqYuBVFXgsEttRb7jPouz//IHNqg9tZQAargkWrRTy3YdHcNwWwAmkdxsiDPTp
-	yLMZlyNpxbHMf51WljZjE7FueJBj3zY=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-394-CccWbHW6OVSvwxxTG3OHIg-1; Fri, 18 Dec 2026 12:04:42 +0000
-X-MC-Unique: CccWbHW6OVSvwxxTG3OHIg-1
-X-Mimecast-MFC-AGG-ID: CccWbHW6OVSvwxxTG3OHIg_1797595481
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5613042970so216304066b.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 04:04:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=p2ETvxzV
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso3193749eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 04:08:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797595481; x=1798200281; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/UFAnslkDr4Vl8tx3YeE/hVhmrd/xFA0DWA4yjhAA6o=;
-        b=F0eV6fFupgz0O4rhtzpAGh3fjM8/3FOUqLlh9O1G44PCL8YxQrYwwR4dzTDyj42Q6y
-         +r1TxfxQAlcVS40ciL4KVLzvQBOiqO5+pB+hQQ3Jx1wCmHc3l0iHINbqg6LRibMH8BMz
-         RKM1Wt0ggnH16jwpB0C1RNKzuEPp1WOUuhHSkICdFpGpyMQv3p6j8ZG9KpzUBtxaKeER
-         1ek63yHHkrLMZ7cv2+tMDksMV/g5HJjsgDClAKEnkGFa7v3dVGIqT4630v5eDkPe/mvf
-         rMK0IvPzBw0hqIchOgcSqHbjv0vMtY+BOyFmKu+0eBNNLvXp98x2ZwKpYfUQPf2S44ie
-         jMHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595481; x=1798200281;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1797595718; x=1798200518; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/UFAnslkDr4Vl8tx3YeE/hVhmrd/xFA0DWA4yjhAA6o=;
-        b=z9LPAx9ok3KrGaATlAI1ru15BosI8uLoaq2xOHBuQ8+oaC7/09GgiwVZQHuiBJg9kN
-         2KS3WOtfV6XdpOsQsF7UoQezYo0a1hPnwFT5yFhkgMkgrDzJJP8aHDDG+ti3GojcgbjP
-         EeMdPiNxiYoEcBB77n4eLX1EK4mYbcoRnSbbogdZylibh8xUGa/il/KPVS0vag5sOPEn
-         d8I3ljiok9Wkhwbn8cz3LkTygwNFfwPJTKhmvgaRgdjOGnHx1+ome1BPARij6IhsceQx
-         r80wUiLdIL39KXe00r1DRFwLZteRJdqgErphPAPOuxPJfgENKFr+SoeTIYjGinxqa6hA
-         klIA==
-X-Forwarded-Encrypted: i=1; AL+hErE08TGkaIpiS9kyeoPOtLKgJIZuqXDR7qT7ZKhS6k4C7Htl83lpMTUqb+9BbB93uyJWxMqWD5gWD37HwOvHJuQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0CLAlLGMEruTnUsmfZvzVdKcnZhts5rrDbxvlhcGPjHsQU6iq
-	0/J4V5FODIhv0zf9LQvAIVFVeEAF09rFBDy2OxEblJggR+y9WfaUyxMFmTuSPRL1s9n4VPJT2wg
-	nYSxhaKGlAF9Ga7he9l/SVWf09Df84StTIuv9uqtuzWVCwjkzSegJMTsjN85Rc97xmuMfhw==
-X-Gm-Gg: AZFdTZfqIQnmQh7Z0x8eEsZwJAVbO0PI5yZyVCaU6qBEItlgPsLFC2j0IsF1jiYjmeV
-	tJl6ey6AvhJhhd57Nb/B1tOO1uOpJgaN9ypxtyM4tSeWdSKouX+zqyz3zM82t6XAW11v5fwXG+x
-	+FrgWtPw6cMjGpGqYixMOzKPVqAHpVdijNJMyUJQ/+if/jHL1U4qmElRAWEDpJd39A36jQqJQSP
-	Trc6kC6BiTk/U/vFlQM1gs3t814pxEzntfsdZJYlXpjDltX4bbm0T1NkLZXPMW1Yo4w9z5mppg+
-	NB6LifYv+2C9JRvGsztm2vDVKL+zzSb5lLT2LjPgzCn0p5wcq+Jnexq8IPPuQhufrrJwxBXbGBz
-	s7ggT+uSprOeoOFVTqpW26aJMIJb6y9XmKC+rZBou/78FfH7duHu2btZ+zRmQN1GpSFkT6ejS4h
-	7sv3lBhxtHO3aOlA==
-X-Received: by 2002:a17:907:60d3:b0:c56:8d59:bf65 with SMTP id a640c23a62f3a-c56bfcb0c5amr140722666b.42.1797595481038;
-        Fri, 18 Dec 2026 04:04:41 -0800 (PST)
-X-Received: by 2002:a17:907:60d3:b0:c56:8d59:bf65 with SMTP id a640c23a62f3a-c56bfcb0c5amr140718566b.42.1797595480613;
-        Fri, 18 Dec 2026 04:04:40 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm10009073f8f.56.2026.12.18.04.04.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:04:40 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:04:37 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	Dengjun Su <dengjun.su@mediatek.com>, Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/7] sched: Fix the sysrq-n resets and the rt/dl wait
- statistics
-Message-ID: <ayUhVVYU3f9fbZHZ@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
+        bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
+        b=p2ETvxzV+UO4eCHlAD3KSgex6dVMxTloOTxOcryT2l8w7VNvUL9tHYqt1Y78yTMGli
+         moXsgYPpIrcsydmfcqjGZA5n2pE2F3Wdyf6bd2mD+K1Kqlepsyo4DuinI+7Kb9yMhjXw
+         Q2ezkVCFiaxUeOvIbsAh8B8xN8rXzsPBKCWcbPCBP3pm3KDIu6OBwJ35BWNs6FXSipNC
+         Xb1aeUCGQLCj78HPgX6Z9cTlp5xkuyGFKhGjZC/6kaIFa8BnMRHUyM235c/yDJg4/hIQ
+         t2wUm8V5fGYxkMC9pLJXSTbQzDjubTxIioGg21EZE33yw+6gwSfDDKbvNjGhdE0afeKa
+         KyQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595718; x=1798200518;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zi3SImSPrApNJjUph+iIQpph3ButR8KyYRjtd7Bp1PE=;
+        b=LtjOgHpQW5TzWeGKWGs1FOv3QGc4rtBoiqqZDCPrkLNRwaBDnA0wGxJ0sz2M2YPvqE
+         Ct0/B3//XT47WY4p1qxGazNSbjrc7fVO3IjB/lSUvG81n+NVh19LyiPtI4BQJ9KgDaRW
+         HFSaksufej+T5/oS4BVoGkiY8ghWUSbyRwkcBbKVCuVObYRTuLXf/kLTI/ufiMMGJW2C
+         U5wlOD55Wj2/oc9/nQpPifaI/cXIwBWdOruA/3Ncmu6NUfrp9JQyqzBaEJ/C1XLYeqER
+         7Xb7aBGSS4Yp6YyBolL/AJH4ok/KsQV/23rjodBXA1NKqRldc8IHQk6jK0+17CEPxKe3
+         eguA==
+X-Forwarded-Encrypted: i=1; AL+hErEdePLsLugHGdw6MD6F/RJoY0YtW1rUqfEbTRZ5m21Pe36BjTrwPzQB5BSkhgJ+aHXE1wNagX+4ldUR52/OtQU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuuwcsBKUCd1VoDDNjhFEMZb6WRD9LI6TNZbbFJrHjRkAgQBLi
+	bodDeobHTqgsmXEOer6Lp4wUt7Qum/Jf51xdCVt5GLiAmqPxvcorNkUGjTYpgmuUiMU=
+X-Gm-Gg: AZFdTZcuNVNTgoseDKJXKAZmaXM8k/bVItikPSxW1bP+6s8VVbwfK4Mn+CYHcfPc+3n
+	zp/D6ZxWzd3VEPV6bGpbor3X0bl4EID/4+xCJu/o7o/zy/8+SSG/WmsKO/XRgwj3J2rRycm9xHp
+	aSq9uAk5A5WA4OxVbBfLXHcyeMDHGOvf8U6PJPIoz166WVEtH+PErBnZCvR5NWYgYPCq755p48D
+	eAVyfCIHqtjgdBHL0MlDcUCX3PfyB7XQE4eWl9HLHwqiUdagowzyLl0VSpaFe8j5EkJgdRgAQj6
+	9scn0g/CAaIj8s5bAW6eQNFLCb14dLzKRsyzw76NTgBmldQm9adMWGEFz1xZo69HZga/bq4poGG
+	PNuRJtZUHLAycwPPrby1vxK43evwfD1l5tnarseQyPVxJd/hcz3o5iwj7o9UFTMyNbmdsjGREdi
+	3Ewy7YAsxu9dMnL/1Uk5tlmldfKNdICXIfxvt0+7otLz+gcLmNaCYJnLfEl+fgQm5F3pdNjXgeN
+	gKivIxem+Gw8uUXx2bQ75C9q7UFXO3LtuXxsE3s2iDUQVdbu+TA4tZA0CQCU1g3tq6y9Rlje3o8
+	LOEz24eRcsvLuIiMN8X538GVENc58JxKO5adPeaR/B2wbVLO/kS0P+e7+ubGoi//nGbNt96KlzM
+	kpCScy5b+N1e+UGQ9qX3WySxQGZkLDJD1zE/U03q+pkam7IzUwN0s3GgnfchDFKGaD2hX5ivpq/
+	Wvy3qDTfvdZChkCvE=
+X-Received: by 2002:a05:7300:7306:b0:383:71a:2b14 with SMTP id 5a478bee46e88-38a84d4024fmr2683614eec.10.1797595718347;
+        Fri, 18 Dec 2026 04:08:38 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm11598405c88.15.2026.12.18.04.08.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 04:08:37 -0800 (PST)
+Message-ID: <2f8f99ee-18d8-45d1-8dc7-bdc65e31f779@kernel.dk>
+Date: Fri, 18 Dec 2026 05:08:37 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -124,37 +94,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+To: Christian Brauner <brauner@kernel.org>
+Cc: Mateusz Guzik <mjguzik@gmail.com>,
+ Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+ <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+ <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 12/18/26 4:15 AM, Christian Brauner wrote:
+>> This series has two parts. The first part removes tasklist_lock from
+>> the wait path. The second part lets io_uring reap many children at a
+>> time.
+> 
+> The whole prep-work around ptrace, exec, signal, exit, and pid should
+> please go out separately. I'd take that for v7.6 only.
 
-On 10/12/26 09:43, Mathieu Desnoyers wrote:
+Certainly, it's really 3 separate patchsets in there, just stashed
+in a single branch for testing purposes.
 
-...
+-- 
+Jens Axboe
 
-> With schedstats enabled, /proc/<pid>/sched can show a real-time or
-> deadline wait as long as the uptime. It also misses the sleeps of a
-> deadline task. Four patches fix this:
-
-Direction looks good to me. I replied on 4/7 about the migration case
-Sashiko [1] found there. The proxy execution case it reports on 6/7 is
-older than this series (sched_setscheduler() on a proxying owner
-already hits it), so I'd fix it in its own patch before 6/7, as
-Sashiko suggests.
-
-On 7/7, reading total_bw from /sys/kernel/debug/sched/debug ties the
-test to the debugfs output format, but it skips cleanly when that is
-not available, so fine with me.
-
-For patches 2, 3, 5 and 7:
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-My tag on patch 1 is the one from v16 11/58, as discussed there.
-
-Thanks,
-Juri
-
-1 - https://sashiko.dev/#/patchset/20261210144311.615876-1-mathieu.desnoyers@efficios.com
