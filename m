@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615437;
-	b=wgUH3WmndYsVMeAHJ5hhk9p/Guxd1u9LxxbYHiFz4+mGT1yER+7kZ0yBfRZlSm9RajQz
-	 67VzfThjhfgcRdABokL3Vb0P8XKiqlg3XjWSCloCWjoMgQYBNA0313t5/SXZS9ZWyI63d
-	 R21kkGyvrnobA3ksM+svEC4ekcjIYGuYgREEVmEeQfldUOQGGbYXWwb2Vb4oXKndoIVHO
-	 uPskFGVR1bPZWA3hVgj/KozkYmsty1bgBydH6hAtl+xYkFsFeuD5/pYRz4TobJOrzEHmG
-	 XN74SXO4owwRqFUOKHeW4V684TGCnt3H7KZ4a1Sqtwts9IInLvQjyHxnQyAqZvSlZZQ==
+	t=1797615702;
+	b=1c2JD+zBlPxTbPTBIZ3Qn1z7FRZU1kRCfIci+SE8xegh6hVxrW5JMmcZ8HV9AwZNh7fL
+	 1+jJVIPwha9vMtaf1UYFTDs9/rBekNwrntpo7j0hYoRrJYP2ZC19Odv1Dckx7iM5MTySs
+	 J1IfrvOQw6Axy0f0nHX7HwVvYVxp65QAcipZIG7jEHA2GWQHZO+Rvt+AI8Tg5aWaQy2JS
+	 3CCBa9I8E/TFYPghFMgOBf5pEYPePhDCIsYahIEz5tkgoGdFexWTE173l8StSlKNNWHQH
+	 SwC61r6QIfiqaQQ7Jk2VdcChM0wVs0W4/zjCpzykjFqy2WAgX22tfzhjKdMJjDWrEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615437;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=CbeBN89BeB3iMeihjmu3ItXVqWAT/Rqxd7RYxwWfRQ+aJBEa8aizzd4SEvWqlXHVCbsc
-	 exjJfAhjhZx9CzV8SGlheWXYXksmkG684xt84UT7V5w/uZQZIC1cexrHwrD65OQz3j5g6
-	 k+x+FcTmsyFoqsGQxL2hUEXIPxg0CW/69gOSajhboK4uBY7NYnfo8r3dXcktDxnKEz1Od
-	 d1K8mpxcLbFdDZkmqxkWhvuByePfwxDrU3eWRW0eQ6KcIsO4ZpKsc54VT9XZEk7481kMh
-	 vGWS5dVVAdngO3s1TsX0l6r/kRq0DDYh5/wHYqivkHVWTIbQiA1B8kvtEHPoSuFQtSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615702;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	b=ke4TENDAKTgMRDgmUjBIBjRfJpvey3mXrhOz/JKl+83FpyhCepu0AeEoV1egb5GwBH0j
+	 13zuiHByRyoxZQ6s8oQg0oIVgc0+22mnLTssiNSvXR/He/+zcOXe3/W6Eaok+XWHZgeXh
+	 7wgGwlO/+KWOnB/mFCWOahJ2UucBD1XzBmOIrFelu4GE6q/XnNwH3FNIiUQ0TDgTzjNqQ
+	 zfDKyURmSUMeCqMtcKOslmxXapYsH+62L7CgF3KKhwcym/ka7fuk64b3qJkCxSNehqsk7
+	 g3NlKE4YjS+4ErgYVLlkkPKJcN/OygvfpfixaoLwpoJRE0boAWwhmPb3PioMVsmJbvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EF0606A32D;
-	Fri, 18 Dec 2026 17:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EF0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8A7606A32D;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW
-Date: Fri, 18 Dec 2026 18:37:12 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797615434;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=dkJz5Zmj3FR2iyYdTp2KeMCsthFC4yPzMeXprjzoutEyEDFREKR6Riz7l7lblytPke1quO
-	Wul6EMYQhgg+3tA/aFMRm9SgFCn9XHj4NtxhczzluavOheQotu+X3uWo3iz13KjBPmcZA8
-	QO86AMNABN4/+aiOvMHoKVCxsVEJtU2zkL3BsbZ0RCp2gSNsDIsB8DS8E06yo2wj+RxUPc
-	U/ZJ5lUV9V272vf8I5OEQ+64Stbt4vkju84/dB7sAxFJ0HbvlX69RgZ5YhuHJrbDozduIQ
-	XZzFQJH55/lVeU023RJejZBIgHS44TUaN32+KjT6+1eCHkz0g07n8dwMns7TcQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797615434;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=IKQqdKgWF2HZogA4SocyL7cOK4Tt6sKUELS7GZqDup2BTvVj2yz5iWIaVo+iks9EzQT6K9
-	CR5xDJs1WNA4DRBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Joel Fernandes <jfern@kernel.org>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] rcutorture: Rewrite RCU priority-boost test
- around a CPU-hungry reader
-Message-ID: <20261218173712.AF4UEOSI@linutronix.de>
-References: <20261121153552.68941-1-jfern@kernel.org>
- <20261218084437.ij0WQwgA@linutronix.de>
- <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CCE1F000D9;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615702;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	h=Date:From:To:Cc:Subject;
+	b=OphrfgCzo/DzH9N0FsDSW7jePkXunQ+HUfhSynORRrBY+tHHYcWF3oVW0JBn0xDVO
+	 Tn49za22smJw7fqtkt7oxKCU3PxcjFJKxsmHRsJ64Lx6Ex57m6zTaGWqcT3D0ce3ev
+	 YBNEFts1I/4O8DB/NLt8Um7fXXdKRyDIbrariRLpU8caBJx6yHxNnPQmWFkcfgV1XL
+	 kGCQhWYxKAYQwTAzK8cDNXUxW3EeFUssGIeKpA04QaKyKcX5tocj3O+oHeEN44CUY1
+	 dPsHElZB58ljmUAmk/2ZYOyppNj8phfySCFUKGeeN7xve2kX7+Cva9Q9g4qMfvq+oD
+	 eDkigl5cyctfA==
+Date: Fri, 18 Dec 2026 09:41:42 -0800
+From: Kees Cook <kees@kernel.org>
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Shuah Khan <shuah@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: [PATCH] selftests/seccomp: Test a traced syscall(-1) on arm32
+Message-ID: <20261217224244.1431528-1-kees@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,17 +59,82 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 
-On 2026-12-18 09:24:55 [-0800], Paul E. McKenney wrote:
-> It is part of Joel's recent RCU pull request to Linus, so it should show
-> up during the upcoming merge window.
+negative_ENOSYS skips 32-bit ARM, also under a tracer or a seccomp filter,
+so nothing notices that a traced syscall(-1) returns its first argument
+there, and not -ENOSYS.
 
-Great. I was waiting for an "applied" email but in that case everything
-works out.
+Run that part on ARM too. What remains skipped still raises SIGILL: any
+negative syscall that is not traced, and negative ones other than -1. Give
+the latter a test of its own, and have both say why they get skipped.
 
-> 							Thanx, Paul
+Tested on 32-bit ARM in QEMU, where both variants of the traced test fail
+now, and pass if syscall_trace_enter() sets -ENOSYS first.
 
-Sebastian
+Written with an LLM's help.
+
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+Both variants of TRACE_syscall.negative_ENOSYS fail on arm32 until
+Wei-chung Hsu's fix[1] is in, so this should follow it landing.
+
+[1] https://lore.kernel.org/all/20261209223459.3959288-1-weihsu@google.com/
+
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
+index 66bb53bad93bc..32f17197f0222 100644
+--- a/tools/testing/selftests/seccomp/seccomp_bpf.c
++++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
+@@ -2234,27 +2234,38 @@ FIXTURE_TEARDOWN(TRACE_syscall)
+ 	teardown_trace_fixture(_metadata, self->tracer);
+ }
+ 
++static void expect_ENOSYS(struct __test_metadata *_metadata, long nr)
++{
++	errno = 0;
++	EXPECT_EQ(-1, syscall(nr));
++	EXPECT_EQ(errno, ENOSYS);
++}
++
+ TEST(negative_ENOSYS)
+ {
+ #if defined(__arm__)
+-	SKIP(return, "arm32 does not support calling syscall -1");
++	SKIP(return, "arm32 raises SIGILL for untraced negative syscalls");
+ #endif
+ 	/*
+ 	 * There should be no difference between an "internal" skip
+ 	 * and userspace asking for syscall "-1".
+ 	 */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-1));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -1);
+ 	/* And no difference for "still not valid but not -1". */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-101));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, negative_ENOSYS)
+ {
+-	negative_ENOSYS(_metadata);
++	expect_ENOSYS(_metadata, -1);
++}
++
++TEST_F(TRACE_syscall, other_negative_ENOSYS)
++{
++#if defined(__arm__)
++	SKIP(return, "arm32 raises SIGILL for negative syscalls other than -1");
++#endif
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, syscall_allowed)
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
