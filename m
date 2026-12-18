@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561459;
-	b=rgdqZhxxUXWSZL2iFkZvEiFe/D1ZVFdKWJm52d46rv21EJnGDT7fOaa0FdN9ovn+9J3Y
-	 hqGJv/7ozPu69saSi+aartmtu7KYtEUDjTH7bBS5jpk+xNPQ2KxYTpZbljE2x/D168HuE
-	 kVvJNM/COpM4evKnx9tEvLvyZUDOv2iBJFmHMdPYaT6MKuY/6JVw5XO7CKTMxC6gBSuVD
-	 2Stctjbum37zJEEUFbY2jzNfBiy3eBs+Q/sI6sM5FFMenmlRtyRu3Nsakh8O8kLWopHw3
-	 LvG6so9Rm4uG0qJJzYfuAg4mY5iDnNRCYFfdJbptDJ+4JiIwCgWv/yWSpReH0ojoswg==
+	t=1797561479;
+	b=UaHR1AF//oURm5PboDpWQn5MCglQuQejG3cbtPKlDsvrDdMZ31qhrf9cbJ3U17sPvGCQ
+	 0Jtha2eomTrmDb9tVgggYxHy/O8nr9ew1HZGCbh9WpOw7XoyHW4JEXTGHEMfJyv0cCuIv
+	 KVlHn5e08ed3O4FDYJ+6d+Fa0KnkG9VtQ1Vvyn0u+S59d8vk9msLL+p546dg++9wC45DB
+	 QfHGvRNigU3r5uSkE87SHUC9IgLUmgy6ogWET5PoS9puSrMoa/IPW6HBl9Ar7ev6alfZp
+	 C198uYpOKjNcBQ/HkQmqykJAUX3R/392WFZuCHf7WLbFh9C/SH0yD7JpCAF6Ha9PSyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561459;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9iUzS2UItRr0uOq89w+V+ofNgi6w7iS/A9Ot3lHOoiA=;
-	b=WmpcsnqcmytwzhUsRJJjO+Qk0gTMCTWN2oS7Q22OEn8z0foopEfhpVWCruMZu3O9SCHG
-	 Ir40+/qXanUM8LowVFCxzJyRSdate6DifJ4zuq7/y+2UNO8OKVNMmygFk6wCTPYIfXcXq
-	 E4JS2ENZOrS/bJUIGtQtH9dQhpmtRl4Y0q0fW8yhP9nspv7esM+27p8lh1y7P7XU5B+fA
-	 UUMMyrSP6Hr/bbcJBpLb1nIcJGckZYm25xsV948SK4QA89q7htAtm1vr2SV6lds06SDuk
-	 Zbkx85dPgEWgI0NugSAfiVKu/8EFnB380TuyaF+JYWZV28Ehdc+FVu1iLj5TZ/JBhBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561479;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gIrEh3oMzcPREoZFkv5+UqCdUA5sxheF0QYK4q83nu0=;
+	b=BMperKjzkWt4vTTIh3iz4O+1tQhRERSLnzIaUMPW17iung5WjaQtNJxHDL/abaWRaiMw
+	 LhBSY/+I+9bylrQCrowu75RJ8clYoSA8oUhMyVi9bnCy+SmNme5R/EEKDoBzL3dKPSM65
+	 DMfYASWIRimWG93Qku/+u3tjB3LCWdr/XA6UlPtY98gsvdwXmF+TCQCci6XXSJE4k95FA
+	 QsixuIeIpFhCA44SV3JMigsTWPpo42mWMi00gKPaRGTxgQlSiQRPB6HvYuucAqlsP1kqK
+	 xcD+KPd2ByjKQZK4MsJWghKblRNVpU0tvHiImNV5ceJlyCvjSG1VjtymhJzhX1Z1nQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+f5J8X7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8;
+	arc=none smtp.remote-ip=91.218.175.64
+Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302C9606A31D;
-	Fri, 18 Dec 2026 02:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0421D606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0421D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+f5J8X7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8399A1F000D9;
-	Fri, 18 Dec 2026 02:37:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561458;
-	bh=9iUzS2UItRr0uOq89w+V+ofNgi6w7iS/A9Ot3lHOoiA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N+f5J8X7AqaU/wxEFTDaPpZYnx00JhrcBFssnbTH/Ro/fV/YQOXZGmO4XLoQ3KZz8
-	 YRJ0rDRTlYOfu0NKmV1Odc553vBm3t09XV0bv7YOdRzA6W6eDeZ4wHZO2XkQYECfwb
-	 VzBsYXatyo/o8SSGmmlI7gAvHX3mccH0KPYE8Vf15NzE5Tge1citBSYAATzJWk8Yvc
-	 ZiWIgl4rrliUVfhZLXqTy1UZL5CjfkRPq+/+ZR5Wq4n0WLeuM6tofji/Cwp6aFMOra
-	 9NJX7YBAKhKCGueXS2hZ/B4JbfXGXHv3tCGUasKfST9CfmSJrs8h0BY3RA2x8jE5BR
-	 GGtOtLxXFNLUA==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 4/4] mm/damon: add KUnit tests for report rejection and queue behavior
-Date: Thu, 17 Dec 2026 18:37:31 -0800
-Message-ID: <20261218023731.183145-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205845.42772-5-ravis.opensrc@gmail.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3HB7EIZQuqkwtMyIzWnHJTajMxSeoFTXEzUlzeko/jM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797561477; v=1; x=1798166277;
+ b=W17E2tj8n2gS30U1y+iyO/QlJIv8Myzqi39VtZnz0hczRpwitUdonv8habjMZ4IxvR58ZpbS
+ V8hREZeIcIQML6Oyt6tYV8L0IGdw5jc/AL4ZrzfdnUOCh+TFjFcT7oJ64ieaL7zbRWcYjIAW8gH
+ SIpi8a9k6P68gmW9V61AFhq4=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 0d9647795c6c3a85;
+	Fri, 18 Dec 2026 02:37:56 +0000
+X-Mizu-Trace-ID: 0d9647795c6c3a85
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 10:37:49 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, willemb@google.com,
+	pabeni@redhat.com, jon.toppins+linux@gmail.com, shuah@kernel.org,
+	jay.vosburgh@canonical.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
+ updelay if available
+Message-ID: <ayScfeDywYQ-qSfl@fedora>
+References: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+ <179749844599.3147.1342882143312184521@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,138 +69,125 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179749844599.3147.1342882143312184521@kernel.org>
 
-On Thu, 17 Dec 2026 12:58:45 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
-
-> The report queue currently has no KUnit coverage for range validation,
-> timestamp cutoffs, ring wraparound, or busy-submission accounting.
+On Thu, Dec 17, 2026 at 09:07:25AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 > 
-> Add damon_test_report_reject_ranges() to verify public API rejection of
-> empty and inverted ranges without altering timestamps, and
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The fix leaves balance-tlb (mode 5) and balance-alb (mode 6)
+>   with tlb_dynamic_lb=1 (the default) on the usable_slaves branch of…
+> 
+> --
+> 
+> bonding: use curr_active_slave for ignore updelay if available
+> 
+> This commit changes bond_miimon_inspect() so that balance-rr and broadcast
+> use curr_active_slave, as active-backup already does, to decide whether
+> updelay should be ignored. Previously those modes checked usable_slaves,
+> which they never build. All other modes keep using the usable_slaves
+> count.
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> > index e6e7a58179d7e..d313126c96afb 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond)
+> >  	struct list_head *iter;
+> >  	struct slave *slave;
+> >  
+> > -	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
+> > +	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
+> > +	    BOND_MODE(bond) == BOND_MODE_ROUNDROBIN ||
+> > +	    BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> >  		ignore_updelay = !rcu_dereference(bond->curr_active_slave);
+> >  	} else {
+> >  		struct bond_up_slave *usable_slaves;
+> 
+> [Severity: Medium]
+> Should balance-tlb and balance-alb with tlb_dynamic_lb=1 (the default)
+> also be in this list?
+> 
+> Commit f8a65ab2f3ff, which is in the Fixes tag, moved TLB and ALB off
+> curr_active_slave along with RR and broadcast. In dynamic TLB/ALB,
+> miimon does not seem to keep bond->usable_slaves up to date.
 
-As I commented to patch 2, I'd prefer accepting the invalid ranges as long as
-it is not causing real problems.
+In my cover letter I added a note.
 
-> damon_test_report_queue() using a private four-entry queue to verify
-> zero-based ranges, timestamp cutoffs, ring-wrap replacement, and -EBUSY
-> drop accounting under a deterministically held lock.
-
-As I commented to patch 1, I don't see real needs for -EBUSY accounting.  Hence
-same for the test of it.
+1. In default modes 5 and 6, enslaving links that are still waiting for
+   updelay can build an empty usable_slaves array. This is not related
+   to this patch and should be fixed separately.
 
 > 
-> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-> ---
->  mm/damon/tests/core-kunit.h | 72 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 72 insertions(+)
+> When bond_miimon_commit() promotes a slave to BOND_LINK_UP, the path is
+> bond_miimon_link_change()->bond_alb_handle_link_change(). That function
+> only rebuilds the array for nondyn TLB:
 > 
-> diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-> index e7cef4792923..ed5efa05233c 100644
-> --- a/mm/damon/tests/core-kunit.h
-> +++ b/mm/damon/tests/core-kunit.h
-[...]
-> +static void damon_test_report_queue(struct kunit *test)
-> +{
-> +	struct damon_report reports[4] = {};
-> +	struct damon_report_queue queue = {
-> +		.lock = ATOMIC_INIT(0),
-> +		.drops = ATOMIC_LONG_INIT(0),
-> +		.size = ARRAY_SIZE(reports),
-> +		.reports = reports,
-> +	};
-> +	struct damon_report report = {
-> +		.type = DAMON_REPORT_TYPE_USER_REPORT,
-> +		.addr_range = { .start = 0, .end = 1 },
-> +	};
-> +	struct damon_addr_range first = report.addr_range;
-> +	unsigned long first_jiffies, last_jiffies;
-> +	unsigned int i;
-> +
-> +	KUNIT_ASSERT_EQ(test, damon_report_queue_submit(&queue, &report), 0);
-> +	first_jiffies = report.jiffies;
-> +	KUNIT_EXPECT_TRUE(test,
-> +			  damon_report_queue_exist(&queue, report.type,
-> +						   &first, first_jiffies));
-
-I'm not a fan of tab+spaces based alignment.  I'd prefer columns as much as
-possible and let Vim's auto-indentation to decide how to wrap/indent, unless it
-makes readability significantly degraded.  On my system, it suggests below, and
-I think that looks good enough.
-
-        KUIT_EXPECT_TRUE(test, damon_report_queu_exist(&queue, report.type,
-				&first, first_jiffies);
-
-Same comments for below.
-
-
-> +	KUNIT_EXPECT_FALSE(test,
-> +			   damon_report_queue_exist(&queue, report.type,
-> +						    &first,
-> +						    first_jiffies + 1));
-> +	for (i = 0; i < queue.size; i++) {
-> +		report.addr_range.start = 10 + i;
-> +		report.addr_range.end = 11 + i;
-> +		KUNIT_ASSERT_EQ(test,
-> +				damon_report_queue_submit(&queue, &report), 0);
-> +	}
-> +	last_jiffies = report.jiffies;
-> +	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
-> +	KUNIT_EXPECT_FALSE(test,
-> +			   damon_report_queue_exist(&queue, report.type,
-> +						    &first, first_jiffies));
-> +	KUNIT_EXPECT_TRUE(test,
-> +			  damon_report_queue_exist(&queue, report.type,
-> +						   &report.addr_range,
-> +						   last_jiffies));
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 0L);
-
-Unless we agree to add drops accounting, this would need to be dropped.
-
-> +
-> +	/* A private queue models a held lock without disturbing producers. */
-> +	atomic_set(&queue.lock, 1);
-> +	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
-> +			-EBUSY);
-
-Above looks good.
-
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
-
-The above needs our agreement for drops accounting.
-
-> +	KUNIT_EXPECT_EQ(test, queue.nr_reports, queue.size);
-> +	report.addr_range.end = report.addr_range.start;
-> +	KUNIT_EXPECT_EQ(test, damon_report_queue_submit(&queue, &report),
-> +			-EINVAL);
-
-Again, I'd prefer simply letting the zero length range and just serve as
-requested.
-
-> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&queue.drops), 1L);
-
-Again, I don't really feel like we need the drops accounting.
-
-> +	atomic_set(&queue.lock, 0);
-> +}
-> +
->  static struct kunit_case damon_test_cases[] = {
->  	KUNIT_CASE(damon_test_target),
->  	KUNIT_CASE(damon_test_regions),
-> @@ -2583,6 +2653,8 @@ static struct kunit_case damon_test_cases[] = {
->  	KUNIT_CASE(damon_test_last_region_quota_reset),
->  	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
->  	KUNIT_CASE(damon_test_call),
-> +	KUNIT_CASE(damon_test_report_reject_ranges),
-> +	KUNIT_CASE(damon_test_report_queue),
->  	{},
->  };
->  
-> -- 
-> 2.56.1
+> drivers/net/bonding/bond_alb.c:bond_alb_handle_link_change() {
+>     ...
+> 	if (bond_is_nondyn_tlb(bond)) {
+> 		if (bond_update_slave_arr(bond, NULL))
+> 			pr_err("Failed to build slave-array for TLB mode.\n");
+> 	}
+> }
 > 
+> bond_slave_netdev_event() does rebuild the array on NETDEV_CHANGE.
+> However, with updelay > 0 the slave is still BOND_LINK_DOWN or
+> BOND_LINK_BACK when carrier returns. bond_slave_can_tx() requires
+> BOND_LINK_UP, so the recovering slave is not added and the count can
+> stay at 0.
 > 
+> Here is an example. All ALB slaves are down, and slaves A and B get
+> carrier back within the updelay window:
+> 
+>   carrier events for A and B
+>     bond_update_slave_arr() -> usable_slaves->count == 0
+> 
+>   inspect pass 1
+>     ignore_updelay = true
+>     A -> BOND_LINK_UP, ignore_updelay = false
+>     B keeps its updelay
+> 
+>   commit
+>     A becomes UP and curr_active_slave is set
+>     usable_slaves is not rebuilt (dynamic ALB)
+> 
+>   inspect pass 2
+>     usable_slaves->count is still 0 -> ignore_updelay = true
+>     B's delay is forced to 0 and B goes UP at once
+> 
+> Can B skip updelay this way even though the bond already has an active
+> link? bonding.rst section 13.1 only allows this for the first link that
+> comes up when there are no active links.
+> 
+> The commit message says:
+> 
+>   The modes that relay on usable_slaves keep the same.
+> 
+> Dynamic TLB/ALB do not use usable_slaves to transmit, though.
+> bond_mode_uses_xmit_hash() excludes them, and the bond_update_slave_arr()
+> kernel-doc lists only the nondyn TLB/ALB case:
+> 
+>   * (c) (BOND_MODE_TLB || BOND_MODE_ALB) && tlb_dynamic_lb == 0
+> 
+> bond_change_active_slave()->bond_alb_handle_active_change() keeps their
+> curr_active_slave correct. Would a condition like
+> bond_uses_primary(bond) || ROUNDROBIN || BROADCAST cover these modes as
+> well?
 
+Maybe we can just use condition like !bond_mode_uses_xmit_hash(). I will
+update the patch and test case.
 
-Thanks,
-SJ
+Thanks
+Hangbin
