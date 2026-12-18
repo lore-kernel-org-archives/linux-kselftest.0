@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587075;
-	b=L7pStJAGsXQrUEBqvBc6FOiwoRufjil2YIf00sPUYarbS8P6muNRvBeSgVdfP1IuhBwH
-	 Dx3OIm4PCykuU7QabgWva70ASTylSzHYwCG8uCXmUl5+Ql/l5RUrSfx+Zst5zofuBD7Yc
-	 i460kESPdycXPZGsNTK23kcbCzNC9UC99nrYVB5v/Q4cBFZ+FLnCvxO4FbP5zHdUzL8O0
-	 bWnMIL8qAaOVEHBE0JzrdiuoTMDgRSK0BlwQDY3VO7jSc7IbfFAPkINTqjvc9QtG7ggGe
-	 ETdgaQo5ncBxYWl6cJnqovUh7Lh4JMdlMcnMnl+rILcKCpuuvEmthnNK3SeEmSI3WXw==
+	t=1797587080;
+	b=RVYj1sG51HnfUicgMh6xzwIbZMkAepipo2QeSKssL4xmj032MtwnVO2TKRqEf2oWPtpO
+	 q3IEeVC+oY5BsdAhK5Vbcj2ZWYmUt421yosAXw6oQ69tl+NANAlrywQ0G3SzNtqk+FjS7
+	 Rh9GmilG+JJ7DAQlFsX8N4V6U52zBbbqug9zs4d358WRm72fQCuFv6MFLh+xP5Dp8yFPX
+	 yvXfebmfGqAlHM5n1P4N8vJd/yG5Fj6OxiIM0OVvt6wE8CcYgCELXy0ijGAhpyntLzIlg
+	 4fbtLLtCJKXMvY64ucIB4bD6PyXkw0XfcBo6THZ9Ar05HDH1swro2osKchm9J5Pasew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587080;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yC7lW94xFOgDORw58FRhnzpzUHA9rHB06DvAb1DHU4o=;
-	b=No00NIltZjMtG+MY759/DVBb4k0l3Up7kn3s/z5gCH1UVEQ7fRrFDopqx4o9Nfz78HS2
-	 Zgf1tpkqVU4Hp1xJvsp0ZS2E1Y3O34TJACIXkChbcEDqFwCv75qbTrMDtkF44JcL/5K1U
-	 q7w0Pfr6e+WsPcBlmpAe6zNH+Y/RkXlEAiwYAHDPIN6t9KNAncA2joQpfnv70L7ZWEf22
-	 gU6AAOLe8MZ/hXlu2frHZUk9BDNWkmgPQb5hhgIpcvS9/m4okhNslLxvtXvWuP9CidRzT
-	 fEj4S7BWM8FhO8rHnKzY9D+XH1U4ziylHln0anPUZBzdi+ISVSOpCrFmIWwIx0S0i8g==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jzmdLXn483x+LthIHdM7CnUJYzLI79MW0GpCyzE/pUQ=;
+	b=Bm1p2jMGvoUXlBvaYtXRH8DpuhTCfG2z01KgSzuUd0Q3mBO1jsmdceF05iHmMPmluRT0
+	 Mjj14m95H53lllepEW1UQJDG6ALxqskgzjtATIb/7OwONQlWB/9hoRttvv/BxG3tndHmp
+	 TfK8scbZprI/PiGBvQ4NrzKOCJR4sB/WgWWrYAGxHMPWyWrRjtBIDyqlq/oURycu9indU
+	 w1IjvsGstK0bAnP0tWwSqSrQt9xgwICaOTjKT95KzTRjXtaUn1+H+UXv8GnQ2knPG7XxS
+	 KxuQ6rD9MKi5TwGi7O+iLOezs/ziYGmitrjxfsv87rup6+TyA/q8bf1ksT0VXYNlEaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pm.me;
 	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=qqji05u+;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=OtGrie4L;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3400606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 09:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3400606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BB7606A32E
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 09:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78BB7606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=qqji05u+
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=OtGrie4L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797587071; x=1797846271;
-	bh=yC7lW94xFOgDORw58FRhnzpzUHA9rHB06DvAb1DHU4o=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=qqji05u+4BCq2HUBGt6iKDLAzGqfczZiES7aprRAUsbVJkIp4OFrk6x98nWwLylrw
-	 DkvSPKYx8e7s8Bm6X06AOrK7GfciNFvOizsjk6zesS5W/LuA2ytJfuhlbwqC/mo+6n
-	 7WhIzs/u/eBNGpvdr3m+a4e0/cMuFfd+5FfkCTGXEBbniljlrcS4LrnyuDg19w4ziC
-	 1z7n8UyUKplcGbbzdwvJDVN4lJbrgGqQhr+t5CGDj7BMyqzJLUS7vTzfhmyZKRnGU3
-	 /W+6cUN5eI2+47LvVvzCt0BiWeUOKH2KY04TB2mJREkOPZnQBwfCEWPlFUq0FArXxo
-	 2Y2YKj3ErW1UQ==
-Date: Fri, 18 Dec 2026 09:44:29 +0000
+	s=protonmail3; t=1797587076; x=1797846276;
+	bh=jzmdLXn483x+LthIHdM7CnUJYzLI79MW0GpCyzE/pUQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=OtGrie4Lpy/T71g9+98oYHL5P2huSl4S4i9lUcSvgRO1+SSOxSklT917nXBOZluPA
+	 faYbB3+012OhL7wcFke9t0jk8mwRp5uZwh8bEiVioRlSsq7gQdKSNa0vPrd0aKHjp/
+	 I2Gxd/LgOkQd1dwlP5bCJQnZFV9DuQ1nXjLIUcAXFSg/Y/Qg5+P3kaeq58VZQIDXTT
+	 1pTK6H2C0sOzt+CpCJi+znSjxWv/Y0JZ36nHpvUZ7zq1VhFnhah5mK5zTTJu3UqtLk
+	 g3jDoW4q+tuIP2Ll6pMki55lsMymuc6TCb33eC1moHbc7vTOcecxWQVU/kR+YJqSBm
+	 rrS+jYX0khqfw==
+Date: Fri, 18 Dec 2026 09:44:33 +0000
 To: bpf@vger.kernel.org
 From: Vinicius Sampaio <vldsampaio@pm.me>
 Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, puranjay@kernel.org, john.fastabend@gmail.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, tangyazhou518@outlook.com, shenghaoyuan0928@163.com, Vinicius Sampaio <vldsampaio@pm.me>
-Subject: [RFC PATCH bpf-next 0/4] Normalize probe instructions in xlated dumps
-Message-ID: <20261218094419.1352408-1-vldsampaio@pm.me>
+Subject: [RFC PATCH bpf-next 1/4] bpf: Normalize signed probe loads in xlated dumps
+Message-ID: <20261218094419.1352408-2-vldsampaio@pm.me>
+In-Reply-To: <20261218094419.1352408-1-vldsampaio@pm.me>
+References: <20261218094419.1352408-1-vldsampaio@pm.me>
 Feedback-ID: 138063245:user:proton
-X-Pm-Message-ID: 68cf18fdd589c41d800fb8f9b0c9d80529a3ca0c
+X-Pm-Message-ID: a46540e4b2ac9890a01da11068be4c62a1e779e9
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,52 +67,45 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-bpf_insn_prepare_dump() currently converts BPF_PROBE_MEM and
-BPF_PROBE_MEM32 instructions back to BPF_MEM before exposing translated
-instructions to userspace through BPF_OBJ_GET_INFO_BY_FD.
+The verifier rewrites signed loads to BPF_PROBE_MEMSX or
+BPF_PROBE_MEM32SX for probe and arena accesses. These internal modes
+reach userspace through BPF_OBJ_GET_INFO_BY_FD, but the disassembler
+does not recognize them.
 
-However, signed probe loads and probe atomics retain their
-kernel-internal access modes.
+Convert both modes back to BPF_MEMSX in bpf_insn_prepare_dump(), just as
+it already converts unsigned probe loads to BPF_MEM.
 
-For signed probe loads, this results in malformed disassembly. For
-example, the BPF selftests report:
+Fixes: 1f9a1ea821ff ("bpf: Support new sign-extension load insns")
+Fixes: a91ae3c89311 ("bpf, x86: Add support for signed arena loads")
 
-  3: dx_41
-  4: dx_49
-  5: dx_51
+Co-developed-by: Yazhou Tang <tangyazhou518@outlook.com>
+Signed-off-by: Yazhou Tang <tangyazhou518@outlook.com>
+Co-developed-by: Shenghao Yuan <shenghaoyuan0928@163.com>
+Signed-off-by: Shenghao Yuan <shenghaoyuan0928@163.com>
+Signed-off-by: Vinicius Sampaio <vldsampaio@pm.me>
+---
+ kernel/bpf/syscall.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-With this series, the same instructions are displayed as:
-
-  3: r1 =3D *(s32 *)(r0 +0)
-  4: r2 =3D *(s16 *)(r0 +0)
-  5: r3 =3D *(s8 *)(r0 +0)
-
-Patches 1 and 2 address signed probe loads and add regression coverage.
-
-Patches 3 and 4 extend the same normalization to probe atomics.
-
-Commit 1f3cd9719c40 ("bpf: update disasm.c to print BPF_PROBE_ATOMIC as
-atomics") explicitly added support for displaying probe atomics with a
-"probe " prefix.
-
-I would particularly appreciate feedback on whether translated dumps
-should preserve this distinction for debugging purposes, or normalize
-probe atomics consistently with other probe memory accesses.
-
-Should signed probe loads instead be handled directly in the
-disassembler, following the precedent established for atomics
-
-Vinicius Sampaio (4):
-  bpf: Normalize signed probe loads in xlated dumps
-  selftests/bpf: Test xlated dumps of signed probe loads
-  bpf: Normalize probe atomics in xlated dumps
-  selftests/bpf: Test xlated dumps of probe atomics
-
- kernel/bpf/syscall.c                          | 12 ++++++
- .../selftests/bpf/progs/verifier_ldsx.c       | 39 +++++++++++++++++++
- .../selftests/bpf/progs/verifier_zext.c       | 23 ++++++++++-
- 3 files changed, 73 insertions(+), 1 deletion(-)
-
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 596d85c3dd4b..ef57a85caf36 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -5400,6 +5400,13 @@ static struct bpf_insn *bpf_insn_prepare_dump(const =
+struct bpf_prog *prog,
+ =09=09=09continue;
+ =09=09}
+=20
++=09=09if (BPF_CLASS(code) =3D=3D BPF_LDX &&
++=09=09    (BPF_MODE(code) =3D=3D BPF_PROBE_MEMSX ||
++=09=09     BPF_MODE(code) =3D=3D BPF_PROBE_MEM32SX)) {
++=09=09=09insns[i].code =3D BPF_LDX | BPF_SIZE(code) | BPF_MEMSX;
++=09=09=09continue;
++=09=09}
++
+ =09=09if (code !=3D (BPF_LD | BPF_IMM | BPF_DW))
+ =09=09=09continue;
+=20
 --=20
 2.56.1
 
