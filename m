@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608909;
-	b=qLrJ4yAJ5ivj9wxJZ/t7RkS6v2IEVlByAzPj1z4hAu+5t0sNc59pdZvdfTkC+X9mrRKD
-	 04y+/yr1jlBI3AkaZsJTLXlQMJbuCy/gy0mAWg7j36723LDyOqX73T7+PXV4HJ4f3C92B
-	 58cmLnR2kqbJywElo59XGCD2ZwCWiBhKuxJkdteokQ0gaVhGkO/cynXvVGrSyvOJ2IJbU
-	 dSySTbu6MyfSM8VG6BxItd97q3uvMBtmkeRZ7AZXfVvv4hDCCan/zsVvXWhahUcfH5D0D
-	 BuXplcXZbk8rOJC9850nEsMbEJGgwYeUAphQsqpAG3maP/5htFxfQtNbhJVp9MzHohQ==
+	b=qAUJN9h0tFZDoXv+VFw2kHIy96JGJGsiKdx/Urb2HxlHy1PYTdfRLadcAuJzmAu44crT
+	 T+HQ/R9pHCIoV2maI8TJlMmRJjWcIgYXDsPM7VWXBdQEa4e+sLEjKL78fv/4KNioaOPQC
+	 xpp2NxvaE43ku6xy7L9jY8hW2s4nF+t02QmVFphlP7Stsfz9BjR25eyHn1DpJt4CiVJTt
+	 l7b12bzaO3jofhDzdruw5nrHl55zuIf+d0FZ0YF5SGs11KF0Ie5JlqaAFZkDeOC0LCRcR
+	 5d1eCEVXydIQnPLAg/Woq1I3lhFcDwhfldTtngHhLXxCpTdu65bQtpt0uH8o+Ugkq8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XNEZZFWWxhdO4KGGZmHfkW3zlVe4lqL/ijIvGoLB724=;
-	b=p3OV6UwMu9ibQwgtQPszvA0d4OT6EOaeynZGuMVCWy/5MvGHwvevvzM6j8YN2YoSiWf9
-	 m97nymIBBtc497zv2SHDFvHoK23zv0r2cEYiTgyXGRU5liI2hdoX2uAotxrW2/cr9d095
-	 5+wVHqyUv03KET1aolJcrxvFTF6rSu4Xnw9f6FAqJwKCTuM1qoWPkiqJgYS1AFLwKXzYx
-	 UgzA8/wIj36mLhS6wsq7qxcgtmSmGj8QE7jvY7ZZVXWAWn4APpNfLA6U2Nwju2wKTwaxZ
-	 gEtJbmhfiBuvYqbGw9GAKG1SVA1GlAL+/EYic1i/HSb+hs40naz/x3sWTJiftWTKqHA==
+	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
+	b=aC7hfCkAt4tAYtiZ4ZzlRGsUuyg+O0IGywr9nZbmD3tRPDs5U/WO3DNgmZPFfHlZfGb+
+	 spKYjw+91punsRPPLo2wBJ5b0gDsYK3TM6np1nnNzqYlPgROpd/QPsJaubYLVW9qDXHW3
+	 EeEALYN2H7z9XFDNNKRaTnNZExvYeS4F2RCs3fqv4Jb75r/jHgeozde1l1n/ZOB4rXymg
+	 wBcbVzZdTd24/DqG8cWYhllTMEi7VaYakP2heryh6iQ3ECctGqU8XqOxlyeksWP3Sx8zg
+	 x3qbqk7s44ovsStmcnR6z/lvseuYw3KkZiNoFFBEICeMK7gRzJFvT6WTHiWRIzFj92Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NE6uoT2B;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905F1606A682;
-	Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905F1606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD92C606A69D;
+	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD92C606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NE6uoT2B
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608900;
-	bh=XNEZZFWWxhdO4KGGZmHfkW3zlVe4lqL/ijIvGoLB724=;
+	s=smtpout1; t=1797608902;
+	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NE6uoT2BzEMaheCzFkNTFH+bY2aqc4nw6ih8Iw+PMBbqBDO+JW+BijhSw6jXNmpW/
-	 OsjiT9qK42CobK57PtTv6PBQy4rFBqTAaw42TcW+oHcemQr4Blf8ji3OZXjM1oM8xd
-	 DtzcZ8b1Yr4gIlXsGHWwVsSVdI2d0HqkjCQmn3OfptxTDOpjCuJVtcK2bTmonZDCUn
-	 jAM+26odgdQ1V4NwE2Ti6sDPiqrziqt6SPFbKtne+tDIAoUxa6fWowYcjfB4CqW7+u
-	 7hm0uac4FI66wIYCH5sopn+l+FMVzir5kzYLG9agjjG61032212sCJg8JBhu6Tr/ZG
-	 JCvdVRMTj8HPA==
+	b=phqbSZt2ohDjeUofMuJRn8GKOfwtvokBTp76K5TA/a1AziJ0bD837yuALWcir+O9M
+	 HZr8OW4aOvA/8/8/7wKKBGvwJEWPzmsgZbXcpmjDikrgx9+QU7ZdkD007WUAYFFpzY
+	 0YFV8CiSQQ03N8OSoinHypYQPHcbtior6L9sLxFCA50ziWrPTo5KFV/hOma+g90vxf
+	 3j4J1KP9lVNBjpibisAIPL4vCEVrQdWgucnZuw06LL9uKDLHT47XHFqnQcESht2Qgf
+	 rvLeDp1ubSk4DBvVaHNJYtr1BLSTXCMesHnmyy7+s44CufPXAzaNH1+UfDtgw5XYZa
+	 XHMeFglasvqyA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v73Pfzj6R;
-	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y0yKLzjBV;
+	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: tglx@kernel.org,
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -82,11 +83,10 @@ Cc: tglx@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner whose donor did not change
-Date: Fri, 18 Dec 2026 10:48:03 -0500
-Message-ID: <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org
+Subject: [PATCH v1 14/17] sched/deadline: Check the runtime of a task that comes back runnable
+Date: Fri, 18 Dec 2026 10:48:15 -0500
+Message-ID: <a096ad68b36d5c4863535432167329c458fcc474.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,95 +101,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Juri Lelli <juri.lelli@redhat.com>
+Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
+keeps the runtime and the deadline of a task that leaves
+SCHED_DEADLINE. A task that comes back before its deadline goes on with
+them. So leaving the class and coming back gives no new runtime.
 
-All deadline tasks share one priority value. So rt_mutex_setprio()
-never returns early for a deadline task. It re-enqueues the task, with
-ENQUEUE_REPLENISH when the task takes the donor of its top waiter. A
-task with no deadline parameters of its own then gets the full runtime
-of its donor again. The comment of rt_mutex_setprio() says that
-callers only call it when the priority of the task changed.
+But the task can come back with new parameters. If it is asleep, its
+wakeup checks the runtime left against them, with dl_entity_overflow().
+If it is runnable, enqueue_dl_entity() starts a new period only if the
+deadline has passed. The runtime left is not checked.
 
-The previous patch, "rtmutex: Do not stop the chain walk early at a
-deadline task", changed that. A walk through a deadline-boosted chain
-now calls rt_mutex_setprio() at every owner. So each walk refills the
-boosted owners, also when their donor did not change.
+So a task can come back with a smaller runtime, and still run on the
+old one. Admission control counts only the new one. Juri Lelli found
+this case. On v7.4-rc2, a task of 50ms every 100ms came back through
+SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
 
-Any FUTEX_LOCK_PI call on a lock of the chain starts such a walk, and
-needs no privilege. A SCHED_OTHER task that loops on timed locks can
-keep refilling the owners of the chain.
+Fix this by applying the wakeup rule to a task that enters the class
+runnable, with update_dl_entity(). It starts a new period, or reduces
+the runtime of a constrained task, if the runtime left does not fit the
+new parameters. The task gets no more than a wakeup would give it.
 
-Fix this by skipping the re-enqueue when the priority and the donor
-are both unchanged. dl_donor_unchanged() makes the same choice of
-donor as the boost code later in rt_mutex_setprio(), so a change of
-donor still takes effect. Update the comment of rt_mutex_setprio() to
-match.
+The return_running_new_params case, added to deadline_bw_test at the
+end of this series, tests this. It fails on v7.4-rc2 and passes with this
+patch. The return_asleep_new_params case tests the wakeup, and passes on
+both.
 
-Tested on one CPU, with a SCHED_OTHER process taking a timed lock every
-50us on a lock of the chain. Without this patch, the owner at the end
-of the chain was re-enqueued about 45000 times in 2.5s. With it, the
-owner was re-enqueued only at boost and at release, as before the
-previous patch. No missed deadline was seen without this patch.
+Before v6.19, trees do not have commit 637b0682821b ("sched: Fold
+sched_class::switch{ing,ed}_{to,from}() into the change pattern"). They
+have no ENQUEUE_CLASS. There, enqueue_dl_entity() cannot tell a task
+that enters the class runnable from a change within the class. A
+backport needs the check in switched_to_dl() instead. switched_to_dl()
+runs after the enqueue. So the task must be dequeued and enqueued
+again around update_dl_entity(), as its deadline can change.
 
-A backport of the previous patch needs this patch too.
-
-Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
+Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
+Reported-by: Juri Lelli <juri.lelli@redhat.com>
+Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ kernel/sched/deadline.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 4d6353082339..0a240b7e341a 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7831,6 +7831,22 @@ void rt_mutex_futex_post_schedule(void)
- 	lockdep_assert(fetch_and_set(current->sched_rt_mutex, 0));
- }
- 
-+/*
-+ * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
-+ * is? It picks the donor of @pi_task when @p has no deadline parameters
-+ * of its own, or when @pi_task has the earlier deadline, and @p itself
-+ * otherwise.
-+ */
-+static bool dl_donor_unchanged(struct task_struct *p, struct task_struct *pi_task)
-+{
-+	if (!dl_prio(p->normal_prio) ||
-+	    (pi_task && dl_prio(pi_task->prio) &&
-+	     dl_entity_preempt(&pi_task->dl, &p->dl)))
-+		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se);
-+
-+	return p->dl.pi_se == &p->dl;
-+}
-+
- /*
-  * rt_mutex_setprio - set the current priority of a task
-  * @p: task to boost
-@@ -7840,7 +7856,8 @@ void rt_mutex_futex_post_schedule(void)
-  * not touch ->normal_prio like __setscheduler().
-  *
-  * Used by the rt_mutex code to implement priority inheritance
-- * logic. Call site only calls if the priority of the task changed.
-+ * logic. When the priority of the task, and for a deadline task its
-+ * donor, stay the same, it only records @pi_task as the top waiter.
-  */
- void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- {
-@@ -7875,8 +7892,11 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 
- 	/*
- 	 * For FIFO/RR we only need to set prio, if that matches we're done.
-+	 * For DEADLINE the donor must match too. A chain walk calls in here
-+	 * at every owner of a deadline-boosted chain, and the re-enqueue
-+	 * below would replenish the owner for nothing.
- 	 */
--	if (prio == p->prio && !dl_prio(prio))
-+	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
- 		goto out_unlock;
- 
- 	/*
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 673d62daf727..77a5e2eaa60b 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2621,6 +2621,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		update_dl_entity(dl_se);
+ 	} else if (flags & ENQUEUE_REPLENISH) {
+ 		replenish_dl_entity(dl_se);
++	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
++		/*
++		 * Check the runtime left against the new parameters, as a
++		 * wakeup does. The task enters the class runnable. It may come
++		 * back before its deadline, with the runtime left from older
++		 * parameters.
++		 */
++		update_dl_entity(dl_se);
+ 	} else if ((flags & ENQUEUE_MOVE) &&
+ 		   !is_dl_boosted(dl_se) &&
+ 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
 -- 
 2.47.3
 
