@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596848;
-	b=krstkLoVucZp9xFLsWvPTyBXQsiJrj6RrZfnLt1SNn+BxfZo5Km7t9AjkApGOHCxWUfV
-	 avHVlG+GDvgl8JHwVuDVwrs1l3N2sjBqzZR0BYfRlkhqNiuQLZhN3zFXnUA/iEO7QP6bx
-	 h/ahID2nxY2xD56VFZqzvSpU8Tey0/Kjl+sDky24nTxzpZYG2JIbN7AU4f3c1rl3ocUid
-	 2bARKeKUCN41SPeRnfejezBJ5dSSEwaK6RT+6sciXBBZncV/OGn47V2IBb2nXgwmpS24h
-	 JY89yXi+PYhe6dNYgtTOjZxA1ev/5KncngFtl7Rx9hkIPLrqACHqXjvc+WvTjDCJhnA==
+	t=1797596906;
+	b=HC50sPuYpGCbT5ruJ9qpIXNGvD8DHqjj0VLU1Vxev4Ngxnx7V0xSRPm1NpZiGGOpmz7w
+	 N8r3j7aBOm23DTlN4yazsPYbHc/JgIIjcPPpo4f2n/Sdco4qjL44IZNMJQ5rDPJ5wuVOM
+	 3jENTG0qlTx+H1gKjlgBHx0rMiXYeFh6QOpvOqnLJKxUUEtWik8sgqMiS/Vbo3As5Q564
+	 4bdqGBFRoRukHvv4ZZD2zuJpuzAPdU+kpn7ONq3m2ycdfZSBOaw0Ur52YH5koQsgIhkEs
+	 VZUc2hKdMztWs/aHkFzKt1qW90R59xiMUShTHvkbUsA1HaSR0jeoIKaW/KtYa8IL+bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596848;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UAULKG7GKep2HqgRg2EdVUReHUuVNXjUbBmuQcYb4I=;
-	b=vu2r6jqoLngxfq10NsKoSZw4Bp5oIRvCZ/A+hakjNoOgLibm1YxR+yr/n4j30f14WEU4
-	 78v+o2eohEZTCxt+WDBiEapdfoinkgeK+qautz/cD8K0HtIMf4CD2WjJc2F6jghO6Nn3q
-	 B8HlGUcOsFOkpKaON+BYaha4X00/xb3inubDr9+xL6dSIVBLlxz5f26XClRN/nNk1sGUp
-	 IECtcOn0tA8pMx0YTmsnjWV299UHCG/N9iGf8hls6qDKZsPM4Uu3PoAnoyfokI/MhRGLr
-	 +MEhysoucLCun1PGV2iomBJthg2BY20pTlKIeKeJAIIna2JBE1AS+vBVOK4y9i1Wi0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596906;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=xF9HAI8MzVDvBvvsNtoyC0Vc8MzSQzCYJ/RVk80sShs=;
+	b=Se4+e4G1pO7mhD9zMkaTWt6+Qxbix95uNIh/Zdlq6gO3KMJSG9j/t67NJP/WzF9Z3e+Y
+	 QklTfBnlTlkmncbRZaKUxL+E6OExcMjamg99uDtpHYxkxPYA1AogLojbcfUXbT3XBa2gb
+	 1VnJgSrwDMJkwZdCyXw4kRSneUEmvNPUP4ntKIiwpIF/+pAwBUWat2a/Ko718iqIPGnNw
+	 mQ+BSNXixqR2L4T17kMnzKCpMANODNpST+X+GhwhddYgxpNIjfdCtUqZwx9KwMrzvv2V1
+	 amavsZVRZKaxA4p+oAFOXs0LbJ+n3dban4P1Zyu3VLm7Y0MJVpeTOvlqBv0XktIwi+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZRrqpLH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64BC4606A687;
-	Fri, 18 Dec 2026 12:27:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZRrqpLH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BD291F000D9;
-	Fri, 18 Dec 2026 12:27:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596848;
-	bh=3UAULKG7GKep2HqgRg2EdVUReHUuVNXjUbBmuQcYb4I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LZRrqpLHV/cVHVEbGWhfOMceS+m+VIfly+5w25rHbFjJoZudBIJ+sRZDc199yqdiX
-	 3hRF6wjOwjwZtfRjfRrpZIaVyBcU77VzQZ49r713IFUU2Cw9Cu9wC7NDmBdLSByc76
-	 fzuixYVPDzy/E1OsP+f73YFhUvu4Aim/3dBBa/cdvJKsauY8sStTWSFjxMVZ9RKM2u
-	 YrmFEt82OpvWjp02PblWfSuJGv/4rP++B4+xpbHwrqtvpogntsCRaBSF9glT+TxPwQ
-	 aqk6qcUrIGoVPJAtdn/fC7YaOUU4rPRs4yiqi/iFYwyz+RCQhF5Ou26m7cBBoh7E4p
-	 coK/7mFhLgihQ==
-Date: Fri, 18 Dec 2026 14:27:24 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jonathan McDowell <noodles@earth.li>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
-Message-ID: <ayUmrOG8M8u_FLwf@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-18-jarkko@kernel.org>
- <ayUfpiqQm16wyVbC@earth.li>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5DB84606A32E;
+	Fri, 18 Dec 2026 12:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DB84606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxS_DkJiVrHPcpAA--.49393S3;
+	Fri, 18 Dec 2026 20:28:20 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxlMzhJiVrEMg+AA--.30559S2;
+	Fri, 18 Dec 2026 20:28:19 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Shuah Khan <shuah@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 0/4] selftests: Fix building and running vDSO selftests with LLVM
+Date: Fri, 18 Dec 2026 20:28:13 +0800
+Message-ID: <20261218122817.1652-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,40 +53,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUfpiqQm16wyVbC@earth.li>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAxlMzhJiVrEMg+AA--.30559S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj9xXoW7Wr4xAw18KF1kCr13uFWrCrX_yoWftrXE9r
+	W0vrykJrsxuF1UZa4aq398WrZrAan29r47KF1UWa13tr4UXF4UG3Z7uryqkFWxuw45J3sa
+	vr4kJrySkw1jqosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j0FALUUUUU=
 
-On Fri, Dec 18, 2026 at 11:57:26AM +0000, Jonathan McDowell wrote:
-> On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
-> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > The TCG Algorithm Registry assigns identifiers used by both TPM commands
-> > and measured boot. Users of these identifiers should not have to include
-> > the TPM command definitions.
-> > 
-> > Move the assigned values to a standalone header and use the TCG_ALG_
-> > prefix from Table 2 of the registry. Keep the TPM-specific error value
-> > and PCR bank limit in <linux/tpm_command.h>.
-> > 
-> > Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> > Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
-> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> Reviewed-by: Jonathan McDowell <noodles@meta.com>
+This series is based on 7.4-rc7, fix several build and runtime
+issues encountered when building and running the vDSO selftests
+with LLVM=1 on musl-based distributions (tested on Alpine Linux
+x86_64) as well as missing LoongArch LLVM target support.
 
-Thank you. I hoped the review guide would make this in parts more
-approachable, and I'm glad that it seems to work.
+With this series, 
+`make -C tools/testing/selftests/vDSO run_tests LLVM=1` compiles
+cleanly and passes on Alpine Linux x86_64.
 
-Mimi, Roberto, I also started my first patchwork trial [1] with
-this patch set version:
+Tiezhu Yang (4):
+  selftests: lib.mk: Add CLANG_TARGET_FLAGS_loongarch mapping
+  selftests: lib.mk: Keep host target triple for native builds
+  selftests: vDSO: vdso_test_correctness: Include linux/types.h
+  selftests: vDSO: vdso_test_getrandom: Fix undeclared identifier
 
-	https://patchwork.kernel.org/project/keyrings/list/?series=1247312
+ tools/testing/selftests/lib.mk                     | 14 +++++++++++++-
+ .../testing/selftests/vDSO/vdso_test_correctness.c |  1 +
+ tools/testing/selftests/vDSO/vdso_test_getrandom.c | 13 ++++++++++++-
+ 3 files changed, 26 insertions(+), 2 deletions(-)
 
-I could not find this from linux-integrity for some reason (I need
-to recheck later).
+-- 
+2.42.0
 
-Not going to heavily use it until I figure how to use it for favor
-but let's see how it works for the time being.
-
-Br, Jarkko
