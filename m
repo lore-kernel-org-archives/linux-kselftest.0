@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619544;
-	b=vFO/e/6j71GLMxVkdKYcKIRWhnO7fGOIRb4zmSXaplqe9qf3zkyUld/2Ekp2JRqGKmnm
-	 /OlZr3nKDOWvluRGXcxm+CU+TPiIJB5LGpj+3YL19o3SX9aMX7IZrgVujsyG5sHF9JCLz
-	 lha5oHWeF6dTs0CJQzaQE+YRGo7j0dt+5rl7tyerkpJ/wYQD77IMoY2EmqiqDqr3STxr5
-	 OdC9c0We8F/xk3HPj1HBn5Z4yxRctKpJO8jgMrWw2aGfYIGmcoPo30Ryta2wTap5mrIFr
-	 no8JrQ4OM3GTCQbnbxXpPgWbsOMIdlraRsJq9iDM+Wv/A59krkq5P6+C2GTABkRafAQ==
+	t=1797619545;
+	b=nuDZYUCoLdzya9F+pAxFY1Rq4jkOByGG63t13fEhFNJcJmAyZH6C68WOMm5t5QW0T3fr
+	 2ymZgEfMRXeZ+anZRN+CKQouWDXhrdm3hyv9DMsv9xhkHeRZ51Tw4FrbrjSRzo2PZ6jZw
+	 G6jpbAuhoe13Pq0TPSbN9c7lfNb5TsH4Ty47cMb85vWQUQdJbnezueR+W7K0Hkb+U1+Z9
+	 Zb8jXjBauMlu5kfG3qchrSfhCF7PHuGAFZwIWE8mJGib9Y3d3ab/OXFdAU6CDWEq7Fxto
+	 zdwSN6/UAu1zfxhC9SlJPko6WQx7D+FHUaAZ31yN/2TBuGGgJj6p5WCrAqCI6gQGvXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JWLOgZC2uZ4Xbvk4lKOnsZluWpDTVAk6X/sKCVBjb50=;
-	b=hOMncIYk2TqjnIREPbQBgkr4EBe7umIIMuPutGtcZCw1MHBvp6MKLaB1/bXOwcnuD/tW
-	 ig3leNkPdA4w3AZ/6Gi8k/MRiP5vusvHajQAPw1xJsJ0t7Mqhq032FFqwlxLaYzNKlNlI
-	 GJY1G9MnRSbTRYzzAEGoUGiFl4yVjWVM8xnLqFP+2Fy+94+IbTlqUI5T8szVOfBHuTeSE
-	 GeUUl7gG5NEXK3PYGPOBv2W16PFm9B0KluUa8JAX+jKoZ21TK/ml08cuU4dYFmYprRTV+
-	 /IQZwDyHoxWf2P/Rcp4zTi3acwNGUX9e2+WzOn9A2yY1a0fCdDvGFPuB/K/2DTijocQ==
+	bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
+	b=BXnme+jAJG034JcZGC9q0w+5tZp8T/KHdYusYM0PMkWnE4xuhxOE4EG74k4ue246z4/o
+	 Q5m9AlVtO1kJs3YTBVNtVhi7jMLySn2efAYUWAiRjT1hLvOA5M5iqGTXZ1kYIS7qrm1iU
+	 h0tBmCtc0H/xCah3v1GVdSAfaRj65j9hkL2DGRvslvI7bW0aIPsf0P0WQrlLcsvZ7cvY4
+	 s0bR8HBEqPG5sRIKdXl2QJnJqFvxliuXxTlrYRMz+DSL1y25vm722vF1xnNMnLYM9f8WL
+	 rfSlKnTyQhD05NtH1gs2hBze+8CfyLhd19OF2oJ4E2fbxM6XjuUbJ5Xzp2VRxdvcU8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hhe4rCs6;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="j/1Lp9Zk";
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E07606A32E
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 18:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E07606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E75606A338
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 18:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1E75606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hhe4rCs6
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c598d65ffddso72478466b.2
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:45:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=j/1Lp9Zk
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55e785b41fso332570766b.2
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:45:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797619542; x=1798224342; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797619543; x=1798224343; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JWLOgZC2uZ4Xbvk4lKOnsZluWpDTVAk6X/sKCVBjb50=;
-        b=hhe4rCs6RjnUkwrqi98FqxVo1Yi3+K7islrQtj6xGjSWh4qKndI5JYsMcSQ/Cj5vaj
-         174SIqHSlApePRuhjcOmyHMRGFwoRKeRHAcMUWQ3EGmEVrRGSjLci+Vktxib8UZKF9Zn
-         7iyXz7tZ6fCzXbegKXnW0YZenqHXzDb2cbWmv5toARj3YCtwK/XNfGVxKdNlaSdz66Oz
-         mUnQ6yXt+2ecnMbOSAPmg++fa2O0Li9WP9K0Y5PaM9SBivw6JUwRYOGmdsZC7p7kCR7Y
-         hV/B/tuLhN5sX7YnvMBCgkYs5BLu3aILCB97tH3jQBUzS6hvU7NkzbnCOmcL1RdHBQFh
-         gGIA==
+        bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
+        b=j/1Lp9Zk6gJkXBHPoaY2tQnchqzcQrzgRaoN9pGBsXNvoObuhXmh5bG+ilgHSa33J/
+         fYI0q0xpWov5IMIkLCvRR5CTK8Fn3ak4QnEyOz00SXSsc4x8JntLhio/ZY4q3CXljmTC
+         AfEpO9y5gsdwT7vZtN/QztTzQhWafUwgZV27EyHSc7HxYzrWC0heUCSxbM8BsK9tAead
+         O3qOrIM3rBGq7AcmuMkQRBgHKdpy3cmMywi79NwIXTwlCX5YdFxThsj/TM/f8XTDBIT/
+         37gInmdZpnW13xYMeM0woJ/FgrFxTqVpEnSGjx7Oi1PDjt8XF3fZBNPyxk3x/Sol9fHa
+         ZdhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619542; x=1798224342;
+        d=1e100.net; s=20260707; t=1797619543; x=1798224343;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JWLOgZC2uZ4Xbvk4lKOnsZluWpDTVAk6X/sKCVBjb50=;
-        b=gZb0oFH58XjbmYAUdX05HUDtSQErKqhrZ7tQ54y/DkjgZTyTIY7bFumuM7QhSuJKmu
-         U1H9doqceZ5SLgpXKXKS2xTtBIq5+fnYINFTf/bT5hrwYMT4vflA07pSZGOxW7YXQw4S
-         Rq6cYRemq3W+yVkYRiJCCCIaCFuJmsDCgu9FjcerA9oKcTvz80PnCS5jXv5gMwr0JpHu
-         dEZ7GSNuTF5kADrHammov2Urlucuf0QbD4QVF6+sP1yGdNNFelFcgkWlfHUVKq0WcNDI
-         E4P4GPlSG5XiT20q1+eVgISgCMu+npjkD/oTAzgJolApFVE+18O1xlnZ+Fx5gNfTDqUl
-         jQTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTMApXKwPzzAGvtsrA+gXvVeP11dEPGP9BfscMeI5k0QlZOEbcdbK4rG1RhRtpbsUpi98GsaMG+BnrrO3Daa0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo/mScM0h4RP1bO4ch4rlOoAoVRtPQ1j0+PCfhE/2hGeHL7dEK
-	Ez3OfFVz2ci/IHsbtvljM7YNjE+XTj++aK3OtO0nJ3Iuir0Nw7Vmj7VHw/dvFVuAeA==
-X-Gm-Gg: AZFdTZcUEloEsWqrcdC6BHWlCAEFUxxagQk2NGUbkktxXz/5o8mzq/Y/LwjOEh2iClY
-	ZoEBrZrQIFGo0v20mSZH4/7zGu0wolsv2YM1TSaG7qRC97pcaUAoIQbiB6bAkzMZGD+KLCJdvG+
-	gXdvt3Z3kx7pI1k4oXTQGLa+ze1q+OS8DxGDeySrmyYUkYnGO6ydQlJTk61yVZGs6X3X8QMvCBi
-	HSAyNjqf0sW7C/XiWHA5CfkRuBy7uTHalLCScOP6udn/kcV5hO58qKR9EjNJPxzqVeFfeynvKL1
-	YaJ/8K9x7yNXPHJk7agU754OWJodHT3qlY52a2b4DsYV+yazJ0fWKVJF/WKf6O/Uplr1NUzmefS
-	TB9pGwHyWHPB9oJuwpVAYCFCBCWZXZ09dq3pDtKAdg6azm4abVIfOuRlGcTVyqGkj4vJdE3/BZH
-	md8K8vq7KXP0+2Xf1LiaYxRZmHW9skzZk/iQnZExYHnYRKDYiWiCdVaH9w0fc/C1IFHNBtKyW5E
-	hwYBqeb5G0+kRIL8SmNwmGid2a+wV7+FRfC/nOMGeenAVNTJ0m/QAVh0xF3m3WtmYuYiLv+7aah
-	1UJx28H2tnAymZ3UaphTnzwLJNOewV4eBOYVKthRzznz10tr8h8UEGix92/YpWjQ5Lg3H/o3En1
-	VM69ExvH5fSZ+xdQE678/fsAuOtfrRfZSg/dbQgvDWULccD0n+dy1Mh3U3YR3XLI05/PIRNShZw
-	wlhPGfFuzAhaD2snGCvBPsE2GWw4WwWBOvrfl0Cok49puVkh2LurG2BgyjgUTEr6R3wFq/qofJZ
-	oSq+5piDc9Sdo8ooT4fvTigg7IotsXDLe8LLPB2PTxn789LI8nGjcQwcTHoilEIQ4OURs8ulkZ9
-	FHElVfDSMKR9eel+uz8M/ChCC//e/Uwp0/Y=
-X-Received: by 2002:a17:907:b420:b0:c56:b3da:c0d1 with SMTP id a640c23a62f3a-c56bfc06112mr272044366b.19.1797619541928;
-        Fri, 18 Dec 2026 10:45:41 -0800 (PST)
+        bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
+        b=WgV9K252ieIAlMTY2vA9A9TTEMuKcTeT9D+enYjs3fD0su4lowHUcyqs0x8tlPLNGL
+         rbCoIbBYY6alYYwh4ZDFa00WJcAliAr+Nm0A2kTZ5RZbOgGNWPUyyLpN8CDYCYbC9Ec/
+         khz8c5LObvqDSlbx3NhKmyHXgysYgtiExSe4F5uEfoRe3nHymZ9DLSpqgCUiJCm6B9rI
+         Ta6cxmJaivGFkSyoUzDXvafAqb/Ewlxw4+8S8t/cvgv4pj/7kMhuF1jiic2pxbADxx0+
+         AvJznTJ+1dU2gsYjFWM+XvK0DBKDAmFKRrlREkBzwVu4d+BwHIzevascLHPJdf9500Nu
+         bIcw==
+X-Forwarded-Encrypted: i=1; AL+hErGuPMccntsEfMOmuYVA7wEd7Fs2sXy1rH89qpWy+u/UJMnufUrcG6PoFDxZsJL4b7zXr2t4MtT7dtiCrUwnFZU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYi7dtpsnY2ep0i0wCr65cqoJyqjs0j80AYMNHzYWPOacjh4Nl
+	yuKIM6r04f6MKAyiLw9l2pPBqIL1bQPKP9Mcg58AAidCKbtWEeg1Ig+GO4zcA+RmiA==
+X-Gm-Gg: AZFdTZePf56oQWjudAo2Yx/dJUS8e/knPcmBG6ukwqg3QH5xp6vQKbFbzREzcq3pKr4
+	0l5rdl8Xaxo1d28AAgGT6xaSd80uDVwrsSj+HjBLSHz8ctjjhz36jEWpgW0nkL51XU/Y8l96mP/
+	7jyoa4WrA28gf9iDqtbOkF9R0YIlqAqrUYNCzKYfv7I4vl0dU8vF8QTLk+hx4BdgyBNpMVsiPVG
+	hRZY838ZZlhuRFXLGeieAQugeGz2D5XCq4aL1/0UN+5mH0k3dp8H9pnOpLta1c+q6Ju803R5U5h
+	J4YNHogsjvfedOolkg3Xi+j63eQqX6M/BJwZuYyr+X3oB7Qujy7FVqAA0FPKj0ilriDAfK1qHXJ
+	7MWaYPLqvtlnLLKa2UrjPW6xaqYDNHAmAGelLVUQAOHZ9IuwRZxBLTSMHxkbzHwbH1Vgfvpa7QD
+	Zi5GSMmj1SqrRHXYpZxoX6YJARPyNb3TrtmeWmZ1FjQjIIIkApzH04z6VqLwGiRku2rRTk7ofgy
+	zjpxux0E3q+fQc34G5JOtXOSxeq24HQuq5OuN9a/VVmwIZlZl8M/QCjcigogdPyvTKGqOtK1w0+
+	nc7nsp+jXM2GKD16BogaAooYChy15YKFYR6DXNJAwhwhNV4wR3xtTuuqRFWH7LXQdzdeF67sP4t
+	ul7z1BQ8XZSDe1x+3O5kAJY4kH0mW7wof47OMgH6HMtDlZZRNaiwjh2oK8MEApMgC+Zm5e7SuPI
+	BNYjY9Hh1xOyY4qnmuRvPPzklI80OIde8gP74VkLcUS3VOOK8Xnk8qMBiR8X89w8Dpp21BV1Tft
+	A6m3iIoYt15jrVFCY6xAlQ6+uCFSVTP0JQjHKIEiu8TY9vtU0H2RrD85KhVqisjhvkhEG3aCTEJ
+	FPfwHOaHCY4fT4nM6nnsrsapmnWHw3NgaYBq8bTmcVs6AygvcXoIyc2I
+X-Received: by 2002:a17:907:9482:b0:c50:4b6e:329 with SMTP id a640c23a62f3a-c56a35a1f9amr503795566b.15.1797619542924;
+        Fri, 18 Dec 2026 10:45:42 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599117b734sm15305866b.34.2026.12.18.10.45.41
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599117b734sm15305866b.34.2026.12.18.10.45.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:45:41 -0800 (PST)
+        Fri, 18 Dec 2026 10:45:42 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: bpf@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -106,9 +106,9 @@ Cc: davem@davemloft.net,
 	dsahern@gmail.com,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 2/3] bpf: lwt: keep the inner transport header of an encapsulated packet
-Date: Fri, 18 Dec 2026 19:45:30 +0100
-Message-ID: <20261218184532.1340667-3-julius@bairaktaris.de>
+Subject: [PATCH bpf-next 3/3] selftests/bpf: lwt_ip_encap: cover IPIP and a forwarded tunnel packet
+Date: Fri, 18 Dec 2026 19:45:31 +0100
+Message-ID: <20261218184532.1340667-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218184532.1340667-1-julius@bairaktaris.de>
 References: <20261218184532.1340667-1-julius@bairaktaris.de>
@@ -123,55 +123,253 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bpf_lwt_push_ip_encap() resets the inner headers to the current ones for
-every packet. A forwarded IPIP or SIT packet that is GSO already has its
-inner transport header on its innermost TCP header. The reset moves it
-to the transport header ip_rcv_core() set, the header after the outer
-IPv4 header, which is the middle IP header. qdisc_pkt_len_segs_init()
-then takes the data offset of a TCP header from the source address of
-that IPv4 header: below 80.0.0.0, in 10.0.0.0/8 for example, it is
-below 5 and every such GSO packet is dropped as
-SKB_DROP_REASON_SKB_BAD_GSO; other addresses give the packet a wrong
-length. The reset is there since commit ca78801a81e0 ("bpf: handle GSO
-in bpf_lwt_push_encap").
+Add an encap_ipip program that pushes an IPv4 header with protocol
+IPPROTO_IPIP, or IPPROTO_IPV6 for an IPv6 packet, and run the
+lwt_ip_encap egress and ingress cases with it; IPIP and SIT devices in
+NS3 end the tunnel. The egress case sends TCP GSO packets through the
+program, which bpf_lwt_push_encap() refused before "bpf: lwt: accept
+IPIP encapsulation of GSO packets".
 
-Keep the inner transport header of a packet that is encapsulated
-already. Its inner network and mac headers still move to the header the
-program pushes the encapsulation in front of: GRE and UDP tunnel GSO
-find the next level there, and IPIP GSO segments the middle header as a
-packet of its own.
+lwt_ip_encap_tunnel forwards the TCP GSO packets of an IPIP tunnel
+through an LWT xmit route in NS2 that pushes the GRE header of
+encap_gre, with GRE segmentation off on the egress veth so that the
+packets are segmented in software. Those are the packets that "bpf:
+lwt: keep the inner transport header of an encapsulated packet" no
+longer drops.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/core/lwt_bpf.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../selftests/bpf/prog_tests/lwt_ip_encap.c   | 102 +++++++++++++++---
+ .../selftests/bpf/progs/test_lwt_ip_encap.c   |  33 ++++++
+ 2 files changed, 122 insertions(+), 13 deletions(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 34eb62da18e29..7cbb701c8c90c 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -685,11 +685,18 @@ int bpf_lwt_push_ip_encap(struct sk_buff *skb, void *hdr, u32 len, bool ingress)
- 	if (unlikely(err))
- 		return err;
+diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c b/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
+index 5c5560d45c5b4..88e6fee4cd204 100644
+--- a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
++++ b/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
+@@ -36,6 +36,8 @@
+ #define IP6_ADDR_GRE "fb10::1"
  
--	/* push the encap headers and fix pointers */
--	skb_reset_inner_headers(skb);
-+	/* push the encap headers and fix pointers; a packet that is
-+	 * encapsulated already keeps the transport header of its innermost
-+	 * packet as inner transport header
+ #define IP4_ADDR_VXLAN  "172.16.17.100"
++#define IP4_ADDR_TUN_1 "10.20.0.1"
++#define IP4_ADDR_TUN_4 "10.20.0.4"
+ #define IP6_ADDR_VXLAN  "fb11::1"
+ 
+ #define IP6_ADDR_SRC IP6_ADDR_1
+@@ -318,6 +320,16 @@ static int configure_ns3(const char *ns3)
+ 	SYS(fail, "ip link set gre6_dev up");
+ 	SYS(fail, "ip a add %s dev gre6_dev", IP6_ADDR_GRE);
+ 
++	/* Configure IPIP and SIT devices for the IPv4 and IPv6 packets that
++	 * encap_ipip sends to IP4_ADDR_GRE
 +	 */
-+	if (skb->encapsulation) {
-+		skb_set_inner_network_header(skb, skb_network_offset(skb));
-+	} else {
-+		skb_reset_inner_headers(skb);
-+		skb->encapsulation = 1;
-+	}
- 	skb_reset_inner_mac_header(skb);  /* mac header is not yet set */
- 	skb_set_inner_protocol(skb, skb->protocol);
--	skb->encapsulation = 1;
- 	skb_push(skb, len);
- 	if (ingress)
- 		skb_postpush_rcsum(skb, iph, len);
++	SYS(fail, "ip tunnel add ipip_dev mode ipip remote %s local %s ttl 255",
++	    IP4_ADDR_1, IP4_ADDR_GRE);
++	SYS(fail, "ip link set ipip_dev up");
++	SYS(fail, "ip tunnel add sit_dev mode sit remote %s local %s ttl 255",
++	    IP4_ADDR_1, IP4_ADDR_GRE);
++	SYS(fail, "ip link set sit_dev up");
++
+ 	close_netns(nstoken);
+ 	return 0;
+ fail:
+@@ -399,9 +411,9 @@ static int add_unreachable_routes_to_gredev(const char *ns1, const char *ns2, co
+ #define GSO_SIZE 5000
+ #define GSO_TCP_PORT 9000
+ /* This tests the fix from commit ea0371f78799 ("net: fix GSO in bpf_lwt_push_ip_encap") */
+-static int test_gso_fix(const char *ns1, const char *ns3, int family)
++static int test_gso_fix(const char *ns1, const char *ns3, int family,
++			const char *ip_addr)
+ {
+-	const char *ip_addr = family == AF_INET ? IP4_ADDR_DST : IP6_ADDR_DST;
+ 	char gso_packet[GSO_SIZE] = {};
+ 	struct nstoken *nstoken = NULL;
+ 	int sfd, cfd, afd;
+@@ -490,12 +502,11 @@ static int check_ping_fails(const char *ns1)
+ #define INGRESS false
+ #define IPV4_ENCAP true
+ #define IPV6_ENCAP false
+-static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
++static void lwt_ip_encap(const char *sec, bool egress, const char *vrf)
+ {
+ 	char ns1[NETNS_NAME_SIZE] = NETNS_BASE "-1-";
+ 	char ns2[NETNS_NAME_SIZE] = NETNS_BASE "-2-";
+ 	char ns3[NETNS_NAME_SIZE] = NETNS_BASE "-3-";
+-	char *sec = ipv4_encap ?  "encap_gre" : "encap_gre6";
+ 
+ 	if (!vrf)
+ 		return;
+@@ -540,7 +551,8 @@ static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
+ 	 * source IP/device, which is easy to do with ping but hard with TCP.
+ 	 */
+ 	if (egress && !vrf[0]) {
+-		if (!ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET), "test GSO"))
++		if (!ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET, IP4_ADDR_DST),
++			       "test GSO"))
+ 			goto out;
+ 	}
+ 
+@@ -565,37 +577,100 @@ static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
+ void test_lwt_ip_encap_vrf_ipv6(void)
+ {
+ 	if (test__start_subtest("egress"))
+-		lwt_ip_encap(IPV6_ENCAP, EGRESS, "vrf red");
++		lwt_ip_encap("encap_gre6", EGRESS, "vrf red");
+ 
+ 	if (test__start_subtest("ingress"))
+-		lwt_ip_encap(IPV6_ENCAP, INGRESS, "vrf red");
++		lwt_ip_encap("encap_gre6", INGRESS, "vrf red");
+ }
+ 
+ void test_lwt_ip_encap_vrf_ipv4(void)
+ {
+ 	if (test__start_subtest("egress"))
+-		lwt_ip_encap(IPV4_ENCAP, EGRESS, "vrf red");
++		lwt_ip_encap("encap_gre", EGRESS, "vrf red");
+ 
+ 	if (test__start_subtest("ingress"))
+-		lwt_ip_encap(IPV4_ENCAP, INGRESS, "vrf red");
++		lwt_ip_encap("encap_gre", INGRESS, "vrf red");
+ }
+ 
+ void test_lwt_ip_encap_ipv6(void)
+ {
+ 	if (test__start_subtest("egress"))
+-		lwt_ip_encap(IPV6_ENCAP, EGRESS, "");
++		lwt_ip_encap("encap_gre6", EGRESS, "");
+ 
+ 	if (test__start_subtest("ingress"))
+-		lwt_ip_encap(IPV6_ENCAP, INGRESS, "");
++		lwt_ip_encap("encap_gre6", INGRESS, "");
+ }
+ 
+ void test_lwt_ip_encap_ipv4(void)
+ {
+ 	if (test__start_subtest("egress"))
+-		lwt_ip_encap(IPV4_ENCAP, EGRESS, "");
++		lwt_ip_encap("encap_gre", EGRESS, "");
++
++	if (test__start_subtest("ingress"))
++		lwt_ip_encap("encap_gre", INGRESS, "");
++}
++
++void test_lwt_ip_encap_ipip(void)
++{
++	if (test__start_subtest("egress"))
++		lwt_ip_encap("encap_ipip", EGRESS, "");
+ 
+ 	if (test__start_subtest("ingress"))
+-		lwt_ip_encap(IPV4_ENCAP, INGRESS, "");
++		lwt_ip_encap("encap_ipip", INGRESS, "");
++}
++
++/*
++ * An IPIP tunnel from NS1 (IP4_ADDR_1) to NS3 (IP4_ADDR_4) over the top
++ * route. NS2 forwards the TCP GSO packets of the tunnel through a LWT_XMIT
++ * program that encaps them with an IP/GRE header to IP4_ADDR_GRE.
++ *
++ *   TCP: TUN_1->[IPIP at NS1]->[GRE encap at NS2 xmit]->GRE:decap->
++ *        IPIP:decap->TUN_4
++ *   replies go TUN_4->[IPIP at NS3]->IPIP:decap at NS1->TUN_1
++ *
++ * TUN_1 is in 10.0.0.0/8: read as a TCP header, the inner IPv4 header has
++ * a data offset below 5 at the byte of its source address.
++ */
++void test_lwt_ip_encap_tunnel(void)
++{
++	char ns1[NETNS_NAME_SIZE] = NETNS_BASE "-1-";
++	char ns2[NETNS_NAME_SIZE] = NETNS_BASE "-2-";
++	char ns3[NETNS_NAME_SIZE] = NETNS_BASE "-3-";
++
++	if (!ASSERT_OK(create_ns(ns1, NETNS_NAME_SIZE), "create ns1"))
++		goto out;
++	if (!ASSERT_OK(create_ns(ns2, NETNS_NAME_SIZE), "create ns2"))
++		goto out;
++	if (!ASSERT_OK(create_ns(ns3, NETNS_NAME_SIZE), "create ns3"))
++		goto out;
++
++	if (!ASSERT_OK(setup_network(ns1, ns2, ns3, ""), "setup network"))
++		goto out;
++
++	SYS(out, "ip -n %s tunnel add ipip_out mode ipip local %s remote %s",
++	    ns1, IP4_ADDR_1, IP4_ADDR_4);
++	SYS(out, "ip -n %s link set ipip_out up", ns1);
++	SYS(out, "ip -n %s a add %s/32 dev ipip_out", ns1, IP4_ADDR_TUN_1);
++	SYS(out, "ip -n %s route add %s/32 dev ipip_out", ns1, IP4_ADDR_TUN_4);
++	SYS(out, "ip -n %s tunnel add ipip_in mode ipip local %s remote %s",
++	    ns3, IP4_ADDR_4, IP4_ADDR_1);
++	SYS(out, "ip -n %s link set ipip_in up", ns3);
++	SYS(out, "ip -n %s a add %s/32 dev ipip_in", ns3, IP4_ADDR_TUN_4);
++	SYS(out, "ip -n %s route add %s/32 dev ipip_in", ns3, IP4_ADDR_TUN_1);
++
++	/* NS2 reaches the tunnel end in NS3 only through the GRE encap */
++	SYS(out, "ip netns exec %s ethtool -K %s tx-gre-segmentation off",
++	    ns2, "veth3");
++	SYS(out, "ip -n %s route del %s/32 dev veth3", ns2, IP4_ADDR_DST);
++	SYS(out, "ip -n %s route add %s encap bpf xmit obj %s sec %s dev veth3",
++	    ns2, IP4_ADDR_DST, BPF_FILE, "encap_gre");
++
++	ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET, IP4_ADDR_TUN_4), "test GSO");
++
++out:
++	SYS_NOFAIL("ip netns del %s", ns1);
++	SYS_NOFAIL("ip netns del %s", ns2);
++	SYS_NOFAIL("ip netns del %s", ns3);
+ }
+ 
+ /*
+@@ -687,6 +762,7 @@ static void lwt_ip_encap_vxlan(bool ipv4_encap)
+ 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_gre6, false);
+ 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_vxlan, false);
+ 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_vxlan6, false);
++	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_ipip, false);
+ 	bpf_program__set_autoload(skel->progs.fexit_lwt_push_ip_encap, true);
+ 	skel->rodata->tgt_ip_version = ipv4_encap ? 4 : 6;
+ 
+diff --git a/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c b/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
+index 4a934fccf8f5b..3cf0995cdab05 100644
+--- a/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
++++ b/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
+@@ -189,6 +189,39 @@ int bpf_lwt_encap_vxlan6(struct __sk_buff *skb)
+ 	return BPF_LWT_REROUTE;
+ }
+ 
++SEC("encap_ipip")
++int bpf_lwt_encap_ipip(struct __sk_buff *skb)
++{
++	struct iphdr iph;
++	int err;
++
++	memset(&iph, 0, sizeof(iph));
++
++	iph.ihl = 5;
++	iph.version = 4;
++	iph.ttl = 0x40;
++	if (skb->protocol == bpf_htons(ETH_P_IP))
++		iph.protocol = 4;  /* IPPROTO_IPIP */
++	else
++		iph.protocol = 41;  /* IPPROTO_IPV6 */
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++	iph.saddr = 0x640110ac;  /* 172.16.1.100 */
++	iph.daddr = 0x641010ac;  /* 172.16.16.100 */
++#elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
++	iph.saddr = 0xac100164;  /* 172.16.1.100 */
++	iph.daddr = 0xac101064;  /* 172.16.16.100 */
++#else
++#error "Fix your compiler's __BYTE_ORDER__?!"
++#endif
++	iph.tot_len = bpf_htons(skb->len + sizeof(iph));
++
++	err = bpf_lwt_push_encap(skb, BPF_LWT_ENCAP_IP, &iph, sizeof(iph));
++	if (err)
++		return BPF_DROP;
++
++	return BPF_LWT_REROUTE;
++}
++
+ volatile const int tgt_ip_version;
+ 
+ __u16 transport_hdr = 0;
 -- 
 2.53.0
 
