@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608907;
-	b=EyFZ0F3WDCSh1h8V5AGlRImm+OKWXb1GSXMlVviK5kGTR+fcCTKgyzL+p3cKCAWtBdxb
-	 hbRsmpakRpug9haVgEllfxinyHxT1jolj/Pwm12n2/V8ZBG+O3y8SozOMELHcdO6G8BPR
-	 RVcINx1mxGRVZa3NlgXyn7EjqForsrn2oHhyXOcy5OBgQJZgZDqxcbTzYTXL9PF2bIhsD
-	 HcisYWFaHpwWaKSDxTnNE6Kebojw10j7mvbDS47/tBGDDKlSvwXcK8r3OW2zdxd3hB6IS
-	 7PCfw4keGHQQ1L0HSH1Zn+B1edm61BTNjtQ11GQdGcUTpF0dpBph0y9ZCcdGiIqLqPQ==
+	t=1797608908;
+	b=SndZNaTyr3JIf4+eJ+mmRnNRbzlLV7/1aI/HaxQoblyRi+0OtWpAF8suDcRG0zmzdd9Z
+	 xdMvRv8ZsDNkACGP5ms3r+nCBLHdrx9eGsMHDN248wZmbXs3tq4YV0LGLpPXzkE5NZMf4
+	 r84upRHtYiGve8qqgL4YMtWUQ/jqZwZQxdzQX/YFZlCMPRFruu57EcxFqTR0h4HuV1uRX
+	 bkXy96vSXRILrSLnzURxHvWiv9OMBPy+YoKYTO6p6c0OmSd3voJ31ZSwful6R+LGnWeBC
+	 zY6xwh7c6UZICBfpZckUJX3pQt6yjqc1XAHK5l2DbVWrOOfxqbsIoDN5jsyldxr1tmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TmOr73fpzhQelMfeAEVTVaQjh263xZI6PCKJUfvfXu8=;
-	b=aw1XVdmgUcA/6vATTG5Hi84kywPGTfgwJArSefvovtERyi5rSxUxEqR3etYYSJSEtAWI
-	 OPEHFpWBjZ8xYZUIS+4n85CZXb520T+/vRpyUyFaWl0EMa/OOnxdOOIb/MP0FccyRw5bz
-	 BFlv9umRlOGsdW4q/5ggxGl8pM2GoEYZNBSjacDRpq3V1rDd9gTEZK+mIiSHEX71i5kQO
-	 sQOMXzXcuacW8ZSOicj/uQ0HNBjqONcE4u2MMdjdrCk0d4fuUtYKfa9+bqv9hjvdYeA0M
-	 50/+Yl6XQrccEVLAh8Doav4Oz2Jvg1GC24jSrQZcrIbuBDBlrQMUIyAEjf5v8Rkd/9w==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
+	b=guwCdgUzJFM6bJuLb9trbB0W4ak3VNHr/wHzh3d9Xkyf+YxHc09MXP67NeufPO+CDrhu
+	 lHrwLajDWsTFlQH9n2Mv+VxBMvUwFFA03ZnBrkG+7uztP8Rfb9k3cyhfo65el4QHBa9cF
+	 Uzoy+A459vXCAcGIpV9u5ycgd1/bbtsysxOQmRQE3QBTa6S3jA1XKoygq3SmIg1NtcB3t
+	 Rk44mmIMKT/yI3ocn5AaI8JNYQw1t+eqZs6UbP3pLU13X63ed8nTaRQuepQW4y46dDWJE
+	 JpEgJZOodYekwAfLAMfxOBriV9M+DR9cMjJdO4vqb7S7TWaHTU7pSY1pWzBx9Y2CYzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aJTF3yE3;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907BA606A693;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904F9606A33B;
 	Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 907BA606A693
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904F9606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aJTF3yE3
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797608899;
-	bh=TmOr73fpzhQelMfeAEVTVaQjh263xZI6PCKJUfvfXu8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aJTF3yE3G7KVCOKkCl3u/1DqnC9aDjTT993SW9evvwgL3pb2DQZPaZGH6qT87kErk
-	 8C1+36KSl6dtafz8llcygyf9HNUrjJuMvHkOZM29fwwrWqw19Rh9P/Hvt1lmNGDHAf
-	 1R4kVmh6mTASSJdN1YMeTDQoV5FyC9ESrzUienD1YAg0BBBDBuI2ppmGUtqKj2JAVs
-	 gg+9ugF83I8LYb62w4FAR0NOi8PJSPFOdFR4+550b5RKzyGH5ySG32svTta7FKr8mh
-	 41Ch45xRku/f8E8MJKULpy4Q3dvqEkouSjudbbsyuqPyKHsMqB0zas3XsVUp0urD3G
-	 R8IUO2jDRlr5w==
+	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rMfBfiKC/xot6pE/tDRvy2R0B/LwYf78F1Jacqu8GsKIah4rsLqaSHFy14EIKnDlb
+	 O+bkfTpApVCUuqdeSFQ4UTxhR4tb0E2d/YQxykX+4DdS4faKHjjmfGAFBWqn5oj7wF
+	 DglKo8OeRm7KC0obvhi8WxThTHNzkqhyb1glTnb0B5Dj3G4WR+LE+3pP26smG7ixJO
+	 LCEDfxsY7pbLgaDt/dfdEKaJ4aaCg7TFOycpKKyJfvDV+FMQiEaAQx6yFnPKDaNi5e
+	 kwQ646mhPWSgLh/PElakUdm6vwv2Ka8ioDPTb3UM36C+NyaxcDnQpoboJfUAbYo0iq
+	 fyVy8zy3ooBDQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v5j2tzj58;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v4Mp2zglC;
 	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: tglx@kernel.org,
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -83,13 +83,11 @@ Cc: tglx@kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Subject: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
-Date: Fri, 18 Dec 2026 10:48:02 -0500
-Message-ID: <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com>
+	keisuke.nishimura@inria.fr
+Subject: [PATCH v1 00/17] sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
+Date: Fri, 18 Dec 2026 10:48:01 -0500
+Message-ID: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,156 +99,204 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Juri Lelli <juri.lelli@redhat.com>
+Hi Ingo, Juri, Peter,
 
-A task boosted by a SCHED_DEADLINE task runs on the parameters of its
-donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
-priority inheritance with multiple scheduling classes"),
-rt_mutex_setprio() copies the donor of the top waiter to the owner,
-not the waiter itself: a waiter in the middle of a chain can be a
-SCHED_OTHER task, with no deadline parameters of its own. So the
-owners along a deadline-boosted chain all point at the deadline task
-at the head of the chain, unless they have an earlier deadline of
-their own.
+This series takes 13 fixes of SCHED_DEADLINE out of "sched/deadline:
+bandwidth accounting fixes and selftests" (v16 [1]). It adds a fix from
+Juri, a fix from Keisuke Nishimura [5], and two test patches. Juri
+proposed this split in his reply to v16. The first series was split
+out of the same work, and is in tip sched/core [2]. The 15 fixes apply
+on tip sched/core as they are, and add about 350 lines. The rest of
+v16 holds the design questions still under review. It is not in this
+series. It will continue as an RFC series to Juri and Peter, with lkml
+in Cc. Tell me if you want to stay in Cc of it.
 
-For example, O and M are SCHED_OTHER tasks, and A and B are
-SCHED_DEADLINE tasks. A task points to the lock it waits on, and a
-lock points to its owner:
+The bugs:
+- An rt_mutex owner can keep an exited task as its deadline donor.
+  KASAN then reports a use after free (patches 1 and 3). Reproduced in
+  a VM. Patch 2 is needed with patch 1: without it, each walk of the
+  chain refills the boosted owners.
+- A task boosted while it sleeps never runs again (patch 4).
+  Found by reading, then reproduced in a VM. Patch 5 fixes a second
+  bug in the same timer.
+- A bandwidth sum can be truncated to 32 bits (patch 6).
+- A task that leaves the class and comes back can get more than its
+  bandwidth, or hold bandwidth it does not use (patches 7 and 9
+  to 11).
+  Patches 7 and 11 also fix a regression of the first series, from its
+  commits dbb46475fc1e and 5582a6d907c9. They should reach the same
+  release as these commits.
+- A rebuild of the accounting leaves the bandwidth of the dl servers
+  in the default root domain (patch 12). The writes to a fair server
+  in debugfs can then fail with EBUSY.
+- A task can keep more runtime than its parameters allow after a
+  change of parameters (patches 13 and 14).
+- A clear of dl_overrun without the rq lock can undo a change to
+  another flag of the task, such as dl_throttled (patch 8).
+- A CPU that goes offline and comes back online can stay in cpupri and
+  cpudl of the root domain it left (patch 16). RT and deadline tasks of
+  that root domain can then be placed on it.
 
-    A --> L1 --> M --> L2 --> O
-                 ^
-                 |
-    B --> L1b ---+
+Patch 15 adds nine cases to deadline_bw_test, for six of the fixes,
+as Juri asked on v16. Each fails on tip sched/core and passes with
+this series. Patch 17 is Juri's test for patch 16.
 
-A has the earlier deadline, so M and O run on the parameters of A.
+Patches 1, 2 and 17 are Juri's. Patch 16 is Keisuke's v2, with Juri's
+Reviewed-by. Juri asked for patches 16 and 17 in this series.
 
-When a waiter changes, the chain walk passes the change down the
-chain, one owner at a time. At an owner in the middle of the chain,
-the walk stops early in two cases, because nothing below can change
-then:
-- the owner already waits on its lock with its current priority and
-  absolute deadline;
-- the waiter which the walk followed to the owner is not its top
-  waiter.
+Peter, patch 1 changes the rtmutex chain walk, and patch 2 changes
+rt_mutex_setprio().
 
-These checks compare only priorities and absolute deadlines. Since
-that commit, the walk also passes down the donor, and the checks
-don't look at it. In the example, the donor of M can change while M
-keeps its priority and its absolute deadline: M sleeps on L2, so it
-is not replenished meanwhile. The walk then stops at M, and O keeps
-the old donor. Each of two events gives M the donor B, and leaves O
-with the donor A:
-- The wait of A on L1 times out. The walk from M stops at the first
-  check.
-- Another task switches A to SCHED_OTHER. The walk from A stops at M
-  at the second check: A is no longer the top waiter of M.
+Changes since v16
+=================
 
-O keeps the donor A until it releases L2. This goes wrong when A
-leaves the class or exits:
-- If A switches to SCHED_OTHER, its parameters are cleared at its
-  0-lag time. replenish_dl_entity() then gives O a deadline of now,
-  and the deadline tasks on its CPU miss their deadlines.
-- If A exits, O reads its parameters from freed memory.
-  "sched/deadline: Hold a reference on the deadline donor of a
-  boosted task" keeps them readable, and the first case applies.
+v16 patch 1 keeps its number. v16 patches 2 and 3 are now 3 and 4.
+v16 patches 4 to 10 are now 6 to 12. v16 42 and 43 are now 13 and 14.
+Patches 2, 5 and 15 to 17 are new. v16 patch 11, "sched: Keep the
+exec_start of a running task in normalize_rt_tasks()", goes to [3], as
+Juri asked. These changed:
+- 1: Juri's patch replaces mine, "rtmutex: Pass a deadline donor
+  change down the chain". It only keeps the walk going at a task with
+  a deadline priority.
+- 2: Juri's check in rt_mutex_setprio(). It skips the re-enqueue when
+  the priority and the donor did not change.
+- 3: the comment of dl_set_donor() is Juri's, as he wrote it. The
+  message states one more limit, found by reading.
+- 4: as Juri suggested, dl_task_timer() lifts the throttle of a boosted
+  task that sleeps. It no longer refills the task from the parameters
+  of its donor.
+- 5: the check for a timer armed again was part of v16 patch 3. It is
+  now a patch of its own, with Fixes: feff2e65efd8.
+- 11: a departed task with an implicit deadline also keeps its
+  deadline. Before, a constrained task could lose its deadline. It
+  came back while asleep as an implicit task, then left again. The
+  Sashiko AI review of v16 found this. The limits about the kept
+  deadline are now in the comment above dl_release_params(), in
+  Juri's words.
+- 14: the message tells older stable trees, without ENQUEUE_CLASS,
+  where the check goes.
+- 15: the nine cases come from v16 patches 29 and 49, with the
+  helpers they need.
+- Messages and comments give the claim first, and the locking and the
+  return value last, as Juri asked on v16 02. References to the rest
+  of v16 are gone.
 
-The locks can be PI futexes. Only setting up the deadline tasks
-needs CAP_SYS_NICE: timed FUTEX_LOCK_PI calls and a switch of one's
-own task to SCHED_OTHER need no privilege.
+Order and backports
+===================
 
-Fix this by not stopping the walk early at an owner with a deadline
-priority.
+Every fix carries Cc: stable. I added it to patch 16, with a note.
+Checked with git apply on tip sched/core:
+- Patches 1 to 4, 6, 7, 9, 10 and 12 to 17 apply alone.
+- Patch 5 needs patch 4. Patch 8 needs patch 3. Patch 11 needs
+  patches 3 and 7.
+- Patch 3 also needs patch 1 to fix the bug, so a backport of 3, 8 or
+  11 takes patch 1 too. A backport of patch 1 takes patch 2.
+- A backport of dbb46475fc1e or 5582a6d907c9, from the first series,
+  needs patches 7 and 11.
+- Patches 3, 7 and 11 are over the 100 lines of the stable rules,
+  with context. The messages of 3, 7 and 14 name what older trees
+  need.
 
-sched_setscheduler() can also change the donor of a blocked task, and
-then calls rt_mutex_adjust_pi(). That function makes the first check
-before it starts a walk, so skip the check there as well.
+Alone, patch 9 can still admit beyond capacity, as tip sched/core
+can. A task that moved while out of the class holds its old bandwidth
+in another root domain. The rest of v16 closes that case.
 
-The cost: a walk through a deadline-boosted chain always goes to its
-end, and calls rt_mutex_setprio() at every owner. Such chains should
-be rare and short, and max_lock_depth still bounds the walk. A
-following patch keeps those calls from replenishing an owner whose
-donor did not change.
+Other series
+============
 
-Both outcomes were reproduced in a VM with one CPU, with a third
-deadline task running 3ms jobs every 50ms while O held L2. Without
-this patch, it missed 1 or 2 of every 3 deadlines. Without the
-reference patch too, KASAN reported a use after free in
-replenish_dl_entity(). With this patch, the third task met its
-deadlines and KASAN reported nothing, with and without the reference
-patch.
+The rtmutex series [4] conflicts with patch 1. Its patch 4,
+"locking/rtmutex: Do not stop the chain walk at an owner whose top
+waiter changed", removes the top waiter check. It keeps one check:
+whether the owner still has a waiter. Patch 1 makes the walk go past
+that check too, at a task with a deadline priority. Fixup: keep the
+line of [4], and add the test of patch 1 to it:
 
-Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- kernel/locking/rtmutex.c     | 16 ++++++++++++++--
- kernel/locking/rtmutex_api.c |  5 ++++-
- 2 files changed, 18 insertions(+), 3 deletions(-)
+	if (top_waiter && !dl_walk && !task_has_pi_waiters(task))
+		goto out_unlock_pi;
 
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 5a9534c715b8..8f43b9d0b0da 100644
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -692,6 +692,7 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- {
- 	struct rt_mutex_waiter *waiter, *top_waiter = orig_waiter;
- 	struct rt_mutex_waiter *prerequeue_top_waiter;
-+	bool dl_walk;
- 	int ret = 0, depth = 0;
- 	struct rt_mutex_base *lock;
- 	bool detect_deadlock;
-@@ -800,12 +801,22 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	if (IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx && detect_deadlock)
- 		detect_deadlock = false;
- 
-+	/*
-+	 * A task boosted by a deadline task runs on the parameters of its
-+	 * donor, dl.pi_se, and passes that donor down the chain. The donor
-+	 * can change while the priority and the deadline of the task stay
-+	 * the same, and the checks below cannot see it. Until deadline
-+	 * inheritance is reworked, do not stop the walk early at a task
-+	 * with a deadline priority: walk to the end of the chain.
-+	 */
-+	dl_walk = dl_prio(task->prio);
-+
- 	/*
- 	 * Drop out, when the task has no waiters. Note,
- 	 * top_waiter can be NULL, when we are in the deboosting
- 	 * mode!
- 	 */
--	if (top_waiter) {
-+	if (top_waiter && !dl_walk) {
- 		if (!task_has_pi_waiters(task))
- 			goto out_unlock_pi;
- 		/*
-@@ -829,7 +840,8 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	 * enabled we continue, but stop the requeueing in the chain
- 	 * walk.
- 	 */
--	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	    !dl_walk) {
- 		if (!detect_deadlock)
- 			goto out_unlock_pi;
- 		else
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index eb18b094473c..413beac86e2a 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -509,8 +509,11 @@ void __sched rt_mutex_adjust_pi(struct task_struct *task)
- 
- 	raw_spin_lock_irqsave(&task->pi_lock, flags);
- 
-+	/* See dl_walk in rt_mutex_adjust_prio_chain(). */
- 	waiter = task->pi_blocked_on;
--	if (!waiter || rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (!waiter ||
-+	    (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	     !dl_prio(task->prio))) {
- 		raw_spin_unlock_irqrestore(&task->pi_lock, flags);
- 		return;
- 	}
+Testing
+=======
+
+On tip sched/core af472be82873, in QEMU guests:
+- Each commit builds kernel/sched, kernel/cgroup, kernel/locking and
+  kernel/time with no warning. This holds with and without
+  CONFIG_CPUSETS. The head also builds with PREEMPT_RT, with kmemleak
+  and with KASAN. The selftests build with no warning.
+- The nine cases of patch 15 fail on tip sched/core in 4 of 4 runs.
+  They pass in every run with this series. The runs used guests with
+  and without PREEMPT_RT.
+- The test of patch 17 needs isolcpus=domain. Without patch 16, it
+  failed in 2 of 2 runs. With patch 16, it passed in 5 of 5 runs, 3 of
+  them with PREEMPT_RT.
+- The full deadline selftests pass on this series. Lockdep was on, and
+  no guest printed a WARNING or a BUG. They ran in 10 guests of 5 to 8
+  vCPUs:
+  - with proxy execution on (two guests) and off;
+  - with PREEMPT_RT;
+  - without CONFIG_CPUSETS;
+  - booted with isolcpus=domain;
+  - with kmemleak, which found no leak;
+  - with KASAN, which reported nothing.
+  move_cancelled, already in tip, skips: it needs
+  CONFIG_RT_GROUP_SCHED.
+
+How this was developed
+======================
+
+Patches 1 and 17 are Juri's, with their messages. The code of patch 2
+is also Juri's. Patch 16 is Keisuke's, with its message. An LLM coding
+assistant wrote the rest, under my direction and review.
+
+[1] https://lore.kernel.org/all/cover.1797258819.git.mathieu.desnoyers@efficios.com/
+[2] https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/
+[3] https://lore.kernel.org/all/20261210144311.615876-1-mathieu.desnoyers@efficios.com/
+[4] https://lore.kernel.org/all/20261217184253.949709-1-mathieu.desnoyers@efficios.com/
+[5] https://lore.kernel.org/all/20261218002507.799120-1-keisuke.nishimura@inria.fr/
+
+Juri Lelli (3):
+  rtmutex: Do not stop the chain walk early at a deadline task
+  sched/deadline: Do not refill a boosted owner whose donor did not
+    change
+  selftests/sched: Test that an offline CPU stays out of cpudl
+
+Keisuke Nishimura (1):
+  sched/deadline: Do not register offline runqueues in cpupri/cpudl
+
+Mathieu Desnoyers (13):
+  sched/deadline: Hold a reference on the deadline donor of a boosted
+    task
+  sched/deadline: Lift the throttle of a task boosted while asleep
+  sched/deadline: Do not refill a task whose timer was armed again
+  sched/deadline: Do not truncate a bandwidth to 32 bits in
+    __dl_add/sub()
+  sched/deadline: Count the 0-lag time from the next period
+  sched/deadline: Clear dl_overrun under the rq lock
+  sched/deadline: Admit a returning task without the bandwidth it holds
+  sched/deadline: Leave an active task alone in the inactive timer
+  sched/deadline: Keep the deadline of a departed task
+  sched/deadline: Clear the default root domain in a rebuild of the
+    accounting
+  sched/deadline: Cap the runtime left of a constrained task at
+    dl_runtime
+  sched/deadline: Check the runtime of a task that comes back runnable
+  selftests/sched: Test returns and parameter changes in
+    deadline_bw_test
+
+ Documentation/scheduler/sched-deadline.rst    |   12 +-
+ include/linux/sched/deadline.h                |    3 +
+ kernel/cgroup/cpuset.c                        |    1 +
+ kernel/locking/rtmutex.c                      |   16 +-
+ kernel/locking/rtmutex_api.c                  |    5 +-
+ kernel/sched/core.c                           |   35 +-
+ kernel/sched/deadline.c                       |  228 +++-
+ kernel/sched/sched.h                          |   84 ++
+ kernel/sched/syscalls.c                       |   15 +-
+ kernel/time/posix-cpu-timers.c                |    4 +-
+ .../sched/deadline/deadline_bw_test.c         | 1042 ++++++++++++++++-
+ 11 files changed, 1352 insertions(+), 93 deletions(-)
+
+
+base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
 -- 
 2.47.3
 
