@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621681;
-	b=I6Vh7esB98XPnTQGghaNA3HpkvinhMpjBo7YWiKelSSk1gQ99iVfGW2DI8xPYr8i2i7i
-	 2p/7xrq7yw80Cm5UpfFvjykryizoEjl0q42n477DEP8/mT9Tm70jnVIJlKYNub83WEBDU
-	 UZOFkcXGqQo9rbu1ASzgW4R8vCtc6Ih/Tn4T8FSkcQGNzNK2c8gHDHwKcAaljzO7pYlO+
-	 0v0+D+jMEDv4ycswa009VPCTwzRhyW1EpmmRK0oE2PHGr2Yb9p+zaLlpciRLocVclLmAK
-	 hXi4YQUgIYa//+fDAlN41bei8PCkKDKNDCXCeHxLRTtweZ6Kxh/aySo+7RHzFSClpuw==
+	t=1797621672;
+	b=L72G3wvRUZicW7rR6BKuDtIJl25Ak6f/RVESKXHuhKhjYesL2oZ51pfQjbkr+3FcC54B
+	 gH2M/ygCnM3zBFM9TmYnDJzu4QU5j2Y3rDa6/6YWo4RvJrrYzD6prl8q7uSa43i9qtQgD
+	 UOSrBKBJlCdc2E+ga8u6GhCxoT/xfnCB32RUjSZ+zxHCj8+EWaaMOH7EXqMiqmDSRHYm5
+	 I6QJb1Xfa78zPp7AlsuI6c8fdh5MCCCoBkUOVV0Sm3N04mv4hrehI7f54erxYf2WfQ/CD
+	 XpUz/5/YyzW33JS3zhIj4DeswBczXBAFOtZF1TVp+Hris9XVVSNwul66KNwOHbi9WyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621672;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fivIcGilDb9Oj1d+CUgPSWYQlGn1crsrYU3cEvotnEk=;
-	b=0M33oCQ1DnrwhW9B/Ws9GAfUvSRnP6xFLZwP7SkFsDHOc+ws6r3exeAUfxJ5hvaWmQiC
-	 qMLjzlVfsYh1isLtDEXkAb4Gjxlxp/WseNPdGcO5YGaoqOIq+7/FFu++tRxTz5cXV1+BS
-	 B9+U5wkpwb1y0O6KpE2r0VutTvS2NOx3DEOweOXz2Wr2mcJtSF2fJoFpQ8tGM146x6fQF
-	 VHR/WbEsU/x/SbUQkYJ1DBqS8hF9xSxTWXaKWJV6+ARBtM2HhXryBYS0z7q8OeMG9bXfz
-	 epd59TgkY9OMEQqMeGsYp1fuDIutcM/Osjvz0193xOTCDl1WGaFm1eRpkYcJbJaMSgA==
+	bh=bRfmFYl5nW1dU1f3r539/SVfvuH7XYXdoFkQ4kDHw3w=;
+	b=Ght8YMpibwv45XVJLmrxHJXpFn4T/ZHbgaXFBq1JbyYAEUf5VQLnVX9ju4FRntOMD5B+
+	 9rkKiY+VPmZJz+6vMIff6kuE9glUf5Dq3j9OjwgIUqXCkgpVppWEILm0rCFL4AS54mYuj
+	 /waczHh9fMCac2HC3IhXLjSa7hjiiP0jXqYUwD02x8fnxyoqLFT2yPf58LPuyA0VScBqa
+	 k8uQ9moowZi/xr9lENOwN7SHszrYHDrsR1ykN3uwWXKoGrlkgip0+BPUN4afxkOcI6FSq
+	 Xg0U6XvTgFFZoGUBMVJ+LB774nfm8nm8Ox9KF7GgnXcRkVu6q6aXcOGpysG6BTalDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lj94qjI/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAV1J7D7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E5606B27A;
-	Fri, 18 Dec 2026 19:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315B460A3808;
+	Fri, 18 Dec 2026 19:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj94qjI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E09C1F000DB;
-	Fri, 18 Dec 2026 19:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAV1J7D7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14021F000DC;
+	Fri, 18 Dec 2026 19:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621681;
-	bh=fivIcGilDb9Oj1d+CUgPSWYQlGn1crsrYU3cEvotnEk=;
+	s=k20260515; t=1797621672;
+	bh=bRfmFYl5nW1dU1f3r539/SVfvuH7XYXdoFkQ4kDHw3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Lj94qjI/exEp2h1XqiHbk+jB6uZjitoeCALLY0Qgz1EnaIamBzAFLzcIgOC/RwN/B
-	 xCXY4BqsV+v6PhjCtIRZ/mTMk/wuICkmiYRKh2qpUBHeLtCWq+CHEB2EEhDg5aak+r
-	 QosfF5+lg6yl1jTeGfwgePoMqxRkGafsamqLJ3RxMeAPj7vEq+yGlBelfshXF7bn7x
-	 jzP+hlXSHCN0mQ825i+rKFDjX2/q8RGHpEM7xoC9NxtG7toeEX2HA+YBTFyDX1HpzE
-	 S33I3YwhQaqXgiZSUVJOSzNUd5nuFKTBO2b0zB6fp2xNB/tRE4pONQxe21vwZnrne2
-	 qbwchpS9lN7YA==
+	b=oAV1J7D7TaXOf+cGKoWVKbMsLLIVTeSnVf8eO7+L0KW7BfVkWWidr8bjONXNVBo12
+	 M2soJqEFAivtR/xuTHdCrscIAUZiZvURkERz+JefwnPWgRwi3JNOPm+oNiidAnlh+s
+	 oDwcaBLdpiEjeOqNqQwi8UR3mgI8AuGGGIZYLFG2ow0djlclxe5ndBDFF+lvtEx+T7
+	 NlDzqAvEi+L+VjC99BCC0GOPEY+T72Qm778Uus38bxmODRFdVBVprTizkIxDPfFYnS
+	 rGTQ0cq1k3Luw6BdjOiSLxt8iNoMFdWRMUhugLfBKOt9MjZcvIYSqDmWuu154g6C78
+	 9Eig6dgGS0i8Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:25 +0100
-Subject: [PATCH RFC 27/83] pipe: keep head and tail when the ring is
- resized
+Date: Fri, 18 Dec 2026 20:16:23 +0100
+Subject: [PATCH RFC 25/83] splice: don't call cond_resched() with the pipe
+ locked
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-27-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-25-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,85 +71,68 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2025; i=brauner@kernel.org;
- h=from:subject:message-id; bh=xBAb77Mhi2/8tVjKE5FsrW/cVqBuBxf2FjuCI379uoE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbJcGt/6gbhErlDLcQ8Wnb/8kPYjBwkinMbV
- oRMXou4EU+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGyQAKCRCOsFbVPuyx
- Lc4eEADZwrliJkZ4WYEDPkhHVwtKE3WAa2xjd6GPXrhH2COs59fniVEfF/XqaSPaJVPlNNil3g1
- hcYcBZmn5jvtUUROyRupJqrGUYKZDo2pYwC2ca5dCKmYOOPtRl0FukgGP4F4Es3l2Cod3FtBrLa
- SMAHhsVazv6aMg+2p/hqiEtk6t/BsZDlLR/GURmaGqh5EGTdg+f01YJf7hByyLtM0p3lWoArGhw
- b0giKRYRlXMKV5jc4lS7E1ULchUBeZx8V5FxqSz6ZX/1POlID9fLKBRGWG+LHPG48kRXlFcCUyQ
- +Zv6NmGjZA8btMyufDxaf43KbenmrDkOPSr26oGwaTgEEvpn6eAnGGtcmIpIa90b1sJ+DOAh0sN
- OdOXDtErGtvobnHJmRUr1pka96JmtfflpBd22jg5QskwkReXhJ9JOqG658lwErwqtXDIKRs32x1
- ObGUnqtHKOuD0tTvBl0KdP4m98WrM23dOQ1OyLnLgvLZsqxvUQNfoZIVXgqt+p674QaxeblJjRb
- J4DXMd9nzwIw6hw5RZqaIH6hzJ4YmayPE3mhn0lLXPTUVndLhBv70EO3WqTZ7z2eldh/xQjOdkk
- VyqUsUdieHNeNNbP+yXsOG/kAOl8c1I6WTI0QCIcpvjBVQoPtlZPFgz260xpf/pDRoAZ8QxDyBN
- ZxwQYW/0h3pUWFA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1865; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=f0klVj3OeArdAM6OP98yoS0bpRpBdTFTStdYJBZl1o8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbGI5ZQAiGC1lx2d06hrHN3zR23Nl2vTTXeh
+ CGF0/h1QW+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGxgAKCRCOsFbVPuyx
+ LQ/6D/46DY9qI+9bYaU7u9wx18yPDBgkqxiK+MmujdKlvMYFTRzvqpN36tVjcUcwUgkqZ3LnRNt
+ nw8FE4F9E3gZaweRF0xnAQN0SasXX9exZJGXMaPCjQIjGngZC+GAFnXMHZxVgaebq+1VZTilz3/
+ 84GO4k0glmb5BSyzfABVes7tS5CV5bISDIgwM+KrOKEoYKZ07bmaTjGolNj6pYINBkZNuiqHufi
+ VAbi05dqfOi4vmZAvwrADChSbP6yZOKkeXTPRvVZpkUA3IjZZAuHwgS6ldFrJpD/9heyLlO58Vp
+ 8+KMfge7TZVMqB1LCwd6h85rTS0wWrq0obtmJQ9szh99/so1hQ5JdMC5Y33vWTffRuvqzzu2fvk
+ RM14Vo43G619A2xWyAHHbIgcBDacwqjcOouXdzcxJLgTKKcQ5OKtle1lIAne9uUUBlU2QC3VKID
+ s1HzeBG2z2fBtLb2UoUSBmzqHQ7mupusxk3JmV3K7pD2YEljUKGl7v+NBeKGvkqW/pImgKpKr59
+ Fue5DEW9rSJA7f5A/JlBxPAJJ6rPhWatx3ZNZ7QWXrfsfQSrOX22vzam2ovoP903sccUeiQFo2Z
+ 4c55jmYArCJ31xmuEm/b7EZhOHClBVf5d5CMndQqqVbOEkqDmjjokQIvDDDJ7QOll/Nv596aDYR
+ KsjTAynXnB6mJqQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-pipe_resize_ring() copies the buffers to the start of the new ring and
-sets the tail to zero and the head to the number of buffers. So the
-index of a buffer changes when the ring is resized.
+__splice_from_pipe() calls cond_resched() with the pipe locked and all
+other tasks that want the pipe wait for as long as that takes.
+Commit c2489e07c0a7 ("vfs: Avoid softlockups with sendfile(2)") added
+it for sendfile() which loops in splice_direct_to_actor() over the
+private pipe and had no other place to schedule.
 
-Instead, give each buffer the slot that its index has in the new ring
-and leave head and tail alone. They only count up now. So an index that
-a task remembers while the pipe isn't locked still means the same place
-in the pipe after a resize. This will allow a consumer that drops the
-pipe lock to remember where the pipe ended when it started to take
-buffers out of it.
+We don't need it for a pipe that others can see. No other task can add
+to the pipe while it is locked and once it is empty the loop ends unless
+nothing was spliced yet. So a call takes up to what the ring holds and
+then returns to userspace.
 
-Nothing changes for userspace.
+The loop in splice_direct_to_actor() still needs it. Neither
+->splice_read() nor the actor has to schedule there. For example,
+copy_splice_read() and splice_write_null() don't. So move the
+cond_resched() into that loop where no pipe lock is held.
+
+Note that cond_resched() only schedules without CONFIG_PREEMPTION so
+architectures with lazy preemption don't see a difference.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 27 +++------------------------
- 1 file changed, 3 insertions(+), 24 deletions(-)
+ fs/splice.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index f6b5a4f820e3..9ca7fc233484 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -1412,36 +1412,15 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 		return -EBUSY;
- 	}
+diff --git a/fs/splice.c b/fs/splice.c
+index 475d98ba8805..52ca3595aaf9 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -525,7 +525,6 @@ ssize_t __splice_from_pipe(struct pipe_inode_info *pipe, struct splice_desc *sd,
  
--	/*
--	 * The pipe array wraps around, so just start the new one at zero
--	 * and adjust the indices.
--	 */
--	if (n > 0) {
--		unsigned int h = head & mask;
--		unsigned int t = tail & mask;
--		if (h > t) {
--			memcpy(bufs, pipe->bufs + t,
--			       n * sizeof(struct pipe_buffer));
--		} else {
--			unsigned int tsize = pipe->ring_size - t;
--			if (h > 0)
--				memcpy(bufs + tsize, pipe->bufs,
--				       h * sizeof(struct pipe_buffer));
--			memcpy(bufs, pipe->bufs + t,
--			       tsize * sizeof(struct pipe_buffer));
--		}
--	}
--
--	head = n;
--	tail = 0;
-+	/* Every buffer keeps its index so head and tail stay as they are. */
-+	for (; n; n--, tail++)
-+		bufs[tail & (nr_slots - 1)] = pipe->bufs[tail & mask];
+ 	splice_from_pipe_begin(sd);
+ 	do {
+-		cond_resched();
+ 		ret = splice_from_pipe_next(pipe, sd);
+ 		if (ret > 0)
+ 			ret = splice_from_pipe_feed(pipe, sd, actor);
+@@ -1002,6 +1001,8 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
+ 		size_t read_len;
+ 		loff_t pos = sd->pos, prev_pos = pos;
  
- 	kfree(pipe->bufs);
- 	pipe->bufs = bufs;
- 	pipe->ring_size = nr_slots;
- 	if (pipe->max_usage > nr_slots)
- 		pipe->max_usage = nr_slots;
--	pipe->tail = tail;
--	pipe->head = head;
- 
- 	if (!pipe_has_watch_queue(pipe)) {
- 		pipe->max_usage = nr_slots;
++		/* Neither the read nor the actor has to schedule. */
++		cond_resched();
+ 		ret = do_splice_read(in, &pos, pipe, len, flags);
+ 		if (unlikely(ret <= 0))
+ 			goto read_failure;
 
 -- 
 2.53.0
