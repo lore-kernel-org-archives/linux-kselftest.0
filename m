@@ -1,39 +1,39 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596909;
-	b=Jh7TKj+NOQRteac3ABcPH8YPH2YUm3i3pJPaS74UUEUUlREupsXhQwW60YcGa2+9adNW
-	 5GRwRsXwk2HLU4j00In0QslYKRf8SvfuBwZkukwglMp6hRcAgRQObalAONlkMmZy33gY4
-	 U7fEvby0/qCj+Lm82QJLOTlsyp5GoFgSM48vjqgw7lI0jpIiwNjtC6P+kyEuRIIEYZ+ST
-	 zOV0VLhol1uDmSOx64mql9YI9qQL6k33iy9HtvX3PlBU0ff4Eii8B+arFvPSooMSlZAci
-	 zeWSMxr3SQGyE0mbDC91gXP9lUOf4vt4+c2DnEnME4ynXGSBuTUAL48AZuJ8117/OMQ==
+	t=1797596910;
+	b=uarHQor2VSnpDmrcn40zft4m4OBoTVBFRHqo9Tx6hHi6ObxdkSDHszByThZ/n8zot9n2
+	 HXgLU4AAaX982pRntFkOIgXS3bxrk2j3sm2ZV5zwn4dATjgDzNDhc10ATrmvkeFGUp2dI
+	 33VBPD4yAfy0KOOAnIFfylADiWePCjk6aBToLMykv99xq/4poEVWQWaNWjeKC37LoocxP
+	 REcYVMsqN24TvnL9n1VLWm7dLakmhs29SKJD1TZ68sSwRozO5v7r5pXYioGLcLnow8aAm
+	 XW32XLpmwvIA4ZficdjNsvxxjNEmI0TkJWAoP6kyxvoNrWxmnX0/Z50hvgNRgADM5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596910;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=iag8yxzU7KHQAfqPkXkNqD7EGXkR8e7Jr9wfSlaxt34=;
-	b=HYYZmXzugF43yPX2ey0TAK1So2IW5GgLhrYq4wxjncpuwNXafoWP1KDKx2o4RBTFzobe
-	 ZI2yPd3AhkpZ5nqy6yoK7ulyVvkt49HBBYSTlr7tvRN3WsjDOHKtW27co6C6W5wmx5WyU
-	 89xrs793UtddqSJda37RRb0Gk8DJ+5WB8KysMI8KYtvOvuuD5Q4jxtWuLXh1BYljBHq2g
-	 xQW7A3kA6yqV9dwsjo8AO/z/lwTrOOK2uM8ETZKV7eg9wK0DTJiPurqvs080XpO8adeAT
-	 72stnSeShy8FwLcsYvNj2ZJ/HMIlKVBYZXvtiFGDm+Z/Q4uU53w90wWB4yRDcINIBjQ==
+	bh=0bXbX/WeNV7QcGCbxmNSi5w14xo38uih8HnheMY6VaE=;
+	b=dbX0D7S8/dMG+wzirf1zNbILlFwVGcYkbd5BpUzZI+1ag18TW5ofPWl4NPIJyF7Fqk5j
+	 ylPI2oRDOAWHxz/Bp3Sy34SWfZOBsi1SHqp50AefbxtpD5NFZQNhEMV/L9ZwZIhZ2BGlF
+	 IuRVBoQ2+6e9BGVYPFZMKEsS3zy4LBPm7+qef+GFatGopmoHy0/F9A66+kJVnW4H1imro
+	 wZXtyU4vhFsSr/KycPL+mCGe/GQtDCpmbVAldQJjgIMrVKk2Uasxb51cGb0dsht5rO1g5
+	 NXDcvCXxJ0OfYj0ApKYhHZGTIZ/e+CnvRYgou2CMBffU4v/1Q+H/scdkG2ZeYUpAXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4976606A6B7;
-	Fri, 18 Dec 2026 12:28:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4976606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 395E3606A686;
+	Fri, 18 Dec 2026 12:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395E3606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxTNDpJiVrK_cpAA--.9055S3;
-	Fri, 18 Dec 2026 20:28:25 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxlMzhJiVrEMg+AA--.30559S6;
+	by gateway (Coremail) with SMTP id _____8AxS_DoJiVrJ_cpAA--.49394S3;
 	Fri, 18 Dec 2026 20:28:24 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxlMzhJiVrEMg+AA--.30559S5;
+	Fri, 18 Dec 2026 20:28:22 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: Shuah Khan <shuah@kernel.org>,
 	Andy Lutomirski <luto@kernel.org>,
@@ -41,9 +41,9 @@ To: Shuah Khan <shuah@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>
 Cc: linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 4/4] selftests: vDSO: vdso_test_getrandom: Fix undeclared identifier
-Date: Fri, 18 Dec 2026 20:28:17 +0800
-Message-ID: <20261218122817.1652-5-yangtiezhu@loongson.cn>
+Subject: [PATCH v1 3/4] selftests: vDSO: vdso_test_correctness: Include linux/types.h
+Date: Fri, 18 Dec 2026 20:28:16 +0800
+Message-ID: <20261218122817.1652-4-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
 In-Reply-To: <20261218122817.1652-1-yangtiezhu@loongson.cn>
 References: <20261218122817.1652-1-yangtiezhu@loongson.cn>
@@ -57,14 +57,14 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxlMzhJiVrEMg+AA--.30559S6
+X-CM-TRANSID:qMiowJAxlMzhJiVrEMg+AA--.30559S5
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Zr43uF18Ww45Ww48Wr1fXwc_yoW8ZFW3pr
-	ZrGa40gF40ya43J342y3yDXrWrWr93GFW7J345JrZ7AFnrJr17trsFyFyUGFW8ArWvvrn5
-	Cwn2kryF9r45J3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoWrtr4DWw1DuF1DXr47WF17urX_yoW8JF15pa
+	1kCFyfKFsrZ3WxtwsF9a9Fqr47twnrJw48JrWUWrW3Ar1rt3WkJrs5uanFqF1Ikw4vvwnI
+	93yxKr4Y9ws8JabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
 	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
 	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
 	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
 	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
@@ -72,58 +72,39 @@ X-Coremail-Antispam: 1Uk129KBj93XoW7Zr43uF18Ww45Ww48Wr1fXwc_yoW8ZFW3pr
 	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
 	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
 	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
 	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcHUqUUUUU
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcCD7UUUUU
 
-While _SC_NPROCESSORS_ONLN is widely supported across C libraries,
-_SC_LEVEL1_DCACHE_LINESIZE is a non-standard glibc extension and is
-not defined by musl libc. Building vdso_test_getrandom on musl-based
-distributions (such as Alpine Linux) fails with:
+vdso_test_correctness.c uses __kernel_time_t and __kernel_old_time_t,
+which are defined in <linux/types.h> (via asm-generic/posix_types.h).
 
-  vdso_test_getrandom.c:65:56: error: use of undeclared identifier '_SC_LEVEL1_DCACHE_LINESIZE'
+On glibc-based systems, <linux/types.h> is pulled in transitively by
+other system headers, masking the missing include. However, on musl
+libc (such as Alpine Linux), building fails with:
 
-Wrap the L1 data cache line size query in a get_cache_line_size()
-helper function that checks #ifdef _SC_LEVEL1_DCACHE_LINESIZE and
-falls back to 1 when the macro is unavailable or when sysconf()
-returns a non-positive value.
+  vdso_test_correctness.c:58:27: error: unknown type name '__kernel_time_t'
+  vdso_test_correctness.c:167:15: error: unknown type name '__kernel_old_time_t'
+
+Explicitly include <linux/types.h> to fix compilation on musl libc.
 
 Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- tools/testing/selftests/vDSO/vdso_test_getrandom.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ tools/testing/selftests/vDSO/vdso_test_correctness.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/vDSO/vdso_test_getrandom.c b/tools/testing/selftests/vDSO/vdso_test_getrandom.c
-index ef402001e898..311a9baa16d2 100644
---- a/tools/testing/selftests/vDSO/vdso_test_getrandom.c
-+++ b/tools/testing/selftests/vDSO/vdso_test_getrandom.c
-@@ -53,6 +53,17 @@ static struct {
- 	.lock = PTHREAD_MUTEX_INITIALIZER
- };
+diff --git a/tools/testing/selftests/vDSO/vdso_test_correctness.c b/tools/testing/selftests/vDSO/vdso_test_correctness.c
+index 5c5a07dd1128..952ff5784a0b 100644
+--- a/tools/testing/selftests/vDSO/vdso_test_correctness.c
++++ b/tools/testing/selftests/vDSO/vdso_test_correctness.c
+@@ -18,6 +18,7 @@
+ #include <sched.h>
+ #include <stdbool.h>
+ #include <limits.h>
++#include <linux/types.h>
  
-+static inline size_t get_cache_line_size(void)
-+{
-+#ifdef _SC_LEVEL1_DCACHE_LINESIZE
-+	long line_size = sysconf(_SC_LEVEL1_DCACHE_LINESIZE);
-+
-+	return line_size > 0 ? line_size : 1;
-+#else
-+	return 1;
-+#endif
-+}
-+
- static void *vgetrandom_get_state(void)
- {
- 	void *state = NULL;
-@@ -62,7 +73,7 @@ static void *vgetrandom_get_state(void)
- 		size_t page_size = getpagesize();
- 		size_t new_cap;
- 		size_t alloc_size, num = sysconf(_SC_NPROCESSORS_ONLN); /* Just a decent heuristic. */
--		size_t state_size_aligned, cache_line_size = sysconf(_SC_LEVEL1_DCACHE_LINESIZE) ?: 1;
-+		size_t state_size_aligned, cache_line_size = get_cache_line_size();
- 		void *new_block, *new_states;
- 
- 		state_size_aligned = (vgrnd.params.size_of_opaque_state + cache_line_size - 1) & (~(cache_line_size - 1));
+ #include "parse_vdso.h"
+ #include "vdso_config.h"
 -- 
 2.42.0
 
