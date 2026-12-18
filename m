@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621583;
-	b=shsBxawrEybOcJ9CKL4lYjUPdnR1l5ZqHLZY94L5xv7vkgjTsoKrfO3tbzfWEmt7NPwy
-	 w7syiZ3OXOSUp52cZmmbjzhxbV7Bidobql2oK3wPub4JMF8PhH2LUZGqSP4amJDztgCCq
-	 Q2SDOxvLS1qEv+844Xdhf0Uof3OvMoPyfA2WVE6pfzQ1FtfJkn5LZjx0GwG+ekWhOPQ7H
-	 jnYKWkOxneviO/ETxcFWnsGg5I7G/zFT2QrzK2Fnt2NzNJXOuvpze/v4TtRZRvVR/I7rb
-	 2egewn55M3+nMZpR2/e65c7xlk7jC+qWYsQBePSP05lELBXxcWiIUhkLidW4cws72nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621583;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=0xXQinaj4LaNRX4n65a1KZq/hdPN+2a+P41YmBuQWTM=;
-	b=JeliCG1esjSPYJg6xIZLx8DCpiintSwhHTa5NscZz0jvCC24gTplMEOLvnTKRdJNdVdA
-	 s/+hGGSVyWMH5US8yOvh2nJtEg64mdhh7NHUP1KJf95QaNYenZEYjTDMqbsOvwOhfNHkZ
-	 cEx1VuGXriEcdSxgrZM6TLrxrd8X9sRuoBovCCe+u8xhfZRe4b3UbO3lRhMKF2C5ZNSNM
-	 gU8/zq9xBbG3xW0gy5DaQyBbgKaVHQwNSkdtv5UYTKxE+Ip3Ux2nsaCEmOTwjnDw89hv2
-	 OUKw6595nOHhrX7l/rn2syHAqsMrDizmdjZ7j3EeO6LDIpgBCVIXUWkqz+EqYN8DEEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foNEx64E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797621586;
+	b=UBxrly3NJ4l8V9emYWzo1snXSDqKEzQk+Fmi7IlAERbp+wAULbGuxVSJDcquVOofCZA8
+	 Fhx3xVOAdMp6Pr466uVlNbjuPv7wZoZjlndYFQakKCjuLx9veOPGhDZiBsBEbaLgDH26f
+	 yhxtFhX/WSHy9WH0KdTmOa9AFP9+bUyk6ei3Za8YsVAIaUZ0++Ft/SOKDz4/qwMyyd2Ny
+	 Kbv7aSHwvFLjmyzRa7jGya5cVq93SVW7PXRVKzLtKGyFVi+I3XteY6s2DiZvhUKaf5Q9t
+	 P205y5iVuUe5NUakyBZJsgfQVMvGtC1KTe+uggAfRQQesiaZiogI9A53rNMhMYKjqzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621586;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fdVW+zm7kjV2TtnnPbrzzNkuc6Z14dUoBAoUfpNZYLo=;
+	b=nHju2ptqmvYzblErS3MtXiTFJcrgQ68gYulENxwweFocPCbd1V7LqtKfe0YVTOdw7Er1
+	 qi1QgXi4ul0IoAnuDbyF6ySAsyvlPTdKOWLXaqtee+64Flt+nwiscp4lgAMxOZi4M98Af
+	 0gDcCubSPpEXehkf89L4jI+18UOCj4h351zkleddk13zCDK8V7lZ2y9DxJ60NA7A25NtD
+	 JZc602KwaPVbmrBxzXFrmr2tb1y5Rr47Ju6fFf2svo6eiZEAmUVYPGxn4sj6jvDalWtaY
+	 u105yWI4ZS8xsK07HyEtSUPkKbioFt5vfCAwfDI3bW7ZFFGFUebStj4HhNSHeEgFCgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVAUeKGs;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D2B60A262B
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 19:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6FD606A32E;
+	Fri, 18 Dec 2026 19:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foNEx64E
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797621583;
-	b=0fDc+yJuWN8Vm9mWMSMAl3KO/+OrA7gRJdAkZueUAIiDqR9PzTj0oww1rACyap+oXqRI
-	 6Wgd8h+10TTjM/msIpc59HzP/YhMSXLasBQ82PyGUo7fiVvLTwqmFCY5eeSQSM37j/66N
-	 u7PghNvNpN5HW3ay5p47Eo/DoUGfubtO7V2oR9T4r/Ckx9vONrAal+fd/3zq0uOJxktCe
-	 NKyE5tbk7Hgcbn1bvdpv4wPUgj48cswVEQopkR7trbPM9uCw1nTlcsZlhulS+nVqUCq15
-	 7rnb2StaEBJxAqv10U7bZ0/X7GZo9kxUKcObObYQcQzzcITdjFKRlLlSHSz5oF8bPbQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797621583;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0xXQinaj4LaNRX4n65a1KZq/hdPN+2a+P41YmBuQWTM=;
-	b=u638iMFyuWREZqhatC/qci20ApTRxKKxrGsv2rGJ82dugV2onRUrYFEpz1mI10PgNcP2
-	 6u9qm+6R6fgDI6ZPl025OKTTBJsnuXhH6I1Vpcw2+1OM2ytmrZMhR9+vVTttuTZZvrMJz
-	 Lr4XeCrhxtP5f35xBPsT4xUYO2PJv9FITkQPRRLkOoAdt0PCYYIAwni5Rhef/U1vG/jw2
-	 UtalwZ+qzMgIatd4+zwDG4/PbphDfOUfM1Uiu/b9AXc0Xp117HmqglzjtuKGsNGHk0qmS
-	 z4m1cF3+Pe1o2DlEsApcGfhCQq7adGgc2mtYjGhZv2XWQBQYfSmODlLc55Be713d6Dg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 598631F000DC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVAUeKGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E991F000DD;
 	Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621583;
-	bh=0xXQinaj4LaNRX4n65a1KZq/hdPN+2a+P41YmBuQWTM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=foNEx64Ea2RE1eGSRZbXH+oEkJMzJLLeCqKFlYUBnEPTw0kJa3BOBLwpWv5TCnHW0
-	 tDR6TJpSON6P1up9KxYiLwRYdgJdoezMQQNk9ILBVDu0xcHJpPwrT3UxWQIT1QJNdf
-	 eam9g6Ecehe9gmscKwvQXvZYLowF0u8PCzhGks1knm3xlzmW6qQrSKRWWzKbQ5uMvq
-	 Z4dqayLQjiKhzN59ihayHMK0kgQIraRuI6BRh/53r1/a9oYlO3OlB5QRghJ2b3lWtw
-	 0h0kJK2Y8EmnQJLF3JGyF4wbNKYebMtb2/DvC3h7PFggUlXCh0lYhss3kr3PFQP/dc
-	 XP+hABpp7KuWQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DD66D5549A;
-	Fri, 18 Dec 2026 19:19:40 +0000 (UTC)
-From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:19:30 -0800
-Subject: [PATCH 3/5] selftests/mm: replace FALLTHROUGH comments with
- fallthrough pseudo-keyword
+	s=k20260515; t=1797621586;
+	bh=fdVW+zm7kjV2TtnnPbrzzNkuc6Z14dUoBAoUfpNZYLo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=JVAUeKGsXKLY6Qo9Od5/08E3+atEethvMVdQ1YeIvrviQ2XMmowYqKbRSp3OFRSVi
+	 pTCmi/FEuqpjacLBSnQbMOfZmkG0xzTJGvvuUu7Im1fNH0+kMZkj4YJNCK9aKCHKUE
+	 aT/4tB4DNTZU1AB3FmxvKEdYhrOSSRfsdClqEWLL+hypeGqc3bBKkn3jQCrU9fq1W7
+	 Mz+qEtF5ojfj3vRHsW1WANhY31Rf+c37ASrCxBsHIk8iQrzOMGU/cBWsfaP9pcGWEK
+	 ekFEOHcVzAV0UAH2nN737UXohuApatube+vw7XyD/xqrz4fr+BBJr7t6xCX+cVh9Mh
+	 ce4rqzAXnrUuw==
+From: Christian Brauner <brauner@kernel.org>
+Date: Fri, 18 Dec 2026 20:16:05 +0100
+Subject: [PATCH RFC 07/83] fuse: wake up writers after taking a reply out
+ of the pipe
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,117 +55,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-mm-selftest-cleanup-v1-3-cbd99a2afcaa@google.com>
-References: <20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com>
-In-Reply-To: <20261218-mm-selftest-cleanup-v1-0-cbd99a2afcaa@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Shuah Khan <shuah@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Miaohe Lin <linmiaohe@huawei.com>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Lisa Wang <wyihan@google.com>, 
- Ackerley Tng <ackerleytng@google.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797621579; l=3074;
- i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=C24Jh+uE+ke40z1xev26sK/eRz1sDBIt6RBOo9nXeGw=;
- b=GaWsjDYjUa219UthvN0rtOfxEJe1RDX7yad2qHAEk/Z9aGqnsoYLfW2YW515dr7n9nGfcksfr
- 47VONwS5TVFBD+6P2julGhrlC/3YZcqO1cqDjawvj9ud4ITr1l2PnFH
-X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
- pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
-X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
- auth_id=649
-X-Original-From: Ackerley Tng <ackerleytng@google.com>
-Reply-To: ackerleytng@google.com
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-7-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+ Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
+ Jens Axboe <axboe@kernel.dk>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-61706
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2105; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=rmyVGtVdT1ghP5Q2dqiQctG/lv9OclC+Slwg4/vBQK0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaoPX7SlrC8ebP5ouni4aculooLdKLEsgeC4
+ wZGUQIv0/GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGqAAKCRCOsFbVPuyx
+ LdheD/9omwoXCcrTZW14fA6p5Yovpocamhz84exQ/0rj9QLrkm28DOizd9+UcUsbLZIlMrCXN0A
+ M0sIuu9Mh6dJLZ5N5F6zCNW5xdSt06PA8V5IAASdqB9bPUnFiTsB7qwLoUhpITzta/4iIMMIkR8
+ MnrH1wOUQBDyNxYwB9UWNHr7j39+Zy7yaoDrvQwTYSbnYTL2g1Dmu82InFpgKRrBOEXY6ec2aS0
+ MBkH50SmHL/vBX/2aAjg3aZGXB86hKMoRozSTbtmjClDERAjT6ROk364IaLZ4xdZ6lLgniUC3M2
+ smpf+FMC3gLngdeXiDdavIWQR1njQKUgGhj8JWCKIgGvoRt0tcmC8I7tmkgkMF6LOzlJOjU0OzE
+ CjF9rrdQ0w+p3fVhQfh/sh6A2w2wbvVq+/JlKn3AyuNkGYaxWo2lJtMuf6nVR/tSYeUdAwWinqf
+ jZKuV3mvlTj/m9ZBXH1Z6tZV1wYlylSN22iMtO2ZTRdqqcWokhM8e2120j1Hf+G1I9Ed0qc70qT
+ qr2OhCec8bBNediaScDWuAvCQf7FdNnLhAfq4ISZPvGXHKeS1Y83/Z6Y4koKRCOEPeA1kRQcCCV
+ w091JqUX9TBwsF0SK2iyVqgovl1/UWugdmPalkYfSx4LXm6uRnEjoBVmJ4HjqVgYV9mt0iUrBm5
+ oOGbGHQSdTpZqUQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-From: Lisa Wang <wyihan@google.com>
+fuse_dev_splice_write() takes the buffers of a reply out of the pipe but
+never tells the writers about it. A task that waits for space in a full
+pipe keeps sleeping until someone else reads from the pipe or a signal
+comes in. If splice() into /dev/fuse is the only thing that takes data
+out of the pipe the task is never woken.
 
-With the shared tools headers now in the include path, memory management
-selftests can use the standard fallthrough pseudo-keyword instead of
-relying on comment annotations for intentional switch-case fallthrough.
-Using the compiler-attribute-backed pseudo-keyword matches kernel coding
-conventions and avoids checkpatch warnings on fallthrough comments.
+Do what read() does. When buffers were taken out of the pipe wake up
+the writers if it was full and send SIGIO.
 
-No functional change intended.
-
-Signed-off-by: Lisa Wang <wyihan@google.com>
-Signed-off-by: Ackerley Tng <ackerleytng@google.com>
-Link: https://lore.kernel.org/all/8a99f753-0713-4194-8eb5-90da0724e647@kernel.org/
+Fixes: dd3bb14f44a6 ("fuse: support splice() writing to fuse device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/mm/cow.c            | 3 ++-
- tools/testing/selftests/mm/gup_longterm.c   | 3 ++-
- tools/testing/selftests/mm/memory-failure.c | 3 ++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+ fs/fuse/dev.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
-index 3264a828575bd..ae2b6a49643c4 100644
---- a/tools/testing/selftests/mm/cow.c
-+++ b/tools/testing/selftests/mm/cow.c
-@@ -19,6 +19,7 @@
- #include <sys/mman.h>
- #include <sys/ioctl.h>
- #include <sys/wait.h>
-+#include <linux/compiler.h>
- #include <linux/memfd.h>
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index b198cc729cba..432f9c15499c 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -1896,6 +1896,7 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 	struct pipe_buffer *bufs;
+ 	struct fuse_copy_state cs;
+ 	struct fuse_dev *fud = __fuse_get_dev(out);
++	bool was_full, taken = false;
+ 	size_t rem;
+ 	ssize_t ret;
  
- #include "local_config.h_gen"
-@@ -1380,7 +1381,7 @@ static void do_test_anon_thp_collapse(char *mem, size_t size,
- 			wait(&ret);
- 			goto close_comm_pipes;
- 		}
--		/* FALLTHROUGH */
-+		fallthrough;
- 	case ANON_THP_COLLAPSE_FULLY_SHARED:
- 		/* Collapse before anyone modified the COW-shared page. */
- 		ret = madvise(mem, size, MADV_COLLAPSE);
-diff --git a/tools/testing/selftests/mm/gup_longterm.c b/tools/testing/selftests/mm/gup_longterm.c
-index c9d8b44912638..ae5db7eccaeee 100644
---- a/tools/testing/selftests/mm/gup_longterm.c
-+++ b/tools/testing/selftests/mm/gup_longterm.c
-@@ -18,6 +18,7 @@
- #include <sys/mman.h>
- #include <sys/ioctl.h>
- #include <sys/vfs.h>
-+#include <linux/compiler.h>
- #include <linux/magic.h>
- #include <linux/memfd.h>
+@@ -1907,6 +1908,8 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 	head = pipe->head;
+ 	tail = pipe->tail;
+ 	count = pipe_occupancy(head, tail);
++	/* Writers only wait for space if the pipe is full. */
++	was_full = pipe_full(head, tail, pipe->max_usage);
  
-@@ -161,7 +162,7 @@ static void do_test(int fd, size_t size, enum test_type type, bool shared)
- 			result = KSFT_FAIL;
- 			goto munmap;
- 		}
--		/* FALLTHROUGH */
-+		fallthrough;
- 	case TEST_TYPE_RW:
- 	case TEST_TYPE_RW_FAST: {
- 		struct pin_longterm_test args;
-diff --git a/tools/testing/selftests/mm/memory-failure.c b/tools/testing/selftests/mm/memory-failure.c
-index 135a2e8069ba5..e24146086ac9e 100644
---- a/tools/testing/selftests/mm/memory-failure.c
-+++ b/tools/testing/selftests/mm/memory-failure.c
-@@ -8,6 +8,7 @@
- #include "../kselftest_harness.h"
+ 	bufs = kvmalloc_objs(struct pipe_buffer, count);
+ 	if (!bufs) {
+@@ -1939,6 +1942,7 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 			ibuf->ops = NULL;
+ 			tail++;
+ 			pipe->tail = tail;
++			taken = true;
+ 		} else {
+ 			if (!pipe_buf_get(pipe, ibuf))
+ 				goto out_free;
+@@ -1970,6 +1974,13 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 	}
+ 	pipe_unlock(pipe);
  
- #include <sys/mman.h>
-+#include <linux/compiler.h>
- #include <linux/mman.h>
- #include <linux/string.h>
- #include <unistd.h>
-@@ -165,7 +166,7 @@ static void check(struct __test_metadata *_metadata, FIXTURE_DATA(memory_failure
- 	case MADV_SOFT_DIRTY_SHMEM:
- 		/* The page content should remain unchanged. */
- 		ASSERT_TRUE(check_memory(vaddr, self->page_size));
--		/* FALLTHROUGH */
-+		fallthrough;
- 	case MADV_HARD_CLEAN_SHMEM:
- 	case MADV_SOFT_CLEAN_SHMEM:
- 		/* It is not expected to receive a SIGBUS signal. */
++	/* Like a read(), tell the writers about the buffers that were taken out. */
++	if (taken) {
++		if (was_full)
++			wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
++		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
++	}
++
+ 	kvfree(bufs);
+ 	return ret;
+ }
 
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+2.53.0
 
