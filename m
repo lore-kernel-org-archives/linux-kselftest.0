@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617068;
-	b=asqrRwOIlMChISu1DlbBDc1PttUzVf/tXIpRnnvtzK8j1JSsFy281Njm6Tu8aMTuGm76
-	 6DdfjvA57xhgtcfo2kqHUT5qrifZzcXMkXLLBfJkN1woj66FZtK3eTnFI9nKSrekjo90p
-	 2ALJTBt7jQOC5N9Cpx57wiUK3bszx+nCh47JVPEsCDvNx1pTKpoJnJuWzX4RvrzSJc3Xy
-	 qZW33SFzPCrkCY8X2UvSXDNQn/R62bueqRyibxcWjrU0l2ReUcooWvlJi9ojUCL9ZWGp+
-	 +TWg7QxFk5Zzbmod1gWeaETn+GT+JDkuVcVMjodT3n8Uiq7OPCA+C5r7bNzC79Lzaag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617068;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	b=vOj55uczE+3TN/VSh9QaUn4lgMd0ITGCmZ995ulpEs9q6sAMnlcmlO50KwU+JDG6rIsn
-	 JnB5+VcZfTkpyMzSFpPTLKGTkQp3saYFOtEQsVGcIUIB2jcxlwylBiFq2RjoSnCZ+75LA
-	 O9oCRuUkhDP/p8Pv3XqLsh/TSJ12URS9FjCXje/vkq2pNXmhzS38r0BXFRAzKLAT4lqkU
-	 pCmEKW2Gv3MUzB8oV41YcrVEnjZiP1GrXKjsZpLt/Lc1J3Hhav+mAE4w3hpDPdAWqXixV
-	 bcX56Eo5PmxBshfM3vsaK/iobAr4zxb7fNuULd5ZG1S2bcw6Aft++MQqJHmjeMv0rpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRr1Uq1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822DB606A33F;
-	Fri, 18 Dec 2026 18:04:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRr1Uq1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617068;
-	b=WZlC7VH9rlRm120OuB1ifYvlCXU8lVIn55nJfUHzNLSkZUOFUUUV7UJBo1h3eQzi9D4v
-	 cqQPt838odFLEb/dr8gmsRWuZM3wSc5t0Ol1RwdnfxF6+jEMl+cwwnn7P5wEsvZqduXt2
-	 uqHj0i/EPXaZduWHNL3k54Rgm3c7HqcLaqhdyS1E4WbG8EVht5vO3dvlPD+OMVXUgPjjH
-	 AyYmUipyi+FXQbvNGtEsOlmU9JpMNlDRBReBOnsujZan+gWq0M1IMQ9NjJ0yo4fhnLkQc
-	 kSs4ae65r9iLBrYvr/qJlUMxrOez9WIdP+lTib1a29t5gL5u+3d/Z4fXlZhM0rEHZRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617068;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	b=JVPaBxymD+h9KwvvNh49ZmGihFau+cR3PxbiN378k2cKI2eO0y2yuAsEPv0EkVI6HLPu
-	 76uuoK/aGx8aXr5ACr3l3dGvlyPFL1GLsfpNJC+N463LPFwCI7CNDUxrK2e64/wOcIvUl
-	 iGfB1Rt7kSWiFhpKLC81qRVL5qH0bz7ofDvJAzkqAeGW49Nvus0i5iUbaNfKK3KsMNkad
-	 QeQHvm/X2zyNNY2ocnFfShlxgxapGxISIiswkUL5JJPc6MsrKskt6GdTwcpYph/ONu20M
-	 dnlgXimv+4ncCjbkh3T9JBeA5XUcsnVimjo2D7QDEJk4lEZKSN2rNtUE2gxITy81X3g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797617425;
+	b=mCIh7XmAQCGiEBGlTgvpAMC7CqltsFECEXyZUKeUstYvUS9JfUwjQQzykVm4H0fB766T
+	 ELYvDbYTGpIA2KVN+y3QlORyqUvIhNNesueHNh+qUJKbWe+7xnDwHys3ewnVAx10qIm5I
+	 uiKj5Kh3+VInrVmwHIicbOHMlibjnw4uqS91np+MWqwRrpCg0psh/IB3FxN7FcEPPGiit
+	 fHmGYhBBymwtYG3VWb48BmBZjjDiQukmmazI36p0o4Kri8e+6hsD2vS7//HvPu9DOEjRL
+	 M+IX1z7cv5/M3SKjPVcGYPa90Ow8zdJm4+6c6XMC4VZMOx30VIyb+Nz1B8dc1lur2vQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617425;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	b=ryXnY4KJR4EbESiw6FgKj5ug7f9DMOx6UuFJnL2wlgGU6/hjbPSuf8V3uJauFxUOCtfD
+	 0pq4Y5ibKS7H7nrzSlD4riYS/Q9RA802FM7Q3uDMrfmpbYX5BWRwnlDrpIJZjnnIKwT9l
+	 udyf5HSJ3b8dal8Z+Vx9u7TVi7tH1LHV5r40DbelEzmqP1SVXM8zBXXdZyGKQ4r3BN8+t
+	 FHkTm6SnY+7/8VyeHSV0JGD70nYHoQ0lAz7ztoWF+CC3/atTJFqQmrETAWPQjNcn/nqrR
+	 +C1DwFJE0PT8lQ1VssCBAPFovCKj9ITIOCB/jihoqWGrQOklWUqM7cSBufWDw1N6zlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 052F61F000E4;
-	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617068;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ExRr1Uq1Mt8oCCo+0m0dDiKlzy803PqEWRUb/tE/4VNf2jUNSAu/Ij5kNTotMJxtN
-	 VAOeiHt5C5OgiZTS3GsftzlWCvQIaj8KntRFofAum5XYvZV0xP9Pmob336dVgnxoV9
-	 FVvNdi513GPyzGnTCI9bdDYnTUS4LJ0T7Q5TXbrCfc0k6ykZLMl+ISRElHSD5RYIVp
-	 kLz8pXDb1FJX0hzdskzpONGv8GUBRP23UNxOynJR63UWgvNMooj9WN026PA1Dprt1G
-	 ZLmXsrnpZgjg19dGWTlMRDBOw2ILK6HUSw7qDTc41EdoMVzI0KFWoWGTscq3Hu9M/Q
-	 Kh+FIHXd31jDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 752705544E;
-	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:04:27 -0700
-Subject: [PATCH v4 6/7] tracing: Batch tracepoint updates in
- ftrace_clear_events()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B17606A32E;
+	Fri, 18 Dec 2026 18:10:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B17606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797617423;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ref4tJLrVBzBTFRDIdcsLcG6OQo0wo4VVtfBYG0JcLKqGa8U33yUgIV3pE5bAJZx4
+	 57LrKROFcCoi6BU09MU0/IdaLMiTFK9O1aIO8R0Qi6+o6pr+ZIsCbjED6E5j+CgDM3
+	 A9yqD6lMDJngA6B7cwkt9WmJVXnwp94sXCKeYMGFhevK+xGzo6M5cvxruxbwOrQG0L
+	 hSxJ3MiwVGoTkg9eg+zmOurdENWoYUvHH8k02wtpinn91ZTgg7yATGm/04t78fgYFh
+	 MnV9QH710JG9pa0yJYGEIrCObq6pMT3KDo0/P8npggAZNr1yRB8s/fCmF/pjqBDjjf
+	 4xaD6BRU2OOtw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrbKq1HHTzj8N;
+	Fri, 18 Dec 2026 13:10:23 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
+Date: Fri, 18 Dec 2026 13:10:19 -0500
+Message-ID: <20261218181021.1015753-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org> <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,173 +100,23 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-tracepoint-batch-v4-6-332f72c47853@gmail.com>
-References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
-In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
- Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=4622;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=OVLaXHrkGJ0PJu4jNSAhetCkbU3dLhW0QYuLmFd6hz8=;
- b=026wuvG3VdAh5JDSLYREKRyfsMjzlPu5oIQiyvdMYYxhZqKv9ZuEop0+EgmSrvemOMxY/3ymG
- 1QnTfaBnM0EBxv/qWXY24IH10Mk02MkwxVWDKPSWfBzmdgTV34qGSA5
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+The fix I proposed in my previous reply also needs a patch from the
+rtmutex series: "locking/rtmutex: Initialize the ww_mutex context of a
+waiter" [1].
 
-Truncating set_event (such as "echo > set_event") invokes
-ftrace_clear_events() on open, which walks the trace array's event list
-and disables every event one at a time. When many events are armed,
-this triggers per-event static_call and jump_label text-poke IPIs
-even though mass enable/disable via events/enable is already batched.
+rt_mutex_init_waiter() does not set ww_ctx. So the waiter of a PI futex
+keeps a stale ww_ctx: the poison of CONFIG_DEBUG_RT_MUTEXES, or stack
+garbage without it. On PREEMPT_RT, my fix then takes that waiter for a
+ww_mutex waiter. A change of donor is then not passed down past the
+task which waits on the PI futex. I have a test of a chain of PI
+futexes, not posted yet. With my fix alone, it failed on PREEMPT_RT with
+CONFIG_DEBUG_RT_MUTEXES. With that patch and my fix, it passes in 3 of
+3 boots. The ww_mutex test of my previous reply still passes in 3 of 3.
 
-On a 4-CPU virtme-ng VM with 1,533 events enabled, truncating set_event
-drops from 14,638 CAL IPIs (29,539 on master) to 413 CAL IPIs, and
-ftracetest's toplevel-enable.tc drops from 63,477 to 6,553 CAL IPIs.
+[1] https://lore.kernel.org/all/20261217184253.949709-3-mathieu.desnoyers@efficios.com/
 
-Move the 256-entry queue/flush/fallback logic out of
-__ftrace_set_clr_event_nolock() into a shared ftrace_event_batch_add()
-helper that filters no-ops and updates soft-disabled state before
-queueing, and use it in ftrace_clear_events() with the batch array
-allocated before taking event_mutex.
+Thanks,
 
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- kernel/trace/trace_events.c | 68 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 48 insertions(+), 20 deletions(-)
-
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index dc43a482dff7..7f35e8d9bd2d 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -1069,6 +1069,42 @@ static int ftrace_event_enable_disable_batch(struct trace_array *tr,
- 	return ret;
- }
- 
-+static int ftrace_event_batch_add(struct trace_array *tr,
-+				  struct trace_event_file **batch,
-+				  unsigned int *nr_batch,
-+				  struct trace_event_file *file, int set)
-+{
-+	struct trace_event_call *call = file->event_call;
-+
-+	if (!batch || !call->class || call->class->reg != trace_event_reg)
-+		return ftrace_event_enable_disable(file, set);
-+
-+	if (!set) {
-+		bool soft_mode = atomic_read(&file->sm_ref) != 0;
-+
-+		if (soft_mode) {
-+			set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			return 0;
-+		}
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (!test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	} else {
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	}
-+
-+	batch[(*nr_batch)++] = file;
-+	if (*nr_batch == EVENT_TP_BATCH_SIZE) {
-+		int ret = ftrace_event_enable_disable_batch(tr, batch,
-+							    *nr_batch, set);
-+		*nr_batch = 0;
-+		return ret;
-+	}
-+	return 0;
-+}
-+
- #ifdef CONFIG_MODULES
- struct event_mod_load {
- 	struct list_head	list;
-@@ -1193,12 +1229,16 @@ static int cache_mod(struct trace_array *tr, const char *mod, int set,
- 
- static void ftrace_clear_events(struct trace_array *tr)
- {
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_file *file;
-+	unsigned int nr_batch = 0;
- 
- 	mutex_lock(&event_mutex);
--	list_for_each_entry(file, &tr->events, list) {
--		ftrace_event_enable_disable(file, 0);
--	}
-+	list_for_each_entry(file, &tr->events, list)
-+		ftrace_event_batch_add(tr, batch, &nr_batch, file, 0);
-+	if (nr_batch)
-+		ftrace_event_enable_disable_batch(tr, batch, nr_batch, 0);
- 	clear_mod_events(tr);
- 	mutex_unlock(&event_mutex);
- }
-@@ -1497,7 +1537,8 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 			      const char *mod, char *filter)
- {
- 	struct trace_event_file *file;
--	struct trace_event_file **batch __free(kfree) = NULL;
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_call *call;
- 	char *module __free(kfree) = NULL;
- 	const char *name;
-@@ -1505,8 +1546,6 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 	int ret = -EINVAL;
- 	int eret = 0;
- 
--	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
--
- 	if (mod) {
- 		char *p;
- 
-@@ -1551,20 +1590,9 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		if (filter)
- 			ret = apply_event_filter(file, filter);
- 
--		if (!filter || !ret) {
--			if (batch && call->class->reg == trace_event_reg) {
--				batch[nr_batch++] = file;
--				if (nr_batch == EVENT_TP_BATCH_SIZE) {
--					ret = ftrace_event_enable_disable_batch(tr, batch,
--										nr_batch, set);
--					nr_batch = 0;
--				} else {
--					ret = 0;
--				}
--			} else {
--				ret = ftrace_event_enable_disable(file, set);
--			}
--		}
-+		if (!filter || !ret)
-+			ret = ftrace_event_batch_add(tr, batch, &nr_batch,
-+						     file, set);
- 
- 		/*
- 		 * Save the first error and return that. Some events
-
--- 
-2.56.1
-
-
+Mathieu
