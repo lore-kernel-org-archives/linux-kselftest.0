@@ -1,117 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619545;
-	b=nuDZYUCoLdzya9F+pAxFY1Rq4jkOByGG63t13fEhFNJcJmAyZH6C68WOMm5t5QW0T3fr
-	 2ymZgEfMRXeZ+anZRN+CKQouWDXhrdm3hyv9DMsv9xhkHeRZ51Tw4FrbrjSRzo2PZ6jZw
-	 G6jpbAuhoe13Pq0TPSbN9c7lfNb5TsH4Ty47cMb85vWQUQdJbnezueR+W7K0Hkb+U1+Z9
-	 Zb8jXjBauMlu5kfG3qchrSfhCF7PHuGAFZwIWE8mJGib9Y3d3ab/OXFdAU6CDWEq7Fxto
-	 zdwSN6/UAu1zfxhC9SlJPko6WQx7D+FHUaAZ31yN/2TBuGGgJj6p5WCrAqCI6gQGvXg==
+	t=1797620333;
+	b=zGPndJgiU1gIpgPpRTHOWVH6XLie+oa0iojFPcb2t5b2GoXkWKM/iSeI48z25Ai+PM5f
+	 YW/RvnmqVHVq6Nag0H5IRJvTxVovrEXGW4rTEpy3wZpLJK0WiVgWKu+GkDef/C7mc7BG+
+	 GB+CDVD1UQ4uDnM1mMZPKNOpdUKK1xFCrWyFz72pOMpFSC94t5VNzKPJ1PAIyTRPBzIuT
+	 OIXwo3aapcYJtEGcRQ4vg6uQgPEZug8sWIsdU/mBwVVD4rdEBpaMpTpBm4+5wsl8hOKyy
+	 AvRX8oreh8fI1E+sJC3bARCBz++pzKiQZ8TZ3xzyViFP1ZGgrEwwQ1Xi1j5q0FJ0VMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
-	b=BXnme+jAJG034JcZGC9q0w+5tZp8T/KHdYusYM0PMkWnE4xuhxOE4EG74k4ue246z4/o
-	 Q5m9AlVtO1kJs3YTBVNtVhi7jMLySn2efAYUWAiRjT1hLvOA5M5iqGTXZ1kYIS7qrm1iU
-	 h0tBmCtc0H/xCah3v1GVdSAfaRj65j9hkL2DGRvslvI7bW0aIPsf0P0WQrlLcsvZ7cvY4
-	 s0bR8HBEqPG5sRIKdXl2QJnJqFvxliuXxTlrYRMz+DSL1y25vm722vF1xnNMnLYM9f8WL
-	 rfSlKnTyQhD05NtH1gs2hBze+8CfyLhd19OF2oJ4E2fbxM6XjuUbJ5Xzp2VRxdvcU8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620333;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
+	b=AFuY5Qhz44JW0tbugxPYzNlBbExcrJHWCZ5t6ystbhSpfQzZv0PU0IFiODno3aLfP5Ej
+	 Puz6gQh6Yh8WjruzdjA2d743GStyJwvBYgkI00dfEr/YGi/CmwxDxSosOq0F92bb2hyg1
+	 wb+WHcYis1qlpNt4bFqc/71YNu7bd8xox1O7PpoanZW+JsIqylTPlqjT4rQ33rinKu0x+
+	 /GahbSa8LE2YFBB1vCjJaf2Uiw3KG9Ur3nlYXy1YTeYSSMyf2d4ccFnBmR7Nm6bTEf9BD
+	 0/vqWLnMLhgNXdU7NrZG74yGeqPQ1SclXoHIP2A3EQ62VAgHU+j3qkTPN8HIT2v1sJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="j/1Lp9Zk";
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E75606A338
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 18:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1E75606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831F2606A32D;
+	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=j/1Lp9Zk
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55e785b41fso332570766b.2
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:45:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797619543; x=1798224343; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
-        b=j/1Lp9Zk6gJkXBHPoaY2tQnchqzcQrzgRaoN9pGBsXNvoObuhXmh5bG+ilgHSa33J/
-         fYI0q0xpWov5IMIkLCvRR5CTK8Fn3ak4QnEyOz00SXSsc4x8JntLhio/ZY4q3CXljmTC
-         AfEpO9y5gsdwT7vZtN/QztTzQhWafUwgZV27EyHSc7HxYzrWC0heUCSxbM8BsK9tAead
-         O3qOrIM3rBGq7AcmuMkQRBgHKdpy3cmMywi79NwIXTwlCX5YdFxThsj/TM/f8XTDBIT/
-         37gInmdZpnW13xYMeM0woJ/FgrFxTqVpEnSGjx7Oi1PDjt8XF3fZBNPyxk3x/Sol9fHa
-         ZdhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619543; x=1798224343;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UR0hmNivOsAEhVO9AxP0ks7LRzs3N05er9W2CQmdwig=;
-        b=WgV9K252ieIAlMTY2vA9A9TTEMuKcTeT9D+enYjs3fD0su4lowHUcyqs0x8tlPLNGL
-         rbCoIbBYY6alYYwh4ZDFa00WJcAliAr+Nm0A2kTZ5RZbOgGNWPUyyLpN8CDYCYbC9Ec/
-         khz8c5LObvqDSlbx3NhKmyHXgysYgtiExSe4F5uEfoRe3nHymZ9DLSpqgCUiJCm6B9rI
-         Ta6cxmJaivGFkSyoUzDXvafAqb/Ewlxw4+8S8t/cvgv4pj/7kMhuF1jiic2pxbADxx0+
-         AvJznTJ+1dU2gsYjFWM+XvK0DBKDAmFKRrlREkBzwVu4d+BwHIzevascLHPJdf9500Nu
-         bIcw==
-X-Forwarded-Encrypted: i=1; AL+hErGuPMccntsEfMOmuYVA7wEd7Fs2sXy1rH89qpWy+u/UJMnufUrcG6PoFDxZsJL4b7zXr2t4MtT7dtiCrUwnFZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYi7dtpsnY2ep0i0wCr65cqoJyqjs0j80AYMNHzYWPOacjh4Nl
-	yuKIM6r04f6MKAyiLw9l2pPBqIL1bQPKP9Mcg58AAidCKbtWEeg1Ig+GO4zcA+RmiA==
-X-Gm-Gg: AZFdTZePf56oQWjudAo2Yx/dJUS8e/knPcmBG6ukwqg3QH5xp6vQKbFbzREzcq3pKr4
-	0l5rdl8Xaxo1d28AAgGT6xaSd80uDVwrsSj+HjBLSHz8ctjjhz36jEWpgW0nkL51XU/Y8l96mP/
-	7jyoa4WrA28gf9iDqtbOkF9R0YIlqAqrUYNCzKYfv7I4vl0dU8vF8QTLk+hx4BdgyBNpMVsiPVG
-	hRZY838ZZlhuRFXLGeieAQugeGz2D5XCq4aL1/0UN+5mH0k3dp8H9pnOpLta1c+q6Ju803R5U5h
-	J4YNHogsjvfedOolkg3Xi+j63eQqX6M/BJwZuYyr+X3oB7Qujy7FVqAA0FPKj0ilriDAfK1qHXJ
-	7MWaYPLqvtlnLLKa2UrjPW6xaqYDNHAmAGelLVUQAOHZ9IuwRZxBLTSMHxkbzHwbH1Vgfvpa7QD
-	Zi5GSMmj1SqrRHXYpZxoX6YJARPyNb3TrtmeWmZ1FjQjIIIkApzH04z6VqLwGiRku2rRTk7ofgy
-	zjpxux0E3q+fQc34G5JOtXOSxeq24HQuq5OuN9a/VVmwIZlZl8M/QCjcigogdPyvTKGqOtK1w0+
-	nc7nsp+jXM2GKD16BogaAooYChy15YKFYR6DXNJAwhwhNV4wR3xtTuuqRFWH7LXQdzdeF67sP4t
-	ul7z1BQ8XZSDe1x+3O5kAJY4kH0mW7wof47OMgH6HMtDlZZRNaiwjh2oK8MEApMgC+Zm5e7SuPI
-	BNYjY9Hh1xOyY4qnmuRvPPzklI80OIde8gP74VkLcUS3VOOK8Xnk8qMBiR8X89w8Dpp21BV1Tft
-	A6m3iIoYt15jrVFCY6xAlQ6+uCFSVTP0JQjHKIEiu8TY9vtU0H2RrD85KhVqisjhvkhEG3aCTEJ
-	FPfwHOaHCY4fT4nM6nnsrsapmnWHw3NgaYBq8bTmcVs6AygvcXoIyc2I
-X-Received: by 2002:a17:907:9482:b0:c50:4b6e:329 with SMTP id a640c23a62f3a-c56a35a1f9amr503795566b.15.1797619542924;
-        Fri, 18 Dec 2026 10:45:42 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599117b734sm15305866b.34.2026.12.18.10.45.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:45:42 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: bpf@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	shuah@kernel.org,
-	posk@google.com,
-	dsahern@gmail.com,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 3/3] selftests/bpf: lwt_ip_encap: cover IPIP and a forwarded tunnel packet
-Date: Fri, 18 Dec 2026 19:45:31 +0100
-Message-ID: <20261218184532.1340667-4-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218184532.1340667-1-julius@bairaktaris.de>
-References: <20261218184532.1340667-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE901F000D9;
+	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797620333;
+	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Z+ZzazD2IkK0b5cinmoQXN9rjAwyuGdxaBVMB09fNpcA3w5k8LBH8uFUq9XiF3sxr
+	 Tuz+nlmMuMZjB0jmWSWSAgJTq4jD9LQ/VoinDgCoJbgVo5GCuuec+JOIjU8kPDzqsK
+	 wLtLzHGdeDJWHlsm3TonQOHAwpVKdbFXjvLIX1bGPlJyryMfi4PGF9aeHB2Z5cTAzd
+	 P60No5CIogs3o63DwTcdIzYhvTsKuLu9eD8yQ1dgri3TUXq+xykrnOU65AcCzHL7bw
+	 gMeIMyQfMBQbxTz954TALtm0lAKmg7Iv7pwaWkGqMOhb8n0R3DAv+aTPJEEXxy+282
+	 eszfECYvRG0ag==
+Date: Fri, 18 Dec 2026 10:58:52 -0800
+From: Kees Cook <kees@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <1797617882.e1a12170592c97ac@kernel.org>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -121,255 +84,58 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
 
-Add an encap_ipip program that pushes an IPv4 header with protocol
-IPPROTO_IPIP, or IPPROTO_IPV6 for an IPv6 packet, and run the
-lwt_ip_encap egress and ingress cases with it; IPIP and SIT devices in
-NS3 end the tunnel. The egress case sends TCP GSO packets through the
-program, which bpf_lwt_push_encap() refused before "bpf: lwt: accept
-IPIP encapsulation of GSO packets".
+On Fri, Dec 18, 2026 at 10:10:51AM -0800, Andy Lutomirski wrote:
+> But giving Docker and Kubernetes an escape hatch where the whole host
+> *except the container manager* has NNP set seems even worse than my
+> patches...
 
-lwt_ip_encap_tunnel forwards the TCP GSO packets of an IPIP tunnel
-through an LWT xmit route in NS2 that pushes the GRE header of
-encap_gre, with GRE segmentation off on the egress veth so that the
-packets are segmented in software. Those are the packets that "bpf:
-lwt: keep the inner transport header of an encapsulated packet" no
-longer drops.
+They run as root with all capabilities on the host, though. NNP wouldn't
+take anything away from them, so I don't think we lose anything by
+leaving them out.
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- .../selftests/bpf/prog_tests/lwt_ip_encap.c   | 102 +++++++++++++++---
- .../selftests/bpf/progs/test_lwt_ip_encap.c   |  33 ++++++
- 2 files changed, 122 insertions(+), 13 deletions(-)
+> Would it really kill Docker and Kubernetes to get with the program and
+> start using userns?
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c b/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
-index 5c5560d45c5b4..88e6fee4cd204 100644
---- a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
-+++ b/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
-@@ -36,6 +36,8 @@
- #define IP6_ADDR_GRE "fb10::1"
- 
- #define IP4_ADDR_VXLAN  "172.16.17.100"
-+#define IP4_ADDR_TUN_1 "10.20.0.1"
-+#define IP4_ADDR_TUN_4 "10.20.0.4"
- #define IP6_ADDR_VXLAN  "fb11::1"
- 
- #define IP6_ADDR_SRC IP6_ADDR_1
-@@ -318,6 +320,16 @@ static int configure_ns3(const char *ns3)
- 	SYS(fail, "ip link set gre6_dev up");
- 	SYS(fail, "ip a add %s dev gre6_dev", IP6_ADDR_GRE);
- 
-+	/* Configure IPIP and SIT devices for the IPv4 and IPv6 packets that
-+	 * encap_ipip sends to IP4_ADDR_GRE
-+	 */
-+	SYS(fail, "ip tunnel add ipip_dev mode ipip remote %s local %s ttl 255",
-+	    IP4_ADDR_1, IP4_ADDR_GRE);
-+	SYS(fail, "ip link set ipip_dev up");
-+	SYS(fail, "ip tunnel add sit_dev mode sit remote %s local %s ttl 255",
-+	    IP4_ADDR_1, IP4_ADDR_GRE);
-+	SYS(fail, "ip link set sit_dev up");
-+
- 	close_netns(nstoken);
- 	return 0;
- fail:
-@@ -399,9 +411,9 @@ static int add_unreachable_routes_to_gredev(const char *ns1, const char *ns2, co
- #define GSO_SIZE 5000
- #define GSO_TCP_PORT 9000
- /* This tests the fix from commit ea0371f78799 ("net: fix GSO in bpf_lwt_push_ip_encap") */
--static int test_gso_fix(const char *ns1, const char *ns3, int family)
-+static int test_gso_fix(const char *ns1, const char *ns3, int family,
-+			const char *ip_addr)
- {
--	const char *ip_addr = family == AF_INET ? IP4_ADDR_DST : IP6_ADDR_DST;
- 	char gso_packet[GSO_SIZE] = {};
- 	struct nstoken *nstoken = NULL;
- 	int sfd, cfd, afd;
-@@ -490,12 +502,11 @@ static int check_ping_fails(const char *ns1)
- #define INGRESS false
- #define IPV4_ENCAP true
- #define IPV6_ENCAP false
--static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
-+static void lwt_ip_encap(const char *sec, bool egress, const char *vrf)
- {
- 	char ns1[NETNS_NAME_SIZE] = NETNS_BASE "-1-";
- 	char ns2[NETNS_NAME_SIZE] = NETNS_BASE "-2-";
- 	char ns3[NETNS_NAME_SIZE] = NETNS_BASE "-3-";
--	char *sec = ipv4_encap ?  "encap_gre" : "encap_gre6";
- 
- 	if (!vrf)
- 		return;
-@@ -540,7 +551,8 @@ static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
- 	 * source IP/device, which is easy to do with ping but hard with TCP.
- 	 */
- 	if (egress && !vrf[0]) {
--		if (!ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET), "test GSO"))
-+		if (!ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET, IP4_ADDR_DST),
-+			       "test GSO"))
- 			goto out;
- 	}
- 
-@@ -565,37 +577,100 @@ static void lwt_ip_encap(bool ipv4_encap, bool egress, const char *vrf)
- void test_lwt_ip_encap_vrf_ipv6(void)
- {
- 	if (test__start_subtest("egress"))
--		lwt_ip_encap(IPV6_ENCAP, EGRESS, "vrf red");
-+		lwt_ip_encap("encap_gre6", EGRESS, "vrf red");
- 
- 	if (test__start_subtest("ingress"))
--		lwt_ip_encap(IPV6_ENCAP, INGRESS, "vrf red");
-+		lwt_ip_encap("encap_gre6", INGRESS, "vrf red");
- }
- 
- void test_lwt_ip_encap_vrf_ipv4(void)
- {
- 	if (test__start_subtest("egress"))
--		lwt_ip_encap(IPV4_ENCAP, EGRESS, "vrf red");
-+		lwt_ip_encap("encap_gre", EGRESS, "vrf red");
- 
- 	if (test__start_subtest("ingress"))
--		lwt_ip_encap(IPV4_ENCAP, INGRESS, "vrf red");
-+		lwt_ip_encap("encap_gre", INGRESS, "vrf red");
- }
- 
- void test_lwt_ip_encap_ipv6(void)
- {
- 	if (test__start_subtest("egress"))
--		lwt_ip_encap(IPV6_ENCAP, EGRESS, "");
-+		lwt_ip_encap("encap_gre6", EGRESS, "");
- 
- 	if (test__start_subtest("ingress"))
--		lwt_ip_encap(IPV6_ENCAP, INGRESS, "");
-+		lwt_ip_encap("encap_gre6", INGRESS, "");
- }
- 
- void test_lwt_ip_encap_ipv4(void)
- {
- 	if (test__start_subtest("egress"))
--		lwt_ip_encap(IPV4_ENCAP, EGRESS, "");
-+		lwt_ip_encap("encap_gre", EGRESS, "");
-+
-+	if (test__start_subtest("ingress"))
-+		lwt_ip_encap("encap_gre", INGRESS, "");
-+}
-+
-+void test_lwt_ip_encap_ipip(void)
-+{
-+	if (test__start_subtest("egress"))
-+		lwt_ip_encap("encap_ipip", EGRESS, "");
- 
- 	if (test__start_subtest("ingress"))
--		lwt_ip_encap(IPV4_ENCAP, INGRESS, "");
-+		lwt_ip_encap("encap_ipip", INGRESS, "");
-+}
-+
-+/*
-+ * An IPIP tunnel from NS1 (IP4_ADDR_1) to NS3 (IP4_ADDR_4) over the top
-+ * route. NS2 forwards the TCP GSO packets of the tunnel through a LWT_XMIT
-+ * program that encaps them with an IP/GRE header to IP4_ADDR_GRE.
-+ *
-+ *   TCP: TUN_1->[IPIP at NS1]->[GRE encap at NS2 xmit]->GRE:decap->
-+ *        IPIP:decap->TUN_4
-+ *   replies go TUN_4->[IPIP at NS3]->IPIP:decap at NS1->TUN_1
-+ *
-+ * TUN_1 is in 10.0.0.0/8: read as a TCP header, the inner IPv4 header has
-+ * a data offset below 5 at the byte of its source address.
-+ */
-+void test_lwt_ip_encap_tunnel(void)
-+{
-+	char ns1[NETNS_NAME_SIZE] = NETNS_BASE "-1-";
-+	char ns2[NETNS_NAME_SIZE] = NETNS_BASE "-2-";
-+	char ns3[NETNS_NAME_SIZE] = NETNS_BASE "-3-";
-+
-+	if (!ASSERT_OK(create_ns(ns1, NETNS_NAME_SIZE), "create ns1"))
-+		goto out;
-+	if (!ASSERT_OK(create_ns(ns2, NETNS_NAME_SIZE), "create ns2"))
-+		goto out;
-+	if (!ASSERT_OK(create_ns(ns3, NETNS_NAME_SIZE), "create ns3"))
-+		goto out;
-+
-+	if (!ASSERT_OK(setup_network(ns1, ns2, ns3, ""), "setup network"))
-+		goto out;
-+
-+	SYS(out, "ip -n %s tunnel add ipip_out mode ipip local %s remote %s",
-+	    ns1, IP4_ADDR_1, IP4_ADDR_4);
-+	SYS(out, "ip -n %s link set ipip_out up", ns1);
-+	SYS(out, "ip -n %s a add %s/32 dev ipip_out", ns1, IP4_ADDR_TUN_1);
-+	SYS(out, "ip -n %s route add %s/32 dev ipip_out", ns1, IP4_ADDR_TUN_4);
-+	SYS(out, "ip -n %s tunnel add ipip_in mode ipip local %s remote %s",
-+	    ns3, IP4_ADDR_4, IP4_ADDR_1);
-+	SYS(out, "ip -n %s link set ipip_in up", ns3);
-+	SYS(out, "ip -n %s a add %s/32 dev ipip_in", ns3, IP4_ADDR_TUN_4);
-+	SYS(out, "ip -n %s route add %s/32 dev ipip_in", ns3, IP4_ADDR_TUN_1);
-+
-+	/* NS2 reaches the tunnel end in NS3 only through the GRE encap */
-+	SYS(out, "ip netns exec %s ethtool -K %s tx-gre-segmentation off",
-+	    ns2, "veth3");
-+	SYS(out, "ip -n %s route del %s/32 dev veth3", ns2, IP4_ADDR_DST);
-+	SYS(out, "ip -n %s route add %s encap bpf xmit obj %s sec %s dev veth3",
-+	    ns2, IP4_ADDR_DST, BPF_FILE, "encap_gre");
-+
-+	ASSERT_OK(test_gso_fix(ns1, ns3, AF_INET, IP4_ADDR_TUN_4), "test GSO");
-+
-+out:
-+	SYS_NOFAIL("ip netns del %s", ns1);
-+	SYS_NOFAIL("ip netns del %s", ns2);
-+	SYS_NOFAIL("ip netns del %s", ns3);
- }
- 
- /*
-@@ -687,6 +762,7 @@ static void lwt_ip_encap_vxlan(bool ipv4_encap)
- 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_gre6, false);
- 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_vxlan, false);
- 	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_vxlan6, false);
-+	bpf_program__set_autoload(skel->progs.bpf_lwt_encap_ipip, false);
- 	bpf_program__set_autoload(skel->progs.fexit_lwt_push_ip_encap, true);
- 	skel->rodata->tgt_ip_version = ipv4_encap ? 4 : 6;
- 
-diff --git a/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c b/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
-index 4a934fccf8f5b..3cf0995cdab05 100644
---- a/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
-+++ b/tools/testing/selftests/bpf/progs/test_lwt_ip_encap.c
-@@ -189,6 +189,39 @@ int bpf_lwt_encap_vxlan6(struct __sk_buff *skb)
- 	return BPF_LWT_REROUTE;
- }
- 
-+SEC("encap_ipip")
-+int bpf_lwt_encap_ipip(struct __sk_buff *skb)
-+{
-+	struct iphdr iph;
-+	int err;
-+
-+	memset(&iph, 0, sizeof(iph));
-+
-+	iph.ihl = 5;
-+	iph.version = 4;
-+	iph.ttl = 0x40;
-+	if (skb->protocol == bpf_htons(ETH_P_IP))
-+		iph.protocol = 4;  /* IPPROTO_IPIP */
-+	else
-+		iph.protocol = 41;  /* IPPROTO_IPV6 */
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+	iph.saddr = 0x640110ac;  /* 172.16.1.100 */
-+	iph.daddr = 0x641010ac;  /* 172.16.16.100 */
-+#elif __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
-+	iph.saddr = 0xac100164;  /* 172.16.1.100 */
-+	iph.daddr = 0xac101064;  /* 172.16.16.100 */
-+#else
-+#error "Fix your compiler's __BYTE_ORDER__?!"
-+#endif
-+	iph.tot_len = bpf_htons(skb->len + sizeof(iph));
-+
-+	err = bpf_lwt_push_encap(skb, BPF_LWT_ENCAP_IP, &iph, sizeof(iph));
-+	if (err)
-+		return BPF_DROP;
-+
-+	return BPF_LWT_REROUTE;
-+}
-+
- volatile const int tgt_ip_version;
- 
- __u16 transport_hdr = 0;
+Indeed. :) Do they have any roadmap for that?
+
+> I think it's entirely reasonable for a container
+> manager to delegate the uid mapping to a service.  I think it's not
+> especially reasonable to delegate the actual creation of the container
+> to a service.
+
+Okay, fair. Rootless Docker starts its containers from a service already,
+but for Podman, that'd be a big change.
+
+> 1. Have nnp-light, which is like nnp except with an escape hatch like
+> in my patches.  (And maybe this doesn't even need LSM hooks.)
+
+This seems better to me, yeah. NNP stays what it is for everybody who
+relies on it, and whoever wants to cover an entire host can ask for the
+light one.
+
+It also works in a quick PoC, on v7.4-rc7: a second flag that exec
+treats just like NNP, and that CLONE_NEWUSER clears in clone(),
+unshare(), and setns(). That's about 15 lines, without any LSM hook.
+
+I think you're right about the hooks. NNP needs them because an LSM policy
+may rely on it, but nobody can rely on a new flag that's documented to
+go away with the next user namespace.
+
+I'd want two things from it:
+
+- A name and a prctl() of its own, so that nobody takes it for NNP by
+  mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+  would keep reporting only NNP.
+- It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+  and io_uring.
+
+With that, I don't think we'd need 2 or 3?
+
+-Kees
+
 -- 
-2.53.0
-
+Kees Cook
