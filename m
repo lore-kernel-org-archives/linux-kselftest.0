@@ -1,75 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563548;
-	b=Q3paYtQjleEp/yVE113oOrF3znfTRAx8J4ZaGnt0pjytBku1DeJlKq1/DxHrVkrsVLUw
-	 adVpWBQKRZJPf408iRpW8NhnCk6w5BBiDFUncI+OQW2YrG15ciQmlPHCor/7DXfz47PHt
-	 kyf4WlIXcCcExNuA+e93AGUxQDmLKZkq46tvNG1kYIPMm9hjjD8fl4Rg76ybDX1K08JrG
-	 tlrspboK4fKIbsP3yMqpYhfDYMNHpoX8zfbhX4Sh84Bp9jSFz5v48vlBxuqaWprx+NAs0
-	 3XMtPOmfMKBsEd2kfprnzVHD78TSt8fLMUL99tvrBMolUx1F3sWGDp+IMFn0VZCqYag==
+	t=1797564211;
+	b=2M8Hp6a7q0QmuSUOR0JelVzeiu2Tm81oo1dug/e9ZmVTXCFsfMfsikqVBX065Sp9aI3h
+	 BRll9eGiMotlkM6U3/B96yFe+pmC+RcayY8acV1yZeTohM+M788a9sbQ6/6TOK4Pn3c2R
+	 aG7gsYOmmcifOMLutOLN1RFxNiMkq0lqMdjmfKN2J+vZYs2QlWVao3gVZckU8C99u8m4m
+	 NSu/rHkcPnp6bn4HCe/XRRwsArj1RYx4JZRnK2ufUf/a0yfLj8zzxmCqXAk23uvLKKDBt
+	 9zusbcr0TXLmVIE6Q/AzH84sHZR421gqNkpOadn8Btyl216JbIkIZtga9gJ222qoetQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563548;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dWVRc0Pli45skkgxmaOJv6S3f3U3W1UQoejUHU7/HIs=;
-	b=SFTzgJBN4bNDnkuiSgnTN+sNQZiDjhsvwy6aQ+qp0UF0TJpt3OcxixAxrpccAnhsylQC
-	 sqLWb4GfWOS3QMHPK1aW2p+IREJJ1/sK/y8quWpkJn9kpVZqmWJzqq/1ZEYGjdnfQQ215
-	 hrg04fSRLQUeTKCWTSAnjGs6Cku1KYeeIipGBYrmGGwvPkBi6eERU5zMnvPDL7A26o+cx
-	 5jTsd9OBHoYChP/Qht3slaxJX0z7jJbMwdD7+VEfAWjc1AZyVmP3Z2QFuDcfLTV5M2hy3
-	 YSME2DO4YwmYK9mUEA0gXsT4/enkVwN/+60HiUxfNZWuPW7zh+oZOVkqBs74bMvGNxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564211;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=KzrLzG++z/pm4GaUtxTCIZDCKbviCLSAGogsfTWY6OE=;
+	b=VRzmaHqM6qjzZZFwfonhZ4GAxdSf0sG0T21TC6SoBSlHPCZ6L2s5OILxuDALX+fjCj/o
+	 ScZe1r+iYjGE+jAzjPONGkgN6Esd/RJQe+MxPHl5Tt8DSkrcU9z1NYJaLKUtKc4Ub77R5
+	 zxWVJi8+2HyRmCB05U+nYVtOSm079h7slj6jgkwCRu6C+imZutCxZfc31UH7/wHVXPTk9
+	 mm9MQu1ooWG1rIlW5Jgi2VHxrmkfLIJdrpqnny10tZkFfJNtn+g/n98W0AZU3fR1QyLJT
+	 faHr3jdJlrhwmsb7lP9fYkVtqKnCxZV0BxYdFdFKiKyWp4aoHqS6oc4wN3bECYoNjlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKYpocjx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGRyEYs+;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 58F59606A31D;
-	Fri, 18 Dec 2026 03:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E6F606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 03:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E6F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKYpocjx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6B6231F000D9;
-	Fri, 18 Dec 2026 03:12:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797563547;
-	bh=dWVRc0Pli45skkgxmaOJv6S3f3U3W1UQoejUHU7/HIs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HKYpocjxqAJ0Aht8ni9sDfxQeOdsfEzuIJT9uaIPvzrzUeMH1iNLUxWu01SCU0xrT
-	 tXGQUHqRvvY+U8K05MCgFkc3Wa9fMcMIyI/e/I8wp6GYh6Fz3EbAm+AdA7+vvVeHRz
-	 v5mhm/ivRxEyTLGyzUytZnE2cih/1OqHSQvCYbmyz+Yn0aIVKznh1sfOTSnpVUE7BK
-	 NFxAPPgwJGcQd+FN2/5qJL+8o6vUQlEWyYsPqi5Ywwy4XzTIYg1yNv4OIrYNvd0tus
-	 R4Tljh4FZBDK/+TDNJ9fRJpjvPEVfU60aTXch3LKYdXKzvC5rYr4ky5w/MSQsD5iiM
-	 Zhn6VeyHd1MpA==
-Date: Fri, 18 Dec 2026 05:12:24 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <aySkmM5yK6Jt0HHs@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <aySFAiD6byH5-1Zs@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGRyEYs+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797564210; x=1829100210;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=KzrLzG++z/pm4GaUtxTCIZDCKbviCLSAGogsfTWY6OE=;
+  b=qGRyEYs+SBluOn6jt+Nr9Zm3EsC1+iT285XkEiV6p+MYQam517XDtGZ3
+   tk8F2MZbeJ9LP4fGve+ZUNAK8fG4gyWyXWZvRtYpqEWlxkJl3v6hSyPAS
+   8T9wt0f+tNFm39V+jW3RqI/PCppKjDk9wl8xQRevisLCKENiCKA9/tfRV
+   VsjnhwKYShSe7sb54jkyndYAhSkogZCmtokbOkiekSrmNogtRheSegsH6
+   CJcl6rVE0x0R8/PEpq5jh5d5y/thf9Qxzcgv8LRiRbjnX90tSYSrg/jX5
+   sFBFAXg1KVYO+zFsFctaZBwAPISpMo+zWTmOMYlp2dA7GpOgclvFukVvp
+   g==;
+X-CSE-ConnectionGUID: Szp1etgnQwqbb0+jBLWiVg==
+X-CSE-MsgGUID: cty05UyiSpKhNnhMt5hDvA==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37057599"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 03:23:13 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:25229]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id dd986d78-8f82-448d-b1e8-0c94c448ff09; Fri, 18 Dec 2026 03:23:13 +0000 (UTC)
+X-Farcaster-Flow-ID: dd986d78-8f82-448d-b1e8-0c94c448ff09
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 03:23:12 +0000
+Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 03:23:11 +0000
+From: Jimmy Zuber <jamz@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris
+	<jiharris@nvidia.com>, Horst Birthelmer <horst@birthelmer.de>, Luis Henriques
+	<luis@igalia.com>, NeilBrown <neil@brown.name>, Joanne Koong
+	<joannelkoong@gmail.com>
+Subject: Re: [PATCH v9 0/3] fuse: atomic open
+Date: Fri, 18 Dec 2026 03:23:02 +0000
+Message-ID: <20261218032302.1339779-1-jamz@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAJfpegs3VUTFMsARxOWCpoD2+RZjL9=SNerKnLCCkPBod5D9-g@mail.gmail.com>
+References: <CAJfpegs3VUTFMsARxOWCpoD2+RZjL9=SNerKnLCCkPBod5D9-g@mail.gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,37 +87,27 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aySFAiD6byH5-1Zs@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Fri, Dec 18, 2026 at 02:57:38AM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> > ...
-> 
-> Mind the few minor Sashiko issues, I think this is the first version I
-> can fully stand behind.
-> 
-> And it also pushes forward lockdown-hibernate progress.
+Hi Miklos,
 
-Sashiko issues were easy to sort out.
+I prototyped FUSE_OPEN_ATOMIC on a network file system server (about
+1.2 ms per round trip) and measured v9 on a 32-CPU client (Xeon
+Sapphire Rapids), with the server's support switched off and on:
 
-I also s/tpm2_sessions_init/tpm2_integrity_init/ as after these changes
-that fits taxonomically better.
+- Uncached open+close, 1 thread: 511 -> 616 ops/s, median latency
+  1.94 -> 1.59 ms.
+- Uncached open+close, 16 threads: 5598 -> 7089 ops/s, median latency
+  2.69 -> 1.89 ms.
+- O_CREAT open of an existing file, 16 threads: 5783 -> 8477 ops/s,
+  median latency 2.68 -> 1.76 ms.
+- O_CREAT|O_EXCL create, 1 thread: 168 -> 207 ops/s, median latency
+  5.81 -> 4.57 ms.
 
-Finally, to help with QA of features like this I brought back a feature
-to tpm2sh that I removed year ago because the core tpm2-protocol crate
-was too immature then.
+Happy to share the harness and full results.
 
-Taking the benefit of tpm2-protocols complex zerocopy pointer types for
-the on-wire data, the upcoming tpm2sh version can:
-
-	tpm2sh serve --vtpm <path to persistent storage>
-
-I also made the interface compatible with QEMU's wirings used normally
-for swtpm. This can be equally used as TPM emulator in kernel testing.
-
-As of now, I would recommend swtpm tho because this is still a new and
-immature feature.  Not yet available but ought to be soon...
-
-Br, Jarkko
+Thanks,
+Jimmy
