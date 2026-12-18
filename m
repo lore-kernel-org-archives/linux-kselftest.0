@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581966;
-	b=TOx86uV/1rru8o/2Oe5NQX+BoTqB2nDIvoDAGSLE3sdTxdTTKBsy4eTC8f+dsO206VXq
-	 0CT9WfPEhaacZjmpf70TZ7iY0zMbqe0WGf/Nktm5MyWPd3ty3l0My8bexs1iAu3Om8QfP
-	 QljeL0GVqCvBj+3uJpcMf/k+QAb2k6e9Ls55BEy9yb/qTVf08Bf4/ABDCvMjXwTShsQq9
-	 QDr7ENMDX4NJsahNnHyW0jFKGzOPyud6LfpHWHPcMrSxMl5bTimPBk+YSgLaaa+NTEqt+
-	 ZM3j8Z9nzAndNZo6Tqx1Gt9TkrtbWw8lpD1toz9tFEwY7UTWeW3KWUY6JH/lM9ZyVUg==
+	t=1797583059;
+	b=zeJXT1sOp9DM/+QqB3yhdGlUr84Y30qoQOGhfpatrryxd6NjMaPmLfGMbNOj2EzgLapq
+	 H/iIlPE/MJirubeN3s+aETOhL+EJgU7/NH2JA/bQTC3nWaHV7AKygKoJtQHYuRyLrQnPq
+	 gyP2eCNq3HQ6bLQ9XQQoxczxjuFIu0E2VFz2Hg+XtbJTIeoMmMmDXF0fz/+WzjkjTP6Q+
+	 siTX1VV9rAjfeof351A9Vs3baNjsf4oKus88tZEDbHnLuhn5kC8o/mWrVNnTnNz8yrYUu
+	 KVM5J5S1re0XPwTuwYeUH2Z7lVOp8+eoAC7NWSI+3hFpYqUOPDCKaTeFOkBM4Xx15ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581966;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
-	b=K+li3K6mluMkQOc3H427blo/d2NVX3/atgB/Kc6paliyra5HEndCDSOI8AwbC5QOn/kh
-	 +Q6L1LHe7yy0kNdV80jwCSsWDpZPW+aL2bw/QEOwiMq5FWItImZoYZiPBm8AaLt0KJR8Q
-	 eWur6K4ZIK6G9SF/5emkKLaOx2FCycwv+GrnaS0gMcrYrySvnTwnmFwaXZJ16kNDZ98OL
-	 +gPFO05H1LxXj1IOC8n8e0qAlyzmC8xOioqUXrhSlBGc++FJ5Rtw2gMJ1MjEhPklTyZDh
-	 rPE4GYtFgWASdlWcFP8PhBTBAAr6onn9qoXDzPbdDpzsHceVS76wfJV+fLto+IE1LEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
+	b=q+GVT9olufdnIaIC4ovzDza1hDQk6qichgkAiVM0yFJ7K1RYu7Smm6QAj1NQ63+gX3Vs
+	 JRu3MWqURbJ+z233z+iuMCCS13L0nZoIW9BmmNkeawNmkMb01uk/Qlpkm5uvNpkwMzpT7
+	 IIFkR0nfChM+TZ/k4jNgVfGkrLdfrpP0VbI3RWrs2SgvBWZVJ20f3t6jk1bVhbJVzO4Yu
+	 raJhf4Qr11qKadcRUy/ZIJiaiiu05iogT98Kgv3smsLHztTHVoBeY24EXFaz8gRfh3sZP
+	 iMWlFpCRvWn7kTNPrsbdbJeSo+9uEwAPUprJstIXbCX7bM4VhX6onJqyc/ZpIGvMPNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+CpYRvl;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67409606A32E;
-	Fri, 18 Dec 2026 08:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C93606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 08:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C93606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2841F000DA;
-	Fri, 18 Dec 2026 08:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581966;
-	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X30gvGsrhiXllfk+Kyrp7XgD6p0ZNWW2QrMGgCY2vV2Fi30jOx9bt4+d8pT/LUXOU
-	 fzWfqkjMAT8j7+KgaGoVrUucevIDiI5cviSTr72REaNOs9+Ua44MPiIOuMYZPPbF9Q
-	 KRE1SX/cZHyINvLr42A1PD0JzTzBOPK64xLRwOGWM6DJ+INhhRv1PWulN/vfOhRhd7
-	 OvgAwk6hxRmUbj7lwId3Pl9LqyaDwv6I6Bpa4PglwbPNaTIEO+K5E4nO/jQJZMcN7F
-	 iYU5TFeDFVdyjg+ZIVrbT4dLRMv4cO+x5TZnOydM1QBzSl4quL9M2nvSBf98GpXWRK
-	 NS17IBViv8RNg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Shuah Khan <shuah@kernel.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: xsk: drop the zero-copy tailroom
-Date: Fri, 18 Dec 2026 09:19:03 +0100
-Message-ID: <20261218081905.831289-3-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218081905.831289-1-bjorn@kernel.org>
-References: <20261218081905.831289-1-bjorn@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+CpYRvl
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so3225965e9.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 00:37:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797583057; x=1798187857; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
+        b=s+CpYRvlk6ld09N2xCoDeU5yFNSR3yvuXzinGLq68UjZ+2EgEu5rcDXPms9nzoH2p4
+         lXmo/pXTfChnY+gEJgiy9n/NBh2pbXMZcG/USo6dXC6Tp/BRzr8zBD7JNtJ5yiUZ8tWO
+         mvR5H7rKQ8RRG2EYAkqYi7J73k8oS3MzqVWh7IPevK2WCz9Rvfocxd6y/lf14ILI3hgF
+         yv6odR4OtswhQJPhd5IfA00HqWqTNLz3Qg5z022jpdY/MNOecggTSESwUsqx2jcY6LPW
+         bDEr43V2IJ8YRCOS0ctjOqpPpb0xI2SWasEnBNsKdX+Y6f20SefvjGseAXSx6T8BUX6W
+         1gVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797583057; x=1798187857;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
+        b=0CGutTMV9VEnxATFPonsdZQwm6SYvy5vNZp+b2fIBS4BYZWb/FqL7NSTjxqCncSqxM
+         l7PJp9CYKCrwPAGQ2/QJHdxhX5eJp6J9VfEdtP2bRIckdZ1O3DRN5h16dxRhj8Sr91lw
+         IZEcK/N0bUiHQy1FVvHYUmNwriricW9yTee1/LU1RWQ4DuraUV/lIkKv/L5iQydnkIaM
+         xZPJ455BCw9dGhMSBudyKv9nDHZT9cq0olB9v+w2NvYn+/u1wkUpaHSgGR+LWitxRONR
+         uHIQqFD+yTu/qsOG2/AlP+W0AuU8cXLbW/1mSICmy36XAuHa0zZFve+4t1DlDTP5VuuL
+         4MWA==
+X-Forwarded-Encrypted: i=1; AL+hErHtCql4JSeDdtc4tWy88PjW0gi+A7DQWFcnrUqR5sYEQ2+xvuSq+Z3Hub/ysPAUA5ERd2ASwYlS7UY9of2PZvU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6NbvI4ufcuG6PrArRAlGEus84y2I/gYnY1tVwHkO1jJvAr8Qb
+	JjauIemLQ+YhzZldY9djkCGy3nnNy0qAoyRqfNyXcu7t1/sUQ474+V3K
+X-Gm-Gg: AZFdTZcg2SfFq5tIyLj4lyNFd1ciesYChdbnqZz2tHjCxNea+Aw/rra3y72mx2eCaKp
+	9HuqbMp+C9lDbpXQIKflm4nFgzVHtgYbJcq2g1UuP/VvTq+cbHN2XoLovOGnAC5TR088GyV3EZ8
+	n+UGH3VrEOhADWs9yGCTmoZlIvmRuLtsnCIBKfZuCEgQwROS8d/WYuBg+ct7lQBFVz90LGw6hEQ
+	JC4rcXRbonXGlmawZrHIJjJbA7k7pSYoIg5kKHiI9cbX9KHUrsxHtga6s+mTggj4Dr954QF56UC
+	O3JuU3kxl3ThujO9z8Fx8BaMFEzhgXXCfm9ODhm5w70w2oNq5+ct25tyeEHbfvzRDA/0qssxPSG
+	kMM/p0uDAh3nCmfxyapMr4P7LUb6CQGNWy0y3Ifnyi+etyHgtdPnnLiU6kPLdsLU5BG0Ig42q5t
+	/sdliklx7+7VF762RvHyLw4zR6S668VCRXrkxli67/r2Q0Hai6G3cR0XM/XBc7+7nBJgNMy4H3m
+	cekYb4Yy5cF6J4P4fET3eGvOgpx9o1IOPUEh9HDcgiZXs8nBLXrMyc/+hrGS48ZXuweX9MLoNDs
+	/psFLefN1bRRpUcJmXzIYJlF8mEc2IIbA2xMsHX6uJGBXkPpBwX8i2HEh713jktKNg4ZblcnxfQ
+	=
+X-Received: by 2002:a05:600c:8283:b0:4bd:8348:62c1 with SMTP id 5b1f17b1804b1-4bd9e12966amr71506175e9.15.1797583056744;
+        Fri, 18 Dec 2026 00:37:36 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm329636405e9.15.2026.12.18.00.37.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:37:36 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:37:31 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 00/27] landlock: Selftest fixes and cleanups
+Message-ID: <20261218.f0698999ef34@gnoack.org>
+References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,171 +100,20 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 
-The previous patch gives zero-copy buffers the whole chunk, and the
-UMEM headroom limit no longer counts the shared info. RX_DROPPED still
-leaves room for the shared info when it sets the largest headroom, so
-it no longer tests the limit. XDP_ADJUST_TAIL_GROW_MULTI_BUFF takes the
-shared info off what the last fragment may grow by, but a fragment
-never held it.
+On Thu, Dec 17, 2026 at 06:10:50PM +0100, Günther Noack wrote:
+> A collection of Landlock Selftest fixes
+> =======================================
 
-Drop the shared info from both cases, and with it the expected veth
-failure of RX_DROPPED when the max_skb_frags sysctl is not 17.
-RX_DROPPED now fails on kernels without the previous patch.
+Apologies, please ignore this patch set for now.
 
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
+I missed the feedback from December 4th and that some of these commits
+are already in mic/next -- will send a v4 that takes that into
+account.
 
- tools/testing/selftests/drivers/net/xsk.py       | 11 +----------
- tools/testing/selftests/net/lib/xsk/test_xsk.c   | 10 ++++------
- tools/testing/selftests/net/lib/xsk/test_xsk.h   |  2 --
- tools/testing/selftests/net/lib/xsk/xskxceiver.c | 15 +--------------
- 4 files changed, 6 insertions(+), 32 deletions(-)
-
-diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
-index ebde81fa5140..62b64dec9afa 100755
---- a/tools/testing/selftests/drivers/net/xsk.py
-+++ b/tools/testing/selftests/drivers/net/xsk.py
-@@ -20,9 +20,7 @@ network namespace of its own. Each case runs with the local endpoint
- receiving in SKB and in DRV mode, e.g. test_xsk.drv_SEND_RECEIVE. The cases
- in VETH_XFAIL cannot pass over veth and are expected failures without being
- run. Only the initial network namespace has the net.core.max_skb_frags
--sysctl, so the remote endpoint assumes the default of 17. The cases in
--TAILROOM_CASES size the UMEM tailroom of each endpoint by its own value, so
--they are expected failures if the sysctl is not 17.
-+sysctl, so the remote endpoint assumes the default of 17.
- 
- With NETIF, the local endpoint runs in zero-copy mode once in each role that
- a case lists, e.g. test_xsk.rx_SEND_RECEIVE. It binds to the last queue of
-@@ -97,9 +95,6 @@ VETH_XFAIL = {
-     (None, "HW_SW_MIN_RING_SIZE"): "veth has no HW rings",
-     (None, "HW_SW_MAX_RING_SIZE"): "veth has no HW rings",
- }
--# Cases not in VETH_XFAIL that size the UMEM tailroom by
--# net.core.max_skb_frags.
--TAILROOM_CASES = ("STAT_RX_DROPPED",)
- 
- 
- @dataclass
-@@ -170,10 +165,6 @@ def _setup_veth(case):
- 
-     reason = VETH_XFAIL.get((case.mode, case.name),
-                             VETH_XFAIL.get((None, case.name)))
--    if not reason and case.name in TAILROOM_CASES and \
--       max_skb_frags != DEFAULT_SKB_FRAGS:
--        reason = (f"the remote endpoint takes max_skb_frags as "
--                  f"{DEFAULT_SKB_FRAGS}, not {max_skb_frags}")
-     if reason:
-         raise KsftXfailEx(reason)
-     # An skb takes a descriptor for its linear part and one per frag.
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-index 2aadb95c61fa..e46a9c50bc51 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-@@ -2212,17 +2212,16 @@ int testapp_headroom(struct test_spec *test)
- int testapp_stats_rx_dropped(struct test_spec *test)
- {
- 	struct xsk_umem_info *umem = test->ifobj_rx->xsk->umem;
--	u32 umem_tr = xsk_get_cap(test, umem_tailroom);
- 
- 	if (test->mode == TEST_MODE_ZC) {
- 		ksft_print_msg("Can not run RX_DROPPED test for ZC mode\n");
- 		return TEST_SKIP;
- 	}
- 
--	if (pkt_stream_replace_half(test, (MIN_PKT_SIZE * 3) + umem_tr, 0))
-+	if (pkt_stream_replace_half(test, MIN_PKT_SIZE * 3, 0))
- 		return TEST_FAILURE;
- 	umem->frame_headroom = umem->frame_size -
--		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2) - umem_tr;
-+		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2);
- 	if (pkt_stream_receive_half(test))
- 		return TEST_FAILURE;
- 	test->ifobj_rx->validation_func = validate_rx_dropped;
-@@ -2855,12 +2854,11 @@ int testapp_adjust_tail_grow_mb(struct test_spec *test)
- 	 * pkt_len, expect that it will be broken down to 2 descs each
- 	 * with 3k payload;
- 	 *
--	 * 4k is truesize, 3k payload, 256 HR, 320 TR;
-+	 * 4k is truesize, 3k payload, 256 HR;
- 	 */
- 	grow_size = XSK_UMEM__MAX_FRAME_SIZE -
- 		    XSK_UMEM__LARGE_FRAME_SIZE -
--		    XDP_PACKET_HEADROOM -
--		    xsk_get_cap(test, umem_tailroom);
-+		    XDP_PACKET_HEADROOM;
- 	test->mtu = MAX_ETH_JUMBO_SIZE;
- 
- 	return testapp_adjust_tail(test, grow_size, XSK_UMEM__LARGE_FRAME_SIZE * 2);
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-index 872e15206b48..341eebc42fe7 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-@@ -31,7 +31,6 @@
- #define USLEEP_MAX			10000
- 
- #define MAX_SKB_FRAGS_PATH "/proc/sys/net/core/max_skb_frags"
--#define SMP_CACHE_BYTES_PATH "/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size"
- 
- extern bool opt_verbose;
- /* The smallest test packet, set by xsk_set_flow() */
-@@ -133,7 +132,6 @@ struct xsk_caps {
- 	u32 flags;
- 	u32 xdp_zc_max_segs;
- 	u32 max_skb_frags;
--	u32 umem_tailroom;
- 	u32 tx_max_pending;
- 	u8 mac[ETH_ALEN];
- };
-diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-index bc92de5e8323..04a85da566bd 100644
---- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-+++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-@@ -519,7 +519,6 @@ static int setup_peer(struct ifobject *local, struct ifobject *shadow,
- 
- int main(int argc, char **argv)
- {
--	u32 cache_line_size, max_frags, umem_tailroom;
- 	struct ifobject *ifobj_tx, *ifobj_rx;
- 	const struct test_spec *test_to_run;
- 	struct ifobject *shadow_ifobj;
-@@ -527,6 +526,7 @@ int main(int argc, char **argv)
- 	struct xsk_peer *peer = NULL;
- 	struct test_spec test = {};
- 	int ret = TEST_FAILURE;
-+	u32 max_frags;
- 	u32 caps;
- 	int err;
- 
-@@ -546,12 +546,6 @@ int main(int argc, char **argv)
- 	/* Line-buffer stdout so verdicts reach a capturing launcher live. */
- 	ksft_print_header();
- 
--	cache_line_size = read_procfs_val(SMP_CACHE_BYTES_PATH);
--	if (!cache_line_size) {
--		ksft_print_msg("Can't get SMP_CACHE_BYTES from system, using default (64)\n");
--		cache_line_size = 64;
--	}
--
- 	max_frags = read_procfs_val(MAX_SKB_FRAGS_PATH);
- 	if (!max_frags) {
- 		ksft_print_msg("Can't get MAX_SKB_FRAGS from system, using default (17)\n");
-@@ -560,13 +554,6 @@ int main(int argc, char **argv)
- 	ifobj_tx->caps.max_skb_frags = max_frags;
- 	ifobj_rx->caps.max_skb_frags = max_frags;
- 
--	/* 48 bytes is a part of skb_shared_info w/o frags array;
--	 * 16 bytes is sizeof(skb_frag_t)
--	 */
--	umem_tailroom = ALIGN(48 + (max_frags * 16), cache_line_size);
--	ifobj_tx->caps.umem_tailroom = umem_tailroom;
--	ifobj_rx->caps.umem_tailroom = umem_tailroom;
--
- 	test_to_run = find_test(opt_run_test);
- 	if (!test_to_run) {
- 		ksft_print_msg("Error: test %u does not exist.\n", opt_run_test);
--- 
-2.53.1
-
+Thanks,
+–Günther
