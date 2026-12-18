@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614212;
-	b=fv1m8Hin8EhFbcQe03OnW/tXHT3f0endksTzdgtmb8u8xw7HEm883tELygC8l9F7VIbb
-	 qgBE8Fbmr8XUPHt+hPpS+Ft62rWY0Ah7dZorUzxc09kKdSNNJuKIyvSPUO7UA6W49EreD
-	 qSGOACCGcrA7HBIkI7D1oAM0rGffjowqEGxVIGs7LYDe/XIDIVQBQrZn825inzKcN35sZ
-	 Smc0/0YpruqvO3N+cZgeG/MeNUvPzjMdcDCD8H5838NfBXe7/Knwj9VseOJVcjiOFNetu
-	 zOL67+hqaYTYLrVB/1Xm/ee4CxTuSMcI5D+K9PMdSVPXbeMaInuASgZ+RqA6xyqmScw==
+	t=1797614213;
+	b=WhrsECHSinFtHS1MEWifmXWGXR9QkFQNASL8ebL78w1ARJtS8vJ89u8t9yB36wj5jd7b
+	 lr7mEUryAsz7e6N/vyXZQ2bmCeO4CmWXWvxE1AXq8VIOXcnKABFX02dPhwlsYUsuC9u13
+	 MR1QMPPj1TTAw5guAny7ZvLsJg+HhUFd0TAK5O+qra+dtNiZXFmWGzdM+m8/sr0m5B7Ij
+	 FAeojdK6wIDhn5Cbgr/mqsTAyNd1qi/l7LXtcoF0g+a4PPY80Hn93E01Pffm6DjNFgmrQ
+	 hAZzzrAXJnule2hqdqRXl4SC/rBZk6xi2Jc+cWqj0NFrT4JPrE+VvZlu1J+uS8tloTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614213;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9r8ZhrVFQaOXEeOjwk0pPacQDFl9YH6FPK2+BfAjQ8s=;
-	b=kqeX86D2VmoLXgTDVxgwrpCMdBn8Rkijs8jwrTgmlXrux6rHqvX6d+1k9zRsYgD38Sar
-	 h/T8zB9hPI/aEtqnJKgNq4v0H2BDr/BDBHs0NjzUM/M9Hu0EPXZfY9TR4I8xc7swxeJA2
-	 +hyB0nt+TpEZQ35VJeYS8b25eqAhQM9cNLk8NBofYlusaZNuNxyo6NhZFHwKjSIUft6v8
-	 QKsm9eMvoEygRYsupOIz+cMV0/0+2BK6LNK6jfZND6zgICcriGJvcuEoJzjh42v688PG0
-	 cX56893RLZKETH6WYRqdm6TXfFbNtpw7o5mI6avQltuZieXCtJgd56VH/NPC7C92LcQ==
+	bh=ym0nQvc1wwyTyV15WS4OIrSET4Qjv2mLZWNqG1HnwSs=;
+	b=vS6zKp15WGeNCUFxAdK2yB2vgB/LzCMe1/Cw9a/vTmL+9HyFYYgEprt0RzIYeLkzfwJN
+	 2u9RJPnik16YOhdcnjSTlcW1OonMca4mphe5YHbAuq4PQHyp/ITnBuH8z/m15YFwTBGxq
+	 9QUb/VpzsleKdhF7pHL9qTgC8hg1mtDaNNNHe8PGToX8rlpeQ8dXwaaOOc5L+zDxdSq5a
+	 BPsBJ+58UkKNXZaW0ql4FXNeflH5X1y8+VC4OKaA6zE3GVaZ4n/zn/BUBeK2aCdakHCyl
+	 0Hzzv1/oholkGWDoWxkQj4qyzXYoguvcpfhpeippuPn0cZVEA25TXOUfEZ35i8FUgsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wLlEHN5E;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hMac1UZS;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8E260A2625;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B872160A2627;
 	Fri, 18 Dec 2026 17:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D8E260A2625
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B872160A2627
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wLlEHN5E
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hMac1UZS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797614210;
-	bh=9r8ZhrVFQaOXEeOjwk0pPacQDFl9YH6FPK2+BfAjQ8s=;
+	bh=ym0nQvc1wwyTyV15WS4OIrSET4Qjv2mLZWNqG1HnwSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=wLlEHN5Es/oETfr0v9tTekkLlmBLCharAlxBOxyabLTZ31LCkYSkOgldKd1ky8/ei
-	 Vt9HMxg7/qxWCGY+cSCherufqk7Qo7YbRD+j1cqXhPfOjlZhIih2usr8KfMcUvfgqm
-	 qvQfp8x8R08nJ0OrpSC5jyVTlAjglxFfUtv4gfzpliOPNOvaTa6XPbJkfmIuaO6nPX
-	 bd3ZOdp6tOT6WFhks58J+mlbuKMrj0FLPyS0shZ7uvfa1uLpWHERb5oZqP2ieAGJ/v
-	 Ni6lPmWx2Fa1Fj1CjCWNH43Cpy//KYGvyYTUsA820ydxYT2SjxRmU97v7RotZGqcfo
-	 xF/7F+DT83tyg==
+	b=hMac1UZSCuarr3q8+4WH8mwytVFUbCWqJbl5mhjUKDavJ6IFu7zM17HO7/G5sEfno
+	 rWJSmH2h38XUHxNsHbSSIjQ2XkIs35RvjUOMKOcEsd5sSmxmXlkjtvruEF8BuyLXQZ
+	 Bs4uqGEilBu1cyg36guCuiB/ddj83MXM4cpKzBrqySIET5OlS7BJCze8OF5o6y5aSo
+	 Nc9uablA3dSaKZrrXeyrE1uuUJWpVTeVWft5HoNhKHTwWFmhK2PzzIEEG5IbjlyFYv
+	 X8+fWRyNolukEu/mmCGpGNXDVtxd1rGCKEjmkAp4QhHOyWrtqW5VCw1GjninhC8PGf
+	 2/+QQrot4TUvQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ823FNDzh67;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ8243HLzh68;
 	Fri, 18 Dec 2026 12:16:50 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -53,9 +53,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v17 40/51] sched/deadline: Keep the debt of a task across a change of parameters
-Date: Fri, 18 Dec 2026 12:16:32 -0500
-Message-ID: <592caa4fce5be7089758233cd25c13f7da61a661.1797611987.git.mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v17 41/51] selftests/sched: Test parameter changes in deadline_bw_test
+Date: Fri, 18 Dec 2026 12:16:33 -0500
+Message-ID: <83fb7dd5857ec7b4e7cbd776b63bc3fac8212d54.1797611987.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -70,932 +70,1842 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sched_setattr() leaves the period in progress of a deadline task on
-its old parameters. Commit 40767b0dc768 ("sched/deadline: Fix deadline
-parameter modification handling") chose this. A change that takes
-effect at once "would allow one to circumvent the CBS guarantees".
-Admission control counts the new bandwidth at once. The comment of
-that commit accepts the "temporary overloads" this causes, because
-tasks "will never consume more than promised".
+Add 18 cases to deadline_bw_test, for "sched/deadline: Keep the debt
+of a task across a change of parameters". The comment above each case
+gives its scenario.
 
-Two cases break that promise:
-- A task that cuts its runtime keeps the old one until the period
-  ends. Meanwhile, admission control can give the released bandwidth
-  to another task. A process that passes a large runtime back and
-  forth between two tasks repeats this every period. The overload is
-  then not temporary.
-- The timer of a throttled task stays armed for the old dl_period.
-  After a longer dl_period, it refills the task too early.
+These 10 cases fail on tip sched/core. They pass from that fix:
+- change_running_new_params
+- constrained_gap_change_running
+- change_constrained_new_params
+- setattr_blocked_new_period
+- period_grown_untouched
+- deadline_widened_asleep
+- period_shrunk_throttled
+- period_shrunk_throttled_started
+- runtime_raised_waited
+- params_swap_overload
 
-A task then gets more than its bandwidth, and other deadline tasks can
-miss their deadlines. The first case is Example 1 of [1].
-params_swap_overload, a test case added later in this series, builds
-it on one CPU with 70ms and 1ms every 100ms. Admission control counts
-at most 71% of the CPU for the two tasks. On tip sched/core, they take
-99%. With the whole series, they get 65%.
+constrained_gap_change_running waits more than a period after H is
+ready, before it starts T. The wakeup of H then starts a new period with
+all its runtime. Without the wait, a delay of the main thread could cut
+that runtime, and the case could fail.
 
-Two other fixes fall short:
-- The partial fix of [1] rejects a change of parameters. That would
-  break sched_setattr(), which is user-space ABI.
-- The comment of the commit above planned to release the old bandwidth
-  at the 0-lag time. The period in progress still runs on the old
-  parameters. In a user-space model of the CBS, another task was still
-  late. In that model, sched_setattr() also failed with EBUSY on 32%
-  of the changes, at 20% free bandwidth.
+params_swap_overload builds Example 1 of Tang, Anderson and Abeni
+(RTNS 2021). The case moves a runtime of 70ms back and forth between
+two tasks with sched_setattr(). Admission control grants them 71% of
+the CPU.
+Without the debt fix, they take nearly all of it.
 
-Fix this by applying the new parameters to the period in progress. A
-task that ran ahead of its old reservation keeps that lead as a debt.
-It repays the debt at the new bandwidth, which admission control
-already counts:
-- An awake task goes on with its runtime left, up to the new
-  dl_runtime.
-- Its next period starts when the new bandwidth has supplied the debt
-  and that runtime. A task with no runtime left waits until then.
-- With a new constrained deadline, the job that ran counts as a whole
-  job of the new parameters. Otherwise, the old job and the new jobs
-  right after it could ask for more in a window than either set of
-  parameters allows. A job that keeps no runtime ends now at the
-  latest: it has no demand after now.
+The other eight cases check that the next period after a change starts
+neither too early nor too late, as the debt fix sets it. They pass on
+tip sched/core and with the whole series.
 
-The comment of dl_setattr_place() gives every rule. sched_setattr()
-leaves the period of these tasks as it is:
-- a boosted task;
-- a task with no period in progress;
-- a task that comes back to the class with the same parameters.
-It sets dl_new_params on the last two. Their next enqueue then checks
-their runtime left, as a wakeup does. It also sets it on a boosted task
-whose parameters change: see below.
+return_case() gets two modes, where the task changes its own
+parameters while it runs and stays in SCHED_DEADLINE.
+change_running_new_params and change_constrained_new_params use them.
 
-With these rules, dl_next_period() must count from period_start.
-Commit 5ac69d37784b ("sched/deadline: Make sure the replenishment timer
-fires in the next period") made the timer fire at the next period.
-Nothing recorded the start of the period then. So dl_next_period()
-computes it from the deadline, and assumes that the deadline is
-dl_deadline after the start. The new rules can give a constrained task
-an earlier deadline. Its timer would then refill it early. This was
-found by reading. Two older cases break the same assumption:
-- sched_setattr() lengthens dl_deadline of a task whose period it
-  keeps, such as a boosted task. The Sashiko AI review found this
-  case.
-- A deboosted task keeps a deadline set from the relative deadline of
-  its donor.
-So dl_next_period() now returns period_start plus dl_period, and the
-timer fires at the next period. The replenishment sets the deadline
-from period_start too.
+run_p_cases() now waits after each case until total_bw and this_bw are
+back to their values before the case, or lower, for up to 10s. Each
+case runs in a one-CPU partition root made anew, which rebuilds the
+accounting. A task that exits before its 0-lag time stays counted
+across that rebuild, until that time. With a debt, this lasts for
+seconds. random_mix compares the bandwidth at its start and at its
+end. Without the wait, it failed in most runs right after
+params_swap_overload.
 
-A deboosted task now waits for its own next period. On tip sched/core, a
-shorter donor deadline made it refill early. In a reproducer with
-dl_deadline = dl_period = 50ms, a donor deadline of 20ms made it resume
-30ms early. A longer donor deadline made it refill late. In a second
-reproducer, a task that woke up with no runtime after its next period
-had begun waited about 200ms more. Now enqueue_dl_entity() starts a new
-period at once. Tasks now reach that branch, so it cancels their timer
-with cancel_replenish_timer(). Unlike hrtimer_try_to_cancel(), that
-drops the task reference of a queued timer.
+With the whole series, every case of deadline_bw_test that runs
+passes, PREEMPT_RT included. The runs were in x86 guests of 8 CPUs,
+with and without isolcpus=domain on one CPU, and also without
+CONFIG_CPUSETS. 21 cases skip in all of them: they need a setup that
+these runs lack, such as two isolated CPUs. No kernel warning is
+logged.
 
-A boosted task runs on the reservation of its donor. sched_setattr()
-records the parameters of its period. Its first enqueue after the
-deboost fits that period to the new parameters, as sched_setattr()
-does for a task that is not boosted. Without this, the debt could be
-lost at the deboost, or be repaid at the old bandwidth. In a
-reproducer, a task had 2s of runtime every 4s, and a debt of about
-0.95s. It changed its runtime to 1024ns. Then, while boosted, it
-changed to 3s of runtime every 4s. Without the record, its next period
-stayed 43 days ahead. It now comes 1.27s after the deboost.
-
-The task now records the release of its job when a period starts.
-dl_setattr_place() needs that release, and the deadline does not give
-it. After a change that lets the job go on, the deadline is the end of
-the job, or the next period. A deadline set from the relative deadline
-of a donor is not dl_deadline after the release either. A later change
-to a constrained deadline keeps the next period at least dl_period after
-the release. Taken from the deadline, the release would keep the next
-period days ahead after a debt counted at a tiny dl_runtime, boosted or
-not. A boosted task refills from its donor, so its own job keeps its
-release.
-
-User-space sees these changes:
-- New parameters apply at once. A task in debt waits until the debt is
-  repaid. A debt of 8ms at 5ms every 100ms takes 160ms.
-- Right after a change, sched_getattr() with
-  SCHED_GETATTR_FLAG_DL_DYNAMIC returns the runtime left and the
-  deadline under the new parameters. Without the flag, it returns the
-  same values as before.
-- A task in debt that leaves the class stays counted until the debt is
-  repaid. Meanwhile, sched_setattr() can refuse another task with
-  EBUSY. By reading, one window remains. The handler of the inactive
-  timer can already run at the change of parameters, and wait for the
-  rq lock. If the task leaves the class before the handler gets the
-  lock, the handler would release the bandwidth at the old 0-lag time.
-
-dl_entity_overflow() can report an overflow where there is none, when
-the deadline is far ahead. dl_setattr_place() can put it up to
-DL_SETATTR_WAIT_MAX ahead. By reading, a task gets there when it
-changes its constrained dl_deadline back and forth while it waits: see
-the cases that remain below. At a wakeup, dl_entity_overflow()
-multiplies the time left to the deadline by dl_runtime. That product
-can wrap or set the sign bit. A constrained task then gets its density
-times that time as runtime. This product wraps too, and gives up to
-2^44 ns, about 4.9 hours. The Sashiko AI review found this. So
-dl_entity_overflow() now reports no overflow when the time left times
-dl_runtime does not fit in an s64. That product is then larger than
-dl_deadline times the runtime left. A past deadline also gives a huge
-product. So this check applies only to a deadline at least dl_deadline
-ahead.
-
-These cases remain:
-- The old bandwidth is released at the change. This is the temporary
-  overload that the comment above accepted. A task admitted into that
-  bandwidth could miss a deadline close to the change. A user-space
-  simulator of SCHED_DEADLINE found such misses, rarely, with an
-  earlier version of these rules.
-- With a constrained deadline, a job that already used the new
-  dl_runtime ends at the change, even with old runtime left.
-- With a constrained deadline, a task that keeps no runtime at the
-  change waits until at least dl_period after the release of its job.
-  A job past its deadline keeps no runtime, even if it used none. The
-  task can then lose up to one dl_period of service. The loss falls on
-  the task only.
-- A task that changes its constrained dl_deadline back and forth while
-  it waits moves its next period later. Each decrease of dl_deadline
-  adds the difference of the two deadlines. Only a cap of about 146
-  years bounds the sum. The delay falls on the task, and can fall on
-  tasks that wait on its locks. Its bandwidth stays counted meanwhile,
-  also after it leaves the class.
-
-"selftests/sched: Test parameter changes in deadline_bw_test" lists the
-cases that fail without this patch. None needs the change of
-dl_next_period(). This patch updates params_switched_asleep: the
-bandwidth now stays counted until the debt is repaid. That case comes
-from commit 1b3e8ffb2f84 ("selftests/sched: Add a test of
-SCHED_DEADLINE bandwidth accounting").
-
-[1] S. Tang, J. H. Anderson, L. Abeni, "On the Defectiveness of
-    SCHED_DEADLINE w.r.t. Tardiness and Affinities, and a Partial Fix",
-    RTNS 2021, section 3.1, Example 1,
-    https://doi.org/10.1145/3453417.3453440
-
-Fixes: 40767b0dc768 ("sched/deadline: Fix deadline parameter modification handling")
-Fixes: 5ac69d37784b ("sched/deadline: Make sure the replenishment timer fires in the next period")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- include/linux/sched.h                         |  27 +-
- kernel/sched/deadline.c                       | 448 +++++++++++++++++-
- kernel/sched/syscalls.c                       |  20 +-
- .../sched/deadline/deadline_bw_test.c         |  28 +-
- 4 files changed, 480 insertions(+), 43 deletions(-)
+ .../sched/deadline/deadline_bw_test.c         | 1641 ++++++++++++++++-
+ 1 file changed, 1627 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 1ca809cb40d6..a94217fa1cd2 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -662,6 +662,11 @@ struct sched_dl_entity {
- 	s64				runtime;	/* Remaining runtime for this instance	*/
- 	u64				deadline;	/* Absolute deadline for this instance	*/
- 	u64				period_start;	/* Absolute start of this instance	*/
-+	/*
-+	 * Absolute start of the job in progress. A job that goes on across
-+	 * sched_setattr() keeps it, while period_start moves.
-+	 */
-+	u64				release;
- 	unsigned int			flags;		/* Specifying the scheduler behaviour	*/
- 
- 	/*
-@@ -712,10 +717,12 @@ struct sched_dl_entity {
- 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
- 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
- 	 *
--	 * @dl_new_params tells that the runtime left still needs the check
--	 * that a wakeup does, after sched_setattr(). The next enqueue does
--	 * that check, or the replenishment of a throttled task. It stays
--	 * set while the task is boosted.
-+	 * @dl_new_params tells that the runtime left still needs a check
-+	 * against new parameters, as a wakeup does. sched_setattr() sets it
-+	 * when it changes the runtime, the deadline or the period, or brings
-+	 * the task back into the class. It stays set while the task is
-+	 * boosted, or when the task had no period in progress: see
-+	 * dl_setattr_period().
- 	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
-@@ -746,6 +753,18 @@ struct sched_dl_entity {
- 	 */
- 	struct hrtimer			inactive_timer;
- 
-+	/*
-+	 * A boosted task keeps its period when sched_setattr() changes its
-+	 * parameters. @dl_kept_runtime, @dl_kept_deadline and @dl_kept_period
-+	 * are then the parameters which that period has. The first enqueue
-+	 * after the deboost fits the period to the new parameters: see
-+	 * dl_refit_period(). @dl_kept_period is 0 when there is nothing to
-+	 * fit.
-+	 */
-+	u64				dl_kept_runtime;
-+	u64				dl_kept_deadline;
-+	u64				dl_kept_period;
-+
- 	/*
- 	 * A task that leaves SCHED_DEADLINE, or dies, before its "0-lag
- 	 * time" keeps its bandwidth in its root domain until the inactive
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 2e34bb30efa0..92de5add33ec 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1208,6 +1208,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 
- static void
- enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags);
-+static void dl_refit_period(struct sched_dl_entity *dl_se, bool asleep);
- static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags);
- static void dequeue_dl_entity(struct sched_dl_entity *dl_se, int flags);
- static void wakeup_preempt_dl(struct rq *rq, struct task_struct *p, int flags);
-@@ -1217,6 +1218,8 @@ static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
- {
- 	/* for non-boosted task, pi_of(dl_se) == dl_se */
- 	dl_se->period_start = rq_clock(rq);
-+	if (!is_dl_boosted(dl_se))
-+		dl_se->release = dl_se->period_start;
- 	dl_se->deadline = dl_se->period_start + pi_of(dl_se)->dl_deadline;
- 	dl_se->runtime = pi_of(dl_se)->dl_runtime;
- 
-@@ -1296,6 +1299,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 	u64 runtime = READ_ONCE(pi_se->dl_runtime);
- 	u64 deadline = READ_ONCE(pi_se->dl_deadline);
- 	u64 period = READ_ONCE(pi_se->dl_period);
-+	bool new_period = false;
- 
- 	/*
- 	 * A boosted entity runs on the parameters of its donor, the top
-@@ -1339,6 +1343,7 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 	if (dl_se->dl_deadline == 0 ||
- 	    (dl_se->dl_defer_armed && dl_entity_overflow(dl_se, rq_clock(rq)))) {
- 		dl_se->period_start = rq_clock(rq);
-+		dl_se->release = dl_se->period_start;
- 		dl_se->deadline = dl_se->period_start + deadline;
- 		dl_se->runtime = runtime;
- 	}
-@@ -1356,7 +1361,24 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 		dl_se->deadline += period;
- 		dl_se->period_start += period;
- 		dl_se->runtime += runtime;
-+		new_period = true;
- 	}
-+	/*
-+	 * Record the release of the new job. A boosted entity refills from
-+	 * its donor: its own job keeps its release.
-+	 */
-+	if (new_period && !is_dl_boosted(dl_se))
-+		dl_se->release = dl_se->period_start;
-+	/*
-+	 * Set the deadline of a new period from period_start. The loop moves
-+	 * the deadline and period_start together. After sched_setattr(),
-+	 * deadline - period_start can differ from dl_deadline. A boosted task
-+	 * runs on the parameters of its donor: leave its deadline as the loop
-+	 * moved it. A dl_server needs no fix: sched_setattr() does not change
-+	 * its parameters, and dl_server_apply_params() resets its period.
-+	 */
-+	if (new_period && !is_dl_boosted(dl_se) && !dl_server(dl_se))
-+		dl_se->deadline = dl_se->period_start + dl_se->dl_deadline;
- 
- 	/*
- 	 * At this point, the deadline really should be "in
-@@ -1463,7 +1485,21 @@ static bool dl_entity_overflow(struct sched_dl_entity *dl_se, u64 t)
- 	 * since this is only a true/false check and, anyway, thinking
- 	 * of anything below microseconds resolution is actually fiction
- 	 * (but still we want to give the user that illusion >;).
-+	 *
-+	 * dl_setattr_place() can put the deadline up to DL_SETATTR_WAIT_MAX
-+	 * ahead. The product for right can then wrap, or set the sign bit.
-+	 * dl_time_before() can then report an overflow where there is none.
-+	 * When the deadline is at least dl_deadline ahead, a product which
-+	 * does not fit in an s64 is above left: no overflow. When the
-+	 * deadline is ahead but nearer, right stays below dl_deadline *
-+	 * dl_runtime. A past deadline takes the code below, as before.
- 	 */
-+	if (!dl_time_before(dl_se->deadline, t + pi_of(dl_se)->dl_deadline) &&
-+	    (check_mul_overflow((dl_se->deadline - t) >> DL_SCALE,
-+				pi_of(dl_se)->dl_runtime >> DL_SCALE, &right) ||
-+	     (s64)right < 0))
-+		return false;
-+
- 	left = (pi_of(dl_se)->dl_deadline >> DL_SCALE) * (dl_se->runtime >> DL_SCALE);
- 	right = ((dl_se->deadline - t) >> DL_SCALE) *
- 		(pi_of(dl_se)->dl_runtime >> DL_SCALE);
-@@ -1550,6 +1586,8 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- 	 * within its reservation for any deadline.
- 	 *
- 	 * A boosted task runs on the parameters of its donor.
-+	 * dl_setattr_period() leaves a task boosted at the change as it is:
-+	 * its first enqueue after the deboost needs this cap.
- 	 */
- 	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
- 	    dl_se->runtime > (s64)dl_se->dl_runtime)
-@@ -1585,9 +1623,15 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- 	}
- }
- 
-+/*
-+ * Return the start of the next period of @dl_se. Do not work it out
-+ * from the deadline. A PI boost sets the deadline from the relative
-+ * deadline of the donor, and sched_setattr() can change dl_deadline
-+ * during the period.
-+ */
- static inline u64 dl_next_period(struct sched_dl_entity *dl_se)
- {
--	return dl_se->deadline - dl_se->dl_deadline + dl_se->dl_period;
-+	return dl_se->period_start + dl_se->dl_period;
- }
- 
- /*
-@@ -1640,7 +1684,7 @@ static int start_dl_timer(struct sched_dl_entity *dl_se)
- 		WARN_ON_ONCE(!dl_se->dl_throttled);
- 		act = ns_to_ktime(dl_se->deadline - dl_se->runtime);
- 	} else {
--		/* act = deadline - rel-deadline + period */
-+		/* act = the start of the next period */
- 		act = ns_to_ktime(dl_next_period(dl_se));
- 	}
- 
-@@ -1781,8 +1825,9 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 
- 	/*
- 	 * The timer was armed again while this handler waited for the rq
--	 * lock: the task ran and was throttled again. A refill now would come
--	 * before its next period. Leave the task to the new expiry.
-+	 * lock. Either the task ran and was throttled again, or
-+	 * sched_setattr() moved its next period. A refill now would come
-+	 * before that period. Leave the task to the new expiry.
- 	 */
- 	if (hrtimer_is_queued(timer))
- 		goto unlock;
-@@ -1818,7 +1863,9 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 
- 	/*
- 	 * Spurious timer due to start_dl_timer() race; or we already received
--	 * a replenishment from rt_mutex_setprio().
-+	 * a replenishment from rt_mutex_setprio(). sched_setattr() can also
-+	 * lift the throttle while this handler waits for the rq lock: see
-+	 * dl_setattr_period().
- 	 */
- 	if (!dl_se->dl_throttled)
- 		goto unlock;
-@@ -2984,11 +3031,21 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
- static void
- enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- {
--	bool new_params = dl_se->dl_new_params;
-+	bool new_params;
- 
- 	WARN_ON_ONCE(on_dl_rq(dl_se));
- 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
- 
-+	/*
-+	 * sched_setattr() changed the parameters of the task while it was
-+	 * boosted. Fit its period to them now. A task that is not boosted
-+	 * gets this fit at the change.
-+	 */
-+	if (dl_se->dl_new_params && dl_se->dl_kept_period &&
-+	    !is_dl_boosted(dl_se))
-+		dl_refit_period(dl_se, flags & ENQUEUE_WAKEUP);
-+	new_params = dl_se->dl_new_params;
-+
- 	/*
- 	 * Check if a constrained deadline task was activated
- 	 * after the deadline but before the next period.
-@@ -3053,12 +3110,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		 */
- 		if (new_params && !is_dl_boosted(dl_se))
- 			update_dl_entity(dl_se);
--	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
--		   !is_dl_boosted(dl_se)) {
-+	} else if (new_params && !is_dl_boosted(dl_se)) {
- 		/*
--		 * Check the runtime left as a wakeup does. The task enters
--		 * the class while it is runnable, or it has dl_new_params
--		 * set. Its runtime left may come from older parameters.
-+		 * The runtime left may come from older parameters. Check it
-+		 * as a wakeup does. A task that enters the class while it is
-+		 * runnable has the flag set. __setparam_dl() clears it when
-+		 * dl_setattr_period() fits the period to the new parameters.
-+		 * The check here would round the fitted runtime and
-+		 * deadline. It could then find an overflow and start a new
-+		 * period, which drops the debt.
- 		 */
- 		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
-@@ -3069,11 +3129,13 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 
- 	/*
- 	 * Throttle a task enqueued with no runtime left before its deadline,
--	 * as update_curr_dl_se() would. Otherwise it would run until the
--	 * next tick.
-+	 * until its next period, as update_curr_dl_se() would. Otherwise it
-+	 * would run until the next tick.
- 	 *
--	 * update_dl_revised_wakeup() can leave a task no runtime at a wakeup
--	 * just before its deadline.
-+	 * Such a task can wake up just before its deadline, when
-+	 * update_dl_revised_wakeup() leaves it no runtime. It can also be
-+	 * woken or requeued after sched_setattr() left it no runtime, or
-+	 * deboosted.
- 	 */
- 	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
- 	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
-@@ -3100,9 +3162,19 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 	 * Also cancel earlier timers, since letting those run is pointless.
- 	 */
- 	if (dl_se->dl_throttled) {
--		hrtimer_try_to_cancel(&dl_se->dl_timer);
-+		cancel_replenish_timer(dl_se);
- 		dl_se->dl_defer_armed = 0;
- 		dl_se->dl_throttled = 0;
-+		/*
-+		 * With no runtime left, start a new period now, as a wakeup
-+		 * after the next period would. The timer was not started: that
-+		 * period has begun already.
-+		 */
-+		if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
-+		    dl_se->dl_runtime && dl_se->runtime <= 0) {
-+			dl_se->dl_yielded = 0;
-+			replenish_dl_new_period(dl_se, rq_of_dl_se(dl_se));
-+		}
- 	}
- 
- 	__enqueue_dl_entity(dl_se);
-@@ -5314,12 +5386,308 @@ static inline bool dl_task_pi_blocked(struct task_struct *p)
- #endif
- }
- 
-+/*
-+ * Return @a * @b / @c rounded up, capped at @cap. With a raised
-+ * sched_deadline_period_max_us, a runtime times a ratio of period to
-+ * runtime can exceed 64 bits. mul_u64_u64_div_u64() then traps on
-+ * x86-64, so compare with @cap first.
-+ */
-+static u64 dl_mul_div_cap(u64 a, u64 b, u64 c, u64 cap)
-+{
-+	if (b > c && a > mul_u64_u64_div_u64(cap, c, b))
-+		return cap;
-+	return min(mul_u64_u64_div_u64_roundup(a, b, c), cap);
-+}
-+
-+/* The longest wait that sched_setattr() sets, far longer than any period. */
-+#define DL_SETATTR_WAIT_MAX	(1ULL << 62)
-+
-+/*
-+ * Fit a period of @dl_se to its new parameters, and keep the debt of the
-+ * task across the change. Admission control already counts the new
-+ * bandwidth, so repay the debt at that bandwidth. Otherwise, a change could
-+ * give the task a new period at once, ahead of the tasks it was admitted
-+ * with.
-+ *
-+ * sched_setattr() changed the parameters from @old_runtime, @old_deadline
-+ * and @old_period. At @now, *@start, *@deadline and *@runtime describe the
-+ * period in progress under the old parameters. On return, they describe a
-+ * period under the new ones.
-+ *
-+ * These terms are used below:
-+ *  - The release of the job is dl_se->release: when its period started.
-+ *    A job that goes on across a change keeps it, though *@start moves.
-+ *  - The 0-lag time is when the task, served at its old bandwidth since
-+ *    *@start, would have received the runtime it used.
-+ *  - The debt is the runtime that the old bandwidth gives from @now to
-+ *    a 0-lag time ahead. A task with a debt ran ahead of its
-+ *    reservation.
-+ *  - The repayment is when the new bandwidth, from @now, has supplied
-+ *    the debt and the runtime that the job keeps.
-+ *
-+ * If @run, the task goes on in its current job, with the runtime left
-+ * capped at dl_runtime. The next period starts at the repayment. With a
-+ * new implicit deadline, the job ends there too.
-+ *
-+ * A constrained deadline, old or new, adds these rules:
-+ *  - A job past its old deadline, or past its release plus dl_deadline,
-+ *    keeps no runtime.
-+ *  - A job keeps no more than the runtime left of a job of the new
-+ *    parameters.
-+ *  - Two releases are at least dl_period apart.
-+ *
-+ * A new constrained deadline adds these rules:
-+ *  - The job keeps no more runtime than the new density allows before
-+ *    its release plus dl_deadline.
-+ *  - A job that keeps runtime ends at max(release + dl_deadline,
-+ *    min(repayment, old deadline)). Any other job ends at the earlier
-+ *    of its old deadline and @now: it has no demand after @now.
-+ *  - A job that ran counts as a whole job of the new parameters. So the
-+ *    next period starts no earlier than the end of the job - dl_deadline
-+ *    + dl_period. Otherwise, an old job followed closely by new jobs
-+ *    could put more demand in a window than either set of parameters
-+ *    does.
-+ *
-+ * Without a job to go on with, the task waits for its next period with no
-+ * runtime, or starts it now if it is due. A task @asleep with a new
-+ * constrained deadline does not wait: its wakeup starts its next period,
-+ * or throttles it until then. Throttling it while it sleeps could waste
-+ * a period. Its timer could start a period that ends before the wakeup.
-+ * The wakeup would then throttle it until the period after.
-+ *
-+ * Return true if the task must wait for the new period, with no runtime.
-+ */
-+static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
-+			     u64 *start, u64 *deadline, s64 *runtime,
-+			     u64 old_runtime, u64 old_deadline, u64 old_period,
-+			     bool run, bool asleep)
-+{
-+	u64 dl_runtime = dl_se->dl_runtime;
-+	u64 dl_deadline = dl_se->dl_deadline;
-+	u64 dl_period = dl_se->dl_period;
-+	bool constrained = dl_deadline < dl_period || old_deadline < old_period;
-+	u64 release = dl_se->release;
-+	u64 zerolag = *start + old_period;
-+	u64 debt = 0, keep = 0, used = 0, next = now, end = *deadline;
-+
-+	/*
-+	 * Round against the task, here and below: up for a debt or a
-+	 * wait, down for a runtime. A boost can leave more runtime than
-+	 * old_runtime. Capping it there still gives no debt, and keeps
-+	 * the quotient within 64 bits.
-+	 */
-+	if (*runtime > 0)
-+		zerolag -= mul_u64_u64_div_u64(min_t(u64, *runtime, old_runtime),
-+					       old_period, old_runtime);
-+	else
-+		zerolag += dl_mul_div_cap(-*runtime, old_period, old_runtime,
-+					  DL_SETATTR_WAIT_MAX);
-+	if (dl_time_before(now, zerolag))
-+		debt = mul_u64_u64_div_u64_roundup(zerolag - now, old_runtime, old_period);
-+
-+	if (*runtime < (s64)old_runtime)
-+		used = old_runtime - max_t(s64, *runtime, 0);
-+
-+	if (run && *runtime > 0) {
-+		if (!constrained) {
-+			keep = min_t(u64, *runtime, dl_runtime);
-+		} else if (dl_time_before(now, *deadline) &&
-+			   dl_time_before(now, release + dl_deadline)) {
-+			if (used < dl_runtime)
-+				keep = min_t(u64, *runtime, dl_runtime - used);
-+			if (dl_deadline < dl_period)
-+				keep = min(keep, mul_u64_u64_div_u64(release + dl_deadline - now,
-+								     dl_runtime, dl_deadline));
-+		}
-+	}
-+
-+	next += dl_mul_div_cap(debt + keep, dl_period, dl_runtime, DL_SETATTR_WAIT_MAX);
-+	if (dl_deadline < dl_period && keep) {
-+		if (dl_time_before(next, end))
-+			end = next;
-+		if (dl_time_before(end, release + dl_deadline))
-+			end = release + dl_deadline;
-+	}
-+	if (constrained && dl_time_before(next, release + dl_period))
-+		next = release + dl_period;
-+	/* A job that keeps no runtime has no demand after now. */
-+	if (!keep && dl_time_before(now, end))
-+		end = now;
-+	/* A job that ran counts as a whole job: see above. */
-+	if (dl_deadline < dl_period && (keep || used) &&
-+	    dl_time_before(next, end - dl_deadline + dl_period))
-+		next = end - dl_deadline + dl_period;
-+	/*
-+	 * The steps above can move next later at each change. Cap the wait,
-+	 * so that repeated changes cannot make the timer of the task wrap.
-+	 */
-+	if (dl_time_before(now + DL_SETATTR_WAIT_MAX, next)) {
-+		next = now + DL_SETATTR_WAIT_MAX;
-+		if (dl_time_before(next, end))
-+			end = next;
-+	}
-+
-+	if (keep) {
-+		*runtime = keep;
-+		*start = next - dl_period;
-+		*deadline = dl_deadline < dl_period ? end : next;
-+		return false;
-+	}
-+	*runtime = 0;
-+	if (asleep && dl_deadline < dl_period) {
-+		if (dl_time_before(next, now))
-+			next = now;
-+		*start = next - dl_period;
-+		dl_se->release = *start;
-+		*deadline = *start + dl_deadline;
-+		return false;
-+	}
-+	if (!dl_time_before(now, next)) {
-+		*start = now;
-+		dl_se->release = now;
-+		*deadline = now + dl_deadline;
-+		*runtime = dl_runtime;
-+		return false;
-+	}
-+	*start = next - dl_period;
-+	dl_se->release = *start;
-+	*deadline = *start + dl_deadline;
-+	return true;
-+}
-+
-+/*
-+ * Fit the period in progress of @dl_se to its parameters, by the rules
-+ * of dl_setattr_place(). The period was set with @old_runtime,
-+ * @old_deadline and @old_period. A task that must wait for its next
-+ * period is throttled until then. A task @asleep keeps no runtime.
-+ *
-+ * The caller holds the rq lock and has updated the rq clock. The task
-+ * is not on its dl_rq.
-+ */
-+static void dl_fit_period(struct sched_dl_entity *dl_se, u64 old_runtime,
-+			  u64 old_deadline, u64 old_period, bool asleep)
-+{
-+	struct rq *rq = rq_of_dl_se(dl_se);
-+	u64 now = rq_clock(rq);
-+
-+	/*
-+	 * start_dl_timer() does not move a queued timer: cancel it first. If
-+	 * its handler is already running, the cancel fails. The handler then
-+	 * waits for the rq lock. It finds the task no longer throttled, or
-+	 * the timer queued again below, and returns. A timer queued again
-+	 * before this keeps its earlier expiry: start_dl_timer() leaves it.
-+	 */
-+	cancel_replenish_timer(dl_se);
-+	/* A yield gave up the rest of the old period only. */
-+	dl_se->dl_yielded = 0;
-+	if (!dl_setattr_place(dl_se, now, &dl_se->period_start, &dl_se->deadline,
-+			      &dl_se->runtime, old_runtime, old_deadline,
-+			      old_period, !dl_se->dl_throttled && !asleep, asleep)) {
-+		dl_se->dl_throttled = 0;
-+		return;
-+	}
-+
-+	/*
-+	 * The next period is ahead, so the timer can be armed. The task
-+	 * stays off the dl_rq when it is enqueued. If it is running,
-+	 * reschedule, as a throttle in update_curr_dl_se() does.
-+	 */
-+	trace_sched_dl_throttle_tp(dl_se, cpu_of(rq), dl_get_type(dl_se, rq));
-+	dl_se->dl_throttled = 1;
-+	if (WARN_ON_ONCE(!start_dl_timer(dl_se)))
-+		replenish_dl_entity(dl_se);
-+	if (task_current_donor(rq, dl_task_of(dl_se)))
-+		resched_curr(rq);
-+}
-+
-+/*
-+ * Fit the period in progress of @dl_se to its new parameters, with
-+ * dl_fit_period(). @old_runtime, @old_deadline and @old_period are the
-+ * parameters before sched_setattr() changed them. If @dl_se records the
-+ * parameters of a period kept across a boost, the period has those.
-+ * @pending tells that a wakeup check was already due.
-+ *
-+ * Treat a task blocked on an rt_mutex as awake. The chain walk copies
-+ * its deadline into its waiter node before any wakeup, so that deadline
-+ * must be right at once.
-+ *
-+ * A boosted task runs on the reservation of its donor. Leave its period
-+ * as it is, and record the parameters of that period. Its first enqueue
-+ * after the deboost fits the period with dl_refit_period(). A task with
-+ * @pending set gets the wakeup check instead.
-+ *
-+ * Return true if the runtime left still needs the check that a wakeup
-+ * does, or the period still needs a fit. This is the case for a task
-+ * with no period in progress: its next enqueue checks it. It is also the
-+ * case for a boosted task. Return false for any other task: it is now
-+ * in a period of the new parameters. A wakeup check would round its
-+ * runtime and deadline to about a microsecond. It could then find an
-+ * overflow and start a new period, which would drop the debt.
-+ *
-+ * The caller holds the rq lock and the pi_lock of the task, and has
-+ * updated the rq clock. The task is not on its dl_rq: every caller runs
-+ * inside a change of the task, which dequeues it first.
-+ */
-+static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
-+			      u64 old_deadline, u64 old_period, bool pending)
-+{
-+	struct task_struct *p = dl_task_of(dl_se);
-+	bool asleep = !task_on_rq_queued(p) && !dl_task_pi_blocked(p);
-+
-+	if (dl_se->dl_kept_period) {
-+		old_runtime = dl_se->dl_kept_runtime;
-+		old_deadline = dl_se->dl_kept_deadline;
-+		old_period = dl_se->dl_kept_period;
-+	}
-+
-+	if (!dl_se->deadline || !dl_se->dl_runtime || !old_runtime || !old_period)
-+		return true;
-+
-+	if (is_dl_boosted(dl_se)) {
-+		if (!pending) {
-+			dl_se->dl_kept_runtime = old_runtime;
-+			dl_se->dl_kept_deadline = old_deadline;
-+			dl_se->dl_kept_period = old_period;
-+		}
-+		return true;
-+	}
-+
-+	dl_se->dl_kept_period = 0;
-+	dl_fit_period(dl_se, old_runtime, old_deadline, old_period, asleep);
-+	return false;
-+}
-+
-+/*
-+ * Fit the period that @dl_se kept across a boost to its parameters, as
-+ * sched_setattr() does for a task that is not boosted. Without this
-+ * fit, the task keeps the next period that its debt gave at the old
-+ * bandwidth. With a tiny old dl_runtime, that period can be days ahead.
-+ * At a wakeup, the task is @asleep. If the fit does not throttle it,
-+ * the wakeup then checks its runtime left.
-+ *
-+ * The caller holds the rq lock and has updated the rq clock. The task
-+ * is not on its dl_rq.
-+ */
-+static void dl_refit_period(struct sched_dl_entity *dl_se, bool asleep)
-+{
-+	u64 old_runtime = dl_se->dl_kept_runtime;
-+	u64 old_deadline = dl_se->dl_kept_deadline;
-+	u64 old_period = dl_se->dl_kept_period;
-+
-+	dl_se->dl_kept_period = 0;
-+	dl_se->dl_new_params = 0;
-+	dl_fit_period(dl_se, old_runtime, old_deadline, old_period, asleep);
-+}
-+
- #ifdef CONFIG_RT_MUTEXES
- /*
-  * Check the runtime left of @p now, as a wakeup does, before
-  * rt_mutex_adjust_pi() copies the deadline of @p into the waiter of @p.
-  * __sched_setscheduler() calls rt_mutex_adjust_pi() next. Do it only if
-- * @p waits on an rt_mutex and has dl_new_params set.
-+ * @p waits on an rt_mutex and has dl_new_params set. dl_setattr_period()
-+ * has already fitted a blocked task with a period in progress. This
-+ * function covers a task that had none, or that came back to the class
-+ * with the same parameters.
-  *
-  * Leave the flag set in three cases. A later event takes the new
-  * parameters into account:
-@@ -5348,18 +5716,26 @@ void dl_check_blocked_params(struct task_struct *p)
- #endif /* CONFIG_RT_MUTEXES */
- 
- /*
-- * This function initializes the sched_dl_entity of a newly becoming
-- * SCHED_DEADLINE task.
-- *
-- * Only the static values are considered here, the actual runtime and the
-- * absolute deadline will be properly calculated when the task is enqueued
-- * for the first time with its new policy.
-+ * Set the deadline parameters of @p from @attr. A task new to the class
-+ * gets its runtime and its absolute deadline at its first enqueue with
-+ * its new policy. For a task with a period in progress, fit that period
-+ * to the new parameters with dl_setattr_period().
-  */
- void __setparam_dl(struct task_struct *p, const struct sched_attr *attr)
- {
- 	struct sched_dl_entity *dl_se = &p->dl;
-+	u64 period = attr->sched_period ?: attr->sched_deadline;
-+	u64 old_runtime = dl_se->dl_runtime;
-+	u64 old_deadline = dl_se->dl_deadline;
-+	u64 old_period = dl_se->dl_period;
-+	bool pending = dl_se->dl_new_params && !dl_se->dl_kept_period;
- 	bool held;
- 
-+	if (attr->sched_runtime != dl_se->dl_runtime ||
-+	    attr->sched_deadline != dl_se->dl_deadline ||
-+	    period != dl_se->dl_period)
-+		dl_se->dl_new_params = 1;
-+
- 	held = dl_se_holds_bw(dl_se);
- 	dl_se->dl_runtime = attr->sched_runtime;
- 	dl_se->dl_deadline = attr->sched_deadline;
-@@ -5371,6 +5747,31 @@ void __setparam_dl(struct task_struct *p, const struct sched_attr *attr)
- 	else if (!dl_se_holds_bw(dl_se) && held)
- 		atomic_dec(&dl_nr_bw_tasks);
- 	dl_se->dl_density = to_ratio(dl_se->dl_deadline, dl_se->dl_runtime);
-+	/*
-+	 * Fit the period in progress to the new parameters. Then clear
-+	 * dl_new_params if the runtime left needs no check. Keep it if it
-+	 * was set before this change: that check is still due.
-+	 */
-+	if (dl_se->dl_new_params &&
-+	    !dl_setattr_period(dl_se, old_runtime, old_deadline, old_period,
-+			       pending) &&
-+	    !pending)
-+		dl_se->dl_new_params = 0;
-+
-+	/*
-+	 * Arm the inactive timer of a task asleep in the class again, from the
-+	 * period set above. It was armed for the 0-lag time of the old period.
-+	 * dl_change_utilization() cancels it when dl_bw changes.
-+	 * sched_dl_overflow() does not call it when dl_bw stays the same. If
-+	 * its handler is already running, it releases the bandwidth.
-+	 */
-+	if (dl_prio(p->prio) && !is_dl_boosted(dl_se) &&
-+	    dl_se->dl_non_contending &&
-+	    hrtimer_try_to_cancel(&dl_se->inactive_timer) == 1) {
-+		dl_se->dl_non_contending = 0;
-+		put_task_struct(p);
-+		task_non_contending(dl_se, true);
-+	}
- }
- 
- void __getparam_dl(struct task_struct *p, struct sched_attr *attr, unsigned int flags)
-@@ -5485,6 +5886,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
- 	dl_se->dl_defer_armed		= 0;
- 	dl_se->dl_bw_oncpu		= 0;
- 	dl_se->dl_new_params		= 0;
-+	dl_se->dl_kept_period		= 0;
- }
- 
- /*
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 838508c45681..0d392483cabb 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -230,15 +230,31 @@ static void __setscheduler_params(struct task_struct *p,
- 		const struct sched_attr *attr)
- {
- 	int policy = attr->sched_policy;
-+	bool enters_dl;
- 
- 	if (policy == SETPARAM_POLICY)
- 		policy = p->policy;
- 
-+	enters_dl = dl_policy(policy) && !dl_policy(p->policy);
- 	p->policy = policy;
- 
--	if (dl_policy(policy))
-+	if (dl_policy(policy)) {
-+		u64 period = attr->sched_period ?: attr->sched_deadline;
-+		bool same = attr->sched_runtime == p->dl.dl_runtime &&
-+			    attr->sched_deadline == p->dl.dl_deadline &&
-+			    period == p->dl.dl_period;
-+
- 		__setparam_dl(p, attr);
--	else if (fair_policy(policy))
-+		/*
-+		 * Set dl_new_params on a task that comes back to the class
-+		 * with the same parameters, so that its runtime left is
-+		 * checked as at a wakeup. Before its 0-lag time, such a task
-+		 * still has its old runtime and deadline. With new parameters,
-+		 * __setparam_dl() has fitted its period to them.
-+		 */
-+		if (enters_dl && same)
-+			p->dl.dl_new_params = 1;
-+	} else if (fair_policy(policy))
- 		__setparam_fair(p, attr);
- 
- 	/* rt-policy tasks do not have a timerslack */
 diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index 41a00888c91f..a7037dd07e60 100644
+index a7037dd07e60..6318111b491f 100644
 --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -1234,17 +1234,17 @@ static long long bw_of(uint64_t runtime, uint64_t period)
+@@ -35,7 +35,9 @@
+  *
+  * The cases of p_cases[] run next, with P, a partition root of the last
+  * housekeeping CPU. P is made anew for each case. Making it rebuilds the
+- * accounting, which clears what an earlier case left.
++ * accounting, which clears what an earlier case leaked. The rebuild keeps
++ * the bandwidth of a task that exited before its 0-lag time: run_p_cases()
++ * waits for that time after each case.
+  *
+  * The cases of hp_cases[] run after them, without P. These are the
+  * hotplug cases, and the cases with no_hp set, which take no CPU
+@@ -57,6 +59,7 @@
+ #include <fcntl.h>
+ #include <limits.h>
+ #include <pthread.h>
++#include <sys/klog.h>
+ #include <sched.h>
+ #include <semaphore.h>
+ #include <signal.h>
+@@ -2074,9 +2077,12 @@ static atomic_int ret_first_period_ms;
+  *   SCHED_DEADLINE, while it runs.
+  * - 1: the thread sleeps. The main thread switches it to SCHED_OTHER and
+  *   back.
+- * - 2: the thread sleeps. The main thread changes it to 8ms in 20ms,
++ * - 2: the thread changes its own parameters while it runs. It stays in
++ *   SCHED_DEADLINE.
++ * - 3: as 2, to a constrained deadline: 8ms in 20ms, every 100ms.
++ * - 4: the thread sleeps. The main thread changes it to 8ms in 20ms,
+  *   every 100ms.
+- * The new parameters are 10ms every 100ms, except in mode 2. Then
++ * The new parameters are 10ms every 100ms, except in modes 3 and 4. Then
+  * spin until 100ms have passed. Store in ret_first_period_ms the CPU time
+  * used in those 100ms, in ms. Return NULL, or 1 on an error.
+  */
+@@ -2093,11 +2099,13 @@ static void *returner(void *arg)
+ 		return (void *)1;
+ 	}
+ 	spin_ns(20 * NSEC_PER_MSEC);
+-	if (mode) {
++	if (mode == 1 || mode == 4) {
+ 		sem_post(&ret_ready);
+ 		sem_wait_sig(&ret_go);
++	} else if (mode == 3) {
++		err = set_constrained(0, 8 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC, PERIOD);
+ 	} else {
+-		err = set_other(0);
++		err = mode ? 0 : set_other(0);
+ 		if (!err)
+ 			err = set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD);
+ 	}
+@@ -2116,7 +2124,7 @@ static void *returner(void *arg)
+ /*
+  * Run a return case: returner() with @mode as its argument. The thread
+  * must get about 10ms of CPU time in the 100ms after the change, 8ms in
+- * mode 2. That is its new runtime, not the 30ms left from the old
++ * modes 3 and 4. That is its new runtime, not the 30ms left from the old
+  * one. The case fails above 20ms.
+  */
+ static int return_case(long mode)
+@@ -2134,7 +2142,7 @@ static int return_case(long mode)
+ 		ksft_print_msg("the task thread could not start\n");
+ 		return KSFT_FAIL;
+ 	}
+-	if (mode) {
++	if (mode == 1 || mode == 4) {
+ 		if (sem_wait_for(&ret_ready, 5000)) {
+ 			/* The thread may get there late. Let it end. */
+ 			sem_post(&ret_go);
+@@ -2147,7 +2155,7 @@ static int return_case(long mode)
+ 			err = set_other(ret_tid);
+ 		if (!err && mode == 1)
+ 			err = set_deadline(ret_tid, 10 * NSEC_PER_MSEC, PERIOD);
+-		if (!err && mode == 2)
++		if (!err && mode == 4)
+ 			err = set_constrained(ret_tid, 8 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC,
+ 					      PERIOD);
+ 		sem_post(&ret_go);
+@@ -2191,16 +2199,1242 @@ static int return_asleep_new_params(void)
+ 	return return_case(1);
+ }
+ 
++/* The same, for a task that changes its parameters within the class. */
++static int change_running_new_params(void)
++{
++	return return_case(2);
++}
++
+ /*
+- * A task of 50ms every 100ms has 30ms left, and sleeps. The main thread
+- * changes it to 8ms in 20ms, every 100ms. Its deadline stays 80ms ahead.
+- * A check by density alone would keep the 30ms: over those 80ms, the new
+- * density allows 32ms. The task must keep no more than its new 8ms. The
++ * A running task of 50ms every 100ms has 30ms left. It changes itself to
++ * 8ms in 20ms, every 100ms. Its deadline stays 80ms ahead. A check by
++ * density alone would keep the 30ms: over those 80ms, the new density
++ * allows 32ms. The task must keep no more than its new 8ms.
++ */
++static int change_constrained_new_params(void)
++{
++	return return_case(3);
++}
++
++/*
++ * The same, for a task that the main thread changes while it sleeps. The
+  * check is at its wakeup.
+  */
+ static int wake_constrained_new_params(void)
+ {
+-	return return_case(2);
++	return return_case(4);
++}
++
++static sem_t shrink_ready;
++static _Atomic pid_t shrink_tid;
++static _Atomic unsigned long long shrink_t0;
++static _Atomic long long shrink_back_ms;
++
++/*
++ * Run as T of wake_after_deadline_shrunk(). Its comment has the steps.
++ * Store in shrink_back_ms the time at which T runs after its sleep.
++ * Return NULL, or 1 on an error.
++ */
++static void *shrink_t(void *arg)
++{
++	struct timespec ts;
++	uint64_t t0, end;
++	int err;
++
++	shrink_tid = gettid_();
++	err = set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD);
++	t0 = now_ns();
++	shrink_t0 = t0;
++	/* A tid of 0 tells the main thread that T was refused. */
++	if (err)
++		shrink_tid = 0;
++	sem_post(&shrink_ready);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	spin_ns(NSEC_PER_MSEC);
++	end = t0 + 110 * NSEC_PER_MSEC;
++	ts.tv_sec = end / NSEC_PER_SEC;
++	ts.tv_nsec = end % NSEC_PER_SEC;
++	while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) == EINTR)
++		;
++	shrink_back_ms = (now_ns() - t0) / NSEC_PER_MSEC;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Shorten the relative deadline of a task asleep past its deadline:
++ * 1. T makes itself a deadline task of 10ms every 100ms, at 0ms. Its
++ *    deadline is 100ms. It runs 1ms, and sleeps until 110ms.
++ * 2. At 105ms, the main thread changes T to 10ms in 20ms, every 100ms.
++ * 3. T wakes up at 110ms.
++ *
++ * T must run again at 180ms, not at its wakeup. Its job ran, and counts as
++ * a job of the new parameters with the same deadline. That job was
++ * released at 100 - 20 = 80ms, so T's next period starts at
++ * 80 + 100 = 180ms. A new period at the wakeup would start only 30ms after
++ * the release of the job that ran. That is less than a period of the new
++ * parameters. The case fails if T runs before 170ms or at 200ms or later.
++ */
++static int wake_after_deadline_shrunk(void)
++{
++	void *t_ret = NULL;
++	int err, ret = KSFT_FAIL;
++	uint64_t at;
++	pthread_t t;
++
++	if (sem_init(&shrink_ready, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	shrink_back_ms = -1;
++	if (pthread_create(&t, NULL, shrink_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&shrink_ready, 5000) || !shrink_tid) {
++		join(t);
++		goto out;
++	}
++	at = shrink_t0 + 105 * NSEC_PER_MSEC;
++	while (now_ns() < at)
++		sleep_ns(NSEC_PER_MSEC);
++	if (proc_state_of(shrink_tid) != 'S') {
++		ksft_print_msg("T is not asleep at 105ms\n");
++		join(t);
++		goto out;
++	}
++	err = set_constrained(shrink_tid, 10 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC,
++			      PERIOD);
++	if (err) {
++		ksft_print_msg("T could not change asleep: %s\n", strerror(-err));
++		join(t);
++		goto out;
++	}
++	pthread_join(t, &t_ret);
++	if (t_ret || shrink_back_ms < 0)
++		goto out;	/* T said why */
++	if (shrink_back_ms < 170 || shrink_back_ms >= 200) {
++		ksft_print_msg("T ran again at %lld ms, not at 180\n",
++			       (long long)shrink_back_ms);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&shrink_ready);
++	return ret;
++}
++
++static sem_t widen_ready;
++static _Atomic pid_t widen_tid;
++static _Atomic unsigned long long widen_t0;
++static _Atomic long long widen_used_us;
++
++/*
++ * Run as T of deadline_widened_asleep(). Its comment has the steps.
++ * Store in widen_used_us the CPU time that T gets from 30ms to 95ms.
++ * Return NULL, or 1 on an error.
++ */
++static void *widen_t(void *arg)
++{
++	struct timespec ts;
++	uint64_t t0, end, cpu0;
++	int err;
++
++	widen_tid = gettid_();
++	err = set_constrained(0, 10 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC, PERIOD);
++	t0 = now_ns();
++	widen_t0 = t0;
++	/* A tid of 0 tells the main thread that T was refused. */
++	if (err)
++		widen_tid = 0;
++	sem_post(&widen_ready);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	spin_ns(8 * NSEC_PER_MSEC);
++	end = t0 + 30 * NSEC_PER_MSEC;
++	ts.tv_sec = end / NSEC_PER_SEC;
++	ts.tv_nsec = end % NSEC_PER_SEC;
++	while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) == EINTR)
++		;
++	cpu0 = thread_time_ns();
++	while (now_ns() < t0 + 95 * NSEC_PER_MSEC)
++		;
++	widen_used_us = (thread_time_ns() - cpu0) / NSEC_PER_USEC;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Widen the relative deadline of a task asleep in its period:
++ * 1. T becomes a deadline task of 10ms in 20ms, every 100ms, at 0ms. It
++ *    spins 8ms and sleeps until 30ms.
++ * 2. At 25ms, the main thread changes T to 10ms every 100ms. T's deadline
++ *    is now 100ms. T sleeps, so it keeps no runtime. It waits for its next
++ *    period, at 100ms.
++ * 3. T wakes up at 30ms and spins until 95ms.
++ *
++ * T must get no CPU time before 95ms. If its deadline stayed at 20ms, it
++ * would have passed at the wakeup. T would then get a new period of 10ms.
++ * The case fails if T gets 5ms of CPU time or more.
++ */
++static int deadline_widened_asleep(void)
++{
++	void *t_ret = NULL;
++	int err, ret = KSFT_FAIL;
++	uint64_t at;
++	pthread_t t;
++
++	if (sem_init(&widen_ready, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	widen_used_us = -1;
++	if (pthread_create(&t, NULL, widen_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&widen_ready, 5000) || !widen_tid) {
++		join(t);
++		goto out;
++	}
++	at = widen_t0 + 25 * NSEC_PER_MSEC;
++	while (now_ns() < at)
++		sleep_ns(NSEC_PER_MSEC);
++	if (proc_state_of(widen_tid) != 'S') {
++		ksft_print_msg("T is not asleep at 25ms\n");
++		join(t);
++		goto out;
++	}
++	err = set_deadline(widen_tid, 10 * NSEC_PER_MSEC, PERIOD);
++	if (err) {
++		ksft_print_msg("T could not change asleep: %s\n", strerror(-err));
++		join(t);
++		goto out;
++	}
++	pthread_join(t, &t_ret);
++	if (t_ret || widen_used_us < 0)
++		goto out;	/* T said why */
++	if (widen_used_us >= 5000) {
++		ksft_print_msg("T got %lld us before its deadline, with no runtime left\n",
++			       (long long)widen_used_us);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&widen_ready);
++	return ret;
++}
++
++/*
++ * The kernel prints this when a refill finds a deadline long passed. It
++ * prints it once per boot, so a case can see it only if no earlier test
++ * caused it.
++ */
++#define DL_LAG_MSG	"sched: DL replenish lagged too much"
++
++/*
++ * Return 1 if the kernel log holds @s, 0 if it does not, or -1 if it
++ * cannot be read.
++ */
++static int klog_has(const char *s)
++{
++	int len = klogctl(10, NULL, 0);		/* SYSLOG_ACTION_SIZE_BUFFER */
++	char *buf;
++	int n, ret;
++
++	if (len <= 0)
++		return -1;
++	buf = malloc(len + 1);
++	if (!buf)
++		return -1;
++	n = klogctl(3, buf, len);		/* SYSLOG_ACTION_READ_ALL */
++	ret = -1;
++	if (n >= 0) {
++		buf[n] = '\0';
++		ret = !!strstr(buf, s);
++	}
++	free(buf);
++	return ret;
++}
++
++static sem_t shorten_ready;
++static _Atomic pid_t shorten_tid;
++static _Atomic unsigned long long shorten_t0;
++static _Atomic long long shorten_back_ms;
++
++/*
++ * Run as T of period_shrunk_throttled(). Its comment has the steps. Store
++ * in shorten_back_ms the time at which T runs after its yield. Return
++ * NULL, or 1 on an error.
++ */
++static void *shorten_t(void *arg)
++{
++	uint64_t t0;
++	int err;
++
++	shorten_tid = gettid_();
++	err = set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD);
++	t0 = now_ns();
++	shorten_t0 = t0;
++	/* A tid of 0 tells the main thread that T was refused. */
++	if (err)
++		shorten_tid = 0;
++	sem_post(&shorten_ready);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	spin_ns(8 * NSEC_PER_MSEC);
++	sched_yield();
++	shorten_back_ms = (now_ns() - t0) / NSEC_PER_MSEC;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Shorten the period of a task throttled until its next period:
++ * 1. T becomes a deadline task of 10ms every 100ms, at 0ms. It runs 8ms
++ *    and yields. Its replenishment timer is armed at 100ms.
++ * 2. At @at_ms, the main thread changes T to 10ms every @period_ms.
++ *
++ * T must run again at @back_ms. T ran ahead of its share: its 0-lag time
++ * is at 80ms. The change keeps that debt, and repays it at the new
++ * bandwidth. T's next period starts once the debt is repaid, and the
++ * timer must be armed again there. The case fails if T runs again more
++ * than 5ms before @back_ms, or 30ms or more after it.
++ *
++ * A timer left at 100ms would refill T late. If T's deadline is then more
++ * than a new period behind, the refill prints
++ * "sched: DL replenish lagged too much". The case fails if that message is
++ * logged. It skips if the message was logged before: the kernel prints it
++ * once.
++ */
++static int shorten_case(int at_ms, int period_ms, int back_ms)
++{
++	void *t_ret = NULL;
++	int err, had, ret = KSFT_FAIL;
++	uint64_t at;
++	pthread_t t;
++
++	had = klog_has(DL_LAG_MSG);
++	if (had) {
++		ksft_print_msg(had < 0 ? "the kernel log cannot be read\n" :
++			       "the lag message was logged before this case\n");
++		return KSFT_SKIP;
++	}
++	if (sem_init(&shorten_ready, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	shorten_back_ms = -1;
++	if (pthread_create(&t, NULL, shorten_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&shorten_ready, 5000) || !shorten_tid) {
++		join(t);
++		goto out;
++	}
++	at = shorten_t0 + at_ms * NSEC_PER_MSEC;
++	while (now_ns() < at)
++		sleep_ns(NSEC_PER_MSEC);
++	err = set_deadline(shorten_tid, 10 * NSEC_PER_MSEC, period_ms * NSEC_PER_MSEC);
++	if (err) {
++		ksft_print_msg("T could not change throttled: %s\n", strerror(-err));
++		join(t);
++		goto out;
++	}
++	pthread_join(t, &t_ret);
++	if (t_ret || shorten_back_ms < 0)
++		goto out;	/* T said why */
++	if (shorten_back_ms < back_ms - 5 || shorten_back_ms >= back_ms + 30) {
++		ksft_print_msg("T ran again at %lld ms, not at its next period at %d\n",
++			       (long long)shorten_back_ms, back_ms);
++		goto out;
++	}
++	if (klog_has(DL_LAG_MSG) == 1) {
++		ksft_print_msg("the refill logged \"%s\"\n", DL_LAG_MSG);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&shorten_ready);
++	return ret;
++}
++
++/*
++ * Shorten the period of a throttled task: shorten_case() with a change at
++ * 30ms to a period of 50ms. T then owes 5ms, repaid at 20% in 25ms. T
++ * must run again at 55ms.
++ */
++static int period_shrunk_throttled(void)
++{
++	return shorten_case(30, 50, 55);
++}
++
++/*
++ * Shorten the period of a throttled task, later in its period:
++ * shorten_case() with a change at 60ms to a period of 20ms. T then owes
++ * 2ms, repaid at 50% in 4ms. T must run again at 64ms.
++ */
++static int period_shrunk_throttled_started(void)
++{
++	return shorten_case(60, 20, 64);
++}
++
++/* The kinds of period_rule_case() */
++enum { PR_SHRUNK, PR_GROWN, PR_UNTOUCHED, PR_RAISED };
++
++static sem_t pr_h_ready, pr_h_go;
++static atomic_int pr_h_err;
++static int pr_kind;
++static _Atomic long long pr_pre_cpu_ms, pr_mark_ms, pr_done_ms;
++
++/*
++ * Run as H of period_rule_case(). Become a deadline task with a deadline
++ * earlier than T's, and wait for pr_h_go. Then keep the CPU: 5ms with
++ * PR_UNTOUCHED, 60ms with PR_RAISED. Return NULL, or 1 on an error.
++ */
++static void *pr_h(void *arg)
++{
++	int err;
++
++	if (pr_kind == PR_UNTOUCHED)
++		err = set_constrained(0, 6 * NSEC_PER_MSEC, 10 * NSEC_PER_MSEC, PERIOD);
++	else
++		err = set_constrained(0, 62 * NSEC_PER_MSEC, 65 * NSEC_PER_MSEC, PERIOD);
++	pr_h_err = err;
++	sem_post(&pr_h_ready);
++	if (err) {
++		ksft_print_msg("H refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	sem_wait_sig(&pr_h_go);
++	spin_ns((pr_kind == PR_UNTOUCHED ? 5 : 60) * NSEC_PER_MSEC);
++	if (set_other(0))
++		ksft_print_msg("H cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Run as T of period_rule_case(). The comments of the cases have the
++ * steps. Store the times of T's marks in pr_mark_ms and pr_done_ms, and
++ * the CPU time T used before its change in pr_pre_cpu_ms. Return NULL, or
++ * 1 on an error.
++ */
++static void *pr_t(void *arg)
++{
++	uint64_t ms = NSEC_PER_MSEC, t0, c0;
++	int err;
++
++	if (pr_kind == PR_RAISED)
++		err = set_deadline(0, 10 * ms, PERIOD);
++	else
++		err = set_constrained(0, 10 * ms, 20 * ms,
++				      pr_kind == PR_SHRUNK ? PERIOD : PERIOD / 2);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		sem_post(&pr_h_go);
++		return (void *)1;
++	}
++	t0 = now_ns();
++	c0 = thread_time_ns();
++	switch (pr_kind) {
++	case PR_SHRUNK:
++	case PR_GROWN:
++		spin_ns(3 * ms);
++		break;
++	case PR_UNTOUCHED:
++		/* H preempts T here, for 5ms. */
++		sem_post(&pr_h_go);
++		while (now_ns() - t0 < 4 * ms)
++			;
++		break;
++	case PR_RAISED:
++		spin_ns(2 * ms);
++		/* H preempts T here, for 60ms. */
++		sem_post(&pr_h_go);
++		while (now_ns() - t0 < 55 * ms)
++			;
++		break;
++	}
++	pr_pre_cpu_ms = (thread_time_ns() - c0) / ms;
++	if (pr_kind == PR_RAISED)
++		err = set_deadline(0, 15 * ms, PERIOD);
++	else
++		err = set_constrained(0, 10 * ms, 20 * ms,
++				      pr_kind == PR_SHRUNK ? PERIOD / 2 : PERIOD);
++	if (err) {
++		ksft_print_msg("T could not change: %s\n", strerror(-err));
++		set_other(0);
++		return (void *)1;
++	}
++	switch (pr_kind) {
++	case PR_SHRUNK:
++		spin_ns(9 * ms);
++		break;
++	case PR_GROWN:
++		spin_ns(4 * ms);
++		pr_mark_ms = (now_ns() - t0) / ms;
++		spin_ns(5 * ms);
++		break;
++	case PR_UNTOUCHED:
++		spin_ns(9 * ms);
++		break;
++	case PR_RAISED:
++		spin_ns(12 * ms);
++		break;
++	}
++	pr_done_ms = (now_ns() - t0) / ms;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Run a case where T changes its own parameters while it runs. P has one
++ * CPU.
++ *
++ * With PR_UNTOUCHED and PR_RAISED, T reaches its change with more runtime
++ * left than its density allows in the time left before its deadline. A
++ * wakeup at that time would cut that runtime with PR_UNTOUCHED: the change
++ * must cut it too. A wakeup would start a new period with PR_RAISED: the
++ * change must not.
++ *
++ * To get there, a deadline task H first keeps T off the CPU: H has the
++ * earlier deadline. H sleeps more than its period before T wakes it: its
++ * wakeup then starts a new period.
++ */
++static int period_rule_case(int kind)
++{
++	int with_h = kind == PR_UNTOUCHED || kind == PR_RAISED;
++	void *h_ret = NULL, *t_ret = NULL;
++	int ret = KSFT_FAIL;
++	pthread_t h, t;
++
++	if (sem_init(&pr_h_ready, 0, 0) || sem_init(&pr_h_go, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	pr_kind = kind;
++	pr_pre_cpu_ms = -1;
++	pr_mark_ms = -1;
++	pr_done_ms = -1;
++	if (with_h) {
++		if (pthread_create(&h, NULL, pr_h, NULL)) {
++			ksft_print_msg("the H thread could not start\n");
++			goto out;
++		}
++		if (sem_wait_for(&pr_h_ready, 5000) || pr_h_err) {
++			sem_post(&pr_h_go);
++			join(h);
++			goto out;	/* H said why */
++		}
++		sleep_ns(PERIOD + 10 * NSEC_PER_MSEC);
++	}
++	if (pthread_create(&t, NULL, pr_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		t_ret = (void *)1;
++	} else {
++		pthread_join(t, &t_ret);
++	}
++	if (with_h) {
++		sem_post(&pr_h_go);	/* if T never woke H */
++		pthread_join(h, &h_ret);
++	}
++	if (t_ret || h_ret || pr_done_ms < 0)
++		goto out;	/* the thread said why */
++	switch (kind) {
++	case PR_SHRUNK:
++		if (pr_done_ms < 45 || pr_done_ms >= 80) {
++			ksft_print_msg("T ended at %lld ms: its next period is at about 51.5\n",
++				       (long long)pr_done_ms);
++			goto out;
++		}
++		break;
++	case PR_GROWN:
++		if (pr_mark_ms >= 30) {
++			ksft_print_msg("T used 7ms of its runtime by %lld ms\n",
++				       (long long)pr_mark_ms);
++			goto out;
++		}
++		if (pr_done_ms < 95 || pr_done_ms >= 130) {
++			ksft_print_msg("T ended at %lld ms: its next period is at 100\n",
++				       (long long)pr_done_ms);
++			goto out;
++		}
++		break;
++	case PR_UNTOUCHED:
++		if (pr_pre_cpu_ms > 2) {
++			ksft_print_msg("T used %lld ms before its change: H did not delay it\n",
++				       (long long)pr_pre_cpu_ms);
++			goto out;
++		}
++		if (pr_done_ms < 95 || pr_done_ms >= 130) {
++			ksft_print_msg("T ended at %lld ms: its next period is at 100\n",
++				       (long long)pr_done_ms);
++			goto out;
++		}
++		break;
++	case PR_RAISED:
++		if (pr_pre_cpu_ms > 6) {
++			ksft_print_msg("T used %lld ms before its change: H did not delay it\n",
++				       (long long)pr_pre_cpu_ms);
++			goto out;
++		}
++		if (pr_done_ms < 110 || pr_done_ms >= 140) {
++			ksft_print_msg("T ended at %lld ms: its next period is at about 115\n",
++				       (long long)pr_done_ms);
++			goto out;
++		}
++		break;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&pr_h_ready);
++	sem_destroy(&pr_h_go);
++	return ret;
++}
++
++/*
++ * Shorten the period of a running task:
++ * 1. T becomes a deadline task of 10ms in 20ms, every 100ms, at 0ms. It
++ *    spins 3ms.
++ * 2. T changes its period to 50ms, and spins 9ms more. It runs out of
++ *    runtime at about 10ms.
++ *
++ * T keeps its job and its 7ms of runtime left. At 3ms, T has used 2.7ms
++ * more than its share of 10%. The new bandwidth is 20%. At that rate, the
++ * debt and the 7ms take 48.5ms. So T's next period starts at about
++ * 51.5ms, and T ends its spin at about 53.5ms. The case fails if T ends
++ * before 45ms, or at 80ms or later.
++ */
++static int period_shrunk_running(void)
++{
++	return period_rule_case(PR_SHRUNK);
++}
++
++/*
++ * Lengthen the period of a running task:
++ * 1. T becomes a deadline task of 10ms in 20ms, every 50ms, at 0ms. It
++ *    spins 3ms.
++ * 2. T changes its period to 100ms, and spins 4ms more. It then spins
++ *    5ms more, and runs out of runtime at about 10ms.
++ *
++ * The job in progress keeps its deadline, at 20ms. So T must reach 7ms of
++ * CPU time without a wait. T's next period starts at 100ms, and T ends at
++ * about 102ms. The case fails if T reaches 7ms of CPU time at 30ms or
++ * later. It also fails if T ends before 95ms, or at 130ms or later.
++ */
++static int period_grown_running(void)
++{
++	return period_rule_case(PR_GROWN);
++}
++
++/*
++ * Lengthen the period of a task that has not run yet in its period:
++ * 1. H, a deadline task of 6ms in 10ms, every 100ms, sleeps.
++ * 2. T becomes a deadline task of 10ms in 20ms, every 50ms, at 0ms, and
++ *    wakes H. H has the earlier deadline. It runs for 5ms.
++ * 3. T runs from 5ms, with its 10ms of runtime and 15ms to its deadline.
++ *    It changes its period to 100ms, and spins 9ms.
++ *
++ * T keeps its job. Its density, 10ms in 20ms, allows 7.5ms in the 15ms
++ * left before its deadline. So its runtime is cut to 7.5ms. Its next
++ * period is its release plus the new period, at 100ms. T runs 7.5ms,
++ * waits, and ends at about 101ms. The case fails if T ends before 95ms,
++ * or at 130ms or later.
++ */
++static int period_grown_untouched(void)
++{
++	return period_rule_case(PR_UNTOUCHED);
++}
++
++/*
++ * Raise the runtime of a task late in its period:
++ * 1. H, a deadline task of 62ms in 65ms, every 100ms, sleeps.
++ * 2. T becomes a deadline task of 10ms every 100ms, at 0ms. It spins 2ms,
++ *    and wakes H. H has the earlier deadline. It runs for 60ms.
++ * 3. T runs from about 62ms, with 8ms left. It raises its runtime to
++ *    15ms, and spins 12ms.
++ *
++ * T used 2ms by 62ms, less than its share: it has no debt. It keeps its
++ * job and its 8ms. At the new 15% of the CPU, those 8ms take 53ms. So its
++ * next period starts at about 115ms. T runs its 8ms, waits, and ends at
++ * about 119ms. The case fails if T ends before 110ms, or at 140ms or later.
++ */
++static int runtime_raised_waited(void)
++{
++	return period_rule_case(PR_RAISED);
++}
++
++static atomic_int flip_stop;
++static _Atomic pid_t flip_tid;
++static _Atomic long long flip_cpu_ms;
++static sem_t flip_ready;
++
++/*
++ * Run as T of params_flip_no_gain(). Become a deadline task of 10ms
++ * every 100ms, and spin until flip_stop. Store the CPU time used in
++ * flip_cpu_ms. Return NULL, or 1 on an error.
++ */
++static void *flip_t(void *arg)
++{
++	uint64_t c0;
++	int err;
++
++	flip_tid = gettid_();
++	err = set_deadline(0, 10 * NSEC_PER_MSEC, PERIOD);
++	/* A tid of 0 tells the main thread that T was refused. */
++	if (err)
++		flip_tid = 0;
++	sem_post(&flip_ready);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	c0 = thread_time_ns();
++	while (!flip_stop)
++		;
++	flip_cpu_ms = (thread_time_ns() - c0) / NSEC_PER_MSEC;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Flip the parameters of a task that never sleeps:
++ * 1. T becomes a deadline task of 10ms every 100ms, and spins.
++ * 2. For 500ms, the main thread changes T every 3ms. It alternates
++ *    between 2ms every 20ms and 10ms every 100ms. Both are 10% of a CPU.
++ *    P has one CPU, so the main thread mostly runs while T is throttled.
++ *
++ * No change may give T runtime. T must get about 10% of the 500ms, plus
++ * its first 10ms. The case fails if T gets 90ms of CPU time or more, or
++ * if the kernel logs "sched: DL replenish lagged too much". It skips if
++ * that message was logged before: the kernel prints it once.
++ */
++static int params_flip_no_gain(void)
++{
++	void *t_ret = NULL;
++	int err = 0, had, i, ret = KSFT_FAIL;
++	uint64_t end;
++	pthread_t t;
++
++	had = klog_has(DL_LAG_MSG);
++	if (had) {
++		ksft_print_msg(had < 0 ? "the kernel log cannot be read\n" :
++			       "the lag message was logged before this case\n");
++		return KSFT_SKIP;
++	}
++	if (sem_init(&flip_ready, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	flip_stop = 0;
++	flip_cpu_ms = -1;
++	if (pthread_create(&t, NULL, flip_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&flip_ready, 5000) || !flip_tid) {
++		flip_stop = 1;
++		join(t);
++		goto out;
++	}
++	end = now_ns() + 500 * NSEC_PER_MSEC;
++	for (i = 0; !err && now_ns() < end; i++) {
++		sleep_ns(3 * NSEC_PER_MSEC);
++		if (i & 1)
++			err = set_deadline(flip_tid, 10 * NSEC_PER_MSEC, PERIOD);
++		else
++			err = set_deadline(flip_tid, 2 * NSEC_PER_MSEC, PERIOD / 5);
++	}
++	flip_stop = 1;
++	pthread_join(t, &t_ret);
++	if (err) {
++		ksft_print_msg("T could not change: %s\n", strerror(-err));
++		goto out;
++	}
++	if (t_ret || flip_cpu_ms < 0)
++		goto out;	/* T said why */
++	if (flip_cpu_ms >= 90) {
++		ksft_print_msg("T got %lld ms of CPU time in 500ms, with 10%% of a CPU\n",
++			       (long long)flip_cpu_ms);
++		goto out;
++	}
++	if (klog_has(DL_LAG_MSG) == 1) {
++		ksft_print_msg("a refill logged \"%s\"\n", DL_LAG_MSG);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&flip_ready);
++	return ret;
++}
++
++static sem_t vic_b_ready, vic_go;
++static atomic_int vic_stop, vic_b_err;
++static _Atomic unsigned long long vic_t0;
++static _Atomic long long vic_b_done_ms;
++
++/*
++ * Run as B of period_shrunk_no_burst(). Become a deadline task of 40ms
++ * every 100ms, and wait for vic_go. Then spin 39ms, and store in
++ * vic_b_done_ms the time at which the spin ends. Return NULL, or 1 on an
++ * error.
++ */
++static void *vic_b(void *arg)
++{
++	int err = set_deadline(0, 40 * NSEC_PER_MSEC, PERIOD);
++
++	vic_b_err = err;
++	sem_post(&vic_b_ready);
++	if (err) {
++		ksft_print_msg("B refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	sem_wait_sig(&vic_go);
++	if (!vic_stop) {
++		spin_ns(39 * NSEC_PER_MSEC);
++		vic_b_done_ms = (now_ns() - vic_t0) / NSEC_PER_MSEC;
++	}
++	if (set_other(0))
++		ksft_print_msg("B cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Run as A of period_shrunk_no_burst(). Its comment has the steps. Return
++ * NULL, or 1 on an error.
++ */
++static void *vic_a(void *arg)
++{
++	int err = set_deadline(0, 40 * NSEC_PER_MSEC, PERIOD);
++
++	if (err) {
++		ksft_print_msg("A refused as a deadline task: %s\n", strerror(-err));
++		vic_stop = 1;
++		sem_post(&vic_go);
++		return (void *)1;
++	}
++	vic_t0 = now_ns();
++	sem_post(&vic_go);
++	spin_ns(39 * NSEC_PER_MSEC + NSEC_PER_MSEC / 2);
++	err = set_deadline(0, 400 * NSEC_PER_USEC, NSEC_PER_MSEC);
++	if (err)
++		ksft_print_msg("A could not change: %s\n", strerror(-err));
++	while (!vic_stop)
++		;
++	if (set_other(0))
++		ksft_print_msg("A cannot leave SCHED_DEADLINE\n");
++	return err ? (void *)1 : NULL;
++}
++
++/*
++ * A task that used its runtime shortens its period, at the same
++ * bandwidth. P has one CPU:
++ * 1. B, a deadline task of 40ms every 100ms, sleeps for more than its
++ *    period.
++ * 2. A becomes a deadline task of 40ms every 100ms, at 0ms, and wakes B.
++ *    B's wakeup starts a period, with a deadline just after A's.
++ * 3. A spins 39.5ms. It then changes to 0.4ms every 1ms, and spins on.
++ * 4. B runs when A is throttled, and spins 39ms.
++ *
++ * A ran about 24ms ahead of its share. Repaid at its new bandwidth, that
++ * debt puts A's next period at about 99ms, and B ends at about 79ms. If
++ * the change gave A a new period at once, A would run 0.4ms of every 1ms
++ * from 40ms, with deadlines before B's. B would end at about 105ms, after
++ * its deadline. The case fails if B ends at 95ms or later.
++ */
++static int period_shrunk_no_burst(void)
++{
++	void *a_ret = NULL, *b_ret = NULL;
++	int ret = KSFT_FAIL;
++	pthread_t a, b;
++
++	if (sem_init(&vic_b_ready, 0, 0) || sem_init(&vic_go, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	vic_stop = 0;
++	vic_b_done_ms = -1;
++	if (pthread_create(&b, NULL, vic_b, NULL)) {
++		ksft_print_msg("the B thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&vic_b_ready, 5000) || vic_b_err) {
++		vic_stop = 1;
++		sem_post(&vic_go);
++		join(b);
++		goto out;	/* B said why */
++	}
++	sleep_ns(PERIOD + 10 * NSEC_PER_MSEC);
++	if (pthread_create(&a, NULL, vic_a, NULL)) {
++		ksft_print_msg("the A thread could not start\n");
++		vic_stop = 1;
++		sem_post(&vic_go);
++		join(b);
++		goto out;
++	}
++	pthread_join(b, &b_ret);
++	vic_stop = 1;
++	pthread_join(a, &a_ret);
++	if (a_ret || b_ret || vic_b_done_ms < 0)
++		goto out;	/* the thread said why */
++	if (vic_b_done_ms >= 95) {
++		ksft_print_msg("B ended at %lld ms: A ran in new periods before 99ms\n",
++			       (long long)vic_b_done_ms);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&vic_b_ready);
++	sem_destroy(&vic_go);
++	return ret;
++}
++
++static sem_t cmix_b_ready, cmix_go;
++static atomic_int cmix_stop, cmix_b_err;
++static _Atomic unsigned long long cmix_t0;
++static _Atomic long long cmix_b_done_ms;
++
++/*
++ * Run as B of constrained_after_job(). Become a deadline task of 150ms
++ * every 200ms, and wait for cmix_go. Then spin 148ms, and store in
++ * cmix_b_done_ms the time at which the spin ends. Return NULL, or 1 on an
++ * error.
++ */
++static void *cmix_b(void *arg)
++{
++	int err = set_deadline(0, 150 * NSEC_PER_MSEC, 200 * NSEC_PER_MSEC);
++
++	cmix_b_err = err;
++	sem_post(&cmix_b_ready);
++	if (err) {
++		ksft_print_msg("B refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	sem_wait_sig(&cmix_go);
++	if (!cmix_stop) {
++		spin_ns(148 * NSEC_PER_MSEC);
++		cmix_b_done_ms = (now_ns() - cmix_t0) / NSEC_PER_MSEC;
++	}
++	if (set_other(0))
++		ksft_print_msg("B cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Run as A of constrained_after_job(). Its comment has the steps. Return
++ * NULL, or 1 on an error.
++ */
++static void *cmix_a(void *arg)
++{
++	int err = set_deadline(0, 15 * NSEC_PER_MSEC, PERIOD);
++
++	if (err) {
++		ksft_print_msg("A refused as a deadline task: %s\n", strerror(-err));
++		cmix_stop = 1;
++		sem_post(&cmix_go);
++		return (void *)1;
++	}
++	cmix_t0 = now_ns();
++	sem_post(&cmix_go);
++	spin_ns(14 * NSEC_PER_MSEC + NSEC_PER_MSEC / 2);
++	err = set_constrained(0, 18 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC,
++			      120 * NSEC_PER_MSEC);
++	if (err)
++		ksft_print_msg("A could not change: %s\n", strerror(-err));
++	while (!cmix_stop)
++		;
++	if (set_other(0))
++		ksft_print_msg("A cannot leave SCHED_DEADLINE\n");
++	return err ? (void *)1 : NULL;
++}
++
++/*
++ * A task that used most of its runtime moves to a constrained deadline,
++ * at the same bandwidth. P has one CPU:
++ * 1. B makes itself a deadline task of 150ms every 200ms. It sleeps for
++ *    more than its period.
++ * 2. A makes itself a deadline task of 15ms every 100ms, at 0ms, and
++ *    wakes B. A's deadline is 100ms. B's wakeup starts a period, with a
++ *    deadline at 200ms.
++ * 3. A spins 14.5ms. It then changes itself to 18ms in 20ms, every
++ *    120ms, and spins on.
++ * 4. A is throttled at 15ms, when its runtime runs out. B then runs, and
++ *    spins 148ms.
++ *
++ * A's job of the old parameters counts as a whole job of the new ones.
++ * It keeps its deadline of 100ms, so it counts as released at
++ * 100 - 20 = 80ms. A's next job then starts at 80 + 120 = 200ms, and B
++ * ends at about 163ms. If A's next job started at 120ms, its deadline at
++ * 140ms would come before B's. A would preempt B for 18ms, and B would
++ * end at about 181ms. The case fails if B ends at 172ms or later.
++ */
++static int constrained_after_job(void)
++{
++	void *a_ret = NULL, *b_ret = NULL;
++	int ret = KSFT_FAIL;
++	pthread_t a, b;
++
++	if (sem_init(&cmix_b_ready, 0, 0) || sem_init(&cmix_go, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	cmix_stop = 0;
++	cmix_b_done_ms = -1;
++	if (pthread_create(&b, NULL, cmix_b, NULL)) {
++		ksft_print_msg("the B thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&cmix_b_ready, 5000) || cmix_b_err) {
++		cmix_stop = 1;
++		sem_post(&cmix_go);
++		join(b);
++		/*
++		 * A and B take 90% of P's CPU. The default limits leave
++		 * just that: 95% for deadline tasks, less 5% for the fair
++		 * server. On EBUSY, the case still fails and does not
++		 * skip: a leak of bandwidth by an earlier case also causes
++		 * EBUSY.
++		 */
++		goto out;	/* B said why */
++	}
++	sleep_ns(210 * NSEC_PER_MSEC);
++	if (pthread_create(&a, NULL, cmix_a, NULL)) {
++		ksft_print_msg("the A thread could not start\n");
++		cmix_stop = 1;
++		sem_post(&cmix_go);
++		join(b);
++		goto out;
++	}
++	pthread_join(b, &b_ret);
++	cmix_stop = 1;
++	pthread_join(a, &a_ret);
++	if (a_ret || b_ret || cmix_b_done_ms < 0)
++		goto out;	/* the thread said why */
++	if (cmix_b_done_ms >= 172) {
++		ksft_print_msg("B ended at %lld ms: A's next job came before 200ms\n",
++			       (long long)cmix_b_done_ms);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&cmix_b_ready);
++	sem_destroy(&cmix_go);
++	return ret;
++}
++
++static _Atomic long long grow_back_ms;
++
++/*
++ * Run as T of deadline_grows_running(). Its comment has the steps. Store
++ * in grow_back_ms how late T runs after its sleep. Return NULL, or 1 on
++ * an error.
++ */
++static void *grow_t(void *arg)
++{
++	struct timespec ts;
++	uint64_t end;
++	int err;
++
++	err = set_constrained(0, 10 * NSEC_PER_MSEC, 20 * NSEC_PER_MSEC, PERIOD);
++	if (!err) {
++		sched_yield();
++		err = set_constrained(0, 10 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC,
++				      PERIOD);
++	}
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		set_other(0);
++		return (void *)1;
++	}
++	sched_yield();
++	end = now_ns() + 30 * NSEC_PER_MSEC;
++	ts.tv_sec = end / NSEC_PER_SEC;
++	ts.tv_nsec = end % NSEC_PER_SEC;
++	while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) == EINTR)
++		;
++	grow_back_ms = (now_ns() - end) / NSEC_PER_MSEC;
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Lengthen the relative deadline of a task that its replenishment timer
++ * refills:
++ * 1. T becomes a deadline task of 10ms in 20ms, every 100ms, and yields.
++ *    The timer refills it at the start of its next period.
++ * 2. T changes itself to 10ms in 50ms, every 100ms, and yields again.
++ * 3. The timer refills T at the start of its next period. T then sleeps
++ *    30ms. It wakes up before its new deadline, 50ms into the period.
++ *
++ * T must run at once. With the old relative deadline, its deadline would
++ * be 20ms into the period, and the wakeup would throttle T until the next
++ * period. The case fails if T runs 20ms or more after its wakeup.
++ */
++static int deadline_grows_running(void)
++{
++	void *t_ret = NULL;
++	pthread_t t;
++
++	grow_back_ms = -1;
++	if (pthread_create(&t, NULL, grow_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		return KSFT_FAIL;
++	}
++	pthread_join(t, &t_ret);
++	if (t_ret || grow_back_ms < 0)
++		return KSFT_FAIL;	/* T said why */
++	if (grow_back_ms >= 20) {
++		ksft_print_msg("T ran %lld ms after its wakeup\n",
++			       (long long)grow_back_ms);
++		return KSFT_FAIL;
++	}
++	return KSFT_PASS;
++}
++
++static sem_t gap_h_ready, gap_h_go, gap_h_end;
++static atomic_int gap_h_err;
++static _Atomic long long gap_used_ms, gap_back_ms;
++
++/*
++ * Run as H of constrained_gap_change_running(). Become a deadline task of
++ * 40ms in 45ms, every 100ms, and wait for gap_h_go. Then spin for 35ms of
++ * CPU time, and wait for gap_h_end. Return NULL, or 1 on an error.
++ */
++static void *gap_h(void *arg)
++{
++	int err = set_constrained(0, 40 * NSEC_PER_MSEC, 45 * NSEC_PER_MSEC, PERIOD);
++
++	gap_h_err = err;
++	sem_post(&gap_h_ready);
++	if (err) {
++		ksft_print_msg("H refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	sem_wait_sig(&gap_h_go);
++	spin_ns(35 * NSEC_PER_MSEC);
++	sem_wait_sig(&gap_h_end);
++	if (set_other(0))
++		ksft_print_msg("H cannot leave SCHED_DEADLINE\n");
++	return NULL;
++}
++
++/*
++ * Run as T of constrained_gap_change_running(). Its comment has the
++ * steps. Store in gap_used_ms the CPU time T used until 55ms, and in
++ * gap_back_ms the time at which T runs again after its change. Return
++ * NULL, or 1 on an error.
++ */
++static void *gap_t(void *arg)
++{
++	uint64_t t0, c0;
++	int err;
++
++	err = set_constrained(0, 40 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC, PERIOD);
++	if (err) {
++		ksft_print_msg("T refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	t0 = now_ns();
++	c0 = thread_time_ns();
++	sem_post(&gap_h_go);
++	while (now_ns() - t0 < 55 * NSEC_PER_MSEC)
++		;
++	gap_used_ms = (thread_time_ns() - c0) / NSEC_PER_MSEC;
++	err = set_constrained(0, 39 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC, PERIOD);
++	gap_back_ms = (now_ns() - t0) / NSEC_PER_MSEC;
++	if (err)
++		ksft_print_msg("T could not change: %s\n", strerror(-err));
++	if (set_other(0))
++		ksft_print_msg("T cannot leave SCHED_DEADLINE\n");
++	return err ? (void *)1 : NULL;
++}
++
++/*
++ * Change the parameters of a running task past its deadline, before its
++ * next period. P has one CPU:
++ * 1. H, a deadline task of 40ms in 45ms, every 100ms, waits more than a
++ *    period. Its wakeup then starts a new period, with all its runtime.
++ * 2. T becomes a deadline task of 40ms in 50ms, every 100ms, and wakes H.
++ *    H has the earlier deadline. It runs for 35ms.
++ * 3. T runs from 35ms. At 50ms it is past its deadline, with runtime
++ *    left.
++ * 4. At 55ms, T changes its runtime to 39ms. The change throttles it
++ *    until its next period, at 100ms.
++ *
++ * T must then leave the CPU until 100ms. Its CPU time cannot show that.
++ * The kernel charges CPU time to a deadline task only while the task is on
++ * its dl_rq. A throttled task is not, so a throttled T that kept the CPU
++ * would show no CPU time. So T reads the clock when sched_setattr()
++ * returns. A throttled T returns only once it runs again. The case fails
++ * if it returns before 90ms.
++ */
++static int constrained_gap_change_running(void)
++{
++	void *h_ret = NULL, *t_ret = NULL;
++	int ret = KSFT_FAIL;
++	pthread_t h, t;
++
++	if (sem_init(&gap_h_ready, 0, 0) || sem_init(&gap_h_go, 0, 0) ||
++	    sem_init(&gap_h_end, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	gap_used_ms = -1;
++	gap_back_ms = -1;
++	if (pthread_create(&h, NULL, gap_h, NULL)) {
++		ksft_print_msg("the H thread could not start\n");
++		goto out;
++	}
++	if (sem_wait_for(&gap_h_ready, 5000) || gap_h_err) {
++		sem_post(&gap_h_go);
++		sem_post(&gap_h_end);
++		join(h);
++		goto out;	/* H said why */
++	}
++	sleep_ns(PERIOD + 10 * NSEC_PER_MSEC);
++	if (pthread_create(&t, NULL, gap_t, NULL)) {
++		ksft_print_msg("the T thread could not start\n");
++		sem_post(&gap_h_go);
++		sem_post(&gap_h_end);
++		join(h);
++		goto out;
++	}
++	pthread_join(t, &t_ret);
++	sem_post(&gap_h_go);	/* if T never woke H */
++	sem_post(&gap_h_end);
++	pthread_join(h, &h_ret);
++	if (t_ret || h_ret || gap_back_ms < 0)
++		goto out;	/* the thread said why */
++	if (gap_used_ms > 30) {
++		ksft_print_msg("T used %lld ms of its first 55: H did not delay it\n",
++			       (long long)gap_used_ms);
++		goto out;
++	}
++	if (gap_back_ms < 90) {
++		ksft_print_msg("T ran again at %lld ms, throttled until 100\n",
++			       (long long)gap_back_ms);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_destroy(&gap_h_ready);
++	sem_destroy(&gap_h_go);
++	sem_destroy(&gap_h_end);
++	return ret;
  }
  
  /*
-- * A deadline task of 20ms every 100ms runs 10ms of a new period, then
-- * sleeps. The main thread changes its parameters, then switches it to
-- * SCHED_OTHER. task_non_contending() computes its 0-lag time from the
-- * 10ms left and the new parameters. The root domain keeps the new
-- * bandwidth in its total_bw until then.
-- *  - Changed to 5ms every 100ms, the 10ms left overflow the new
-- *    parameters. The 0-lag time has passed. The bandwidth must be
-- *    released at once. The old parameters would keep it about 40ms more.
-- *  - Changed to 50ms every 100ms, the 10ms left fit. The 0-lag time is
-- *    20ms before the deadline, about 70ms ahead. The bandwidth must still
-- *    be counted right after the switch, and released after the deadline.
-+ * A deadline task of 20ms every 100ms runs 10ms at the start of a new
-+ * period, then sleeps. In those 10ms, its bandwidth gave it 2ms: it ran
-+ * 8ms ahead. The main thread changes its parameters, then switches it
-+ * to SCHED_OTHER. The change keeps the 8ms as a debt, repaid at the new
-+ * bandwidth. The inactive timer releases the bandwidth once the debt
-+ * is repaid. Until then, the root domain counts the new bandwidth in its
-+ * total_bw:
-+ *  - changed to 5ms every 100ms, for about 160ms;
-+ *  - changed to 50ms every 100ms, for about 16ms.
-+ * The bandwidth must be counted right after the switch, and released
-+ * within 300ms.
-  */
- static int params_switched_asleep(void)
+@@ -2690,7 +3924,7 @@ static pthread_mutex_t pi_lock2;
+ static sem_t holder_go;
+ static atomic_int holder_holds, chain_waits, donor_done, x_waits, l2_takes;
+ static atomic_int chain_rank, x_rank;
+-static _Atomic pid_t x_tid;
++static _Atomic pid_t x_tid, fair_tid;
+ 
+ /* The holder thread: take pi_lock2, and hold it until holder_go. */
+ static void *l2_holder(void *arg)
+@@ -2848,6 +4082,7 @@ static int pi_init_lock2(void)
+ 	x_rank = -1;
+ 	donor_tid = 0;
+ 	x_tid = 0;
++	fair_tid = 0;
+ 	return 0;
+ }
+ 
+@@ -2946,6 +4181,141 @@ static int deboost_blocked_keeps_order(void)
+ 	return ret;
+ }
+ 
++static int dl_waiter_spin_ms;
++
++/*
++ * Run as W of setattr_blocked_case(). Become a deadline task of 400ms
++ * every 1s, and spin dl_waiter_spin_ms of CPU time. Then take pi_lock2,
++ * and store in chain_rank how many threads took it first. Leave the class
++ * at the end. Return NULL, or 1 on an error.
++ */
++static void *dl_waiter(void *arg)
++{
++	int err;
++
++	fair_tid = gettid_();
++	err = set_deadline(0, 400 * NSEC_PER_MSEC, NSEC_PER_SEC);
++	if (err) {
++		ksft_print_msg("a waiter refused as a deadline task: %s\n", strerror(-err));
++		return (void *)1;
++	}
++	spin_ns(dl_waiter_spin_ms * NSEC_PER_MSEC);
++	chain_waits = 1;
++	err = take_l2_ranked(&chain_rank);
++	if (set_other(0))
++		ksft_print_msg("a waiter cannot leave SCHED_DEADLINE\n");
++	return err ? (void *)1 : NULL;
++}
++
++static int setattr_blocked_case(int reenter);
++
++/*
++ * Check the order of the waiters of pi_lock2 when sched_setattr() changes
++ * the parameters of one of them while it waits. The holder has pi_lock2:
++ * 1. W, a deadline task of 400ms every 1s, waits on pi_lock2. Its
++ *    deadline is about 1s ahead.
++ * 2. The other waiter, a deadline task of 5ms every 50ms, waits on
++ *    pi_lock2. Its deadline is about 50ms ahead.
++ * 3. The main thread gives W 1ms every 10ms. W has not run, so it owes
++ *    nothing: it starts a new period at once. Its deadline is 10ms ahead.
++ * 4. The holder drops pi_lock2.
++ *
++ * W must take pi_lock2 first. W is blocked, so it is not queued at step 3.
++ * Its new period must still start then. Otherwise the waiter node of W
++ * keeps the deadline 1s ahead, and the other waiter takes pi_lock2 first.
++ */
++static int setattr_blocked_new_period(void)
++{
++	return setattr_blocked_case(0);
++}
++
++/*
++ * The same, when W leaves the class and comes back while it waits. W must
++ * now take pi_lock2 after the other waiter. W comes back with a debt, which
++ * puts its deadline about 200ms after step 3. A new period at once, as a
++ * wakeup would start, would let W take it first.
++ *
++ * W first spins 100ms: 60ms more than its share. Its 0-lag time is then
++ * 250ms after its start, about 150ms after the end of its spin. At step 3,
++ * the main thread switches W to SCHED_OTHER, then back to SCHED_DEADLINE
++ * with 3ms every 10ms. W comes back before its 0-lag time, so it keeps its
++ * debt, about 60ms. Paid at 30%, the debt and the 3ms of runtime that W
++ * keeps take about 200ms.
++ */
++static int setattr_blocked_reenter(void)
++{
++	return setattr_blocked_case(1);
++}
++
++/*
++ * Run setattr_blocked_new_period(), or setattr_blocked_reenter() if
++ * @reenter is set.
++ */
++static int setattr_blocked_case(int reenter)
++{
++	void *w_ret = NULL, *x_ret = NULL;
++	int ret = KSFT_FAIL, have_w = 0, have_x = 0, err;
++	pthread_t h, w, x;
++
++	if (pi_init())
++		return KSFT_SKIP;
++	if (pi_init_lock2()) {
++		pi_fini();
++		return KSFT_SKIP;
++	}
++	if (pthread_create(&h, NULL, l2_holder, NULL)) {
++		ksft_print_msg("the holder thread could not start\n");
++		goto out_fini;
++	}
++	if (wait_for(5000, holder_holds) || holder_holds != 1) {
++		ksft_print_msg("the holder never took pi_lock2\n");
++		goto out;
++	}
++	dl_waiter_spin_ms = reenter ? 100 : 0;
++	have_w = !pthread_create(&w, NULL, dl_waiter, NULL);
++	if (!have_w || wait_for(1000, chain_waits && proc_state_of(fair_tid) == 'S')) {
++		ksft_print_msg("the waiter W never waited on pi_lock2\n");
++		goto out;
++	}
++	have_x = !pthread_create(&x, NULL, early_waiter, NULL);
++	if (!have_x || wait_for(1000, x_waits && proc_state_of(x_tid) == 'S')) {
++		ksft_print_msg("the other waiter never waited on pi_lock2\n");
++		goto out;
++	}
++	err = reenter ? set_other(fair_tid) : 0;
++	if (err) {
++		ksft_print_msg("W cannot leave SCHED_DEADLINE: %s\n", strerror(-err));
++		goto out;
++	}
++	err = set_deadline(fair_tid, (reenter ? 3 : 1) * NSEC_PER_MSEC, 10 * NSEC_PER_MSEC);
++	if (err) {
++		ksft_print_msg("new parameters for W refused: %s\n", strerror(-err));
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	sem_post(&holder_go);	/* pi_lock2 goes to its top waiter */
++	if (have_x && pthread_join(x, &x_ret))
++		ret = KSFT_FAIL;
++	if (have_w && pthread_join(w, &w_ret))
++		ret = KSFT_FAIL;
++	join(h);
++	if (w_ret || x_ret) {
++		ret = KSFT_FAIL;	/* the thread said why */
++	} else if (ret == KSFT_PASS && !reenter && chain_rank > x_rank) {
++		ksft_print_msg("W took pi_lock2 after the other waiter\n");
++		ret = KSFT_FAIL;
++	} else if (ret == KSFT_PASS && reenter && chain_rank < x_rank) {
++		ksft_print_msg("W took pi_lock2 before the other waiter\n");
++		ret = KSFT_FAIL;
++	}
++out_fini:
++	pthread_mutex_destroy(&pi_lock2);
++	sem_destroy(&holder_go);
++	pi_fini();
++	return ret;
++}
++
+ /*
+  * The threads of pi_chain_donor_leaves(): O, M, W, Z and Y. leave_tid[]
+  * holds their tids. leave_y_ns is the CPU time Y gets in O's window, or
+@@ -6690,6 +8060,165 @@ static int params_waking(void)
+ 	return ret;
+ }
+ 
++/* Two tasks that pass a large runtime back and forth */
++
++#define SW_BIG		(70 * NSEC_PER_MSEC)
++#define SW_SMALL	NSEC_PER_MSEC
++#define SW_MARGIN	(10 * NSEC_PER_MSEC)	/* raise a task of 1ms below this */
++#define SW_SETTLE	(500 * NSEC_PER_MSEC)
++#define SW_WINDOW	(2 * NSEC_PER_SEC)
++#define SW_MAX_SHARE	85			/* fail at this % of P's CPU */
++
++/*
++ * sw_state[i] is 1 once task i is in P, and -1 if it could not enter.
++ * sw_state[2 + i] is the CPU time it used, in us.
++ */
++static atomic_int *sw_state;
++
++/*
++ * Fork task @i of params_swap_overload() into P. It spins, and writes
++ * the CPU time it used to sw_state[2 + @i]. Return its pid, or -1.
++ */
++static pid_t sw_task(int i)
++{
++	pid_t pid = fork_child("a task of the swap");
++	uint64_t c0;
++
++	if (pid)
++		return pid;
++	if (enter(cg_p, getpid())) {
++		sw_state[i] = -1;
++		_exit(1);
++	}
++	c0 = thread_time_ns();
++	sw_state[i] = 1;
++	for (;;)
++		sw_state[2 + i] = (thread_time_ns() - c0) / NSEC_PER_USEC;
++}
++
++/*
++ * Pass a runtime of 70ms back and forth between two tasks, as in
++ * Example 1 of "On the Defectiveness of SCHED_DEADLINE w.r.t. Tardiness
++ * and Affinities, and a Partial Fix", Tang, Anderson and Abeni, RTNS
++ * 2021. P has one CPU. A and B are processes in P that spin. The main
++ * process, outside P, changes their parameters with sched_setattr():
++ * 1. It makes A a deadline task of 70ms every 100ms. This releases a
++ *    job of 70ms. It then cuts the runtime of A to 1ms.
++ * 2. It does the same with B.
++ * 3. For 2.5s, it polls the runtime left of A and B in /proc. It cuts a
++ *    task of 70ms to 1ms when more than 35ms is left: the task was
++ *    refilled. It raises a task of 1ms to 70ms when less than 10ms is
++ *    left and the other task is of 1ms too. The next job of the raised
++ *    task then gets 70ms.
++ *
++ * Admission control sees at most 71% of the CPU, plus the fair server.
++ * If a change keeps the runtime of the job in progress, every job gets
++ * 70ms. A and B then ask for 140% of the CPU, and get the whole CPU. A
++ * change must cap the runtime left at the new runtime, and keep the debt
++ * of the task. A and B then get no more than their 71%. The case fails if
++ * they get 85% of the CPU or more in the last 2s.
++ *
++ * The paper uses 94ms. P cannot admit 94ms and 1ms: its limit is 95%,
++ * and its fair server takes 5% of it. In the paper, the tardiness also
++ * grows without bound. Here it does not: a change of a task past its
++ * deadline starts a new period. So the case measures the CPU time of A
++ * and B, not their deadlines.
++ */
++static int params_swap_overload(void)
++{
++	uint64_t param[2] = { SW_SMALL, SW_SMALL }, start, t, t0 = 0, t1;
++	int cpu0[2] = { 0, 0 }, err = 0, i, changes = 0, ret = KSFT_FAIL;
++	pid_t pid[2] = { -1, -1 };
++	long long used[2];
++
++	sw_state = mv_state + 8;
++	for (i = 0; i < 4; i++)
++		sw_state[i] = 0;
++	pid[0] = sw_task(0);
++	pid[1] = sw_task(1);
++	if (pid[0] < 0 || pid[1] < 0)
++		goto out;
++	if (wait_for(5000, sw_state[0] && sw_state[1]) ||
++	    sw_state[0] < 0 || sw_state[1] < 0) {
++		ksft_print_msg("the tasks could not enter P\n");
++		goto out;
++	}
++	for (i = 0; i < 2 && !err; i++) {
++		err = set_deadline(pid[i], SW_BIG, PERIOD);
++		if (!err)
++			err = set_deadline(pid[i], SW_SMALL, PERIOD);
++	}
++	if (err) {
++		/*
++		 * EBUSY is a failure too, as in constrained_after_job(): a
++		 * leak of bandwidth by an earlier case also causes EBUSY.
++		 */
++		ksft_print_msg("no room for a task of 70ms in P: %s\n", strerror(-err));
++		ret = KSFT_FAIL;
++		goto out;
++	}
++	start = now_ns();
++	while (!err && (t = now_ns()) < start + SW_SETTLE + SW_WINDOW) {
++		if (!t0 && t >= start + SW_SETTLE) {
++			t0 = t;
++			cpu0[0] = sw_state[2];
++			cpu0[1] = sw_state[3];
++		}
++		for (i = 0; i < 2 && !err; i++) {
++			long long left = dl_runtime_left(pid[i]);
++			uint64_t to;
++
++			if (param[i] == SW_BIG && left > (long long)SW_BIG / 2)
++				to = SW_SMALL;
++			else if (param[i] == SW_SMALL && left < (long long)SW_MARGIN &&
++				 param[!i] == SW_SMALL)
++				to = SW_BIG;
++			else
++				continue;
++			err = set_deadline(pid[i], to, PERIOD);
++			param[i] = to;
++			changes++;
++		}
++		sleep_ns(100 * NSEC_PER_USEC);
++	}
++	t1 = now_ns();
++	used[0] = sw_state[2] - cpu0[0];
++	used[1] = sw_state[3] - cpu0[1];
++	if (err) {
++		ksft_print_msg("a change refused: %s\n", strerror(-err));
++		goto out;
++	}
++	/* If the main process stalls past the end of the window, t0 stays 0. */
++	if (!t0) {
++		ksft_print_msg("the window was not measured\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	if (100000 * (used[0] + used[1]) >= SW_MAX_SHARE * (long long)(t1 - t0)) {
++		ksft_print_msg("A %lld%%, B %lld%% of the CPU, %d changes\n",
++			       100000 * used[0] / (long long)(t1 - t0),
++			       100000 * used[1] / (long long)(t1 - t0), changes);
++		ksft_print_msg("A and B got %d%% or more, with 71%% admitted\n",
++			       SW_MAX_SHARE);
++		goto out;
++	}
++	ret = KSFT_PASS;
++out:
++	reap(pid[0]);
++	reap(pid[1]);
++	/*
++	 * A task can die with a debt, if it ran past its runtime. It then
++	 * keeps its bandwidth past its deadline, until the debt is repaid
++	 * at its bandwidth. At 1ms every 100ms, that takes 100 times the
++	 * debt: 1s for a debt of one tick at HZ=100. run_p_cases() waits
++	 * for that only if sched_debug shows total_bw. If it does not,
++	 * wait here.
++	 */
++	if (total_bw_of(top_cpu(1)) < 0)
++		sleep_ns(2 * NSEC_PER_SEC);
++	return ret;
++}
++
+ /* A random mix of the transitions above */
+ 
+ #define MIX_WORKERS	6
+@@ -12454,13 +13983,30 @@ static const struct p_case {
+ 	{ "deboost_keeps_own_runtime", deboost_keeps_own_runtime, MEASURED_IN_P },
+ 	{ "return_running_new_params", return_running_new_params, MEASURED_IN_P },
+ 	{ "return_asleep_new_params", return_asleep_new_params, MEASURED_IN_P },
++	{ "change_running_new_params", change_running_new_params, MEASURED_IN_P },
++	{ "change_constrained_new_params", change_constrained_new_params, MEASURED_IN_P },
+ 	{ "wake_constrained_new_params", wake_constrained_new_params, MEASURED_IN_P },
++	{ "constrained_gap_change_running", constrained_gap_change_running, MEASURED_IN_P },
+ 	{ "reenter_pi_blocked_in_gap", reenter_pi_blocked_in_gap, MEASURED_IN_P },
+ 	{ "reenter_asleep_in_gap", reenter_asleep_in_gap, MEASURED_IN_P },
+ 	{ "reenter_asleep_late_in_gap", reenter_asleep_late_in_gap, MEASURED_IN_P },
+ 	{ "reenter_runnable_in_gap", reenter_runnable_in_gap, MEASURED_IN_P },
+ 	{ "reenter_yielded_in_gap", reenter_yielded_in_gap, MEASURED_IN_P },
++	{ "wake_after_deadline_shrunk", wake_after_deadline_shrunk, MEASURED_IN_P },
++	{ "deadline_grows_running", deadline_grows_running, MEASURED_IN_P },
++	{ "deadline_widened_asleep", deadline_widened_asleep, MEASURED_IN_P },
++	{ "period_shrunk_throttled", period_shrunk_throttled, MEASURED_IN_P },
++	{ "period_shrunk_throttled_started", period_shrunk_throttled_started, MEASURED_IN_P },
++	{ "period_shrunk_running", period_shrunk_running, MEASURED_IN_P },
++	{ "period_grown_running", period_grown_running, MEASURED_IN_P },
++	{ "period_grown_untouched", period_grown_untouched, MEASURED_IN_P },
++	{ "runtime_raised_waited", runtime_raised_waited, MEASURED_IN_P },
++	{ "params_flip_no_gain", params_flip_no_gain, MEASURED_IN_P },
++	{ "period_shrunk_no_burst", period_shrunk_no_burst, MEASURED_IN_P },
++	{ "constrained_after_job", constrained_after_job, MEASURED_IN_P },
+ 	{ "deboost_blocked_keeps_order", deboost_blocked_keeps_order, MEASURED_IN_P },
++	{ "setattr_blocked_new_period", setattr_blocked_new_period, MEASURED_IN_P },
++	{ "setattr_blocked_reenter", setattr_blocked_reenter, MEASURED_IN_P },
+ 	{ "pi_chain_donor_leaves", pi_chain_donor_leaves, MEASURED_IN_P },
+ 	{ "move_asleep", move_asleep, FROM_OUTSIDE },
+ 	{ "move_throttled", move_throttled, FROM_OUTSIDE },
+@@ -12512,6 +14058,7 @@ static const struct p_case {
+ 	{ "server_states", server_states, FROM_OUTSIDE },
+ 	{ "server_reclaim", server_reclaim, MEASURED_IN_P },
+ 	{ "params_waking", params_waking, FROM_OUTSIDE },
++	{ "params_swap_overload", params_swap_overload, FROM_OUTSIDE },
+ 	{ "random_mix", random_mix, FROM_OUTSIDE },
+ 	{ "move_normalized", move_normalized, FROM_OUTSIDE },
+ };
+@@ -13804,6 +15351,35 @@ static const struct hp_case {
+ 
+ #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
+ 
++/*
++ * Return the this_bw of the runqueue of @cpu, or -1 if sched_debug does
++ * not show it.
++ */
++static long this_bw_of(int cpu)
++{
++	long this_bw, running_bw;
++
++	return rq_bw_of(cpu, &this_bw, &running_bw) ? -1 : this_bw;
++}
++
++/*
++ * Return 1 if total_bw, and the this_bw of the three CPUs that
++ * random_mix() checks, are at @bw0 and @this0[] or lower. Return 0 if
++ * not. Skip a value of -1: sched_debug does not show it.
++ */
++static int bw_settled(long long bw0, const long this0[3])
++{
++	int k;
++
++	if (bw0 >= 0 && total_bw_of(top_cpu(1)) > bw0)
++		return 0;
++	for (k = 0; k < 3; k++) {
++		if (this0[k] >= 0 && this_bw_of(top_cpu(k + 1)) > this0[k])
++			return 0;
++	}
++	return 1;
++}
++
+ /* Run the cases of p_cases[], each with a P made anew. */
+ static void run_p_cases(void)
  {
-@@ -1269,16 +1269,16 @@ static int params_switched_asleep(void)
- 			ret = KSFT_FAIL;
- 		} else {
- 			bw = total_bw_of(cpu);
--			want = base + (i ? bw_of(rt[i] * NSEC_PER_MSEC, PERIOD) : 0);
-+			want = base + bw_of(rt[i] * NSEC_PER_MSEC, PERIOD);
- 			if (bw != want) {
- 				ksft_print_msg("%llums every 100ms: total_bw %lld after the switch, %lld expected\n",
- 					       (unsigned long long)rt[i], bw, want);
- 				ret = KSFT_FAIL;
- 			}
--			sleep_ns(PERIOD);	/* past the deadline */
-+			sleep_ns(3 * PERIOD);	/* past the 0-lag time */
- 			bw = total_bw_of(cpu);
- 			if (ret == KSFT_PASS && bw != base) {
--				ksft_print_msg("%llums every 100ms: total_bw %lld after the deadline, %lld expected\n",
-+				ksft_print_msg("%llums every 100ms: total_bw %lld after the 0-lag time, %lld expected\n",
- 					       (unsigned long long)rt[i], bw, base);
- 				ret = KSFT_FAIL;
- 			}
+@@ -13828,6 +15404,13 @@ static void run_p_cases(void)
+ 	}
+ 	for (i = 0; i < N_P_CASES; i++) {
+ 		const struct p_case *c = &p_cases[i];
++		/* Read sched_debug only for a case that runs: it is slow. */
++		long long bw0 = ok ? total_bw_of(top_cpu(1)) : -1;
++		long this0[3];
++		int k, late;
++
++		for (k = 0; k < 3; k++)
++			this0[k] = ok ? this_bw_of(top_cpu(k + 1)) : -1;
+ 
+ 		if (ok && make_p()) {
+ 			remove_p();
+@@ -13847,6 +15430,36 @@ static void run_p_cases(void)
+ 			ret = c->fn();
+ 		remove_p();
+ 		server_restore();
++		/*
++		 * Wait for up to 10s until total_bw, and the this_bw of the
++		 * three CPUs that random_mix() checks, are back to their
++		 * values before the case. The next case then starts from the
++		 * same bandwidth.
++		 *
++		 * A task of the case can keep its bandwidth counted after
++		 * it exits, until its 0-lag time. A debt puts that time
++		 * later.
++		 *
++		 * this_bw can keep a bandwidth that total_bw no longer
++		 * counts. A task moved to another cpuset while it sleeps
++		 * leaves its bandwidth in the this_bw of its old CPU until
++		 * it wakes up or dies.
++		 *
++		 * A lower value ends the wait too. A case that dropped a
++		 * bandwidth leaves total_bw lower until the next rebuild.
++		 * Waiting for the old value would then take the whole 10s.
++		 */
++		late = wait_for_step(10000, 10 * NSEC_PER_MSEC, bw_settled(bw0, this0));
++		if (late && bw0 >= 0 && total_bw_of(top_cpu(1)) > bw0)
++			ksft_print_msg("%s: total_bw %lld after the case, %lld before\n",
++				       c->name, total_bw_of(top_cpu(1)), bw0);
++		for (k = 0; late && k < 3; k++) {
++			int cpu = top_cpu(k + 1);
++
++			if (this0[k] >= 0 && this_bw_of(cpu) > this0[k])
++				ksft_print_msg("%s: this_bw of CPU %d %ld after the case, %ld before\n",
++					       c->name, cpu, this_bw_of(cpu), this0[k]);
++		}
+ 		report(c->name, ret);
+ 	}
+ 	if (added && write_file(root, "cgroup.subtree_control", "-cpuset"))
 -- 
 2.47.3
 
