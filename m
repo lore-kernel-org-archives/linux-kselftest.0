@@ -1,64 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614213;
-	b=HEiw86HGv2fyKYWwMTjMz8zLm1snwsv10JbxGhtFXOr9RjuAQ3kIE7Hf91jqPOI7Og2y
-	 MaDHdZ6v+vMftuUcT24mf/HdvfF/8Iu7y5M+99xgYe966whTMvI+5mB6LAiVV2v3zv6B7
-	 tIjlVHf2Xy6P1XdFDqluFIJRYwNqZ6yOnQXlpsyAdHgCwkQJfqMTlvo9Pe4uuXfwVXC52
-	 ClmQHhGisUMgINdatarc3ZrNiP24FGQGVFWPXhe3tiT/3HbfYcHOPcU6+hkDvOiAa/Iy0
-	 uRYiHpzMOadMi80QC3AjOWmij7PWg7VV79t+Nql6fgxpdpOcUTlzzJX1ug83iPzQndw==
+	t=1797614332;
+	b=W2qNXKkkXODHksqvQscA07fCu4Vu3WeSwpcSbUwOXD7/k3mw71res4NDRx90RP047JCb
+	 xlh5X89Jzqzg6AfGSFifZlDa2aaMK3R2SOSiNyRh1a1BnOtv99D5NI/ANA+sjmLSO7pLD
+	 Zg1DSO7Ze0EBMxxORlt0UJOlaoKgneebI5jyKhaRu44zJ758w7qBnLRru9nujEdP3h1nT
+	 43KtbW8Ih5Zdn76lT8TptUhDUkWpkFzelqAR+mdUHRDKbtX+o+WJA+0xG6cScM0A7OxqJ
+	 SH1ben8/9zMgNsdSKjQM6cYFHyb8/v4pzc3ht6hWnip0fPZikr9AFenvmkajGL8oKUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614213;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
-	b=pAKV1ELyCbCF7eCDSLRfGOScLk+R7p6/KqVmdunXFQIpI7MwSLVRWNKNCLucWowTgUvm
-	 X34CsMc4mSKbKZHym1c9Ej1/HA5n0TnuSIFGh7Bt/7BHJURMMe5ABqONDDkpEamVbTb4F
-	 1CjV3iPXWt+y+h3EIOxXzX5vRs8NNT4B3ilh2CYQc+lg52CLADCDOe3ufHSSI5TcyjoE1
-	 z7F/T+udAlzAFYrCzV4oK3dgQIGJvgPSqv0zCjuJGx34a1vYfgDFNxXSidK8OhYQNUFSo
-	 8cjtzOLG7PKKZKAJHT3AQURo6avlo2d4dmhsK5uJK193tRx5R4gncLX9kwzCp35PmMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614332;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+	b=dKep7kYxZUqhnPDkBVFFLpxGaIU1FTqRO6yHxATVMFmvq3176KJiS5OHpU4sMrGJ4wTl
+	 o/GQ5iOVrKDJuTl2u/40TAg3kvfWATd3L/nV8/MHgAProXF67hNi0azZBC8MzS2R9wC3l
+	 hJ8xldAv4m3d92EK1YHoSGngTAas1nQxhJ6s6+1j0tWzLvFtoXiqaS/w4eI87dCec8iQp
+	 nII3oqSfjkDy0gDj1BjRte6scxSD8FYx0xibnbx9hVkifjGAjD8QbGpaZ+F8hczySnxBm
+	 OnBPZvrNttuEy+VcgtYn84DTBBvXYIcrgUVtdx0Lq8nuSAtncBm5FDmOoFOYUq1o2Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B063160A380A;
-	Fri, 18 Dec 2026 17:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B063160A380A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE08606A68F
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 17:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CE08606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614211;
-	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dVeCrjxlWgkEC1nEhW9+k+8X+M0MoUgUyiqLNtF7eA9LzhW7I3me4RZgIowU9MjQj
-	 43cvq1aBaNuIQBBiuUTBhkWRBcLj6QxOnIS/cLt5YB2pLJC0ePC2u1ILD/5y40sh2S
-	 W3sxN6VTzrdWNOdBIpE+RBhuMM6dc4ZjbaVpa7o0tron7tYmv98LO0P+3QTTR8Md1o
-	 foTNZpLdGIOHfIs6Rbs2I8619W/vn2a5FBvoYAqBrLt+gxaJLz1gL3V07aXCNOE+DK
-	 2zl572GBXGiUaPPHYJ2QLOO1/g23F+MQCn8IWI3uk8nvW/CXjMPbuMuUMkP1AFt82l
-	 ZVXM2PYdCQbFA==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ833R64zjHT;
-	Fri, 18 Dec 2026 12:16:51 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v17 49/51] selftests/sched: Share the helpers of the deadline tests
-Date: Fri, 18 Dec 2026 12:16:41 -0500
-Message-ID: <2ce87890aecd3d97e291465f3b14d82cbb9c4a7d.1797611987.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivh6z8eb
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so712334c88.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 09:18:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797614331; x=1798219131; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+        b=ivh6z8ebc1J2fNOO3GswMI7gBAT9Y2aLDcKg2rDObRuZ131m0xJK74cv8qn2SDG5a1
+         0LosG4K9FaoCZRqA2C6E+fkwQtc5SAXSH5r4x4kKmI/BRVlC0RcBK9F6xT7x0z13s2Dl
+         bBibLforrbdmDa9yQWZ3ZnIbKMAHgLvWnzvwUwYPb4O2EcBmYzjLK0r6X14otM6FlTpS
+         ojzipxjYf6wzw/LKDDgvb+ZMzUHQEsiv8DBBypj9EGXW0h4stDBKqsNAlDR5dbKaHUbc
+         mhmdQ3Cc2Z3fEP6V5wmJCGM0Nrba9Ur2B+GId26211xJz2l+Tbcm2kituAp4E65wmIRI
+         4uPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797614331; x=1798219131;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+rqYrWlzPmwpCzUpWSRObwtUS/fl7WD+/v12Lp6S3Bc=;
+        b=fvIfdXOAD65EOTfYKYjxV88JkSRaetKQcIVY4BiBE5Pak14J9FXuxPx6YzEDvBJXVh
+         +l2pYB+AHndLMs5PQcv/deZbvwrl1KuxKPKGSkNmWkuPAFDHcGvCvbyFq0AjlUBrktMB
+         q8NCcfUZtbXJBV5C85UJSQY5t4lCSwPaxJwdkkpD22M4BsKF4g/Lfytlo1whlHb/IASZ
+         lgUy0uCRKUTt4ccBjDIvk8ASZvdzn5uicjh0MPFtGhrVIlMW7dQ8sJDLfM1OEtgVlziZ
+         RQvFBAImthrpe/m5W9xvNqp7U+BtqgmFgGJeUD1Cisnuwia/dRw3UyW5k3wixzpqBo9c
+         gbAw==
+X-Forwarded-Encrypted: i=1; AL+hErEUqOq8e89tRpO7mgkVCj0N6Qlq6Xu9MfNxMwCFrXVu70ejLgh6fntGev4S4OYCLhgBZiv1dzZDwdYKyMlyQCM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9fxXK6T8PXLmy0KsSnlHZtehEObXxmvHHZwa06VXyB8OfkpDn
+	AIk4a7KGJxsvGjSK/1eGxJRF7Gvs1aPxdG4n27d1QB48oGrZy8sThTa1
+X-Gm-Gg: AZFdTZdNamW+GdJksxSLhPJJo7UWp05UauFgfEBRunj0HR59afXAtwmoAhFtKIZxoiz
+	AoTYApvvX7Rj0trEJCiCpjthH1lomLsl6Ul3JEdBLZlMxI0orgldNrVgqV0rnLclLwPF5XIHTK4
+	lK+ZuX2+K/LKUNC/LoOpgBUrQPZGQ7myXz3SlKSCVeSVOzEBlMs6ggH/k3/NcqkPtyzJRLS6EbI
+	93D05EK7eh4L7RWHlgLC9PQgGx6mramDn4YqNgh5Fm6cbw+QPvhvAOsJwYpA0FBnQLsaj6BxbkC
+	bKffq/WZuekGdMFIYFYq2ERyvzFhBFtHm/Oni8sheg+N71Q8rVeCsPSHYoB35nR/rRzojSZlCjU
+	Tg3KpXNNI6xzTgEQtehuMxXdYYrX0di9OkkN7hVpoUY9HOD+sWt7hhvFeWKHJ6tqAJlDI2HSyr9
+	7WW/7tTuihKzXHD+UIdPgRbLLbmTDu22muKHWgExQK2/LI/DEQnYSPiC5dTnwrapBfdf+jM5PBJ
+	AvLmKUot7PiZPrV4jtk9e5kxU6Pf3BcAWhqPiDwMMkTUsmhEJQ5jTI4Myy6EWmzv34ThGMUhHSO
+	CyOkXdknlGzhCLVhroM/ydTvBEWoCQ7JlqUz9IJgWHXV
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5674561c88.14.1797614331009;
+        Fri, 18 Dec 2026 09:18:51 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:74::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm28396878c88.4.2026.12.18.09.18.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:18:50 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:18:46 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+	edumazet@kernel.org, shuah@kernel.org, bjorn@kernel.org,
+	sdf@fomichev.me, maciej.fijalkowski@intel.com,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
+ add RR
+Message-ID: <ayVq9lTz4UPfH7Zf@devvm16445.scu0.facebook.com>
+References: <20261209172046.715934-1-sdf.kernel@gmail.com>
+ <willemb.1e0237b31d9e9@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,480 +102,105 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.1e0237b31d9e9@google.com>
 
-deadline_bw_test, deadline_rebuild_test and deadline_switch_test have
-copies of the same helpers. Move these to deadline_util.h:
-- now_ns(), thread_time_ns() and sleep_ns();
-- report();
-- read_file(), write_file() and enter().
+On 12/16, Willem de Bruijn wrote:
+> Stanislav Fomichev wrote:
+> > From: Stanislav Fomichev <sdf@fomichev.me>
+> > 
+> > Recently added iperf throughput runs (918696-924166) have not been stable:
+> > 
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
+> > 
+> > Compared to kperf devmem:
+> > 
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
+> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+> > 
+> > This is most likely due to --pin-off we are doing with kperf. So replace
+> > iperf with kperf (add regular and zerocopy variants).
+> > 
+> > At the same time, add closed loop RR stats to estimate the amount PPS
+> > we can take (so I can follow up with open loop RR).
+> > 
+> > v3:
+> > - rebase on net-next, pass sw_test rather than nsim_test to
+> >   NetDrvEpEnv in rr.py and stream.py, as commit 4a8b57fed52a
+> >   ("selftests: drv-net: rename nsim_test to sw_test") renamed it
+> >   (Willem)
+> > - add Björn's Reviewed-by
+> > 
+> > v2:
+> > - fix the ruff UP045 warnings (Willem)
+> > - send with matching From and Signed-off-by addresses (Willem)
+> > - say that the first value kperf reports for each metric is kept, rather
+> >   than the values of the first flow (Sashiko)
+> > 
+> > Stanislav Fomichev (4):
+> >   selftests: drv-net: kperf: support request-response tests
+> >   selftests: drv-net: add a closed-loop request-response test
+> >   selftests: drv-net: add a kperf stream test
+> >   selftests: drv-net: remove the iperf performance test
+> > 
+> >  .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
+> >  .../selftests/drivers/net/perf/Makefile       |  3 +-
+> >  .../selftests/drivers/net/perf/iperf.py       | 23 ---------
+> >  .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+> >  .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
+> >  5 files changed, 120 insertions(+), 26 deletions(-)
+> >  delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
+> >  create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
+> >  create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+> > 
+> > -- 
+> > 2.53.1-Meta
+> > 
+> 
+> How serious are the Sashiko Medium findings. Fix in v4, fix separately,
+> or safe to ignore? In particular zerocopy test while falling back onto
+> copy when prereqs are not met.
+> 
+> 1. Patch 2/4 (rr.py): _report() passes optional KperfResult RR fields
+> (defaulting to None) directly to ksft_metric(), so a parse miss silently
+> passes with eight null metrics and no kperf log dump. Please validate the
+> expected RR metrics before calling ksft_metric().
 
-deadline_rebuild_test uses thread_time_ns() in place of its own
-cpu_time_ns(). The other helpers stay in each test. The Makefile adds
-the header to LOCAL_HDRS, so that lib.mk rebuilds the tests when the
-header changes.
+Let's deal with this one when it happens? Maybe, presumably, this is
+for the failed kperf runs?
 
-The Sashiko AI review of this series asked for this. No case changes.
+> 2. Patch 3/4 (stream.py): tcp.zerocopy passes --zerocopy-rx without
+> configuring the can_map_frag() prerequisites (tcp-data-split,
+> hds-thresh=0, rx-gro-hw/MTU) or checking mapped pages, and ran slower
+> than copy in v2 NIPA. Please either configure/verify those prerequisites
+> (skipping when unsupported) or drop the zerocopy variant until the
+> follow-up setup/kernel fix is ready.
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- .../testing/selftests/sched/deadline/Makefile |   2 +
- .../sched/deadline/deadline_bw_test.c         |  86 +-------------
- .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
- .../sched/deadline/deadline_switch_test.c     |  36 +-----
- .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
- 5 files changed, 116 insertions(+), 208 deletions(-)
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
-
-diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
-index 15f1e96a21e6..a81aa97c6cc6 100644
---- a/tools/testing/selftests/sched/deadline/Makefile
-+++ b/tools/testing/selftests/sched/deadline/Makefile
-@@ -5,4 +5,6 @@ LDLIBS += -lpthread
- 
- TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
- 
-+LOCAL_HDRS += deadline_util.h
-+
- include ../../lib.mk
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index 7e2d621f9733..bf90c96a7340 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -96,6 +96,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- /* The threads of probe() and hold() do nothing: a small stack will do. */
- #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
- 
-@@ -127,34 +129,6 @@ static int top_cpu(int n)
- 	return online[ncpus - n];
- }
- 
--/*
-- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-- * clocks are always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void spin_ns(uint64_t ns)
- {
- 	uint64_t end = thread_time_ns() + ns;
-@@ -308,52 +282,6 @@ static int set_other(pid_t tid)
- 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Return whether @list, words separated by blanks, holds the word @w. */
- static int has_word(const char *list, const char *w)
- {
-@@ -13806,16 +13734,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- /* sched_setaffinity() against sched_setattr(), with no P */
- 
- /*
-diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-index d3eeb3a940e3..4fdf1763d928 100644
---- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-@@ -53,6 +53,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -88,26 +90,6 @@ static int set_other(pid_t pid)
- 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
- }
- 
--/*
-- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
-- * clock is always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void reap(pid_t pid)
- {
- 	int status;
-@@ -132,52 +114,6 @@ static void reap(pid_t pid)
- 	}
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
- static int make_partition(const char *cg, int cpu)
- {
-@@ -214,18 +150,6 @@ static void remove_partition(const char *cg)
- 	}
- }
- 
--/*
-- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
-- * fail: the clock is always supported, and the pointer is valid.
-- */
--static uint64_t cpu_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- enum depart { DIES, SWITCHED_OUT };
- 
- /*
-@@ -271,8 +195,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
- 			_exit(REFUSED);
- 		if (err)
- 			_exit(3);
--		t0 = cpu_time_ns();
--		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
-+		t0 = thread_time_ns();
-+		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
- 			;
- 		if (how == DIES)
- 			_exit(0);
-@@ -651,16 +575,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	char buf[256], path[PATH_MAX + 32];
-diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-index 40c7c6bafc2b..a544bee5af5a 100644
---- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-@@ -51,6 +51,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -70,22 +72,6 @@ struct shared {
- 	uint64_t sleeps;	/* sleeps begun */
- };
- 
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void sleep_until(uint64_t t)
- {
- 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
-@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
- static pid_t owner_tid;
- static int owner_ms;		/* the owner's CPU time in its first period */
- 
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- /*
-  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
-  * timeout or an error.
-@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
- 	return ret;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
- {
- 	int ret;
-diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
-new file mode 100644
-index 000000000000..489233a32cbd
---- /dev/null
-+++ b/tools/testing/selftests/sched/deadline/deadline_util.h
-@@ -0,0 +1,106 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Helpers that the deadline selftests share. */
-+#ifndef DEADLINE_UTIL_H
-+#define DEADLINE_UTIL_H
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/types.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../../kselftest.h"
-+
-+#ifndef NSEC_PER_SEC
-+#define NSEC_PER_SEC	1000000000ULL
-+#endif
-+
-+/*
-+ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-+ * clocks are always supported, and the pointer is valid.
-+ */
-+static inline uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline uint64_t thread_time_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static inline void sleep_ns(uint64_t ns)
-+{
-+	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
-+
-+	while (nanosleep(&ts, &ts) && errno == EINTR)
-+		;
-+}
-+
-+static inline void report(const char *name, int ret)
-+{
-+	if (ret == KSFT_PASS)
-+		ksft_test_result_pass("%s\n", name);
-+	else if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s\n", name);
-+}
-+
-+static inline int read_file(const char *path, char *buf, size_t len)
-+{
-+	int fd = open(path, O_RDONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	do {
-+		n = read(fd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(fd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = 0;
-+	return 0;
-+}
-+
-+static inline int write_file(const char *dir, const char *name, const char *val)
-+{
-+	char path[PATH_MAX];
-+	int fd, err = 0;
-+	ssize_t n;
-+
-+	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
-+		return -ENAMETOOLONG;
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+	n = write(fd, val, strlen(val));
-+	if (n < 0)
-+		err = -errno;
-+	else if (n != (ssize_t)strlen(val))
-+		err = -EIO;
-+	if (close(fd) && !err)
-+		err = -errno;
-+	return err;
-+}
-+
-+static inline int enter(const char *cg, pid_t pid)
-+{
-+	char buf[16];
-+
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	return write_file(cg, "cgroup.procs", buf);
-+}
-+
-+#endif /* DEADLINE_UTIL_H */
--- 
-2.47.3
-
+Yes, it does currently run slower, I will follow up with fixing the env
+(and then we'll track perf to make sure it does not regress, or maybe
+add % mapped parsing as well, not sure yet). (and there is that pp
+issue I think you should be aware about)
