@@ -1,73 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625090;
-	b=vLoyZ5Plm1zumyac1ZuGKnINpjG5OdocJ+Wps+naJIBsfyIp+EkOTzOqu+0kBtAuDuZR
-	 9PapXy6y+kln5Q+jdup4sIXq9jQQh78LpXSkL8LvCdT7vNH0paWvkQc1ySTYln2IxHi0B
-	 /3rOTCIu3UYyT7n5BxouB5pDsabCHN2/IzYo7Rabhpe3OJypXD7hoO7OojO2cTqo059B0
-	 eeJ/0ZW8XYa+qjbb4/DAijKXQ2JWyLjSMoOh5uWijkkengzbk48+E6EF9CywiF3a/D+4X
-	 wUSGc29Tzh1hvSA1xrtT2uKC/IRzJPrrDJiRoiY5tIJFYh8NEVoZUJHYc6pQ+O/BJIw==
+	t=1797625809;
+	b=1n/uDW0pbtGxVoqliFtemlDM6nY3QAfMBg7Em47TGrKjh5jUx+s8pFSImHUxDx0xEql8
+	 P16OCnqr5SjkPjDOckVIeA8aASzuND+F0qXPafLRO/RwPtTuigJLtGpeiEsN6qV3vdfff
+	 mTUDimwuel+I5UnmIdnXYw2j0c1/4Try2ObNBkdYQfCMNI4pH3Jj1tU6gFTtGeOq0SuyP
+	 vdnLcyOhTcFsw/zOpOv6jKCDtWUBaM0I2J5m0OpIJJA/Xtphue7/kTMfD60QbbKc+aqMT
+	 qb8CbkE5Auf2WEnA70TXUU5HJcB0pZDsq3Qet2KdLNuQnxdT6mfwAt8nHBOn/+c99GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625090;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	b=K36tFamiaGvZiJHyDmWwNfOxExsLYe2ZufFBzGq4IXKDpz2Pl6HUUuq4T0FylIIVo22Q
-	 H3C7ukf+HqaUiQf1o6gzoJAsX+/zgmMHhJmXHt1lF29LKWihd+XJEVuyvq733jbS34urS
-	 OO6+c/+1bIV7tFvAyMP0d++DfVrfGONfZEiPoX7QSrr4H3MXvi/wW/QqgAcfN0dzHB8lB
-	 mze/lWaDp73DrjMdv8kmJAI36y6W0oYSdFiwbWj2JMtY+3wSxziR0DXLFE/1eQNX24JPc
-	 5OwXX2X6sUJAxJlDrV3kGLTVbpG0Y0ir6MOX1XFRWgQC4w9K9eSuFDAsZgfr2Oq+BCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625809;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=0IcFvoqom7k6tBLmWZxBhJZmP7LD6/gonFAwCz78wT0=;
+	b=HVc3ZbzGi2PEbuG+f430ozH83HWdB7AQet468q1eelqdhpf5Mm8im/CQWNS4gLS7cIWr
+	 CvG7fWwshcv/M06/XsWEypKSdv4QYmzytkLd1BR4s7YRSHmpiG9PP3nQlvJBHDAaY2P1T
+	 CabO4Huw9m7TY9v4CMqhVzKZv2Re9ruAwedwBD6LJ4+qOYvuMv4UeU70O280wEqiNE58Z
+	 EiFsuRqbv6HKZsk3pJ8r5YtxylZgVKYPFv0cTRWhDgLBY1RSYG/K3P3rTc+ssl6w5pu0g
+	 jjCSyxXZ2cPcxbFaytGFvLTj96EPMP3kgQ9BbCf5/pyG3Lbkypo99lG7ErLTnWP07GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GF/qwK66";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2813B606A32D;
-	Fri, 18 Dec 2026 20:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28991606A68B;
+	Fri, 18 Dec 2026 20:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEFC81F000D9;
-	Fri, 18 Dec 2026 20:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF/qwK66
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76A41F01562;
+	Fri, 18 Dec 2026 20:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625090;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=doq6RUleBnjW/IO8/Bh8G35OCOgaUtNY0CN92iQSL9FYBH0FI0yusShIuryIVH6uL
-	 4L/uCk3ZI7ajLYVkCuTxl8OUR/vgNNIIfAMrnYngeZdD61Wj+rMVW/yQ9thC0YibHA
-	 EUGMYx7YuzT3YVtVZoqRk6ST4YFuLm/nkF5NLSb6P/mlsz8drQ5vnU3EE9AZhcIqAK
-	 M7FyDagLhd/DrwRLJ2Anpye8BEXAOVfQBcy7AUdADz/wI0B7j/UCoeAJtRpwJKXYfI
-	 Nze+fNXjmFFe5tnBsDFW1HpIo6ISbGBz2FFjZC0iT2UqtYAwJP47okkQXPcua1z2fT
-	 U7/TZkJikmu0w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 133F0F40068;
-	Fri, 18 Dec 2026 15:18:09 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 15:18:09 -0500
-X-ME-Sender: <xms:AZUla8L6Y6wcKaDzMSxbKxn1JTumDFUrisbPznxnsPUBQxiiO45hkQ>
-    <xme:AZUla2_kQnwNRghe9Rp10h_8hs8u45lGjHgTYeFxyY4XkyZYm35NDzTjZN4Bbjh34
-    ZmoH0ML9vZLTISgL3Yi0Ph-sL57IaioMrnDKpM_IH8ZpxseucdORd89Bg>
-X-ME-Proxy-Cause: dmFkZTEi5ZuZHXafZe5lfW9+WIRAiXw60XHWg+mnPx7MMRaCakMRIfQ0Ph3REIcTk/whDg
-    nLBMkS2JbUGEhPGJMmraWR2WVgldEj8hd07jyfUW9XbCfRR/s+2QhOpvuz2BH9fauV+B6K
-    vjY5OqGX0611BVsk0THSySgQHbnjcPw4Ee5S5InWriTyeXdfD76YbV3XDtmmWYrdqPUoum
-    iKa/CwSigxAh2Rr6TN52KI258dE5ApigNQVAFnbVHG7dxNFw2GDIA/I979enDPFetpyDjH
-    1ybbOxmhKTizksM0CGmtzHZdEKSyNG7Wtbyl+QuD0DizER3V/+ngqNwr4WxSqnAaPPinIk
-    xuRirPsxb/cSi8Js/aA15Flw6diQpVzQdOkeuNld4waWr7FlEVEv6cz9X2Nq2JIUrfuUZp
-    qJHEHDgYDXLhn6kKSQUeboTiE7Wv2QDJ5VJ50y8u5UaALFQQYWHQF3z9t/tiEdUWxVxEe2
-    Q9qg2qC4lZqQxtUP4bLkS8imeOBJX2o6D+9zffWqKBtON0sfzeeEZJXcZkFd65n1IlcuH0
-    hTbepQVKbzGsGRnxxxGCHXECF0/jszTnd+1ngNBt2AgbOT25Z5YFzqOpevAVHESxQAd936
-    Vwgr5e1i1SX7wyyFwYpHbA9YvaBO4gJMESecloBeUle6nv1KeZYJDCkJrbBA
-X-ME-Proxy: <xmx:AZUla-oxeEE6SuZ5aFZxNBsPomHmCEeVv5J7BJ_gyUAehUXZLVSS2g>
-    <xmx:AZUla5NjiUSb1tLhwHsOyT62B-AjFFqZeLXoHY8E_BEOAhwwb2hT0g>
-    <xmx:AZUla3qwH1eEBr72pKpyTi_h2rfWWPrnBkOG9B6dDmzEzgvnQKdy8g>
-    <xmx:AZUla0vB-D3hUcTUkwTKtbTQjuczusNM3PCuPy_GTc8QaOpyAVFqAg>
-    <xmx:AZUla-2G1XcK6sf9k144oXd4zeOx5bt1Z-zx3y9jujJFjUFExOE47X64>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EC28B780070; Fri, 18 Dec 2026 15:18:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797625808;
+	bh=0IcFvoqom7k6tBLmWZxBhJZmP7LD6/gonFAwCz78wT0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=GF/qwK66aV4PcSj7lPu29y3lME2Qwu5fNX5dCkO1VQs37tbhgH8cNOdlkqDzEWXh8
+	 Dfq7NMPDwfQvktwQ6MCo+2gppRgE07ZisJuxAB+RzixohLaJULfM6Jw0gWUh+PEnpC
+	 n7s06HdbWNMPkREcW5fExYBEBd6igcoTfWQPgdYvDD9ZxWoShuRUXlWVsYKNkixHqA
+	 N7FzXjTg2hyt9FACkjNsh3Ed1umnQDKm/NWt7N5P9kS4EtLWC5MvOa/mUHCFPlnDvC
+	 ymfRxjpyR3y3RGO1mNCmCtpHAlAgczUvhG+7PCmLYQcksRkOmGfvchxjkh+Ey+R2Gr
+	 IZ9fDXauDgNWw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB99392ED58;
+	Fri, 18 Dec 2026 20:30:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,54 +53,62 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AV6qjDbwlYzB
-Date: Fri, 18 Dec 2026 15:17:48 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/4] selftests: replace iperf with kperf and
+ add
+ RR
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179762580750.1942103.14080488386082455847.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 20:30:07 +0000
+References: <20261209172046.715934-1-sdf.kernel@gmail.com>
+In-Reply-To: <20261209172046.715934-1-sdf.kernel@gmail.com>
+To: Stanislav Fomichev <sdf.kernel@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ edumazet@kernel.org, shuah@kernel.org, bjorn@kernel.org, sdf@fomichev.me,
+ maciej.fijalkowski@intel.com, willemb@google.com,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <c1fe4e01-a635-4d0e-9400-bb0229666121@slotpi15m67>
-In-Reply-To: <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
- <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-Subject: Re: [PATCH v4 13/13] selftests/nfsd: test timestamp delegations as a local
- process sees them
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026, Jeff Layton wrote:
-> +open_with_deleg() {
-> +	for _ in $(seq 1 60); do
-> +		exec 3<>"$WORK/mnt/$1"
+Hello:
 
-The NFS client waits for this OPEN in TASK_KILLABLE and bash catches
-SIGTERM to run the EXIT trap, so the runner's timeout cannot end the
-test if NFSD stops replying. Maybe a child process could hold the file
-open instead, so that SIGTERM kills the child and cleanup() still
-restores LOCALIO?
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
+On Wed,  9 Dec 2026 09:20:41 -0800 you wrote:
+> From: Stanislav Fomichev <sdf@fomichev.me>
+> 
+> Recently added iperf throughput runs (918696-924166) have not been stable:
+> 
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
+>   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
+> 
+> [...]
 
-> +	# Private copies of the state nfs-utils keeps in files
-> +	mount -t tmpfs tmpfs /run || return 1
+Here is the summary with links:
+  - [net-next,v3,1/4] selftests: drv-net: kperf: support request-response tests
+    https://git.kernel.org/netdev/net-next/c/1b6a39a51413
+  - [net-next,v3,2/4] selftests: drv-net: add a closed-loop request-response test
+    https://git.kernel.org/netdev/net-next/c/277295068d50
+  - [net-next,v3,3/4] selftests: drv-net: add a kperf stream test
+    https://git.kernel.org/netdev/net-next/c/010bdffec578
+  - [net-next,v3,4/4] selftests: drv-net: remove the iperf performance test
+    https://git.kernel.org/netdev/net-next/c/f2a7c3fc1f8c
 
-NFSD calls svc_bind() even when only NFSv4 is enabled, so on a host
-where /var/run is a real directory the kernel can reach the host's
-rpcbind through /var/run/rpcbind.sock and remove the host's NFS
-registrations. nfsd_netlink_listener.c mounts a tmpfs on /var/run in
-that case, and this script needs the same mount.
-
-
-> +	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
-> +		if [ -e "$conf" ]; then
-> +			mount --bind /run/empty.conf "$conf" || return 1
-
-nfs-utils loads /usr/etc/nfs.conf and /usr/etc/nfs.conf.d before the
-/etc files, and an empty /etc/nfs.conf does not unset a
-state-directory-path, port, or lease-time found there. Should this
-loop mask the /usr/etc paths as well?
-
-
+You are awesome, thank you!
 -- 
-Chuck Lever
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
