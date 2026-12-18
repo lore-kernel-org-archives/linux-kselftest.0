@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561503;
-	b=DSS4g5fekTpSGz0w8HFsDgNmPvIPS9ycPu4Hla/UVEdZs/g2SGSSDYCINHVo5syQw3Nx
-	 mpdM/s/hDokaNLqS5oGx8BbHrxGe50iwDPyEcbCrxkOIi6I7RAeprP8OnSk5hb7IYMtjf
-	 Dl4LTGt2/t5hoW5d02IDshc9FXSYiKE5TKgAlFuuslETwmpZXxLM067xOKAr3LUoUk1vX
-	 +45+5jKdzw8bJIkLvTThn/DT58BR+/lEcZ2ZVZvJC1XEKOuyI6CPUSBoobFmXrGzdZmQ6
-	 fuEhi+fam/5HbsqJGn/iRwS7geONq/o/4XsmDhb76zUObGuO1MGv00TOjzKlY94jzKw==
+	t=1797561506;
+	b=Nifl2qamzVWqXL7lYGS0bVxcM+y3CAhmhu7EAjvJVuJb77zgC7GZzv1kgylIpDt7UUZk
+	 yrRxTNDebxUiak5428dIevacXJ2QOeivHhAY1eJVwTiHN9EetmbQ7vJdISGG7PZnkFajg
+	 CoAIT01ETWBLK3C6ZT4JEWNpiDGAn+Ov9sOYT3t0KHX8ccMkOWCIb+eLwPd/OlY8xmkCJ
+	 4iLQP8BvpR2ItHcMYL8EnyMPoJkZfNWQrIE65fD40imsR3ksX5XTrNXCZX6jHF/aoJY3q
+	 64HPpiF4Gx0ZutZ/77Azuiye4Zjr8xigPm6bU45JyNH3YyzeL/Sq3qiVeQ34WTUlx2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
-	b=e/IgjlK+xUd5A3rV2S/cGmFxnyZVLtipM1QhOQPmB1ZWOnYx8phULXz2SzQXpXya6sUn
-	 U/V3mxcBPdy5Dvw0/heMqOY8zfdV8mExc/tW7fTVJdZ9rIVs71RIIenIysKYBefNyJa3Y
-	 2pgu49yvho8DefeX2B/O4vpA3fB5F0fo1pB5kAAj2gQSu2x3OYox7EsAfY0ueq4De7G1G
-	 wVKwQNe/iDwJ+Rt8WCx62EkqZfnHw4M0YIlRd20sj5earTTZhcVwur+jbgWzs/92qZ+vu
-	 w3F7KczDpKzfwNF4KHXjYYbLvzWRtxkSZIO16VVnYRVZB9Wj9A7on7rrZAoYyEoL+eQ==
+	bh=lviFCnjeSo39gYLJkCgdTa9JS91RtZZVZHDr1ngcbTM=;
+	b=f50p2kUzxmFYQDOFXc07DeOz0T7qcclBIB3XVsRD2zxvkCNRmb8/4pqt8d+NsG6I2Q1w
+	 5/wOoebHIKIjPDx0KKN4B5uAvBPea+eWp+Z1F6ITj3CQ2QnRXPh2KMMg/YYTPGuPK3GS6
+	 etEexDEzW8y8I/69m9f+83qC8TRlYMxRfMJZyg3YVkZMaB+lkL5GRtJmpdI428Zmunmlj
+	 EdEBa+FsVa72qWcxUbbf+Ii6KmQIe93iMXUjcAu4UUFvFDp03mYhnrSWSLsY4V6WaK6+3
+	 JG299KpiHfRAd5+PtAWm41ZhLwjG1U2NvYFCv55qHJgny2lVNQsn4lFDk0kodk84xYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nreNDdDg;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o1aNWa+8;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA017606A31D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA017606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86906606A32F
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86906606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nreNDdDg
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso2013291eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:38:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o1aNWa+8
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a43c0b706so2193394eec.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:38:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797561502; x=1798166302; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797561506; x=1798166306; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
-        b=nreNDdDghI/D2kCuVx7zLquRH8RLiYJfa4Yqi4La7LeWIxrFF1b4shujH3V2fxSCTG
-         cvMCvbosPZ5W1SaspH8k+oTHQbO6aYbQysrByvliALI6mViZGUZzOvNSFVfW5UbMBxVI
-         R00HNqywvjDwYKlQzqSOjnNThLOscuGjPxJipC2QqXMnqxrzuJ7gCULIAM+MAvgTmGbg
-         te168cpY9dfmA4MM02zNpi+w7b1d5VDcshY5Vz8WVocBiz5ZfitEtdaXGdFvCvgw4L/x
-         P7AOht9dY0JLg1oBytDUB74tJsUvLh16ON82uvwzAQLfdsvVABCNaZijFnZzjt2vu7vG
-         VHwA==
+        bh=lviFCnjeSo39gYLJkCgdTa9JS91RtZZVZHDr1ngcbTM=;
+        b=o1aNWa+84oGfSVTcWjaz9wJ+SJcPDnGIGG3Ps03kDt9FhqW3k52ImfNbHu3VESJZGp
+         ANwrrEJPye50P8U+gfz/vct0buxWTBNnQGsq0NXL4WLdq84CnbeBB2t/JE7HXSDw+FgD
+         +ut7EYmn2HxnOp3oq0kfNDm0uIIdEg5bTfPLDNr44D8JqpNe01e1RmcwMPH4CVIQgZ2m
+         cayzLv4J3cBX2xOe6xVZ+nYc16EM6h6YcL48WPwfMtiPvoex8KQDKYn6iYr4Frf7d4QS
+         AMulRPAomACg2EErUC8HVOLEA0b4Qw5GPdQ3P8El8rs4Zr/naM3GvLHaoD8rdaKhJNhL
+         7LkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561502; x=1798166302;
+        d=1e100.net; s=20260707; t=1797561506; x=1798166306;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
-        b=vHMMl9/kGgKcpjwdROf0OoFWtURNzTOTW3RC1NA2CGj+5whhiqBaZYUsSG88ZpIpRk
-         56ZWkW3vtVWGVsPidouxi4jwr+e3KIZeDOpFR6IT00HXiKtfFG79yq/Eg7IrQS4weYhr
-         Eqt7m02II+hxvIOjITQLx4zCFfLnqW10hgdb1jiVgGtjAmJngKmrX/OU1TyJjHUdV85g
-         ErhxKno/erwvkPy3KCX16Lie0brTcLixeGggsk2idVN2uK7swjiCIH1YlD2eXfmfvA++
-         KDSAItEb5dDfppRyp8plDSMiymrJjvRTYZFbNeP+9cmPaAhon6CC4ZD1T+66C+CM8iSv
-         n2Lg==
-X-Forwarded-Encrypted: i=1; AL+hErHsAy2+QQKUi15BfRt8aoJp+mvNlOY4pt4MONQZprvJY/ajpSrZjRkz/gGLpKq2WRbmfmMgvSldAz/9gHP8W3Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSvcsWXe7JcbZ/LEhdAqua4Fivrt49kQNl03hD+yB0CyAJZwda
-	i7CgyvoFOzExq+BBzWV0S911rZDDiiC4z0N7N6itZPIi7T1VCcKcLMwj
-X-Gm-Gg: AZFdTZcDZAicFsat1VTApBZCYWP1MtX3WQGMP0Sn3NCb+npi2IhiF8+QjmL+x/beePN
-	Fug3jDpjWMqscH5bLgUHe89bu4cIeoyHy0hbDcHmeXz0XeI5TDZbzPSNxdM5Icx/BvAj0iwV0+r
-	cfqHy8I1h6rD4IDKNN3V71RfoYR0hXNe7lIr27Rqn9hiOmN934EtnjtpQ2ITWNxCbDWfknif5O9
-	GJKho2p4VJGvxE/nztba+zqjEGQZpNiRBjzQEIIt0eT+NO/OzqpMTqDq1y4wLOjHabR6yAxomXQ
-	kOg2q8D8E7ketgRlJtlnlxmghLQLaD6m74o63S34tEB9rGAuYPU4+k7EYOn9vlfamHvCu8KIer9
-	odi0Yhq8leHzXdgOKgGMpk0FrXTRxzlodyndrUqGVm87bgL8RRY/NoQdiFln1fcNYK57hldtV7z
-	YoR6tnl1c9jSWeyU9TLjRAKUY3dPz7Qpbi2T5knWiVigqwRos91cZLKezCgf/QOZFCtD2EIYQ/b
-	tk4Nvx0ivHYYBfl4Ikni8SO9RDcrYMfBofGlA4mJfH/RKZ5/92vdaN9z/II3l4dw/zQY1y53v6q
-	tgnFBc6KryACf1CrgDpOeDVrPKRgNn1TJPfZtKM0jTMrnu56gKt0FiAwLQt+DNEwpNh4V4Qb9vN
-	8FM8sUJXMQanS+gNzI1AtMTGzBJ0=
-X-Received: by 2002:a05:693c:2d94:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38a725857d9mr4161457eec.7.1797561501897;
-        Thu, 17 Dec 2026 18:38:21 -0800 (PST)
+        bh=lviFCnjeSo39gYLJkCgdTa9JS91RtZZVZHDr1ngcbTM=;
+        b=YnmLj5gcLq0Dm38LsHXgDsJ6N7hKvJm9d2M+s3ZjxWczx3krqHcyyuRrqm8PJ8Av6K
+         crbocvdOlyRb0R8yT8h5HaKfs6H9PfJx3pBcfTeFIlSOTuOIJlfoEUHtxYC9cpwYexVX
+         no/VhRPL9/xar9xf+nCl/3ynm4sEe6WXDR5HIvsq/6bKE3WXpunPydmFskKWEPYEdKt+
+         VHjVv2wpOK/N4JFID2xrijjGmGWT1LG39DKZ3+WMpOvS59mwxhUOjc/ody5KA6eh2LEX
+         mu0eZSPtSapv6B/N2sftg+b/rvw4ZzddobGN5vMXQPtBLXrS8uxv2QcsWsaX6ILOtsMB
+         +yuw==
+X-Forwarded-Encrypted: i=1; AL+hErHDPbDKQYSPws/e0ROnwA9MPVAXvlVIceWM0YX0Ftg4PuEuaclSsRV/VmnE0nj96GPASXAOHiJHDcC7XxwDNpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUCvLkMp9ZM+tryAK+jx1aBF04sM/0Qgy48CliF/f6uiZDd6E9
+	nO0HxoMBUroq2pNRUsiaayTDYTnzzeat0+GohvfptEmZLbl2zKQ5ZBiD
+X-Gm-Gg: AZFdTZfWOllrBok3gH7ehel/33vKJ5S9Di6Ae2VqJz3t/e6BwAgweiWnwVt70qZ6mLQ
+	/PyMGvDnO5f0XXItp0qJJF3IZoFEguXhMRr+9yi//X1OdfZKnuGpeUPkEV/odSgrExDH+lzhCBR
+	5fKoYySc8jjil8io+56NOuNy5iWTiNw5y97aW9AePXAMnDKfGiIp+gsqSDUCtbUL+zMD20nw9Md
+	ta3wTIXQEu7NoGjAg5DlCN0li3mhhwrh1NR4ebPCfM5LEaRDvrvL5qOKYxmqrroJAkvGd2bH/F0
+	GhNmzEw8rAPhI8obfW26R0biDNi17mc8Xyhf8Q1z99lHgzQXNvbBkwTpftc3Ogr+KwfkVpyeM7d
+	36INrJdoMlVNTKgus3INB5U5+SARu2X0huL3ugmikUQrikxTv8R84/YTrTpkGQa2XBibpB7iXO7
+	lgeA/+xL9YsztxTXYRCi9QsKyaEQ3+VK1yyDymCk+qnZ9AL+rX9GkKFh/r/nS8HesIHB8Fye4XE
+	tEsKhcjnELipaMaN8UMU/0f5XBs+UBvt3HZEd+po7oovM6SsQa8lTJmzIxfcf0fuqDyxSgCpTcD
+	fQw62sXj18Yb7K2j/xCrr5BuaAJQFKO3xjkDik9nJT9gzDsQZ5mJeNbKUpF2r+lDvxhMivL4TaY
+	XvV/gKkHi/YHnEIpsZlfWRnGzcPQ=
+X-Received: by 2002:a05:693c:23c9:b0:386:c6dd:261e with SMTP id 5a478bee46e88-38a725faf7bmr4560400eec.19.1797561505518;
+        Thu, 17 Dec 2026 18:38:25 -0800 (PST)
 Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm26085568eec.1.2026.12.17.18.38.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm26085568eec.1.2026.12.17.18.38.22
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:38:21 -0800 (PST)
+        Thu, 17 Dec 2026 18:38:25 -0800 (PST)
 From: Jingbo Fan <fanjingbo1@gmail.com>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>
@@ -90,9 +90,9 @@ Cc: Jan Kara <jack@suse.cz>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] fs/namespace: use the requested root for statmount() propagation
-Date: Fri, 18 Dec 2026 10:38:06 +0800
-Message-Id: <20261218023807.81673-2-fanjingbo1@gmail.com>
+Subject: [PATCH 2/2] selftests/filesystems/statmount: test propagation in a foreign mount namespace
+Date: Fri, 18 Dec 2026 10:38:07 +0800
+Message-Id: <20261218023807.81673-3-fanjingbo1@gmail.com>
 X-Mailer: git-send-email 2.40.0
 In-Reply-To: <20261218023807.81673-1-fanjingbo1@gmail.com>
 References: <20261218023807.81673-1-fanjingbo1@gmail.com>
@@ -107,50 +107,376 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_dominating_id() looks for a representative of a dominating peer
-group in the queried mount's namespace. Checking its reachability
-against current->fs->root can incorrectly return zero when querying a
-mount in a different namespace, even when a dominating peer is reachable
-in the target namespace.
+Add a regression test to statmount_test_ns.c verifying that querying
+STATMOUNT_PROPAGATE_FROM on a slave mount in a foreign mount namespace
+via mnt_ns_id, mnt_ns_fd, and STATMOUNT_BY_FD returns the dominating
+peer group ID visible in the target namespace, while a chrooted
+own-namespace query whose master lies outside the chroot continues to
+return 0.
 
-The direct access to current->fs->root also races with set_fs_root()
-when another task sharing the fs_struct changes its root (e.g. via
-chroot()), without current->fs->seq synchronization. KCSAN reported
-concurrent accesses in is_path_reachable() and set_fs_root():
-
-  BUG: KCSAN: data-race in is_path_reachable / set_fs_root
-  write to 0xffff888005566c20 of 16 bytes by task 54 on cpu 1:
-   set_fs_root+0xb3/0x120
-   __x64_sys_chroot+0x187/0x270
-  read to 0xffff888005566c20 of 8 bytes by task 1 on cpu 0:
-   is_path_reachable+0x25/0xa0
-   get_dominating_id+0x8d/0x130
-   __x64_sys_statmount+0xe02/0x1b70
-
-Use the referenced root already selected by grab_requested_root() for
-this statmount() request, matching statmount_mnt_point().
-
-Fixes: 46eae99ef733 ("add statmount(2) syscall")
-Fixes: 71aacb4c8c3d ("fs: Allow statmount() in foreign mount namespace")
-Cc: stable@vger.kernel.org
 Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 ---
- fs/namespace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../filesystems/statmount/statmount_test_ns.c | 331 +++++++++++++++++-
+ 1 file changed, 330 insertions(+), 1 deletion(-)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 229b9be6d..9af816c67 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5568,7 +5568,7 @@ static void statmount_propagate_from(struct kstatmount *s)
- 
- 	s->sm.mask |= STATMOUNT_PROPAGATE_FROM;
- 	if (IS_MNT_SLAVE(m))
--		s->sm.propagate_from = get_dominating_id(m, &current->fs->root);
-+		s->sm.propagate_from = get_dominating_id(m, &s->root);
+diff --git a/tools/testing/selftests/filesystems/statmount/statmount_test_ns.c b/tools/testing/selftests/filesystems/statmount/statmount_test_ns.c
+index c9ef755ff..15eeed9fb 100644
+--- a/tools/testing/selftests/filesystems/statmount/statmount_test_ns.c
++++ b/tools/testing/selftests/filesystems/statmount/statmount_test_ns.c
+@@ -9,6 +9,7 @@
+ #include <stdlib.h>
+ #include <sys/mount.h>
+ #include <sys/stat.h>
++#include <sys/syscall.h>
+ #include <sys/wait.h>
+ #include <linux/nsfs.h>
+ #include <linux/stat.h>
+@@ -341,6 +342,333 @@ static void test_listmount_ns(void)
+ 	handle_result(ret, "test listmount ns id");
  }
  
- static int statmount_mnt_root(struct kstatmount *s, struct seq_file *seq)
++static int check_propagate_result(const char *label, const struct statmount *sm,
++				  uint64_t expected_mnt_id,
++				  uint64_t expected_master,
++				  uint64_t expected_prop)
++{
++	uint64_t required = STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM;
++
++	if ((sm->mask & required) != required) {
++		ksft_print_msg("%s: got mask 0x%llx (want 0x%llx)\n",
++			       label, (unsigned long long)sm->mask,
++			       (unsigned long long)required);
++		return NSID_FAIL;
++	}
++	if (sm->mnt_id != expected_mnt_id) {
++		ksft_print_msg("%s: mnt_id=%llu != expected %llu\n",
++			       label, (unsigned long long)sm->mnt_id,
++			       (unsigned long long)expected_mnt_id);
++		return NSID_FAIL;
++	}
++	if (!(sm->mnt_propagation & MS_SLAVE) ||
++	    sm->mnt_master != expected_master) {
++		ksft_print_msg("%s: propagation=0x%llx master=%llu (want MS_SLAVE, master=%llu)\n",
++			       label, (unsigned long long)sm->mnt_propagation,
++			       (unsigned long long)sm->mnt_master,
++			       (unsigned long long)expected_master);
++		return NSID_FAIL;
++	}
++	if (sm->propagate_from != expected_prop) {
++		ksft_print_msg("%s: propagate_from=%llu != expected %llu\n",
++			       label, (unsigned long long)sm->propagate_from,
++			       (unsigned long long)expected_prop);
++		return NSID_FAIL;
++	}
++	return NSID_PASS;
++}
++
++static int run_chroot_propagate_control(const char *jail,
++					uint64_t expected_master)
++{
++	struct statmount sm;
++	uint64_t jid;
++	pid_t pid;
++	int jfd, ret;
++
++	pid = fork();
++	if (pid < 0) {
++		ksft_print_msg("fork chroot control: %s\n", strerror(errno));
++		return NSID_ERROR;
++	}
++	if (pid != 0) {
++		ret = wait_for_pid(pid);
++		if (ret != NSID_PASS && ret != NSID_FAIL &&
++		    ret != NSID_SKIP && ret != NSID_ERROR) {
++			ksft_print_msg("chroot control: unexpected status %d\n",
++				       ret);
++			return NSID_FAIL;
++		}
++		return ret;
++	}
++
++	if (chroot(jail) || chdir("/")) {
++		ksft_print_msg("chroot(%s): %s\n", jail, strerror(errno));
++		exit(NSID_ERROR);
++	}
++
++	jfd = open("/slave", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	if (jfd < 0) {
++		ksft_print_msg("chroot open /slave: %s\n", strerror(errno));
++		exit(NSID_ERROR);
++	}
++	jid = get_unique_mnt_id("/slave");
++	if (!jid) {
++		close(jfd);
++		exit(NSID_ERROR);
++	}
++	memset(&sm, 0, sizeof(sm));
++	if (statmount(0, 0, jfd,
++		      STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM,
++		      &sm, sizeof(sm), STATMOUNT_BY_FD) < 0) {
++		ksft_print_msg("chroot statmount: %s\n", strerror(errno));
++		close(jfd);
++		exit(NSID_FAIL);
++	}
++	ret = check_propagate_result("chroot own-ns", &sm, jid,
++				     expected_master, 0);
++	close(jfd);
++	exit(ret);
++}
++
++static int _test_statmount_propagate_from_foreign_ns(void)
++{
++	const char *tmpdir = getenv("TMPDIR");
++	char abs_tmpdir[PATH_MAX], base[PATH_MAX + 32];
++	char master[PATH_MAX + 64], slave[PATH_MAX + 64];
++	char jail[PATH_MAX + 64], jail_slave[PATH_MAX + 64];
++	uint64_t req_mask = STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM |
++			    STATMOUNT_MNT_NS_ID;
++	uint64_t expected_master, slave_mnt_id, orig_ns_id, new_ns_id;
++	struct statmount sm;
++	struct mnt_id_req req;
++	int mfd = -1, sfd = -1, ns_fd = -1;
++	int ret = NSID_ERROR, chroot_ret = NSID_PASS, final_ret = NSID_PASS;
++	bool mounted_base = false;
++
++	if (!tmpdir || !tmpdir[0])
++		tmpdir = "/tmp";
++	if (!realpath(tmpdir, abs_tmpdir)) {
++		ksft_print_msg("realpath(%s): %s\n", tmpdir, strerror(errno));
++		return NSID_ERROR;
++	}
++	if (strlen(abs_tmpdir) + 64 >= PATH_MAX) {
++		ksft_print_msg("TMPDIR path too long: %s\n", abs_tmpdir);
++		return NSID_ERROR;
++	}
++	snprintf(base, sizeof(base), "%s/statmount.prop.XXXXXX", abs_tmpdir);
++	if (!mkdtemp(base)) {
++		ksft_print_msg("mkdtemp(%s): %s\n", base, strerror(errno));
++		return NSID_ERROR;
++	}
++
++	if (mount("tmpfs", base, "tmpfs", 0, NULL)) {
++		ksft_print_msg("mount tmpfs %s: %s\n", base, strerror(errno));
++		goto out;
++	}
++	mounted_base = true;
++
++	snprintf(master, sizeof(master), "%s/master", base);
++	snprintf(slave, sizeof(slave), "%s/slave", base);
++	snprintf(jail, sizeof(jail), "%s/jail", base);
++	snprintf(jail_slave, sizeof(jail_slave), "%s/jail/slave", base);
++	if (mkdir(master, 0755) || mkdir(slave, 0755) ||
++	    mkdir(jail, 0755) || mkdir(jail_slave, 0755)) {
++		ksft_print_msg("mkdir fixtures: %s\n", strerror(errno));
++		goto out;
++	}
++
++	if (mount("tmpfs", master, "tmpfs", 0, NULL) ||
++	    mount(NULL, master, NULL, MS_SHARED, NULL)) {
++		ksft_print_msg("setup shared master: %s\n", strerror(errno));
++		goto out;
++	}
++
++	if (mount(master, slave, NULL, MS_BIND, NULL) ||
++	    mount(NULL, slave, NULL, MS_SLAVE, NULL)) {
++		ksft_print_msg("setup slave mount: %s\n", strerror(errno));
++		goto out;
++	}
++
++	if (mount(master, jail_slave, NULL, MS_BIND, NULL) ||
++	    mount(NULL, jail_slave, NULL, MS_SLAVE, NULL)) {
++		ksft_print_msg("setup chroot slave mount: %s\n", strerror(errno));
++		goto out;
++	}
++
++	/* Independently query the shared master's peer group ID */
++	mfd = open(master, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	if (mfd < 0) {
++		ksft_print_msg("open master: %s\n", strerror(errno));
++		goto out;
++	}
++	memset(&sm, 0, sizeof(sm));
++	if (statmount(0, 0, mfd, STATMOUNT_MNT_BASIC, &sm, sizeof(sm),
++		      STATMOUNT_BY_FD) < 0) {
++		ksft_print_msg("statmount master: %s\n", strerror(errno));
++		goto out;
++	}
++	expected_master = sm.mnt_peer_group;
++	if (!expected_master) {
++		ksft_print_msg("shared master peer group is 0\n");
++		ret = NSID_FAIL;
++		goto out;
++	}
++
++	/* Retain slave mount FD and original mount namespace FD (> 0) */
++	sfd = open(slave, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++	if (sfd < 0) {
++		ksft_print_msg("open slave: %s\n", strerror(errno));
++		goto out;
++	}
++	ns_fd = open("/proc/self/ns/mnt", O_RDONLY | O_CLOEXEC);
++	if (ns_fd == 0) {
++		int dup_fd = fcntl(ns_fd, F_DUPFD_CLOEXEC, 3);
++
++		close(ns_fd);
++		ns_fd = dup_fd;
++	}
++	if (ns_fd < 0) {
++		ksft_print_msg("open /proc/self/ns/mnt: %s\n", strerror(errno));
++		goto out;
++	}
++	if (ioctl(ns_fd, NS_GET_MNTNS_ID, &orig_ns_id) < 0) {
++		ksft_print_msg("NS_GET_MNTNS_ID(orig): %s\n", strerror(errno));
++		goto out;
++	}
++
++	/* Own-namespace positive control */
++	memset(&sm, 0, sizeof(sm));
++	if (statmount(0, 0, sfd, req_mask, &sm, sizeof(sm), STATMOUNT_BY_FD) < 0) {
++		ksft_print_msg("own-ns statmount: %s\n", strerror(errno));
++		ret = NSID_FAIL;
++		goto out;
++	}
++	slave_mnt_id = sm.mnt_id;
++	if (sm.mnt_ns_id != orig_ns_id) {
++		ksft_print_msg("own-ns mnt_ns_id=%llu != %llu\n",
++			       (unsigned long long)sm.mnt_ns_id,
++			       (unsigned long long)orig_ns_id);
++		ret = NSID_FAIL;
++		goto out;
++	}
++	ret = check_propagate_result("own-ns", &sm, slave_mnt_id,
++				     expected_master, expected_master);
++	if (ret != NSID_PASS)
++		goto out;
++
++	/* Chrooted own-namespace negative control: master is outside chroot */
++	chroot_ret = run_chroot_propagate_control(jail, expected_master);
++	if (chroot_ret != NSID_PASS)
++		final_ret = chroot_ret;
++
++	/* Switch into a new mount namespace so orig_ns_id/ns_fd/sfd are foreign */
++	if (unshare(CLONE_NEWNS) < 0) {
++		ksft_print_msg("unshare(CLONE_NEWNS): %s\n", strerror(errno));
++		ret = NSID_ERROR;
++		goto out;
++	}
++	ret = get_mnt_ns_id("/proc/self/ns/mnt", &new_ns_id);
++	if (ret != NSID_PASS)
++		goto out;
++	if (new_ns_id == orig_ns_id) {
++		ksft_print_msg("unshare(CLONE_NEWNS) did not change ns id\n");
++		ret = NSID_ERROR;
++		goto out;
++	}
++
++	/* 1) Foreign query via mnt_ns_id */
++	memset(&sm, 0, sizeof(sm));
++	if (statmount(slave_mnt_id, orig_ns_id, 0,
++		      STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM,
++		      &sm, sizeof(sm), 0) < 0) {
++		ksft_print_msg("foreign mnt_ns_id statmount: %s\n", strerror(errno));
++		final_ret = NSID_FAIL;
++	} else if (check_propagate_result("foreign mnt_ns_id", &sm,
++					  slave_mnt_id, expected_master,
++					  expected_master) != NSID_PASS) {
++		final_ret = NSID_FAIL;
++	}
++
++	/* 2) Foreign query via mnt_ns_fd */
++	memset(&req, 0, sizeof(req));
++	req.size = sizeof(req);
++	req.mnt_ns_fd = ns_fd;
++	req.mnt_id = slave_mnt_id;
++	req.param = STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM;
++	memset(&sm, 0, sizeof(sm));
++	if (syscall(__NR_statmount, &req, &sm, sizeof(sm), 0) < 0) {
++		ksft_print_msg("foreign mnt_ns_fd statmount: %s\n", strerror(errno));
++		final_ret = NSID_FAIL;
++	} else if (check_propagate_result("foreign mnt_ns_fd", &sm,
++					  slave_mnt_id, expected_master,
++					  expected_master) != NSID_PASS) {
++		final_ret = NSID_FAIL;
++	}
++
++	/* 3) Foreign query via STATMOUNT_BY_FD */
++	memset(&sm, 0, sizeof(sm));
++	if (statmount(0, 0, sfd,
++		      STATMOUNT_MNT_BASIC | STATMOUNT_PROPAGATE_FROM,
++		      &sm, sizeof(sm), STATMOUNT_BY_FD) < 0) {
++		ksft_print_msg("foreign STATMOUNT_BY_FD: %s\n", strerror(errno));
++		final_ret = NSID_FAIL;
++	} else if (check_propagate_result("foreign STATMOUNT_BY_FD", &sm,
++					  slave_mnt_id, expected_master,
++					  expected_master) != NSID_PASS) {
++		final_ret = NSID_FAIL;
++	}
++
++	ret = final_ret;
++
++out:
++	if (ns_fd >= 0)
++		close(ns_fd);
++	if (sfd >= 0)
++		close(sfd);
++	if (mfd >= 0)
++		close(mfd);
++	if (mounted_base && umount2(base, MNT_DETACH)) {
++		ksft_print_msg("cleanup umount2(%s): %s\n",
++			       base, strerror(errno));
++		if (ret == NSID_PASS)
++			ret = NSID_FAIL;
++	}
++	if (rmdir(base)) {
++		ksft_print_msg("cleanup rmdir(%s): %s\n",
++			       base, strerror(errno));
++		if (ret == NSID_PASS)
++			ret = NSID_FAIL;
++	}
++	return ret;
++}
++
++static void test_statmount_propagate_from_foreign_ns(void)
++{
++	pid_t pid;
++	int ret;
++
++	pid = fork();
++	if (pid < 0)
++		ksft_exit_fail_msg("failed to fork: %s\n", strerror(errno));
++
++	if (pid != 0) {
++		ret = wait_for_pid(pid);
++		if (ret != NSID_PASS && ret != NSID_FAIL &&
++		    ret != NSID_SKIP && ret != NSID_ERROR) {
++			ksft_print_msg("unexpected worker status %d\n", ret);
++			ret = NSID_FAIL;
++		}
++		handle_result(ret, "test statmount propagate_from foreign ns");
++		return;
++	}
++
++	ret = setup_namespace();
++	if (ret != NSID_PASS)
++		exit(ret);
++	exit(_test_statmount_propagate_from_foreign_ns());
++}
++
+ int main(void)
+ {
+ 	int ret;
+@@ -351,9 +679,10 @@ int main(void)
+ 	if (errno == ENOSYS)
+ 		ksft_exit_skip("statmount() syscall not supported\n");
+ 
+-	ksft_set_plan(2);
++	ksft_set_plan(3);
+ 	test_statmount_mnt_ns_id();
+ 	test_listmount_ns();
++	test_statmount_propagate_from_foreign_ns();
+ 
+ 	if (ksft_get_fail_cnt() + ksft_get_error_cnt() > 0)
+ 		ksft_exit_fail();
 -- 
 2.53.0
 
