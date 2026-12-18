@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598712;
-	b=al6WrEgfHUU9KjMgtoJi2qOVJYfEVCZ7MWyoAe68cTAAuLy4l6yuZMQW9Ac8HcXSuPiN
-	 cZhUq535OyNbSjLlgDTaSRHvb75A1O/w2N/x6a59n5Dhc9J1plJdxS9ivP2NOUwp1gTWI
-	 yeznnB3KCv4kFWfS78ie2Uil7EWIg7da8hg4FmJIMVp+crytasd4i6GV8Ts+Lh+Ht7TRp
-	 IO47YjsxdcwrPe2OP4RlCRy/scyxvFzHCsD3ebu1HlNv+f54LL++qNIg8oi/Wj+ZYxJrM
-	 NN37dm6udpXqwGg+8JHjITr1wh763AZrC4l67DaIC7odTR1gYaD+JU9jq2BiR34s1UA==
+	t=1797598713;
+	b=5IFzEty0zQcC40dnebO2KQwXWm2uKAHyQYSd6XxtiTK4Az6+eTglCgHgiSMxukwzXFVo
+	 Nu0dEgOz8ZynwldZ+DPwj+9xq+f/BWtjfV8wT/lzejuBCGfDC08l5jQ/y0vpYpxmE6nbD
+	 XQ+ytDZCy3FdpEfrsoAUWYh18a3XtF9vGy4FOLPmRcxdDrE2oVL7H2EtpRgDAqmMS1+ah
+	 h1iWwm8EeqkHFhk6CaOZcPmmEZpKq1XAggcMmVPJTDaqG/oy9msMnxP+SndVPW0OUyVhH
+	 ChgoW6Q1SNNiW3/oFnow59Z2HtMbzcq8Xrkpz8qU4YGt9pbPDmWm3qBwisyckO1pjUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598713;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
-	b=W1k2HYhHloESoGTNmbJ20KXTo3FXSg/Wst2bd3BuBM5H8BvpZSe2M/Gt7gXaWCMJ7rKs
-	 1dLHuDqFg8+2+Gzt2c8yYwpV1VeQtkqdqkqJaKrSo1z4dfYSSLH2rNn90cp1CQ4qHN1ZO
-	 mKuYIdpkUWHHgLWmpQuAE6l2TxYmbx621CndA22vLWAIUaVJWiGOjibnRbwgs53LbBo3u
-	 IuyOpZVHh5BgAw/RWSEmYqbxADV23lMa7wSTjHmqbrMSVYVSQML5UWiFMKVFCFM6DezHn
-	 x4lZN95ryra4wAQ3YnO6v+JoCjRLwfvSC9Q+wSpm6Uul3CIU3Bqc/KsFt4dwp7lEidg==
+	bh=o7ErjMEEjvfPoA8cR+Rx0ICOb5lV7PPCnHGeCdrEXwo=;
+	b=Z/kyrr9uppkObucQMM3knlbLbpdDKbVlF/U0UBx905OLnLFnerpokX3LU/Hl2GzEl0lM
+	 ycjxPATwYzqjqaZGB8VCiE5tJKx6qxJ8IsrE1H2HRdRzLrtbn3xHeVjumDgzBJ2Yr7k6+
+	 WYbStz5gXr18R0GPbfm6004YiFdfbkQZadgp+i3hKMPiuUN8ZGBhwPbvyhkvc7PHR6eWh
+	 CkP91QLqLCqUKfpBkfqBAqCaoXaIWIfA3WxtWxL8RKMya0Q3AA85dAG2XEK1XUy1qaM+i
+	 G62+6XJ7wDwk6wK8rNS0eiq3cvHTTYENDHfNge1APawsfrEQwZxHuUhRy+oJZzpoysA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWUhwWKJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD9E60A3817;
-	Fri, 18 Dec 2026 12:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5101E606A332;
+	Fri, 18 Dec 2026 12:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaqSjIpE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5101F00AC4;
-	Fri, 18 Dec 2026 12:58:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWUhwWKJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A46D1F000D9;
+	Fri, 18 Dec 2026 12:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598712;
-	bh=/+koXHcGUuzjf8dnt92N0PZnPJMYlRZhWGjMePKQeQk=;
+	s=k20260515; t=1797598713;
+	bh=o7ErjMEEjvfPoA8cR+Rx0ICOb5lV7PPCnHGeCdrEXwo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ZaqSjIpEi/nL2Uoq1R+CG5/4tUVRYtRxcKnlccCIHljJRL/9ez7GFxcWNYuA9fa9I
-	 NlvhQT8j+2141ggI0STctU/W7rTSs/W0uorxIbLLA6FqE7VPwypnl3Pcf2JsdYvnBw
-	 7TNHi33l1GOAiBX4CUyf12Au8G4rNf9aSnIYYy0m9C9t8zr/3qOp1na4cK1AbuYvCp
-	 xeYpy+QICtrVUTPBH6Rjbr9YkAFREJcyO+78sFFHAe/3PFi9rfaZOdCYFcDg3OGRO9
-	 qchWknlaWIn1W6vEvAhjgxTw8LpsSWbsr2eArrGNBz79vtikU0cdJlFTg9p3x1iHVs
-	 DErOzuns5Fy3A==
+	b=WWUhwWKJ0EnMF9gHRsb6ppl8mpCaR7vvw4izNNa/ztxzSC6l5TO9mikGMS97KE+A8
+	 GVuTYwm/6vwntqBfwjkQnq3mrTdqWmtpgIJWxB5+z+GI9KSEg0igPL+xa3ZD5E/uAo
+	 mPSsEripyO06C8n6iXZGb6W0sQwW2ED9qoft8UA3jkIHYvKMQHSFonjYlWxqYJJtem
+	 sszkY8R1YoKv7bRsVgt3iBzH685pLBPw63gcs2bnuGajx8YmbUaG22KYS+3QzGJyxO
+	 gmoNu+VhattdzU1m1xhjQNpboAfd0nTnFRdspQDV3BHm6l2McRnGdnOEqBAtJI+2tv
+	 p30MlCtc0Uplg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:58:12 -0500
-Subject: [PATCH v4 07/13] nfsd: don't requeue a callback that
- rpc_call_async() has released
+Date: Fri, 18 Dec 2026 07:58:13 -0500
+Subject: [PATCH v4 08/13] nfsd: order the dl_written test after clearing
+ FMODE_NOCMTIME
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-delegts-wt-v4-7-850eb03f1667@kernel.org>
+Message-Id: <20261218-delegts-wt-v4-8-850eb03f1667@kernel.org>
 References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 In-Reply-To: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
 To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
@@ -64,149 +64,398 @@ To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>,
 Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5570; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=aVB2ku2vSErLYLitNtBS4RXJRR3qdc66U8R8Xxr3OuY=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3uSvod/hjjYASfKa2u05ASM3DwOHWsOMXjH
- RPTFXdJtEGJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7gAKCRAADmhBGVaC
- FeBaD/9fnB5zyBp8H9+3r57NYSj6eiyZ3efM28xNfJuFgHwobrZsivpVfNr2p22KD7N06kMhjPV
- 8rxCL2etaXB4qAyuDTD9O5JyK3mTT5RvCsy5XqwSmGpylnSE+xIPATamk33eAd3lTr04Y1GelXv
- mMwUvdOrwQZS2cz2yyj4/lpW6QTuNfmtqgbsJy6DPTSXRwQKqhvCcyQC9zuXPxsTuZxcq4URnOh
- 6qeW8UqeXLMUIoHXV7JWAaON7ivDl8FuI68sHb4888zZVGmkxhZDbnh9Ez9gyad6Hhj0fGqDShB
- fqw2gXAyL1rPfY1LLgEShxN7bxvKVMfQvcE698P58Ehx1ItNpSSeNUxBL0BRwibiN8FlaA4Rqdc
- 0mzc8/hz3Tb8eECxCYSZaAm6S+kTZSnOeUgO7doM1DLnjkgIJNfqO8lCQNgGr63OUCRKPgkCxo0
- TUdKohD70eZv4zduZfBonYOSwm8AdnfntlYujbyTY++KN8D7UDe/TG0F1DXKBZXY92br3wRGzj6
- yPPBQACb1iQzWcLl4DtoqNPCjljE/C4exn1XISgrkgg1yR0qCalN/2mYLtHGFljWgQkdZvm5LtO
- WM0APPkjmfVzAeyVgcK+p2QL7YuzNh+7TkU05qTB1+bM4isIg+xV0XJ09dInukroeVsfDG/lisA
- wNJ7XZQh7SYgMVw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15575; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=nYSpggNWg2BoofDXxTrCwy5YFPFCCHCu8MMUo+fIJCg=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3v94S1Yb5gOuKZJYsPf4i8Q5/NVR//tDDzo
+ F5WR3iFGiqJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7wAKCRAADmhBGVaC
+ FWAvD/4maipBWjfOXvFMSDqRQ1UQaaC2MGGYjVJctJxL3FQs2aY8eLqY3xmEJHiectK+L34eRt5
+ USXGyQ8XjRd+solpb01KpWSKVyJNAtdJhrl4WurbdCGEKM4D1gmvuLjjN9RMJ2gAiGnNfhko1Sq
+ h4B7+qk5PsbIQSUt6uJTLHgoIS7W6r2CmWep92HrakpHL+PJ7f5RQ0RALMESqcf5g0pYBME28Gz
+ zXbBsLSZhvnYl0Wqcw1y/+huvJ8zfrJ9zM8Sfxyk2X0ANY/CWl9lUjnj1UsjW4C1iZ6lRqR/JCR
+ RZrPTl4xNW5DljNE8Qp79ervx5q6ud+bf62svXiuDSYkoXiPiN611qL23wmnOqhqDCULfNesdU4
+ IWS23FFYWzVA5UxMyuy6UfzBP9w7hy9HTK0k+5XvcfrIkT8YetVxKdMxkGct/3nLruNoxS2+h+X
+ D69WFR3fK99XWQCUSMTWQBjoJIjypD15CQ+2pmMbqD7HhOY8Y4ShzjPqvUaBqaS9N6vcGWwy/n/
+ ytm297hMHuzADg24C4eNEPdWvedgWG75qtAPnbpn9U0efM33ddF2H9uQ1Ewz3OsDvpAx+rNyiVg
+ ANT/h+XGk61vDsHOT06FcbardEY7Mxx5VaHubtdgiUTXVQ4RP61y4nNlNT8VfJARvyj2yiisMr5
+ Be3iDhUKcenSsrw==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-When rpc_call_async() fails, nfsd4_run_cb_work() sets
-NFSD4_CALLBACK_REQUEUE and queues the callback to run again. The only
-way rpc_call_async() can fail, though, is when rpc_new_task() can't
-allocate an rpc_task, and rpc_new_task() calls the ->rpc_release op
-before it returns. That allocation can really fail: in a workqueue
-worker it is made with __GFP_NORETRY, and the mempool fallback uses
-GFP_NOWAIT.
+nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME and then tests
+dl_written to decide whether to stamp the times. A WRITE under the
+delegation marks it written and then lets the VFS test FMODE_NOCMTIME.
+Three things let both sides skip the times, leaving them stale after a
+write:
 
-For a normal callback, ->rpc_release is nfsd4_cb_release(). It finds
-REQUEUE clear, so it destroys the callback: it releases the slot,
-clears NFSD4_CALLBACK_RUNNING and calls cb_ops->release(), which for
-most callbacks puts the reference that kept the owning object (such as
-the delegation) alive. nfsd4_run_cb_work() then queues the callback
-again anyway. It runs again without RUNNING and without that
-reference, which can be a use-after-free and a second ->release(), and
-because RUNNING is clear, a new callback of the same kind can start
-while the old one still runs. For the CB_NULL probe,
-nfsd4_cb_probe_release() puts the cl_cb_inflight count, and the
-requeued probe puts it again when it completes. The count is then off
-by one, so nfsd4_shutdown_callback() can stop waiting too early or
-wait forever.
+Each side stores and then loads the other side's variable, and the
+f_lock and fi_lock critical sections around the stores only order them
+as releases. A store followed by a load can be reordered, so the WRITE
+can find FMODE_NOCMTIME still set while finalize finds dl_written still
+false.
 
-Add an NFSD4_CALLBACK_NO_TASK flag. nfsd4_run_cb_work() sets it before
-it calls rpc_call_async(), and the ->rpc_call_done ops clear it. A task
-that rpc_call_async() creates always runs ->rpc_call_done before
-->rpc_release, so NO_TASK is still set at release time only if no task
-was created. In that case nfsd4_cb_release() sets REQUEUE and queues
-the callback, which keeps RUNNING and the reference and skips
-->prepare on the next run, as the requeue was meant to do. Other
-completion and restart paths do not change, because ->rpc_call_done
-clears NO_TASK before it does anything else.
+nfsd4_write() finds the delegation to mark on fi_delegations. Unhashing
+takes the delegation off that list before __destroy_unhashed_deleg()
+finalizes it, so a WRITE that already has the file from
+nfs4_preprocess_stateid_op() and marks in between finds no delegation,
+then finds FMODE_NOCMTIME still set.
 
-The probe can't use the flag: RUNNING keeps every other callback to one
-instance at a time, but more than one probe can be in flight on
-cl_cb_null, and an older probe's release could take a newer one's flag.
-The probe's release does nothing but put the inflight count, though, so
-when rpc_call_async() fails for a probe, nfsd4_run_cb_work() sends it
-again with nfsd4_run_cb(), under a new count.
+A delegation can also be granted during a WRITE, after the WRITE found
+FMODE_NOCMTIME clear and didn't mark anything, and then keep it from
+setting the times.
 
-Fixes: ff383e8f94402 ("nfsd: handle errors from rpc_call_async()")
+Mark the delegation through its lease instead. Add
+nfsd4_deleg_file_written(), which marks the WRITE_ATTRS_DELEG delegation
+whose lease is on the file being written, and call it from nfsd4_write()
+when that file has FMODE_NOCMTIME set. The lease is only removed after
+finalizing, so a WRITE that started under the delegation always finds
+it. The grant adds the lease before it sets FMODE_NOCMTIME, so test it
+again after writing, and mark the delegation if it is set now, even if
+the WRITE marked one before: that one can have been returned and another
+granted on the same file. Finalizing can test dl_written before this
+second mark, so if FMODE_NOCMTIME has been cleared by then, the WRITE
+sets the times itself. Test it under flc_lock: while the lease just
+marked is listed, no other delegation can be granted on the file and set
+FMODE_NOCMTIME again in between. A WRITE with no data changes nothing
+and marks nothing. Put a full barrier between the store and the load on
+both sides. Don't store dl_written when it's already set, so that
+concurrent writes don't keep dirtying the delegation. A delegation both
+granted and returned during one WRITE, between its two tests of
+FMODE_NOCMTIME, can still leave the times unset; that takes a holder
+returning a delegation with its own WRITE outstanding.
+
+ALLOCATE and DEALLOCATE change the file's data as a WRITE does, but
+don't mark the delegation at all. The delegation's file is one of the
+open stateids' files, so they can go through it with FMODE_NOCMTIME set,
+and the times are left stale after DELEGRETURN. Mark both as a WRITE is
+marked, before they change the data and whatever the outcome, with
+nfsd4_data_change_begin() and nfsd4_data_change_end(), which
+nfsd4_write() now uses too. Only LAYOUTCOMMIT still marks the delegation
+through fi_delegations.
+
+CLONE and COPY stamp the destination's times themselves when they find
+FMODE_NOCMTIME set after the data change, but a DELEGRETURN or
+revocation that clears it during the change leaves the times stale too.
+Marking the delegation for them would make DELEGRETURN replace the times
+they stamped with the current time, so stamp instead if FMODE_NOCMTIME
+was set before the change or is set after it. A failed CLONE may have
+remapped part of the range, so it stamps after a failure too. A COPY
+already stamps whenever it copied anything.
+
+Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfsd/nfs4callback.c | 35 +++++++++++++++++++++++++++++------
- fs/nfsd/state.h        |  1 +
- 2 files changed, 30 insertions(+), 6 deletions(-)
+ fs/nfsd/nfs4proc.c  | 82 ++++++++++++++++++++++++++++++++++++++++++++---------
+ fs/nfsd/nfs4state.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/nfsd/state.h     |  5 ++++
+ 3 files changed, 155 insertions(+), 13 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index ac65ba4c4b7d..24e89c3c2c6a 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1687,6 +1687,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- 	struct nfs4_client *clp = cb->cb_clp;
- 
- 	trace_nfsd_cb_rpc_done(clp);
-+	clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
- 
- 	if (!clp->cl_minorversion) {
- 		/*
-@@ -1735,6 +1736,9 @@ static void nfsd4_cb_release(void *calldata)
- 
- 	trace_nfsd_cb_rpc_release(cb->cb_clp);
- 
-+	/* No task was created, so ->prepare has run but nothing was sent */
-+	if (test_and_clear_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags))
-+		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
- 	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
- 		nfsd4_queue_cb(cb);
- 	else
-@@ -1859,7 +1863,7 @@ nfsd4_run_cb_work(struct work_struct *work)
- 		container_of(work, struct nfsd4_callback, cb_work);
- 	struct nfs4_client *clp = cb->cb_clp;
- 	struct rpc_clnt *clnt;
--	int flags, ret;
-+	int flags;
- 
- 	trace_nfsd_cb_start(clp);
- 
-@@ -1895,12 +1899,31 @@ nfsd4_run_cb_work(struct work_struct *work)
- 
- 	cb->cb_msg.rpc_cred = clp->cl_cb_cred;
- 	flags = clp->cl_minorversion ? RPC_TASK_NOCONNECT : RPC_TASK_SOFTCONN;
--	ret = rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
--			     cb->cb_ops ? &nfsd4_cb_ops : &nfsd4_cb_probe_ops, cb);
--	if (ret != 0) {
--		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
--		nfsd4_queue_cb(cb);
-+	/*
-+	 * rpc_call_async() fails only when it can't allocate an rpc_task,
-+	 * and it calls ->rpc_release before it returns.
-+	 *
-+	 * The probe's ->rpc_release only ends its inflight count, so send
-+	 * the probe again under a new one. More than one probe can be in
-+	 * flight on cl_cb_null, so it can't use NO_TASK: an older probe's
-+	 * release could take a newer probe's flag.
-+	 */
-+	if (!cb->cb_ops) {
-+		if (rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
-+				   &nfsd4_cb_probe_ops, cb))
-+			nfsd4_run_cb(cb);
-+		return;
- 	}
-+	/*
-+	 * Every task that is created runs ->rpc_call_done before
-+	 * ->rpc_release, and that clears NO_TASK. A release that still
-+	 * sees NO_TASK requeues the callback, so there's nothing left to
-+	 * do here when the call fails. RUNNING keeps a callback with ops
-+	 * to one instance at a time, so its flag is its own.
-+	 */
-+	set_bit(NFSD4_CALLBACK_NO_TASK, &cb->cb_flags);
-+	rpc_call_async(clnt, &cb->cb_msg, RPC_TASK_SOFT | flags,
-+		       &nfsd4_cb_ops, cb);
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 55bd499bd377..67c2d50df319 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1558,6 +1558,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	return status;
  }
  
- void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
++#ifdef CONFIG_NFSD_PNFS
++/* LAYOUTCOMMIT marks the delegation through fi_delegations */
+ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ {
+ 	spin_lock(&fi->fi_lock);
+@@ -1570,6 +1572,39 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ 	}
+ 	spin_unlock(&fi->fi_lock);
+ }
++#endif
++
++/*
++ * An operation that changes the data of @nf's file, found with
++ * FMODE_NOCMTIME set, marks the timestamp delegation whose file it is
++ * before it changes the data. A racing DELEGRETURN or revocation then
++ * either finds the mark and sets the times, or clears FMODE_NOCMTIME
++ * before the operation looks, and the operation sets them.
++ */
++static void nfsd4_data_change_begin(struct nfsd_file *nf)
++{
++	if (READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME)
++		nfsd4_deleg_file_written(nf->nf_file);
++}
++
++/*
++ * After the data change, mark again whenever FMODE_NOCMTIME is set: a
++ * delegation granted during the change can have set it after the
++ * operation looked, and kept the change from setting the times, and the
++ * delegation marked before can have been returned and another granted on
++ * the same file. Finalizing that delegation can test the mark before this
++ * sets it, so if FMODE_NOCMTIME has been cleared since, set the times
++ * here.
++ */
++static void nfsd4_data_change_end(struct nfsd_file *nf)
++{
++	struct file *f = nf->nf_file;
++
++	if (!(READ_ONCE(f->f_mode) & FMODE_NOCMTIME))
++		return;
++	if (nfsd4_deleg_file_written(f))
++		nfsd_update_cmtime_attr(f, 0);
++}
+ 
+ static __be32
+ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+@@ -1577,7 +1612,6 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ {
+ 	struct nfsd4_write *write = &u->write;
+ 	stateid_t *stateid = &write->wr_stateid;
+-	struct nfs4_stid *stid = NULL;
+ 	struct nfsd_file *nf = NULL;
+ 	__be32 status = nfs_ok;
+ 	unsigned long cnt;
+@@ -1590,20 +1624,21 @@ nfsd4_write(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	trace_nfsd_write_start(rqstp, &cstate->current_fh,
+ 			       write->wr_offset, cnt);
+ 	status = nfs4_preprocess_stateid_op(rqstp, cstate, &cstate->current_fh,
+-						stateid, WR_STATE, &nf, &stid);
++						stateid, WR_STATE, &nf, NULL);
+ 	if (status)
+ 		return status;
+ 
+-	if (stid) {
+-		nfsd4_file_mark_deleg_written(stid->sc_file);
+-		nfs4_put_stid(stid);
+-	}
++	/* A WRITE with no data changes nothing */
++	if (write->wr_buflen)
++		nfsd4_data_change_begin(nf);
+ 
+ 	write->wr_how_written = write->wr_stable_how;
+ 	status = nfsd_vfs_write(rqstp, &cstate->current_fh, nf,
+ 				write->wr_offset, &write->wr_payload,
+ 				&cnt, nfsd4_iocb_flags(write->wr_how_written),
+ 				(__be32 *)write->wr_verifier.data);
++	if (write->wr_buflen)
++		nfsd4_data_change_end(nf);
+ 	nfsd_file_put(nf);
+ 
+ 	write->wr_bytes_written = cnt;
+@@ -1673,6 +1708,19 @@ nfsd4_verify_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	goto out;
+ }
+ 
++/*
++ * NFSD stamps the destination's times for a CLONE or COPY itself, even
++ * under a timestamp delegation, as the holder can't know them. While
++ * FMODE_NOCMTIME is set the data change doesn't stamp them. A DELEGRETURN
++ * or revocation can clear it during the change, and a grant can set it
++ * after the change looked, so the caller stamps if this finds it set
++ * either before or after the change.
++ */
++static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
++{
++	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
++}
++
+ static __be32
+ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		union nfsd4_op_u *u)
+@@ -1680,6 +1728,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	struct nfsd4_clone *clone = &u->clone;
+ 	struct nfsd_file *src, *dst;
+ 	bool sync_failed = false;
++	bool nocmtime;
+ 	errseq_t since;
+ 	__be32 status;
+ 	int host_err;
+@@ -1689,6 +1738,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	if (status)
+ 		goto out;
+ 
++	nocmtime = nfsd4_file_nocmtime(dst);
+ 	host_err = nfsd_clone_file_range(src->nf_file, clone->cl_src_pos,
+ 					 dst->nf_file, clone->cl_dst_pos,
+ 					 clone->cl_count, &since);
+@@ -1711,7 +1761,8 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	}
+ 	status = nfserrno(host_err);
+ 
+-	if (!status && (READ_ONCE(dst->nf_file->f_mode) & FMODE_NOCMTIME) != 0)
++	/* A failed CLONE may have remapped part of the range */
++	if (nocmtime || nfsd4_file_nocmtime(dst))
+ 		nfsd_update_cmtime_attr(dst->nf_file, 0);
+ 
+ 	nfsd_file_put(dst);
+@@ -2531,7 +2582,9 @@ static int nfsd4_do_async_copy(void *data)
+ 	set_bit(NFSD4_COPY_F_COMPLETED, &copy->cp_flags);
+ 	trace_nfsd_copy_async_done(async->cp_stid.sc_client, copy);
+ 	atomic_dec(&copy->cp_nn->pending_async_copies);
+-	if (copy->cp_res.wr_bytes_written > 0 && copy->attr_update)
++	/* attr_update notes FMODE_NOCMTIME set before the copy */
++	if (copy->cp_res.wr_bytes_written > 0 &&
++	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
+ 		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
+ 	nfsd4_send_cb_offload(async);
+ 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
+@@ -2612,8 +2665,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		 * the callback stateid zeroed.
+ 		 */
+ 		dup_copy_fields(copy, &async_copy->cp_copy);
+-		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
+-			       FMODE_NOCMTIME) != 0)
++		if (nfsd4_file_nocmtime(copy->nf_dst))
+ 			async_copy->cp_copy.attr_update = true;
+ 		memcpy(async_copy->cp_cb_offload.co_referring_sessionid.data,
+ 		       cstate->session->se_sessionid.data,
+@@ -2643,11 +2695,12 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		spin_unlock(&async_copy->cp_copy.cp_clp->async_lock);
+ 		status = nfs_ok;
+ 	} else {
++		bool nocmtime = nfsd4_file_nocmtime(copy->nf_dst);
++
+ 		status = nfsd4_do_copy(copy, copy->nf_src->nf_file,
+ 				       copy->nf_dst->nf_file, true);
+-		if ((READ_ONCE(copy->nf_dst->nf_file->f_mode) &
+-			       FMODE_NOCMTIME) != 0 &&
+-				copy->cp_res.wr_bytes_written > 0)
++		if (copy->cp_res.wr_bytes_written > 0 &&
++		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
+ 			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
+ 	}
+ out:
+@@ -2824,10 +2877,13 @@ nfsd4_fallocate(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	if (status != nfs_ok)
+ 		return status;
+ 
++	/* ALLOCATE and DEALLOCATE change the file, as a WRITE does */
++	nfsd4_data_change_begin(nf);
+ 	status = nfsd4_vfs_fallocate(rqstp, &cstate->current_fh, nf->nf_file,
+ 				     fallocate->falloc_offset,
+ 				     fallocate->falloc_length,
+ 				     flags);
++	nfsd4_data_change_end(nf);
+ 	nfsd_file_put(nf);
+ 	return status;
+ }
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index a58f68491d57..40b2908a80c0 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1496,6 +1496,13 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	f->f_mode &= ~FMODE_NOCMTIME;
+ 	spin_unlock(&f->f_lock);
+ 
++	/*
++	 * A write in progress either finds FMODE_NOCMTIME clear and sets
++	 * the times itself, or marked the delegation written before it
++	 * looked. Pairs with the smp_mb() in nfsd4_deleg_file_written().
++	 */
++	smp_mb();
++
+ 	/* was it never written? */
+ 	if (!dp->dl_written)
+ 		return;
+@@ -1531,6 +1538,80 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 		file_end_write(f);
+ }
+ 
++/**
++ * nfsd4_deleg_file_written - mark the delegation of a file being written
++ * @f: file being written, found with FMODE_NOCMTIME set
++ *
++ * nfsd sets FMODE_NOCMTIME on the file of a delegation with delegated
++ * timestamps, so writes through it don't set the times. When such a
++ * delegation is revoked, or returned without the times,
++ * nfsd4_finalize_deleg_timestamps() sets them if the delegation was
++ * written. Mark the delegation whose lease is on @f.
++ *
++ * Writers call this before writing if they find FMODE_NOCMTIME set, and
++ * again after writing if they find it set then: a delegation granted
++ * during the write can set it after the writer looked, and keep the write
++ * from setting the times. The grant adds the lease before it sets
++ * FMODE_NOCMTIME. If FMODE_NOCMTIME is clear after the mark, finalizing
++ * may have missed it, and a writer that has written sets the times
++ * itself. Test it under flc_lock: while the lease marked is listed, no
++ * other delegation can be granted on the file and set FMODE_NOCMTIME
++ * again.
++ *
++ * Look for the delegation through its lease, not through fi_delegations.
++ * Unhashing takes a delegation off fi_delegations before
++ * nfsd4_finalize_deleg_timestamps() clears FMODE_NOCMTIME, but the lease
++ * is only removed after that, so a write through @f finds the delegation
++ * for as long as the write can find FMODE_NOCMTIME set.
++ *
++ * Return: true if FMODE_NOCMTIME was clear after the mark.
++ */
++bool nfsd4_deleg_file_written(struct file *f)
++{
++	struct file_lock_context *ctx;
++	struct file_lease *fl;
++	bool cleared;
++
++	/*
++	 * Order the caller's FMODE_NOCMTIME test before looking for the
++	 * lock context. The grant can be what added the context, and a
++	 * control dependency doesn't order one load after another. Pairs
++	 * with the smp_mb() in generic_add_lease(), which the grant runs
++	 * before it sets FMODE_NOCMTIME.
++	 */
++	smp_rmb();
++	ctx = locks_inode_context(file_inode(f));
++	if (ctx) {
++		spin_lock(&ctx->flc_lock);
++		for_each_file_lock(fl, &ctx->flc_lease) {
++			struct nfs4_delegation *dp = fl->c.flc_owner;
++
++			if (fl->fl_lmops != &nfsd_lease_mng_ops ||
++			    fl->c.flc_file != f)
++				continue;
++			/*
++			 * A write delegation's lease is the only nfsd lease
++			 * on the file. Don't dirty the delegation on every
++			 * write.
++			 */
++			if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG &&
++			    !READ_ONCE(dp->dl_written))
++				WRITE_ONCE(dp->dl_written, true);
++			break;
++		}
++	}
++	/*
++	 * Order the mark before testing FMODE_NOCMTIME, here and in the
++	 * write. Pairs with the smp_mb() in
++	 * nfsd4_finalize_deleg_timestamps().
++	 */
++	smp_mb();
++	cleared = !(READ_ONCE(f->f_mode) & FMODE_NOCMTIME);
++	if (ctx)
++		spin_unlock(&ctx->flc_lock);
++	return cleared;
++}
++
+ static void nfs4_unlock_deleg_lease(struct nfs4_delegation *dp,
+ 				    enum nfsd4_freeze freeze)
+ {
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 093be3223200..746ad0e1e740 100644
+index 746ad0e1e740..a0e4ba8e785d 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
-@@ -107,6 +107,7 @@ struct nfsd4_callback {
- #define NFSD4_CALLBACK_RUNNING		(0)
- #define NFSD4_CALLBACK_WAKE		(1)
- #define NFSD4_CALLBACK_REQUEUE		(2)
-+#define NFSD4_CALLBACK_NO_TASK		(3)
- 	unsigned long cb_flags;
- 	const struct nfsd4_callback_ops *cb_ops;
- 	struct work_struct cb_work;
+@@ -1006,6 +1006,7 @@ int nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb,
+ void nfsd4_stop_copies(struct net *net, struct list_head *to_stop);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
++bool nfsd4_deleg_file_written(struct file *f);
+ #else
+ static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
+ {
+@@ -1033,6 +1034,10 @@ static inline int nfsd_net_cb_init(struct nfsd_net *nn)
+ static inline void nfsd_net_cb_shutdown(struct nfsd_net *nn)
+ {
+ }
++static inline bool nfsd4_deleg_file_written(struct file *f)
++{
++	return false;
++}
+ #endif
+ 
+ /* grace period management */
 
 -- 
 2.56.1
