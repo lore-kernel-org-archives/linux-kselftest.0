@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585644;
-	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
-	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
-	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
-	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
-	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
+	t=1797587075;
+	b=L7pStJAGsXQrUEBqvBc6FOiwoRufjil2YIf00sPUYarbS8P6muNRvBeSgVdfP1IuhBwH
+	 Dx3OIm4PCykuU7QabgWva70ASTylSzHYwCG8uCXmUl5+Ql/l5RUrSfx+Zst5zofuBD7Yc
+	 i460kESPdycXPZGsNTK23kcbCzNC9UC99nrYVB5v/Q4cBFZ+FLnCvxO4FbP5zHdUzL8O0
+	 bWnMIL8qAaOVEHBE0JzrdiuoTMDgRSK0BlwQDY3VO7jSc7IbfFAPkINTqjvc9QtG7ggGe
+	 ETdgaQo5ncBxYWl6cJnqovUh7Lh4JMdlMcnMnl+rILcKCpuuvEmthnNK3SeEmSI3WXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
-	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
-	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
-	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
-	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
-	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587075;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yC7lW94xFOgDORw58FRhnzpzUHA9rHB06DvAb1DHU4o=;
+	b=No00NIltZjMtG+MY759/DVBb4k0l3Up7kn3s/z5gCH1UVEQ7fRrFDopqx4o9Nfz78HS2
+	 Zgf1tpkqVU4Hp1xJvsp0ZS2E1Y3O34TJACIXkChbcEDqFwCv75qbTrMDtkF44JcL/5K1U
+	 q7w0Pfr6e+WsPcBlmpAe6zNH+Y/RkXlEAiwYAHDPIN6t9KNAncA2joQpfnv70L7ZWEf22
+	 gU6AAOLe8MZ/hXlu2frHZUk9BDNWkmgPQb5hhgIpcvS9/m4okhNslLxvtXvWuP9CidRzT
+	 fEj4S7BWM8FhO8rHnKzY9D+XH1U4ziylHln0anPUZBzdi+ISVSOpCrFmIWwIx0S0i8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=qqji05u+;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
-	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3400606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 09:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3400606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
-	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585644;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
-	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
-	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
-	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
-	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
-	 mZyfJxXOjGXkw==
-Date: Fri, 18 Dec 2026 10:20:35 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
-	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=qqji05u+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1797587071; x=1797846271;
+	bh=yC7lW94xFOgDORw58FRhnzpzUHA9rHB06DvAb1DHU4o=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=qqji05u+4BCq2HUBGt6iKDLAzGqfczZiES7aprRAUsbVJkIp4OFrk6x98nWwLylrw
+	 DkvSPKYx8e7s8Bm6X06AOrK7GfciNFvOizsjk6zesS5W/LuA2ytJfuhlbwqC/mo+6n
+	 7WhIzs/u/eBNGpvdr3m+a4e0/cMuFfd+5FfkCTGXEBbniljlrcS4LrnyuDg19w4ziC
+	 1z7n8UyUKplcGbbzdwvJDVN4lJbrgGqQhr+t5CGDj7BMyqzJLUS7vTzfhmyZKRnGU3
+	 /W+6cUN5eI2+47LvVvzCt0BiWeUOKH2KY04TB2mJREkOPZnQBwfCEWPlFUq0FArXxo
+	 2Y2YKj3ErW1UQ==
+Date: Fri, 18 Dec 2026 09:44:29 +0000
+To: bpf@vger.kernel.org
+From: Vinicius Sampaio <vldsampaio@pm.me>
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, puranjay@kernel.org, john.fastabend@gmail.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, tangyazhou518@outlook.com, shenghaoyuan0928@163.com, Vinicius Sampaio <vldsampaio@pm.me>
+Subject: [RFC PATCH bpf-next 0/4] Normalize probe instructions in xlated dumps
+Message-ID: <20261218094419.1352408-1-vldsampaio@pm.me>
+Feedback-ID: 138063245:user:proton
+X-Pm-Message-ID: 68cf18fdd589c41d800fb8f9b0c9d80529a3ca0c
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,32 +62,55 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
-> 
-> 
-> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
-> > 
-> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
-> >> I'm thinking that this isn't a problem (except with LSMs, and I have
-> >> that covered).  So I actually suggest relaxing the rule so that
-> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-> >> allowed, mostly for consistency.  (I'm less comfortable with it
-> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-> >> least the way I've structured it.)
-> >> 
-> >> What do you think?
-> > 
-> > Yeah, that sounds totally fine. The caller owns the new user namespace.
-> > Which means they have CAP_KILL over everything. So they can already
-> > kill(2) whatever autokill would kill.
-> 
-> I feel silly :)  I came up with a far more elaborate argument that the
-> caller could still kill the target, but yours is much more
-> straightforward.  I’ll update the comments and such and send it out.
+bpf_insn_prepare_dump() currently converts BPF_PROBE_MEM and
+BPF_PROBE_MEM32 instructions back to BPF_MEM before exposing translated
+instructions to userspace through BPF_OBJ_GET_INFO_BY_FD.
 
-An LLM might be the only thing left able to understand all the reasons
-for why X holds privilege over Y. ;)
+However, signed probe loads and probe atomics retain their
+kernel-internal access modes.
+
+For signed probe loads, this results in malformed disassembly. For
+example, the BPF selftests report:
+
+  3: dx_41
+  4: dx_49
+  5: dx_51
+
+With this series, the same instructions are displayed as:
+
+  3: r1 =3D *(s32 *)(r0 +0)
+  4: r2 =3D *(s16 *)(r0 +0)
+  5: r3 =3D *(s8 *)(r0 +0)
+
+Patches 1 and 2 address signed probe loads and add regression coverage.
+
+Patches 3 and 4 extend the same normalization to probe atomics.
+
+Commit 1f3cd9719c40 ("bpf: update disasm.c to print BPF_PROBE_ATOMIC as
+atomics") explicitly added support for displaying probe atomics with a
+"probe " prefix.
+
+I would particularly appreciate feedback on whether translated dumps
+should preserve this distinction for debugging purposes, or normalize
+probe atomics consistently with other probe memory accesses.
+
+Should signed probe loads instead be handled directly in the
+disassembler, following the precedent established for atomics
+
+Vinicius Sampaio (4):
+  bpf: Normalize signed probe loads in xlated dumps
+  selftests/bpf: Test xlated dumps of signed probe loads
+  bpf: Normalize probe atomics in xlated dumps
+  selftests/bpf: Test xlated dumps of probe atomics
+
+ kernel/bpf/syscall.c                          | 12 ++++++
+ .../selftests/bpf/progs/verifier_ldsx.c       | 39 +++++++++++++++++++
+ .../selftests/bpf/progs/verifier_zext.c       | 23 ++++++++++-
+ 3 files changed, 73 insertions(+), 1 deletion(-)
+
+--=20
+2.56.1
+
+
