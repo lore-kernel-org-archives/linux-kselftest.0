@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621653;
-	b=G+0bOjrMwEoZMXwrPGhMov00kjwtU0p4D9xv6uuwtzxrDNYdb4vegRERFXbU4z7RkMLu
-	 OM72+tiS93a7QNxv13fvdLkL7z1KkhnkOygs+tgPcpK3CYKrwCtXrDVPwWvcjjg94N+TW
-	 SiK5RXL85BmC60MtNnAYENU7NVBkEhyXKrVM5E8rFg2X2CnbiKotmPA7CmCbYnAISKh0S
-	 dAJnNX9KL3yoZapiul+O2lv1ur6UTSih7UvALs+b80RuyFZJEubSQKEprMFFCh9h8jGUo
-	 hqgUmTLkSboZrJm4yzD3CwUh2iOf0I6Z+0Zj0gSQHticct2dKAZLsDzL0XZK3b3VOBA==
+	t=1797621662;
+	b=rkaVVkpCCp5Cowe18/6vOFThCz0snSJk5nNJkrotTwg3GObXAWgaziK94jWMcCk4HfgI
+	 Y7g5cljqTEhsZxSK/eqt2AKdh/+ue05c3i3wGeBBP9jm40Qb3C0/cXeypMC1vx8xyLt9h
+	 xPPqp5hRCdp27ge3pBLd5u9y8jmtmOLCmM+634Vx0TVf4eO6J9/d30+Fihitj25rwfg8g
+	 IREs2kTzMIcOMbW7Gy9ObqT4YA2doEloFjEaYz5J9kFq2EVBVuUKBt7gp3ufEn+z9qiHR
+	 agtfwtgBPw9mXdm+I7iRWcxsomGjRQJ7v/wr9ax+1sp7lbeGUIz3yRdN7Us7RUaM57g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621662;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
-	b=LrdvIdZvCiEX73uSn4b7L5vib33oAZlbXza2BkiotGjkYGmEh3IFLa75OtZ64Oowv+g0
-	 7lN2damXun93Uv3P3fiO104NarhidkbJ+Np09kf5+rztm8UzLULpQ3vQPNl8yn85GqMRs
-	 Ecok0XdpNxnoXMjICQaAh5Styn8U4aFd3I//lZkjGxd2fBHxhDBKNJRlznFQfPJ2mPnll
-	 eP3quBCYoZaZdS+llsFlIsYTqalgJhIGs7xTJwM2owyKumLAqDEDWXiqbWLDxJYzaED9g
-	 eH6J5QTPpye2wds8uTPi4TOU9PdMF7gCnHuOBDxLqM5U1XFVznAVHh7YzYvZSLQQd/g==
+	bh=bniviSYXV2cL+8qs5UEovaYkilsweJoPctmYr+2NqP8=;
+	b=Q/aJAUHNooqxkkdFAnJ55pOQu8W6P/6rHnyPVHL1243ySh7tfoy8aT/VzwBuA3IydpE7
+	 w1mn6hYD31mYWvHV3i838j8fhx/uVPmMOfivI+Ug94fPLn1d4b+/cM8h88Fu/XLnSfoFb
+	 03xc8Rk8zdoVoubazpGaZ7RE37ZiBuJ9ubkyfhUxQz6Mcs8EzPn9XDowIz/jQiSZ2eDR+
+	 Jvk8DWRpUZIMA2Dp3IZkJPTQekAqV31ng7hfyOPdRrbSBxAhIq8GdGX2gh6atyvNSpX6O
+	 Oi2GoAMI80CI3ZLl53QfHq0+evtxtHsu935GUTbWw0m6oJX000oZHr6mPHylZDlUt1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7V40viv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C534606A684;
-	Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B370F606A6A6;
+	Fri, 18 Dec 2026 19:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06A91F000DA;
-	Fri, 18 Dec 2026 19:20:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7V40viv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513AF1F000DB;
+	Fri, 18 Dec 2026 19:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621653;
-	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
+	s=k20260515; t=1797621662;
+	bh=bniviSYXV2cL+8qs5UEovaYkilsweJoPctmYr+2NqP8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ls5hgjo85OsnFi+GhHbDmYL/JgLuJyQ2GZMDudBPOev0rht4UBuBthJsd/sK96/Yc
-	 YTke/Ahkl9vKYxN7Z28Jl9xDVaP7UUnzUUCo/4tdQ3N7+cA86V2ql+NA3Ehln4ZaZL
-	 mvZu0Ixiwwi8002IkeNc9BdzHApvCTs5MCnIS8BsxJJK0NeNrjhSGaH6JmfeTgOp1q
-	 Y8ekm2T9pYHge9M5ktPNnDyjKQ55aHmRTcExs0GFjeIFEw85JXhCGagKcGBLo3azR8
-	 0usuFov3+bkofaGAz2R+kND5LW9GFok2eqNBSaNYgbdx9C4e6By7sYxHr/VnLRYay9
-	 u5BnvZZnQ9WyQ==
+	b=m7V40vivusOeeAXlv+bfQmElzcWXdawftkOXK7Q64Y93PBmZwFGZ7k5Ffx1aYTtNx
+	 tY8oYZPpBUgrJ1Lp0KkkTanbh8DNNbV7W3J3fTE7U86WSGQqUXkGhKIhRbK1pmsVl5
+	 wtLEj1Bt6u9Wcs1NZJ94TJsQJSLbupbNzwXx6KuNp4iuEX1pmc5NVieYlpFEHaqcRI
+	 QnsPalmCombZSmhEdAA76zfkFn12nUvFzojBxYr54Ee2mO1TAGbQBH0FqOZtK8ihaS
+	 spZ38/aS27Oz3ipFMhZboew+ccAGjI+i0d5fz93vNCadmnlgljTjuo0HxneEjwtAGr
+	 T63kn5uH7bapA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:19 +0100
-Subject: [PATCH RFC 21/83] splice: add splice_lock_pipes()
+Date: Fri, 18 Dec 2026 20:16:21 +0100
+Subject: [PATCH RFC 23/83] pipe: move the count of the page pool before its
+ pages
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-21-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-23-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,156 +71,55 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Z9ObedTd/1eqqtYZx0iBDUiRC+no9L7ohUKuz/ZrJWg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa/TVsmIXnlikI8LipbzZqvJHwjrf4NqH8UA
- gODZN/F6ZmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvwAKCRCOsFbVPuyx
- LQLKEACDpLgp+1frsofcdbyFr0utPmxuuyqGJUhUao/IXr2w6ah+mhL1ZUMpZKqxmh7UAH6ByBf
- dL7SD9adp3+y1A8s5ZmtTzpXQdkiQ3v0IzW0c5wGS5edhpOINgcqy8Hzt357tTd3EvmctU3y4gg
- K/0UY2U7CHqHKysIGwgcgbap7GXGYHf5SU0NKgnTPGx9Nfzpy7CMGatlF0EbIfmQyydCv1fcofu
- 9A1m9AF5FOxhbhP9JbKP8oRMBDmF7H0mxoHOYGC7mkUWNbKGh5FKDLIjTrzLptyWgCVg6YgT5hl
- sC85lB9esEROI36GLa2t9SVlgJBBHfl6J0WqQaTbHIX8E7ewXsXSWbTY6fB6M7mny0Fyi7SwkAE
- enKLH5bOtjgVhPeA3ztwf8U0n9CIUL/kGzkYYeQLJXZ4NpRwRT1ZXeYJIUM2UBG2wQ4nufqLBId
- 1vbmyRz2muKY8erEP5nbnQfHdrBFz1VrZr3jvqa+m6h5vl9kbonluPsU8HCWuzhNoDK65TywqX5
- KeDtxrUMBHnv5llpKU5efAEIGJXh/UTvqTiSItq1VPAvHb8X6hJ4I4c8mI+oDg8cdMWq/TLfhnL
- 0G04bapSNhXX5A78wX/lSPVPk6MhPmWTsWoFtVF6QDBF+wPNH/wOMM4FFIZSboPF4PQx1RNctd9
- oM75h6FCucj4l7w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1191; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=vaQ5pzu0urhy+M1PZI1zwpVRbuLCGBOz9Bg/XVKlSZM=;
+ b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhsOhwyi3Ogs9JycNJ+ZRHh+mNhRPrXFEaCHn+rT3xiDPd
+ YkCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYbDAAoJEI6wVtU+7LEtbwIP+gOx
+ WznoltuDs9OIk9mDOswsp4nuKLF98UheNy34loiIvt4ANe+F9EuI5AlvC+B7JBENrrGYVKFKtVr
+ OjYtfr6G4bZS4NQgmYhOcT1oVYazGprF8LBp3jju8q9Jy50P6TNN+ke4eBEsOQlEVrkEZ+KBmgw
+ ERfQmGIMv+MPn6jlKnM0zat1ux9AbYTc8TN4kFK+XYGrNOulDMbC+XYSRPv0/hSHmJIEU5xcKXd
+ jkXpV8zPQFYYN9O8KaqxZUYP10GJWfB32VsRInPJZY2EdGbnC7tFUG0ZZReKnTeGXB+BywEKROQ
+ N5sLKTLtRclpKOTSXwBkwL/J24+d8mvAnZUGXNK/eGXx4uOhrUNkysYYTkkOk6DSEvJKcBSg25l
+ VAlRSebzRXXsh6oKd7qSNZKhOq5lh2PKFfDmjbA84Qk6ee9vRoCguaVr/ZEAblMBzDJuPKD2izI
+ L4iePYdps9Qliq+g7lhBL/PFpsDA8IiO3RUOp6cGZ1sVo4t1qhnXee6x7FE9h/Sxk3Xz/uj9Z8E
+ jqTAT7H/3khy/tc12BWzm4E3isnVa1ogsX9YK1Wx0j/EdemsawhxCa1MJPTXJK9F7OqdBqWHcyw
+ NRhqxvYxL4IUiPLrnLTzDXc40JJNQpiDcXF36fiPP+hZq63GoYxW36gCpEce2q3LZDstTe6rVGi
+ j5WVS
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-tee() and splice() between two pipes call ipipe_prep() and opipe_prep()
-to wait for data in the input pipe and for space in the output pipe and
-then take the locks of both pipes. Turn opipe_prep() into
-splice_lock_pipes() which does all of that for them. It looks at both
-pipes without their locks first so that check moves out of ipipe_prep().
+pipe->flags is an unsigned long where pseudo_edgetrigger was a bool.
+With CONFIG_WATCH_QUEUE that moves the page pool of the pipe by 8 bytes
+and pipe->prealloc.count ends up on the cacheline of pipe->bufs and the
+fasync pointers. Each read and write reads those and most of them take
+a page from the pool or put one back.
 
-In a later patch a task that had to sleep for space counts as waiting
-for it until it holds both locks. This way that stays in one function.
-
-No functional changes.
+So move pipe->prealloc.count before pipe->prealloc.pages. This keeps it
+off that cacheline even when the next patches add more members before
+the pool.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 69 ++++++++++++++++++++++++-------------------------------------
- 1 file changed, 27 insertions(+), 42 deletions(-)
+ include/linux/pipe_fs_i.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 42008b0cb9f1..475d98ba8805 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -1586,16 +1586,8 @@ SYSCALL_DEFINE6(splice, int, fd_in, loff_t __user *, off_in,
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 8cb2fc9e8056..a35d8564303a 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -69,9 +69,10 @@ union pipe_index {
+  * and trimmed down to PIPE_PREALLOC_KEEP after a write completes.
   */
- static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- {
--	int ret;
+ struct anon_pipe_prealloc {
+-	struct page *pages[PIPE_PREALLOC_MAX];
 -
--	/*
--	 * Check the pipe occupancy without the inode lock first. This function
--	 * is speculative anyways, so missing one is ok.
--	 */
--	if (!pipe_is_empty_lockless(pipe))
--		return 0;
-+	int ret = 0;
- 
--	ret = 0;
- 	pipe_lock(pipe);
- 
- 	while (pipe_is_empty(pipe)) {
-@@ -1617,10 +1609,11 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- }
- 
- /*
-- * Make sure there's writeable room. Wait for room if we can, otherwise
-- * return an appropriate error.
-+ * Wait for data in @ipipe and for space in @opipe if we can and lock both
-+ * pipes. Returns 0 with both pipes locked or an appropriate error with neither.
-  */
--static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
-+static int splice_lock_pipes(struct pipe_inode_info *ipipe,
-+			     struct pipe_inode_info *opipe, unsigned int flags)
- {
- 	int ret;
- 
-@@ -1628,13 +1621,27 @@ static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- 	 * Check pipe occupancy without the inode lock first. This function
- 	 * is speculative anyways, so missing one is ok.
- 	 */
--	if (!pipe_is_full_lockless(pipe))
--		return 0;
-+	if (pipe_is_empty_lockless(ipipe)) {
-+		ret = ipipe_prep(ipipe, flags);
-+		if (ret)
-+			return ret;
-+	}
- 
--	pipe_lock(pipe);
--	ret = wait_for_space(pipe, flags);
--	pipe_unlock(pipe);
--	return ret;
-+	if (pipe_is_full_lockless(opipe)) {
-+		pipe_lock(opipe);
-+		ret = wait_for_space(opipe, flags);
-+		pipe_unlock(opipe);
-+		if (ret)
-+			return ret;
-+	}
++	/* Before @pages so it doesn't share a cacheline with pipe->bufs. */
+ 	unsigned int __data_racy count;
 +
-+	/*
-+	 * Potential ABBA deadlock, work around it by ordering lock
-+	 * grabbing by pipe info address. Otherwise two different processes
-+	 * could deadlock (one doing tee from A -> B, the other from B -> A).
-+	 */
-+	pipe_double_lock(ipipe, opipe);
-+	return 0;
- }
++	struct page *pages[PIPE_PREALLOC_MAX];
+ };
  
  /*
-@@ -1652,21 +1659,10 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
- 
- 
- retry:
--	ret = ipipe_prep(ipipe, flags);
--	if (ret)
--		return ret;
--
--	ret = opipe_prep(opipe, flags);
-+	ret = splice_lock_pipes(ipipe, opipe, flags);
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * Potential ABBA deadlock, work around it by ordering lock
--	 * grabbing by pipe info address. Otherwise two different processes
--	 * could deadlock (one doing tee from A -> B, the other from B -> A).
--	 */
--	pipe_double_lock(ipipe, opipe);
--
- 	i_tail = ipipe->tail;
- 	o_head = opipe->head;
- 
-@@ -1778,21 +1774,10 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
- 	ssize_t ret = 0;
- 
- retry:
--	ret = ipipe_prep(ipipe, flags);
--	if (ret)
--		return ret;
--
--	ret = opipe_prep(opipe, flags);
-+	ret = splice_lock_pipes(ipipe, opipe, flags);
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * Potential ABBA deadlock, work around it by ordering lock
--	 * grabbing by pipe info address. Otherwise two different processes
--	 * could deadlock (one doing tee from A -> B, the other from B -> A).
--	 */
--	pipe_double_lock(ipipe, opipe);
--
- 	i_tail = ipipe->tail;
- 	o_head = opipe->head;
- 
 
 -- 
 2.53.0
