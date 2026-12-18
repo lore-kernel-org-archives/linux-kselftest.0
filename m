@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623587;
-	b=P1EvsAO7cPgAmEblOebbcp+9VvpwEKX//scpzXat9xZEC1JCmFMZ1LrSN6swVx/TsYt7
-	 boj7B9w+4WXNoKHi1Tfv3Ng3d7yrrcQAPlTcEtwszjQubq6lirDAUoJ8pfhV81c7E8LOY
-	 SDiiVNlOL1F4n34L10dgTzAeGNk0fgLtXgT2mIL2DuJIOARfYErrfy6lX4hXKNoTJyEit
-	 ZYK7LZ5rgJBaQ3HhVmrQA90gk0FIlN6aL1Vm4x5G9KMcDMatJedxxBq8F1D3L5MqW7s94
-	 p9ZpfS7rh50juSIs2b2gty8Wx8Iup/ymvULv6HpPEnm0feDISsaISOrP5fjO1v/V5rw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-	b=JoouIRre96At2Uc2Qm867PP8TyVrMuLV2qOcWESN6ZGHLgTjIrOiNnsrnDRaGwmP/OrT
-	 kZDLQcW6xiEed+sgbKYQ312vhDSgXk5vAJWBQ5jec6IpvTjNOSESEosyPdf+fIB77P4Ku
-	 LBvsBgxbZ/iadun5URdBjkgTz+xKxxCSMerN+Fh0jOmsaPEHytLqNbT8R8Dfxe3+cPNVh
-	 HtrYfwxjq4skTIttDXXVJZ80EwPv18fZZdLvivsuOGgW8FEwFgZN4qR513xd6QNBzuj9B
-	 F1ly6cIaBKItGmCeez+YUmympfWX5OGWfbMt2qHP4Hmq6pWit7KWn85rEW8XB7FxUzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wuid6MXb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797623650;
+	b=hgk6RHxNbG6l7WEv1Vlu3e7gjhh0eWWFJJrR9nGMxE7iQNAvMKba8rYdvSbjXDhqEnwt
+	 clHRGN29WjN8pTUx2Svc9ROdaDdKm2O8vN7IQmoItgBS4Q4csWTnUYQ8kLWDanue9vjhw
+	 1d5rkTVd5hVcxawxtpxxv7/eZLfoNjDCZjueUAFrZqC9UPyh5WG3njukoOTucyirmVivT
+	 XPoY5/ckb9gBbpShyosIzBKWahrML/hsbs/qvre/fMidYBI1+CrPCs5YcmuiZmQ/+tA4r
+	 ViiNy6jm1sDLdZyx1sLFIVKRI0LnxIxrWJJYlN0eZze01AodWNgBXQk66C2urUyX6kg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623650;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=PB2PdmWlPYkaiTCGzdxfUhMhu8vQTilM9/WB789rrBQ=;
+	b=svzsXu4i22sRQi4Lh3jb0+XNnwkdvbbNuCrVCUNcCUi7OSCb8yLf7pM58WJ7La1vEs/t
+	 9KSOvjJIVcXFbH6jpU3Rn3d0f59kXpsw8x8GO2DkSMr12ka45hhuua53ruva00ocsWTiG
+	 PpzhtPpltpWsf9vBN8E5dWXpDNWNVE/Ip+zojGFaAWXHuEpgbTui29clQcg0E9Zt8wIT7
+	 lKfmUmInEsoN/FDWm+Kqn7+tcExZ76CTkbizqqD/ZWzmQSycJQ94CBTFLsJ+LeTLoaaYT
+	 j6H+2RLGroRr8WMMw2piSrZenwdeVwT33PMMhvp0+kYjTsOCTYQFhqaCXCZi0nz5Xog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Tg6nx+uR;
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A9B606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 19:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43163606A32E
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 19:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43163606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wuid6MXb
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923b32790c6so23091196d6.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 11:53:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797623586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rplp/vgBG0lf+7AOpMtxuo5MyZ82ZOv49xnhDnpBOuT/qiL68ZO/tvXmho7hZVVxtV
-         vxt+qslIZpJ6No5jDdPQ1VnU/fUbJMt3FMOajaxrKEA6b8hm/ZALe/reeotyRB+95lVs
-         OoAx3WzAR6NMG24p9di+0/SlJ71h162qcMPV+3TJpfDKEaXIs+gZXflPtmBWI6Jyikp0
-         5WfDm0rcVzMP1zSjdJILHzd9htyiyqAOoYZR6y6qVNjwvIRGPR9WUDjb6R/UiG/kmbMT
-         7WMRl1c4p3ZOtvsuptxJMsTgUPpp4pG8dcyImMlBhwa8LmXZIwGKSidB/iPTU56JMZ90
-         6irQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        fh=Ti8FhgHtFdUw6pQj33/sxiWwZqlFKckLX8thOGnuPZY=;
-        b=hzbSgHOQKDd1jxHElIBkgktKKUzSpKK7SBsSidWA0tqMqU6zSvt3B1VlfBtXELU9Id
-         21e1YpESeWn6WRMfIPA+/tV8i9gY2dg4pUMLXsNHCOFbjBDUGSPyzl+peehFJOPMsnPd
-         YPgy8AWpnVu7vJRpkSzEMnxjn/oDd0iEUjBo3Yh1Izk/1dw9Sm6LIflQd1GN97FFZ4rp
-         /MHof3KYlMFmqGQikTXvtOAF7fIX4h2WIL0U6NMfuN6FaKBKCz2W5b7tFOI8carDiGEl
-         wWhGMCAwe7ZDFhkpiin0oLhDoukayVLV36yRu+uBxSNQvBAUC6u75x4Girxa4Z2GtTDR
-         kKUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Tg6nx+uR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797623586; x=1798228386; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=Wuid6MXbRPYKT7HSL7d0yzEIv7t2pTGJyd2nLu/bOJV/36H+IXp3aIYji4jVQ34zjd
-         Z+nLKzLY7Zew0NqkMnOdkpoUICVXyg83Eh8PYNtpDRyLVfjtdw2dvJpkJiZgu+j+xR62
-         AcSRINxXa+ZuYvVbgfcyPfpTXgKhCHIdwWeOqt+WQ3JFClHyJno2zw034lgiIzW9XRas
-         bNnfFPQr//+vr6De14oZclqba7V5x76Ido9xf4yEY87emV2HRGbzVxr6tZxbl36ZetXG
-         8tSJ5Qt53vTwk6YTHmYeT1rhIuCQcPVvG4MrvraPHRF4H7prRdCMjPr0J9vLobdhI6hk
-         4iAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623586; x=1798228386;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DR1BtXMkFBvlkFMM39mn6D+lt2Vy04858+sDPBBy/Ic=;
-        b=PFfR0ABCGTQIrxrsnLIrkMq9TWLS0qDveE3aSTNf1VeUvLlxWm26bHttxZlM23k718
-         UId2oNvTBUtLYE63gjukyuDpcBEErubdXyaOLWgKqJstOlq6KEq4GUuL3wrobKns28qm
-         9/cJjRmAalHLMgAz7CfZ3svqb9HoRpNLt262xrHFznhbxjsJ3rI47zBndcBGTRySZb7I
-         54DY2cu73XmiYV7eUyjfnaGfji9c2fEoYx2n90ED9ABx1Q4knpM7E9mY8V8sYNrCAxbS
-         LRWVxMplZfxRoG6f1svbxk6lK1H/bzC2rOUCEtabaKtG874tpQ/R/JvkS4orurjR/1vo
-         cn7A==
-X-Forwarded-Encrypted: i=1; AL+hErGpBlRugmUnCIwh8j63VXMBTatsw49iPH1s8yzwkME3kSB+oIM/92ezPe5aepRXQ/IN0U3/ohYFq2f5WlNmMxA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2lUwdEuwkdDsWF124XpAl6gOItUn15+nJ5er7qqO2AoMvFYwh
-	B2NjYJ+HcQk/YIJ9VX3PXeTXA+POrlg2Epb6EWJgofenHOUlX6Sjr1eQm6ymTWMVLXLQFDG5SSs
-	LalUhTlf0tpYfgD47BBzTpg9NRcFFJrWP4UB4qJp1
-X-Gm-Gg: AZFdTZexQdrV0B7HNB8EQ987jSB25aLudsNZiDf6JIKBEZMr+D9SghUEQ0oi/1ciRHg
-	/NtlAt3geHbHfih10Kd8D193Gyikko06Y26IY0OYyIIuBQ8q2OPvOnbc6rwWSMRXN6kpBWIhTP6
-	x3grz0BgoUWecIA81cMGtROowB7LJnlFJfhgrqt0obwurrxCWwpe/mN+BGthoCp3Akl3TLZXrhZ
-	v+c9PMOByGSg6o6CzJ9qXIb0dxhMBPAEQSiQFdzvZfhIFq7arosElEvZo9jm3F1Dc/MTyO/1Pa2
-	OFvysDoYQvtZiGplnNdGUdcos7+2tnAfDa3doZT+g6zCt18z5UE9k1xdpwpMize5/c3CYpZltbl
-	uoksLhrwmfFnDBq+4UaZQqt9oYZMDFgKO3+ULv2bM+JtIwtn//IBOdBJO/DGFcm19sWWGzmetlz
-	qaL1Y6y/iCCAfuRgd4omeJns9kr+b+AgjR93XsL8JmZJ9K
-X-Received: by 2002:a05:6214:5913:b0:921:69ec:ebb1 with SMTP id
- 6a1803df08f44-9246044a5aemr59897586d6.12.1797623585272; Fri, 18 Dec 2026
- 11:53:05 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:53:04 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
-References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com> <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797623650; x=1829159650;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=PB2PdmWlPYkaiTCGzdxfUhMhu8vQTilM9/WB789rrBQ=;
+  b=Tg6nx+uRIi7rJQGEUfgx0MqY24G2D7wCossBgHy9ZXI6hjyXCqot1itS
+   zzX0B3Rqp97IK58GyWILKK29Yy66UwtWvUE/k9+KNh2cCyMhCCjwuFxtM
+   7A55cWZUDwH7G+3Q4YzFad2NApFrYjrRPFnoDfluC2OWees8LbpnizQ7a
+   Ch0zuh80R7kympgZV+8DinaDrWHFqMfQvz0/iOtPNvtHlyF/X27AmRZ+a
+   JD/wDoO1Oxj7wfpt05s0T4nfoPHfpB3yFNm4qxyyOXifr4Fy3YcNDKsgO
+   Td25QMHDpMW1W846/Qyx7cYwqg5nsFQlTyZ+sT7185uc4gFQ+j4rm5jrL
+   g==;
+X-CSE-ConnectionGUID: pirbqlfETQ6UkR8Ta7NvVQ==
+X-CSE-MsgGUID: OiHAqC2CRySQJMYY3R21Yg==
+X-IronPort-AV: E=Sophos;i="6.29,114,1794873600"; 
+   d="scan'208";a="37235701"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 19:54:09 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:30392]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id cedee834-af67-465e-bed0-c89c5103c51e; Fri, 18 Dec 2026 19:54:09 +0000 (UTC)
+X-Farcaster-Flow-ID: cedee834-af67-465e-bed0-c89c5103c51e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 19:54:09 +0000
+Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 19:54:08 +0000
+From: Jimmy Zuber <jamz@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Luis Henriques
+	<luis@igalia.com>
+Subject: [PATCH 0/4] selftests/fuse: use a shared raw /dev/fuse test server
+Date: Fri, 18 Dec 2026 19:51:35 +0000
+Message-ID: <20261218195139.3074303-1-jamz@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,80 +83,51 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:53:04 -0800
-X-Gm-Features: Aa3M54rq6GyVmhWFa5ek2Rl1qplzP3LoWNN6v6Q9Sqwf4oftX3sGufSsk9Am9HM
-Message-ID: <CAEvNRgGM8o2s8xrvzQH6tp_CsvRV4ue_ywfMJ8YxrCXRDcCR0Q@mail.gmail.com>
-Subject: Re: [PATCH RFC 21/21] selftests/mm: add shared unreserved allocation
- rollback HugeTLB test
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>, 
-	Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>, Gregory Price <gourry@gourry.net>, 
-	Hanxiang Xu <xuhx@hust.edu.cn>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Jianyue Wu <wujianyue000@gmail.com>, Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
-	Josef Bacik <josef@toxicpanda.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Kaitao Cheng <kaitao.cheng@linux.dev>, Karl Mehltretter <kmehltretter@gmail.com>, 
-	Lance Yang <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>, 
-	Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
-	Zhao Li <enderaoelyther@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-"Jose A. Perez de Azpillaga" <azpijr@gmail.com> writes:
+Three fuse selftests have their own raw /dev/fuse server. This series
+moves them onto one shared server, fuse_raw_server.c, so that each test
+keeps only its handlers and assertions.
 
-> On 12/14/26 3:56 AM, Ackerley Tng via B4 Relay wrote:
->> From: Ackerley Tng <ackerleytng@google.com>
->>
->> When an unreserved shared mapping allocates a hugepage using a subpool
->> minimum reservation and then fails before instantiating the page, the
->> error path removes the reservation map entry while leaving the
->> restore-reserve flag set on the folio. Freeing the folio then
->> increments the global reservation count without returning the page to
->> the subpool, draining subpool minimum reserves and leaking subpool
->> usage and global reservations that survive unmount.
->
-> if I'm not wrong, with the flag set the entry stays in the reserve map,
-> and truncation gives it back to the subpool, so nothing survives unmount.
->
-> [snip]
->
->> +	nr_rollbacks = variant->min_hpages > 0 ? variant->min_hpages : 1;
->> +	for (i = 0; i < nr_rollbacks; i++) {
->> +		uffd_copy.dst = (unsigned long)addr;
->
-> all the copies hit the same index, so the floor never drains and
-> min_only passes even without David's fix.
->
-> maybe use a different index each time, min_hpages + 1 of them?
->
+Patch 1 adds the server. Patches 2-4 convert the tests, and their cases
+and assertions stay the same.
 
-You're entirely, right, thanks for your review!
+  atomic_open_test.c            920 -> 725
+  write_extend_eof_test.c       475 -> 390
+  writeback_short_write_test.c  443 -> 353
+  fuse_raw_server.c, .h         new:   446
 
-Even after hitting multiple indices, min_only still passes because with
-min_only, statfs always returns -1 and doesn't expose the subpool's
-used_hpages state (which is what caught the error for the min_and_max
-case).
+The libfuse-based tests stay on fuse_common.c.
 
-I'll be adding an additional allocation so that we can use the global
-reservation count to expose the accounting error.
+Tested under UML with KASAN and lockdep on fuse for-next 485cabb01826.
+Each test gives the same results before and after its conversion.
 
-I'll hold back on sending out the new revision for now to get more
-reviews and opinions on the direction. :)
+Thanks to Bernd for suggesting a shared server [1].
 
-Also, actually imo this test is a little too dependent on uffd to
-exercise something deep within the kernel, I think we should probably
-use a kunit test.
+I used Claude Code to help write and review the code. I reviewed and
+tested every change.
 
-That would require more refactoring of the kernel and the accounting,
-which is perhaps the next phase.
+[1] https://lore.kernel.org/r/bc89b0d6-73e8-4db0-bfc6-f4aeecb9b847@bsbernd.com
 
-I'm thinking to use this test to check the process of refactoring
-HugeTLB accounting, then as part of that refactoring, also make it
-testable from ground up.
+Jimmy Zuber (4):
+  selftests/fuse: add a raw /dev/fuse test server
+  selftests/fuse: use fuse_raw_server in atomic_open_test
+  selftests/fuse: use fuse_raw_server in write_extend_eof_test
+  selftests/fuse: use fuse_raw_server in writeback_short_write_test
 
-> --
-> cheers,
-> jose a. p-a
+ .../selftests/filesystems/fuse/Makefile       |   6 +-
+ .../filesystems/fuse/atomic_open_test.c       | 673 +++++++-----------
+ .../filesystems/fuse/fuse_raw_server.c        | 348 +++++++++
+ .../filesystems/fuse/fuse_raw_server.h        |  98 +++
+ .../filesystems/fuse/write_extend_eof_test.c  | 405 +++++------
+ .../fuse/writeback_short_write_test.c         | 292 +++-----
+ 6 files changed, 951 insertions(+), 871 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_raw_server.c
+ create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_raw_server.h
+
+-- 
+2.50.1
+
