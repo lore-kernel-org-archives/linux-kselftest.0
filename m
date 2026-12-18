@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590562;
-	b=38bS4kGTKcMca1N1iUOZO3fV+1twUbCaOGH1gkKntcZn4hWqeDGr9SJ0kZNi9yEQZZFp
-	 EFQeBSVJZmEyFiO3CMKYxeLfSypXGxKAPhfbP9VVcKlKjaEGwQpdVDlswZS+7lPJrRq8f
-	 KPhEEFwgohN0DWDKOGj5JwkWN0D0IQqdKWNp1U8+QYxXfAvJ4vp30RgtGOWt6t0F+u/x2
-	 FTJPHH8M0K8LSJtYuJgiG+SSP1p5q/k8Y7SUIi5f89zWUdPHHGo6fe9elK6qzlkAjImlz
-	 uvLZySpIRBjTFHy4X7f4KVvadY/o/z0mNik813jHVz3yi/e7PRAja+gDJjQrbZ+erzQ==
+	t=1797592511;
+	b=FZ44WuNGIw0dP+7AGeV6q4XV1uwNMCWOoaXIsdBH+kl4lqt2xY0qC0LppEcLhovqK037
+	 AymPPF7LvRuRf+1xnSWbctp4qKtvfhU70Y1uo/UJ6FzIGgMBueLUeFvjOezyzBXxK5UKu
+	 DPxUhWJXr2ywUE4F794W2B1J/IW1AObKYGErny90maUxufKvlOW9N8vQDfOqTvpt0MORh
+	 JPmo13sl5MiB57m08IF7tj6MUbnW7IN73/7nYqPoClZPSSjcllBYqmFEnSuXXA95apS27
+	 nYPio55kywtHyshVmzdCaMunWy4UnxpHhPpON9q6Rf3CVi2fab8h23+W0luDBkr2xhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590562;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=18c3qhDc5J7t3mQz8gXUK/837LBGUxKaDxO6gYJCbYg=;
-	b=dbOqG1GSDBNFEcQdW1ro+Diq9dLfWZd4l+LjhaqOkwiDjQMvPv8KeLf0F/T6L2TpmABh
-	 3WBjeoV16Y5BLzs1nxHHgM8aHFC0OUqzOiS2vO8PTYiBd1m30XoY0LCN7hfY/CkbRiPEq
-	 hdZNnsSWbbMryxgdX26N1GtR1knbyqCJsCIAcI1e+rLxnUUyQoFJ5/hXKyAly61YG2PCy
-	 jG+XOUsyalpKlmb8MArutDNwuzQoQVfnL4ApY3yjZv6KjXYfudpkpEkhdIQE5PF5HGQrb
-	 2ya0VkRCECB9UpKVAG0CP5TvPcbyUSP9Ttuk4rsT8D+PCNYPTkVFWOuh98roM1M93Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592511;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qTI65jEhvUTNhT+oZffis0tQnDHtPI0cpaEkZmFIu/s=;
+	b=dWpU9TMBQWfL2eff6GkZAGDRhL+ZGb6KJMLlsX2EKEKZKtotbKNS8CKfJn9yFQgi4nZc
+	 nG0AevN+C2jU7FTMkniFowIJoSqH4usW31niU+4hTqVyakVeQKLtx8/dyfsDLHIE8mg6T
+	 dhIRH5baN1SZT7JsOB5k6q3CEUPRfqDGfcRYpUW7UGRyZ3c4lI9Su2ogIdnajTfFztw+D
+	 r7by2BBwx3ViNQJGJHcT9H4iPbWmOIxbHidpK2WlnphzqlYWTCoEvUMDm3PXudVJ7UbEr
+	 UbbBzuy22IdZ7/yWpRKa3TjgJKFB+Tb6bamoHrHlXGDh+3UlMIt0keJpxO3JLt6+D4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VojlFqhV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5L5Z2no;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A585F606A32E
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A585F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE962606A336;
+	Fri, 18 Dec 2026 11:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VojlFqhV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797590560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=18c3qhDc5J7t3mQz8gXUK/837LBGUxKaDxO6gYJCbYg=;
-	b=VojlFqhVz3ea4YDO76+siv9hr3e8R475jxMKisE6rLrdc3AH9+a99PfOq1O+bVP/YjASJ/
-	zTU0wSOQoNJeb2MvAWsJ2iM2rmWUZMrcJpOKjACJ9mleB4zwJs3jOwNQiJ+3blaZWnajN9
-	T4/yzsPmMjy43J3ri+9wMz5ilzIqJrM=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-602-d5svH7mTOHuANnbhbxvtZA-1; Fri,
- 18 Dec 2026 10:42:35 +0000
-X-MC-Unique: d5svH7mTOHuANnbhbxvtZA-1
-X-Mimecast-MFC-AGG-ID: d5svH7mTOHuANnbhbxvtZA_1797590553
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3FBD81800542;
-	Fri, 18 Dec 2026 10:42:33 +0000 (UTC)
-Received: from sstamou-thinkpadp1gen8.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DDB7E180034D;
-	Fri, 18 Dec 2026 10:42:29 +0000 (UTC)
-From: Stella Stamou <sstamou@redhat.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	hangbin.liu@linux.dev,
-	liuhangbin@kylinos.cn,
-	sstamou@redhat.com
-Subject: [PATCH net-next v5] selftests: net: nat6to4.sh: clean up network namespace on exit
-Date: Fri, 18 Dec 2026 11:41:56 +0100
-Message-ID: <20261218104154.38557-3-sstamou@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5L5Z2no
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66DB1F000D9;
+	Fri, 18 Dec 2026 11:15:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797592510;
+	bh=qTI65jEhvUTNhT+oZffis0tQnDHtPI0cpaEkZmFIu/s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S5L5Z2no3rJrRi9qU3qcs61vW1WCWdk2V0X37cx5ByRLQDQBd7pwu/y7VMm+/Gz5T
+	 T65PdGXgmjKK6xPFJNd/xqffvT82zaRiIpokZL75rDq/IRuAH8VB1BW3IBGQvC3HkO
+	 uf2KVdO9fqw/TscMFCg7hasfqe3ypp/l3CjVvWuW2KSPkeoRLcVgc7TcdZy8eUHXKL
+	 8xdsQYo09fUv7rCK+KsJTbnqShu8RBnlKUN5WC53WYIc7+z8faJQQnE/yCOJihjQcs
+	 SoyrNePGPGNFe8tj0iAlwpDqVlRpijSUh0RRhNVA4IuCYKpEvTRkmq/BD37oH/shs+
+	 Pod+5y3suzhrA==
+Date: Fri, 18 Dec 2026 12:15:06 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Mateusz Guzik <mjguzik@gmail.com>, 
+	Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, oleg@redhat.com
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+Message-ID: <20261218-zunahm-golfclub-plauschen-a44f939a5e30@brauner>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+ <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,55 +64,13 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
 
-tools/testing/selftests/net/nat6to4.sh does not clean up the
-created namespace on exit. This was verified by executing:
+> This series has two parts. The first part removes tasklist_lock from
+> the wait path. The second part lets io_uring reap many children at a
+> time.
 
-ip netns list
-./nat6to4.sh
-ip netns list
-
-Fix this by enabling set -e and an EXIT trap right after creating
-the namespace, so the test's exit status is not overwritten.
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Stella Stamou <sstamou@redhat.com>
----
-v5: Remove unnecessary `|| exit 1` from `netns add`.
-v4: Add set -e and exit if netns add fails
-v3: Set the trap after "ip netns add" succeeds, so a failed
-namespace creation doesn't try to delete a namespace that was
-never created.
-v2: Clean up the network namespace inside an EXIT trap instead of
-directly after the main test body.
-
- tools/testing/selftests/net/nat6to4.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-index 0ee859b622a4..dd3849e550eb 100755
---- a/tools/testing/selftests/net/nat6to4.sh
-+++ b/tools/testing/selftests/net/nat6to4.sh
-@@ -1,9 +1,17 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
- 
-+set -e
-+
-+cleanup() {
-+   ip netns delete "${NS}"
-+}
-+
- NS="ns-peer-$(mktemp -u XXXXXX)"
- 
- ip netns add "${NS}"
-+trap cleanup EXIT
-+
- ip -netns "${NS}" link set lo up
- ip -netns "${NS}" route add default via 127.0.0.2 dev lo
- 
--- 
-2.56.1
-
+The whole prep-work around ptrace, exec, signal, exit, and pid should
+please go out separately. I'd take that for v7.6 only.
