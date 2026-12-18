@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602705;
-	b=AKhoS2Q/lIq+1PeSA8jclLsYx0hDt8kYEIsUAR4IGQ9CqDJ6hlJfAXy5yMZYHJN7LtdW
-	 9fLbzqu1TUz62UBjU6GFBuj9NFRuVDsRzKxY2xJ7QoD23ZRbUbbmlAZB2DIdPHBDwkIO2
-	 43kokHoh8hXwFF7oa2IOfcRn/RVwSmcTa9OEvxvM8dYxRgo8ShDEUDuL5uJFOTSD2yuCc
-	 VzipCvVfE0dF6jJlZ6mlzDoe4KHF5ycNgr/cCldeNxw6mgfRzI0cCmmS41NnDjvIqw0LJ
-	 RoaZ4uMbDabZwwmo1wpFvbzJH4qg5/OlStDkYQhiCUTsepJUI4bOqAkor5et3ocJfFg==
+	t=1797603052;
+	b=pco3xW3YE7Ua0xz44lZOlhmc7tTxFPt/Rg5lFzznAAu/pSZXZFT32b2Uu2DqbszNwN3h
+	 wAGVUZCx1MPi0pwC6p4vBtuU5noCWV8fABom2KjJtnEGPdt9iY4g75CtLjF57aKE9SWSJ
+	 IqTh5tglLECrfVHoMUM0OewssaVJgJmOrfw0JwayScqROiauxUcfiG//BscA7KKJdxSlw
+	 6KTID2YSBMJbmVoB/oe3KULtf3RZi/wcg0JFaAeHtZ8FE6Ddg/hkx7mSbYv1XPqk8c6LZ
+	 YY7eE50Tu2vODKNGkcQL2ng6bJ9WYmBjk5G9Kn/jIpYBZur7tAofHa8vnrD/M6OT9ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602705;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/Ad126rKwAQzyuJw+Y1lGwJkJySMSjBSvEEdFG1fU1Y=;
-	b=xhgp6AE2bzijBPiwlXThtMgwxisx0nP04MNdi3ttPLjwglPPDy+ukeDt8DiEtQvF0jlt
-	 mbfeM2eTXa3+qvdrFdVSYsj/Vs//9AQoylBrg4SDbqtcYP5yFlYwY5schaAGQWTO2+uI2
-	 sYo8WqSoEM2MlZcRxz+cARI6dBy9Ze49LkXizetpdeQs2EJqbRdNgnX+TCgDIp6OCeFN/
-	 Tko/+DNAttXF1+nSuQBHNz6MI+sXh7mPZUkFzxKMdjpVpCZeohVfyW4X2bDpvt9jIyqTN
-	 fijpL3TALzMsTrP0MHYSxtIoG0gOkwPLiKIl7VL3ll0OJ4tnGyRH/zLp47Q9jmJWMVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=mg77Ly2V2BXPOS04TohcmHS58QF7RN7OZYS7s5fEyrg=;
+	b=v4uLK7Sv9Od7MqTeTLFXw3WkEosEhgyRoqrnOHg7vdp0/QGc0RC2qynNdA9UVjtQpyni
+	 26ucHhBCcYRKninJUNII1V0bs9AI+dAuGViYy7O+YCt5xfjtqCl5+TpOEr/rPo9+xIyNh
+	 JP4TXViCxwvGKIcjGx9kMUH3ASL8wlOIjtgtDe7p6yUzxXsOYj6XjEQX6/g2tPMwGKdnO
+	 WWhd5VBqTxKjWkZrrGdUTc4xaAP4kf97hw+fb67CcROkzsMoriV3/QMoDa90m1Ep2K2k9
+	 mvTkGmrUdog8qskFjYzMVJ2JxN6/03ULfb6+8CqjlarV3q+Bjm/r6ZbexUPinXbChDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="tW/ZsLNK";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76A5F606A688;
-	Fri, 18 Dec 2026 14:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A5F606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yYbJeYxo;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F75606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 14:10:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F75606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tW/ZsLNK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 823A51476;
-	Fri, 18 Dec 2026 06:04:59 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4DF953F632;
-	Fri, 18 Dec 2026 06:04:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797602702; bh=FYUOtxE57CruB1KGuB2DAhVroXrf9dITqsk68B208IU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tW/ZsLNKX3M8s3IsaJcSEqqMTYwB09ps9HlRIUlqgj1g+fm9g8EUr6+mNFkICAnN4
-	 JRitC0nn2PlCbD9L3SGbQ+Oj4OiFL17T7otuFqOQAD1VZarELCXLAxqWy85+Edl/wx
-	 pXN3VyiOOaAbzmn5x5XfmBdWYzXF6qIf1+sGXMB0=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run
-Date: Fri, 18 Dec 2026 14:04:34 +0000
-Message-Id: <20261218140434.2101122-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yYbJeYxo
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a456f1491so5692835eec.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 06:10:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797603050; x=1798207850; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mg77Ly2V2BXPOS04TohcmHS58QF7RN7OZYS7s5fEyrg=;
+        b=yYbJeYxomh3j8OUVb8OL2G55ycWQZAuWaM2sNpLRsXSLVmlVdBoG+Yt1rL++gVDsm1
+         9DiLocAWvBU4wqk0dL81kvoonNp1rp/te6YE0fnKFXYHEX+XrE61UlZ/t/ODv9oQCPyJ
+         MabQGgHH11hYXNFz6oUBIL4zXMd7v0ufcMqb/H9tqo7LeIRoWU/rpqhPCfAeI7aZkYfy
+         pYOxJWmgw67yWRhWMf00MjHO1HRrnOsTgezMw11ZL8KnIea971nR6HssS/qaEdQhnEmY
+         Dx6Ky8Jj4SvBpnK9diD80yRF280s1zoGjTAKSWOgD5pdPyefIuzTQw4saCMNHJDgcG4X
+         tw7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797603050; x=1798207850;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mg77Ly2V2BXPOS04TohcmHS58QF7RN7OZYS7s5fEyrg=;
+        b=0vFw9MKLa3aH8OX1ONW+FIjDYffTLnd8UGtxchapoybb2aNSuDGWkc09AQat5i7Oke
+         uiZPiElNqS42NLgHcTHl/8+OkaWpiT1n/NSuP3KxrezzcONexQxYQ/BTw5sQKeQXxQQc
+         vuxUIAFQh6QVCOSXkzZDJB1WfT2uc235edrH8y7sZ137VKMfYzfNUPHweAo74gWNX7uP
+         shInyzpxlcpkRcRbqu1pYiDnNpQE/j5JexkZMHd7YapFAtM+to24x6U9UmxpaFAHaDvd
+         MBUXkzEjb4/E8M0N26Qqn82XwICMGDlqN/ZrZ1L8dbAP6JjYNpuN9Tm02JWtwNb8T9U0
+         SNbQ==
+X-Forwarded-Encrypted: i=1; AL+hErFw+fdxYa2TrBR05gkVq6KLOATwpEwpP0YOttufs/jCX4HcCqOqNFas+ZMSV+dUJ9HegNNJZLxqVzFwkd2ILv8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWZs67MefUJW56v/H82LWCDCQtK3kUkxUv315BgTLUztTBNK6c
+	BpPVDjYKYLDJld+cz4WF6M6xrif3DK9Df7r5vI3IIsl338o//DIfHzCRUKKY3aA9FVs=
+X-Gm-Gg: AZFdTZfrOs/GpLsmF4p+WS8TwOSkPRL7atRdwDio1Mu45gQS3Y8+t/iDJUxfo6vtaOQ
+	haN3shAUeSjUvzVY3eHJJ14KOxGdmcIe6ntjcOe5Q4aV/B+FCYwxKBOCn3st9IpzJvK3MoGmf39
+	2Zw26RRvBPYQ4hBaVJxrhIRJvXyKhcZr4ncOrzSgFo//NtCjQaeSt2ybPDS7PEECI3TDjX/Kyox
+	fhNGybsVYhRKW4Yi67NQeKiy9ya1e2mOge+aFEJOPTzh5nhns1Ms/MdDjQHWpj+Ut7q9BXKArSn
+	TfzI5UeYL2fKqddgcrBxRLMHjlgdn+NqCVEcap0Yx/uJrC4ncF3RspYYK4eBZQNQ65Qb4sapKlI
+	gcwpMk+lipjWdmMm0Mpbf1UEcwlCs7V3/n59F2ofMqjBdoLiX7BVXn/522MAqAvl8QG4WEPp48y
+	F7lMTg4ydRIHSW+Y4xhgAxqzTJnxvAn3WbDObc3T5hHwRVKaKowW0WSj6TmaILpR/sAoqu/uRos
+	26O7vB6w5srZXmTVZV0EraE9qq9eaSCpcyWabvRpmB/guttnXl0HsESeckBMQYevII62lhknmeq
+	1MXsxu/u/3WVsata6cFHgkr0TavukS47Rk96mA1H6NPoXYL0cPNouIJe5RCk7/5qpS0v5Ef/uTE
+	tEJRwUoSwYSE4hBlhteSKYxt4oVWUKYki4BM8+u6WDbjZCBvEaR2kx3xbNWAZr8shogGSJA==
+X-Received: by 2002:a05:7301:9f0a:b0:38a:59bd:592d with SMTP id 5a478bee46e88-38a71e52a83mr7751936eec.0.1797603050235;
+        Fri, 18 Dec 2026 06:10:50 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm28622625eec.15.2026.12.18.06.10.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:10:49 -0800 (PST)
+Message-ID: <ab266018-f1ff-4a13-8dda-b52a214f2526@kernel.dk>
+Date: Fri, 18 Dec 2026 07:10:49 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,268 +91,82 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
+ Nested Activity
+To: Mateusz Guzik <mjguzik@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+ Bradley Morgan <bradley.morgan@linux.dev>, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+ <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
+ <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
+ <20261215-eiern-banken-stark-433308821f35@brauner>
+ <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+ <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk>
+ <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
+ <CAGudoHFf5ed7R=t7XR1-BLB0DUYkv5d4_Hj=DFRxTWz7S9nj7A@mail.gmail.com>
+From: Jens Axboe <axboe@kernel.dk>
+Content-Language: en-US
+In-Reply-To: <CAGudoHFf5ed7R=t7XR1-BLB0DUYkv5d4_Hj=DFRxTWz7S9nj7A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Extend nv_pre_fault_memory_test with two cases before the first KVM_RUN:
+On 12/18/26 6:59 AM, Mateusz Guzik wrote:
+>>> Promising idea imho, I'll take a look at that.
+>>
+>> OK, so I did that, and ran some testing too. One interesting fallout is
+>> that the mutex of the percpu allocator in mm_init() is the limiting
+>> factor for a plain fork(). That's kind of sad, honestly. Taking a look
+>> at that separately, not included in the below, just worked around it
+>> with vfork()/exec
+>>
+> 
+> That's a known problem I ranted about at length. It has some
+> experimental solutions, but the work has stalled.
+> 
+> See https://lore.kernel.org/all/CAGudoHHeqvtK83ub1FPuc4JYk4XMxPM+Es=Pp3V0Zq-EKGBs5A@mail.gmail.com/
+> 
+> You can probably add this to get rid of the bottleneck for the
+> benchmark purposes.
 
-- KVM_PRE_FAULT_MEMORY with a pending SIGALRM (including before SVE
-  finalisation), checking that -EINTR leaves range.gpa and range.size
-  unchanged and the vCPU usable afterwards.
-- KVM_SET_VCPU_EVENTS injecting an SEA on a 32-bit EL1 vCPU, checking
-  that the AArch32 data abort is committed instead of dropped under VHE
-  or nVHE, and that all-zero events remain a no-op on a separate vCPU.
+Didn't care too much about it, just worked around it with vfork()
+instead. Separate topic, and didn't want to nerd snipe myself on that
+front.
 
-Suggested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Jia He <justin.he@arm.com>
----
-Tested on:
-- Neoverse-N2 (VHE, SVE): EL1 -EINTR hit; pre-finalisation SVE -EINTR
-  window missed (skipped).
-- QEMU TCG (VHE and nVHE, AArch32 EL1, SVE): EL1 -EINTR, pre-finalisation
-  SVE -EINTR, and 32-bit SEA all hit and pass.
-Based on kvmarm-fixes-7.4-4.
+>> Find the mix of patches here:
+>>
+>> https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=io_uring-waitid-ms
+>>
+>> A wait takes tasklist_lock for reading to look at its children. Each
+>> fork, exit and reap takes it for writing. With many CPUs, a workload
+>> that makes and reaps tasks spends most of its time on that one lock.
+>>
+>> This series has two parts. The first part removes tasklist_lock from
+>> the wait path. The second part lets io_uring reap many children at a
+>> time.
+>>
+> 
+> The seqcount idea did not work out?
 
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 198 +++++++++++++++++-
- 1 file changed, 197 insertions(+), 1 deletion(-)
+It did, but it only helps to answer the "is there anything to report"
+side of it, reaping still needs the lock. Did try it and tested it,
+didn't gain anything on top for my testing. Hence I didn't include it in
+the series.
 
-diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-index 00a669897df7..b8aa625dab8e 100644
---- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-@@ -6,6 +6,8 @@
-  */
- #include <pthread.h>
- #include <sched.h>
-+#include <signal.h>
-+#include <sys/time.h>
- 
- #include "kvm_syscalls.h"
- #include "kvm_util.h"
-@@ -20,6 +22,14 @@
- #define TEST_MEM_SIZE		SZ_2M
- #define TEST_MEM_GPA		SZ_1G
- 
-+#define PSR_AA32_MODE_MASK	0x0000001f
-+#define PSR_AA32_MODE_SVC	0x00000013
-+#define PSR_AA32_MODE_ABT	0x00000017
-+#define COMPAT_LR_ABT		20
-+#define AA32_DABT_VECT_OFFSET	0x10
-+#define AA32_DABT_RET_OFFSET	8
-+#define DFSR_FSC_EXTABT_NLPAE	0x08
-+
- static void guest_el1_touch_and_done(void)
- {
- 	u64 offset;
-@@ -464,20 +474,206 @@ static void test_pre_first_run_set_events(void)
- 	kvm_vm_free(vm);
- }
- 
-+static void sigalrm_handler(int sig)
-+{
-+}
-+
-+static int pre_fault_with_sigalrm(struct kvm_vcpu *vcpu,
-+				  struct kvm_pre_fault_memory *range,
-+				  unsigned long delay_us, int *err_out)
-+{
-+	struct itimerval it = { .it_value = { .tv_usec = delay_us } };
-+	struct itimerval zero = { };
-+	int ret;
-+
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &it, NULL), "setitimer failed");
-+	ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, range);
-+	*err_out = errno;
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &zero, NULL), "setitimer failed");
-+	return ret;
-+}
-+
-+static void test_pre_first_run_prefault_eintr(void)
-+{
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
-+	struct sigaction old_sa;
-+	size_t page_size = getpagesize();
-+	sigset_t sigset, old_mask;
-+	bool got_eintr = false;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int i, ret, err;
-+
-+	pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY with pending signal\n");
-+	sigemptyset(&sa.sa_mask);
-+	TEST_ASSERT(!sigaction(SIGALRM, &sa, &old_sa), "sigaction failed");
-+
-+	sigemptyset(&sigset);
-+	sigaddset(&sigset, SIGALRM);
-+	TEST_ASSERT(!pthread_sigmask(SIG_UNBLOCK, &sigset, &old_mask),
-+		    "pthread_sigmask failed");
-+
-+	for (i = 0; i < 64; i++) {
-+		struct kvm_pre_fault_memory range = {
-+			.gpa = TEST_MEM_GPA,
-+			.size = TEST_MEM_SIZE,
-+		};
-+
-+		vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
-+		ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+
-+		if (ret == -1) {
-+			if (err == EAGAIN) {
-+				kvm_vm_free(vm);
-+				continue;
-+			}
-+
-+			TEST_ASSERT(err == EINTR,
-+				    "Expected -EINTR, got ret=%d errno=%d", ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, TEST_MEM_SIZE);
-+			got_eintr = true;
-+
-+			pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+			vcpu_run(vcpu);
-+			expect_ucall_done(vcpu);
-+			kvm_vm_free(vm);
-+			break;
-+		}
-+
-+		TEST_ASSERT(!ret, "Expected 0 from KVM_PRE_FAULT_MEMORY, got ret=%d", ret);
-+		TEST_ASSERT(range.size < TEST_MEM_SIZE, "Expected pre-fault progress");
-+		kvm_vm_free(vm);
-+	}
-+
-+	if (!got_eintr)
-+		pr_info("Did not hit EL1 -EINTR window, skipping check\n");
-+
-+	if (kvm_check_cap(KVM_CAP_ARM_SVE)) {
-+		int feature = KVM_ARM_VCPU_SVE;
-+		bool got_sve_eintr = false;
-+
-+		pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY -EINTR before SVE finalisation\n");
-+		vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
-+
-+		/* Unfinalised SVE returns -EPERM, so -EINTR proves early signal check. */
-+		for (i = 0; i < 512; i++) {
-+			struct kvm_pre_fault_memory range = {
-+				.gpa = TEST_MEM_GPA,
-+				.size = page_size,
-+			};
-+
-+			ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+			TEST_ASSERT(ret == -1 && (err == EINTR || err == EPERM),
-+				    "Expected -EINTR or -EPERM, got ret=%d errno=%d",
-+				    ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, page_size);
-+			if (err == EINTR) {
-+				got_sve_eintr = true;
-+				break;
-+			}
-+		}
-+
-+		if (!got_sve_eintr)
-+			pr_info("Did not hit SVE -EINTR window, skipping check\n");
-+
-+		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+		pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+		vcpu_run(vcpu);
-+		expect_ucall_done(vcpu);
-+		kvm_vm_free(vm);
-+	}
-+
-+	TEST_ASSERT(!pthread_sigmask(SIG_SETMASK, &old_mask, NULL), "pthread_sigmask failed");
-+	TEST_ASSERT(!sigaction(SIGALRM, &old_sa, NULL), "sigaction failed");
-+}
-+
-+static struct kvm_vm *setup_32bit_vcpu(struct kvm_vcpu **vcpu_out)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create_barebones();
-+	vm_ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_EL1_32BIT);
-+
-+	vcpu = __vm_vcpu_add(vm, 0);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+
-+	*vcpu_out = vcpu;
-+	return vm;
-+}
-+
-+static void test_pre_first_run_set_events_32bit(void)
-+{
-+	const u64 orig_pc = 0x1000;
-+	const u64 vbar = 0x2000;
-+	struct kvm_vcpu_events events = { };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on 32-bit EL1 vCPU\n");
-+
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1), vbar);
-+
-+	events.exception.ext_dabt_pending = 1;
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_ABT);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)),
-+		       vbar + AA32_DABT_VECT_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[COMPAT_LR_ABT])),
-+		       orig_pc + AA32_DABT_RET_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_ABT])) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1)),
-+		       DFSR_FSC_EXTABT_NLPAE);
-+
-+	kvm_vm_free(vm);
-+
-+	/* Separate vCPU: all-zero events leave state intact and STD_BMAP writable. */
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+
-+	memset(&events, 0, sizeof(events));
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), orig_pc);
-+	TEST_ASSERT(vcpu_get_reg(vcpu, KVM_REG_ARM_STD_BMAP) != 0,
-+		    "Expected non-zero KVM_REG_ARM_STD_BMAP");
-+	vcpu_set_reg(vcpu, KVM_REG_ARM_STD_BMAP, 0);
-+
-+	kvm_vm_free(vm);
-+}
-+
- int main(void)
- {
- 	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
-+	bool has_el1_32bit = kvm_check_cap(KVM_CAP_ARM_EL1_32BIT);
- 	bool has_el2 = test_supports_el2();
- 
--	TEST_REQUIRE(has_prefault || has_el2);
-+	TEST_REQUIRE(has_prefault || has_el1_32bit || has_el2);
- 
- 	if (has_prefault) {
- 		test_pre_first_run_el1();
-+		test_pre_first_run_prefault_eintr();
- 		test_thread_handoff(false);
- 	} else {
- 		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
- 	}
- 
-+	if (has_el1_32bit)
-+		test_pre_first_run_set_events_32bit();
-+	else
-+		pr_info("AArch32 EL1 not supported, skipping 32-bit SEA test\n");
-+
- 	if (!has_el2) {
- 		pr_info("EL2 not supported, skipping nested tests\n");
- 		return 0;
+If we want to reap without the tasklist_lock we'd need to exclude the
+write sections that do a basic EXIT_ZOMBIE check followed by an
+EXIT_DEAD store (eg reparent_leader(), __ptrace_detach(), the leader zap
+in release_task(), de_thread()) to avoid a  double release_task().
+That'd either be a cmpxcgh swap of all of those, or a lock. And the per
+process lock was a much smaller change.
 
-base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
+With that lock in place, the seqcount look on top of it benchmarkred the
+same here. In a 128 cpu vm, vfork+waitpid at 128 procs runs at 289k/sec
+on master, 379k with the series referenced above, and 378k with the
+seqcount added. With the per-process lock, it's entirely uncontended and
+hence there's nothing that the lockless path saves on top of that.
+
 -- 
-2.34.1
-
+Jens Axboe
