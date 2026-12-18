@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561500;
-	b=CAvpLAFL10vymR8REQvM9cCqoH3rxVUB+ERBJov3nty0gvKfqUv/jP3nl0PLD2OWa7su
-	 +YRam4AmpFpiMKBYxF/7Mfifqwo83IHuxrjg6Pp/XqRm02HgshL4mq16ykXGMifIveBNh
-	 uhX0MQRnHBaaZIjSHoBkgILLYAwilBoVGQ13kFDnHafHjNeB+3v4t0AaegxPKTuees0oz
-	 gvlx5SkQHwXf67tAo1bT4q/cub89N0BnnYJCLs8spXCT2733R6fitp/5Xhny64kIo/K6D
-	 X9Alh6VvlP2PgRhSmGLnvY0joiVTUQ7W5D1J/RU/ZXlfIEzbEKSrTJRcMcfknaHoDZQ==
+	t=1797561503;
+	b=DSS4g5fekTpSGz0w8HFsDgNmPvIPS9ycPu4Hla/UVEdZs/g2SGSSDYCINHVo5syQw3Nx
+	 mpdM/s/hDokaNLqS5oGx8BbHrxGe50iwDPyEcbCrxkOIi6I7RAeprP8OnSk5hb7IYMtjf
+	 Dl4LTGt2/t5hoW5d02IDshc9FXSYiKE5TKgAlFuuslETwmpZXxLM067xOKAr3LUoUk1vX
+	 +45+5jKdzw8bJIkLvTThn/DT58BR+/lEcZ2ZVZvJC1XEKOuyI6CPUSBoobFmXrGzdZmQ6
+	 fuEhi+fam/5HbsqJGn/iRwS7geONq/o/4XsmDhb76zUObGuO1MGv00TOjzKlY94jzKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561503;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HHq3ZxG7dTBn2AAn73WuWUjTgM2yr4pTDdLEC72P20Y=;
-	b=hHlJubC2zqX7PaeFqSpugWYgnd//F9mntnXsCiBgxIteQlsntX9ICS0Mo5do6Q2j3b8W
-	 00OTRNy0m3paEvIXsTpwUH/SahaRRllYytQHMP7pwbLmBjwDhHoZu/iFqb6JqmvWbdY5D
-	 2p5KNvrzZR7QtVlryLeP5uqVg+PKC5w83kFA31lT2YFDpX3HC9oHnPiCjI5ZF7H2gacLO
-	 wBe5iI5aHwGpMeNNVclKX9Q9+qO0SoOLEf4m74TDBsjVRVZFR1BnAKgFQO7jkqq5w538d
-	 w1QG7HEtMSuOsV6cPQmE5Ge2pnkbF5bZ0cBf+v0FMwbc88A3TUDdyVTDdAElVFASB1w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
+	b=e/IgjlK+xUd5A3rV2S/cGmFxnyZVLtipM1QhOQPmB1ZWOnYx8phULXz2SzQXpXya6sUn
+	 U/V3mxcBPdy5Dvw0/heMqOY8zfdV8mExc/tW7fTVJdZ9rIVs71RIIenIysKYBefNyJa3Y
+	 2pgu49yvho8DefeX2B/O4vpA3fB5F0fo1pB5kAAj2gQSu2x3OYox7EsAfY0ueq4De7G1G
+	 wVKwQNe/iDwJ+Rt8WCx62EkqZfnHw4M0YIlRd20sj5earTTZhcVwur+jbgWzs/92qZ+vu
+	 w3F7KczDpKzfwNF4KHXjYYbLvzWRtxkSZIO16VVnYRVZB9Wj9A7on7rrZAoYyEoL+eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOLciTr4;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nreNDdDg;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793DB606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793DB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA017606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:38:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA017606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOLciTr4
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3869f03af6aso240704eec.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:38:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nreNDdDg
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso2013291eec.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 17 Dec 2026 18:38:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797561499; x=1798166299; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HHq3ZxG7dTBn2AAn73WuWUjTgM2yr4pTDdLEC72P20Y=;
-        b=uOLciTr432tMQWdao3shIQuclY1f2cFykyvKUfsG4uJ4rov6C+qxw46UwakYoAXFiv
-         usv/2vD+7mBJmha2j+q2EsKGlj0zJDKjMlI5X7He94avdKboNUbrrksQNil3F4Mn3xR/
-         w5R2iSwgQsAVLwebwLominusDzyZi5ITt2PBu32M2b+CJXvRWVsYs4zxK8BbeDiozTXv
-         UqETsklU8VGbjbyzupLRSvfBfHN4ePc1QN1W8wTAF9Z5Oj01tTvhMRk/Ww9yXIwCooI3
-         bXGUM2KC2mbbeKFKT7KbhnM3zjtG/3vP9bhNMccE55nNM+BYkIgwyaMnmGgRp0F3zOx9
-         FpbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561499; x=1798166299;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797561502; x=1798166302; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HHq3ZxG7dTBn2AAn73WuWUjTgM2yr4pTDdLEC72P20Y=;
-        b=HUz7ouAhn2FlYo2MrT8WvwPmF3HWaSIjINcyMctaRFu1V/M6oSZll+yph8y49T5lc3
-         Zn8BG498CXZyzCyeLmMM+e49kdI7TjThYHBd0MYYv0yuiT4zxtya3gZBa5hNU9wqRFtD
-         YEokl6dha5VJ8etr72WLSOSsaR15QQ/tbcL8kEAzxwbFKHEdsOh39Kh7loxSbyBaE0V1
-         XwN7op/cwVBJjiyszOz85yLF+vQfz43ZSBQe0Q8MPCzRQqNynGrqbSWGw1crZKZprX4r
-         7fFb5GXhwohZoZ6ri/o3p6jmmf1HGTJSCr3BngdU0X2EgVJvcUFCE6LbDuo/mWTG+2q2
-         deSA==
-X-Forwarded-Encrypted: i=1; AL+hErGVceWtkSx3tdGQPCxs+tO+IoMgYLZgChCNWqLZzc8FzTcIpSh4dXPnjKpzNlcz8n7Dte5wJMpDbKKQ6VHr/wg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrxFWZRmYNqwdRBtJwwiKQ6zfI1YIGhR79VpFM/mLFr/hJewSH
-	a6YjPuZKboV6lYF7A8NlC5EPzW4uC3ZOr4tJHcI+Vcw+Y9Z6OBFGQirYsR3SclBZK5kbRg==
-X-Gm-Gg: AZFdTZdvmGLcpmXi4KQtMCn9koRxFkxyY4y9eQFnKNYbVOaHY0PY1KMCQ7xfXX864uj
-	MCRS9woKDpC8sWT1K/9jC2PzAPH7bcSi/ryMdmQRtl59NI6VlPpSyvsBEtpyT/myEBfbe0WWynq
-	1CLKp+qcwKVLM1ZTVFgkxAG1b0TVf5nUcwZPdVw8rFUj01xnvKCOu2QRN7MST8q5hJeuHADlot8
-	5XiI5thQwPUu6H2xSV9pKajwBmQ/e8N7O8nIjqVsgVTvy/UqSa9s9GKjisncV1dLGWEew/Dpb5Z
-	uk5IjIWUNwnqlP/90man5j3y8Acfop6p4ffciLqwLppyoUhsIPaUBo1/ypmt0/eoITa2RH85TGp
-	fDi/K0QvYSDSNMZcIqRatcQWTUH2weex1U6QZAVk+oE6ixetdkEDGg5hWjyTUzKJSnKoq8ObX+p
-	psL9fRr2E4aOZW8muwKJtVRnXfi6VxEYuAmpmQcsLMDuoYabJJTo5ZRufcIlt5yUmVvgCNKqw/d
-	t8leXCBKr9QvHfehxtdxe7fgunAIU827aW/dbT7Z52Ea/Y/BrhPyGRNgpkZk1Vv0/H5SKNOsI0o
-	8SShuqGsLVsflBSWCWrHUCZAKm1IrO+prEGJ/jypNRLLIX/VLZe4Cw1XNhklj6aoWuTULyJqRrl
-	EbbZ4rrO3MgL1YuerVZY7O6KbutOgprxvrlaNDoyAwVnTZ6L7
-X-Received: by 2002:a05:7300:430c:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38a72629b99mr5647052eec.11.1797561498448;
-        Thu, 17 Dec 2026 18:38:18 -0800 (PST)
+        bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
+        b=nreNDdDghI/D2kCuVx7zLquRH8RLiYJfa4Yqi4La7LeWIxrFF1b4shujH3V2fxSCTG
+         cvMCvbosPZ5W1SaspH8k+oTHQbO6aYbQysrByvliALI6mViZGUZzOvNSFVfW5UbMBxVI
+         R00HNqywvjDwYKlQzqSOjnNThLOscuGjPxJipC2QqXMnqxrzuJ7gCULIAM+MAvgTmGbg
+         te168cpY9dfmA4MM02zNpi+w7b1d5VDcshY5Vz8WVocBiz5ZfitEtdaXGdFvCvgw4L/x
+         P7AOht9dY0JLg1oBytDUB74tJsUvLh16ON82uvwzAQLfdsvVABCNaZijFnZzjt2vu7vG
+         VHwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797561502; x=1798166302;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZEyPn8v4Zu89iJeE74USKJsZLJFIWd4ezLoZW0dMqpM=;
+        b=vHMMl9/kGgKcpjwdROf0OoFWtURNzTOTW3RC1NA2CGj+5whhiqBaZYUsSG88ZpIpRk
+         56ZWkW3vtVWGVsPidouxi4jwr+e3KIZeDOpFR6IT00HXiKtfFG79yq/Eg7IrQS4weYhr
+         Eqt7m02II+hxvIOjITQLx4zCFfLnqW10hgdb1jiVgGtjAmJngKmrX/OU1TyJjHUdV85g
+         ErhxKno/erwvkPy3KCX16Lie0brTcLixeGggsk2idVN2uK7swjiCIH1YlD2eXfmfvA++
+         KDSAItEb5dDfppRyp8plDSMiymrJjvRTYZFbNeP+9cmPaAhon6CC4ZD1T+66C+CM8iSv
+         n2Lg==
+X-Forwarded-Encrypted: i=1; AL+hErHsAy2+QQKUi15BfRt8aoJp+mvNlOY4pt4MONQZprvJY/ajpSrZjRkz/gGLpKq2WRbmfmMgvSldAz/9gHP8W3Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSvcsWXe7JcbZ/LEhdAqua4Fivrt49kQNl03hD+yB0CyAJZwda
+	i7CgyvoFOzExq+BBzWV0S911rZDDiiC4z0N7N6itZPIi7T1VCcKcLMwj
+X-Gm-Gg: AZFdTZcDZAicFsat1VTApBZCYWP1MtX3WQGMP0Sn3NCb+npi2IhiF8+QjmL+x/beePN
+	Fug3jDpjWMqscH5bLgUHe89bu4cIeoyHy0hbDcHmeXz0XeI5TDZbzPSNxdM5Icx/BvAj0iwV0+r
+	cfqHy8I1h6rD4IDKNN3V71RfoYR0hXNe7lIr27Rqn9hiOmN934EtnjtpQ2ITWNxCbDWfknif5O9
+	GJKho2p4VJGvxE/nztba+zqjEGQZpNiRBjzQEIIt0eT+NO/OzqpMTqDq1y4wLOjHabR6yAxomXQ
+	kOg2q8D8E7ketgRlJtlnlxmghLQLaD6m74o63S34tEB9rGAuYPU4+k7EYOn9vlfamHvCu8KIer9
+	odi0Yhq8leHzXdgOKgGMpk0FrXTRxzlodyndrUqGVm87bgL8RRY/NoQdiFln1fcNYK57hldtV7z
+	YoR6tnl1c9jSWeyU9TLjRAKUY3dPz7Qpbi2T5knWiVigqwRos91cZLKezCgf/QOZFCtD2EIYQ/b
+	tk4Nvx0ivHYYBfl4Ikni8SO9RDcrYMfBofGlA4mJfH/RKZ5/92vdaN9z/II3l4dw/zQY1y53v6q
+	tgnFBc6KryACf1CrgDpOeDVrPKRgNn1TJPfZtKM0jTMrnu56gKt0FiAwLQt+DNEwpNh4V4Qb9vN
+	8FM8sUJXMQanS+gNzI1AtMTGzBJ0=
+X-Received: by 2002:a05:693c:2d94:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38a725857d9mr4161457eec.7.1797561501897;
+        Thu, 17 Dec 2026 18:38:21 -0800 (PST)
 Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm26085568eec.1.2026.12.17.18.38.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm26085568eec.1.2026.12.17.18.38.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:38:17 -0800 (PST)
+        Thu, 17 Dec 2026 18:38:21 -0800 (PST)
 From: Jingbo Fan <fanjingbo1@gmail.com>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>
@@ -89,10 +90,12 @@ Cc: Jan Kara <jack@suse.cz>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] fs/namespace: fix statmount() STATMOUNT_PROPAGATE_FROM root handling
-Date: Fri, 18 Dec 2026 10:38:05 +0800
-Message-Id: <20261218023807.81673-1-fanjingbo1@gmail.com>
+Subject: [PATCH 1/2] fs/namespace: use the requested root for statmount() propagation
+Date: Fri, 18 Dec 2026 10:38:06 +0800
+Message-Id: <20261218023807.81673-2-fanjingbo1@gmail.com>
 X-Mailer: git-send-email 2.40.0
+In-Reply-To: <20261218023807.81673-1-fanjingbo1@gmail.com>
+References: <20261218023807.81673-1-fanjingbo1@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,39 +107,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-statmount_propagate_from() currently passes &current->fs->root directly
-to get_dominating_id() instead of &s->root. This causes two problems:
+get_dominating_id() looks for a representative of a dominating peer
+group in the queried mount's namespace. Checking its reachability
+against current->fs->root can incorrectly return zero when querying a
+mount in a different namespace, even when a dominating peer is reachable
+in the target namespace.
 
-1. Querying a slave mount in a foreign mount namespace via mnt_ns_id,
-   mnt_ns_fd, or STATMOUNT_BY_FD checks peer reachability against the
-   caller's own root rather than the target namespace root, so
-   propagate_from can incorrectly return 0 even when a dominating peer
-   is reachable in the target namespace.
-2. Accessing current->fs->root directly without current->fs->seq
-   synchronization was reported by KCSAN as a data race against
-   concurrent set_fs_root() (e.g. chroot() in a thread sharing
-   fs_struct).
+The direct access to current->fs->root also races with set_fs_root()
+when another task sharing the fs_struct changes its root (e.g. via
+chroot()), without current->fs->seq synchronization. KCSAN reported
+concurrent accesses in is_path_reachable() and set_fs_root():
 
-Patch 1 switches statmount_propagate_from() to pass &s->root, matching
-statmount_mnt_point(). Patch 2 adds a regression test in
-statmount_test_ns.c covering all three foreign-namespace selectors as
-well as own-namespace and chrooted own-namespace controls.
+  BUG: KCSAN: data-race in is_path_reachable / set_fs_root
+  write to 0xffff888005566c20 of 16 bytes by task 54 on cpu 1:
+   set_fs_root+0xb3/0x120
+   __x64_sys_chroot+0x187/0x270
+  read to 0xffff888005566c20 of 8 bytes by task 1 on cpu 0:
+   is_path_reachable+0x25/0xa0
+   get_dominating_id+0x8d/0x130
+   __x64_sys_statmount+0xe02/0x1b70
 
-Tested on db76e4b3b62c in QEMU: before patch 1, all three foreign
-selectors returned propagate_from == 0 and KCSAN reported the
-is_path_reachable / set_fs_root race; with patch 1, the full statmount
-and listmount selftests pass as root (and the new test passes alone as
-uid 65534 with both TMPDIR=/tmp and relative TMPDIR=.), and 3/3 KCSAN
-stress runs reported 0 races.
+Use the referenced root already selected by grab_requested_root() for
+this statmount() request, matching statmount_mnt_point().
 
-Jingbo Fan (2):
-  fs/namespace: use the requested root for statmount() propagation
-  selftests/filesystems/statmount: test propagation in a foreign mount
-    namespace
+Fixes: 46eae99ef733 ("add statmount(2) syscall")
+Fixes: 71aacb4c8c3d ("fs: Allow statmount() in foreign mount namespace")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+ fs/namespace.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- fs/namespace.c                                |   2 +-
- .../filesystems/statmount/statmount_test_ns.c | 331 +++++++++++++++++-
- 2 files changed, 331 insertions(+), 2 deletions(-)
-
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 229b9be6d..9af816c67 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5568,7 +5568,7 @@ static void statmount_propagate_from(struct kstatmount *s)
+ 
+ 	s->sm.mask |= STATMOUNT_PROPAGATE_FROM;
+ 	if (IS_MNT_SLAVE(m))
+-		s->sm.propagate_from = get_dominating_id(m, &current->fs->root);
++		s->sm.propagate_from = get_dominating_id(m, &s->root);
+ }
+ 
+ static int statmount_mnt_root(struct kstatmount *s, struct seq_file *seq)
 -- 
 2.53.0
+
