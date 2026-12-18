@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605241;
-	b=yGzIX/L01MTSM0zWrLh2m3hQPufC2r/7D7gZX3ncsF8IJCQs33XA0Wpi9QKxoDpD7uMd
-	 gDtYXaEgRqzfV6vuNDX7uppntCUDROjA8q6dJ0ibSKtMIIG7UdSCyob/gTL/fyTh/bQqh
-	 Ys/W3adlYEqzkI+cgJyh2lqxNShN/rTsRoPFDSv4ZUJ8ksdkGRcZUCFUucq32iSOafXPL
-	 DK5DxGsSTHqns7Yy+uOn90HPwRNKvQ64+5FRKaVXWfE2teq3DvRxTH1DI3EkpYlkdi1WL
-	 GaOFUiNyGuJZ0SDsdnMukE6O+6eaMAGVHdyvUjGX5TC/hU9ShEdZOzaWPicuPB+IpSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605241;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Qi6sWrsPAKA8e658VPxcjiVZoVfN7HPyxq00NLBM6jU=;
-	b=hzlHQ9J34ye6oI2n1gOuWPo46D1cYB789xhEVxv/CZM4C1wgwXJzogaV8D4Fu4RbUgWs
-	 rrnrQRiva5Q6uxW7C3yfy8l72JNZZKwQVS9pHWB+bzz3X6XuARcK28R6wKWp+VVUMu5/u
-	 gQpJgaF/xIouLobWXgluayImxWak+PlOD9QwA3YewiQe4UdRanjVRdpFLUf0+mBQmofeO
-	 kBAuKedGvxpRO8zRrB+RX2QG5xerLp/TUlwYCLmyPKdOFZd/4i49ziFUvhe0uyJD4rmsX
-	 pyifxhCCiGYRvCuA1Zo7FxHybitK1AMCHCqH1D9rNa/jQLj/mxnyR/uDq8esOXqYBkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1uYDmmYR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Zp26X+wo;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797605524;
+	b=LL8nQDnXYWmNKj3BhokTf2qIzkqpazT7KI0xQzfKpBW5mZK/OQtfXJQ2Xobt1NtwDV12
+	 qsJ5ykxU2MD0gLZNoXBhLTNHVCDaaViJoPLciyI90yoCuRPepKP1hw0zh6vL/Xsu7f35/
+	 xmv6RpCXyZIlCYZv+e4qCXV4KUcNsAAm7zFakCeK/vX+/8EzhGjOLe2+UOayL50tiAb3V
+	 1Q4ThPgBHkF2k6NtRzlOfHSepIFqS/mZ580Oghc3dHcaenhpPojNGKyHl9y1WHOQ/btIu
+	 fVBiz0eTFbJbFDDeZtZwjVCJbvguGzQUcf7h+bOD9O17ZOPEy/8bWMfmWOOuqoO6Rpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
+	b=ScCU8ZlVkmySQuv4N52SXE1Nn0yCyOwxERAMdY/4b9u0tSUUhPvGsfMRd++W+hLj0GcF
+	 4/bnE+Vv6dkNtql1Efg0E6daMaY47MK+eXJk1RZ75oGh05JzzwTQDNZc4126oIqZBkHYX
+	 N26sxuQY/xxw4/hFxZvzKOIbQSk/ANIvIQUHIBkhFiBjHFCXHS165Pp6sOxSF4tJGs0E3
+	 n3fHcFQy6qaf1Flo6jDCc48hClCSF/ciZxIUbcTyilZFX44EiBf2QuVgKgyxqpNDE21ai
+	 Dvt3SymInkJG4+nIjCtgXngz+JkEOTZN8dH64QrrVyo0XviOR0z7FrJ8bguVWVxEutA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=F9R8996y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEC3606A32E;
-	Fri, 18 Dec 2026 14:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEC3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD87D606A32F
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 14:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD87D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1uYDmmYR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Zp26X+wo
-Date: Fri, 18 Dec 2026 15:47:17 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797605239;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Qi6sWrsPAKA8e658VPxcjiVZoVfN7HPyxq00NLBM6jU=;
-	b=1uYDmmYR0/cS6IYnSgrjN3HKNRA7NCoh90lIqXuEqewZ1hSqZAPWuH+gS5sMPrb3gvmvAe
-	89BTihaYsUhuswYEEhjMzz0Ec5fAgmcyeotQsXm8qtR+V1/KtfGJGbB0O77IWrxSGk+Upj
-	mXis79IW1PWe+HWrC4Lrl4N8XfvbG/OXPJ9RWpqeETsyTEH9K0746kWb0Im9hyOGESRZxF
-	yoOlPuaUUR2t75kvhoSehtFpBtXyAlCXipe1Z5qw+rtbsRroKpIrQ+8aSohhcQWYjI+4WA
-	opegy253IUBU3PPa3AaUqUUbFRn1o3iHkMNjZSYMjmv5bg68kAsAEO6Cu3JAsw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797605239;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Qi6sWrsPAKA8e658VPxcjiVZoVfN7HPyxq00NLBM6jU=;
-	b=Zp26X+woxPo0PwM4WoIWSrl1Mi68gHUl8YUEil1WBejJIlFJsFh1aKMd6pLMItBLvILOn1
-	L+SbRoxPepK55VBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-Message-ID: <20261218144717.oMZWFkew@linutronix.de>
-References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
- <20261217184253.949709-5-mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=F9R8996y
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55f5dd35dd8so20991211cf.2
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 06:52:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797605523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FH4rXMbI+dS8jrIWfdvVB5nXYi5CTMJCXcOEm9M8Rjm42UrW3jqZelVBYQwFbHbVZG
+         D3rw41kVmVDArkPeZZaOOZQzsRAoE2pXowk9DdqrbwEcZeDtcAjZj01yPmdMlO09JQU/
+         TvOO1n/FAxFXO9ZctCB7GFZKDmBPjVja4ECZXmzAklY+pSQg7MmUGHLPd/NUJ0/RqN2b
+         sRlrmzME1Odltu9TOD3N23VShUsGw1qonvGYJ5azzQWX9Jh/jIENZLWkAikDEgtJ8gad
+         cIq1JY1nYbguj/h7F9203LxQSJO5eBhhnYYXr4hGbUD1ZpYaA1jxQeKz0Bv/XgMxyh0n
+         +GbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
+        fh=FVeNWHPts5D4r6j0aTvXDb81fr1NhQF+W64fMuM3Pcg=;
+        b=DwZB/RFa79LbO2j/ZwI7dkBKVbRTDN+bYeRtd5GGPmpgfgj4xnlDq6R9L4kLR8XNiD
+         XtnvigY3CEk2x4ch8j0L0iHmOjwu9mNbGNYGCGCPrwkAGoN4aIyYRRXd8B6Mbcwvr68x
+         03EK4nIj69WaohDjFRF2jrNSEykLxfNNeNYj+18ORPT4hK/k/JVvOtQhZZ49jaiPEmVC
+         hnmb9cWqgLfNLN2eYdpzGT3tEQTPnxwJXYlxn016yEJs/3EfNJ1LlifJQgxW+twCIb0U
+         sUKzOz/68oX7L57fhDCaHun46+gPsOsdrr6pz3yfMqiDRzh9Ukz93RwIrycYbljF/QyO
+         v+5g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1797605522; x=1798210322; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
+        b=F9R8996y1Ib+u7x3I3YJQonKX7FN1b97VFOPYBl0eLv5XXSRDpu77LpSg9yZWFA2G2
+         Bb6Xg5MJtdvAUkYwgn800KWAKWrXzpMEYaqMzX60vwC0/vllqRQOK+dBeQm3O80mqcez
+         0B6lR8xWiTK61zoP9Hho1vxvInAAZdqeeyrAM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797605522; x=1798210322;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
+        b=JwS4vIRzyo/t4fQS7q9sUX4yrJBgJJLFsxhWfqaU6Lkg6ZyJNYCIva35D1f/5lxkBo
+         8pd7wvKtHsONRAT4lGzrIkHOiwgH6In237IQMm9zGqgspPPysbwnVaLmk8iW5Q23aT4i
+         qVxm0B3QNRsTk8ruW3VTTbjm5zFTYBDH53XWWOJagsVfqh/aPRTUqwCNsAgRKiNpzzx2
+         bOfT3Dusuk1I7zz51p3kR3ZmxQtWXiU8hSE1ZFpZbfJ2Rqm4dAWGtrHZhgdh+l9J97Vl
+         GrFh8OWJWWAsyGNy9mZD20YrbtDsqG3sScBD2/bMoJrF1ppMMVShxfyYFLi9sr0VjaTk
+         oGfw==
+X-Forwarded-Encrypted: i=1; AL+hErF85hkidwiFItUNXvy3lsw0JnZCAPeeNbRRxlDrzGIJWKjzzlvTzXS8zNJpK5YGgEd/GAH2HSuUbop43mT2U64=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv39QBS+1BCwuEyrJrD7/X8iByiPnf3FAYxT2NKM0ABNt0dUO6
+	zn4Esu6kEE9tWbxOrABLEmJ+rKcZNsJ5YjXFJS8VqgWVdqgUuANl/rIdMFa4l7glJB8rJxcAKbG
+	W39Jcq5ALFaK/GWdtvcNiE0X4DPzo1tpAH2bcUbriOw==
+X-Gm-Gg: AZFdTZfSZ5aBMtWEu+3WrUic2AodDneBZGl7Zi9ofZPE/Bi3+3PqpjGetoWsuhabZfl
+	TP4Oqc4/j4LmC5qh2dBPkGAx/MubakswjCUeS2v2S2FtSGdiU6FQsMCxWL8ShUgtV6wFSuZ5M/k
+	UPRLKwZwr+VbQJ8tuVUSKU1qARUBFqVQcAPYAh2PaUOmOHzDCf4UvYsYacVpGjneaqRQHd3Fxw7
+	ad9ALVxft2BRaGc//Msc5Y0QPpxQpOL75mKa0Y+9RCprP39qHSpOhrEO5d+0SGr3rPV265QCakq
+	oshfKzhRNV1E/A2L5DPQwkrHlemGIltpJorYVkeLz0gNWfZ8FiRhw8mYkFBp+INne8JmJnyDu0T
+	Rgi1N56zdB6/NU1yFNTxDeKKyIfBUai5eYUk7SFzCCU9ltymlpFVMGbGIRVE4UwUGAW7fZRChxM
+	bJogTCdV/JVyfs
+X-Received: by 2002:a05:622a:1ba0:b0:560:1f7b:71cd with SMTP id
+ d75a77b69052e-5605d04e331mr37865421cf.72.1797605522545; Fri, 18 Dec 2026
+ 06:52:02 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,30 +101,34 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261217184253.949709-5-mathieu.desnoyers@efficios.com>
+References: <CAJfpegs3VUTFMsARxOWCpoD2+RZjL9=SNerKnLCCkPBod5D9-g@mail.gmail.com>
+ <20261218032302.1339779-1-jamz@amazon.com>
+In-Reply-To: <20261218032302.1339779-1-jamz@amazon.com>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Fri, 18 Dec 2026 15:51:51 +0100
+X-Gm-Features: Aa3M54pagJTBqF_OkAgYzQVZ3SnVmCy6H2hnYxwMjzt64kLCw9Nm4UP1k2u25oE
+Message-ID: <CAJfpegsJ8K3K+czATVS_N-tRm=o4CCTyCpO2bJEAdk-0veVdLg@mail.gmail.com>
+Subject: Re: [PATCH v9 0/3] fuse: atomic open
+To: Jimmy Zuber <jamz@amazon.com>
+Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris <jiharris@nvidia.com>, 
+	Horst Birthelmer <horst@birthelmer.de>, Luis Henriques <luis@igalia.com>, NeilBrown <neil@brown.name>, 
+	Joanne Koong <joannelkoong@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-17 13:42:47 [-0500], Mathieu Desnoyers wrote:
-> rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
-> waiter of the previous lock is not the owner's top pi waiter. The check
-> assumes that the owner's priority does not depend on this waiter. But
-=E2=80=A6
->=20
-> Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
+On Fri, 18 Dec 2026 at 04:23, Jimmy Zuber <jamz@amazon.com> wrote:
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> - Uncached open+close, 1 thread: 511 -> 616 ops/s, median latency
+>   1.94 -> 1.59 ms.
+> - Uncached open+close, 16 threads: 5598 -> 7089 ops/s, median latency
+>   2.69 -> 1.89 ms.
+> - O_CREAT open of an existing file, 16 threads: 5783 -> 8477 ops/s,
+>   median latency 2.68 -> 1.76 ms.
+> - O_CREAT|O_EXCL create, 1 thread: 168 -> 207 ops/s, median latency
+>   5.81 -> 4.57 ms.
 
-I've been looking into preserving that optimisation if possible but then
-it does not seem to be worth it. It "sad" to have the whole walk but it
-is only a problem for the execution of the whole function (as in the
-whole call chain that invokes rt_mutex_adjust_prio_chain() as part of
-its duty). This might get a bit delayed. The chain-walk itself is
-preemptible between locks. As per a bit of measurement, I managed to get
-10us delays which originated mainly from from spinning on the lock.
-So=E2=80=A6
+Applied with some updates that were missed during the 7.4 cycle.
+Pushed to fuse.git#for-next.
 
-Sebastian
+Thanks,
+Miklos
