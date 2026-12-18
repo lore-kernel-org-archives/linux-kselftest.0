@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589376;
-	b=LAEMWf6nkahytaLOJqkglXoI/BTQnVHSH1uLh8jBjle0AZACPSjQMF/H7JJKohjMg62n
-	 eaf1NRbcox1upXwVkawjCDaba3YXCy5KVCAZEmDdYbMisU7Q7OjV4DjpS2bHslDQTJABp
-	 kWytN8ulabb7aNe20M1mlnrwu1Q0z5zDigxjLh6d3h6ysKGoTqRiEVpZrSm+DO2DKhkQH
-	 RD1gTvFzNFrPH999kBYPtbDOwal5PNCyWC8l5wIOMBc1P00dG13kuXyHfP91S8DjeITRR
-	 INGYtrQKrJ0KfsmPmyBQPY4xLR7+VR7LzZEwlNy5PtIBHGmmHMnqf7tzxuTE9Jp1e2w==
+	t=1797589378;
+	b=PHwknPc0esXSS6yf8x45MKCtD7cU74mmpqu3xcTeZnazeBKjYOqnFGSzUrpbCs7nWpHY
+	 APWhjoDBICTMd/B5ElEsxQgS4bPdMlQFI3TytwSFlbgX9C5M4kCrm8Fg82Vrg++K8DsxX
+	 QQ6WZgeE0/IQmT6wlT8QThARVddBS5hMOsIe5kFawrNF33w28OvPW6RrisfNZAOh2Q7lK
+	 LZ7TjjBnWcZNMxQGw/i6LCbmDOm1wjE3UFHBMPDaUPW1gJ3eiH7W/dJJOoB8hRdKar8lW
+	 17EnVcA21AIUEY0V8oxWCK558fEbMTlbSX6mLStalZXExrJiB5tIIxWyQjx3Zgc3oRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-	b=dAl87eiHit6sp4+1DpsswXKEUxTmhmKledAAOE9hx06tPVj3pLuNwD5eMneVLjBLtD9k
-	 LXJyzrM5f3HhASZQbLpSJ62y+7VaMkHImfq4CGuWKcJLGpx8PGbaZZHhaoqsSAw5rH5W/
-	 DqYycSq65PRcsf55iuqK8IBRawjUdzW3Dg6p6W0NyqcupNJahvUGWMBBDsHH1aboSB9OR
-	 He4tMTC4qKafweNqpS/rHKhjUkpSTTRbKLKHExSIrtu7tSobR7QO63GdhOOqfQGzWQLbl
-	 4NCUadJK30dH9s0/5J95/Aqt9Z6Ip2X007aDb/i8JGLbHtxvaKCvuGsnkevWuBzJrjQ==
+	bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+	b=Qb1cM7RAMLHpJecbNwTZcFyNww0VcsML+wyy6c+tctsxkDjidNIerImCTuxR6vZihzpQ
+	 vNJPeZGWOKy6TD6IfmlmvH7lvU20EzHqj2GtlaTInymg0h3lri7WjZgVW/pWwWpXUNzGQ
+	 N7MlyqthOF0ARXfgKWSfxRTHJH35USfz9wL3RsBlP7D5RKL1UGd60m9hzJPts1Ep23twC
+	 2oxyjDry8coLF2/HJLri0JFMOXunrZ3ODRWiGuEYuC2jPoBUPAVmPW9OFr0w+h+22IzHA
+	 +pyQIU2KBbGOhTUHmgfKbRhlICFaeBJsn7+E1onafrwELR1SlQA6FtR9fxedf7OJBaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Be4cUHWk;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54FF60A2615
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54FF60A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2C160A2628
+	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 10:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED2C160A2628
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so1916458a12.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Be4cUHWk
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so2000022a12.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 02:22:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797589374; x=1798194174; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797589376; x=1798194176; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-        b=RzCtUxvWRoJIrGaM1ZIdpZCcCqtoxkQgVytCzcz0U+LbCsUXl5eqlLTdkjoF82WQG/
-         Htibikpret2HgVPrrTH7oZcyEOlF6iUiMSPcY9nMe3bLshI4XBqqEAgVpZRx1/tIINq3
-         YrYCQHST5X8c6IaFixWcvdF8ZPnGLpbzrGf1QYeVh6CnbuSY11/V05dxE7eZC+1fhtwt
-         BO1wgIXYIC/XtKbcHqq11ii9ZPsgYuhSYB3X/MDWULdF6M14XCrUWvZiPpmzlWTY8fiO
-         63KVlOXMFkfdWHiaQtXTLfklqCwUtPlVR1R8tJBP+7B7lzRVGhAElk86ASW0bqo7KTMz
-         HBBQ==
+        bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+        b=Be4cUHWk1s/HLbx/u94G/k+qfDWT8xArni3BHigWCtB/v0umhxhoPNrKauKTMjFcwI
+         prHVLOHcSA3fSL5Ym4BrmRjZv5BIefked6IotHbYMUkxi1N3uI/RcsBc9yfGON51zznR
+         MJxrE/VVQHenr/TgpXxHPfQDjl0UuZO+w1U7hte0RuizbWESrAu6+XwBTjVwpw1r32Oc
+         /i3zIoHGYSycYDB7tjDuzp6R2TikYQFWEDDYkZJ8zsolhXTPrtcrffp0/5cruIZMhCXy
+         e22ilIPMQhS45mVn6Ea06aQaZoaMCJ1sxgvhw+MThlIgpDCsqoL6453Jy0C7swYuDjsT
+         sOzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589374; x=1798194174;
+        d=1e100.net; s=20260707; t=1797589376; x=1798194176;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-        b=oJUD5g9Qnqw+eY4eqqaO2Yc736uEF14Q1Q/qT2Uw0TrgMkLcWPKTUzn1SVYg0lcYBB
-         JmRiu5p0JFdaQUkzzgRxZNocsWlmw3gICpsmEUbE9as6K+wcpmjAim1ywpvM/FFhMxHR
-         aO1LW7UCCY3aCZ+u2G50S2aLsLdg2i7b8wAN9sk7s6x5IFq4jmOX9uyfj8xU3+94EXkT
-         V8Y9b2McNMtAndlDO38XFeK0P73N67dJdbpjilLEvDQf7iuuYyrprQHQSHkeorGJnpTf
-         fys8lv931+v3lrWwMcGDiDaAlVxDNlG7cRMO9pVgqoa7Q386BIQkjBfj8cfQ5rVgwt/s
-         ntmQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfRLXfcggLQWs+qE8aqKoy/92mK6yZq+dO/IZxqR2xoRk9SHgnUH88jQv+wR8paU6rNlr0lyWLZUChLD0VI70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3yMQKIY2vQ2c97EUvDtmTHXpThViL54AW7R0vb9c1AngMjfw0
-	JuuxikseeZOSow6bMLZrcS4yTn7gfRDnSy/D1GM6VUbUOMD15L+4FIYoUSsQQmwTxA==
-X-Gm-Gg: AZFdTZfzXOxb9YsaC2RVciUilr62jXyraFlKEq3BWnAKn04D6VCjEM5VLm+cj/1Bdiz
-	L51da6j1DU31ZG8NlBqZpg7aZ49eJwv/0y2hiCQWi9nEuWML9llyohexTT22OTqD+jMwIPTiHo+
-	XOHPJ0UcZWGZqWxX49IE2FJhBcFXRNeQ7LpsRESyyupRXM/ikDLJHzpmM26do//3VndVsTyEF6S
-	6kapssCE40Vg3fOz+dLSDYx7VGLT/pzPxipDmhfwOU/vjhiEqvanrvtMoVtHN0DQgw6Vorpbs0m
-	QdqiRSSetKFc8MmftfYm1lPJEURlJHcw7CAu+LG3956W8k9/zVMhCBSoopNbo+Ea79wZSvCVqy9
-	wGo616ReaoL5HqACAkS2L8jIwTaxFGkvlMQNrF9QR81nusSx/EFpZLWO/4mH3EkGlppicJLg4tw
-	spp/lq193bDupCLZRECBCfqVCzWQsR/hTm8Z2vCPlNeqspWSG2v+9+Nv6XliY4SSDJGXglsly/g
-	+1/FtFteIk6f0IdHmmwWG/UiIxsMygeXK30crm+kAv+x2+atYoB0B4DAvXi137LJHnZppWLLMhX
-	oxbvFauifoXX/VFGTLOJdzJohopV1t52+0ISCoUjrXIjx/TYZb450N/wTUP6mcCbhLNfb3rgzN3
-	1ATSu3vfLx3z3H91u6rQL1AGQfqBebo9N2x1wR5dcqe8Du0/EEGKV+zuFUfIizoZIOtzKqtuTX9
-	Ks1ykTHCxMmE1WMp8vTVGqDT/MZP8DF2N3tBN8uE01VKnXFEasVIMcGfrmioR7XrAea/7f7tH9C
-	A6DUEeq9HPtcR6WkeLvLuAahP1hbSf10bLBM0AFr/BB/ofCGTAwNlbCE0EU3qCc6G+tXoELb7QJ
-	vbTtx4ZDSsVKzRJmqjQ5mlMpdiktlq9VIB0bAPuqvXlDwPSVnSrmVsRb
-X-Received: by 2002:a05:6402:1e92:b0:6c8:4b60:c848 with SMTP id 4fb4d7f45d1cf-6cb348bdfaamr2611748a12.9.1797589374004;
-        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
+        bh=0Kcb4OPjjjmH/2p0o40m2wqC5hlGlv+TxCLl7Ik1k4Y=;
+        b=0Y5ZXf4D8183FIqA/b9CO998UBUAOQF4VUzykN3LQBR4mGCTZFYZekIscbLzAIhHUd
+         JNGNk6a6U1xALU87do3kaQlVnko1OItjC9fDxrzs4rH8k2UjKdr4+/bsmXMfROOsRlqB
+         QM1oYcnlcMSyZQZDJ8i6PeamQ7vfUmvJiSyryg20efZERc5hAsGs2xcuypBRj0ymFI7w
+         WFj4KmMSLoAywa3VYQkg2qiAqa2EqjCCo2/ZYiNkAW4scLSFgMlK7Z4aVWvCrzp9dF8R
+         FAKxYkZdsadWTGyvGBzkn45SK6MfVDjCjtDqe8WOgApcWb9b70CKLo8HIO/QazfOPlk0
+         Vj+g==
+X-Forwarded-Encrypted: i=1; AL+hErFCYGWXRRKXoR7Q8gX5JYFhKmHJYKwX3RLuYIIkmJhDylEnbFdVhoMy9WJPHzvT0AY5tsRuWWs8KNdBCnQioUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG3wQuIlMVsfPmA7OZEIP0poQEEo4B15w+xueLVqj21gEcKp8A
+	XAN1J97yO8XxnBF2IWzUlsrnCkZYwLQQREL6WuWOT/dSKexb2zZ+UjLGOboawuiM7A==
+X-Gm-Gg: AZFdTZd8rCoXfGME7bT4yDtCkLoXguhNLkQZdhw1cM1or84OS3Kw+C417BJf4Aj2QpQ
+	KPxvn94YeSBzhhzETTTWeY/97Ace7Fwc2DPAvhFw1XLI8h+B3MfsIwzabGEGHmzE1o+knPW/jlz
+	Zh+JGVl+OallJftwZBch487vHn36syqBqMNzaoIAV0UmNIZEHx2dqDVPkiy55NWfJMEH05EiFrK
+	SKa2ssulVCC7NmKTKt6tnywBzam79XcAPHuVjdQbyESHLreSLbNErcW8W7gdey626R2BAHHb+iU
+	m6OC6JcUs8baF8Z810M01UrrW7bECrTvrXPhM1EbE3ECMtHHc5vGzfjv4/0X9Ahn/K4MrZAtkEa
+	63iVDe2D3ZAYLrekzkE/H9S3kkcs+0NCWZ5v13mlaGZ8BD2/Q5gkxiRLjCr4o5cGgOQQcqXZoee
+	hPh9xer4is1RsWC1IEWmfgj2DHp+AnDfYw4jPOjihoQMFQxW9CyudoTT3b/rY+RvOXcQC4Zb3eG
+	PdybkEhNJ5AVngNkOEKBlogL9RKxWglHUo9d0g6iueyi/Zom4oJNdfE0gplDHMkTHwldmq1IGnR
+	TIRPrbrzh5uNw0E3aPCbOBXOHgsX4Y+sAQIyAxjoCaHtIg5aGj1tR0lJp37LEQZLOmNNCppArwb
+	qALx25q/9ONDRUrsptl+9hlwAwJI8nzwG2xB2WpTJSgraROAIWqKTdNXAm8erxLmgUVu4mYqOzB
+	ZCQzq9UoHuRR545v6Hgi9njzITAqqnHzJt17fFCywWHz7O6eaF2iWCtjFhdiv+9B+5+ZWN+98CJ
+	u4TwJtNtmj8jJExJIc9v6aSlhzXD7OeGVIJje6eDUZzxjY1rZoaivzTe3DwIZJ6+h7DrDgv4iAm
+	nAfybPTK5BhRhkvyQH3/hbNVp5aJ8h0u2Owl3CrSPqCF1x5St7kOLFpN
+X-Received: by 2002:a05:6402:1e90:b0:6c3:ad9d:f3d5 with SMTP id 4fb4d7f45d1cf-6cb34d8fcc5mr2939001a12.9.1797589376276;
+        Fri, 18 Dec 2026 02:22:56 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.51
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:22:52 -0800 (PST)
+        Fri, 18 Dec 2026 02:22:55 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>
@@ -99,9 +99,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	ipsec@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec-next v3 1/2] xfrm: set the inner transport header in BEET mode
-Date: Fri, 18 Dec 2026 11:22:51 +0100
-Message-ID: <b0cc9172db1d419494c8d6e0577af085ef3aa6c8.1797588978.git.julius@bairaktaris.de>
+Subject: [PATCH ipsec-next v3 2/2] selftests: net: xfrm_state: test TCP GSO forwarded into a BEET SA
+Date: Fri, 18 Dec 2026 11:22:52 +0100
+Message-ID: <b7350686c6608c8bea8b2fa9afec7f67c4b7c98d.1797588978.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797588978.git.julius@bairaktaris.de>
 References: <cover.1797588978.git.julius@bairaktaris.de>
@@ -116,67 +116,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_output() marks a GSO skb as encapsulated whenever
-xfrm_dev_offload_ok() accepts the state. That covers a state bound to
-an offload device and also every ESP state without one once the ESP
-offload type for its family is registered (esp4_offload/esp6_offload
-built in or loaded): xfrm_set_type_offload() sets x->type_offload for
-every new state, and xfrm_dev_offload_ok() returns true when no device
-is set, so the packet takes the ESP GSO path in software.
+Add beet_gso_ipv4 and beet_gso_ipv6: gateway s1 forwards a TCP stream
+from host a into a BEET SA with no offload device. veth passes the
+sender's GSO packets on whole, so with the ESP offload type registered
+they take the ESP GSO path in software. An SA takes the offload type
+when it is added, so each case loads the module of its family before the
+SAs are set up and skips when it is not available. A case passes when b
+receives all data, the SA on s1 carried it and s1 dropped nothing on its
+egress device. Without the fix TCP still completes through
+retransmissions, so the drop counter is what catches it.
 
-Transport and tunnel mode save the inner transport header for it since
-commit f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB
-is not encrypted"). The BEET encap functions do not, so
-inner_transport_header keeps whatever the skb had. For a forwarded TCP
-packet that was never encapsulated it is unset, and
-qdisc_pkt_len_segs_init() gets a negative inner transport offset. Since
-commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-that drops every such GSO packet as SKB_DROP_REASON_SKB_BAD_GSO, with or
-without crypto offload; before, the header lookup failed and only
-qdisc_pkt_len() was wrong.
+BEET carries no inner addresses: the receiving gateway takes them from
+the selector, so these cases use host selectors for a and b.
 
-Save the inner transport header in xfrm4_beet_encap_add() and
-xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
-already saved it.
+Add CONFIG_INET6_ESP and CONFIG_INET6_ESP_OFFLOAD to the config for
+the IPv6 case.
 
-Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v3: Fixes: f1bd7d659ef0 back: forwarded BEET TCP GSO worked until
-7fb4c1967011 (Sashiko).
-v2: ipsec-next instead of ipsec, Fixes: tag dropped; name 7fb4c1967011
-as the commit since which the packets are dropped (Sashiko).
-v2: https://lore.kernel.org/all/7408c42aa63ab4a777222cc3126034ef815b3a45.1797092914.git.julius@bairaktaris.de/
+v3: load the offload module before the SAs are added and skip with a
+reason when it is not available; reason for a missing socat; stop the
+listener when the sender failed; remove the temporary file in
+cleanup() (Sashiko).
+v2: new (Antony Antony).
+v2: https://lore.kernel.org/all/604817b15aa767c433938b75f058de99426bf006.1797092914.git.julius@bairaktaris.de/
 
- net/xfrm/xfrm_output.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ tools/testing/selftests/net/config        |  2 +
+ tools/testing/selftests/net/xfrm_state.sh | 85 ++++++++++++++++++++++-
+ 2 files changed, 86 insertions(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index f1f612cd7b438..b77c2dbf30e02 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -230,6 +230,10 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *top_iph;
- 	int hdrlen, optlen;
+diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
+index dab62cdfa27ba..88fe78da843ad 100644
+--- a/tools/testing/selftests/net/config
++++ b/tools/testing/selftests/net/config
+@@ -19,6 +19,8 @@ CONFIG_DUMMY=y
+ CONFIG_GENEVE=m
+ CONFIG_GTP=m
+ CONFIG_IFB=y
++CONFIG_INET6_ESP=y
++CONFIG_INET6_ESP_OFFLOAD=y
+ CONFIG_INET_DIAG=y
+ CONFIG_INET_ESP=y
+ CONFIG_INET_ESP_OFFLOAD=y
+diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
+index f6c54a6496d71..b76e5e31d6447 100755
+--- a/tools/testing/selftests/net/xfrm_state.sh
++++ b/tools/testing/selftests/net/xfrm_state.sh
+@@ -5,6 +5,7 @@
+ # Currently implemented:
+ # - ICMP error source address verification (IETF RFC 4301 section 6)
+ # - ICMP MTU exceeded handling over IPsec tunnels.
++# - TCP GSO packets forwarded into a BEET SA (software ESP GSO).
+ #
+ # Addresses and topology:
+ # IPv4 prefix 10.1.c.d IPv6 prefix fc00:c::d/64 where c is the segment number
+@@ -42,7 +43,9 @@ tests="
+ 	mtu_ipv4_r2			IPv4 MTU exceeded from ESP router r2
+ 	mtu_ipv6_r2			IPv6 MTU exceeded from ESP router r2
+ 	mtu_ipv4_r3			IPv4 MTU exceeded from router r3
+-	mtu_ipv6_r3			IPv6 MTU exceeded from router r3"
++	mtu_ipv6_r3			IPv6 MTU exceeded from router r3
++	beet_gso_ipv4			IPv4 TCP GSO forwarded into a BEET SA on s1
++	beet_gso_ipv6			IPv6 TCP GSO forwarded into a BEET SA on s1"
  
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
-+
- 	hdrlen = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
-@@ -364,6 +368,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct ip_beet_phdr *ph;
- 	int optlen, hdr_len;
+ prefix4="10.1"
+ prefix6="fc00"
+@@ -101,6 +104,8 @@ run_test() {
+ 		mtu_ipv6_r2)         test_mtu_ipv6_r2 ;;
+ 		mtu_ipv4_r3)         test_mtu_ipv4_r3 ;;
+ 		mtu_ipv6_r3)         test_mtu_ipv6_r3 ;;
++		beet_gso_ipv4)       test_beet_gso_ipv4 ;;
++		beet_gso_ipv6)       test_beet_gso_ipv6 ;;
+ 		esac
+ 		ret=$?
  
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
+@@ -394,6 +399,18 @@ setup_xfrm() {
+ 	setup_xfrm_mode tunnel
+ }
+ 
++setup_xfrm_beet() {
++	local hlen=32
 +
- 	hdr_len = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
++	# BEET carries no inner addresses: the receiving gateway takes them
++	# from the selector, so the selector names hosts a and b.
++	[ "${s}" = ":" ] && hlen=128
++	s1_src_net="${prefix}${s}1${S}1/${hlen}"
++	s1_dst_net="${prefix}${s}$((imax - 1))${S}2/${hlen}"
++
++	setup_xfrm_mode beet
++}
++
+ setup() {
+ 	[ "$(id -u)" -ne 0 ] && echo "  need to run as root" && return "$ksft_skip"
+ 
+@@ -406,6 +423,7 @@ setup() {
+ 		namespaces)    setup_namespaces ;;
+ 		network)       setup_network ;;
+ 		xfrm)          setup_xfrm ;;
++		xfrm_beet)     setup_xfrm_beet ;;
+ 		icmp_filter)   setup_icmp_filter ;;
+ 		icmpv6_filter) setup_icmpv6_filter ;;
+ 		*) echo "  ${arg} not supported"; return 1 ;;
+@@ -438,6 +456,7 @@ cleanup() {
+ 	# shellcheck disable=SC2031 # fail is set in subshell, read via trap
+ 	[[ "$PAUSE" = "always" || ( "$PAUSE" = "fail" && "$fail" = "yes" ) ]] && pause
+ 	cleanup_all_ns
++	[ -n "${beet_tmp}" ] && rm -f "${beet_tmp}"
+ 	# shellcheck disable=SC2031 # fail is set in subshell, read via trap
+ 	[ "${EXIT_ON_TEST_FAIL}" = "yes" ] && [ "${fail}" = "yes" ] && exit 1
+ }
+@@ -548,6 +567,69 @@ test_mtu_ipv6_r3() {
+ 	return "${rc}"
+ }
+ 
++# An SA takes the ESP offload type of its family when it is added, without
++# loading the module, so the type must be registered before the SAs are.
++beet_gso_check() {
++	local mod=$1
++
++	if ! command -v socat > /dev/null; then
++		echo "  socat not found"
++		return "$ksft_skip"
++	fi
++	if ! modprobe -q "${mod}"; then
++		echo "  ${mod} not available"
++		return "$ksft_skip"
++	fi
++}
++
++# a sends TCP as GSO packets and veth passes them on whole, so s1 forwards
++# GSO packets into the BEET SA. With the ESP offload type registered, they
++# take the ESP GSO path in software, without an offload device. All data must
++# reach b through the SA, and s1 must not drop packets on its egress.
++beet_gso() {
++	local listen=$1
++	local connect=$2
++	local len=4000000
++	local dropped
++	local recv
++	local sa
++	local pid
++
++	beet_tmp=$(mktemp)
++	ip netns exec "${NS_B}" timeout 60 socat -u "${listen}:8000,reuseaddr" \
++		"OPEN:${beet_tmp},creat,trunc" &
++	pid=$!
++	wait_local_port_listen "${NS_B}" 8000 tcp
++
++	run_cmd_err "${ns_a[@]}" timeout 30 socat -u \
++		"OPEN:/dev/zero,readbytes=${len}" "${connect}:8000"
++	[ "${rc}" -ne 0 ] && kill "${pid}" 2> /dev/null
++	wait "${pid}"
++	recv=$(stat -c %s "${beet_tmp}")
++	rm -f "${beet_tmp}"
++	sa=$(ip netns exec "${NS_S1}" ip -s xfrm state list spi 1 | \
++		sed -n 's/^[[:space:]]*\([0-9]*\)(bytes).*/\1/p')
++	dropped=$(ip netns exec "${NS_S1}" \
++		cat /sys/class/net/eth0/statistics/tx_dropped)
++
++	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
++	out="${out} SA on s1 ${sa:-0} bytes, s1 eth0 tx_dropped ${dropped}"
++	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
++		[ "${sa:-0}" -gt 0 ] && [ "${dropped}" -eq 0 ]
++}
++
++test_beet_gso_ipv4() {
++	beet_gso_check esp4_offload || return "$ksft_skip"
++	setup ns_set_v4 namespaces network xfrm_beet || return "$ksft_skip"
++	beet_gso TCP4-LISTEN TCP4:10.1.6.2
++}
++
++test_beet_gso_ipv6() {
++	beet_gso_check esp6_offload || return "$ksft_skip"
++	setup ns_set_v6 namespaces network xfrm_beet || return "$ksft_skip"
++	beet_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
++}
++
+ ################################################################################
+ #
+ usage() {
+@@ -568,6 +650,7 @@ exitcode=0
+ all_skipped=true
+ out=
+ cmd=
++beet_tmp=
+ 
+ while getopts :epPv o; do
+ 	case $o in
 -- 
 2.53.0
 
