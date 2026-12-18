@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581348;
-	b=H7BOnkhR8ch/nbx94zFx/BOM/IEL73XuaWxrUQVfDM04i8I346NcBAqq3hxYo3yKv1ce
-	 6zwapXwBMfuDUxHRmFyqVZKfBeo4r2E+Z2is/nAo0EUJ6Vv+yU5IWHKibxO1GF/POb6Jw
-	 3xKUzh/YWDCj564H+5OVoj122X3Iz6dh4Uv8gRf6Jy5DxWTGgS8lj7K7YNZ5y0uJaPAOt
-	 rdIWlAO5F7WbNm7UzKxSo7R3VAOXcuzpV+bBXgeW2tx8MqshOBF7rxBaH6UBdubR1UBF1
-	 28gUlaBfYQIYS6bP5H/ZJ6mudNWBD8UA11FWn7VZrU1rPKRHPecp90Z6JeEShwIXY4w==
+	t=1797581955;
+	b=MoGhreCeYWXGkf8WigvwhagFUSZFSwlMOLYaPFAN2cbDojgWP9T0EgYe2AYgYgvDNDkO
+	 dVL8+SPBRjnprJawJyFTlZvgERMa3PwuEbjgrX1OMTapJcBu0MOf1BQbP8DstmL5bwo+o
+	 sE9lz37ARmLU6lNmKIpD2ajnrorEZvccNoLusxF61wjgE1ohd1VOguN0EjUabplI0cjHi
+	 oOdmfXJhWzX7I+lR0V9RL3ESX+hvVxFuXdrLB44nmEUjyEtZA1wYHxz77zBs8SDnbuvnY
+	 VpEhVfyOO0mo64uFvqGKyFtO47ss6zzJjH06TFQGy9yPw2CtqAO6Xe/s7S5uiOj+zag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581348;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E9zJdW0srZpQ0PKcyeoZvgj4pnTmWvYJEa4ClHfMjRo=;
-	b=mhaKwK/hdNBCRc3OaQaB0ewcnJxOtwPlWBl3QTm61XCrtC65+lMp9NA2Yd+Owi1/Hrev
-	 tm/4VnFvCiBkE3Cq+eEwsJqvmvvsKxlKDZLVmeCB/1+3i27lkS7IzOTL0O8dfyIZfSXgQ
-	 yJZFV9Uz+OeVJCehgD/JSYnwQ8MpOfYJss6GDf7J3W1+qTOT4oH/R+kJFvN+TkUA/gUFp
-	 Z/zkrpIZRUqhPi6HK90dGmyiwpgH5u+YlI8kuAhNkU45lB654TDVMs2wJOkc5ec3EbS3w
-	 Gt/uHzadLszvQZ88ZkhSP5GdNUeKWcLv3pjMFKT9dFiT9s0/8i0k9WwjiSzftIGrcaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581955;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rVvx+UIURniNIoEAxyBF4oI5XtgltlDSmfOWT8E+kvk=;
+	b=eCG5TuLjd5YnHDn9fGcyu+HKycn79HatzMJ5LqcMVHaj7yU0KWM9gLarVqCqEU5etULg
+	 4oS8Lxna4b/DV7ubO2U6a1Xf6fGCfYFIiUeUYam+lkxqSJXnyb4bThZsg9v4Xl/D9zZHk
+	 Wq/bYFePu196R2LeomqF1KJIn1bb+V7tZwdBvc2aBgApvQZ+Y8qdPL1Umwrc4vl5eDbKU
+	 K600mA2q7yOd1mB2Oj9O83QxJTpcozbeP0Ndm2j8bknp/hABfr9f2liK4W7TQ6CQUDZ2r
+	 1nr7+ddot8h43jn+6VDAyExTkTiIc+fD7Zoto8z7Tkk7rxUo/hSGIqNOB6MHPKNJp3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4WlhFYh;
-	arc=none smtp.remote-ip=91.218.175.242
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf2fClb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F71D606A32E
-	for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 08:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F71D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373A8606A32D;
+	Fri, 18 Dec 2026 08:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4WlhFYh
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J19sXvOVC0StJSr+fKDtDzfctqXXSJ6XcL0pYxf7r4s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797581346; v=1; x=1798186146;
- b=T4WlhFYhbhtjaPODfbgSrIXKKASm1W1QUp+WuPP2q2GlvAYTRXt4qYiMzNli5elQBwVR/GzL
- hR8NDFaG1tQac65soqsX4qZJ7X4WRql/QglDeH4Zgpv1gHLOuinGR5RUbmwgBo2P/pt9rNvbnq8
- uT3jf/WoR+TWI3St/fDPVQEc=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4b51bbb52d69934f;
-	Fri, 18 Dec 2026 08:09:05 +0000
-X-Mizu-Trace-ID: 4b51bbb52d69934f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ccfe50d2-d42f-4927-99cf-e5d0f80b900d@linux.dev>
-Date: Fri, 18 Dec 2026 09:09:04 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf2fClb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D831B1F000D9;
+	Fri, 18 Dec 2026 08:19:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581955;
+	bh=rVvx+UIURniNIoEAxyBF4oI5XtgltlDSmfOWT8E+kvk=;
+	h=From:To:Cc:Subject:Date;
+	b=mmf2fClbu9EinZx9kx5TtVDrO8vzUkohjuW4ENFlDfG8DlQnSSw5gZicZ2lU6WZB3
+	 GQNWNnwUK0h5AfgfDYDcVya9eC4C1r+sxNoh5KxA+lBqJS7IlcjQfiraXpGQQdztH3
+	 YJQfrg8HedTMd3B80/n4BFmCZBs1mWEfsoZM7uMKj/+pBhfgD5BSB5R5/mKXUy7piP
+	 Zhdxxgq5JlvHJeHZSehbOF/iFP1BHcNixm0FWlOaMAlDFUl1KphIDJ+VcFFVct6TXC
+	 7fPV9ecy9GyZrmHpdCy2qobZwla98+rmDT0sFB5WfjcNdHFw96qbiJdyJFx4jtex0g
+	 3Fq18GEDbAcDw==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Shuah Khan <shuah@kernel.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next 0/2] xsk: Give zero-copy multi-buffer pools the whole chunk
+Date: Fri, 18 Dec 2026 09:19:01 +0100
+Message-ID: <20261218081905.831289-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,128 +82,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor Software
- Events extension
-From: Clement Leger <clement.leger@linux.dev>
-To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, pjw@kernel.org,
- himanshu.chauhan@oss.qualcomm.com
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org,
- aou@eecs.berkeley.edu, mingo@redhat.com, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, alex@ghiti.fr,
- irogers@google.com, adrian.hunter@intel.com, palmer@dabbelt.com,
- james.clark@linaro.org, will@kernel.org, tglx@kernel.org, corbet@lwn.net,
- rdunlap@infradead.org, shuah@kernel.org, yuanzhu@bytedance.com,
- yang.susheng@zte.com.cn, conor@kernel.org, linux-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- anup.patel@oss.qualcomm.com
-References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
- <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
- <CACnXVncQZxm1PovnN2D8sV2WL+eos_cCh-NW1vurc+iO5uKCoA@mail.gmail.com>
- <e8adfe47-5e35-4e9b-8fc0-cf6fc3001b28@linux.dev>
-Content-Language: en-US
-In-Reply-To: <e8adfe47-5e35-4e9b-8fc0-cf6fc3001b28@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Commit 4c75f44bd87d ("xsk: Keep the shared info of zero-copy buffers
+in kernel memory") in net moved the shared info of zero-copy buffers
+into the buffer pool [1]. It left the tailroom that multi-buffer pools
+reserve for it to net-next, as handing that to the device changes
+buffer sizes.
+
+Patch 1 hands it over. With 2K chunks a buffer then holds 1792 bytes
+instead of 1408, so a 1514 byte frame takes one buffer again.
+bpf_xdp_adjust_tail() can grow a zero-copy packet to the end of its
+chunk, and every UMEM takes a headroom that is larger by the size of
+the shared info.
+
+Patch 2 drops the shared info from the limits of the xsk selftests. It
+is patch 3 of v1 of the net series [2], reworked for the new location
+of the tests: Maciej asked to send it to net-next on its own [3].
+
+Thanks to Dragos for suggesting to keep the net fix small and do this
+in net-next [4]!
+
+[1] https://lore.kernel.org/netdev/20261210075229.2611142-1-bjorn@kernel.org/
+[2] https://lore.kernel.org/netdev/20261127142131.3527737-4-bjorn@kernel.org/
+[3] https://lore.kernel.org/netdev/awmmhuuailYkTtLu@boxer/
+[4] https://lore.kernel.org/netdev/c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com/
+
+Björn Töpel (2):
+  xsk: Give zero-copy multi-buffer pools the whole chunk
+  selftests: xsk: drop the zero-copy tailroom
+
+ include/net/xdp.h                             | 25 ++++++++++++-------
+ include/net/xdp_sock_drv.h                    | 18 +------------
+ net/core/filter.c                             |  2 +-
+ net/xdp/xdp_umem.c                            |  3 +--
+ net/xdp/xsk_buff_pool.c                       | 13 +++-------
+ tools/testing/selftests/drivers/net/xsk.py    | 11 +-------
+ .../testing/selftests/net/lib/xsk/test_xsk.c  | 10 +++-----
+ .../testing/selftests/net/lib/xsk/test_xsk.h  |  2 --
+ .../selftests/net/lib/xsk/xskxceiver.c        | 15 +----------
+ 9 files changed, 29 insertions(+), 70 deletions(-)
 
 
-On 12/17/26 20:00, Clement Leger wrote:
-> 
-> 
-> On 12/16/26 10:50, Zhanpeng Zhang wrote:
->> Hi Clément,
->>
->> On 12/16/26 4:51 PM, Clement Leger wrote:
->>>
->>>
->>> [...]
->>>
->>> Hey Zhanpeng,
->>>
->>> While developnig tghe KVM SSE support, I encountered some crash when VS-
->>> mode is interrupted and an SSE event is delivered. The problem comes
->>> from the fact that hstatus.SPV is set by the SBI when interrupting Virt
->>> mode. By doing so, if the SSE assembly handler doesn't clear SPV, if a
->>> trap happens while in the  handler (page fault or whatever), upon trap
->>> returning (sret), the execution will resume in virt mode and it will 
->>> crash.
->>>
->>> The fix is to clear SPV when entering the handler:
->>>
->>>     li s5, 0
->>>     li t0, HSTATUS_SPV
->>>     ALTERNATIVE("nop", "csrrc s5, hstatus, t0", 0, RISCV_ISA_EXT_H, 1)
->>>
->>> Also, try to do that as early as possible (ie right after saving the
->>> registers so that any trap happening early in this section behaves
->>> correctly.
->>>
->> Thanks for catching this!
->>
->> Since the PMU counter delegation series has landed in
->> riscv/for-next, I'll rebase the SSE series and post v15 before next
->> weekend. I'll include your suggested change to clear SPV early on entry.
->>
->> While reviewing the entry path, I also noticed that we don't
->> preserve `htval` and `htinst` across SSE handling.
->>
->> If an SSE interrupts the KVM guest exit path before KVM has saved
->> these CSRs, a nested trap into HS-mode could overwrite the original
->> trap information.
->>
->> I'm inclined to preserve both CSRs as well, along these lines:
->>
->>       /* Entry */
->>       ALTERNATIVE("nop", "csrr s1, htval", 0, RISCV_ISA_EXT_H, 1)
->>       ALTERNATIVE("nop", "csrr s2, htinst", 0, RISCV_ISA_EXT_H, 1)
->>
->>       /* Exit */
->>       ALTERNATIVE("nop", "csrw htval, s1", 0, RISCV_ISA_EXT_H, 1)
->>       ALTERNATIVE("nop", "csrw htinst, s2", 0, RISCV_ISA_EXT_H, 1)
->>
-> 
-> Hey Zhanpeng,
-> 
-> Is there any specific reason to save these ones ? I mean, did you 
-> identified a scenario that involve htval and htinst being clobbered ? ie 
-> can some code be executed in SSE context and clobbers these ?
-
-Hey Zhangpeng,
-
-After further debugging, my problem was due to as stale openSBI version. 
-Your patches actually fixed the SPV handling. Your assumption to 
-save/restore htval/htinst is also correct since a trap clears 
-htval/htinst. So if an SSE event happens right before htval/htinst is 
-saved in the KVM guest exit, and if a trap happens during SSE handling, 
-htval/htinst will be zeroed adn thus the guest saved context will be 
-messed up.
-
-I think you can send another version with only htval/htinst save/restore 
-but without the SPV clear.
-
-Thanks,
-
-Clément
-
-> 
-> Thanks,
-> 
-> Clément
-> 
->> I've run some basic tests with both changes, and it looks good.
->>
->> Thanks,
->> Zhanpeng
->>
->>> Thanks,
->>>
->>> Clément
->>>
->>>
->>>> [...]
-> 
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.53.1
 
