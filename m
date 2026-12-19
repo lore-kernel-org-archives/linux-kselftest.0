@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711332;
-	b=qfpVXz/P9ymoGOpHYZoIjK3onOWEUUinkgJ3sH/c4Hnpgc473ezGpl6LmXT773uzC65i
-	 R+hylcPdtMcukCq2WKI8R5aeQjt2tLIBPlNNPJWlyMiJaheB6bcRzoBksQReyDe7Srbti
-	 ngBH1M7g8fOoUmWi1K8hNdUhXCue28XfIbAUfD1G5eD/+LhMNb6+Ye3M63BqwOclgqy3c
-	 r3meAfS1e6Nb+q3S/owwgYcO9GMlVvWHFSvrKSl+IgOofsMWRjUIZGOILEwTmzkwfJOFw
-	 YvLhTdDVjMe9t1pJgn1GgPsl23Lqm64FRioSVtMfYA7q+Ho+nNBskb/OTAwoZUOV04g==
+	t=1797712761;
+	b=P0yIQSWafJ0mcJM+IV97W1gvvkG8egENzxXZncL9rYSoP5+Bu3D2zo5R65nqL+xwWhhM
+	 dlAwqgQJ2ozdszBtCPW6u4At4Ejoq+2vzwOYIAKx+yHJrC3pFYNRb1TFJpOexP1kWEzpm
+	 biIGwAAy4c0z4/gLn+NSXyqHW22o+SrTmTp71+MTsS1q8m43MG+Crnnrd9h7XDI6v2ONm
+	 Bla2d86xu+glHYGLjOoyU1zD+mwMRRAFiiUTppPaicFwXHb5BiMh1Q0wYH37A6CcFA1Mg
+	 iP5SQI9uWH2tXSD+uusDFS30BRVHSj4EqeV+fMhUudOR2Hivv2SEr8jrS6Irr4OCLlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711332;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WNSLkZbUGtl3hX+v3Eiwna+855xiOEttLzWKYsa9KZc=;
-	b=Hc3b1YFXtYfGbrPurtgUfK4WacRxNYbSHr6axzDxzVmiznOoryB/V2ElG7wx/kAbINuc
-	 xuoKXEbGZdO0mv9957i51uEqH8sGoKOO5Qf7N3kfBcL0O7LKxu2COmTnszLCYmNulFsj9
-	 ZJ+5LrQA44X1KZBSyqTbPRrr/HHCTVkaqnu0hk1CaARlyU6zBGgOYqORjd2TEvbuLjOkg
-	 1F6dU2ripHE1y/cbLosALiwMETosF3OCh4al/uoEGDCDsSryzgkMzZ2ypd6M/5CqYJU41
-	 7k40I2oDloDRbBRi4JxlUEV8inPqfbMedBVvUzVxKSOZOKt7B3nI6VlI1GqyhJrtMQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712761;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
+	b=x0ACFVzP0JuN6lKGprc1531p3k0lP2MMdyvsV3gLSpfIWuOdau7XrKyj8Gq0V57C2W4D
+	 NSpxOmhyYcHR8Zi9Cgzm9dSnshOED+EaLrBZuXaUxqH52wkwkX7j2YFR++sxLiauSMgvC
+	 W+CF9lhuE41QI7o1YxRzCNgZhA9fVkCo0oaCCc3YSrABOcGDeNxrVExRL2WN12J3+IqjH
+	 UHTSJeoCSdajOl+RhY/iQ3RXVwx5/Smh/AHE/GahsMJPjWaA5YlwfvYSsd7YN5psOyx4k
+	 U/eeMym3kV8XJ2NYwzbn8LMll9CiRR6tntAPVbYP3pMJFkP65ZPvH6i7ogU+qNuL/tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MewtgzyS;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A122606A32F;
-	Sat, 19 Dec 2026 20:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A122606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D3606A32F;
+	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MewtgzyS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797711330; bh=+QSBibsMcbFpU8eIRMZr4+oqRRUswSr9WpytPQrZm1c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=MewtgzySA5WMNIZuEYpRdeHF4Urr4bGbqQlHBjMv0jAu6FoYfJL3zPNTiUApUUO7L
-	 Zs1jatUunmUDEb2Voy4/ZWrbv/LGKEv06XtLX8OZJGWD5Z7qfZjpm4lCLHAL9s9stz
-	 yaSvrJdbMNI4H8QZfTyfdi/m2AWOSrj7soB3vzw4VM4v+RiY3tOGT1BpA6fnejvgz7
-	 Z8RBwb2nKNFyJ2Gc7kRefK8JCvONQrP2Z5AfVTX0LiQunSfIiMT2ctDRaVtIwWWCZj
-	 Qjsc1vwt5DMA8OVCT22xK+H/JpNYKZ6N56gNLOYCLDSu9/bm2VlpRBgTk1nD5m3FSi
-	 T3PwtEPF8lH0A==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 1231F44C0A4B;
-	Sat, 19 Dec 2026 21:15:29 +0100 (CET)
-Message-ID: <36b51d52-1f80-4e7a-af14-80e623f264d0@corp.free.fr>
-Date: Sat, 19 Dec 2026 21:15:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138F41F000DA;
+	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797712761;
+	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=J7zL9dViFkA7EkXDvxNntn/mUpzHUIptEmYwd0nZ4i0/6g6ieU23bzdBk8LBOaRqO
+	 P2BobDQxNHC1Z2zdE2gqff4KU5itLXRu2J20zZxLCeSjmM1/bk7T9N1/oMHhA+5W8l
+	 7zSO7l3D2iZfL8+/CaGDRBzQzrSkdnUsbbpXBJsj58hECIq07QbnoLdd5jSvE/YG5i
+	 z68XgeCw9AKdJsfwWmTovQ3T/QZJuJBlhyv/DE8wBfN0eRLLtJxeRsVTq20YKKrM7R
+	 G5tTgNv5ZnYUgNU9Br7r5jBXSMsNATUiX+d0YivUmCSaIRu/rdiVhVh86fwZOqrkMg
+	 bUd5FZ53DB0IQ==
+Date: Sat, 19 Dec 2026 12:39:20 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Austin Schuh <austin.linux@gmail.com>
+Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
+ <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
+ Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, Shuah
+ Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/9] sctp: fix abandoned messages, late fragments
+ and partial delivery
+Message-ID: <20261219123920.03e7d343@kernel.org>
+In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
+References: <20261213211121.1036527-1-austin.linux@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,39 +64,15 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 2/7] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
-Content-Language: en-US
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261217100953.1155893-1-acassen@corp.free.fr>
- <20261217100953.1155893-3-acassen@corp.free.fr>
- <aadc51cf-0d61-4e7e-81f1-377b27e73733@nvidia.com>
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <aadc51cf-0d61-4e7e-81f1-377b27e73733@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 2:27 PM, Jianbo Liu wrote:
-> What if we have "action skbedit mark 1 drop" before "action skbedit 
-> queue_mapping 1"? And if queue_mapping follows a CT action, how do we 
-> guarantee the packet is delivered to the requested queue on a CT miss?
-> 
-> So, how about restrict queue_mapping to a single action for now? We can 
-> relax it later if needed.
-agreed, more simple.
+On Sun, 13 Dec 2026 13:11:12 -0800 Austin Schuh wrote:
+> This series fixes six problems in the SCTP data path, found while working
+> on our userspace SCTP message bridge application, which uses PR-SCTP,
+> and adds selftests that reproduce each of them on an unmodified kernel.
 
+I'm going to assume without looking that at least one of the sashiko
+complaints is valid here since this is a v1
+-- 
 pw-bot: cr
