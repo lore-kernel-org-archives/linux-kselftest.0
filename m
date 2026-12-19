@@ -1,81 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702389;
-	b=Rk55C13IPkBPNTPVnpMKMBcx6YJiPnwcZVX5/X21gIyhytBvxHQRkIKvzBd4ZHHYz4S1
-	 ZmXi/REg1oGOuY0WdKY04HwIEq7w2K6rN6Hta2upjyRMw4z7QbHXhl4dB5QCqA+LxI4gZ
-	 bKz+gd/RfV7VXTK/1VKI73hwB9772Vs8WhcsahIYUzQHqzZDE1J0SfHHeMaWHrDWZQZLT
-	 K3MDX9M99QwIBg/cXTHt+fB1KOOAfKP3T+sDwDKFRdU8U9qNdDOllmc1U495xjXnOkFKk
-	 0BTYT5jCWrZbV6Ac8KigbNeaN+ZXfbbJhQMtclwAdSODz6HoOH/dOYGIXP5u+l/u3kA==
+	t=1797704600;
+	b=ipp4Q1SNuDDHCL9Rs9Snf9HfxCAXAGFtTxxup9AERZTEo/YI1vxF2x++JnwFRZyiUawy
+	 rWRsbvgroSll7g/rxq4BJ8PTDOPxBLHh+Vvcp/oGJoeo14FbDUORW8hdYT+NwFhyhB9IZ
+	 gEOSCaC9iX7BnFNy2qqajlUzSbDPq2P+Fxn1KRIPaEemVisZsTnPkjtmwdLYMtYU2Go1b
+	 WOjHbg5sgIf1bNdFCd4+TxiiDE2LD9udhapO/wfYcf9U30xdD54eO5pfBuzYNe+IH2ahP
+	 FxspfVhKapUmu1NCY//WlTbihGvH+IUHGwa3jdswk/8zyer2+Tu4qaLYDV1+7rvkPKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702389;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
-	b=hat+JUCSgfI4gJCSn2Rrjh7Nt1XPE3Ngv5zfJCashCSi4wKgTkZ4Stnoi8CCTcz/O6HQ
-	 PprJWzuJPFBa0jyIiqYAe/zeLp1hgEUY+XBeDSSGmEr6llMZMUVvXyo6PRSAK1UbvEoBX
-	 6bTznvfxHYQI5c9DLL9iZK3e2O5H9clS+6ukg0YaazUpPfJpkmqg2SafnB5yb8430/FYT
-	 qnOCkokU0Qp61P+abg73TIAVGPot8VyJYp5DBWJmpU8D2QSFRthBSyhDAx0jGWT8lUnzx
-	 gD/yRF5M8SC0+tXT680S+a8lYbstQXGMwGxgmumK4vGkJ/zdzPx0v6iVGnvU4LZCiVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704600;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=VAkmIBjbFMZdcOiTSCVs4Y3qCfLwbWiD3D3v9xwRfw8=;
+	b=V1x/kqoZR5qe4YVSYCJ4VEJmWWjVHmKbxF6KDu9y6FBRVJcWlQQ7McNBxVi88vPWaxe8
+	 PEg+MWdOTt8LLE6N1GbwB2s4fUmDhBWuDTjKl+Iq6e9vWIb/diNXt7nMNNUh6J7G02URr
+	 mqnzdZWBPLCpKAzXlogNLFDOh/VzuuzhwIpbOj1NjjalRjGvqecz4k1rs2JegGWefCl/r
+	 w4elW/mWf+mtWdR1MeapufIr++OgobS7AAAvDSHhWwgJItLlsq+WqUH0gKOdAbHUB8v/q
+	 ZkRfzFNGLiqtGjpGf3zc+oZXPvhWkBzmlvaJwa6O394RqyLr8GSHl6k0Qmwa1+Bfkbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldqhVU8r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A334;
-	Sat, 19 Dec 2026 17:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEE0606A32F;
+	Sat, 19 Dec 2026 18:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D56D1F000DA;
-	Sat, 19 Dec 2026 17:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldqhVU8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AD31F000DC;
+	Sat, 19 Dec 2026 18:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797702389;
-	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lRwA6XwRskON3JH7D7IGr/xveFQ5g04Uh+9sZ6XBZO75ZXHVHUJmdLTJnlRKhHeY1
-	 xq/a9a4nIHRfajX9C4OORq28/jTXssb7dPq4N59+g//ZS8xU2mL5nC0mY1tPCPwYw6
-	 Hh+9G4WBRDfv8wzTzGpqoPcCr9+YXSISHjMVFzA3/uIcJ/Cm0B9BIlekTivYJJ8QLe
-	 hetw0kNgl7lLFYsPC6VsHPfo/NDycFQlI6TaADSqypY86PdgfzBWlY47g1PcIsqL8s
-	 xmloBwo7xQgN9b+dVsKe8J0BsezwEWAiUAOAb4fbSrgOF0y+ti6FPuDWMCplc5S5aK
-	 sVtpne7rIILPA==
-From: Christian Brauner <brauner@kernel.org>
-To: Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>,
-	Jann Horn <jannh@google.com>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>,
-	containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
-Date: Sat, 19 Dec 2026 18:46:16 +0100
-Message-ID: <20261219-eindimensional-ergoss-ruppig-027f4f06050e@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner> <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner> <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com> <1797613639.94342a57146408d7@kernel.org>
+	s=k20260515; t=1797704600;
+	bh=VAkmIBjbFMZdcOiTSCVs4Y3qCfLwbWiD3D3v9xwRfw8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=ldqhVU8rHtmjxR3MeO2VvfAPnsMIa694FA1/yn4DYtN6FsCt7s7+hlhG7x2mlxx5X
+	 XrOVefQCouaZ51oF5+MjrB34IUmjWmzqI2k6LsL/vzZerGTQ5C7irx7YJEdvgLq2Wu
+	 0ZMIUhsoS5O68iTzq0HdTVaK129T5ABrqGz9HoLdzyw6T62E7xCoTfizquvj4woPxx
+	 aFp6wO85c6v+bQQyoVMYkmdWIC2jmhkkMVwD7GITAC3+bduh0+v1WK+NwfCYkBjPf6
+	 Tw+sA93k5TkibvFhFZ5+//hFNc4x5kmCkRYvPmW5xIYMHqyqKORSKNKYBzqr3w9qF7
+	 pju03JxXLPYhg==
+Content-Type: multipart/mixed; boundary="===============7637820415209241244=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,97 +49,88 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4224; i=brauner@kernel.org; h=from:subject:message-id; bh=sqNZLdtsfj7wNhYyuIws423ruQA2SLkStYyVnEVh2K8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJsLpmt3oeealRkxOwaG1As01icaWc7xBrn4dv oQOjWWVJnGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaybC6QAKCRCOsFbVPuyx LYBpD/9RwG0M0Nf47nmiaoKQZa24UXgwKWDla6rNXX0IR7/6KIkqseL54TzKGAaSa2CN4N7HCke g6pDWGjh4KMCx0Y4J46IE8iEZ+HTAwgiLxrm/2/dGX6sJmj+6/5rqGMRGSusQVhlkF5IxdK8AIH XdBxRQ0/b+vSlPTbFobwURUI6XF6euljj9Vo7yKfYq0WGzyYWIVKOuXEem0wAaVEm4XTNlI6Gkt pVYwMm2GYsk+eY6bJFLzLtBrABi/vr502BxQhTVBpmyrEUVjlGPRCDH3kNUVX8Jsd4xa146J9I6 t2O7rrPg7E6C5y81wzoTbwsnWjZooor8czxuVb+/MAPJwVXZYtP+FYqfX9QtLmfiu3eT5wTCKVe Grjovxzm96CuSoeNewuYLVpE9BUDvcn2uUCddJ+uIgf1q2flgV8d0H/TfUiFnlLNNZKXnhDdXjy hJXAWlR/6tD6eHGCNJDZGjQQ7HVjA88a/JaJ+YpEZeEnJh5B8XKGJwkJer1Sv6IIZiF+B8tC/rs w48GdINA6sIyd1f8NW1cQAgDG/BBkhwQ70F+pIv2uZm4Hk/PnBYohjLzO9fvDkUfMxDKUKm8zbQ 7rEEzv63D8dMuKsylKZaBC/Ofvl0PCqC9De1iWaGjcvjsfGOLp9tO4moDiPei/VineN3CsTOMLi a4kugIU5/B
- amWmQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Message-Id: <952b97bdfebd22f18634b0c1625c05b53db9525c5744b39a71bdeba158fc0c9b@mail.kernel.org>
+In-Reply-To: <20261219174615.3082633-1-m202672221@hust.edu.cn>
+References: <20261219174615.3082633-1-m202672221@hust.edu.cn>
+Subject: Re: [PATCH bpf-next v4 1/2] bpf: Free graph roots without taking the object lock
+From: bot+bpf-ci@kernel.org
+To: m202672221@hust.edu.cn,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat, 19 Dec 2026 18:23:18 +0000 (UTC)
 
-On Fri, Dec 18, 2026 at 09:26:24AM -0800, Kees Cook wrote:
-> I'd really like to do this without an escape hatch.
+--===============7637820415209241244==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+> bpf: Free graph roots without taking the object lock
+
+TL;DR: Commit message only: the lockless drain depends on a3a81d247651, but
+the Fixes: tag lets stable backports omit it, possibly causing list/rbtree
+corruption; consider a stable prerequisite tag.
+
+>     bpf: Free graph roots without taking the object lock
 >
-> I think we can avoid it because NNP doesn't have to be set on the entire
-> host. PID 1 and the container manager are root with all capabilities
-> anyway, so there's nothing they could gain by exec. It's enough if
-> everything else gets it when it's started, which is what CLONE_NNP does:
-
-Opting out PID 1 from NNP makes no sense whatsoever. NNP on PID 1 isn't
-about what PID 1 could gain by exec. The whole point is that everything
-PID 1 starts inherits it. So nothing it starts can ever gain privileges
-by exec in the initial user namespace. And that doesn't depend on every
-unit and every drop-in getting it right.
-
-I went into this at length in the other thread. openSUSE is working on
-making _everything_ NNP by setting NoNewPrivileges= for PID 1, including
-MicroOS as a container host. I gave Andy a summary of where that effort
-is at in [1] and [2].
-
-[1]: https://lore.kernel.org/r/20261118-stapeln-eckpunkte-lesbar-ee73537f474d@brauner
-[2]: https://lore.kernel.org/r/20261118-zufahrt-baubeginn-gutsbetrieb-c09004227e8f@brauner
-
-> systemd can do that today. The problem is only that NoNewPrivileges= in
-> system.conf sets NNP on PID 1 itself, so "Individual units cannot disable
-> this option".
-
-That's not a problem. That's exactly what we want.
-
-> As a default for all services, it can be turned off for the
-> one that needs it:
+>     BPF list heads and rbtree roots can be protected by a resilient spin
+>     lock. bpf_obj_free_fields() still requires a regular spin lock to
+>     destroy either root. If the object only has a resilient lock, cleanup
+>     warns and skips the root, leaking the references held by the container.
+>     Surviving refcounted nodes also retain their old owner.
 >
->   /etc/systemd/system/containerd.service.d/50-nnp.conf:
->     [Service]
->     NoNewPrivileges=no
-
-That's an escape hatch as well. And it's a lot wider than
-CLONE_CLEAR_NNP. Every container that containerd starts without a user
-namespace can then exec setuid binaries. And a setuid-root binary in
-there runs as root on the host. Andy said that this is worse than his
-patches and I agree.
-
->                                 NNP on PID 1,      NNP on each service
->                                 CLONE_CLEAR_NNP    but the manager
->   container without a userns    no                 yes
->   joining one, by setns()       no                 yes
+>     Since a3a81d247651 ("bpf: Cancel special fields on map value recycle"),
+>     map update and delete paths no longer drain roots while programs can
+>     still access the value. The remaining root cleanup runs at map
+>     teardown, in the memory allocator's element destructor, or after the
+>     last owning reference to a BPF object has been dropped. No BPF program
+>     can reach the root at that point.
 >
-> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
-> use user namespaces unless they're asked to, and "docker exec" would need
-> a way to clear NNP in setns(), too.
+>     Drop the lock argument from the two root destructors and drain both
+>     containers without taking a lock. Clear each node's linkage before
+>     publishing a NULL owner, then drop the container's reference. Keep
+>     accepting graph roots protected by either kind of lock.
+>
+>     Fixes: 0de2046137f9 ("bpf: Implement verifier support for rqspinlock")
+>     Suggested-by: Alexei Starovoitov <ast@kernel.org>
+>     Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
+>     Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 
-That's intended. The goal is to never honor setuid bits apart from user
-namespaces. So with NNP on PID 1 Docker and Kubernetes have to use user
-namespaces. And user namespace support after my idmapped mount work is
-now part of k8s by default. in For "docker exec" into such a container
-setns() could clear NNP as well. It already needs CAP_SYS_ADMIN in the
-target user namespace (see userns_install()).
+The lockless drain is only safe because of a3a81d247651, but the Fixes: tag
+points at 0de2046137f9, which makes stable kernels from v6.15 onward
+backport candidates, and many of them will not contain a3a81d247651.
 
-> If it turns out that we must have the flag, then Smack is
-> still missing.
+Before a3a81d247651, the update and delete paths called
+bpf_obj_free_fields() on live elements, for example in
+array_map_update_elem():
 
-Yes, Smack needs the hook as well.
+    copy_map_value(map, val, value);
+    bpf_obj_free_fields(array->map.record, val);
 
-> Is there a case that I've missed, and that only works with the flag? I
-> really really do not want to break the "never gets unset" contract.
+The old htab check_and_free_fields() did the same from htab_elem_free(),
+free_htab_elem() and htab_lru_map_delete_node().
 
-Yes, any container that needs setuid binaries on a system where PID 1
-has NNP. That's what's still missing on openSUSE (see [3]). E.g., sudo
-in toolbox and distrobox containers.
+On those paths another CPU can run a BPF program holding
+bpf_spin_lock(&val->lock) inside bpf_list_push_front(&val->head, ...) or
+bpf_rbtree_add().  The object lock was the only thing serialising that
+program against the drain.
 
-I had the same worry when Andy suggested this (see [4]). But whoever
-creates a user namespace already has all capabilities in it. So a
-setuid binary in there can't grant anything new. bprm_fill_uid()
-ignores the s*id bits if the owner isn't mapped and an unprivileged
-caller can't map host root. And fscaps only grant capabilities in the
-caller's user namespace.
+Without a3a81d247651, can list_for_each_safe()/list_del_init() and the
+rb_root reset in bpf_list_head_free()/bpf_rb_root_free() run concurrently
+with __bpf_list_add()/__bpf_rbtree_add() on the same root?  That would
+corrupt the list or tree and could free nodes still in use, turning a
+reference leak into memory corruption on a backport.
 
-Note that seccomp, Landlock and io_uring already accept CAP_SYS_ADMIN in
-the caller's user namespace instead of NNP. And LSMs can refuse to clear
-NNP through the new hook.
+Should the commit message mark a3a81d247651 as a stable prerequisite, for
+example:
 
-[3]: https://www.thkukuk.de/blog/no_new_privs/
-[4]: https://lore.kernel.org/r/20261118-professionell-kondition-kerzen-5dd23c1ee490@brauner
+  Cc: stable@vger.kernel.org # 6.15.x: a3a81d247651: bpf: Cancel special fields on map value recycle
 
-Any variant we come to agree must fundamentally honor the goal:
-NNP for _everything_ and non-NNP in user namespaces off.
+Backport selection keys on the Fixes: tag, so it would not otherwise see the
+dependency.
 
-Oh, and I also want user mode helpers to honor global NNP. Right now they don't
-and I have reworked them just recently. Next is to make them honor NNP so they
-can't be used in attacks to circumvent it.
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50520912687
+--===============7637820415209241244==--
