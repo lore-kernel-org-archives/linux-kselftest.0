@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702386;
-	b=g5o0YXX5IqTJSjtyoW/harPV06sWqb3lrxo3iQCp7rV/FQG/S2F//VLbqOUvTU2wmcB9
-	 zMO0+TAwSZsZCQ6J34x5oF0jYRm96w9n9CQWYW7Y2VUAuwvwmcW4Iwly35jNI1ys0Je8H
-	 osJ6x8z/9DKQdQKoItMCaJ4uHyrkvxiSjPdH2idsUnvIukJd/5cWghMAJ3JKdr/Cfzasx
-	 odHSBP6qX347kzGbINfqz5AzpeWvS467MIYXicXsuccNmqjD7dLuxe29RisV3X1lD681s
-	 CicLmKILIB1DltF4chYZyJ1dLoI5LUS/fVx282M3u7yfa2ZSoxX5AR2sNWmMGnoqHtQ==
+	t=1797702389;
+	b=Rk55C13IPkBPNTPVnpMKMBcx6YJiPnwcZVX5/X21gIyhytBvxHQRkIKvzBd4ZHHYz4S1
+	 ZmXi/REg1oGOuY0WdKY04HwIEq7w2K6rN6Hta2upjyRMw4z7QbHXhl4dB5QCqA+LxI4gZ
+	 bKz+gd/RfV7VXTK/1VKI73hwB9772Vs8WhcsahIYUzQHqzZDE1J0SfHHeMaWHrDWZQZLT
+	 K3MDX9M99QwIBg/cXTHt+fB1KOOAfKP3T+sDwDKFRdU8U9qNdDOllmc1U495xjXnOkFKk
+	 0BTYT5jCWrZbV6Ac8KigbNeaN+ZXfbbJhQMtclwAdSODz6HoOH/dOYGIXP5u+l/u3kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702386;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=t+U2hkGDtti5O1i7g/PGllsEQ/d6dV0UxcLWFohwHVU=;
-	b=1gWJgVbp686Dhnbjl2t6PZrbcXP8QmdOBQSf/+HzZq4B4z3GVe2aD2Ivf6/rabjPOj1Y
-	 9NWuZsKOnzgQKjDpbE5gS0L9LsIs5/zeC6rMLsSHzx9oLANvnwU0BnHNGrEqdqI1qwbdg
-	 wuMEau1wJnE7ExTR8BU6aeLCVF6Alj3MxrTi5Emq+bnBNTI4S8fgbFVYQw2NFQJ3jqJVf
-	 dxwx8XXB0odTvsacd67Ue5MTNUnwLznuj1P1Fsz1/aYL5eck9X8N/+RsBy8SNg41Q4TxZ
-	 lFVeaIhf0PAm/BuswvRdQXaS+1l4RvJT3Z7eUU3O4JoflNwY6D5cCu9v6fzaVshZCaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	b=hat+JUCSgfI4gJCSn2Rrjh7Nt1XPE3Ngv5zfJCashCSi4wKgTkZ4Stnoi8CCTcz/O6HQ
+	 PprJWzuJPFBa0jyIiqYAe/zeLp1hgEUY+XBeDSSGmEr6llMZMUVvXyo6PRSAK1UbvEoBX
+	 6bTznvfxHYQI5c9DLL9iZK3e2O5H9clS+6ukg0YaazUpPfJpkmqg2SafnB5yb8430/FYT
+	 qnOCkokU0Qp61P+abg73TIAVGPot8VyJYp5DBWJmpU8D2QSFRthBSyhDAx0jGWT8lUnzx
+	 gD/yRF5M8SC0+tXT680S+a8lYbstQXGMwGxgmumK4vGkJ/zdzPx0v6iVGnvU4LZCiVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A37B606A32F;
-	Sat, 19 Dec 2026 17:46:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A37B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMA2H0nowiZre6EpAA--.60642S2;
-	Sun, 20 Dec 2026 01:46:16 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wBHQFfnwiZrUScPAA--.31399S2;
-	Sun, 20 Dec 2026 01:46:15 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v4 1/2] bpf: Free graph roots without taking the object lock
-Date: Sun, 20 Dec 2026 01:46:15 +0800
-Message-ID: <20261219174615.3082633-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219160616.2099464-1-m202672221@hust.edu.cn>
-References: <20261219160616.2099464-1-m202672221@hust.edu.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A334;
+	Sat, 19 Dec 2026 17:46:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D56D1F000DA;
+	Sat, 19 Dec 2026 17:46:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702389;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lRwA6XwRskON3JH7D7IGr/xveFQ5g04Uh+9sZ6XBZO75ZXHVHUJmdLTJnlRKhHeY1
+	 xq/a9a4nIHRfajX9C4OORq28/jTXssb7dPq4N59+g//ZS8xU2mL5nC0mY1tPCPwYw6
+	 Hh+9G4WBRDfv8wzTzGpqoPcCr9+YXSISHjMVFzA3/uIcJ/Cm0B9BIlekTivYJJ8QLe
+	 hetw0kNgl7lLFYsPC6VsHPfo/NDycFQlI6TaADSqypY86PdgfzBWlY47g1PcIsqL8s
+	 xmloBwo7xQgN9b+dVsKe8J0BsezwEWAiUAOAb4fbSrgOF0y+ti6FPuDWMCplc5S5aK
+	 sVtpne7rIILPA==
+From: Christian Brauner <brauner@kernel.org>
+To: Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>,
+	Jann Horn <jannh@google.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>,
+	containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Sat, 19 Dec 2026 18:46:16 +0100
+Message-ID: <20261219-eindimensional-ergoss-ruppig-027f4f06050e@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner> <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner> <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com> <1797613639.94342a57146408d7@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,180 +85,97 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4224; i=brauner@kernel.org; h=from:subject:message-id; bh=sqNZLdtsfj7wNhYyuIws423ruQA2SLkStYyVnEVh2K8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJsLpmt3oeealRkxOwaG1As01icaWc7xBrn4dv oQOjWWVJnGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaybC6QAKCRCOsFbVPuyx LYBpD/9RwG0M0Nf47nmiaoKQZa24UXgwKWDla6rNXX0IR7/6KIkqseL54TzKGAaSa2CN4N7HCke g6pDWGjh4KMCx0Y4J46IE8iEZ+HTAwgiLxrm/2/dGX6sJmj+6/5rqGMRGSusQVhlkF5IxdK8AIH XdBxRQ0/b+vSlPTbFobwURUI6XF6euljj9Vo7yKfYq0WGzyYWIVKOuXEem0wAaVEm4XTNlI6Gkt pVYwMm2GYsk+eY6bJFLzLtBrABi/vr502BxQhTVBpmyrEUVjlGPRCDH3kNUVX8Jsd4xa146J9I6 t2O7rrPg7E6C5y81wzoTbwsnWjZooor8czxuVb+/MAPJwVXZYtP+FYqfX9QtLmfiu3eT5wTCKVe Grjovxzm96CuSoeNewuYLVpE9BUDvcn2uUCddJ+uIgf1q2flgV8d0H/TfUiFnlLNNZKXnhDdXjy hJXAWlR/6tD6eHGCNJDZGjQQ7HVjA88a/JaJ+YpEZeEnJh5B8XKGJwkJer1Sv6IIZiF+B8tC/rs w48GdINA6sIyd1f8NW1cQAgDG/BBkhwQ70F+pIv2uZm4Hk/PnBYohjLzO9fvDkUfMxDKUKm8zbQ 7rEEzv63D8dMuKsylKZaBC/Ofvl0PCqC9De1iWaGjcvjsfGOLp9tO4moDiPei/VineN3CsTOMLi a4kugIU5/B
+ amWmQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMA2H0nowiZre6EpAA--.60642S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Wr47CFWfCFyxAr17Aw4fKrg_yoWxGF47p3
-	ZxGF9xCr48Xw4kWw4DJa1kuw4fZa1UWw4jkay0k34FyrsY9rZFqFn29F97ZFyYyrZ7Gr4q
-	yr4jgr90vr1kZF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQjb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14
-	v26r4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26F4j6r4U
-	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw
-	1lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCF
-	x2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14
-	v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY
-	67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2
-	IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bVc_fUUUUU=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-BPF list heads and rbtree roots can be protected by a resilient spin
-lock. bpf_obj_free_fields() still requires a regular spin lock to
-destroy either root. If the object only has a resilient lock, cleanup
-warns and skips the root, leaking the references held by the container.
-Surviving refcounted nodes also retain their old owner.
+On Fri, Dec 18, 2026 at 09:26:24AM -0800, Kees Cook wrote:
+> I'd really like to do this without an escape hatch.
+>
+> I think we can avoid it because NNP doesn't have to be set on the entire
+> host. PID 1 and the container manager are root with all capabilities
+> anyway, so there's nothing they could gain by exec. It's enough if
+> everything else gets it when it's started, which is what CLONE_NNP does:
 
-Since a3a81d247651 ("bpf: Cancel special fields on map value recycle"),
-map update and delete paths no longer drain roots while programs can
-still access the value. The remaining root cleanup runs at map
-teardown, in the memory allocator's element destructor, or after the
-last owning reference to a BPF object has been dropped. No BPF program
-can reach the root at that point.
+Opting out PID 1 from NNP makes no sense whatsoever. NNP on PID 1 isn't
+about what PID 1 could gain by exec. The whole point is that everything
+PID 1 starts inherits it. So nothing it starts can ever gain privileges
+by exec in the initial user namespace. And that doesn't depend on every
+unit and every drop-in getting it right.
 
-Drop the lock argument from the two root destructors and drain both
-containers without taking a lock. Clear each node's linkage before
-publishing a NULL owner, then drop the container's reference. Keep
-accepting graph roots protected by either kind of lock.
+I went into this at length in the other thread. openSUSE is working on
+making _everything_ NNP by setting NoNewPrivileges= for PID 1, including
+MicroOS as a container host. I gave Andy a summary of where that effort
+is at in [1] and [2].
 
-Fixes: 0de2046137f9 ("bpf: Implement verifier support for rqspinlock")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- include/linux/bpf.h  |  6 ++----
- kernel/bpf/helpers.c | 48 +++++++++-----------------------------------
- kernel/bpf/syscall.c |  8 ++------
- 3 files changed, 13 insertions(+), 49 deletions(-)
+[1]: https://lore.kernel.org/r/20261118-stapeln-eckpunkte-lesbar-ee73537f474d@brauner
+[2]: https://lore.kernel.org/r/20261118-zufahrt-baubeginn-gutsbetrieb-c09004227e8f@brauner
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 953037925..8b99a3c91 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -675,10 +675,8 @@ void copy_map_value_locked(struct bpf_map *map, void *dst, void *src,
- void bpf_timer_cancel_and_free(void *timer);
- void bpf_wq_cancel_and_free(void *timer);
- void bpf_task_work_cancel_and_free(void *timer);
--void bpf_list_head_free(const struct btf_field *field, void *list_head,
--			struct bpf_spin_lock *spin_lock);
--void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
--		      struct bpf_spin_lock *spin_lock);
-+void bpf_list_head_free(const struct btf_field *field, void *list_head);
-+void bpf_rb_root_free(const struct btf_field *field, void *rb_root);
- u64 bpf_arena_get_kern_vm_start(struct bpf_arena *arena);
- u64 bpf_arena_get_user_vm_start(struct bpf_arena *arena);
- /*
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index b35b37ca0..d0ac8c76e 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2348,42 +2348,22 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- }
- EXPORT_SYMBOL_GPL(bpf_base_func_proto);
- 
--void bpf_list_head_free(const struct btf_field *field, void *list_head,
--			struct bpf_spin_lock *spin_lock)
-+/*
-+ * These helpers run only when the object containing the root is freed.
-+ * No BPF program can reach the root at that point, so no lock is needed.
-+ */
-+void bpf_list_head_free(const struct btf_field *field, void *list_head)
- {
--	struct list_head *head = list_head, drain, *pos, *n;
--	unsigned long flags;
-+	struct list_head *head = list_head, *pos, *n;
- 
- 	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
- 	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
--	INIT_LIST_HEAD(&drain);
- 
--	/* Do the actual list draining outside the lock to not hold the lock for
--	 * too long, and also prevent deadlocks if tracing programs end up
--	 * executing on entry/exit of functions called inside the critical
--	 * section, and end up doing map ops that call bpf_list_head_free for
--	 * the same map value again.
--	 */
--	local_irq_save(flags);
--	__bpf_spin_lock(spin_lock);
--	if (!head->next || list_empty(head))
--		goto unlock;
-+	if (!head->next)
-+		return;
- 	list_for_each_safe(pos, n, head) {
- 		struct bpf_list_node_kern *node;
- 
--		node = container_of(pos, struct bpf_list_node_kern, list_head);
--		WRITE_ONCE(node->owner, BPF_PTR_POISON);
--		list_move_tail(pos, &drain);
--	}
--unlock:
--	INIT_LIST_HEAD(head);
--	__bpf_spin_unlock(spin_lock);
--	local_irq_restore(flags);
--
--	while (!list_empty(&drain)) {
--		struct bpf_list_node_kern *node;
--
--		pos = drain.next;
- 		node = container_of(pos, struct bpf_list_node_kern, list_head);
- 		list_del_init(pos);
- 		/* Ensure __bpf_list_add() sees the node as unlinked. */
-@@ -2409,28 +2389,18 @@ unlock:
- 	    pos && ({ n = rb_next_postorder(pos); 1; }); \
- 	    pos = n)
- 
--void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
--		      struct bpf_spin_lock *spin_lock)
-+void bpf_rb_root_free(const struct btf_field *field, void *rb_root)
- {
- 	struct rb_root_cached orig_root, *root = rb_root;
- 	struct bpf_rb_node_kern *node;
- 	struct rb_node *pos, *n;
--	unsigned long flags;
- 	void *obj;
- 
- 	BUILD_BUG_ON(sizeof(struct rb_root_cached) > sizeof(struct bpf_rb_root));
- 	BUILD_BUG_ON(__alignof__(struct rb_root_cached) > __alignof__(struct bpf_rb_root));
- 
--	local_irq_save(flags);
--	__bpf_spin_lock(spin_lock);
- 	orig_root = *root;
--	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
--		node = rb_entry(pos, struct bpf_rb_node_kern, rb_node);
--		WRITE_ONCE(node->owner, BPF_PTR_POISON);
--	}
- 	*root = RB_ROOT_CACHED;
--	__bpf_spin_unlock(spin_lock);
--	local_irq_restore(flags);
- 
- 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
- 		obj = pos;
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 53b4d5c84..7fb0b552a 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -871,14 +871,10 @@ void bpf_obj_free_fields(const struct btf_record *rec, void *obj)
- 			unpin_uptr_kaddr(*(void **)field_ptr);
- 			break;
- 		case BPF_LIST_HEAD:
--			if (WARN_ON_ONCE(rec->spin_lock_off < 0))
--				continue;
--			bpf_list_head_free(field, field_ptr, obj + rec->spin_lock_off);
-+			bpf_list_head_free(field, field_ptr);
- 			break;
- 		case BPF_RB_ROOT:
--			if (WARN_ON_ONCE(rec->spin_lock_off < 0))
--				continue;
--			bpf_rb_root_free(field, field_ptr, obj + rec->spin_lock_off);
-+			bpf_rb_root_free(field, field_ptr);
- 			break;
- 		case BPF_LIST_NODE:
- 		case BPF_RB_NODE:
--- 
-2.34.1
+> systemd can do that today. The problem is only that NoNewPrivileges= in
+> system.conf sets NNP on PID 1 itself, so "Individual units cannot disable
+> this option".
 
+That's not a problem. That's exactly what we want.
+
+> As a default for all services, it can be turned off for the
+> one that needs it:
+>
+>   /etc/systemd/system/containerd.service.d/50-nnp.conf:
+>     [Service]
+>     NoNewPrivileges=no
+
+That's an escape hatch as well. And it's a lot wider than
+CLONE_CLEAR_NNP. Every container that containerd starts without a user
+namespace can then exec setuid binaries. And a setuid-root binary in
+there runs as root on the host. Andy said that this is worse than his
+patches and I agree.
+
+>                                 NNP on PID 1,      NNP on each service
+>                                 CLONE_CLEAR_NNP    but the manager
+>   container without a userns    no                 yes
+>   joining one, by setns()       no                 yes
+>
+> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
+> use user namespaces unless they're asked to, and "docker exec" would need
+> a way to clear NNP in setns(), too.
+
+That's intended. The goal is to never honor setuid bits apart from user
+namespaces. So with NNP on PID 1 Docker and Kubernetes have to use user
+namespaces. And user namespace support after my idmapped mount work is
+now part of k8s by default. in For "docker exec" into such a container
+setns() could clear NNP as well. It already needs CAP_SYS_ADMIN in the
+target user namespace (see userns_install()).
+
+> If it turns out that we must have the flag, then Smack is
+> still missing.
+
+Yes, Smack needs the hook as well.
+
+> Is there a case that I've missed, and that only works with the flag? I
+> really really do not want to break the "never gets unset" contract.
+
+Yes, any container that needs setuid binaries on a system where PID 1
+has NNP. That's what's still missing on openSUSE (see [3]). E.g., sudo
+in toolbox and distrobox containers.
+
+I had the same worry when Andy suggested this (see [4]). But whoever
+creates a user namespace already has all capabilities in it. So a
+setuid binary in there can't grant anything new. bprm_fill_uid()
+ignores the s*id bits if the owner isn't mapped and an unprivileged
+caller can't map host root. And fscaps only grant capabilities in the
+caller's user namespace.
+
+Note that seccomp, Landlock and io_uring already accept CAP_SYS_ADMIN in
+the caller's user namespace instead of NNP. And LSMs can refuse to clear
+NNP through the new hook.
+
+[3]: https://www.thkukuk.de/blog/no_new_privs/
+[4]: https://lore.kernel.org/r/20261118-professionell-kondition-kerzen-5dd23c1ee490@brauner
+
+Any variant we come to agree must fundamentally honor the goal:
+NNP for _everything_ and non-NNP in user namespaces off.
+
+Oh, and I also want user mode helpers to honor global NNP. Right now they don't
+and I have reworked them just recently. Next is to make them honor NNP so they
+can't be used in attacks to circumvent it.
