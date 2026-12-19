@@ -1,128 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662490;
-	b=zjoqdWqKL+fuNslJXRG2GaaR68laKoBHcRj0GeVdbYOzPS8jO+KuQrhME6mZ4G46zi6i
-	 RRCubIjfgMhZ/s/gS3NZpECKeTC8hdrfdpxoXAmw7dV+dd33TGEP/ntdZ71RUNrdKkgjS
-	 l37CfwWIyFpNWVDAT0vYeqB4o/K+IFG36Q1nAgJmW+tnApdU5XDkyeiXNAPB9TONRJb5m
-	 PSdv/LQTUn1pfpNnTxVDEIUVk5bhVqyIW//QjmXWYJ1KigcMuQigamHtoyewQW7rQosY7
-	 7vcQ2hBstOPulikKXmAE3bIYPk7MFQGR8Q3YSp1vgM+aYTbYuAoR9s+3fAaQr++5AwA==
+	t=1797662782;
+	b=oSzujmaWu06oQxzHHqppguhg2oD1HL1WZweLY2rQq8kQZeaHSPLClOimnzLpjirDOf3M
+	 1hg9KHgxis5RGXnchwkPpfeKEs3fhQ5odf3dP8PTtVjO5oUrGTKkPES29Lf4TcldlkrMG
+	 DJd2T0WqaLNecw7dnii7F1M/kWKaMrPuQ6F35CQtLrqvK8P/wuEGs0INm+ih6YbcCbRlt
+	 YcZUmT4yap9XmS2ImyYLUiiZ+iwwDxmBNFZeFqMePFTHZKy/Ta6Jqlos0xA+F08VAkJQp
+	 WmmB0ZcWNF3Cq76ZIqAXDft5SDwFcVB/G03Wz7Cie4647fE5U2CIR/8TH/WCo+qotPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-	b=ThxOF0QtENsXW3HOdSe+SFLX49Q/LIItHpLUT9wRd4IrkiMxZ7vCy3tnTNmw8EcwNryv
-	 vUlrJjgU2jeZ9P2XQWdmqcYnpOA1upHUi6yLLWAeXwx55ipelOSeigGiGX6nYf+FB6J5i
-	 reBiJkMzhzgzsMj4+YAZCMUSapfSljfFt9z2ALvHckNHYk1vKTudIzKqN1dg2VfUPFL8c
-	 I+yjJn15TYZozdo3GkErH0TQGOAAoWoQsPurOY3vUCJh+xx5nKyHwSXSfdHLHq+qKb6WC
-	 rgAnspa4HrmHkB5c2SV46sNIImiYwZb1FnZaSS2uc493oZbgukfz03K/d81YI0Q0Z1A==
+	bh=wr6T3HhyGNCiFZCmeQZbASws2ZL856haJuuEAp3b/Us=;
+	b=RvabZ9WNnN6KwjRXfI/oaR1rNsTxS3LoutNLaw7k8+hgYtwnH2TaOsiwM/xnX6Ic3cUE
+	 8XOP3JxLZ0c4WbysXR/Eob4uLXaV5pZ/PRoucnXbHjwyKNoKuLDWNvzzfsuo+ipUPd5QN
+	 OAwuWUZ7PIb3LzT54MHbzsX9tgN8TKSYN2sIEd9vfwTyRZYqlFk0AcH6T5sPi/3GMIN+I
+	 928bAfYQVC0GyFDFRgJtzp0ehtrSFzZy4w4Nz32iNUi0wLkHPAwLbs7OLfw5PfbuppSZf
+	 VPHFLhVkkaWpIKcWKr6DwYHaNuq3Z4TCJxu0it3/IKKNYln+yl6CCVG5A+CPV454zFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ES3WUKkF;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345C8606A332
-	for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 06:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345C8606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF37606A32D
+	for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 06:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF37606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHY65QWU
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f037541aefso934893e0c.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 22:41:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ES3WUKkF
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so1502023241.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 18 Dec 2026 22:46:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797662489; x=1798267289; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=sHY65QWUXRHM6rCigv0LNU2feXZ2M1Y8z91j16Sv/AdVGmc2CUDRy9kwMfluBpOag5
-         ypGLWMnwB7TBlMPNMIXSMKxjp8Z+qil0B/LbLa7/41pG1e3bvgeui8fYpT4RLsgGEFWU
-         EzezaQU0M2r6w2IrvRBGNks8Z12f73WbL40ydoC/upA+Sj7szGxPo2KgeqlmmcgTSuis
-         bHuXk+OROel7zfMNI9pHpPqGYpDlLo8pcYkCL03KqVgignyzBXgU4exOGmcO0UrSDodw
-         4QQzIFT/nTU/Q7ZF6LZqoFkA27+OGhM8td31VQ8fCZ1wBuuDX5zcNHz3KSEkcClt47cG
-         STmQ==
+        d=gmail.com; s=20260707; t=1797662780; x=1798267580; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wr6T3HhyGNCiFZCmeQZbASws2ZL856haJuuEAp3b/Us=;
+        b=ES3WUKkFjCnfQYtcCsdvgwQQaMNbQg2MOTgi7vPKUbrErFQ/hmiOf0wZ7lFrPQIKmB
+         M7NZksy1IJIzt4IT1yDEH84+R9Glnnsmbw9x/xpwjP19CGe5RqmNsJv6nZnclUo6hOX1
+         ndB/LCV74tUQ2v5f5S92OZGT8nPEUwrE6iTrctlO7+ZBUzVRxzs+KuRb+UX00yFaUMvY
+         LtnxZpOiLF8Bwg1dehMfP9DMPXQlm0xcW6m8yu3ZUUytb1LNp3pd7/28SeZvIjRZNVLv
+         qBs7U+9E9/hIHQ5eSh4zsAYqcz4jI5se0dqYY2hk3SeITK9XrPPbOz+FAd5loetXlLIQ
+         6vPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797662489; x=1798267289;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797662780; x=1798267580;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CPPku/Tiqqtm1PM/1r/gmqLT3srQWzBdYhH/RsAuLmc=;
-        b=y3bXlJ8Dp+M5b92EwgS2QrkR5ThGfLGlGqZEuFKhYcI5XGMmjoNGEnDSexGeMSNkSa
-         ITPZegZWqsCeXZyZ9A6exBnuVCLpdCc+FyeItPfOrnMsDxWLiyJ1vqChEIB05IE38GBP
-         pz2xfoKh7XuUAKayUdViHXEzUyqku5T+CbFGEDxxdyvSulmsdF5fRqWbynZBvIRALObG
-         iBqhNGpW7D+hKZtVjQXNIk87eiMw4yXsleJDVZCIvsWuerbwW2iB/k7uzAFtjM6tUGQ+
-         JzdqIR1fZilD8cfCg2OiEBuAXNCzpPolhnfgvuNGvdANhp9H+WJQ5MtJAYyOurDXlCj5
-         edmg==
-X-Forwarded-Encrypted: i=1; AL+hErHyo3z+g8H+pTBSjbuKrKGrwkHs3FQp40hPv2M0apVRdUYJ2GyciB8NqN5PjxLm9TZKajss5y1wm3ykAI8J24k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaFw8ww9NQQ4JsqjblKERPAuYdLwV1BTuSTMVNDeX/akcf4tXy
-	cCyB7ay6UgyY/QAmFHbeH8+DceODnzgV/svyNF7Q5ZIhQYILE8x3KUG2
-X-Gm-Gg: AZFdTZfeUEL3SyMNCMUNtOsE73E5cFSwErGLaUDMvw5R/M5CBfSjDbFAqzrZX1jw371
-	NKABWhfQdMMm2kHuqOw7da1DpmVlybLFpYkxj61uuf/pW/aIyLE1sZsdvdPnDEzoNBau+J77kqL
-	OmFMtxZ+XLdQEMnF1idXIRKO1TWJqA0Z5WCST6w8J4IgILVf8ZAx71NW7Ib+GxsoWoioQui4C4o
-	BZPp6lkJ7EJDP6rnNBjcyRZErZmH2RM2Eqk0v6NQcKNu6O9jpnNIcr6nlKlwXwedfVi4VRExI82
-	Kr5tMs9BPSEwBVbFDtUMgqAR8G4BR2aTssa3Wqj8rAHKGxQ208bOOa19UiB7MNMUXkXCkwQvMLY
-	AZ5/kmCuMd//DMJfZjYkzGb46EXGtrgUv6fTPWMoMWsxYUfm38QAGpaqr2K4HyK6lSqWRhm7x4y
-	L08nsRD1r03z7SPiFmdEgObFolDBvGC3jmqgKVIQ6/L9HqtzqqPDejAi1Zh7lTw2dAoaXkAD/Gf
-	KmyaNUDOk8xoF3dNtpXXNgaIc2puap70MUKJl553suiz0ZH1DiKOhUoztqjX2hXpTmL0YhZuE6F
-	SkFLaTqCDPOCwkcrNMEwhmEy0KwfSp0+pxXYLIyFYOwOf5eaIlgCtp2+76omowWrKo42vF/WNSD
-	h/8WU+1iROuPcYVhq7olmGhyHnOA8iq4NOmDl8Y0dancLObD8+t4u41uRanEQP3AAeezma++DE3
-	3o
-X-Received: by 2002:a05:6122:3127:b0:5f1:ba8b:f4ec with SMTP id 71dfb90a1353d-5f1d89592e0mr256580e0c.5.1797662488928;
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
+        bh=wr6T3HhyGNCiFZCmeQZbASws2ZL856haJuuEAp3b/Us=;
+        b=y7J9A7Xh21kxKzzLa29eF4Ya4NdP+k0Z7HeKlwj2e+Dn/iUCTR+owVnqZ9x0c7KwUF
+         kKb1MqNOFNxwEZvrlkyd4njEKal1RLsrbr+J3YUUWtwjgyTA4bvsH70ZNhhVhL3RVm16
+         FkHEEqzs2tu7cHCzOcsKU5T6Iypk0kN2pUXK1FFFGdaSJBaKv7dLRep8sx+pLXJQyF3Y
+         HbE/klHYqIE7IsBFNAD1CihhI5JKpYW5FMoMReANLrLfiVl6w6I1Uv0DUz08tXZjAhHn
+         PJhrf4pI4PhGsdZtc0gB6Q6X0vom6iJbeUzfkQLuZ2P6MXJQQhVwX/cvjONjU798W/k3
+         ixqA==
+X-Forwarded-Encrypted: i=1; AL+hErHdK00XSUKzjXW2O4HZgDzHpC/mSc8ebh1ow8W6Cjtp5XB641r3liZjt+d1IiMtwLdwaJG4pGvxsEWe4Rl2CeI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlJsI/XaI3P9sNoYSc9U4NDL8bnJPL++yg+lUkshg3O5GM5kkt
+	Z+buqz74DidZYyKuJDCl2SvBmfTJFmb3LiwfNti4VmGwfIOXC1m6AHw0
+X-Gm-Gg: AZFdTZdkmSz2MfA5iDAjopYTM8i2ACPueQ/XoP2pssui+MfmGS+ydayqT3xY0FYsiuv
+	xjrU3bdfuMEQ+1aNW/dbShUFHtEDroUzncMSwgDqvBzq7ZSnn5cqo4nEU+yXMQgjJAQa181H/mW
+	6m8XNGGfdojEgCepmB43+pmHqTb4wJNHVXlYywfXAb4hlEiWP9v57RSG01RmfMuAXBj/GWmA8v1
+	b1iowmNTSPW1sXQW2Zqw4UWHypRDL/iDkMvrYtM8YwgglFJieBMn2O+fyayPncwD8EmBKe/zw0A
+	Rtl7BWTKIQ5272RO+rpa+Os2TG6Sa5zB9rC9CeCvqdV6iebG2uNviMYv71us6RR0hynn8waKfOD
+	npFVLUQWRAgTgu9BOejl4ltPcmk9F9GVADRs6X0B9Itn07jy+Wc78zqLaKz1ejZ17hUlOfSf1fP
+	Q9HLTTpaYu8zLQChDEw3jVegiK8IrwmOGfCijHpe0kvt+7s7njMxdm/tkMnq8E0I9c6ZmHmvQm3
+	xOVOqIBiV3ISw9xXrhYQ8fr6m3SVVT0OVCi+2Kvm/A58Bkvr1Z15YdhVg+ymgv1AzsCMX3Kq4Jg
+	qZszpEQJXkofoIpFJg+5hR+pNi0VeQN6iLg3GWwENITOiwqcHmAdCj5OIk4/BtLg+qWU3mZ74jd
+	PbnPCvhw6D09WtNL7sJ7D4t/pRuRp5xavsA4o2AcrlZvXPbcRTlXcWp8=
+X-Received: by 2002:a05:6102:b15:b0:7cb:bda3:27ab with SMTP id ada2fe7eead31-7dd9088bb6fmr260768137.13.1797662780497;
+        Fri, 18 Dec 2026 22:46:20 -0800 (PST)
 Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm229083e0c.6.2026.12.18.22.41.27
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35922cf99sm227657241.3.2026.12.18.22.46.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:41:28 -0800 (PST)
+        Fri, 18 Dec 2026 22:46:19 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 22:41:26 -0800
-Message-Id: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
-Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
- protection requests
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "John Fastabend" <john.fastabend@gmail.com>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
- Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Shuah Khan" <shuah@kernel.org>, <davem@davemloft.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "KP Singh" <kpsingh@kernel.org>, "Tao Chen"
- <chen.dylane@linux.dev>, "Mykyta Yatsenko" <yatsenko@meta.com>, "Leon
- Hwang" <leon.hwang@linux.dev>, "Anton Protopopov"
- <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
- Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>,
- "Rong Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
- "Nathan Chancellor" <nathan@kernel.org>, "Kees Cook" <kees@kernel.org>,
- "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>,
- <mkoutny@suse.com>, "Jan Hendrik Farr" <kernel@jfarr.cc>, "Christian
- Brauner" <brauner@kernel.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Brian Gerst" <brgerst@gmail.com>, "Masahiro Yamada"
- <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
- Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon"
- <paul.chaignon@gmail.com>, "Lance Yang" <lance.yang@linux.dev>, "Jiayuan
- Chen" <jiayuan.chen@linux.dev>, "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry Song"
- <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>,
- <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>,
- <cgroups@vger.kernel.org>, <linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+Date: Fri, 18 Dec 2026 22:46:16 -0800
+Message-Id: <DNOI9QK4NOK4.1LZNQ16ROF6OO@gmail.com>
+Cc: "Alan Maguire" <alan.maguire@oracle.com>, <bpf@vger.kernel.org>,
  <linux-kselftest@vger.kernel.org>
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <cover.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
+Subject: Re: [PATCH bpf 2/3] libbpf: Reject split base BTF in
+ btf__relocate()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: <John.Earle@Blackchamber.io>, "John Earle via B4 Relay"
+ <devnull+John.Earle.Blackchamber.io@kernel.org>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Shuah Khan" <shuah@kernel.org>
+In-Reply-To: <20261215-btf-relocate-split-base-v1-2-5d742a416c02@Blackchamber.io>
+References: <20261215-btf-relocate-split-base-v1-0-5d742a416c02@Blackchamber.io> <20261215-btf-relocate-split-base-v1-2-5d742a416c02@Blackchamber.io>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -134,36 +109,52 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
-> arm that claims something userspace cannot do.  The workload places a
-> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
-> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
-> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
-> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+On Tue, Dec 15, 2026 at 04:34 PM John Earle via B4 Relay <devnull+John.Earle.Blackchamber.io@kernel.org> wrote:
+> against split base BTF has therefore never worked, so reject it with
+> -EINVAL and a warning.
 
-No. This workload doesn't need bpf or an agent. One write is enough:
+-EINVAL is enough. kbuild distills module BTF only against vmlinux.
 
-  echo max > T/A/memory.low
+> +	/* Base name offsets index base_name_cnt[], which is sized by base BTF's
 
-Then reclaim skips A as long as B has pages to reclaim:
+No text after /* in a multi-line comment. Same in patch 3.
+Drop this comment. pr_warn() says enough.
 
-  shrink_node_memcgs(T)
-    mem_cgroup_calculate_protection(T, A)   elow = max
-    mem_cgroup_below_low(T, A)              elow >= usage, skip A
+> +	if (btf__base_btf(base_btf)) {
 
-The prog gets the same skip, but only after A loses pages.
-That wait can help only B and C. The cover shows no gain for them.
+This checks only the new base. The old base has the same bug.
+With the BTFs from the 2nd test in patch 3:
 
-Tejun asked for a realistic case that user space can't handle:
-https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
-Pls don't respin without a workload where the prog beats a static
-memory.low.
+  btf7 = btf__new_empty_split(btf6)
+  btf__relocate(btf7, btf1)
+    r.str_map = calloc(2, sizeof(__u32))    <- btf6 has only "m"
+    btf_relocate_map_distilled_base()
+      r->str_map[5] = base_t->name_off      <- "s1" of btf5, overflow
 
-> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
-> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+Reject both.
 
-Shakeel's newer RFC removes the call that high_policy() defers:
-https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
-Then patch 2 has nothing to hook.
+No need for 74 lines of selftest for two argument checks. Drop patch 3.
+
+The repro is contrived. br_netfilter doesn't need bridge as a base.
+Pls fold patches 1 and 2 and resend as [PATCH bpf-next v2].
+
+diff --git a/tools/lib/bpf/btf_relocate.c b/tools/lib/bpf/btf_relocate.c
+index e55dd75..5ccff92 100644
+--- a/tools/lib/bpf/btf_relocate.c
++++ b/tools/lib/bpf/btf_relocate.c
+@@ -452,8 +452,12 @@ int btf_relocate(struct btf *btf, const struct btf *base_btf, __u32 **id_map,
+ 	__u32 id, i;
+ 
+ 	r.dist_base_btf = btf__base_btf(btf);
+-	if (!base_btf || r.dist_base_btf == base_btf)
++	if (!base_btf || !r.dist_base_btf || r.dist_base_btf == base_btf)
+ 		return -EINVAL;
++	if (btf__base_btf(base_btf) || btf__base_btf(r.dist_base_btf)) {
++		pr_warn("base BTF for relocation must not be split BTF\n");
++		return -EINVAL;
++	}
+ 
+ 	r.nr_dist_base_types = btf__type_cnt(r.dist_base_btf);
+ 	r.nr_base_types = btf__type_cnt(base_btf);
 
 pw-bot: cr
