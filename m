@@ -1,45 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704600;
-	b=ipp4Q1SNuDDHCL9Rs9Snf9HfxCAXAGFtTxxup9AERZTEo/YI1vxF2x++JnwFRZyiUawy
-	 rWRsbvgroSll7g/rxq4BJ8PTDOPxBLHh+Vvcp/oGJoeo14FbDUORW8hdYT+NwFhyhB9IZ
-	 gEOSCaC9iX7BnFNy2qqajlUzSbDPq2P+Fxn1KRIPaEemVisZsTnPkjtmwdLYMtYU2Go1b
-	 WOjHbg5sgIf1bNdFCd4+TxiiDE2LD9udhapO/wfYcf9U30xdD54eO5pfBuzYNe+IH2ahP
-	 FxspfVhKapUmu1NCY//WlTbihGvH+IUHGwa3jdswk/8zyer2+Tu4qaLYDV1+7rvkPKg==
+	t=1797705611;
+	b=GVY3YWn59DXQDohVW1/vQM+O7ICZ6P2VbR6Cr4f+5/CKiWsMeo5jstd+G65/eZNuzf+K
+	 A3rn81Y38lPbZv8BrTvGezMTW22pgcpzKDNvaZDFDcJ8XcBR5IyxF2lv6B6OrU4v23gaU
+	 ioSyI1KTqQNjsh1OY1b+Zo4TJgD+e2p5UV6+BV/1ePksB7tMng8EkROIQBiJdpqfDwKFV
+	 VPwbM99rpzkQAd5c4BS1v2AZCDnvnyz9OvHkuoxVBylNCIeR7XHBf4VC0O459N8/gtCbb
+	 j4axbf4anJfsRCoCgJHXBB4ybvzXGaXXrSjyWqvL+Q156NpkW7WpTdGowlycHCn1B3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704600;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=VAkmIBjbFMZdcOiTSCVs4Y3qCfLwbWiD3D3v9xwRfw8=;
-	b=V1x/kqoZR5qe4YVSYCJ4VEJmWWjVHmKbxF6KDu9y6FBRVJcWlQQ7McNBxVi88vPWaxe8
-	 PEg+MWdOTt8LLE6N1GbwB2s4fUmDhBWuDTjKl+Iq6e9vWIb/diNXt7nMNNUh6J7G02URr
-	 mqnzdZWBPLCpKAzXlogNLFDOh/VzuuzhwIpbOj1NjjalRjGvqecz4k1rs2JegGWefCl/r
-	 w4elW/mWf+mtWdR1MeapufIr++OgobS7AAAvDSHhWwgJItLlsq+WqUH0gKOdAbHUB8v/q
-	 ZkRfzFNGLiqtGjpGf3zc+oZXPvhWkBzmlvaJwa6O394RqyLr8GSHl6k0Qmwa1+Bfkbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705611;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=SKo9rgP8i3RcLdHWFoqmrtVDwZaw1VxX4sTfBrdpm6w=;
+	b=OcFaCo0Db0fW6TZ+O1VplgfM7IUy4s75WB+b0rfGiqEEORAaCTHj79jkkIZ9OGS4Rw5T
+	 9oa8qWNct1EKspLinxesDZe1KGDzKYkxsscpDGa/bKNRIHFnVHNlxWHo7T8c3NNsoZAlL
+	 wjmwcCF9o31oah0dPG+k3p3KsnEvVOBitRa3yr6Ryo0BtIOV61S4Zk+Xv+ZPKsS0HwtlF
+	 5wVlUI3wBLSnDZQbaJ39rBdyUiYMwOzy3MOuQ2BwCS0tibqBxhXdjeDgqiI8TiS2/NMO6
+	 1bYjXRT6JFbyDa6cASbS3Yjdg44TM/Av9H94odb0vya4TguqscRkOMEYOdqpNQIkvfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldqhVU8r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhBjeWxP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEE0606A32F;
-	Sat, 19 Dec 2026 18:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6400E606A332;
+	Sat, 19 Dec 2026 18:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldqhVU8r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AD31F000DC;
-	Sat, 19 Dec 2026 18:23:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhBjeWxP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E121F000DD;
+	Sat, 19 Dec 2026 18:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797704600;
-	bh=VAkmIBjbFMZdcOiTSCVs4Y3qCfLwbWiD3D3v9xwRfw8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=ldqhVU8rHtmjxR3MeO2VvfAPnsMIa694FA1/yn4DYtN6FsCt7s7+hlhG7x2mlxx5X
-	 XrOVefQCouaZ51oF5+MjrB34IUmjWmzqI2k6LsL/vzZerGTQ5C7irx7YJEdvgLq2Wu
-	 0ZMIUhsoS5O68iTzq0HdTVaK129T5ABrqGz9HoLdzyw6T62E7xCoTfizquvj4woPxx
-	 aFp6wO85c6v+bQQyoVMYkmdWIC2jmhkkMVwD7GITAC3+bduh0+v1WK+NwfCYkBjPf6
-	 Tw+sA93k5TkibvFhFZ5+//hFNc4x5kmCkRYvPmW5xIYMHqyqKORSKNKYBzqr3w9qF7
-	 pju03JxXLPYhg==
-Content-Type: multipart/mixed; boundary="===============7637820415209241244=="
+	s=k20260515; t=1797705611;
+	bh=SKo9rgP8i3RcLdHWFoqmrtVDwZaw1VxX4sTfBrdpm6w=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=XhBjeWxP4Stvl7zQiAE9ymiRijHxR1DYN1a922vAuLcj7j7lsG2kjcrrXQNqOrbBH
+	 bYHwYFbQUv7aYVYNjhwM8fnkC4oyp5x/XWjNv8um1xJdqcgUofUdCSVQ4BOBVytjEr
+	 FjKo/we8xHP55/DspK/AU4ugokWTx4G+xOe6in3OikXLUdUIhmjv8yMvIrapWha9Z7
+	 DWoKdpdmJ1t1i9FosxmsDntqJTSYSj3JjPve6lbMTn3yPyRTna38oRI7H8m2M+gOLl
+	 BnVQh65Ullo0XCBJVDWzoYCSie8YhtWNrxRo6etWa5OiCheNBgRkBbcHhqyE/E6iw0
+	 N2DnO/Rm3dWIA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E9E39D0C3A;
+	Sat, 19 Dec 2026 18:40:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,88 +53,57 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <952b97bdfebd22f18634b0c1625c05b53db9525c5744b39a71bdeba158fc0c9b@mail.kernel.org>
-In-Reply-To: <20261219174615.3082633-1-m202672221@hust.edu.cn>
-References: <20261219174615.3082633-1-m202672221@hust.edu.cn>
-Subject: Re: [PATCH bpf-next v4 1/2] bpf: Free graph roots without taking the object lock
-From: bot+bpf-ci@kernel.org
-To: m202672221@hust.edu.cn,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat, 19 Dec 2026 18:23:18 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/4] netconsole: give the console of each
+ target a
+ unique name
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770560949.2433626.3106308994989277659.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 18:40:09 +0000
+References: <cover.1797363782.git.chris@chrisdown.name>
+In-Reply-To: <cover.1797363782.git.chris@chrisdown.name>
+To: Chris Down <chris@chrisdown.name>
+Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ corbet@lwn.net, shuah@kernel.org, skhan@linuxfoundation.org,
+ gustavold@gmail.com, horms@kernel.org, rdunlap@infradead.org,
+ linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
+ john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com,
+ andriy.shevchenko@intel.com, sashiko-bot@kernel.org
 
---===============7637820415209241244==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hello:
 
-> bpf: Free graph roots without taking the object lock
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-TL;DR: Commit message only: the lockless drain depends on a3a81d247651, but
-the Fixes: tag lets stable backports omit it, possibly causing list/rbtree
-corruption; consider a stable prerequisite tag.
+On Tue, 15 Dec 2026 19:44:17 +0000 you wrote:
+> 0d97bae9abbe ("netconsole: register one console per target") calls the
+> console of a target netcons_<target name>, but only 15 characters of
+> that fit and a target made through configfs always has index 0, so
+> targets whose names start with the same seven characters all register
+> a console with the same name and index. At the moment that only means
+> that /proc/consoles can't tell them apart, but with the per-console
+> loglevel series [0] applied on top, the second such target fails to get
+> its directory in /sys/class/console, and the replay trigger planned for
+> netconsole [1] would go by the same names.
+> 
+> [...]
 
->     bpf: Free graph roots without taking the object lock
->
->     BPF list heads and rbtree roots can be protected by a resilient spin
->     lock. bpf_obj_free_fields() still requires a regular spin lock to
->     destroy either root. If the object only has a resilient lock, cleanup
->     warns and skips the root, leaking the references held by the container.
->     Surviving refcounted nodes also retain their old owner.
->
->     Since a3a81d247651 ("bpf: Cancel special fields on map value recycle"),
->     map update and delete paths no longer drain roots while programs can
->     still access the value. The remaining root cleanup runs at map
->     teardown, in the memory allocator's element destructor, or after the
->     last owning reference to a BPF object has been dropped. No BPF program
->     can reach the root at that point.
->
->     Drop the lock argument from the two root destructors and drain both
->     containers without taking a lock. Clear each node's linkage before
->     publishing a NULL owner, then drop the container's reference. Keep
->     accepting graph roots protected by either kind of lock.
->
->     Fixes: 0de2046137f9 ("bpf: Implement verifier support for rqspinlock")
->     Suggested-by: Alexei Starovoitov <ast@kernel.org>
->     Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
->     Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+Here is the summary with links:
+  - [net-next,v3,1/4] netconsole: give the console of each target a unique name
+    https://git.kernel.org/netdev/net-next/c/19d307126e86
+  - [net-next,v3,2/4] netconsole: show the console of a target in configfs
+    https://git.kernel.org/netdev/net-next/c/254e46d8ea86
+  - [net-next,v3,3/4] docs: netconsole: document console_name
+    https://git.kernel.org/netdev/net-next/c/1ae9ef3c38ef
+  - [net-next,v3,4/4] selftests: netconsole: check that targets get distinct console names
+    https://git.kernel.org/netdev/net-next/c/de9ca1b4ba1a
 
-The lockless drain is only safe because of a3a81d247651, but the Fixes: tag
-points at 0de2046137f9, which makes stable kernels from v6.15 onward
-backport candidates, and many of them will not contain a3a81d247651.
-
-Before a3a81d247651, the update and delete paths called
-bpf_obj_free_fields() on live elements, for example in
-array_map_update_elem():
-
-    copy_map_value(map, val, value);
-    bpf_obj_free_fields(array->map.record, val);
-
-The old htab check_and_free_fields() did the same from htab_elem_free(),
-free_htab_elem() and htab_lru_map_delete_node().
-
-On those paths another CPU can run a BPF program holding
-bpf_spin_lock(&val->lock) inside bpf_list_push_front(&val->head, ...) or
-bpf_rbtree_add().  The object lock was the only thing serialising that
-program against the drain.
-
-Without a3a81d247651, can list_for_each_safe()/list_del_init() and the
-rb_root reset in bpf_list_head_free()/bpf_rb_root_free() run concurrently
-with __bpf_list_add()/__bpf_rbtree_add() on the same root?  That would
-corrupt the list or tree and could free nodes still in use, turning a
-reference leak into memory corruption on a backport.
-
-Should the commit message mark a3a81d247651 as a stable prerequisite, for
-example:
-
-  Cc: stable@vger.kernel.org # 6.15.x: a3a81d247651: bpf: Cancel special fields on map value recycle
-
-Backport selection keys on the Fixes: tag, so it would not otherwise see the
-dependency.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50520912687
---===============7637820415209241244==--
