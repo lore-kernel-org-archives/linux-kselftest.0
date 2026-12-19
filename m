@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797705611;
-	b=GVY3YWn59DXQDohVW1/vQM+O7ICZ6P2VbR6Cr4f+5/CKiWsMeo5jstd+G65/eZNuzf+K
-	 A3rn81Y38lPbZv8BrTvGezMTW22pgcpzKDNvaZDFDcJ8XcBR5IyxF2lv6B6OrU4v23gaU
-	 ioSyI1KTqQNjsh1OY1b+Zo4TJgD+e2p5UV6+BV/1ePksB7tMng8EkROIQBiJdpqfDwKFV
-	 VPwbM99rpzkQAd5c4BS1v2AZCDnvnyz9OvHkuoxVBylNCIeR7XHBf4VC0O459N8/gtCbb
-	 j4axbf4anJfsRCoCgJHXBB4ybvzXGaXXrSjyWqvL+Q156NpkW7WpTdGowlycHCn1B3g==
+	t=1797705960;
+	b=wSkODreyQ1uYOeQdR455hebR2w26M7S6ujLi4LnES3acfJifH4xrHlAyD4xN4TiqEDOR
+	 vQq9MCwpk8Nu6DOrE6e+KGWM3LTOZteCdAVyYgNJoB5iX3beUiM5lix9kUA1+5AEPXG1X
+	 tinlN+I7rdikKeTTZYIh30b3te5Nzmkm/8XJSiQhZ1x0YfghW1MslmWmPejBtGEM2myTt
+	 TUhG/ifV3U/lLCaXcACrnpudBwhL++3cjU8G4ApT4wT5bQ2K+frJY85ynuzD/4REfS74D
+	 2ZN8yHtj5DS89uQLDVT+3Pz6xFZ7Jds3+ompxFVnJlYnXriL3OHli82pYfLLcegqBIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797705611;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=SKo9rgP8i3RcLdHWFoqmrtVDwZaw1VxX4sTfBrdpm6w=;
-	b=OcFaCo0Db0fW6TZ+O1VplgfM7IUy4s75WB+b0rfGiqEEORAaCTHj79jkkIZ9OGS4Rw5T
-	 9oa8qWNct1EKspLinxesDZe1KGDzKYkxsscpDGa/bKNRIHFnVHNlxWHo7T8c3NNsoZAlL
-	 wjmwcCF9o31oah0dPG+k3p3KsnEvVOBitRa3yr6Ryo0BtIOV61S4Zk+Xv+ZPKsS0HwtlF
-	 5wVlUI3wBLSnDZQbaJ39rBdyUiYMwOzy3MOuQ2BwCS0tibqBxhXdjeDgqiI8TiS2/NMO6
-	 1bYjXRT6JFbyDa6cASbS3Yjdg44TM/Av9H94odb0vya4TguqscRkOMEYOdqpNQIkvfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6WgQq9KB3jouRNp0wpS36AgkA2Bc4RgD90TbNWnifk4=;
+	b=Xn5mtT7zTr2i6eMnGLVteW+Pm14HpBvap4GlQdyRBfCgDxCEILIS1n5qjqb4GqeEmWb2
+	 HFfx+OwCsh5SqAmwYG7eIagMhxriR3wZZsDTx2SdbAKX7PVud0Sjv7AyaT0DZVGfRiD+N
+	 kKbwhdcGOoUllKiktw9OWtUoieFz+QZ7ZA6Th+eyCBA/ON8dv8KgC9QpfuAdHUwGoEOyh
+	 fKY2or6rF58/utygCVuCB401ljg/XGA4fvk9/N9CyjfallFgPynnzj9Ulyw+GUYVhb+BU
+	 UcesCQduAu/v4tdaJqfeQEjRxCpsy6g7Xcq9lkLCKifHN0PdS5bfgctXfX8beVfZaTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhBjeWxP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhPcIA4G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6400E606A332;
-	Sat, 19 Dec 2026 18:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F2E606A32F;
+	Sat, 19 Dec 2026 18:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhBjeWxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E121F000DD;
-	Sat, 19 Dec 2026 18:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhPcIA4G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855CF1F000D9;
+	Sat, 19 Dec 2026 18:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797705611;
-	bh=SKo9rgP8i3RcLdHWFoqmrtVDwZaw1VxX4sTfBrdpm6w=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XhBjeWxP4Stvl7zQiAE9ymiRijHxR1DYN1a922vAuLcj7j7lsG2kjcrrXQNqOrbBH
-	 bYHwYFbQUv7aYVYNjhwM8fnkC4oyp5x/XWjNv8um1xJdqcgUofUdCSVQ4BOBVytjEr
-	 FjKo/we8xHP55/DspK/AU4ugokWTx4G+xOe6in3OikXLUdUIhmjv8yMvIrapWha9Z7
-	 DWoKdpdmJ1t1i9FosxmsDntqJTSYSj3JjPve6lbMTn3yPyRTna38oRI7H8m2M+gOLl
-	 BnVQh65Ullo0XCBJVDWzoYCSie8YhtWNrxRo6etWa5OiCheNBgRkBbcHhqyE/E6iw0
-	 N2DnO/Rm3dWIA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E9E39D0C3A;
-	Sat, 19 Dec 2026 18:40:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797705959;
+	bh=6WgQq9KB3jouRNp0wpS36AgkA2Bc4RgD90TbNWnifk4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mhPcIA4GFEJyFZ1DPt4JxfcporJphnnlL2h3PMZcQU//vTKEfw7EdSFmTeWd3zidR
+	 ovOLGIkkbnZM4lj8JqJnjX1r7ycsHDrgHxJx3B5shi/5tOWk+lWUKSJKAJg1F1X9/v
+	 qkLjmaXszVFIQgwz6UjBjUiXW1yDA/Zrhoz9BKuOtVutNA7AzLYiTo2Ugf1C1F3P0q
+	 cTcNTdtc5flrLG0HMXllTJecE2UaKq8XISYiCgUJKHQHroPr3I0vUYXT7CqRE017FN
+	 WPaeNaqUY4KOgFOaQltOpT+063kKrrTlR5VM23Vju1ljG4zvzr6YoVtj/nHmZmSY5p
+	 +8WDj8k+TuRZw==
+Date: Sat, 19 Dec 2026 10:45:58 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, linux-kselftest@vger.kernel.org, Shuah Khan
+ <shuah@kernel.org>, Jiri Pirko <jiri@resnulli.us>, Victor Nogueira
+ <victor@mojatatu.com>, Willem de Bruijn <willemb@google.com>
+Subject: Re: [RFC PATCH net-next v2 0/2] netdevsim: model a transmit ring
+ and its completions
+Message-ID: <20261219104558.7cd59851@kernel.org>
+In-Reply-To: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
+References: <netdevsim_tx_ring_model.v2.r0.20261217053601@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,57 +62,10 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/4] netconsole: give the console of each
- target a
- unique name
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179770560949.2433626.3106308994989277659.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 18:40:09 +0000
-References: <cover.1797363782.git.chris@chrisdown.name>
-In-Reply-To: <cover.1797363782.git.chris@chrisdown.name>
-To: Chris Down <chris@chrisdown.name>
-Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- corbet@lwn.net, shuah@kernel.org, skhan@linuxfoundation.org,
- gustavold@gmail.com, horms@kernel.org, rdunlap@infradead.org,
- linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
- john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com,
- andriy.shevchenko@intel.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Thu, 17 Dec 2026 05:36:57 -0500 Jamal Hadi Salim wrote:
+> I am posting this to gauge if there is interest for it,
 
-This series was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Tue, 15 Dec 2026 19:44:17 +0000 you wrote:
-> 0d97bae9abbe ("netconsole: register one console per target") calls the
-> console of a target netcons_<target name>, but only 15 characters of
-> that fit and a target made through configfs always has index 0, so
-> targets whose names start with the same seven characters all register
-> a console with the same name and index. At the moment that only means
-> that /proc/consoles can't tell them apart, but with the per-console
-> loglevel series [0] applied on top, the second such target fails to get
-> its directory in /sys/class/console, and the replay trigger planned for
-> netconsole [1] would go by the same names.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v3,1/4] netconsole: give the console of each target a unique name
-    https://git.kernel.org/netdev/net-next/c/19d307126e86
-  - [net-next,v3,2/4] netconsole: show the console of a target in configfs
-    https://git.kernel.org/netdev/net-next/c/254e46d8ea86
-  - [net-next,v3,3/4] docs: netconsole: document console_name
-    https://git.kernel.org/netdev/net-next/c/1ae9ef3c38ef
-  - [net-next,v3,4/4] selftests: netconsole: check that targets get distinct console names
-    https://git.kernel.org/netdev/net-next/c/de9ca1b4ba1a
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+No interest
