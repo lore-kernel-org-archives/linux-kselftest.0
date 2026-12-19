@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720015;
-	b=1mQXTsng5m1Va4cXW5J+CpdzbD6/XJeugGBkKQaz9M6NLl0DPwd7j1i5hSCVIXVC85er
-	 m1kE400u5b1RGFkUuLK/30kENHny9zde5WXB9/GcxuTG0A+OErBvnfboNlWk0HCaVPGBV
-	 hsOzCCxqlyR1p2fevs5bZB7hCE9me8mj+TYK9baozYlhOFbFN7JU3auplYzxrtAMpO27r
-	 3PL+WubrWT16waeKBhfu2taE8QN5ehp1gUb7FhB1gbXwVcafjeGyZpJyc/R4yQWKdiolT
-	 kCd/9CtmVTHiZ9mmHIBunQ0wS9YJ2P+IAcOuqcEWryCfTE7OdG4FFriBlM5qFs7UDwQ==
+	t=1797721936;
+	b=UrhwAwyC9HS+Q0sDyBmzV+AuZBfZx3fYX12dwGKpJxygOH+Snues3aZPMleU2dA4wWoy
+	 qLCIdykkMjkupQYBN4vqOkR1OoyPAohbW4Uen0Bm8dfwWxzmBwtSfU/vWzLG1gxDaX6jz
+	 Ux4pXHMN16chaA+3KClhqRA1bN6/U97/dpSV6rgYBgdP69wMLURDxNhPiX48NJriIDP6h
+	 Mlkcp6KzIPGqNIMSdlYrG4hD6TCeQMsThQoEjIUwgswLxaB6Z10KScwJBL0WINwf3TTS/
+	 4jvYmGzIjXVDypBRLB3Ei3tWKHu7+7USjgUHn0JjzXFy+g5cTmYP/5nTuL9U2zTZGdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720015;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=GhEi443twH+IgeeOD8xQeLU//CaSVv7Av4BG3yY1Zj0=;
-	b=pCABoYompVj1rflSZO9eDP1yWXTD6ECREIb3pd8hZSG+cogBYpZRHgbhjz04nnpdLow6
-	 5pbfdUw103EJp1VoU3lfumIBivIGurg+yj7g/uBx4akehKHNQS9JH2wtWVj31Ba/4TiED
-	 pZVQE5T2qAYTtHJB7zDr0Ba6jA/9NwBP+B/Jk06gqTtLhJmv8gPEUlPsM04OTpo6fAaYj
-	 MvfyPjtlOxhzK7W/65WW4i8XN/AUDdK8XGspR0XhBwMlXLw7O7is0lGsizCLKOKAk3Edj
-	 wPM5DhgIUvCdwn6AN51jomTsmHVHWMNZwWUycp9ZG78ecHyqo2SyNbiQcu/D23OBXHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721936;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	b=XsuCeap1HjXMs9d+QLazn9sJa91i2+Ew1qdyXkFSpydocS/qmLKJToPq05X9ogpgX9Ji
+	 woLWncrrXGxp9I4bbwl+OKdTyJ3BP5gBX/wZTIjd/HnxKodV6F56hnz2Isevl9MFhZAhq
+	 oeBj/pYobEhQqzSPzdk0vD2QyhNiljl5PKoWrYWs6426JTjDq7nNNB6iCHCp12WORAoSy
+	 /era4gHBkuauQVwIS/B2m94wdc3h3xOXWP/0EJ8BBoIgSMHz3w0NmihUE/TTaCagh2WBi
+	 y5QDbyd14CTCBFOzx6erI21Q25QHoaX60N7ibsKFC5m6dFgzHuKiQWVtwysTvJ2B3Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S03z2cqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A280606A334;
-	Sat, 19 Dec 2026 22:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41D3606A32F;
+	Sat, 19 Dec 2026 23:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S03z2cqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36CD1F000DA;
-	Sat, 19 Dec 2026 22:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B131F000D9;
+	Sat, 19 Dec 2026 23:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797720015;
-	bh=GhEi443twH+IgeeOD8xQeLU//CaSVv7Av4BG3yY1Zj0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=S03z2cqtyCfvqWFFWtwZpccMw7fMJCfh3iROpWUMcg7Fs2AA/59BTiZybLF7o8/sC
-	 myFftyMlgRWqvdWicnycLnS/MuD3utrWO2GDuIU8cXKTnXNAZ7mTmrhYdFIJ8keoDK
-	 bo4OchSZ4CZSNI3akQ9onmicqTc3CtEVdI+Ac/3vl8izVQ2j/Bq3DoBBSYfT7evyug
-	 oJiqZ88xubzagc3nNQFMrY557PGhuijsiNhftEzizVmOEsAKygrWKUMUOENRPcae8R
-	 3KxV+B3yZUvyVmIYzHg9zzmalifsrdnOkkxYByw7pVy7YtEk7NwZGzYEu5RT5dvIJB
-	 TKtGXwIa7921A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C3939D237B;
-	Sat, 19 Dec 2026 22:40:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797721936;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cqyJ64lK2y8YlGtnvCLD9Ap+ovhP4VwB/ahNI97q137srR7+7yQz/sDUNHFJeDzLv
+	 n30PgVhtNwL0db6vpb9o/id4xmUHpZ5FABU43FM7cmxLjFA/lRVsv1L4tp7ydo3JbJ
+	 q1YvjIoG92Jq8wLoyBcsVXqydPxxpKDy/Qfg2FPbuUij+ayr5HMHNHG+XgVGVODsRq
+	 qwininMWm+NCRw++6ZrRJNXfF+ZGbPL9/1MpdfSnHN2AAEilMEuBMoLTQ0o1WnTLI5
+	 X0eFLkw/oRWZgrWTf9XLRXs3MP0Ju9SLBE3OglaAZANgopwVnx6DzAQcB1Yp2pryf0
+	 UYrgnYBohSwew==
+Date: Sat, 19 Dec 2026 15:12:15 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
+ Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
+ <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <20261219151215.0591f141@kernel.org>
+In-Reply-To: <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,68 +69,91 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 00/11] selftests: drv-net: Test tc-flower
- police
- offload
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179772001350.2503627.8162210201383141086.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 22:40:13 +0000
-References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
-In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
-To: Mohsin Bashir <mohsin.bashr@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Tue, 15 Dec 2026 15:41:25 -0800 you wrote:
-> From: Mohsin Bashir <hmohsin@meta.com>
+On Wed, 16 Dec 2026 10:00:31 +0100 Vincent Jardin via B4 Relay wrote:
+> From: Vincent Jardin <vjardin@free.fr>
 > 
-> At Meta, we intend to use tc-flower ingress rate limiting to limit the
-> ingress rate of containers. Each container has its own IPv6 address,
-> and a tc-flower rule on that destination address with a police action
-> limits the traffic the NIC delivers to it. This series adds
-> tc_flower_police.py, a drv-net test that covers this use case on any
-> device that offloads it. The existing police tests either need a switch
-> topology, only cover the software action, or are tied to a single
-> driver.
+> LISP (RFC 9300) carries the packets sent to an endpoint identifier
+> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
+> An EID prefix and its RLOCs are a mapping, which the LISP control
+> plane (RFC 9301) provides.
 > 
-> [...]
+> The data plane of a LISP router (xTR) is a tunnel device. It sends
+> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
+> 
+> A mapping is a route. The kernel takes the RLOC of a packet from its
+> tunnel metadata, which the lightweight tunnel encapsulation of the
+> route or of its nexthop provides:
+>   "encap ip" for an IPv4 RLOC
+>   "encap ip6" for an IPv6 one
+> whatever the family of the EID prefix.
+> 
+> Example:
+>   ip link add lisp101 type lisp id 101 local 192.0.2.1
+>   ip link set lisp101 master site up
+>   ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+>   ip route add 10.2.0.0/24 vrf site nhid 1
+>   ip -6 route add 2001:db8:2::/48 vrf site nhid 1
+> 
+> The kernel has no map-cache and it does not resolve anything: it holds
+> no state that the packets of a host create. The routes and the nexthops
+> come from a control plane, in user space, as those of any other routing
+> protocol. A packet without RLOC ends up dropped.
 
-Here is the summary with links:
-  - [net-next,v3,01/11] selftests: drv-net: Iperf3Runner: Support UDP and server side results
-    https://git.kernel.org/netdev/net-next/c/17c7ca066d14
-  - [net-next,v3,02/11] selftests: drv-net: Add tc-flower police offload test
-    https://git.kernel.org/netdev/net-next/c/1607d7f74f64
-  - [net-next,v3,03/11] selftests: drv-net: tc_flower_police: Test that rules do not leak
-    https://git.kernel.org/netdev/net-next/c/aec84ab30893
-  - [net-next,v3,04/11] selftests: drv-net: tc_flower_police: Test the policed rate and its scope
-    https://git.kernel.org/netdev/net-next/c/a6035bff08c1
-  - [net-next,v3,05/11] selftests: drv-net: tc_flower_police: Test destination prefix rules
-    https://git.kernel.org/netdev/net-next/c/efab5a327afb
-  - [net-next,v3,06/11] selftests: drv-net: tc_flower_police: Test police parameters
-    https://git.kernel.org/netdev/net-next/c/d5417d79f906
-  - [net-next,v3,07/11] selftests: drv-net: tc_flower_police: Test multiple policers
-    https://git.kernel.org/netdev/net-next/c/565d11c0a7cf
-  - [net-next,v3,08/11] selftests: drv-net: tc_flower_police: Test rule removal
-    https://git.kernel.org/netdev/net-next/c/e84debd8d661
-  - [net-next,v3,09/11] selftests: drv-net: tc_flower_police: Test policing across reconfiguration
-    https://git.kernel.org/netdev/net-next/c/b77a7755f078
-  - [net-next,v3,10/11] selftests: drv-net: tc_flower_police: Test policing with ntuple steering
-    https://git.kernel.org/netdev/net-next/c/6ddf1645819b
-  - [net-next,v3,11/11] selftests: drv-net: tc_flower_police: Test policing with RSS contexts
-    https://git.kernel.org/netdev/net-next/c/f10381721b6b
+It'd be great to get a review here from someone with routing know-how.
+Perhaps FRR people since you mentioned FRR in the cover letter?
 
-You are awesome, thank you!
+Is there interest in deploying LISP on Linux?
+
+> A remote site is a nexthop, shared by its EID prefixes.
+> 
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> ---
+>  MAINTAINERS                  |    6 +
+>  drivers/net/Kconfig          |   19 +
+>  drivers/net/Makefile         |    1 +
+>  drivers/net/lisp.c           | 1141 ++++++++++++++++++++++++++++++++++++++++++
+>  include/uapi/linux/if_link.h |   12 +
+>  5 files changed, 1179 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0675dbf094ac..2f3f48cacded 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15505,6 +15505,12 @@ F:	Documentation/misc-devices/lis3lv02d.rst
+>  F:	drivers/misc/lis3lv02d/
+>  F:	drivers/platform/x86/hp/hp_accel.c
+>  
+> +LISP DATA PLANE DRIVER
+> +M:	Vincent Jardin <vjardin@free.fr>
+> +L:	netdev@vger.kernel.org
+> +S:	Maintained
+> +F:	drivers/net/lisp.c
+
+All the files you create are yours. At a glance you missed
+selftests and docs.
+
+> +static int lisp_open(struct net_device *dev)
+> +{
+> +	struct lisp_dev *lisp = netdev_priv(dev);
+> +	struct lisp_sock *ls = NULL, *new = NULL;
+> +	struct lisp_sock *iter;
+> +	struct lisp_net *ln;
+> +	int ifindex;
+> +	int err;
+> +
+> +	ifindex = lisp_l3mdev(lisp);
+> +
+> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
+> +		synchronize_net();
+
+You(r LLM) seem to be using advance RCU APIs for no good reason.
+Please don't over-engineer (or explain why you needs this and no
+other tunnel does).
+
+> +	lisp->key.l3mdev = ifindex;
+> +
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
