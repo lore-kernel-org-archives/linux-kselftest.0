@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712761;
-	b=P0yIQSWafJ0mcJM+IV97W1gvvkG8egENzxXZncL9rYSoP5+Bu3D2zo5R65nqL+xwWhhM
-	 dlAwqgQJ2ozdszBtCPW6u4At4Ejoq+2vzwOYIAKx+yHJrC3pFYNRb1TFJpOexP1kWEzpm
-	 biIGwAAy4c0z4/gLn+NSXyqHW22o+SrTmTp71+MTsS1q8m43MG+Crnnrd9h7XDI6v2ONm
-	 Bla2d86xu+glHYGLjOoyU1zD+mwMRRAFiiUTppPaicFwXHb5BiMh1Q0wYH37A6CcFA1Mg
-	 iP5SQI9uWH2tXSD+uusDFS30BRVHSj4EqeV+fMhUudOR2Hivv2SEr8jrS6Irr4OCLlA==
+	t=1797714844;
+	b=o1x6Hhjav4KQRZZ+9+7C82hkotCWNTNppLGU0cOt9k2seO5hAvi8vRiooZ1s/p49c0gA
+	 zx6mllALEML6pAY4MKYfGK8aONzurYGm+L98Lmeu8D1G+xyFkgMsf9ACwBb42Y3J5OHkU
+	 64oAxf1dzl0cY5TWuKtoDYJeR4aMcaAAVZia+wv/jwlUC4skc/G5X/Fnio6CAbfFF1Lpo
+	 vLmj4p60fqrnacMQ9iUkcBoAvs1Xdsu20N/lOlbKGnlH2TPwLi4hj97FcM4TtBUDDq6VR
+	 Nd4TlR/4Q3p/ylMnjMQ/ot38oKBXv4+kNghP3P/mQ8wm7JQA7eOToM1kDwmw5nPxTIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797714844;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
-	b=x0ACFVzP0JuN6lKGprc1531p3k0lP2MMdyvsV3gLSpfIWuOdau7XrKyj8Gq0V57C2W4D
-	 NSpxOmhyYcHR8Zi9Cgzm9dSnshOED+EaLrBZuXaUxqH52wkwkX7j2YFR++sxLiauSMgvC
-	 W+CF9lhuE41QI7o1YxRzCNgZhA9fVkCo0oaCCc3YSrABOcGDeNxrVExRL2WN12J3+IqjH
-	 UHTSJeoCSdajOl+RhY/iQ3RXVwx5/Smh/AHE/GahsMJPjWaA5YlwfvYSsd7YN5psOyx4k
-	 U/eeMym3kV8XJ2NYwzbn8LMll9CiRR6tntAPVbYP3pMJFkP65ZPvH6i7ogU+qNuL/tQ==
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
+	b=gk8gfWtBWg/A2nPjd3r6+S+HE/snwc03r3nSmqJmKaQl/i2dAiSWrBwNZzU+Tg42nKei
+	 BqNyk97ZUDYiOE1wHjJcFBmsy7+8XCtTGcIuSwWvgnpK9KppFApy2CloPxgk3LjmG0u1x
+	 AH637PyeaRfNzj+JhjscWJw93vTsmeLGusTxpIEpBiDl/m+et4s0PAMSQDz9L6Y3UIEF/
+	 lLmG5trkwJlsLMi8PB7dxTc1GSXyoWcaV5psVQMYe3/tqzm3RwhnEJtE26yPQo9GbTU7f
+	 znfiC6lR3JoJESmzVfgMaPDu8QDO5B3kNxEk6b1OAjKj6ZP3ep3DW43vuNVs76MvkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D3606A32F;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5095606A32F;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138F41F000DA;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298081F000D9;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712761;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
+	s=k20260515; t=1797714844;
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J7zL9dViFkA7EkXDvxNntn/mUpzHUIptEmYwd0nZ4i0/6g6ieU23bzdBk8LBOaRqO
-	 P2BobDQxNHC1Z2zdE2gqff4KU5itLXRu2J20zZxLCeSjmM1/bk7T9N1/oMHhA+5W8l
-	 7zSO7l3D2iZfL8+/CaGDRBzQzrSkdnUsbbpXBJsj58hECIq07QbnoLdd5jSvE/YG5i
-	 z68XgeCw9AKdJsfwWmTovQ3T/QZJuJBlhyv/DE8wBfN0eRLLtJxeRsVTq20YKKrM7R
-	 G5tTgNv5ZnYUgNU9Br7r5jBXSMsNATUiX+d0YivUmCSaIRu/rdiVhVh86fwZOqrkMg
-	 bUd5FZ53DB0IQ==
-Date: Sat, 19 Dec 2026 12:39:20 -0800
+	b=g5LNdgyYkNId80+xopZ+0kv0qYba9WaI9QRg22t15idvXulyBTLelBIFcfatVnJfs
+	 kUZILrBqHD6bPAfCn6Va1gyKxjx8of7Nh6Zudoj4PTVE/Y39ciIp6JJ/kBXH5DHBPM
+	 8ORiqNhqi6jZeSr3LHl4rPh7DCCw36XCvvzgvZsPMax3ym11QpwT9lQ7oS2wnpI7s+
+	 42wl9/sK64ELyrkwpkl2OKjACxa49slpYD7eKXjNFTSOliV5XJwDsqjhkLtkJnxHQR
+	 Vq/oBe0Ydts60Qv6HJoaXiSy/vQY47MxsSbE7qXAKTuiyTYa72RNfeUPkf5d7XbmEM
+	 4+vUcdEQU9AGQ==
+Date: Sat, 19 Dec 2026 13:14:03 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Austin Schuh <austin.linux@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, Shuah
- Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/9] sctp: fix abandoned messages, late fragments
- and partial delivery
-Message-ID: <20261219123920.03e7d343@kernel.org>
-In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
-References: <20261213211121.1036527-1-austin.linux@gmail.com>
+To: Satish Kharat <satishkh@cisco.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Sesidhar Baddela <sebaddel@cisco.com>, Aravind Dhanasekaran
+ <aradhana@cisco.com>, Reese Faucette <rfaucett@cisco.com>, Stanislav
+ Fomichev <sdf@fomichev.me>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
+ MBOX
+Message-ID: <20261219131403.10853f73@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,12 +68,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 13:11:12 -0800 Austin Schuh wrote:
-> This series fixes six problems in the SCTP data path, found while working
-> on our userspace SCTP message bridge application, which uses PR-SCTP,
-> and adds selftests that reproduce each of them on an unmodified kernel.
+On Sun, 13 Dec 2026 08:32:22 -0800 Satish Kharat wrote:
+> An ENIC V2 VF relies on the PF for its station address and receive
+> filters. Add VF mailbox support for the station address, secondary
+> address lists and packet-filter modes. Serialize VF requests around
+> the single expected reply slot and recover the mailbox when the VF
+> can no longer establish the PF's state.
 
-I'm going to assume without looking that at least one of the sashiko
-complaints is valid here since this is a v1
+no longer applies + same of the sashiko reports look valid
+please note that net-next is closed until Jan 4th
 -- 
 pw-bot: cr
