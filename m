@@ -1,69 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797677032;
-	b=Oz/OQywAQuKUATFMMvj5AyJVRsjCXpGgefc3vXHUTDrpcve7xcdsO8AaAQi/iecvV8li
-	 ZnMuuZUVG094RXCutZVFOx/6PfCY126p5UF06xcQavZ2GiVkkYqttJVr9c+VmmAQPAajt
-	 rudsUgDx9zhvhUCq6qpg0GPyMR7XNEXCADCEHqZf7ukAQw4Bg6SVrQBNZJ3Qf6UfXlGwW
-	 sapg81ALY5lFIhO80CN9AdtfEk5H9Bk2NyNHEifZF/qQitqRn4X7l3dO9jPjC+rUSPS5K
-	 ukH9zfAG00VCsRLmntqMGmE91LibGGe8ExHkfJGlDCo4gwvPr28DyQh2lZzggB16xig==
+	t=1797679570;
+	b=VZIs7JY5GWip6LP253zhb2p227inuIBTkjCN7J/Zd2265SrAjKgXhCJN+boOA+09/RrH
+	 nc677+syVmDZ7gGsfJLeXcMLapDy8hE8XiWqVzMzWljI/hpxM2Hxr7mb52gnrT99DyXze
+	 CiG0FOLBLrOABV+DEqjT1CcLSnn1Vldn2dns5n64z3QATQPNURQsj1oi1IRDKtdU0Xu3x
+	 zHiHn260guS/fxttz5Rg3dUQ78q1KoWFCNzhn1K6QEA1nCZ0VulQutP8mW2j8SQCck2ST
+	 w4HbZJ2YlH/YHfEwoGf6MqDxksb1WvJl0bGpDx+5ZdFypV74NTWQjaYU74FHadtWguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797677032;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=S10GXpAJQ1rCP7cINMqJGLd8EmZjktdEW/GyrdPbtdHpLBMy4voGMBzG4tko/UaNiLoW
-	 NbvP/Zhp1P8MUtHsqQIB/XJjek5hT/gwgfNeSpJtZqtRDiTNZJ6+Idok01kDzXJ1y/oid
-	 FCPCrvbSZ5jKdA71EmVVDOBfdEiEp9HpTyHBYHfG2cOULXFK2BphVodZJEKJctZ/Vsrj7
-	 pOD7duNNtzV2sRCNkN4Sx7gtFV++DOsA3K4mjBDAEZZICflDFEfNRLVgV++3dIIN/qwZO
-	 xkxxXS0CqAjRuSxPdKkZYAFKIQ1ZYOIgGXZhlChIkCluRczZgPo/DxnoLw1zMhy9iuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1xyhbiCkacrYr5e8ZTdAfpiPtKddU6qNWC+e1fpdxiM=;
+	b=Ezvp/48rafRqZq40EDKm/O+NzkVYcgb8HXAbFHZDdT1agxfBeozxbdUfhol8jFy52h5Z
+	 o+o1lKyd1vBkNPpsky59umQS4S6FvpiqwqB4TUdAwmUD15xzf9PycRmXTI39v9QEWfBV7
+	 uCbMU7kGz+zz+V4ogiSs040qXuwGy/cUg9T/LWEKB1AkFj2tqUYSb52kGZ6xsUmndekzY
+	 nXilm6EY9/TOB9Zs/0gcKg6n1oYJZxmBL7wY/lpBNVlaWCsm8I+aUm4v1F/zgISqCOEPG
+	 yS34Lo8R7fV0aLLPYHuXFPfVXpCyLCWEKe3o3v8CIddEU+b38SU6gO+tCaRLJbC1Fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1kZmfrmZ;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="E/scKGVl";
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7396C606A337;
-	Sat, 19 Dec 2026 10:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7396C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D76C606A333
+	for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 11:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D76C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1kZmfrmZ
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=1kZmfrmZhB5UaMuMNBk3bW2+r296aYRcINrUjPv+ub49Uwy3AWXWjOoNhqRvARSLz2Gxf5S/r
-	TlMKGh3KEo2WJbclZgMxLQBm3Ry629qxx+p3TUTT9smw4CDQORZrBSH9J++155hrtM9dt7YOsTJ
-	39zbm8EHXh/yWzGs0MnX+oI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4js1Kn66qDzcb16;
-	Sat, 19 Dec 2026 18:41:49 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id BAFA6203C1;
-	Sat, 19 Dec 2026 18:43:39 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 18:43:31 +0800
-From: Long Wei <longwei27@huawei.com>
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v4 0/2] mm: memfd_luo: reject seal additions while the memfd is preserved
-Date: Sat, 19 Dec 2026 18:40:37 +0800
-Message-ID: <20261219104039.40070-1-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E/scKGVl
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso81780a12.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 03:26:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797679568; x=1798284368; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1xyhbiCkacrYr5e8ZTdAfpiPtKddU6qNWC+e1fpdxiM=;
+        b=E/scKGVlk58eZ82j8ZXtxTzjdyENKnNgaRdrCGS8kbuAbbu3bthckbv4fAZhRh+bKa
+         c/aG/nCVWwvi3sX28L5RVdVt1cCK4By8Oqjtb+8wtHvpBQqWLQRUt/BQ/hSntv3bb2wD
+         1FEF6koOECVB9C/iMB6FAbtaj9pW93whFYFuWE6iW//fwdsKlfRgyLEWewPsTjtmkHeV
+         4DZGyISanIR+zW2maIfTjPx0uATiPfyZl2QL9km7akh3bkK4uBEfTD2FYQbufK28+aT9
+         OMvw8ar44NHK1EHqQOCbA56HhaZAxD2aJHHgeGYzkFD5cOuZg3noctFuuIq2x3o0aajj
+         ZesA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797679568; x=1798284368;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1xyhbiCkacrYr5e8ZTdAfpiPtKddU6qNWC+e1fpdxiM=;
+        b=HFQxe0uyEfghMN6pTto/vU2o/jbD80jgqMUKgn3Cr5Bvi1dVayqQdFHU4qUFs4yBNL
+         thCqiKU3XilL/obsTZuDpyvC0FJIfWQnjiXs21acjxa67BQRZKF3FBc7HtAyUxxEwWJA
+         ZcAD46RI/ZaB4iPGG7Q4eTM70GwZCZ2QfwoRP8mkj3WLtMcfB8efekJkw4a26UHevrPX
+         wgaYmIkNCFt5Ps8bm5eGrujlVokZBdH+PadG3hXK4HcMYe0fQe7BwdluX7reLjUjKJbG
+         2vQh3J0EMRxat//h4j57ZBW4Buj0idm7NxtYzL+G8Fb4pcXMJ3S7z0wWjGMWgPxapT4p
+         pxsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHd4L/JIrooBXTbk7NsV4FpLduwAkC084oaoKvTiQNJAdQ26aGN11jH82lB1bgbenLxF72wYPRuRmQNZ+CT4cg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uER9PIDd2Fj9eQf9kqLqbziYl05AelrYIpi0Zk1f5pO+BwHwDAJ
+	NZ4mwdvk4JoVBdkUj/ElBh5OnzyADPM3t5vsqZp0MihSN8jd+Rh9+cbILJ9jnnCGcA==
+X-Gm-Gg: AZFdTZfuYhtuGvcjFNy6in5O0EJPWN0ddOahAl06JJZPQfAvzBL5TufEE0nugCFRCyz
+	k8qB0QHikqokj5lCEe3GtFVMV05jcDrKo9RW6pMIKFNNwCKNIJwdBjAJew4uLtrBknZcVqiTEoQ
+	6egUJMbaOSLEu9zXTnurUWC3SaSJUfDNZlHE0SspG4sfqyydmGfMbwz7UzksTqQUgWncRdipxgn
+	QxCXycac/RTGYKDW9yaZ3oC5oDxo8LkiB6bEWiFqeIvLvCpa43MM0OaD3k5enw0DQrsRBjaiJBX
+	J82WzXdZrAncXPdlJh1bH4JIFKr1O0E2YmR8waydMHBlH9xeaTO08rng2pJ6a4LiX8JEnw1UtsJ
+	oZTBopFwBgbfOdbcxxCeaVDHaolc79sDXwCp57xlKYSoMFN+rd6y9Cat37Mcc3mfs4XCTAvA1z3
+	6AB7ks8kmFy1y7nQ+Q78iOOEz2XOhL2wDdwfRxNFcPudDoWOTAVRLoeu+QgHw/SqkIWHsJOeat/
+	+4Kv8g5oSQz9WRkAKvsOPFIjkVOYHJzwZt98ggmzUAHDIo7LgVMD2UaMxFT/ZNqCT/pwD0xh6mI
+	oFag/V39HyPbha6cbvb8I35tytH44PWP/2/C8JTWyrpZIEl9B9Ljgz+ePvtMBDISJDboL8r7tb+
+	/XDtGkpOR435CwFNE/oh/IWsyEof1mXRMkNCpFvySeSFRgpdFwMy/sRjIuEB5vYMXsf+cwCZ4Oi
+	8iNITH8dFSHcsdHlnZ1XcLKsBfYLfyWC9jtReSmg8XbPTVhPkwVeYFXPZ+Y8i91gXkNzokkpjgd
+	yXDtDiHIEGgTl5MxcEXCxVYTWbmQ5+Tl2e7UJkkHtxYl817ojckDbU0JrU9Jsk9e+SzcN9szoP8
+	qmiQIMQ9nN2bz02gWocq2fpVoXnUCTNF1w==
+X-Received: by 2002:a05:6402:4510:b0:6ba:6fc6:b27 with SMTP id 4fb4d7f45d1cf-6ce6439d32emr593156a12.16.1797679568034;
+        Sat, 19 Dec 2026 03:26:08 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce448267a5sm342035a12.21.2026.12.19.03.26.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 03:26:06 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: alexei.starovoitov@gmail.com
+Cc: bpf@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	willemb@google.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	shuah@kernel.org,
+	posk@google.com,
+	dsahern@gmail.com,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH bpf-next 0/3] bpf: lwt: fix IPIP and forwarded tunnel GSO in bpf_lwt_push_encap()
+Date: Sat, 19 Dec 2026 12:26:07 +0100
+Message-ID: <20261219112607.2588251-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DNOFZ7O5WTF0.3ST3Y93CQHXBP@gmail.com>
+References: <20261218184532.1340667-1-julius@bairaktaris.de> <DNOFZ7O5WTF0.3ST3Y93CQHXBP@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,72 +123,20 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemo200009.china.huawei.com (7.202.195.26)
 
-v2 tried to paper over the loss by resampling the seals at freeze time.
-Following Pasha's suggestion, the fix drops that approach and instead
-makes the preserved state consistent: memfd_add_seals() now rejects seal
-additions with -EBUSY whenever the shmem mapping is frozen and the call
-would add new seal bits, the same mechanism that already rejects
-ftruncate, fallocate and past-EOF writes while a memfd is preserved.
+On Fri Dec 18, 2026 at 8:58 PM PST, Alexei Starovoitov wrote:
+> Unless you tell me how you're using lwt_bpf in production
+> and actually hit these issues... AI slop is going to be ignored.
 
-The interval matches the existing restrictions: from preserve() until
-unpreserve(), and after retrieve() until finish().  Seals that are
-already present stay addable as a no-op; in-range content writes remain
-allowed too, as the folios are preserved in place, so writes to them
-carry over naturally up to the kexec.
+I don't run lwt_bpf in production and did not hit these on a
+deployment. 1/3 came out of a review of another series of mine, 2/3
+out of testing GSO of forwarded tunnel packets in QEMU; the selftest in
+3/3 is the only reproducer.
 
-Patch 2 replaces the v2 kexec round-trip selftest binary with a
-non-kexec case in liveupdate.c, per Pasha's suggestion: while a memfd is
-preserved, adding a new seal must fail with -EBUSY, re-adding an
-existing seal must succeed, a memfd that already has F_SEAL_SEAL must
-fail with -EPERM, and sealing must work again once the session is closed
-and the memfd unpreserved.
+The bot reviews also show that 2/3 is wrong for fraglist GRO packets,
+whose inner transport header is never set, so please drop the series.
+I won't resend it without a user who needs it.
 
-This series applies on the current next branch of liveupdate.git, at
-commit 175f2dcb87f9 ("Merge branch 'luo-internal-api' into next").
-
-Changes in v4:
-- Only reject seal additions that would add new seal bits: re-adding
-  a seal the memfd already has stays a successful no-op, consistent
-  with memfd_add_seals()'s idempotency and with shmem_setattr(),
-  which allows the same-size no-op truncate while the mapping is
-  frozen.
-- Reject in the right order: the permanent F_SEAL_SEAL -EPERM takes
-  precedence over the temporary frozen -EBUSY.
-- Extend the selftest to cover the idempotent no-op and the
-  F_SEAL_SEAL precedence.
-
-Changes in v3:
-- Rework the fix per Pasha's direction: reject seal additions in
-  memfd_add_seals() via the shmem frozen flag instead of resampling
-  the seals at freeze time. The -EBUSY errno keeps the condition
-  reversible, as it goes away when the live update completes, is
-  cancelled, or the session finishes (Pasha Tatashin).
-- Drop the kexec round-trip selftest binary and the syscall fallback
-  macros Mike reviewed; add a non-kexec case directly to the
-  liveupdate.c test suite, built on the existing liveupdate test
-  framework and helpers (Pasha Tatashin, Mike Rapoport).
-
-Changes in v2:
-- Add an __NR_fcntl64 fallback to LUO_FCNTL_NR in the selftest so it also
-  builds on 32-bit architectures using the generic syscall table (riscv32,
-  csky, nios2), where __NR_fcntl does not exist.
-
-
-Long Wei (2):
-  mm/memfd: reject seal additions while the mapping is frozen
-  selftests/liveupdate: verify seals cannot be added while preserved
-
- include/linux/shmem_fs.h                      |  6 ++
- mm/memfd.c                                    | 13 ++++
- mm/memfd_luo.c                                |  5 +-
- .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
- 4 files changed, 82 insertions(+), 4 deletions(-)
-
--- 
-2.43.0
-
+Julius
