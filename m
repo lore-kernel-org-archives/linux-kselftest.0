@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.136.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668829;
-	b=BCLnA1/BxCR9BtuVE8WY4qHNIEAdZ4QTFsxGjCFdwqpBlrp7LUV4JCmNmJNvGrvy14SX
-	 T5DbXdBXsLcjrkWQfT9iKkASlkHezWlMO1yLWGDxZxlBnWD9cd7rw1/JNWpRifWtr8q6a
-	 ELQSkuXB1rHa2Oc6Uh8sEiF+mwcqUsGmZY9Nl4PgqWapaTJbqCWqwjLgzxbPIHpH61362
-	 DP9Tzw0Qv/R8rKLqBTD4yfQ9i8eNh9zkc5QCbRrsHXu85TVBbjKF9I08k6ddr34LKNSN+
-	 dk6d9d3RCuHkKH6dw5xm7tjxiMSMltTWD/1LJqM/vb/06qXmVVkLfdZo731URXdn44Q==
+	t=1797671894;
+	b=YDI5WollXKqe93fczHD+/1uPZrYWDkrEimIVJhDnSifo6WuDRvdISztpaXCsxmEtVmZm
+	 YRt0NhsfZvNWU+3t7Lseq+si8qNqPTZ85iT9mY9nwedlWpO+KY6ABkf/T8sqF/YeOyhYL
+	 AQv2U6SOJBJBM19gWMOWc6c9J7zSo/fbdLxLEtU4Mr4+bvGP6Ay7nSXP3FvOpco7JHF65
+	 F+zI1Ny4jDaLFBFIotNNAz3psAnQTuJGUOj2Wei3Wrv5zsNplaHIssVreX9WUDnNR9D+o
+	 1tcEBX/QNolKSZAO2s/R+7DQJSyUt3LXMhkCONvPCESovJpShebdSMO7Jvhtu9HON8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668829;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=tbd/QjBKSA/miogOgNtFxIKJ4F0uvvpORPXNNJ65ZKI=;
-	b=ECF1ZFd4drgVf1XNbvA8LK5nLnKpCMLdCB3rC0rUbwnrukdjGC9V4WZvR0LR4+83xxCm
-	 yx80WJivvUjqs9oqRZAKFCxJHoWTphIJplZ6iL3xZrqHxiOCufpbFGnIrsd2FRCqYUoo0
-	 XqLZZmGZ6/Vm3HzkJv/fqKc4kVvq5kg3rK5KTXs0PDPO+z2eFFL2zy5BI+pCx9ovypGzU
-	 7wkTUQ8xtMG4r/FLkAJWFMYaDQKA6NByeE4yLonk1RBVr+C0AZMsaqqQHADogHV9WmVU7
-	 lcBHYocnpvMKgHH6B6IL6ODsB3YlVLFt6PZ7UZF086N8jLAwHjocDsSkbOBJ1If5ZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671894;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=t5RM9tBOev4dEongAE69A8YDFgi9KbbvN+Ae02itY8g=;
+	b=jJc/gbx6YbaI9NAxLGk6uXhharSi++UaK43Cem/gQAp2JKMWYLA/4UlIBYqlPDuW1zsJ
+	 Q5ZMvBtlXhE3Wy10TdGRKEPyznPtI/w1iQuR1JSKlXO1RrLvyb3HgHCYSmXqZghAgnWMo
+	 1J7zW/tU4PZaXyUaO22h4kvDxbaqBB5X0OhZ7Ua2+MTut4fcUP6a1JkxlYurncBMgwW4e
+	 FLiMOB7Iq7aY0DprgwC83f7Ci44IH4EPYMOGRCbW8lS/AiIcGY2wgMEnw09OduyT0v8TC
+	 TRrQs0KOg0HCeuqND8YFXP85f3utLKbTQvNCi24VoOTXONknltR6xiYpxYMvIGpxTRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.unibo.it;
-	spf=pass smtp.mailfrom=cs.unibo.it;
-	dkim=pass header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=jSDrpuQ8;
-	arc=none smtp.remote-ip=130.136.161.50
-Received: from mail.virtlab.unibo.it (mail.virtlab.unibo.it [130.136.161.50])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96950606A32F;
-	Sat, 19 Dec 2026 08:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96950606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cs.unibo.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unibo.it
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b="ft/j5zTn";
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F3C606A334;
+	Sat, 19 Dec 2026 09:18:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F3C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cs.unibo.it header.i=@cs.unibo.it header.a=rsa-sha256 header.s=virtlab header.b=jSDrpuQ8
-Received: from cs.unibo.it (unknown [94.32.99.206])
-	by mail.virtlab.unibo.it (Postfix) with ESMTPSA id A5F6E1C017D;
-	Sat, 19 Dec 2026 09:26:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=cs.unibo.it;
-	s=virtlab; t=1797668820;
-	bh=4YtvWw/gxEHdc1D1cwh38rv2JgjyNmnOC+Q31ZfHTko=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jSDrpuQ8uaJszle1PtwmOdhSMPcYnUFbDA2Qz02xR1lK0BqgVats9+5+N0pxl5ipP
-	 rZXLDhjrqWnVGbvIQEGL1BHstFkgOheISmpF8Owo9WCN0WITw9bDcVCrdKwPHwIuLM
-	 CWTDuzOY93ADVQuYGQh1AX6DejugWWNvPdVKgDNI=
-Date: Sat, 19 Dec 2026 09:26:52 +0100
-From: Renzo Davoli <renzo@cs.unibo.it>
-To: Kees Cook <kees@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org,
-	Davide Berardi <berardi.dav@gmail.com>,
-	Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>, Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, "Dmitry V . Levin" <ldv@strace.io>,
-	Alexey Gladkov <legion@kernel.org>,
-	Eugene Syromyatnikov <evgsyr@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, strace-devel@lists.strace.io
-Subject: Re: [PATCH v11 1/3] seccomp: let the tracer skip a syscall
- independently of its number
-Message-ID: <ayY_ke1mn3BrQAWo@cs.unibo.it>
-References: <20261114181923.370930-1-renzo@cs.unibo.it>
- <20261114181923.370930-2-renzo@cs.unibo.it>
- <avyGylgRmpAHan9r@redhat.com>
- <aw7OeaUqwQr_Mfnu@cs.unibo.it>
- <axeprbAd7mIzOToG@cs.unibo.it>
- <1797489672.fe6a4231dfaf66cc@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=ft/j5zTn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797671885;
+	bh=zgfiFHSX8RO6LXhkxr0e2+JpUux3IKtIaiLQjv1kJ1M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=ft/j5zTn3RHqv44Y4x2ICPpqLM3iWcPEnIxDFdhklJu6HKKeBf1KMs+wLgqaiUoKL
+	 YFcSytQGm780zvCfe+tnF71sw+xrMwkDzTC913fC0RqArESY7e5iUsNmEFhWUcZ7uP
+	 3shlatQ5Y4J35BQVevF+tPl2SrW8rF9UW30FyRcM=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Sat, 19 Dec 2026 10:17:42 +0100
+Subject: [PATCH v2 4/5] selftests: vDSO: vdso_test_abi: Handle unavailable
+ alarmclocks in clock_getres()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -76,27 +53,70 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1797489672.fe6a4231dfaf66cc@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-vdso-selftests-alarmtimer-v2-4-294747da23f0@weissschuh.net>
+References: <20261219-vdso-selftests-alarmtimer-v2-0-294747da23f0@weissschuh.net>
+In-Reply-To: <20261219-vdso-selftests-alarmtimer-v2-0-294747da23f0@weissschuh.net>
+To: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Mark Brown <broonie@kernel.org>, Andrey Zakharov <dedemorow@gmail.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797671884; l=1734;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=zgfiFHSX8RO6LXhkxr0e2+JpUux3IKtIaiLQjv1kJ1M=;
+ b=QFbf3lFqGn+39JeamPtzaBPz48XhyPHSn3eipM+dcsB4koUpkF319M6VanCbVZLts1AKdwpTO
+ Dppr/3iZ+UlDq9nkBAxZ3qa9wt9+XYnKe6lNHWwZ6hmySR2d2MDCZxx
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-Hi Kees,
-	 thanks for the review.
+An unavailable alarmclock will return EINVAL. Use the test result helper
+to skip the tests in this case.
 
-On Fri, Dec 18, 2026 at 10:21:35AM -0800, Kees Cook wrote:
-> My one request is about its size. As a new last member, it makes struct
-> seccomp 8 bytes bigger on 64-bit, in every task_struct. "mode" only holds
-> 0 to 3, and only C code looks at it, so could it become a u8, with
-> ptrace_skip right behind it? Then the struct keeps its size.
+Fixes: befb4225588c ("selftests: vDSO: vdso_test_abi: Also test ALARM clocks")
+Reported-by: Mark Brown <broonie@kernel.org>
+Closes: https://lore.kernel.org/lkml/d786c1fc-b987-456f-8de2-a28e3f1df8e0@sirena.org.uk/
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+ tools/testing/selftests/vDSO/vdso_test_abi.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Sure, I'll do that in v12.
+diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/selftests/vDSO/vdso_test_abi.c
+index 4c8ff499e6bb..8f6d9997398d 100644
+--- a/tools/testing/selftests/vDSO/vdso_test_abi.c
++++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
+@@ -196,10 +196,10 @@ static void vdso_test_clock_getres(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[3],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
+-		ksft_test_result_fail("%s %s\n", name[3],
+-				      vdso_clock_name[clk_id]);
++		return;
+ 	}
++
++	vdso_test_fail_skip(name[3], clk_id, vdso_clock_name[clk_id], ret);
+ }
+ 
+ #ifdef __NR_clock_getres_time64
+@@ -224,10 +224,10 @@ static void vdso_test_clock_getres_time64(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[7],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
+-		ksft_test_result_fail("%s %s\n", name[7],
+-				      vdso_clock_name[clk_id]);
++		return;
+ 	}
++
++	vdso_test_fail_skip(name[7], clk_id, vdso_clock_name[clk_id], ret);
+ }
+ #else /* !__NR_clock_getres_time64 */
+ static void vdso_test_clock_getres_time64(clockid_t clk_id)
 
-> Also, while you do have a ptrace selftest (thank you!) can you add a
-> small check to the seccomp_bpf.c selftest too?
+-- 
+2.56.1
 
-Yes: a tracer that skips a system call at the PTRACE_EVENT_SECCOMP stop
-via PTRACE_SET_SYSCALL_INFO, with both a success and an error value.
-
-I'll send v12 after the merge window.
-
-	renzo
