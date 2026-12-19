@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797694214;
-	b=33SPuIJzAgTIp3ebBf66m9Tsy5A3FlXROzjLW2IfqL8vVTnS9R4C07ySaG4ecbhgQSGK
-	 d4kqXBE3WmsLDf3mlApk0DvPMSZgtHTrUDn1W2hbib2T7Q2DGxvUACtMfwSUWEgxLD5Ci
-	 0POdXHUOOTA+qS31nsYpddwIr3x+YLrZRzzEhJaASoL4ySKEAkaf9Zx+ik2ZLMG7KnFI8
-	 Opk5si3RXWloCId5g2XeZJG4UR1svT/QSV19jbyBsERwwJe/nDMNYDceL2FUmOoCsUtjk
-	 Wvwihp8R3Tak214ML6gMAeFmeaUVJVJXzrshvlUoqvlY92yYCj8JZ0wc88n57ZvtArA==
+	t=1797694632;
+	b=yYnht9+5gvrqKUpP7U62FkpRKgAi3ObLssqpbBoB547iI5ydKy2sbDCeq5J2gttdrtZK
+	 RKTXOqWYde2h+JX7Fw4rJEFrXSMtalWQp1T7Kz1IjB9kt+9Jbm4uSELoy+8QKW2wrwEqt
+	 bYuNNbhhbpT0UidfZswA0+RS0hfyLjt84l/l9kcIrd6B1oFgEGcv2ULLpxmfCwFUlaEu4
+	 7Qv1aFjaq7aMfZq/AcBE8aoCsXtPYM1WD8NFsNID1PW3lfQwamVfNjJWNK5RyPwOv/2+N
+	 kp4OngT1KcE+/MVmHIDcqO8JIlh6CLg8ZSdfJxKli3l7aKrPMKt6NqyqzbxfslWLz8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797694214;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
-	b=D+mQCVOOFqK1MtkmPzdM92eyoGyimb+e2GfKdcXtIjp38OdddkEIsMJY1b9jpLG9IhdD
-	 9lnqpu0+Zv00ne68ir4g6oIZrVo+DgNV/CrJNnhODOgRXRctfavNpOsKbeSplh5Yz1tWP
-	 pCh3xVZIihAfDu7HmS9bKV04NMwHluPhI0Q3AAsJeSXE0sESZ/X5dqwxly3q0gW9y8nBL
-	 FGToqZzeg0hoXseuWLJqBAqj/ZH1usbaeSFvSU4Z8t/xiM+AB4Sm3znIoW0tFPk/mnNBm
-	 KUmYrcOWBkw7fW2ZymzaVcCJ9rFmNwzGpTT+4igw0FbvXVqMxt+nJ9xHwXGwfNE47RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694632;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9MTPe2i9NEoVSb4/zK8Rp0wcxhCsu5sL9dKGcg52bMU=;
+	b=LoKdaBq8oDrzftr50yshc1NlamoPTn8OaeXGXpCppV0cf19B6Du1CvJwpsQSUaMAF368
+	 QpfWFwyHWvtwyXaGUL82evjVfNQjK3apY6VyVLcsNxj9ov51KKas55Al7SOaZyIwSulgH
+	 p0Ggn1GZY/aTkSzER6QHQhF/00I/ntcBGMeOZB/Yz+llG502mOIwh4Krb1sJ1pD2KUdzl
+	 90lxyp9+2Ojhy/z58+Q/epKb/VHaVjfOmN+z41ikRrYLNfj/NGKIDwnUiT2/7B22irx/N
+	 lA3UpSwLWHjBcyAnN5xHv0ixlKZZmDqzfFxBJK+3dWfW7+jFmUTcd2WCZJzBroiSLiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JNQ3dtn5;
+	arc=none smtp.remote-ip=95.215.58.239
+Received: from mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0C88606A32F;
-	Sat, 19 Dec 2026 15:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16F4606A32F
+	for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 15:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C16F4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D24931F000D9;
-	Sat, 19 Dec 2026 15:30:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797694213;
-	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hTZsc4oKx8IjTOQE03QCS+DEEuKI6+mIaLYmYsIh8vrGwWyCBGPOz/rKRFbgq9Xyl
-	 2a844t5euO8rPcDYUw0B61r7x1qIRC7OkDFK1179LHPBOObB6XsUmbIBg5bRCJvy3I
-	 dd5+cBPYDPflUmzcvNKpiK318vn3avtj0yMfdB/MqJWqcRZIYTjW1hJg9P3JgyQ5x3
-	 vaTXuUnhKflGOqE/ogMCWqHLaYqRdq+9FsKg0DKCtIPHZaUHeqm+P1xjnvbFAv2c6T
-	 XJ6qKq+Q/d8pDjxx6qmbRe0CGxgmDl/H0KcrPn1T6oipXKrS3HMQFvInwLQzjF0xw/
-	 47gb5o8J1+n7g==
-Date: Sat, 19 Dec 2026 12:42:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayZfhD86HpQaLfTU@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-39-jarkko@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JNQ3dtn5
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lGqYik1/z8F/EyE/ViTsRraWRoqOzBcjk9dIYhcLCU8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797694628; v=1; x=1798299428;
+ b=JNQ3dtn5E+4o6VTHlN9o97dfNk87SxYp68+UZdWxUCWv0wvoEjtnFC/+UPLAdINiVQ7/Y/cg
+ I/6jJwnuE2u+iQjGpaGNVL4KgShS/h02fDTzHYSXDlx6QJ9O3fPMBnj6KSagoB1JbxpHhQ/G4sM
+ 8L4bGwXS+P/lN9+QMsbPolbo=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ca69907cd857d9cf;
+	Sat, 19 Dec 2026 15:37:08 +0000
+X-Mizu-Trace-ID: ca69907cd857d9cf
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <239f3c22-c284-4187-af23-c1f1c8676f99@linux.dev>
+Date: Sat, 19 Dec 2026 23:37:01 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,107 +58,95 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests: Add missing generated files to .gitignore
+To: linux-kselftest@vger.kernel.org, shuah@kernel.org
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, surenb@google.com,
+ hao.ge@linux.dev, abhishekbapat@google.com, brauner@kernel.org,
+ aniketgattani@google.com, peterz@infradead.org, thehajime@gmail.com,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+References: <20261108072735.36842-1-zenghui.yu@linux.dev>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <20261108072735.36842-1-zenghui.yu@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Hi Shuah,
+
+On 11/8/26 3:27 PM, Zenghui Yu wrote:
+> Add .gitignore entries for test binaries that are generated during
+> a build but leave git status dirty, and add the missing .gitignore
+> files for the alloc_tag and nommu directories.
 > 
-> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
-> OpenSSL to create TPMKey files and load them through keyctl. Check that
-> the recovered key decrypts a dm-crypt volume. For example, run the
-> SHA-384 PolicyOR recovery case with an empty owner authorization:
+> Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
+> ---
 > 
->   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
+> These are all trivial one-liner changes, so I have folded them into a
+> single patch. Please let me know if you would prefer it to be split.
+
+Gentle ping. Could you please take a look at it when you get a chance?
+
+Thanks,
+Zenghui
+
+>  tools/testing/selftests/alloc_tag/.gitignore  | 2 ++
+>  tools/testing/selftests/coredump/.gitignore   | 2 ++
+>  tools/testing/selftests/exec/.gitignore       | 4 ++++
+>  tools/testing/selftests/membarrier/.gitignore | 1 +
+>  tools/testing/selftests/nommu/.gitignore      | 3 +++
+>  5 files changed, 12 insertions(+)
+>  create mode 100644 tools/testing/selftests/alloc_tag/.gitignore
+>  create mode 100644 tools/testing/selftests/nommu/.gitignore
 > 
-> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-
-tpm2sh v1.7.3 has experimental Remote Attestation subcommands, which
-are still experimental and I might do incompatible cli changes to
-them even between patchlevel versions.
-
-E.g., here's an attestation client and server in bash and socat:
-
-	#!/usr/bin/env bash
-	set -euo pipefail
-	umask 077
-
-	ca=$(realpath -e -- "${1:?usage: bash attest.sh CA_DIR BASELINE [EVENT_LOG]}")
-	baseline=$(realpath -e -- "${2:?trusted PCR baseline required}")
-	log=/sys/kernel/security/tpm0/binary_bios_measurements
-	log=$(realpath -e -- "${3:-$log}")
-	tmp=$(mktemp -d)
-	port=23230
-	pcrs=sha256:0,2,7
-	trap 'if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; fi
-	      rm -rf -- "$tmp"' EXIT
-	mkdir -- "$tmp/client" "$tmp/server"
-
-	send() { base64 -w0 -- "$1"; printf '\n'; }
-	recv() {
-	    local line
-	    IFS= read -r -t 90 -n 8388609 line
-	    [[ -n $line && ${#line} -le 8388608 ]]
-	    printf '%s' "$line" | base64 -d > "$1"
-	}
-	reject() { printf 'REJECT\n'; exit 1; }
-
-	server() {
-	    cd -- "$tmp/server"
-	    local nonce
-	    recv enrollment.pem
-	    tpm2sh challenge enrollment.pem --ca "$ca" --offline \
-		--secret expected.bin -O challenge.bin >&2 || reject
-	    send challenge.bin
-	    recv response.bin
-	    cmp -s expected.bin response.bin || reject
-	    rm -- expected.bin response.bin challenge.bin
-
-	    nonce=$(openssl rand -hex 32)
-	    printf '%s %s\n' "$nonce" "$pcrs"
-	    recv quote.bin
-	    recv boot.log
-	    tpm2sh verify enrollment.pem --nonce "$nonce" --baseline "$baseline" \
-		--event-log boot.log -I quote.bin >&2 || reject
-	    printf 'OK\n'
-	}
-
-	client() {
-	    cd -- "$tmp/client"
-	    export TPM2SH_VTPM="$PWD/cache"
-	    local ek ak nonce selection verdict
-	    ek=$(tpm2sh create-primary --ek rsa-2048:sha256)
-	    tpm2sh create "$ek" ecc-nist-p256:sha256:ecdsa -O ak.tpm \
-		--enrollment enrollment.pem >&2
-	    ak=$(tpm2sh load "$ek" -I ak.tpm)
-	    send enrollment.pem
-	    recv challenge.bin
-	    tpm2sh activate "$ak" -I challenge.bin -O response.bin >&2
-	    send response.bin
-	    rm -- response.bin challenge.bin
-
-	    read -r -t 90 -n 128 nonce selection
-	    [[ $nonce =~ ^[0-9a-f]{64}$ && $selection == "$pcrs" ]]
-	    cp -- "$log" boot.log
-	    tpm2sh quote "$ak" --nonce "$nonce" --pcrs "$selection" -O quote.bin >&2
-	    send quote.bin
-	    send boot.log
-	    IFS= read -r -t 90 -n 16 verdict
-	    [[ $verdict == OK ]]
-	    printf 'Attestation accepted\n' >&2
-	}
-
-	export ca baseline log tmp pcrs
-	export -f send recv reject server client
-	socat "TCP4-LISTEN:$port,bind=127.0.0.1" \
-	    'EXEC:bash -euo pipefail -c server,nofork' &
-	pid=$!
-	socat "TCP4:127.0.0.1:$port,retry=20,interval=0.1,connect-timeout=1" \
-	    'EXEC:bash -euo pipefail -c client,nofork'
-	wait "$pid"
-	unset pid
-
-Br, Jarkko
+> diff --git a/tools/testing/selftests/alloc_tag/.gitignore b/tools/testing/selftests/alloc_tag/.gitignore
+> new file mode 100644
+> index 000000000000..30fa3b6712c0
+> --- /dev/null
+> +++ b/tools/testing/selftests/alloc_tag/.gitignore
+> @@ -0,0 +1,2 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +allocinfo_ioctl_test
+> diff --git a/tools/testing/selftests/coredump/.gitignore b/tools/testing/selftests/coredump/.gitignore
+> index e32f6e9006f6..6a9460c4450f 100644
+> --- a/tools/testing/selftests/coredump/.gitignore
+> +++ b/tools/testing/selftests/coredump/.gitignore
+> @@ -4,3 +4,5 @@ coredump_socket_test
+>  coredump_socket_protocol_test
+>  coredump_signal_test
+>  coredump_worker_test
+> +coredump_notify_signal_helper
+> +coredump_notify_signal_test
+> diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
+> index e42ecd4c908d..d39df26e5cf9 100644
+> --- a/tools/testing/selftests/exec/.gitignore
+> +++ b/tools/testing/selftests/exec/.gitignore
+> @@ -28,5 +28,9 @@ binfmt_transparent_interp
+>  binfmt_misc_loader
+>  binfmt_loader_payload
+>  binfmt_loader_payload_static
+> +binfmt_bind_interp
+> +binfmt_misc_delim
+> +binfmt_misc_disabled
+> +binfmt_misc_selfpin
+>  *.bpf.o
+>  vmlinux.h
+> diff --git a/tools/testing/selftests/membarrier/.gitignore b/tools/testing/selftests/membarrier/.gitignore
+> index f2fbba178601..031920478205 100644
+> --- a/tools/testing/selftests/membarrier/.gitignore
+> +++ b/tools/testing/selftests/membarrier/.gitignore
+> @@ -1,3 +1,4 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  membarrier_test_multi_thread
+>  membarrier_test_single_thread
+> +membarrier_rseq_stress
+> diff --git a/tools/testing/selftests/nommu/.gitignore b/tools/testing/selftests/nommu/.gitignore
+> new file mode 100644
+> index 000000000000..37da7c4765cd
+> --- /dev/null
+> +++ b/tools/testing/selftests/nommu/.gitignore
+> @@ -0,0 +1,3 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +nommu_mmap_test
+> +nommu_mremap_test
