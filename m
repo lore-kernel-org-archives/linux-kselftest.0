@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797677025;
-	b=ZJDHa2YT9oGVg2QpEzdFIssP/bldy/g58muNGmGzAhpEQ5YeLt/5MrlbMeovq9aclS1A
-	 aHhxpN7+SqDnzVyUHZGKt83xiyxEAuNe0nfZo9fHrdnaKoFuXfWv597LkjYOXKLcUm9I6
-	 jlHYZ7qLBhh0hwMtermGOiY8OrEXL2/z2c5czkpvZP7bAoraYgVBntsJjIVQQprQOuIAV
-	 g8arH1EfKXb6w/VmIweFHQwTGTHXYctClWqaONYoVsaVJwLzAq/pqqIvk/y5GhzImYb8Y
-	 mHQ4RQzZryoPlcvTb3nyL0REK1VxIduJR+EGMxwgfmfIet1j7MzuB+a2//n50IDdgSQ==
+	b=0OnByLuc5semdaLO80I46iDeUaGjCVj4cgR/d/YlrPHmIUl7hasajMfOLQN4pvn+lPvA
+	 5taxCVkul+CWhYjw+OiI7laCShunzsXJVhWEMtoNrMQdlz9p1zmV/VSx0AuX8mRqk9lSu
+	 pRl5y7wHKcyAqC0bdTGqJV4KJczc4oT8DlVe6iCxD+lSN6fsQVNSVMDDLT8MVpeCuS3ZW
+	 Ag92USga0cwTFtS7wg0X6gNPBgN3tk3h90kfwfsvcrwn2lBNaf8mFnNKeBGtyY4i1jtQY
+	 tuMJZtgtIyihuJaepCVjauUKcwfFxlSRi3frCTnDUbb0QUBxLy6Xf2DTidv58XJ3ATg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797677025;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=QAmEWW1zstPhyZUabWTzV90Agb5/DrFLyfymWOV/c/A=;
-	b=gVmmY87kxjVdF6Hg40kxXi8oSd6u5y7emwjnGkSeksZ3oLJsNRRTpty7nvydipFCWRnv
-	 8/3GBBENxovln1US2eCDJTD+wQiJr6+x+HtDnpiaX/L1w/tseQvKdGEltvIUoOMq6WpOI
-	 61FlLCGUczDkEXfxrZza20OcSURlwO0SHggH0OzMrjHxCGtjsJcYaZvCaFbrAVjgNdW4c
-	 efQprhq3DY7ZtRsf69BvhD59e0cdNwPLAtHzUH/hAl9vHzkThkJJGIFSKy27ejPKh8pLj
-	 jD5t3gTz/fh1RtPQ+DZ6ONYy/lJ95iuz7ZT/fVFlUSN4zi3svG/geGY5trdNXUZ9Ntg==
+	bh=NA5HHu18hPj39ZqHymi4OS1Wg4JBBsycSypdweCaKyU=;
+	b=d3lRd6eeU8/LCm/mfiYqVC6ni8U2zb/Ciq0zacePtlioPEP7BTxWQ5mfuoIbApFZYp/e
+	 KcpEgXHTsYP3aO/QnYNC+qlljBX9B1kTFhB6d33K+hPTOk4Jn0nflG+J3N8j8oivtgt7E
+	 PQt+g2yt0v7K8mRrSgpRJyZY2AaTJq8Hr3em/4LmwZe5J0hEhNVA3BegDx4WMJINNZmq/
+	 SVxOllyTjAbXcSMT07dQfIh6wmd/aSJ1r3dmfuAL9c/3iTDfrv3bEngRnrEE0dwstUeet
+	 +7slCH8k6dLXNgepjKc6L4QUBkv3cq3zuunKVARQUiZkstaOVD6h8eDdlBrLxGgvq9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=GEmVUwii;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XpukXFre;
 	arc=none smtp.remote-ip=113.46.200.216
 Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51704606A331;
-	Sat, 19 Dec 2026 10:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51704606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7650606A32F;
+	Sat, 19 Dec 2026 10:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7650606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=GEmVUwii
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XpukXFre
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=QAmEWW1zstPhyZUabWTzV90Agb5/DrFLyfymWOV/c/A=;
-	b=GEmVUwiigLh152ITRpuBZGTsmrc9Ob4abxL4PzjFo6LDsXfSDM13Lj9GbC8yzk7eM3S4IVCgV
-	XuFr0WdHDYGYaDo8ZgxN97QZtdFjzY+1z56ObITmyYZ30hkbUZbVOaM/RF2bE9W7h9nJ++Uh+7j
-	OpF//KqQ3jbZ3OCvSGwXHCI=
+	bh=NA5HHu18hPj39ZqHymi4OS1Wg4JBBsycSypdweCaKyU=;
+	b=XpukXFreXpYC6ArDVd0KG7qDm1ZaxtpoiJ33IHtcTJzFLHCp4MwXVeSSEXdeigMabp+ICXPFA
+	dbCl8jd8XinSYV/+tz2dmnmW1l8aE/txA1+RHkRkmrg0KSNkN9rMdfhJlYpkb/ZfIhrEjsMFz8l
+	pK11OAc0mXQ+BFZU0lTCICE=
 Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4js1LH3Kbyz1T4GL;
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4js1LH4HVlz1T4KL;
 	Sat, 19 Dec 2026 18:42:15 +0800 (CST)
 Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id AB63A202E6;
+	by mail.maildlp.com (Postfix) with ESMTPS id CA1A9202E6;
 	Sat, 19 Dec 2026 18:43:39 +0800 (CST)
 Received: from localhost.localdomain (10.50.159.234) by
  kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 18:43:35 +0800
+ 15.2.2562.56; Sat, 19 Dec 2026 18:43:33 +0800
 From: Long Wei <longwei27@huawei.com>
 To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
 	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
@@ -60,9 +60,9 @@ CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
 	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
 	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v4 2/2] selftests/liveupdate: verify seals cannot be added while preserved
-Date: Sat, 19 Dec 2026 18:40:39 +0800
-Message-ID: <20261219104039.40070-3-longwei27@huawei.com>
+Subject: [PATCH v4 1/2] mm/memfd: reject seal additions while the mapping is frozen
+Date: Sat, 19 Dec 2026 18:40:38 +0800
+Message-ID: <20261219104039.40070-2-longwei27@huawei.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219104039.40070-1-longwei27@huawei.com>
 References: <20261219104039.40070-1-longwei27@huawei.com>
@@ -80,95 +80,109 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemo200009.china.huawei.com (7.202.195.26)
 
-Add a non-kexec case to liveupdate.c.  While a memfd is preserved,
-adding a new seal must fail with -EBUSY; re-adding a seal it
-already has must succeed as a no-op; adding any seal to a memfd
-that already has F_SEAL_SEAL must fail with -EPERM, which takes
-precedence over the frozen state.  Sealing must work again after
-the session is closed and the memfd unpreserved.
+A seal added to a memfd after the memfd was preserved with a
+liveupdate session is accepted without any error, but the seal is
+silently gone once the kexec handover is over: the retrieved memfd
+no longer has it.
 
-The test creates its own memfd with MFD_ALLOW_SEALING instead of
-using the create_and_preserve_memfd() helper, which creates the
-memfd without it and thus unsealable.
+memfd_luo_preserve() snapshots the file seals into the serialized
+state, but userspace may keep operating on the memfd until the
+handover, so the preserve-time snapshot can diverge from the file:
+seals can be added at any point in the window between preserve()
+and kexec.  Operations that SHMEM_F_MAPPING_FROZEN already rejects
+(ftruncate, fallocate, writes past the end of the file) cannot
+diverge from the snapshot in the first place; the seal set is the
+one preserved property with a change path still open.
 
+Reject the change at the source instead of resampling the seals at
+freeze time: memfd_add_seals() now fails with -EBUSY whenever the
+shmem mapping is frozen, i.e. from preserve() until unpreserve(),
+and after retrieve() until finish().  -EBUSY rather than -EPERM,
+because the condition is temporary: it goes away once the live
+update is cancelled or completes, or the session is finished.  The
+permanent F_SEAL_SEAL rejection comes first, so adding seals to a
+memfd that already has F_SEAL_SEAL keeps failing with -EPERM while
+it is preserved.  Seals that are already present stay addable as a
+no-op: the call only fails when it would add new seal bits,
+consistent with memfd_add_seals()'s existing idempotency and with
+shmem_setattr(), which also allows the same-size no-op truncate
+while the mapping is frozen.
+
+In-range content writes are unaffected: the folios are preserved
+in place, so writes to them still carry over naturally.
+
+Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
 Signed-off-by: Long Wei <longwei27@huawei.com>
 ---
- .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
+ include/linux/shmem_fs.h |  6 ++++++
+ mm/memfd.c               | 13 +++++++++++++
+ mm/memfd_luo.c           |  5 +----
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-index 2dedd5fc2534..cbd05e04c023 100644
---- a/tools/testing/selftests/liveupdate/liveupdate.c
-+++ b/tools/testing/selftests/liveupdate/liveupdate.c
-@@ -359,6 +359,68 @@ TEST_F(liveupdate_device, prevent_double_preservation)
- 	ASSERT_EQ(close(session_fd2), 0);
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..ecc319766a3c 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -208,6 +208,12 @@ static inline void shmem_freeze(struct inode *inode, bool freeze)
+ 		SHMEM_I(inode)->flags &= ~SHMEM_F_MAPPING_FROZEN;
  }
  
-+/*
-+ * Test Case: Prevent Seal Addition While Preserved
-+ *
-+ * Verifies that seals cannot be added to a memfd while it is preserved with
-+ * a liveupdate session: F_ADD_SEALS fails with EBUSY. Sealing must work
-+ * again after the session is closed and the memfd is unpreserved.
-+ */
-+TEST_F(liveupdate_device, no_seal_while_preserved)
++/* Must be called with inode lock taken exclusive. */
++static inline bool shmem_is_mapping_frozen(struct inode *inode)
 +{
-+	int session_fd, mem_fd, seal_fd, ret;
-+
-+	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-+	if (self->fd1 < 0 && errno == ENOENT)
-+		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-+	ASSERT_GE(self->fd1, 0);
-+
-+	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved");
-+	ASSERT_GE(session_fd, 0);
-+
-+	mem_fd = memfd_create("test-memfd", MFD_ALLOW_SEALING);
-+	ASSERT_GE(mem_fd, 0);
-+
-+	/* Seals that are already present stay addable as a no-op */
-+	ASSERT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
-+
-+	ASSERT_EQ(luo_session_preserve_fd(session_fd, mem_fd, 0x1234), 0);
-+
-+	/* Adding a new seal is not allowed while the memfd is preserved */
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, -1);
-+	EXPECT_EQ(errno, EBUSY);
-+
-+	/* Re-adding a seal the memfd already has is a no-op */
-+	EXPECT_EQ(fcntl(mem_fd, F_ADD_SEALS, F_SEAL_SHRINK), 0);
-+
-+	/* Closing the session unpreserves the memfd */
-+	ASSERT_EQ(close(session_fd), 0);
-+
-+	ret = fcntl(mem_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, 0);
-+
-+	ASSERT_EQ(close(mem_fd), 0);
-+
-+	/* F_SEAL_SEAL keeps failing with EPERM while preserved */
-+	session_fd = luo_create_session(self->fd1, "no-seal-while-preserved-2");
-+	ASSERT_GE(session_fd, 0);
-+
-+	seal_fd = memfd_create("test-seal-seal", MFD_ALLOW_SEALING);
-+	ASSERT_GE(seal_fd, 0);
-+
-+	ASSERT_EQ(fcntl(seal_fd, F_ADD_SEALS, F_SEAL_SEAL), 0);
-+
-+	ASSERT_EQ(luo_session_preserve_fd(session_fd, seal_fd, 0x5678), 0);
-+
-+	ret = fcntl(seal_fd, F_ADD_SEALS, F_SEAL_GROW);
-+	EXPECT_EQ(ret, -1);
-+	EXPECT_EQ(errno, EPERM);
-+
-+	ASSERT_EQ(close(session_fd), 0);
-+	ASSERT_EQ(close(seal_fd), 0);
++	return SHMEM_I(inode)->flags & SHMEM_F_MAPPING_FROZEN;
 +}
 +
  /*
-  * Test Case: Create Session with No Null Termination
+  * If fallocate(FALLOC_FL_KEEP_SIZE) has been used, there may be pages
+  * beyond i_size's notion of EOF, which fallocate has committed to reserving:
+diff --git a/mm/memfd.c b/mm/memfd.c
+index 05088ab210ba..3b5a33afa290 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -229,6 +229,14 @@ static unsigned int *memfd_file_seals_ptr(struct file *file)
+ 	return NULL;
+ }
+ 
++static bool memfd_file_is_frozen(struct file *file)
++{
++	if (!shmem_file(file))
++		return false;
++
++	return shmem_is_mapping_frozen(file_inode(file));
++}
++
+ #define F_ALL_SEALS (F_SEAL_SEAL | \
+ 		     F_SEAL_EXEC | \
+ 		     F_SEAL_SHRINK | \
+@@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned int seals)
+ 		goto unlock;
+ 	}
+ 
++	if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
++		error = -EBUSY;
++		goto unlock;
++	}
++
+ 	/*
+ 	 * SEAL_EXEC implies SEAL_WRITE, making W^X from the start.
+ 	 */
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..277582211aab 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -63,10 +63,7 @@
+  * ``ftruncate()`` and writes past the end of the file fail. ``fallocate()``
+  * fails in all modes.
   *
+- * Adding ``F_SEAL_WRITE`` also fails with ``-EBUSY`` while the memfd is
+- * preserved, and after it is retrieved until the session is finished.
+- * memfd_luo holds an extra reference on the memfd's folios, which the seal
+- * treats as outstanding pins.
++ * Adding seals also fails with ``-EBUSY`` during that interval.
+  *
+  * Non-Preserved Properties
+  * ========================
 -- 
 2.43.0
 
