@@ -1,49 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693031;
-	b=V1y1CECjFWoEwS3/bBIzRbzJ/AgUdJvL+26ZNxZhhQPIWpJ75N2jWGfTuw6coPOWDkv+
-	 AvHJ72IPHDPDU7RrAbtP2CwBMNACMuZVu/Z4mP7dKbzq43/fw3qMVoRJceK/OOmmwIrPz
-	 VqGJo8MwdQq0nU1t8/8Zx3Zu9vm+sTirA7OQhE8UYGDHKrVnHzo4JiSm+DccOhIAhcZRy
-	 dM6lGCu1Pqc25/Rr6d/9WXd1d4LmYYzzTtmhh2Fn/1MbU4hJ20InwrNcjPy0QK+hEAIXB
-	 oPSRpHmthNticFatcfJ+wsZU1WpJOdCZlAVH37JM5t5sR1FK1vhZYNdTgZ2mlEEt+QQ==
+	t=1797694214;
+	b=33SPuIJzAgTIp3ebBf66m9Tsy5A3FlXROzjLW2IfqL8vVTnS9R4C07ySaG4ecbhgQSGK
+	 d4kqXBE3WmsLDf3mlApk0DvPMSZgtHTrUDn1W2hbib2T7Q2DGxvUACtMfwSUWEgxLD5Ci
+	 0POdXHUOOTA+qS31nsYpddwIr3x+YLrZRzzEhJaASoL4ySKEAkaf9Zx+ik2ZLMG7KnFI8
+	 Opk5si3RXWloCId5g2XeZJG4UR1svT/QSV19jbyBsERwwJe/nDMNYDceL2FUmOoCsUtjk
+	 Wvwihp8R3Tak214ML6gMAeFmeaUVJVJXzrshvlUoqvlY92yYCj8JZ0wc88n57ZvtArA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693031;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=qM2CY5jfLYxSwf4gH8Qlxv3/zR3Jro/h4Z03LOtc8SI=;
-	b=ZoONobKTVZD9jLWhy/0B4dyyiHLzGV2jx6S6D15dJisnreoCd4X7cEMrH4VNgaUmOObi
-	 Zf30Gh5ZFvTAFT91pTIEwSB4Mf5SJV3P+I8OLv8KZ0W5JLwgHUP03UXMhU+ueOzoNZeFF
-	 jgMuPa/vP6EZtkWCTOxOD5OW1DFOxbmSB55RwthhmpAwFGdrmjIjhDVyYI0DnpMokQ30H
-	 4wWaR7H4Y6bFm4dXyNs46Cyu2HlXMq7zdGsxld+AfR8W7W84RyJhlYj42Q+vbQLKD4/r6
-	 7DUhfuN7IGwnVUVEocvKRgFndlNezaKOog8zpFzAMBNTb1vC4dats4JalWZ17amDBig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694214;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
+	b=D+mQCVOOFqK1MtkmPzdM92eyoGyimb+e2GfKdcXtIjp38OdddkEIsMJY1b9jpLG9IhdD
+	 9lnqpu0+Zv00ne68ir4g6oIZrVo+DgNV/CrJNnhODOgRXRctfavNpOsKbeSplh5Yz1tWP
+	 pCh3xVZIihAfDu7HmS9bKV04NMwHluPhI0Q3AAsJeSXE0sESZ/X5dqwxly3q0gW9y8nBL
+	 FGToqZzeg0hoXseuWLJqBAqj/ZH1usbaeSFvSU4Z8t/xiM+AB4Sm3znIoW0tFPk/mnNBm
+	 KUmYrcOWBkw7fW2ZymzaVcCJ9rFmNwzGpTT+4igw0FbvXVqMxt+nJ9xHwXGwfNE47RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNFBDxJ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD577606A339;
-	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0C88606A32F;
+	Sat, 19 Dec 2026 15:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNFBDxJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6571F000D9;
-	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D24931F000D9;
+	Sat, 19 Dec 2026 15:30:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693031;
-	bh=qM2CY5jfLYxSwf4gH8Qlxv3/zR3Jro/h4Z03LOtc8SI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hNFBDxJ5TsQgYv/CQNpRLREzdHjz+EfQdeZWkg8uW3Vekqdi0VEuxUn+GqpkCru/P
-	 OtEtYQo938xZTkMa6uTg5l+bGOBLLHeh9/RU1zy2UmoG/qLHvIue5wQJoCvCJ/5Hpp
-	 jDOrdU1KDwAK9dwHlMcDX/oe0RlruLVKcqpmjV5AyMksL3QSEfAX1z62ERjIDthLEu
-	 wnP4pfnp538fKtpumKQPR47lAYLxnH2bXPxYAh3zXuZnDPSxv+tHNK5gnbAoaE/Ag0
-	 vATsI44GDo8xLFugLcVZk0NocljuGmkcw2afklds+wOW4OpEl9HdIN3UXinWnI0Me/
-	 QWqolGakuh25Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FADE39358FA;
-	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797694213;
+	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hTZsc4oKx8IjTOQE03QCS+DEEuKI6+mIaLYmYsIh8vrGwWyCBGPOz/rKRFbgq9Xyl
+	 2a844t5euO8rPcDYUw0B61r7x1qIRC7OkDFK1179LHPBOObB6XsUmbIBg5bRCJvy3I
+	 dd5+cBPYDPflUmzcvNKpiK318vn3avtj0yMfdB/MqJWqcRZIYTjW1hJg9P3JgyQ5x3
+	 vaTXuUnhKflGOqE/ogMCWqHLaYqRdq+9FsKg0DKCtIPHZaUHeqm+P1xjnvbFAv2c6T
+	 XJ6qKq+Q/d8pDjxx6qmbRe0CGxgmDl/H0KcrPn1T6oipXKrS3HMQFvInwLQzjF0xw/
+	 47gb5o8J1+n7g==
+Date: Sat, 19 Dec 2026 12:42:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayZfhD86HpQaLfTU@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-39-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,47 +81,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link
- partner sees the link when probed
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179769303012.2357254.10524149699512764898.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 15:10:30 +0000
-References: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
-In-Reply-To: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- willemb@google.com, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, skhan@linuxfoundation.org, bobbyeshleman@meta.com,
- sdf@fomichev.me, leitao@debian.org, matttbe@kernel.org,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed, 16 Dec 2026 10:08:27 +0100 you wrote:
-> When probing for the kselftest remote in the Pause test, we try to
-> detect if it is directly connected to the DUT, or if it's reached
-> through switches.
+On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> For that, we trigger a renegotiation on the DUT, and check if the link
-> flaps on the remote end. The current implementation may hit a race
-> condition if the link flap happens so fast that we don't see it when
-> checking on the remote.
+> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
+> OpenSSL to create TPMKey files and load them through keyctl. Check that
+> the recovered key decrypts a dm-crypt volume. For example, run the
+> SHA-384 PolicyOR recovery case with an empty owner authorization:
 > 
-> [...]
+>   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
+> 
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Here is the summary with links:
-  - [RESEND,net,v2] selftests: drv-net: pause: ensure the link partner sees the link when probed
-    https://git.kernel.org/netdev/net-next/c/e19cde90b3d5
+tpm2sh v1.7.3 has experimental Remote Attestation subcommands, which
+are still experimental and I might do incompatible cli changes to
+them even between patchlevel versions.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+E.g., here's an attestation client and server in bash and socat:
 
+	#!/usr/bin/env bash
+	set -euo pipefail
+	umask 077
 
+	ca=$(realpath -e -- "${1:?usage: bash attest.sh CA_DIR BASELINE [EVENT_LOG]}")
+	baseline=$(realpath -e -- "${2:?trusted PCR baseline required}")
+	log=/sys/kernel/security/tpm0/binary_bios_measurements
+	log=$(realpath -e -- "${3:-$log}")
+	tmp=$(mktemp -d)
+	port=23230
+	pcrs=sha256:0,2,7
+	trap 'if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; fi
+	      rm -rf -- "$tmp"' EXIT
+	mkdir -- "$tmp/client" "$tmp/server"
+
+	send() { base64 -w0 -- "$1"; printf '\n'; }
+	recv() {
+	    local line
+	    IFS= read -r -t 90 -n 8388609 line
+	    [[ -n $line && ${#line} -le 8388608 ]]
+	    printf '%s' "$line" | base64 -d > "$1"
+	}
+	reject() { printf 'REJECT\n'; exit 1; }
+
+	server() {
+	    cd -- "$tmp/server"
+	    local nonce
+	    recv enrollment.pem
+	    tpm2sh challenge enrollment.pem --ca "$ca" --offline \
+		--secret expected.bin -O challenge.bin >&2 || reject
+	    send challenge.bin
+	    recv response.bin
+	    cmp -s expected.bin response.bin || reject
+	    rm -- expected.bin response.bin challenge.bin
+
+	    nonce=$(openssl rand -hex 32)
+	    printf '%s %s\n' "$nonce" "$pcrs"
+	    recv quote.bin
+	    recv boot.log
+	    tpm2sh verify enrollment.pem --nonce "$nonce" --baseline "$baseline" \
+		--event-log boot.log -I quote.bin >&2 || reject
+	    printf 'OK\n'
+	}
+
+	client() {
+	    cd -- "$tmp/client"
+	    export TPM2SH_VTPM="$PWD/cache"
+	    local ek ak nonce selection verdict
+	    ek=$(tpm2sh create-primary --ek rsa-2048:sha256)
+	    tpm2sh create "$ek" ecc-nist-p256:sha256:ecdsa -O ak.tpm \
+		--enrollment enrollment.pem >&2
+	    ak=$(tpm2sh load "$ek" -I ak.tpm)
+	    send enrollment.pem
+	    recv challenge.bin
+	    tpm2sh activate "$ak" -I challenge.bin -O response.bin >&2
+	    send response.bin
+	    rm -- response.bin challenge.bin
+
+	    read -r -t 90 -n 128 nonce selection
+	    [[ $nonce =~ ^[0-9a-f]{64}$ && $selection == "$pcrs" ]]
+	    cp -- "$log" boot.log
+	    tpm2sh quote "$ak" --nonce "$nonce" --pcrs "$selection" -O quote.bin >&2
+	    send quote.bin
+	    send boot.log
+	    IFS= read -r -t 90 -n 16 verdict
+	    [[ $verdict == OK ]]
+	    printf 'Attestation accepted\n' >&2
+	}
+
+	export ca baseline log tmp pcrs
+	export -f send recv reject server client
+	socat "TCP4-LISTEN:$port,bind=127.0.0.1" \
+	    'EXEC:bash -euo pipefail -c server,nofork' &
+	pid=$!
+	socat "TCP4:127.0.0.1:$port,retry=20,interval=0.1,connect-timeout=1" \
+	    'EXEC:bash -euo pipefail -c client,nofork'
+	wait "$pid"
+	unset pid
+
+Br, Jarkko
