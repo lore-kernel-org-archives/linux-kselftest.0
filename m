@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727644;
-	b=xG0OzdkOi8BK2IE5GEOLOlxfcocXl64QB2r5eTfhwWofeCbN0L1cLUvZktOoA95IM6fK
-	 8BHlnk6t1zPUELw97cHOEI5rYAh41M/42d+bXSIBQCO6OTyB4/KVm2umI22osFBxj5MPc
-	 JnABI+uCdhPcP+HwPO0eDb4Bp/n1Ub3+q4SNM0ASvDS9WSe1veOcidOd1q9BwUAjdXJpE
-	 wK68nhGWG/cUsBc5T1b7oC6f26cVPoy3I6J1Dna6XrZ/5/eBAFRTOprn3ValQLm8JGLWL
-	 aEsmGqnGWwl8KILye80v+4GIuasHjD8Sl44siZq4JttLOOhiK89wAHTrqhO8DuRrdSw==
+	t=1797728096;
+	b=bRWEc3kaX2vO+jBLq1fwQMUswg8t+yuSA8j6vRScS++BUNSZNCRyhIFo2ucRCqG5/1Gf
+	 hg8BKeNAZQD7evXFS2khC0i/zdWyatPQzlMqV4MKNqlLw49NhHaw7+4JZ/+g8vTtfcBP7
+	 3JJX95q5JVjgrduFmL4ekGnT4p8StfehcktrLSdHY2uSPMIs55ZxIJF4JXM20ks+k0AB8
+	 qrXVKj//zWuIsQlu5BtKOaFQynfqpUSm1agPctV/KUhvqZpA77gs6Q35lkROK5BMzf+Y6
+	 Vw6KoDvhrtOSbm1b4uMQUttuH0nKgLJAF3Z0UZcUqztKonZNc1qKRIT5C2NPMRMsIvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728096;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cxhgta5a+wjuiaizWChEfQIUfhz5wzbKFYk87P6LCIQ=;
-	b=SMtxQPZ4yWXUmptw5t8DgmeLDlixpRDySv2G6T8konW4IEVSH+8AEG1l/EE1IoX7P12f
-	 bobpxRt6zx6hDU5f5JmwuXxkUlHbklV0e4UjkU9Kre4QtinZ7ax/LSHURaNNhuQWca6e2
-	 ZDthOSO+wWrjzS7jEmTZqznOo+sZH9DaqxTYy4t3NND4qyjfY9d/HffjuXGbGPLWAFJkX
-	 zwNDZYrzjI1JH6CXPlB8BVPYuPrJ84Z7NWA81d6RrHwaH2JWukbUD6QhigvXsZXfXPHUZ
-	 iuQOUHIsZXgS48l4r/NVTy8MBTaRYHerRC0TOgGUimIIXX7NliMnX8yhGxQ4UCc3k7w==
+	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
+	b=zoPe3nFHgCjVTYqiuiFnIoAJsTbt8wVOxAVQwEAdVaJQjrbchr8ocXJR2WdSNE1bOcEi
+	 kmxP+HZUJwnwA900f1UuCMPmhFcR5TM5jH9vRlyS58ZzpylXNrSzwJ6Wuf7EvYTyffroV
+	 4PxhBBM1wYG0Jj0hicyUehB+wGbIoYtRSxNOVBN6LZqlR3Z/3mb9CxHbfInyVvAlD4iSJ
+	 AcJr8fmCy1na2CZMxBsM9iR59Lkoawyom1tUJ5DkJEeuGBlxXrWRgya2UVxz0pEBrg6h5
+	 vE33w2KKVRIvlXlTuU0iWSzRHn2UnQzu8OGlOQt5Me3w+arR/MiWSVxPMGy86AftenA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTIMK9H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6D8606A32F;
-	Sun, 20 Dec 2026 00:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BC606A33E;
+	Sun, 20 Dec 2026 00:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTTIMK9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85441F000DD;
-	Sun, 20 Dec 2026 00:47:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED83E1F000D9;
+	Sun, 20 Dec 2026 00:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727643;
-	bh=cxhgta5a+wjuiaizWChEfQIUfhz5wzbKFYk87P6LCIQ=;
+	s=k20260515; t=1797728096;
+	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UTTIMK9H9lnJW5gUGNG0xHVm4CSxjKZioR5Os200H1j+HUfL1Y6BNNF90JzXEMLha
-	 BIC8usfx1h47KX6s5P5nFxT5QcG10BL095YRP/XFZJVRDUNbTZmOLwq8aM8SA5x6wz
-	 XdedgfFmpJVVxeD9Sp1qLu1/Cg9gsuHibbSzqwk1BDCBp9otaccBfrA1yWow5XP/D9
-	 y+LifbJywPh0I5S645u4SvyscDqhwRwzEAE8kOWCdz8ZMzOe1SV18Ts0+RrcsO/85d
-	 ED3Gobff8TyH0vhXIMmFbW4ScJIa5uPl4q21LwF5w4Cbr8yM1LYodTizw0hO4Q+ZZq
-	 P+x2M74dR8LWA==
-Subject: Re: [PATCH net-next 2/2] selftests: net: veth: test that TCP skbs go
- through the peer's NAPI
+	b=idO30+6w7WUbxwDLOb0ftw24dB6WFwhkY1c1WTg+datYKkLf6D6dLtMsZ8311sIOG
+	 fBANr6A8WQopV43FibMCWVKmm7CgFsEeHeYuy3QGunD8AZU/TMkM12+Y/xjzchNQoB
+	 +lSoL5+l53EbJk4E8rd9DwzfsdMEFBJZyfEojcgrEHsWtTp4qDiL+kw3mFC2E/sHU6
+	 dybXtmJ/SsAZ6GDPcCef/e4eqhe7pa5QuBGsm2l/6wvaWk7AD1c4eFWC2DIpyBHJTU
+	 yS5nz/nm+MP0l8YiuU1vSzZbjZem4qSqKnqCPo3GC/lb1qcCbeYIuXiZ+BHr0T2FX2
+	 3eSUfqH2UJjbQ==
+Subject: Re: [PATCH net-next 1/2] xsk: Give zero-copy multi-buffer pools the
+ whole chunk
 From: netdev-bot+sashiko@kernel.org
-To: tianyi@cloudflare.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, davem@davemloft.net,
- andrew+netdev@lunn.ch, horms@kernel.org, shuah@kernel.org, ast@kernel.org,
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, ast@kernel.org,
  daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, bryon@fryer.io, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, tianyi.gao@linux.dev
-Date: Sun, 20 Dec 2026 00:47:22 +0000
-Message-ID: <179772764219.3147.1002266232702989792@kernel.org>
-In-Reply-To: <20261217224415.51884-3-tianyi@cloudflare.com>
-References: <20261217224415.51884-3-tianyi@cloudflare.com>
-X-sashiko-severity: Medium
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ andrew+netdev@lunn.ch, shuah@kernel.org, dtatulea@nvidia.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, linux-kselftest@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:54:54 +0000
+Message-ID: <179772809450.3147.5033917746203754862@kernel.org>
+In-Reply-To: <20261218081905.831289-2-bjorn@kernel.org>
+References: <20261218081905.831289-2-bjorn@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,136 +70,84 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] chk_tcp_napi() in tools/testing/selftests/net/veth.sh starts
-  the TCP receiver in the background (`ip netns exec $NS_DST…
-- [Low] The second subtest in tools/testing/selftests/net/veth.sh (line
-  561) is named "skbs through threaded napi", but the script never…
+- [Low] The commit message lists the user-visible effects of moving
+  xdp_data_hard_end() to the chunk end for buffers with…
 
 --
 
-selftests: net: veth: test that TCP skbs go through the peer's NAPI
+xsk: Give zero-copy multi-buffer pools the whole chunk
 
-This adds a veth.sh subtest that sends TCP from a veth with TSO on to a
-peer with GRO on. It then compares the peer's per-queue NAPI counters with
-the sender's tx packets to check that every skb went through the peer's
-NAPI. The check runs twice, once without and once with threaded NAPI on
-the peer.
+Zero-copy multi-buffer XSk pools no longer reserve skb_shared_info
+tailroom, because the shared info now lives in the buffer pool.
+xdp_data_hard_end() becomes an inline function that reserves no tailroom
+for buffers with XDP_FLAGS_SINFO_EXT. The UMEM headroom limit also stops
+counting the shared info.
 
-> diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
-> index a7aa1a677916a..2f981463d7a7d 100755
-> --- a/tools/testing/selftests/net/veth.sh
-> +++ b/tools/testing/selftests/net/veth.sh
-
-[ ... ]
-
-> +chk_tcp_napi() (
-> +	napi=`__napi_skbs`
-> +	tx=`__tx_skbs`
-> +
-> +	printf "%-60s" "$1"
-> +	ip netns exec $NS_DST ./udpgso_bench_rx -4 -t &
-> +	spid=$!
-> +	sleep 0.1
-> +
-> +	ip netns exec $NS_SRC ./udpgso_bench_tx -4 -t -s 13000 -M 100 \
-> +		-D $BM_NET_V4$DST >/dev/null
-> +	retc=$?
-> +	[ ${retc} -ne 0 ] && kill $spid
-
-[Severity: Medium]
-Can the client try to connect before the server is listening? The only
-thing ordering udpgso_bench_rx's listen() before the client's connect() is
-the fixed sleep 0.1.
-
-udpgso_bench_tx connects only once and does not retry when -t is used:
-
-tools/testing/selftests/net/udpgso_bench_tx.c:main() {
-    ...
-	if (cfg_connected &&
-	    connect(fd, (void *)&cfg_dst_addr, cfg_alen))
-		error(1, errno, "connect");
-    ...
-}
-
-On a loaded CI host, a nested VM or a debug/KASAN kernel, the receiver may
-still be entering the netns or calling socket()/bind()/listen() after
-100ms. In that case connect() fails with ECONNREFUSED and the subtest
-reports "fail client exit code 1, server ...". That failure is unrelated
-to veth NAPI.
-
-Other tests that use udpgso_bench_rx -t wait for the socket instead. For
-example, double_udp_encap.sh does:
-
-	wait_local_port_listen "$NS_DST" 8000 tcp
-
-Could veth.sh source lib.sh and use wait_local_port_listen here?
-
-> +	wait $spid
-> +	rets=$?
-> +	if [ ${rets} -ne 0 ] || [ ${retc} -ne 0 ]; then
-> +		echo " fail client exit code $retc, server $rets"
-> +		return 1
-> +	fi
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index d0269a995b16e..0524027669882 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
 
 [ ... ]
 
-> @@ -507,6 +551,16 @@ else
->  fi
->  cleanup
->  
-> +create_ns
-> +ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
-> +ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
-> +ip netns exec $NS_DST ethtool -K veth$DST gro on
-> +ip netns exec $NS_SRC ping -qc 1 $BM_NET_V4$DST >/dev/null
-> +chk_tcp_napi "tcp with tso on - skbs through napi" || ret=1
-> +ip netns exec $NS_DST sh -c "echo 1 > /sys/class/net/veth$DST/threaded"
-> +chk_tcp_napi "        - skbs through threaded napi" || ret=1
+> @@ -188,13 +189,19 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+
+[ ... ]
+
+> -#define xdp_data_hard_end(xdp)				\
+> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
+> +{
+> +	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+> +
+> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+> +		tailroom = 0;
+> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+> +}
 
 [Severity: Low]
-Is threaded NAPI actually enabled when the second chk_tcp_napi runs? The
-exit status of the sysfs write is ignored, and
-/sys/class/net/veth$DST/threaded is never read back.
+This isn't a bug, but should the commit message also mention
+bpf_xdp_pull_data()?
 
-The kernel can reject the write in threaded_store()->modify_napi_threaded():
+The message lists the other users whose limits change:
+bpf_xdp_adjust_tail(), the UMEM headroom check, XDP_PASS, XDP_TX, devmap
+and cpumap. The bpf_xdp_pull_data() kfunc in net/core/filter.c also gets
+its tailroom from xdp_data_hard_end():
 
-net/core/net-sysfs.c:modify_napi_threaded() {
+net/core/filter.c:bpf_xdp_pull_data() {
     ...
-	if (list_empty(&dev->napi_list))
-		return -EOPNOTSUPP;
+	void *data_hard_end = xdp_data_hard_end(xdp);
+    ...
+	tailroom = data_hard_end - xdp->data_end;
+
+	delta = len - data_len;
+	if (unlikely(delta > tailroom + headroom))
+		return -EINVAL;
+
+	shift = delta - tailroom;
     ...
 }
 
-It can also return -EOPNOTSUPP for a NAPI_STATE_PERCPU NAPI, and it passes
-on errors from netif_set_threaded(), such as a failed kthread creation.
+xp_init_xskb() and the alloc path set XDP_FLAGS_SINFO_EXT on every XSk
+buffer. On zero-copy multi-buffer packets, the kfunc can now pull frag
+data into the last SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) bytes
+of the head chunk.
 
-chk_tcp_napi() only compares the rx_queue_N_xdp_packets counters with the
-veth$SRC tx packets. Those counters look the same with or without threaded
-NAPI. If the enable fails, the second run tests non-threaded NAPI again and
-still prints "ok".
+As a result, it moves less of the head with memmove(). It can succeed
+where it used to return -EINVAL. It also copies and frees more frags
+through bpf_xdp_shrink_data().
 
-In that case this part of the commit message would not hold:
-
-  Every skb goes through the peer's NAPI, with and without threaded NAPI
-  on the peer.
-
-Could the script check the result of the write, or read the knob back (or
-query the netdev napi-get threaded attribute), and fail or skip if it is
-not 1?
-
-> +cleanup
-> +
+The new behaviour looks correct, since that region belongs to the chunk.
+A BPF program can still see a different head and frag layout, though.
+Could this kfunc be added to the list of changed users in the commit
+message?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217224415.51884-1-tianyi%40cloudflare.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081905.831289-1-bjorn%40kernel.org
