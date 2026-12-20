@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727438;
-	b=Vnt4r0HHGdpEx99vMQP33Q0peWcBKQPrHE2L8K2lKStA8e1EstTt8gvRVTb9bFZM9m8t
-	 2ZnxYBhUBJaqNIIxG+blnoDwJrKClNywoSSRUNx8aESTJyqmGEu5Eu2FH/X6a9KHXokVT
-	 6i1VDo/lkefDJDRb0erYzR02WKFalfjCef6iQE+YPk+oGwCX7S/UeW97exMmOtVNZXJiM
-	 F//YwWXVYaablQcPjaDUWaD7JckWDZ/FbH/Fo0Th5VpDsIfC7s0Nq8RlWpYs9pGQsINoL
-	 5lrdYMst9lq4nOHAwDBvMzkiAptXDcd9Y7q2/uWa797KrrMP9N3yXGgg+RYwYijEMRQ==
+	t=1797727576;
+	b=5FdMm8sB8Ulc92MtDVfc1/s4AStvuJIgnijEKdbwTAAjSy8b4FIJdT9WB2wkO4MSC8rN
+	 u2wSBJ9cbfE+3/ffrqih6zLDLphyZ8eY0WMNrLD9AJqQBwqxzyfqlZR62supOBhh57Lj5
+	 ovZWABDb9cV9NLnm228eIgYqkO5FiJBSV8wgY93OahLZQqR8NJNFKrLms4DIZOADx5D+A
+	 Xrh7BvywUrddY7JURXOhEcBDavvOAr1pQywmFNeR5JSkUb60tXHQwfgLNCBC/vgi7fw4E
+	 Qx0eTiNnk/bufS2EfDrYBDdDhonCxkq4xmsPfL1LEAiC3RJkFLX0waZAODBvm4XIOQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727438;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-	b=b9rV7+4Y1k0kXgVIyVysHAGCJRm+JYUzvBjJ8REKXor/vBhzMzerAvVW8b+mHk9atu2V
-	 MoXsRHGI9SNd9xGfKlHPo04bSX8URSCnMOKd8pigqztuMPmrygyOv8nYipk8n+6QkHxVF
-	 ZtYWwO1Qdc7MBNEWxb2sTY7xaRb4I9lBC7fjy645EIVnZZlBwECJMn+fTwu8D3hCAoeax
-	 nrzKSUaOlHuSuqdJKxHc3cbpGuXUheNj3JgtAEYTK9PeXjrWHuIpy4v1rej7L+wua8AEC
-	 H7BYI7MND+d6Q8Bkp/5KsQjhWgp+71A55xBe4Fq1jDM1PwoyJoSG2feCZC+WzaML5mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727576;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=5+k9UYyJ5LpJkNkfzS7PRWQMmmNAoR9CFKnRAgRBcfc=;
+	b=Ol7qPT2puGNcHGDkMUDvYN4jcm3mDrT1OPOk/tHIOusxREKm4ZtN6En6ep20dWzh1ZlY
+	 /Gnc+5KY285rh0SAr1+Jd4sHo/n6JQtQFC/kZmYK/NvuyTYTtwWirP+O3FvUD/AdXMQsH
+	 buKPaHpQ4CCBjC5+opGgNLMOUDPUxCc0wfLpRZVbjp2lOwZR8b2LtvN6DQ58utAl2qfhV
+	 DLoDz/ogr0WG8FQk6XsYIWstGEERomMLokLTUO/2YUuwNa6gdr+Su146F0ZFH+vTJeKd+
+	 119+xsMJdSqCfBKmscIC3uAGAHmI5YGAJolS0ObpTAcHyXy/hA3GYeJ4mdsspkA1dhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8B7606A337
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 00:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8B7606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pgw1YGfY
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f715e64388so952635ad.0
-        for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 16:43:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797727437; x=1798332237; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-        b=pgw1YGfYS/yO92s7oU6hnmGj/4TE9jJkiBdoNBC9TV4CCAMxvRCbpPRAqzsWZTkUqs
-         mL88lf3PRpr2OLerrI/UarNY1Rr+ra4XY8UHByvBo/bFaZq9Qz0YpWSi6R7LSa2RgJMf
-         2KcrNUWpb1ko5mUEk1ARuViNnUeDdNyxpfbZo4BmNyjCiIQGPc9mYNSWoKzsJeVRskhZ
-         BUodh7IPL9TLreBwI5exmYe2/VaOwgfRKtZnnTa6o7Fnqe+ze9bPK9tko2kgcbpHmIeR
-         d7nxAVNi/+2dTHKZqEITsGqGT8MTcG034Ia6Z0EacPca1X6Q6x5I1t9QnCb7qemuzIFv
-         iUpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797727437; x=1798332237;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0jlLk/PNv0kueoQdd1u1KpMQGVhRLvRd+PJdXwJbumc=;
-        b=hO/b6KYii8+gh5SOVIu5O4SZLns+otrmyRnpFpOTkrOZbPWMiB7gpHGMFO55KgHUT7
-         fVS9K7HR/zg0yHakcbbgye84Y4YrMXnu/FDzPCd+kCn0YhG5qVS8r4u+3S7XUf4uh1jJ
-         pfKDAGC9e2r/LweYv6jMtBaeiyVP2LHxr9SlegDMya9hnExLMi2Fp/lGulcZom6ctNZ7
-         BQDxmC2XgREG9CnEeJNtMLy6z80BXibSCWiiUyVz5FlHPDnK8fJZdHji6oUyDukiPlrP
-         a2w/C7ZIyuLjW68+UJCxl/Ajq/3ceZwl9GvrovqkO3WnVet7or2MI2R3J7ocyc8HIwai
-         6pKg==
-X-Forwarded-Encrypted: i=1; AL+hErHgr4KDJ+42e2HzY4+R12adGzHltkhpyDyzFm9BRU27cWzOkWvHPVJCxxG+36hUs9m2DN0+RZ8ctt9wX+HXMVo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsG9N3rVtcut2ABtQfYw73aGOemmOYQKiMosd2L2htG3mn0TC+
-	kgtEDLbmNTNEOe8GPvQRkLF6QYN8y808lXkbv41RoKumu6VlbMvgZjdiVUDRn4aYlAw=
-X-Gm-Gg: AZFdTZe4tSlXAjhwoJLZlF35seHSEm0NFuSbuWTIHqpAzt5oaRbK5+ILyaSwz96aWba
-	Ki7l3T47Y+LX6swwzESJIiS9/uwRFI6HBu6pbM2V5xj10gaOvdzMbdgkeUJ8/CnD11YfVeE7G7Q
-	YxC40jsbly+9aV6K9NJB4kkdbfcja3v+j2hiQIxKUKhvYxbRP0bzDh4nZjtlNXa3vygJNj8y52R
-	HyJnqqSDbQk85Cd9IK9DqO2v9Eavv3SSHnO70Scr2MR0fin3FJqSGUlljPlOVs4cXnzfLB+5ZrW
-	rBtklqoOBlKIv5DPMvBZ/K8Difg4nRBjUqYfa2RmTK8KBIerUiERsg7Yz9ZnX1BuwcI54+xZkmO
-	Rfmx2K5i/5T+il5Zo5lABaMDPZkT+UnO/w8mQW2XtEdCut8CpxYBqWM3UA7KZq8AMRy6ojGa86T
-	qPJJ2EaSVyd7ZpIbnKAHo+qZVEGycUlPwiPl+aYPHh7GVlIBb8r5hXWdzX6VXB+JVCJTvzopiUD
-	8suzZ9p3ZKV+oMKGxSXu0jIypmoolr65s/NSsw7s7pg2MwtifcX3r3qGjfYCAZCoXwADeZ7M2Lc
-	E/RCOsMxIKCqK/1SJH6Y2Xf8RFLVoTIRhE6rtYUZXgmBmIDjM5DS5LGL016GvB0b0cnvcX/B1ws
-	ZdBvzAStJfTiiImTnbw==
-X-Received: by 2002:a17:902:fc46:b0:2f0:60c4:9cf5 with SMTP id d9443c01a7336-2f590f09f90mr22061765ad.61.1797727436807;
-        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52db2esm17237825ad.76.2026.12.19.16.43.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 16:43:56 -0800 (PST)
-Date: Sat, 19 Dec 2026 16:43:53 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Donald Hunter
- <donald.hunter@gmail.com>, Nicolas Dichtel <nicolas.dichtel@6wind.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, =?UTF-8?B?QXNiasO4cm4=?= Sloth
- =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>, Danielle Ratson
- <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <20261219164353.19900be4@phoenix.local>
-In-Reply-To: <ayccvAE0a1XrSQ_a@L30177.local>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
-	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
-	<20261219151215.0591f141@kernel.org>
-	<ayccvAE0a1XrSQ_a@L30177.local>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 62786606A333;
+	Sun, 20 Dec 2026 00:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62786606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.50])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMCGbkhSJSdr6pUrAA--.55634S2;
+	Sun, 20 Dec 2026 08:46:10 +0800 (CST)
+Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
+	by gateway (Coremail) with SMTP id _____wB3f1dQJSdrXCsQAA--.14884S2;
+	Sun, 20 Dec 2026 08:46:09 +0800 (CST)
+From: Quan Sun <m202672221@hust.edu.cn>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next v4 2/2] selftests/bpf: Test graph root teardown with a resilient spin lock
+Date: Sun, 20 Dec 2026 08:46:08 +0800
+Message-ID: <20261220004608.2581389-1-m202672221@hust.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219160616.2099464-1-m202672221@hust.edu.cn>
+References: <20261219160616.2099464-1-m202672221@hust.edu.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,27 +58,97 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMCGbkhSJSdr6pUrAA--.55634S2
+Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
+	u.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7Aw1xuw4rJry7Gr4rXFW7twb_yoW8tryDpF
+	yagryayF18Jw47XayxGay8Zw4fZa1vqrW5CrZ5Cw1UCrZ7X3s3X3WIkFy5ZFn8Jrs7tw4Y
+	vF4jgFy5ur4UZFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Zr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24V
+	AvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l
+	5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVWxJVW8Jr1lYx0E74AGY7
+	Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1lOx8S6xCaFVCjc4AY6r1j
+	6r4UM4x0Y48IcxkI7VAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74
+	AGY7Cv6cx26r4fZr1UJr1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUryxRDUUUU
+X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-On Sun, 20 Dec 2026 01:09:32 +0100
-Vincent Jardin <vjardin@free.fr> wrote:
+Insert a refcounted node into both a list and an rbtree protected by a
+resilient spin lock. Keep a reference to the node and drop the object
+containing both roots.
 
-> On Sat, 19 Dec 2026 15:12:15 -0800, Jakub Kicinski wrote:
-> > It'd be great to get a review here from someone with routing know-how.
-> > Perhaps FRR people since you mentioned FRR in the cover letter?
-> >
-> > Is there interest in deploying LISP on Linux?  
-> 
-> I am one of the FRRouting maintainers. I prepare the LISP support:
-> a lispd daemon will handle the related kernel LISP nexthop.
-> Before I emit a pull request on FRR, I want the kernel side to be
-> solid 
-> 
-> Of course, I do not merge my own FRR code, I will ask other FRR
-> maintainers for their reviews.
+Try to insert the node into another rbtree and list. If teardown left
+either link owned by the old container, reinsertion fails.
 
-What about interoperability? If I remember correctly Cisco had
-there own non-standard extensions to LISP.
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
+Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+---
+ .../selftests/bpf/progs/refcounted_kptr.c     | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-What did you test with? Linux to Linux is uninteresting.
+diff --git a/tools/testing/selftests/bpf/progs/refcounted_kptr.c b/tools/testing/selftests/bpf/progs/refcounted_kptr.c
+index cae00f7b0..24551dd9f 100644
+--- a/tools/testing/selftests/bpf/progs/refcounted_kptr.c
++++ b/tools/testing/selftests/bpf/progs/refcounted_kptr.c
+@@ -757,6 +757,50 @@ int list_push_back_uninit_head(void *ctx)
+ 	return ret;
+ }
+ 
++struct res_roots {
++	struct bpf_res_spin_lock lock;
++	struct bpf_rb_root root __contains(node_data, r);
++	struct bpf_list_head head __contains(node_data, l);
++};
++
++SEC("tc")
++__description("res_lock_roots_drop: drop of the roots unlinks the node")
++__success __retval(0)
++int res_lock_roots_drop(void *ctx)
++{
++	struct node_data *n, *m;
++	struct res_roots *o;
++	int err;
++
++	o = bpf_obj_new(typeof(*o));
++	if (!o)
++		return -1;
++	n = bpf_obj_new(typeof(*n));
++	if (!n) {
++		bpf_obj_drop(o);
++		return -2;
++	}
++
++	err = bpf_res_spin_lock(&o->lock);
++	if (!err) {
++		m = bpf_refcount_acquire(n);
++		err |= bpf_rbtree_add(&o->root, &m->r, less);
++		m = bpf_refcount_acquire(n);
++		err |= bpf_list_push_front(&o->head, &m->l);
++		bpf_res_spin_unlock(&o->lock);
++	}
++	bpf_obj_drop(o);
++
++	/* Both fail when the node is still owned by the roots in 'o' */
++	m = bpf_refcount_acquire(n);
++	bpf_spin_lock(&lock);
++	err |= bpf_rbtree_add(&root, &m->r, less);
++	err |= bpf_list_push_front(&head, &n->l);
++	bpf_spin_unlock(&lock);
++
++	return err;
++}
++
+ SEC("?tc")
+ __failure __msg("bpf_spin_lock at off=32 must be held for bpf_list_head")
+ long list_del_without_lock_fail(void *ctx)
+-- 
+2.34.1
+
