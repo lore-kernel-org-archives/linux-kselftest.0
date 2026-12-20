@@ -1,84 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779706;
-	b=GPuecwve0vQoL/0Ays2/amHRngPcWC/VgduI0hHBOHBW8Y8U69E7yRvSoHpJfYmpDX+6
-	 A6qfF0LElKHemYCH1ulyGqL+WXWhcJc64K0G7V/IBKxySF2b+RwSKP34fTGC8prbY6tik
-	 uoiakUeel81+QT43NsMhcNLSTLaUimZWT2IO3ceZ/e7tYKONu5qFwblmy/iL50lAT2Vh+
-	 ZfSM6fvp161dPRTBFpIRkEeSGAbys4GhLqvpxNgR3O3pb0LceteFKvsdWp13bJir7oJB8
-	 Pur+adjTepHMhgbRQXJ1HYYLQyh0AGWH8wR2YfSBaaigWC+UwPl6athMRLNmITm4IeQ==
+	t=1797780216;
+	b=l4kMjMQDxY/AC0JzgCNmXZ0H7yA+fF2ijy3mZ99v4aU1jHxUjPpsKZnCe7BILaxx3SYJ
+	 UNLReOm36awCODBXoMV4OBsyfhb9EalMFYK/Me//sC/qPV/bTQ6Uqv4X1qiOY3o2NVzux
+	 pLIts/TQqKDYa7KzwhYP0ToMbC69lbXF4s7bE/7H7pUzDfW1ExU+rwBIs+SXr/Odrk+u2
+	 E14tQS7nSLrb2nEhCpIdraO3WrZCLQwzk0Zhd6xKU+/ME08TumdrJknyAlJZ+deMPD/1n
+	 /F6/7+11NjUoWDh7xogqbJY08ZbKtC5ANJbPCsCwN51TM9ZprcXUSUh/0MgUfjxDskQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779706;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=mB8mjOeFAF5nvOnakpJC5A0rK7cva2N8Y0i5x+JOUTE=;
-	b=mSnIRCGmKjcm5a00KGT4PNWZPkuX2kqV+CwEn33aOuwR3q1fOQxyzps9m61KMPkHQGGW
-	 D/WKmUbSnVminMSWW0sAldyFiMwE5NnLKpYnCk0ojfcKfNK59lVqdTGus9y+d9U/fUr48
-	 +b7mtMSpmywoGsoBbXYJzsRY+uV6j5I4ph3grmEn3RzOLiBE3VyiCJw/CM2vM49wUV2GQ
-	 JfpLh5spPzGEYI+lHN67wjLd18u8kIiOoJ3mUN1znTiSMrPbsUKPsEuglKxfxsq9BibdB
-	 zGymw/cwG7yygfOmAy93QcNL4/1F6AUdMCEinTzjwE+ut8i83dAbLoC9A+RKAuboHKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780216;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
+	b=hzaNJ6Mpkru6mVb0IGyrmaCPlOacq1IMyJ/yLQkdCVU9k2MZW8tGtqiqJc0wrJT9OPtf
+	 6zjR3Lnue2XDF0OMSyZ8GC9y8RA5KxYhp4hSgtphsxNhqsuXKx7KL9CKKbMhtcCSHyCHl
+	 0xPecJe5cOLQld2dANZi6WXDJe6QEhc6yaSVuwJvSCWWnrqJKqMuL+1MGnMfY3oetixD7
+	 RZuIHvQaO+8u7HOQTfss7PQRW0Y8IDhpOgkYvMdt7VDNq9Z0QMjYBaswa+vXlfG0qoZAe
+	 ozEDc8gLz/rXqOqeYSPxP6rIH7qLmCT/lo3E+jg+mT+bNocHsRSiPve4slXMAvJ9rkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iT9p+gCL;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1355F606A32F
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 15:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1355F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5684606A31A;
+	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iT9p+gCL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797779704;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mB8mjOeFAF5nvOnakpJC5A0rK7cva2N8Y0i5x+JOUTE=;
-	b=iT9p+gCLTu2ehuKHTdinzl5hNlRKQuJ22bNqh+frHVsdPo2Tv0HyzGFl3WZHFor6peubcv
-	jYRYYphSHWwOPN12ISuXPGI5SbJBHyJUz9wytFDhOgCMuEJITsa4tCXYsay5nwtakAhzjA
-	0zzEnvpgI4ifHVpGGMHYbxvxkwTk8ls=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-284-1kuhP11rPDSJltOryPzXFA-1; Sun,
- 20 Dec 2026 15:14:59 +0000
-X-MC-Unique: 1kuhP11rPDSJltOryPzXFA-1
-X-Mimecast-MFC-AGG-ID: 1kuhP11rPDSJltOryPzXFA_1797779697
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E3AFB180044D;
-	Sun, 20 Dec 2026 15:14:56 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7CDF41800286;
-	Sun, 20 Dec 2026 15:14:52 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Cc: seanjc@google.com,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	hpa@zytor.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	amirmohammadeftekhar@gmail.com
-Subject: Re: [PATCH 0/2] KVM: nVMX: Missing VM-Entry checks for the HLT activity state
-Date: Sun, 20 Dec 2026 16:14:50 +0100
-Message-ID: <20261220151450.601605-1-pbonzini@redhat.com>
-In-Reply-To: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
-References: <20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265BF1F000D9;
+	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797780215;
+	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mLpOlCQmpyjZLTz9BOb4vglai4RwbBzvNzcMgGhAGrzDFQNY0vmuODSl3phbB9lmH
+	 6c8NOZjdq9xveTjSrn4OsIuMkDLEE38JovhipKhoHLKHjV0nDqW/R3KwSGapLIwBrm
+	 KERvj8v/nhXw8QSOGiS7DpxlYva/4u8Kw9gKTvEzDg2fRYRTug9guW1uMOqt4awg9L
+	 ofKR+K7HO++TdpX5aZ4lQISPreu8a/+otktwK+IpJevu5sP1lL+SCEdajp7fA8wTZs
+	 DzbPdPD5n6JqxLcyMpp67k92opC6SkkpiPFupC7j/i65vQnZxRoXQW0smzxXDGV3g+
+	 kClvyf1slAEcQ==
+Date: Sun, 20 Dec 2026 07:23:34 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Tianyi Gao <tianyi@cloudflare.com>
+Cc: netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet
+ <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, "David S.
+ Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, Simon
+ Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Bryon
+ Fryer <bryon@fryer.io>, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, kernel-team@cloudflare.com, tianyi.gao@linux.dev
+Subject: Re: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and
+ forwarded skbs
+Message-ID: <20261220072334.5ebd0735@kernel.org>
+In-Reply-To: <20261217224415.51884-1-tianyi@cloudflare.com>
+References: <20261217224415.51884-1-tianyi@cloudflare.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,144 +66,17 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 16:46:20 +0100, Amirmohammad Eftekhar wrote:
-> Hi,
->
-> The SDM has two checks on guest non-register state for the HLT activity
-> state that nested_check_guest_non_reg_state() doesn't do.  HLT requires
-> SS.DPL=0, and the only events that can be injected into HLT are external
-> interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.  KVM accepts
-> both entries, while hardware fails them as invalid guest state.  With an
-> injected event, KVM doesn't halt the vCPU at all and delivers the event
-> to an active L2.
+On Thu, 17 Dec 2026 22:44:13 +0000 Tianyi Gao wrote:
+> Enabling GRO on a veth device enables NAPI on its RX queues, but not
+> all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
+> napi usage") [1] added a check in veth_xmit() to avoid the GRO
+> overhead. For skbs that GRO is unlikely to aggregate, the check skips
+> the NAPI and uses the backlog of the sending CPU. With GRO enabled on
+> veth1, the check on veth0 picks the path as follows:
 
-Hi,
-
-the AI review is correct in noting that you need to check nested_run_pending.
-In fact I have a very similar commit (I hadn't seen your two other pending
-patch), that I hadn't submitted because I first wanted to look for a
-way to avoid that.
-
-> This goes on top of my v3 "KVM: nVMX: Add the activity-state
-> cross-checks VM-entry requires", which adds the STI/MOV-SS and
-> wait-for-SIPI checks to the same function.  Patch 1 adds the HLT checks
-> after those.  Patch 2 is a selftest for both cases, plus a control that
-> enters HLT with an injected NMI, which has to keep working.
-
-I think the whole set of checks is small enough that I'd do it in a single
-patch.  Also, the tests are more appropriate for kvm-unit-tests instead
-of selftests, because they apply to any hypervisor and not just KVM.
-
-Thanks,
-
-Paolo
-
------------------- 8< ---------------------
-From: Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH] KVM: nVMX: implement checks on guest non-register state
-
-Guest non-register state covers interrupt shadow, activity state, and
-injected event information.  In particular, for wait-for-SIPI and hlt
-states the vmentry is emulated entirely in software, so hardware never
-gets a chance to flag the invalid guest state.
-
-Check the interrupt shadow and interruption-information fields against
-the conditions that the manual specifies for each activity state;
-note that KVM does not implement the shutdown state.
-
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-
- arch/x86/kvm/vmx/nested.c | 66 +++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 61 insertions(+), 5 deletions(-)
-
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index e7b75e024af1..9f654acac4fb 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -3248,13 +3248,69 @@ static int nested_vmx_check_vmcs_link_ptr(struct kvm_vcpu *vcpu,
- /*
-  * Checks related to Guest Non-register State
-  */
--static int nested_check_guest_non_reg_state(struct vmcs12 *vmcs12)
-+static int nested_check_guest_non_reg_state(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12)
- {
--	if (CC(vmcs12->guest_activity_state != GUEST_ACTIVITY_ACTIVE &&
--	       vmcs12->guest_activity_state != GUEST_ACTIVITY_HLT &&
--	       vmcs12->guest_activity_state != GUEST_ACTIVITY_WAIT_SIPI))
-+	u32 interruptibility = vmcs12->guest_interruptibility_info;
-+	u32 shadow = interruptibility & (GUEST_INTR_STATE_STI | GUEST_INTR_STATE_MOV_SS);
-+	u32 misc = to_vmx(vcpu)->nested.msrs.misc_low;
-+	u32 intr_info = vmcs12->vm_entry_intr_info_field;
-+
-+	if (CC(interruptibility & GENMASK(31, 5)))
- 		return -EINVAL;
- 
-+	switch (vmcs12->guest_activity_state) {
-+	case GUEST_ACTIVITY_ACTIVE:
-+		if (CC(shadow == (GUEST_INTR_STATE_STI | GUEST_INTR_STATE_MOV_SS)))
-+			return -EINVAL;
-+		if (CC((shadow & GUEST_INTR_STATE_STI) && !(vmcs12->guest_rflags & X86_EFLAGS_IF)))
-+			return -EINVAL;
-+		break;
-+	case GUEST_ACTIVITY_HLT:
-+		if (CC(shadow) ||
-+		    CC(!(misc & VMX_MISC_ACTIVITY_HLT)) ||
-+		    CC(VMX_AR_DPL(vmcs12->guest_ss_ar_bytes)))
-+			return -EINVAL;
-+		break;
-+	case GUEST_ACTIVITY_WAIT_SIPI:
-+		if (CC(shadow) ||
-+		    CC(!(misc & VMX_MISC_ACTIVITY_WAIT_SIPI)))
-+			return -EINVAL;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Check L1's event against L2's state only if nested VM-Entry is
-+	 * pending.  If not the interruptibility info does not matter,
-+	 * because KVM has already done the checks and injected the event,
-+	 * but it hasn't cleared the valid bit in vmcs12 as that happens
-+	 * only on VM-Exit to L1.
-+	 */
-+	if (!vcpu->arch.nested_run_pending || !(intr_info & INTR_INFO_VALID_MASK))
-+		return 0;
-+
-+	if (CC((interruptibility & GUEST_INTR_STATE_NMI) &&
-+	       nested_cpu_has_virtual_nmis(vmcs12) && is_nmi(intr_info)))
-+		return -EINVAL;
-+
-+	switch (vmcs12->guest_activity_state) {
-+	case GUEST_ACTIVITY_ACTIVE:
-+		if (CC(shadow && (is_external_intr(intr_info) || is_nmi(intr_info))))
-+			return -EINVAL;
-+		break;
-+	case GUEST_ACTIVITY_HLT:
-+		if (CC(!is_external_intr(intr_info) && !is_nmi(intr_info) &&
-+		       !is_debug(intr_info) && !is_machine_check(intr_info) &&
-+		       !is_intr_type_n(intr_info, INTR_TYPE_OTHER_EVENT, 0)))
-+			return -EINVAL;
-+		break;
-+	case GUEST_ACTIVITY_WAIT_SIPI:
-+		return -EINVAL;
-+	default:
-+		break;
-+	}
-+
- 	return 0;
- }
- 
-@@ -3354,7 +3410,7 @@ static int nested_vmx_check_guest_state(struct kvm_vcpu *vcpu,
- 			return -EINVAL;
- 	}
- 
--	if (nested_check_guest_non_reg_state(vmcs12))
-+	if (nested_check_guest_non_reg_state(vcpu, vmcs12))
- 		return -EINVAL;
- 
- 	return 0;
-
+We are wrapping up 7.5, please repost after the merge window
+-- 
+pw-bot: cr
