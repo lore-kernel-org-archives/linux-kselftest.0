@@ -1,45 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756993;
-	b=rUIEannTuof/6aoZG9w/e20f4b2MPZdYYs4u0TqYyVzjYT1+wHSJt9YoroYAfIluV/85
-	 aQ4nrWoIXL7RQGbjtk2rrthTiHdKYEfKvdIDxZTzCIMXmhAiLJ/AFyFM+/HQhjeGhdfqZ
-	 qBrpe9tyADeSp5ZMWG1sqw82vtYZKWRPO6PMmKhiOQEKrzQELJ2iTDE4fbOjFfvT4QEJS
-	 LrIh945FdKwHjHKPh7D3uGNYUJZARGzr2LpAM8+euAB2n9kUMWFEcx7uGAZN5PEJwyi3Z
-	 4E2tLG7vIHFBdhnxPFzZVDaxSlBuCvujZYCYKswwox9m13a135XppDI4OZXAZmQoa1Q==
+	t=1797757955;
+	b=YzMGBgrIRNkyVIPBLdgHgPyiltKNS+i2j4lHjvSzoeDXeKitC146vHLXW1acOzzDtal8
+	 IBhYyBcT/yGTsu68Fdr3aDG24SvXCaPCU9eAvZbf5qY+N0YqfVRsjxiSrwMALvaKh5P7i
+	 137nyUuELGDEw1XXJ5tTjWKqC7HY+XcW26qXdG39kt5NLNI/01EwyozRdS+Xvf9DJxV7P
+	 BA3CMnmgMgSn7DURPS8G1caULeJkITt6QSnrUnLkKKlXK9AwKuUCkHOhyu95n5/e/QB2Q
+	 /gm3KlR8Kqgo9cyMwX1xNiPrQsfWE2MlaGpPMuP+Jm6caXL7i0E7+FPFyFiGBdi2hCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756993;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=JP65buqODwyanPKSqqr8sEMD7uQAgno/KA7JAPxoPB0=;
-	b=npVW1/J6+ORXyopBgabMYhHtHDdjQR6Aa8DqzXVt5oHuen7Wk9mZoy2blHFw+FDLRpgn
-	 cWOimYV+1OlOh9aNKq65RV/IeeT0tR6Ue/1oi0UtWUH7/6kBNlhDbEVQhxyJhP+i5PXK/
-	 T7kYRbH7U0/KX6+Ga3w+rrmwUtTVt01BwWiR00UBNYRsadvadlK6Sif1dLhPxRvx1aVRq
-	 0aD0/PVPgHM/PGgqCpC573n+26nmweTKjVJunravoCGXlRkTd0L8mkeL7CckhylqidfZ+
-	 KNEj/Njoc2Q+VpL5AS9aY5pKR7yFBH0KVjsMOUd81kJnU1XhJdm085wAHVpWXxLDSwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757955;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
+	b=jf6sNj3/GWAmmsbzoTJ0+rA+WIMn4WABo7ZaRe99Rh79ypjRTmfV29oQs/bHpvYCtNkv
+	 ifPVW4BEfxMPmtpxcWizE3cKuAitA0zkqsLszL9/9x9CyzYB+HqwTG/rGk5KimBVbZUE1
+	 1Ws8eayDIgvC/DgiOtK/KaKW8iLd/pDWo6Cfx2PbT40VkLQ7w7HBOtsl/EVpzQUBLQ9nb
+	 RL6avdkLtjpFRt/FCMunPtHyy6ZuUBtVv0Dmjce9wkcwsdEkdgFcEikIPhF55q4arukpY
+	 avZhky85x5DNSr1vshQ3M2nMGI6ntpgaMqGAXysKTIjjD6+aYyA9cwmZuWV4jvsAwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2d000PT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="kntE/fwF";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8D3606A31A;
-	Sun, 20 Dec 2026 08:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2103606A31A
+	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 09:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2103606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2d000PT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E771F000D9;
-	Sun, 20 Dec 2026 08:56:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797756993;
-	bh=JP65buqODwyanPKSqqr8sEMD7uQAgno/KA7JAPxoPB0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=R2d000PTHF5gq9tB2dHS7+5Pn+ScCjAXMsIT5DVTsf0YAyzMCEK/0Dt6UpTgwyHYH
-	 ptHuAnIaay0egmaZWd3vNTMfFup7E8bu1R7Q4GuPgSF3yqSeWPkgXcz2hsXon+DYbY
-	 OXOsaJDVb3jTO1jTfsxEfO5R8yxWA3BerAJoASi2YQH8RdbP83TOIMqxmJieR0Pgs9
-	 UujvwgVtEEs5LGyQgWMNumuL+YShicQc0BPZw5G8Fr2EInqpJ4FRzBoISujJfFa8ze
-	 5Fai3V+a9GhSRHwxWYZHU62MpZp9G/H+iE36Zx5gqMeynn2zgFasim783G9NkxRn8A
-	 hRzXWDUvsgYpg==
-Content-Type: multipart/mixed; boundary="===============1113162289776427385=="
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kntE/fwF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797757953;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
+	b=bK6QBHRENVF60V0ZPFPezOH5FUVBWeHXx1a/m0VZE2D1N8QkBoL+TbZ4p/s74Aq0ZJugdz
+	ErX8kRF49EEjsWMIMJF+iHPihy6QjlIS+nuiUiseyNOBB0RAcJurebDoKY0e/I82UQFPrw
+	y4h2S66YYCjRtI/TAM24xPJE3Kz4hLU=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-360-SWTgW1h_Nh-MMrX4ViTb0A-1; Sun, 20 Dec 2026 09:12:31 +0000
+X-MC-Unique: SWTgW1h_Nh-MMrX4ViTb0A-1
+X-Mimecast-MFC-AGG-ID: SWTgW1h_Nh-MMrX4ViTb0A_1797757950
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bdbc44a234so1950245e9.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 01:12:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797757950; x=1798362750; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
+        b=kntE/fwFZ0dcu2iUcaY6jOfRqi3EhhkFJmClOEuS5zs917s8yX4ew2JZviQAU2p3LT
+         ltklCnrm8XnIr83DJQwN/ynK2D9jUGhdyUGXMXTd37+WK3lm/IBSxqg9EnuumVYaWpa/
+         5Ow0Jue9owIcMPPEmab3QMHmuaR6WHYaO0LlAVMnA+XFnZjhC+Nmt6WtQGtqgfgpNfEb
+         B1SUdv/1uTTdbn+DtORe6VHeYW1gQ7EYKZEP6dnVw+6yyZNkBy2I9goSCdb2SLPO9W9U
+         36eaBUGlN3pP7Zryo/lHo7cqJNW8uZbMQi/kiWvQ+jS8/CZusKOxcCx8qiRllFfr8ewb
+         gmlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797757950; x=1798362750;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
+        b=u4qdTxZI0wx5mGDfxcw8FlxVfmQ3lpzdtqN3YGTnoTR8tkOcWl7/UEplsLgqpxW9ea
+         ASS8kKscWjDfMumRryHMdx3dptRvQZaHxG7xCgpR3R4s82LD/Ltls80IijiK2tMwSD9r
+         enBPkUTDirGZ2JG0uzuo+2LZGfJeJioIm9t9wTIQnJsguaCFqlNo2B9n++1WT9BkS4Hn
+         BFUShrDBrBTMDyPcUCI+9xTQQUcTyTmAJbII+37/jg0k+Xi4MVtWj+NjodgAhxiBrtbB
+         /NJU5mATvsVNZub3GO8b//07HefPANr/EY8XFwSddC6wGRgnvm+6PoC8bRZOEWg4MZkM
+         LchQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpDlgeHnERrynGstLgsRC9AkQE2yf3keq0glDHpa60cckLf/65hS84cubhcMUlA4nJ3xUkpjPCluCEdIJIMkg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERkoruAIqHtjvwlWoV4WF7JfJtCso3KT1gVE1C2rkkTmODtbcv
+	4hCJrie6IHK67jIMxxniEm2BwWpYp3u9vpfPoJJNcd7MplciFqj1CLJLeKaX8hV90oZhqHPiQNh
+	o5+77qRLSy1QEQgtMCvrfMWfqTXR3BUW1Mw1Coz3yJk1epXU4Pq5eULTOH9FSysd30tracQ==
+X-Gm-Gg: AZFdTZc7goabrAsZ8QuikPeAWss/uTKfbzw2OAJ6t76EloyTEFuSluHQQESuvt97V+U
+	FgXwObmlrv/9yky5jOZUZlFUi6EpjImqEYQclcDiyIuRihexs7lH1wvRKXISiFH/Qwtgz15DKzj
+	EyrHM55grSwcoOKrxYtdBrv3xdgRWxzFiwCBhfLuxGYwIZVlY8A1Uw7WTOjyDdgdzwXAQFU+VqB
+	K2ticUKYnc/r86sldVLzEHvwbTp0xaHARoLFzfUCa42+TZoCHP3Vg7dd+7s5ZpZ9CkqLKdvCLWe
+	DBx/Fox+9geBiAJKdTNMXt1lAXD++nLHHVTmaKcihT8oaCLjmAOsFaAhwxFEngGa3/pfGVA/W7C
+	8YXLxWdmrooeU9A24Ww+IVqW7Wwp2jdn3sjIw1R/8NGhAcKEdLgch//wvQCBqv1jb+vC43ehTYE
+	U7slPtsRKmQDzs7UoEqxN4acglZtv1y/UBpC9jY6m9Yh1fnKVR6jXk36U=
+X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66080205e9.3.1797757950288;
+        Sun, 20 Dec 2026 01:12:30 -0800 (PST)
+X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66079675e9.3.1797757949872;
+        Sun, 20 Dec 2026 01:12:29 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm126497085e9.11.2026.12.20.01.12.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 01:12:28 -0800 (PST)
+Message-ID: <d34ada91-f96b-47e5-9513-d92933b41d18@redhat.com>
+Date: Sun, 20 Dec 2026 10:12:27 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,68 +112,82 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <3dfd6fa4df1ec8e270b3dc5b25e54f54bbdf33c394b1662a6ed8877705f8b4a3@mail.kernel.org>
-In-Reply-To: <20261220081215.3950615-3-priya13swarn@gmail.com>
-References: <20261220081215.3950615-3-priya13swarn@gmail.com>
-Subject: Re: [PATCH bpf-next v2 2/2] selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
-From: bot+bpf-ci@kernel.org
-To: priya13swarn@gmail.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 20 Dec 2026 08:56:30 +0000 (UTC)
-
---===============1113162289776427385==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/5] net: add dev_scrub_upper_xnet() helper
+To: Zhenchen Wang <zhenchenwang@foxmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ andrew+netdev@lunn.ch, horms@kernel.org, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
+ <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
+On 12/16/26 06:11, Zhenchen Wang wrote:
+> A tool-assisted review found that VLAN, macvlan and ipvlan pass an
+> skb to an upper device in another network namespace without scrubbing
+> it; in UML, an nftables rule in the receiving namespace matched a
+> mark set by tc on the lower device.
+> 
+> Add dev_scrub_upper_xnet() to scrub the skb before skb->dev changes
+> to the upper device. When the namespaces differ, it calls
+> skb_scrub_packet(skb, true) and clears skb->priority, matching
+> ____dev_forward_skb().
+> 
+> The receive path can resume at another_round in
+> __netif_receive_skb_core() after the software timestamp check, so
+> the helper keeps skb->tstamp. It also keeps skb->pkt_type for the
+> VLAN PACKET_OTHERHOST check.
+> 
+> Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
+> 
+> ---
+>   include/linux/netdevice.h | 26 ++++++++++++++++++++++++++
+>   1 file changed, 26 insertions(+)
+> 
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index d2d1371abe31..40b4b0427bd5 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -4545,6 +4545,32 @@ static __always_inline int ____dev_forward_skb(struct net_device *dev,
+>   	return 0;
+>   }
+>   
+> +/**
+> + * dev_scrub_upper_xnet - scrub an skb before delivery to an upper device
+> + * @upper: destination device
+> + * @skb: packet received on the lower device
+> + *
+> + * Call before changing skb->dev to @upper. If the devices are in
+> + * different network namespaces, scrub the skb and clear its priority.
+> + * Preserve the packet type and software receive timestamp.
+> + */
+> +static inline void dev_scrub_upper_xnet(const struct net_device *upper,
+> +					struct sk_buff *skb)
+> +{
+> +	ktime_t tstamp;
+> +	u8 pkt_type;
+> +
+> +	if (net_eq(dev_net(upper), dev_net(skb->dev)))
+> +		return;
+> +
+> +	pkt_type = skb->pkt_type;
+> +	tstamp = skb->tstamp;
+> +	skb_scrub_packet(skb, true);
+> +	skb->pkt_type = pkt_type;
+> +	skb->tstamp = tstamp;
+> +	skb->priority = 0;
 
-TL;DR: Test issue: the imprecise_scalar_spill_half_dead fix is in this patch,
-so the previous patch breaks ./test_progs -t verifier_spill_fill and the
-series isn't bisectable. Fold it into the earlier patch.
+This can potentially causes regressions to existing setup; I clear
+justification (relevant use-case) would help.
 
-> diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-> --- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-> +++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-> @@ -1432,7 +1432,7 @@ __naked void imprecise_scalar_spill_half_dead(void)
->  	"goto 2f;"
->  "1:"
->  	/* causes out of bounds access on a second path. */
-> -	"r6 = 100500;"
-> +	"r6 = 0x1889400018894 ll;" /* 100500 in both halves */
->  "2:"
->  	/* Force a checkpoint before the spill. */
->  	"goto +0;"
+AFAICS every caller sets skb->dev to upper, such assignement should
+be moved here.
 
-Does this adjustment belong in the previous patch, 267da06af72c ("bpf: Fill
-a narrow read from inside an 8-byte scalar spill")?
+I'm not good at picking names, but this is rx path only so possibly
+some variation of __skb_tunnel_rx() would be a better name.
 
-At 267da06af72c this test still has "r6 = 100500;".  On the second path the
-upper 32 bits of r6 are 0, and the dead fp-8..fp-5 half is kept by the new
-clause in __clean_func_state():
-
-    if (bpf_spill_size(slot) == BPF_REG_SIZE &&
-        tnum_is_const(spill->var_off))
-            continue;
-
-check_stack_read_fixed_off() then fills "r7 = *(u32 *)(r10 - 4)" through
-scalar_rsh_const(..., 32), giving r7 = 0, which is in bounds for
-single_byte_buf.  The program is accepted and the __failure / __msg("access
-may be outside object bounds") expectation fails.
-
-As a result, ./test_progs -t verifier_spill_fill fails at 267da06af72c and
-only passes again with this commit, so the series is not bisectable for
-test_progs.  The commit message says as much: "With the previous patch that
-half of 100500 is known to be 0, and the read would no longer go out of
-bounds on the second path."
-
-Could this one-line change be folded into the kernel patch that changes the
-behaviour, leaving the three new tests here?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50601664291
---===============1113162289776427385==--
+/P
