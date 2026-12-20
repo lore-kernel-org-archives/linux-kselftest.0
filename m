@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797773513;
-	b=W71x1sJAcjshgghdvtryiGFJ2+aIeL5dan+QVK/IC+TcIg7zzyRYru3lBP3ehgVvUPaG
-	 ERAGCNGxj99AWTUSJsU7Sml4yexhKTK2YB17N1Gi++MA/eWshTRFo8SqLBvK7CmIU/DAn
-	 y6K3pldYFKlbqA9BTIBPW0FTEb19wHOvf2PGHd9ZtegrmalStS+GHWtdxmfWxtAh3XW05
-	 CWqMOS6IldG0DmtNUF/gl+CKhQfs05cfnMiSYiRKqGBjhN1YlA3RZSGO4ICDmwCGdZWb7
-	 AZpk7GAa+b04vvaaK7U19op3dpYeAk/ngR75u0WeCDKiCQRE27EvxqBmbZzz9WvpZzQ==
+	t=1797778030;
+	b=f2qdeXz5FlGhLShFx/lAOp6sxW1dax1yqUgtTBkju13RUxIqXoziAdvy2OLLXZJP2ktI
+	 1p253/yTKdSz7WAUsXY0ybASbNM+gxaBEIV4DOoXD6dX4tE1NtDuNbXjd1Pt8D1dmky87
+	 N/83IvRbqcXg6uqPmSZdQKIll8qIrEEjIOh25JlFQERg/BSawQQnUO/jCtYLDXJdtH44i
+	 gvr/OnJpVDOkvcRpc6pUr67rG8/VnySjR9FrpkcDGD5Sc5LWoIzK8UK7MKej14L8XFf6A
+	 ucnPRYo/fi4DBBBf8bUK5seLUuLjSuKC2TiDyHXAPGA0+u7Rn0UrV+4iU6gyGxJSqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773513;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ugygqCd51PS8grZAnf/C0HXIYZZd7wGyrJKl79wdQdI=;
-	b=DEAefaDcA40yYJhuBed8DdORC0VYtdhzPjmdgqKg4JVD+ZUd9hibOFnLjnuE3g8sZsvs
-	 Rd99SQEkATCdE2So0aL3i2Lz2tP12kd1xrDrNZNL38m8m4+NPk/SUuGn705LiPHowC5Qm
-	 338ztOFpAj/PMIpeM3wXKlK6OjD20nm28uUow5Sm23O8cAyi/zmiIVp1vtW4d6K2RScM3
-	 mgPWQ+DaecrWDg4E7AwD1vq3nHhJ0FWtUDg/RRKYfYVCFiBoL/n/67dBoRV5vRU94NgbU
-	 E0eR8VFfeJe8J7CUJxKqu1QGOpSnyeF8K/+iknLCEYXzP74v8gtU/F9vFfK4to6I53A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778030;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
+	b=QVdOlMQ+wPvhbaur6Xm6onDDJq4WpCmlTxZSnoh6odMQxrfsy1GT8hTxxyr7EFpdjo4A
+	 UiJQj8AABl1qxsUtWkqqDC7Wt5yD2KiqsipfdC/ljXuWtYoCqmHqtaFQk3zOmC+ohovHP
+	 YSH0BlK4gyyNBk3eyBsVTxe9ZEWtUqQwsPd/Ul/1E3KbXCVHogFtFoH85MBIG4HIaY903
+	 gd0D+lzPkoruTxSzhJ+LO3hH61IyfPBE9sjy+iOZNyqROn5UjAshQWOPxIVXqmx08wr3c
+	 iqX5Y5Af1jG4Jirk8K3sXQsDTuNy3pUBHGrulSvFdp77g89aho3nBiB/7lYEFpRjbgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXDCeNpG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDB4606A31A;
-	Sun, 20 Dec 2026 13:31:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A58606A325;
+	Sun, 20 Dec 2026 14:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A58606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXDCeNpG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA50B1F000D9;
-	Sun, 20 Dec 2026 13:31:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797773513;
-	bh=ugygqCd51PS8grZAnf/C0HXIYZZd7wGyrJKl79wdQdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XXDCeNpGCSsgCosEVn1Y6BbwjiBzD5FLYNGoQv0Y4lM8VMW1M2IpekfkA01p1sNR1
-	 P41chL2ENs0d0vKOAZ5EXJxczvDhoxFdr2ghRvo/HAtc0CP3Cewrb8cCTbRKB7Hc3K
-	 rF455KFRvC7ymF8TuJv5lSfpYbmrPn6jLlBNmETsLPt/nIKWv8zJzx54A/5DrZm7UP
-	 kmxQuivGaCw3FWm6LYbsrq7I4MUkIxUp5teZ8qPO+w2ICu9t1ey1mff7pi6h7PM6r1
-	 MbJgP2AhJwYWZh2ZDX21Fo7JhHXe4Wq+8Ql1/frvXK/zBQ5rWzgxpQ7qke3j/ubNLM
-	 85xL6JEQa1N4Q==
-Date: Sun, 20 Dec 2026 14:31:42 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
-	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Samuel Wu <wusamuel@google.com>, 
-	kernel-team@android.com, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
- KALLSYMS_QUERY_BY_ADDR ioctls
-Message-ID: <20261220-ertrugen-insgeheim-kopfsache-57a7f10df47a@brauner>
-References: <20261211013215.2443888-10-wusamuel@google.com>
- <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
- <DNNZXDNUC1BF.HHNHER7BQFBM@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797778017; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
+	b=po57uCjErwUz6lhJAGm4dClWJa57wf4Rb/8aLtQqmICifNlzdsliOe9G1JcL3tuuBU+SVUmt1e+iCAVIBPbb9NnMrBl3MqujlCY+U9vjAqhXlIsfuUqw8eUAKVjYWq1qjZUtp9zjjD+NZVsxZknghUzo2l9yw+QjEH7dir1/uhk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi63_1797778014;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi63_1797778014 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sun, 20 Dec 2026 22:46:55 +0800
+From: fangyu.yu@linux.alibaba.com
+To: anup@brainfault.org,
+	atish.patra@linux.dev,
+	andrew.jones@linux.dev,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	fangyu.yu@linux.alibaba.com,
+	guoren@kernel.org,
+	kvm-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/7] RISC-V: KVM: Migrate SBI PMU hardware counter state
+Date: Sun, 20 Dec 2026 22:46:27 +0800
+Message-Id: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,17 +77,97 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <DNNZXDNUC1BF.HHNHER7BQFBM@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 08:23:47AM -0800, Alexei Starovoitov wrote:
-> On Fri, Dec 18, 2026 at 11:14 AM Christian Brauner <brauner@kernel.org> wrote:
-> > [3/8] bpf: Add bpf_kallsyms_query_name()
-> >       https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
-> 
-> FYI there is a conflict with Emil's
-> commit eb7f20bd44b7 ("bpf: Speed up kallsyms dumps") in bpf-next.
-> It's one trivial hunk in include/linux/filter.h.
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-Thanks!
+A guest can migrate with perf events open. On arm64 and x86, KVM
+already lets userspace save and restore guest PMU counter values and
+event selectors during migration.
+
+On RISC-V, KVM owns the counter bindings and the address of the SBI PMU
+snapshot page. The VMM currently has no way to transfer either to the
+destination.
+
+In a Linux guest running perf stat, migration completed but the next
+counter read trapped as an illegal instruction in
+riscv_pmu_ctr_read_csr(). A guest that had only registered a snapshot
+page also lost that registration. Registering the same page again on
+the destination made the next snapshot succeed.
+
+Design notes
+============
+
+* Expose one GLOBAL register per vCPU and one COUNTER(i) per hardware
+  counter through ONE_REG. With the source vCPU stopped, the VMM reads
+  GLOBAL to find counters with a binding or a nonzero value. Stopping
+  a counter with SBI_PMU_STOP_FLAG_RESET releases the binding but
+  preserves the count. A zero event index lets KVM restore that count
+  without allocating a perf event. GLOBAL also carries the snapshot
+  GPA and the started and overflow masks. SIP carries the pending PMU
+  interrupt.
+
+* On the destination, the VMM restores guest RAM and stages the counter
+  records on a vCPU that has never run. Writing GLOBAL from the thread
+  that will run the vCPU lets KVM validate the complete set and create
+  its perf events before installing them. If this fails, the previously
+  installed PMU state remains intact.
+
+* Both ends must expose the same virtual counter layout. The ABI covers
+  standard hardware and cache events. For raw events, the VMM must also
+  ensure that every eligible hart interprets the selectors and filters
+  consistently. A bound SBI firmware event makes saving GLOBAL return
+  -EOPNOTSUPP, even when the counter is stopped.
+
+The series is based on Linux 7.4-rc7 plus mainline changes through
+d74658b96e25.
+
+Testing
+=======
+
+I tested round-trip migration on an RV64 L1 host running under QEMU
+TCG. Both L2 QEMU processes used KVM and the modified QEMU branch [1]
+with -cpu host,debug=off,x-kvm-pmu-state-migration=on.
+
+The guest collected 72 consecutive samples in each configuration,
+with one vCPU (aia=none) and four vCPUs (aia=aplic-imsic). I also
+verified that stopped counters retained their values across migration
+and that RESET preserved the count until CLEAR_VALUE was requested.
+
+get-reg-list --config=sbi-pmu and sbi_pmu_test passed with both 18
+and 31 hardware counters.
+
+[1] https://github.com/fangyu0809/qemu/tree/riscv-kvm-vpmu-migration-rfc
+
+---
+LLM-based coding assistants were used for code exploration,
+implementation, patch review, test execution, and drafting/editing
+commit messages and this cover letter. I reviewed and finalized all
+resulting code and text.
+
+Fangyu Yu (7):
+  RISC-V: KVM: Track auto-started PMU counters
+  RISC-V: KVM: Separate PMU event allocation from installation
+  RISC-V: KVM: Support larger SBI state registers in ONE_REG
+  RISC-V: KVM: Implement ONE_REG for SBI PMU hardware state
+  RISC-V: KVM: Support migration of raw SBI PMU events
+  KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
+  KVM: riscv: selftests: Test SBI PMU state save and restore
+
+ Documentation/virt/kvm/api.rst                |  83 ++++
+ arch/riscv/include/asm/kvm_vcpu_pmu.h         |   9 +-
+ arch/riscv/include/asm/kvm_vcpu_sbi.h         |   2 +
+ arch/riscv/include/uapi/asm/kvm.h             |  35 ++
+ arch/riscv/kvm/vcpu.c                         |   7 +-
+ arch/riscv/kvm/vcpu_pmu.c                     | 380 ++++++++++++++++--
+ arch/riscv/kvm/vcpu_sbi.c                     |  73 +---
+ arch/riscv/kvm/vcpu_sbi_pmu.c                 |  30 ++
+ .../selftests/kvm/riscv/get-reg-list.c        |  31 +-
+ .../selftests/kvm/riscv/sbi_pmu_test.c        | 120 +++++-
+ 10 files changed, 674 insertions(+), 96 deletions(-)
+
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+-- 
+2.50.1
+
