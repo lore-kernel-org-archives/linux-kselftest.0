@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797725402;
-	b=XbDg5fBgCxm2jPceEYeW5Nk0OxphlFQZi303KMJg1LfuPZRp6RdQy11EOHqOU6TVgBM2
-	 eLpx8mdbpBbSnt4ZRDpsaw1VRlyMr915biVvLbxwEp/U+NTUeF95AQDCwYmqPh2WIvpZE
-	 GHGltYSf1bzJX5BcfsBH+KNSqJA07uHyq4K4jI+jgaPYK3b3dMutwXDqCRZNyHXIxtF2h
-	 77z+jY4iBSG9qtPlBAdQkCIdDOTipXEGRyQW+Bz7x2hN/9vx3Sa/ywRVWyoXZTMEM2Kix
-	 MTPP7EfTxUBpTqgiaN9Cfthnthl8mAqD4q5ukEEtHAjuNsW82MYcLL4GAbIthVpAIPg==
+	t=1797727384;
+	b=jlQ1zZ4V4IuKCdZ3fQiW3LOnL/K/dxSxgVr6UGOHc86rffyq1UKEj3uyD/r2et+IOu80
+	 UKTRXgMDM7WtMbweJWlcJyCceeYDaM7jOn7ME527JM+HrYCOnFV+7nl0FF7TKwJPZoXnw
+	 FnrlMLo4GEwL/Ih8odlugIsqFjTNkBuWCdRV8uYsNOFNnL0gKpTYmmrBE66gDV/xRZkAy
+	 qk3DUaPR/Zn2Tj01GSFdU5SNrUZcj9W7JSsNLUGw9fjBUq1R/+qXaXxd/H8iKLB7IBPsA
+	 OPZ2/D2isjl8C/mTigqXHGM0R5a4cZUBODILFl+N9iydBMsLByzM4jr9ix2D1i/2jzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797725402;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GyTUuB6URSR6QiWO4bT6Ulx5oOPIZLELgByAVQvlwEk=;
-	b=gWjvFBnN3VUoe7IKQzreTl3WuvvQ1DFp5uX5bJwcDXo5udk4ZQCmyXp1QhkmX7+b9XCF
-	 i82m9Ay/sgxAOihHn339OGyWLK6BHHzEscfZ90ib6RYD4eAKHUq2+DAo0jxgVy/ydytPL
-	 sVdcjBZMe+NJAR+V4Uzdkvkw6Scik5V9cwLX6EeZF1C1yCSqlSkg8+vXIqjRHcPmZVxz5
-	 LmxIshGwxyn2onGFkcU6npHS65TaeMXnkjqWpm1gsxuW7+qn9xdhyjDlwpNOXLCwZMnbs
-	 KEH9dcWHG/5MuB0oOZ8coWQTnmnSz9apEnrnTgVfWOkXgT4htjogcswYI2SfuIZMEwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727384;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=o2SHM6TWDyS5pUnh+tXgPSG8ItRe90v5NZMP0LaFvtM=;
+	b=chP4I2lvcq5NSMdZ9gjxCTxeKw9Xgep8/iTAC1CSDMCx2Hq5jMLFdmky/t6wO7V4F7eG
+	 8qQcgb8Rei3QjKe0yGYgrPTfENnGnImCw3LFYc4gxp1ZisSCyUvkYMwq97oTf+FSbB1h1
+	 97RuSi8jDTHNlUKQZJTQrZPmPROwfG40hkn5FsVd3lmKxlvsdzMa1yDjsydp2LAGSbJzP
+	 GKSrbFK7ID/At4rQnD8W6WnYgbEyBjqv8C7CqaWu32wqxOoBVmOHViNycDRUanK823fNy
+	 +GjBaO+abdxLFfY5exRphpf5bTt+WB6Hmf5C5qe5Su1UhtAVmpFj/OSPtdxuL1PLesg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=k5zxdlLC;
-	arc=none smtp.remote-ip=212.27.42.2
-Received: from smtp2-g21.free.fr (smtp2-g21.free.fr [212.27.42.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMv0Vmu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B57606A32F;
-	Sun, 20 Dec 2026 00:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B57606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF9A606A32F;
+	Sun, 20 Dec 2026 00:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=k5zxdlLC
-Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cd7:bd76:3844:8773])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp2-g21.free.fr (Postfix) with ESMTPSA id D5F2E2003C3;
-	Sun, 20 Dec 2026 01:09:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797725393;
-	bh=Trw/J67pFYCshR/T0HRAPMevZdTEJw/N2rZx/In2RYA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=k5zxdlLCYjgghzo2xaZ2HAJi0EuG7R7G5giqdrPqRZFFDTki3UVZdMuXVcalcKOTH
-	 haL3uWzRRF8jzlrf7DkwjXd3VjKf9a9cw45nK/fyNcmxoEqcHGuAMSbk9yMYEK7r/V
-	 puqwUGI9RepffnbGLNMVQA2vWwW1ZqJIqHUYrla8xPbV0P/rA2XAWQ77+LKTd6ZXKW
-	 L2k+Mo/ajy3KOL6QltWNiOt6Av3aMEtT9b5Z9eoCtvyqG7m6si2Vf+nQZhFYhl5GLc
-	 RjhUxBQ0bsahje1x45b3eDjymT8bGCTEUzjwNzzQmoSb+/VCsAff1AKH9F16tgauVh
-	 vpVu8r5NmNGHg==
-Date: Sun, 20 Dec 2026 01:09:32 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	=?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <ayccvAE0a1XrSQ_a@L30177.local>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
- <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
- <20261219151215.0591f141@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZMv0Vmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887B81F000D9;
+	Sun, 20 Dec 2026 00:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727384;
+	bh=o2SHM6TWDyS5pUnh+tXgPSG8ItRe90v5NZMP0LaFvtM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UZMv0Vmu/nSeWkv2Ls9bPSynLrekkPwiyjjZYTs3vlCQIUXCGDUJh2jKOtAlFac5U
+	 khtanaNxNqwKImDKw244ZsVCru0V7+RK5EGWGE5Tu97ufblz+ssQAKxYoGQVpvoTz4
+	 ocy3Tp5o6hqfZErH6TvTUtwanOjkcATRvR3hmPWdZ6Wwd+IvtAzZB/U33WA9t+DH5m
+	 SIsFJ7CW4EyBHWsTyIGibm3EPgMO8L5hLrr3SY3QLtuRc5XYz1WFLoDi3VAOqajGvg
+	 So0PqCpG9PFhz0X6+b231fm6smy18nY9b74gg4ed5uO61H+2h1NFPGRBde1IwvHE+L
+	 pruWwZ6UAgOqg==
+Subject: Re: [PATCH net-next v9 1/2] arp: Add arp_no_learn_l2_multicast sysctl
+From: netdev-bot+sashiko@kernel.org
+To: starchang@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
+ donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org,
+ skhan@linuxfoundation.org, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:43:03 +0000
+Message-ID: <179772738313.3147.1720265183835911379@kernel.org>
+In-Reply-To: <20261217063105.1117356-2-starchang@google.com>
+References: <20261217063105.1117356-2-starchang@google.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,39 +65,85 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261219151215.0591f141@kernel.org>
 
-On Sat, 19 Dec 2026 15:12:15 -0800, Jakub Kicinski wrote:
-> It'd be great to get a review here from someone with routing know-how.
-> Perhaps FRR people since you mentioned FRR in the cover letter?
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] The new ip-sysctl.rst text for arp_no_learn_l2_multicast says the
+  knob "prevents stations that can send group-addressed frames but not…
+
+--
+
+arp: Add arp_no_learn_l2_multicast sysctl
+
+This adds a per-device IPv4 sysctl, arp_no_learn_l2_multicast. When it is
+set, arp_process() does not create or update neighbour entries from ARP
+packets received in link-layer multicast or broadcast frames. Requests for
+local and proxied addresses are still answered. The goal is to stop
+Hole-196 style ARP cache poisoning by stations that hold the Wi-Fi group
+key.
+
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..9116f8d89d0f6 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2253,6 +2253,34 @@ arp_evict_nocarrier - BOOLEAN
 >
-> Is there interest in deploying LISP on Linux?
-
-I am one of the FRRouting maintainers. I prepare the LISP support:
-a lispd daemon will handle the related kernel LISP nexthop.
-Before I emit a pull request on FRR, I want the kernel side to be
-solid 
-
-Of course, I do not merge my own FRR code, I will ask other FRR
-maintainers for their reviews.
-
->> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
->> +		synchronize_net();
+>  	Default: 1 (enabled)
 >
-> You(r LLM) seem to be using advance RCU APIs for no good reason.
-> Please don't over-engineer (or explain why you need this and no other
-> tunnel does).
+> +arp_no_learn_l2_multicast - BOOLEAN
+> +	Do not create or update neighbour entries from ARP packets that
+> +	are received in link-layer multicast or broadcast frames.
+> +	ARP requests for local and proxied addresses are still answered,
+> +	and neighbours are still learned from ARP packets received in
+> +	unicast frames, such as replies to our own requests.
+> +
+> +	This prevents stations that can send group-addressed frames but
+> +	not unicast frames to this host from changing its neighbour
+> +	entries, e.g. on Wi-Fi networks with client isolation, where all
+> +	stations share the group key. It does not protect against ARP
+> +	sent in unicast frames.
 
-I added it in v2 to react to Sashiko's review of v1
-  https://lore.kernel.org/r/179581834896.3135.15923750690737278293@kernel.org
+[Severity: Low]
+Is this paragraph broader than the code? It says the knob stops these
+stations "from changing its neighbour entries". The only limitation it
+lists is ARP sent in unicast frames.
 
-Checking vxlan and geneve: I understand that they do not wait. A packet
-received during a down or an up is handled as if it came just before or
-just after it.
+The patch only gates the IPv4 ARP path in arp_process(). On a dual-stack
+host, a station with the group key can still send a group-addressed
+Neighbor Solicitation. The NS would be sent to the victim's solicited-node
+address, with target set to the victim's address, saddr set to the
+router's link-local address, and an SLLAO carrying the attacker's MAC.
+ndisc_recv_ns() in net/ipv6/ndisc.c would then do:
 
-I rework it tomorrow.
+    neigh = ipv6_neigh_lookup(dev, saddr);
+    if (!neigh && (!inc || lladdr || !dev->addr_len)) {
+        neigh = ipv6_neigh_create(dev, saddr);
+    ...
+    if (neigh)
+        ndisc_update(dev, neigh, lladdr, NUD_STALE,
+                     NEIGH_UPDATE_F_WEAK_OVERRIDE|
+                     NEIGH_UPDATE_F_OVERRIDE,
+                     NDISC_NEIGHBOUR_SOLICITATION, &ndopts);
 
-thank you,
-  Vincent
+Nothing on that path checks skb->pkt_type, so the router's nd_tbl entry
+can still be overridden.
+
+Leaving IPv6 out seems like a reasonable scope choice for an arp_ knob.
+Could the text say "IPv4 (ARP) neighbour entries" instead? It could also
+note that IPv6 neighbour discovery, such as multicast NS with SLLAO, is
+not covered by this setting.
+
+> +
+> +	Note that with this set, gratuitous ARP and other broadcast ARP
+> +	replies no longer update existing entries or resolve pending
+> +	ones, and broadcast requests neither add nor update an entry for
+> +	their sender, so traffic to it may need its own ARP resolution.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217063105.1117356-1-starchang%40google.com
