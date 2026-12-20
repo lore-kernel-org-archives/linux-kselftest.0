@@ -1,107 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795545;
-	b=ctfv0njjd+CC5kWj/LIQar0pdxHyiV8SzaVMtalskMqJvAtTVNYrBTikZdYSEdgC2mDn
-	 Wnt6mr0yfgBV3BXqTFgrx4LTqUDkzfjhrcZwo8lZvnHnhhWMeCqXwXLCLxSNYYNI2dF2L
-	 CfqfzC0v0LsUrI42GS/K/nYvNqKLSYXtHtFOl2N+fgLvbFY+xe/xSTIRJNSWN6SEXG0Bp
-	 V4mpGwC/t3otLBFNg8mPInvl9PeyHXOqAdOLSHYG2OSDWOI5BUeuIfme0bNnL5+3+Fiu+
-	 UY7ZX6fqzfW9ZIYm8G3JHJgwIQjTUSeEOIWo/D04AAOVg7o6k9uPwfAy/Llat4tXUEQ==
+	t=1797795644;
+	b=UZDEP3QCjXVEfDCTNeLm18IiN4sSKVM9i8v56HySxKsEyoF4fOxvUxb9tBL8Lib6ksnd
+	 zjb5lRuX/fFS4ohtnaLZvda8eBQiAx/0fEzwaeQPPrY6ejIIyiAUtGFikdQpdBO7KjqMJ
+	 8X9yDPVf/iNAjOZclVdQ3FNsu0QP71/YwR4EpLO0Q8UoqYIATSoEr+S1WkB9MTWdq8DO7
+	 2bq+7Q47jLCz1u0F5Cq0oMD1njXdSiyOaKzGcgiBRDaGHNL4G6XKhi4I1aFFgCKQs9pVL
+	 I4pBJdf8at9Ti7OxzfcHj+dmSCbJLMCPhYQ2MnipNemkkvq0WR39eyWcBl3nRy4ZH6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q4GSrTaOX3A6kIAYQTCEERa+ZPKWhPfbQW38SuxJjYo=;
-	b=DpFBfVk+jdERzSd1XbBIRK5qqu+ZRo/Vg+zIBqECuPbcpkGD2xnFmx8SkeeK0+C+cqqb
-	 7EehqazJgZFtQDS1mavK8z43nVTfG0vUGVFVkqZEfZwTOLQjnk1nckfI+h70NXz9U2kUT
-	 LMxfocPwn34L+FTMkQN4qnxPeT1Axbi8i/42TFn/75ljrARFN7S885sIkbFq57hrV8oVL
-	 /lSmiTxgVD4OpqQBJFkGJKdkC7D5ATYFubc+wF++JRLfoETHsD5/khsFe3cs3V3uRFab8
-	 xwfVgVXQ9S6Bi+N/QEy8vdQuAyrZYJTjknK0wJD0q5y1T4WhCkAd/Tl4+cPg3cIycvA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2oXvvAmG2pzy+uuxzM12IQ74pstAul0Z2RZVEEzIS90=;
+	b=b2cTXG8L+AgU8G8dIuecVwmIQCab9e2U2equR0tF7XD7XmTKu5u9xV1QMUJLV0W73j1w
+	 ZShIf61xex4qYezIlOpId+sj9nICpSpD5zAGVtijx7vdv79228kMwSfri1PIo56UVmUSg
+	 oS3QRMHN7UxZjLpqg3HMETyI6lcdMyb8ngKsccPrrzb20uognqxQUGtH9NQadTiBrIHWr
+	 mLK5I5JrwRuNVYLztjrGxPoj2kthrG4vDCMgDewrn2UNs6i0brPEVgzt/6YmiKeVUsj6h
+	 6RVdpJdwS+qHL+uV4Q8eDQxSudL0CQVOJjyBudWxG1lAEkh9UPjIq6XUgdJGeIZQ/MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaiAc9ws;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="U5Dip/IV";
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8785606A333
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 19:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8785606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25A9606A32F
+	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 19:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25A9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaiAc9ws
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so1637776a12.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 11:39:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5Dip/IV
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5601f4d41eeso27845781cf.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 11:40:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795544; x=1798400344; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q4GSrTaOX3A6kIAYQTCEERa+ZPKWhPfbQW38SuxJjYo=;
-        b=PaiAc9wsok0dRqNdSjcRMeEe/NM/oO3y1uN2bmuE/YsaoTd7qMIB/UdvGHXs5sDb3t
-         2w6pFyLieDB5oHoWRw/3OPFulg4Mi5Lh1IKh6yqWWKyPF0dHCW510D/nilvjYkhxTKtg
-         Yp0norjVKcxwR5/TU6m8PiZFzugBVOW0pLwPjupHl27B0EtS/5ukJejndGNS2dSU1Omz
-         ghs71tLdP27WswVAm6nmJU1bOFMC10pIfldBpnT5i4f4loE9ozK6SONaljbXdqeqnh4L
-         lx4klGb0TrcjXONK9o83HNJ5JZOoRga3LDAjtHlbPBEYw0x4gdlBOKR5VlmXwbrEN8ji
-         skDw==
+        d=gmail.com; s=20260707; t=1797795643; x=1798400443; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2oXvvAmG2pzy+uuxzM12IQ74pstAul0Z2RZVEEzIS90=;
+        b=U5Dip/IV999MqWeTgfiHAoKN5EPiPWJl8kEbOZ0sPRyz8dO9mB+WVnRSLqIzFdLAOr
+         1wBUayFXJPufmS24dmn2vFf9+aSJ3zDYmqBIGwtVKds1oD/OXIdEVSw8f5enFFQBsHHF
+         7afX1F2Z7pE5/Qps8KfqnVUwG3mOr0f7hhhH9FU7E/f78NyKRwmywl2I7oEAq9bgZUMC
+         H1s62MYEE7OHdtUR9CRSC3XLON17TIoOvRnjXJKzQmhnGyokDYU2UJBgZZkCrkzAu5TO
+         2LZ1DSn8n7FKVmLSCasBLASr0kED4yV0I9rA19+Q2jYeflkxF5S5s/SgaG4bJ69Lx00h
+         ojcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795544; x=1798400344;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q4GSrTaOX3A6kIAYQTCEERa+ZPKWhPfbQW38SuxJjYo=;
-        b=DFJdDfCd2n/N360Ri9dgAHqqijcm/RM08vnq8XpXz3ToyP65IC36bkMPcaH2VmFzBg
-         BS+Qapr1D2fuHLYEITg7CqqCBti1XPia1Cb1bdMkihbqS8iv3YkwxNoS92PJ5k9YvRSH
-         HOfHNHVKSTVb+hLtypnkwRS0QvNxbJGKToaZeAX4DeaiyKlzFytU+nfeYuOTBZNqbkRU
-         TZOaBwFRIJmiKNg4AVetSstb6/9zEIRFtkPwrjtLhnNDhdNxikjuA9owa6u8d7KuomdW
-         7wwLCZ8cupsIVW9YRTNX5AK9OFbH4SOH+6QYpkMEswd5Ah/39miBd2sNsNHMmv1ZWiKN
-         o+uQ==
-X-Forwarded-Encrypted: i=1; AL+hErFB4KIp8yUrI30R4T0VQACoHzN+hxq47oTZLW0yB9pFaCR5Q7UNQczphhz/KStGTgmVgSXVjRsYVmQkZqgdnHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/8VMbMcav9FkSfpfudnQ5+xf6Pbf4645ev+zdKDtE0Q0ZIRA4
-	LvLNiX5bpJYU0Q4Rh2Y72y155notngwEN5KtN1X1NJsKeNuC+N+XjMQp
-X-Gm-Gg: AZFdTZeejo9ZWIj/1d0Bxef95QYt+F2m+Z6V7jZuV0N3az3U1mlpPSmqSWMzmD8gqts
-	vLZIqm+R+wxbWKHYIAs+uCHuUTvkkeintLGMc9aGmg2VvXu1+tOqcN9jgRdOsOHHsncOwJenzM/
-	M6VOIWCw6pIAioEZaESzgAJqGAc+sGarA+LZHdz6FTCDu/jm4LWNZeOx7hn7XNDOinTJg6qHMEB
-	OGyNGgvWi9wZRc9yj8PVNWW8ityeV732tGTlqNZDPh5LRcooKpGZBQ+tN90G2WwYSAQd3LmNQ0A
-	lLJ52jQR4YhGhQ4MDguoPtsK4xS0uPIhWMqWdjUlBKhcgaScjPs1BpqwFP9D61soQj2er1yrGCo
-	aJ5rMhv22NDqnWil0v+CiRcPqL4EKRYtl9Pi611tU8RSyI5Q8OtrsEEGOeqwF5+ulBlEh3gaChU
-	8ntzMzz9v4kHvmHi3a4Hx6XmmZ3/GW4CAK/J4PONxNkmSYlCnDZ4PMz49Io068dY6cT2j69Y3W2
-	u27mWTxsYuTqp+tglSQ2n1LcIRnAj3K2ZAivx+TEUMrtHxZAcat2fJeVR85/0SDchiAsVQDY4jh
-	jYWLeTcTkQq48wx1YfAcKg9oyy9NYrB1W4OM4U9oTP5wGIEaeD6ufAWDRi1YfIqtkiWjrQCGCqo
-	307yXIZSjcYUNGyt6Nam4KBelRrFPv4Ho5mMn4xdjr9iHV27e5vO5lMTpXhI=
-X-Received: by 2002:a17:90b:2d8e:b0:3b7:e592:979a with SMTP id 98e67ed59e1d1-3b9b38914famr3333176a91.8.1797795544006;
-        Sun, 20 Dec 2026 11:39:04 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm7880637a91.6.2026.12.20.11.39.02
+        d=1e100.net; s=20260707; t=1797795643; x=1798400443;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2oXvvAmG2pzy+uuxzM12IQ74pstAul0Z2RZVEEzIS90=;
+        b=nrW6f7m9w+Ptcy/bgUsyQgYq0pIOJF5WBqE32lRI9vbsBBViRcXa0OFs5qRCdoEw13
+         K7S0TylfFtaw4y//zHXL1VJV+W8QxVgZ4bSE6NS5n8BlBVs/NGDKsnLqzhMIVxRYnRz6
+         I9TGDSLnBQhVcpl+XrY8HcBLoyHOtgpstYm2zlpiCrY9zmmk13ihuFMDZeT2ywxQoabK
+         YxqMIgWYb4jBSOnaZZcEpe16bMZDFQhiitM6uoX7yMn/zmi/+/MMD4rerBHYNPSQZpsz
+         uloraT9y7bh+Wu088dz68DRQFFL8GJRpf0TtJWtha/TUOYH4hSaVrodm5RAiOWD+J4ln
+         9dtw==
+X-Forwarded-Encrypted: i=1; AL+hErEimFHr7+9E4tvU8hrF7LK8iHSwBTv+LkiJIJsGMiXbpTnp9Mb7CabAecbmR/w2MXdfC/pPZFndEDMn+0AlMiM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpkL3W8y+duZimeJVwmWEaVLyaxUIoH0VL20myzZKGxsewn3mk
+	/XQ1nil0hNgXHGcNV3+uDaYLivQD9ccc32nDZnQbISPRB5yzN+q8bNjU
+X-Gm-Gg: AZFdTZdL5/YMjdMoyBQdL2Z5PdPsyc0uC3w4jYseSIERPXAzjPnwvVeifkdn8ZI3cfN
+	v4QBpluhVMaEBISSvUvN5j9nYGCsqOfVKgtyLMHoVAIWubApT5yX4/IEIjzGrU0tFfJuhIqrzUg
+	mAKWKnDEuBpCMM8a8QLj2OTCj74EH/8nM+r6fYU5Rqe5uBi6AxwimAZu6zZamoa/YaxQPdG60E5
+	4jFmahJd7RvNtRJQYDkWQXn+BSmyTVLDFCUynzxI/z3VqB+/JjyQmSor3VnN9ZSxcIRWQxBZHlq
+	LkmeKx008gmSXrKLbbbnbbl1uPnzVjUHQ/XjGnwepOt3QJRpRzucM89JEm5Fl+F83xdUQoPQeAX
+	N02P87pai49q+MhsxCOuMWSDJLuBjDNlRFhHtU7vIYnncNBd2djgi8E8Lw7rTK5R7lS7cjQrvRs
+	SUDbk85xE4j5O2EhAjXQLykIH+N47J3tHWhK3DLOfcYhaTNX4VzQQgIEjpD1IiIilFHo4t8gqu9
+	7knricdLyX5fmfs+dXQDdd+TV482i+Fs9jFPOhJDcxwtqAlMkPWgyjR325BbBIMrN0uH9SYIBCe
+	hKholwCe3z/nrInl1a/3RyZ5qf0a5hK+3DTa1wicQcgcOLysWa05tk5eGalLv3f1PR23BYyYDYb
+	5VHqwvTtnP8FgOqhrmNQPGwdlDls=
+X-Received: by 2002:a05:622a:120a:b0:55d:360c:a4ba with SMTP id d75a77b69052e-5606a4bf46amr75876351cf.2.1797795642357;
+        Sun, 20 Dec 2026 11:40:42 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm46295571cf.2.2026.12.20.11.40.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:39:03 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	shuah@kernel.org,
+        Sun, 20 Dec 2026 11:40:41 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	kvm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next v3 2/2] selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
-Date: Sun, 20 Dec 2026 11:38:45 -0800
-Message-ID: <20261220193845.4016153-3-priya13swarn@gmail.com>
+	weibeu <deepakrajko14@gmail.com>,
+	regressions@lists.linux.dev
+Subject: [PATCH v3 0/4] KVM: Report event vectoring errors on EPT misconfig/NPF
+Date: Sun, 20 Dec 2026 22:40:34 +0300
+Message-ID: <20261220194038.58967-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220193845.4016153-1-priya13swarn@gmail.com>
-References: <20261220193845.4016153-1-priya13swarn@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,99 +101,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three tests: the high u32 of a constant spill whose low half is dead
-(the case of the bpf_loop() callback in the previous patch), and the
-third byte of a spilled range, which is accepted when it bounds an offset
-into a two-byte buffer and rejected when it does not.
+Sending v3 shortly after v2 to address a potential regression introduced
+by v2's patch 2/4 (SEV-SNP), identified during Sashiko review.
 
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
----
- .../selftests/bpf/progs/verifier_spill_fill.c | 71 +++++++++++++++++++
- 1 file changed, 71 insertions(+)
+The report at
+https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
+shows that a guest can make KVM_RUN loop forever when an EPT misconfig
+occurs while the CPU is delivering an event (e.g., the IDT lives in an
+MMIO page).  handle_ept_misconfig() treats any non-zero return from
+vmx_check_emulate_instruction() as handled and returns 1, including
+X86EMUL_UNHANDLEABLE_VECTORING added by 47ef3ef843c0, so KVM re-enters the
+guest with the same event pending and takes the same exit again.
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-index 5f185ba1a41..87bfd96cc63 100644
---- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-@@ -1512,6 +1512,77 @@ __naked void fill_32_bits_spill_16_bits_bad(void)
- }
- #endif
- 
-+/* struct { u32 off, len; } c = { 7, 1 }; c.off is dead after the jump */
-+SEC("raw_tp")
-+__success
-+__naked void fill_2nd_u32_of_const(void)
-+{
-+	asm volatile (
-+	"call %[bpf_ktime_get_ns];"
-+	"r0 = 0x100000007 ll;"
-+	"r0 = le64 r0;"
-+	"*(u64 *)(r10 - 8) = r0;"
-+	"goto +0;"
-+	"r7 = *(u32 *)(r10 - 4);"
-+	"r7 = le32 r7;"
-+	/* r7 is an offset into two bytes */
-+	"r1 = %[two_byte_buf] ll;"
-+	"r1 += r7;"
-+	"r0 = *(u8 *)(r1 + 0);"
-+	"r0 = 0;"
-+	"exit;"
-+	:
-+	: __imm(bpf_ktime_get_ns),
-+	  __imm_addr(two_byte_buf)
-+	: __clobber_all);
-+}
-+
-+/* The third byte of a spill of 0 .. 0x1ffff is 0 or 1 */
-+SEC("raw_tp")
-+__success
-+__naked void fill_3rd_byte_of_range(void)
-+{
-+	asm volatile (
-+	"call %[bpf_ktime_get_ns];"
-+	"r0 &= 0x1ffff;"
-+	"r0 = le64 r0;"
-+	"*(u64 *)(r10 - 8) = r0;"
-+	"r7 = *(u8 *)(r10 - 6);"
-+	/* r7 is an offset into two bytes */
-+	"r1 = %[two_byte_buf] ll;"
-+	"r1 += r7;"
-+	"r0 = *(u8 *)(r1 + 0);"
-+	"r0 = 0;"
-+	"exit;"
-+	:
-+	: __imm(bpf_ktime_get_ns),
-+	  __imm_addr(two_byte_buf)
-+	: __clobber_all);
-+}
-+
-+/* The third byte of a spill of 0 .. 0x2ffff can be 2 */
-+SEC("raw_tp")
-+__failure __msg("access may be outside object bounds")
-+__naked void fill_3rd_byte_of_range_bad(void)
-+{
-+	asm volatile (
-+	"call %[bpf_ktime_get_ns];"
-+	"r0 &= 0x2ffff;"
-+	"r0 = le64 r0;"
-+	"*(u64 *)(r10 - 8) = r0;"
-+	"r7 = *(u8 *)(r10 - 6);"
-+	/* r7 is an offset into two bytes */
-+	"r1 = %[two_byte_buf] ll;"
-+	"r1 += r7;"
-+	"r0 = *(u8 *)(r1 + 0);"
-+	"r0 = 0;"
-+	"exit;"
-+	:
-+	: __imm(bpf_ktime_get_ns),
-+	  __imm_addr(two_byte_buf)
-+	: __clobber_all);
-+}
-+
- /* check valid spill/fill, ptr to tp buffer */
- SEC("raw_tracepoint.w")
- __success
+Scope and validation:
+- Patch 1 (VMX): runtime-reproduced and fixed on an Intel i7-8700K host
+  under QEMU/KVM, running the selftest in L1 against its /dev/kvm.
+- Patch 2 (SVM NPF): the same enum-as-boolean misuse in npf_interception()
+  after 01cde4eaaecaf wired up its fast-MMIO path.  Code inspection and
+  compile-tested with CONFIG_KVM_AMD=y; not runtime-tested.
+- Patch 3 (SVM): fix the vectoring predicate to test
+  SVM_EXITINTINFO_VALID instead of SVM_EXITINTINFO_TYPE_MASK (type-zero
+  external interrupts).  Compile-tested only; not separately exercised by
+  this #UD selftest.
+- Patch 4 (selftest): exercises the same guest on both vendors where
+  supported, using a five-second timeout per KVM_RUN.  The existing
+  test_mmio_during_vectoring() covers an unprimed MMIO IDT access; this
+  test primes an MMIO SPTE first and checks the hardware exit info.
+
+I don't have access to an AMD host, so independent SVM runtime testing
+would be appreciated.
+
+Changes in v3:
+- Patch 2: do not set PFERR_PRIVATE_ACCESS for reserved-bit #NPFs on
+  SEV-SNP.  An encrypted access (PFERR_GUEST_ENC_MASK) to a GPA with an
+  MMIO SPTE installed via a shared access would otherwise reach
+  KVM_BUG_ON(error_code & PFERR_PRIVATE_ACCESS) in kvm_mmu_page_fault()
+  through the new fallthrough (Sashiko High review of v2).  Reserved-bit
+  #NPFs are MMIO faults and emulated MMIO is shared-only; the SEV-SNP
+  path remains compile-tested only (no AMD/SNP host).
+
+Changes in v2:
+- Do not report KVM_INTERNAL_ERROR_DELIVERY_EV early from
+  handle_ept_misconfig() / npf_interception().  On
+  X86EMUL_UNHANDLEABLE_VECTORING, skip only the KVM_FAST_MMIO_BUS shortcut
+  and fall through to kvm_mmu_page_fault().  This lets
+  handle_mmio_page_fault() resolve stale or zapped MMIO SPTEs first;
+  active MMIO SPTEs reach x86_emulate_instruction(), which prepares the
+  delivery-vectoring exit (Sashiko review).
+- Selftest: reuse struct desc_ptr/set_idt(), sizeof(struct idt_entry),
+  shared UD_VECTOR and TEST_ASSERT_KVM_EXIT_REASON(), accept ndata >= 4,
+  report diagnostics through ksft_print_msg(), and use kselftest TAP
+  wrappers (Sashiko low-severity review).  The test remains standalone
+  because it needs hang detection and primed-MMIO-SPTE coverage.
+
+v1: https://lore.kernel.org/all/20261220144818.1169-1-ndokutovich@gmail.com/
+v2: https://lore.kernel.org/all/20261220171229.35156-1-ndokutovich@gmail.com/
+Sashiko review (v2): https://sashiko.dev/#/patchset/20261220171229.35156-1-ndokutovich@gmail.com
+
+Fixes and dependencies:
+- Patch 1: Fixes 47ef3ef843c0 (added X86EMUL_UNHANDLEABLE_VECTORING to the
+  pre-existing handle_ept_misconfig() pre-check).
+- Patch 2: Fixes 01cde4eaaecaf (v7.0 fast-MMIO caller; before it
+  npf_interception() did not call svm_check_emulate_instruction()).
+- Patch 3: Fixes 7bd7ff99110a (v6.14 TYPE_MASK predicate).
+Patches 2 and 3 both touch the SVM fast-MMIO path.  On trees carrying
+01cde4eaaecaf, take patch 2 before patch 3; trees without that fast-MMIO
+caller (e.g. 6.18.y) can take patch 3 independently.
+
+Tested on base d36794e01533 with KVM and KVM_INTEL built-in, booted under
+QEMU/KVM on an Intel i7-8700K host; the fixed build (d4adb5ad9b45) also
+compiled with CONFIG_KVM_AMD=y.  For the VMX selftest:
+- unpatched kernel: not ok 1 KVM_RUN timed out during EPT misconfig/NPF run
+  (EPT misconfig/NPF vectoring loop), PROBE_RC=1
+- patched kernel: # KVM_EXIT_INTERNAL_ERROR suberror=3 ndata=5
+  data[1]=0x31 data[3]=0x700000060, ok 1 EPT_MISCONFIG_VECTORING_RESULT=PASS,
+  PROBE_RC=0
+
+Nikolai Dokutovich (4):
+  KVM: VMX: Report event vectoring error on EPT misconfig
+  KVM: SVM: Report event vectoring error on NPF
+  KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
+  KVM: selftests: Test EPT misconfig/NPF during event vectoring
+
+ arch/x86/kvm/svm/svm.c                        |  17 +-
+ arch/x86/kvm/vmx/vmx.c                        |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/x86/ept_misconfig_vectoring_test.c    | 169 ++++++++++++++++++
+ 4 files changed, 194 insertions(+), 8 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+
+
+base-commit: d36794e015336c3d3a3778e05a34d58dc3a0ebf6
 -- 
-2.53.0
+2.43.0
 
