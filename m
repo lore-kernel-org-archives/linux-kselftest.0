@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722189;
-	b=kznZ/nhNAV7SRvEgURBf9Ob5uTEiV2bcdSq7MzL8pb2a1NPrxew+b5qJplGC5FWsOA8s
-	 3vsqw9Jv8Z2pX9/X4a9VbaT62fFC8f4vxO+C+XNYF/D81z5NJg+6K6iozwf7LADIw5+RH
-	 l5jnaCdI4awtuTBRU9gho27V3Z0tBQRPTz+wUqZysBwGhIp+B1HDxvfP9WfNwsOLYtzLp
-	 VF3m/NpNSikfdu+MeZ5k0xZxJtx8RkGQfe1ginV3zv+Dgrz3f1QDxR1tYfp1pVLQ9d9fg
-	 RpUjDjfw18CMY/cMgGB6JocoX+kysE7M0n/Gm4LbsaDvO0ph+7pqo/gNCudPGRz52Xw==
+	t=1797725402;
+	b=XbDg5fBgCxm2jPceEYeW5Nk0OxphlFQZi303KMJg1LfuPZRp6RdQy11EOHqOU6TVgBM2
+	 eLpx8mdbpBbSnt4ZRDpsaw1VRlyMr915biVvLbxwEp/U+NTUeF95AQDCwYmqPh2WIvpZE
+	 GHGltYSf1bzJX5BcfsBH+KNSqJA07uHyq4K4jI+jgaPYK3b3dMutwXDqCRZNyHXIxtF2h
+	 77z+jY4iBSG9qtPlBAdQkCIdDOTipXEGRyQW+Bz7x2hN/9vx3Sa/ywRVWyoXZTMEM2Kix
+	 MTPP7EfTxUBpTqgiaN9Cfthnthl8mAqD4q5ukEEtHAjuNsW82MYcLL4GAbIthVpAIPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722189;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=gi2T3xx0d9osgrSQ9+ogcT5Hpe7BZUZG5uMD+Eg951Y=;
-	b=0No2IzuoPXYFC6y06/et7wXfX2ubXNONPxUmgz44clOy5k9QanYYlKD4OuISRkLEavm3
-	 tZI78aVf3Pfy98q6U1XHslhPQ9HR0SQHJSF13HA37ggGnwvdp2ucaJVS0J5rwHy8O+94J
-	 kgKTsy7pUobpDn+nRDZHzxI73HuLiBhCnZEt4EoZ+pDcOCOEfw1I4zUPkleORVMYOET2x
-	 tI7rxdArz6pwDnzHvE0l1PRbg2QSreGWiisdBGJRieBiWtXUhmPwUcmShGxJUJkCDYRbu
-	 6DdiNOla31ymFYmb1ZTOTRDqbFekal3H+8tPAFo2TfQbei+JlcGzVpE+T9qo4xoKFpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725402;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=GyTUuB6URSR6QiWO4bT6Ulx5oOPIZLELgByAVQvlwEk=;
+	b=gWjvFBnN3VUoe7IKQzreTl3WuvvQ1DFp5uX5bJwcDXo5udk4ZQCmyXp1QhkmX7+b9XCF
+	 i82m9Ay/sgxAOihHn339OGyWLK6BHHzEscfZ90ib6RYD4eAKHUq2+DAo0jxgVy/ydytPL
+	 sVdcjBZMe+NJAR+V4Uzdkvkw6Scik5V9cwLX6EeZF1C1yCSqlSkg8+vXIqjRHcPmZVxz5
+	 LmxIshGwxyn2onGFkcU6npHS65TaeMXnkjqWpm1gsxuW7+qn9xdhyjDlwpNOXLCwZMnbs
+	 KEH9dcWHG/5MuB0oOZ8coWQTnmnSz9apEnrnTgVfWOkXgT4htjogcswYI2SfuIZMEwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b="c/8WKyiw";
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=k5zxdlLC;
+	arc=none smtp.remote-ip=212.27.42.2
+Received: from smtp2-g21.free.fr (smtp2-g21.free.fr [212.27.42.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC989606A6BB;
-	Sat, 19 Dec 2026 23:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC989606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B57606A32F;
+	Sun, 20 Dec 2026 00:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B57606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=c/8WKyiw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=gi2T3xx0d9osgrSQ9+ogcT5Hpe7BZUZG5uMD+Eg951Y=; b=c/8WKyiwaG2wnNo+ZzSHkvR5fT
-	LmzzlV+ki/sLeGK7MOv9H4y4uzTXYaTljeOgmhU0JWbwcdQLFOQt/9EZz/yXKP+n+1xM9C9Ihp+LN
-	hkw+WgSjcYVSkYdsi/3pm6H8iJosEMCsl8agR4UwKUUuBvuZvzWMRgR2O61kd9FAMh6WLHndH972l
-	ewoRS9RVwyJBNZS+Zo+E1NwJ4Tfca20hAZDGJ/GjKSgoj/p80xX+AzWCITP0jFNozjYJqggL6zS54
-	gQ3JhOTFtIWraPUw8Dnq1AncfeYbSjzCFqm4c9ZD9XNqYchgQPwZ20CzL6zD1QqYse35SSxP8FV/a
-	ZmgrO10w==;
-Received: from mailer.gwdg.de ([134.76.10.26]:56092)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3f7-007czy-0z;
-	Sun, 20 Dec 2026 00:16:25 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xf3f7-00000000MJU-14pc;
-	Sun, 20 Dec 2026 00:16:25 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sun, 20 Dec
- 2026 00:16:24 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH v2 1/2] KVM: x86: Accept CS.L=1 outside 64-bit mode in KVM_SET_SREGS
-Date: Sun, 20 Dec 2026 00:16:12 +0100
-Message-ID: <20261219231613.308122-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
-References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=k5zxdlLC
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cd7:bd76:3844:8773])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp2-g21.free.fr (Postfix) with ESMTPSA id D5F2E2003C3;
+	Sun, 20 Dec 2026 01:09:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797725393;
+	bh=Trw/J67pFYCshR/T0HRAPMevZdTEJw/N2rZx/In2RYA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=k5zxdlLCYjgghzo2xaZ2HAJi0EuG7R7G5giqdrPqRZFFDTki3UVZdMuXVcalcKOTH
+	 haL3uWzRRF8jzlrf7DkwjXd3VjKf9a9cw45nK/fyNcmxoEqcHGuAMSbk9yMYEK7r/V
+	 puqwUGI9RepffnbGLNMVQA2vWwW1ZqJIqHUYrla8xPbV0P/rA2XAWQ77+LKTd6ZXKW
+	 L2k+Mo/ajy3KOL6QltWNiOt6Av3aMEtT9b5Z9eoCtvyqG7m6si2Vf+nQZhFYhl5GLc
+	 RjhUxBQ0bsahje1x45b3eDjymT8bGCTEUzjwNzzQmoSb+/VCsAff1AKH9F16tgauVh
+	 vpVu8r5NmNGHg==
+Date: Sun, 20 Dec 2026 01:09:32 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	=?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+	Danielle Ratson <danieller@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <ayccvAE0a1XrSQ_a@L30177.local>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+ <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+ <20261219151215.0591f141@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,69 +78,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-GWD-04.um.gwdg.de (10.108.142.57) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261219151215.0591f141@kernel.org>
 
-kvm_is_valid_sregs() rejects CS.L=1 unless the vCPU is in 64-bit mode,
-but a guest can legitimately be in that state, and KVM_GET_SREGS then
-reports it:
+On Sat, 19 Dec 2026 15:12:15 -0800, Jakub Kicinski wrote:
+> It'd be great to get a review here from someone with routing know-how.
+> Perhaps FRR people since you mentioned FRR in the cover letter?
+>
+> Is there interest in deploying LISP on Linux?
 
- - RSM loads CS's attributes from SMRAM without checking them against
-   the restored EFER/CR0, so an SMM handler can return to 32-bit
-   protected mode with CS.L=1.
- - Nested VMRUN on SVM and nested VM-Enter on VMX (like hardware) only
-   reject CS.L together with CS.D in long mode, so L1 can run an L2
-   outside long mode with CS.L=1.
+I am one of the FRRouting maintainers. I prepare the LISP support:
+a lispd daemon will handle the related kernel LISP nexthop.
+Before I emit a pull request on FRR, I want the kernel side to be
+solid 
 
-Neither vendor cares about CS.L outside 64-bit mode, and the guest runs
-fine like that.  Userspace can't write back what it read, though:
-KVM_SET_SREGS fails with -EINVAL on the same vCPU and on a fresh one, so
-the VM can't be migrated or restored from a snapshot while it's in that
-state.
+Of course, I do not merge my own FRR code, I will ask other FRR
+maintainers for their reviews.
 
-The CS.L part of the check came with commit f29810335965 ("KVM/x86:
-Check input paging mode when cs.l is set"), which rejected inconsistent
-paging-mode input after a syzkaller WARN, on the premise that CS.L=1
-means 64-bit paging.  Architecturally it doesn't, and KVM already
-ignored CS.L outside long mode at the time: init_emulate_ctxt() since
-commit 42bf549f3c67 ("KVM: x86: Processor mode may be determined
-incorrectly"), and is_64_bit_mode() since it was added by
-commit 5777392e83c9 ("KVM: x86: check DR6/7 high-bits are clear only on
-long-mode").
+>> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
+>> +		synchronize_net();
+>
+> You(r LLM) seem to be using advance RCU APIs for no good reason.
+> Please don't over-engineer (or explain why you need this and no other
+> tunnel does).
 
-Accept CS.L outside 64-bit mode rather than clearing it, as the bit isn't
-meaningless: activating long mode with CS.L=1 #GPs.
+I added it in v2 to react to Sashiko's review of v1
+  https://lore.kernel.org/r/179581834896.3135.15923750690737278293@kernel.org
 
-Fixes: f29810335965 ("KVM/x86: Check input paging mode when cs.l is set")
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
- arch/x86/kvm/regs.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Checking vxlan and geneve: I understand that they do not wait. A packet
+received during a down or an up is handled as if it came just before or
+just after it.
 
-diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-index 417ec366e5b9..e6714c399b49 100644
---- a/arch/x86/kvm/regs.c
-+++ b/arch/x86/kvm/regs.c
-@@ -586,10 +586,12 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
- 			return false;
- 	} else {
- 		/*
--		 * Not in 64-bit mode: EFER.LMA is clear and the code
--		 * segment cannot be 64-bit.
-+		 * Not in 64-bit mode: EFER.LMA is clear.  CS.L is ignored
-+		 * outside 64-bit mode, but the guest can load it (e.g. via
-+		 * RSM or a nested VM-Enter), and KVM_GET_SREGS reports it, so
-+		 * don't reject it.
- 		 */
--		if (sregs->efer & EFER_LMA || sregs->cs.l)
-+		if (sregs->efer & EFER_LMA)
- 			return false;
- 	}
- 
--- 
-2.34.1
+I rework it tomorrow.
 
+thank you,
+  Vincent
