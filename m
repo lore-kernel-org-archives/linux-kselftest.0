@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786370;
-	b=StAaJTU9TOsEQw/JVtOx3oaHDwU4u920HKU57NPjx4oNFACWsS0PrD6AhLgtNITvUwYA
-	 9nqP+hOm0R9qLMT6UWT4tOjXNg7IN869BYCE69P8sHPHL+H7Q49BBq6Lw7BjZyLpgj8sB
-	 YFFBIBpyJg/nVh14K5keaMzM/abNAjYiJZ39+LoGttkMW+aO7kNzn7/g3uNAzANN/kg+A
-	 UOKasxLZWzXDvSY7DfZn7z4kEc+iNhO2tbyQnGa571H/WEq0CGR6R+HNI7MWYsaSn5cHj
-	 A34B2f2HFUZlmDbwrSHn4kAjmDynvIdLOE8RZji7IQ5IsdbfKoiKUaZBjoy3Qm9QoMg==
+	t=1797786753;
+	b=Qn9O7EXYJyFA72B3B2GOshl7aIPubin0dNOa/jP2HVPgLvNSh18q3wbC2dyQeW/tbix7
+	 C0uw2HixNbUEehEypRU29dj53zaCebSvKNGBf0BmA33Gs1oL6ZUEK5fjlze0x31daLZgd
+	 E4kWe+X/DQfH3vBicRzu8qIgB9RwZNlwjNJdKw1JKJyNi5BsLJdCE028GoHLFDE5/3lbx
+	 V24DwVsnuS3DIxQGSUo96DCBjZyOYLDjR+NruXBjhzDEt1gqoTI2GdiSQg7ifm7GW3NJm
+	 gAzWLvlhCXoK4pkGgjTzmG1/xdfCZgjbsxKXh66vl/2ynltQHUt6kP6D93dHU4z1aLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gjipB1hDPOodvSeG9k3hMYHjLBkus+l2cbwnCaN/0B4=;
-	b=Esltxz+BL72Th1wPTgzpJh4ar1IuPP1DCkjG9iBus9wa7AQ5R5vqGDRvwvu7CeCBsfGr
-	 5cB+Dq5gPIl53R+Oc+G9ijPNk7bc4KDZB80zeiUQIcXBNUtOT3GZJ2qfanHBs48l4tgkL
-	 dZMn/V7r30sMdCj83PZRXDnyZK9dU2DWDbjo5Pfp13zB6EK+800Yz2g7LBvLJLGsunPS+
-	 TMLs9ASS/Zbh8h45WJqs6DCWUHn5tVlf8gyOXhplWlsIqDdd/6H7KO9hWYklEANrisOUK
-	 rOms5OpeRry/9C0wrsbAUrLJc1d9Tc1mIZRQO7+2Er5RYVaBX/WntkFdyH4mKUmgaOw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6hdQrhcmX3qAioykJQ5CatNU/YzEYhZakXY+C5eMFZM=;
+	b=Gv8tje9+wBI5CHRYb2VwXW/Lj+84rPSWsa2Wb6kM9ElN04KCndgzjEuPrMaLB8Djo1/H
+	 qv+meFGsSHlmCBYgWIxEhq2ebiI+b5ODDl6QkqjbnJDWIzqnIxu6m6hzYP8I246dq9RFP
+	 lzSQgVq0rD5WhM36ftiAKlGIv2/ljGM98z+ya7+eWP3VGTsPpeQf/Hshi/dXrINcC/+Jj
+	 y2nhm7E3cbFd81iKMUzqsbLKlGOtcbmhb0VbD5k2/y6Uc7iIl9ILz1JBOOXp216pP+zZ5
+	 UnfhuiFPSvJutmirBAjbtLMKvc9DP29ca803iY6kQMBl83Bx+bl23kX7/8al+wZ59wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VKYDR55v;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+DEwowz;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9F3606A31A
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 17:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAB0606A334
+	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 17:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EAB0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VKYDR55v
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfee7so249213985a.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 09:06:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+DEwowz
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5361e313e63so40329591cf.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 09:12:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797786369; x=1798391169; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gjipB1hDPOodvSeG9k3hMYHjLBkus+l2cbwnCaN/0B4=;
-        b=VKYDR55vKg2TcE9xPFC7FW8nO0CzcCnA1QcmJsan7VInKfaoT8oTwutffwsXZ0tFSO
-         sUPBuKUNz+RgULlWo++9o1A2teRn+vPaDn1JhB6Ucn/KrUuJsi6MqgUCYAGjh3ny1cbm
-         jKExGfI94RCKcyj1q+mF3yMkOXkl6Q9gF3HgU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797786369; x=1798391169;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797786751; x=1798391551; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gjipB1hDPOodvSeG9k3hMYHjLBkus+l2cbwnCaN/0B4=;
-        b=06FDzJorJFqVGhpLZxO3BUwtiLLFspgO0ZvewKHgvdrDhlpr0DdTJ6wo591+113qyU
-         G3bCknIOK0AoTAYSHe8teigCweA2uZf1NeRstI2HVL9V5GpJq6ruWi0hJyrq02XFTRZR
-         AK11RNScly4V6pf+aty+NpgRK/GPSpn/ZLN2ynlT6e8D2Mup/5P1NIBcqMn9rNERaiFu
-         yE6Y9a/TEBi6zItEARn8B6mvhQ2/LcA4lNbNx/fpCu3fDitpjN8m4ifKVb3d4S7SyKyN
-         Z4CPYFkBu0VEDYWh89nIEveRSGPWlkpLhnN8mmD7e9OyrfjdOtEz7mf+8kjrFCSP86r3
-         QH4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEPSmGr026JmJ7GX6RMAGJECtijJpGcEXNMIGYtoQB6tWRqQc2Kg880Rms+xCwsr0RYFlcI8/RjuTdBYXNKzMU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQytFfrChNrMuXs6RpzWfxszmfgaw9lxpp5qAb6o/uirQ9+ULk
-	lJB3UAfGANjyGFAP29msrcVxdLjvDQx60L/eJtb4bJw8Oy4wGpr4ZA5WtY5lYR3pyQ==
-X-Gm-Gg: AZFdTZdP6yl10hBoEj7QEuDdstHXPb8fM1nWaoelIE9MhndWJYGplwazuK75W1e5Bhu
-	HYyVxJ+k8sW70TurYRtFsg+8mtRFp29MJ+lDyNP5pof3HVoh+1NJRi157KES4XRDXVa295jgvnA
-	n5ZPTM/7s2XZfAe+D+3P7oHGHKsEDLGscN+SxjGyn0YSi1gU4qj+jqTXkxlaZDR1LHVk1WHz/3J
-	Exe/0dTlibfefrzB/swkIyUO8AacRFfS+riBHa1Zu4HNg9X2Xe/J1YjPMCVXTu4UgtJ8sPlykKz
-	Wplq09vGvknzaj5SH4fMm166HUs01mCiTizTNiulOvmGuboOnHG841HQDp41GCdDM70e/YIJJnt
-	oTfuT6RNaEFTa7HaDWYk6qylDpxC4HQaowTz6OeANvLE5R+TwAaU0zJITgzV3y4GWCXsymBhBVO
-	sFH05hO6moIAUEtusOPNyReTo9Eal9FbeZhWwsABWxo+XO1QGM6WMp2BObNY+kmHHiq5c8b9AcB
-	4GYM/x+imuMI4uaaDkjY3KGBjpt97RquRU6X2ifIHiJ4oPAQs/13l85kL00AuA2NblNUk13R+uw
-	CYm/tseHgB08nGv+loqyC6hFoPC4KjSnnwEpvpC2oQaI/uDt70bjWTcxmVk9L8BIAsZk5CKtWb1
-	7FOEv+wVQA8fK8Z0CYF5vU4ha0lNY7vcAZ1rd5dAsWVzAm81rP1ow0FZTEb3EDhJTmY1FfvHfHB
-	FMFqeCjHdAEFcHSg/rm5Qx3IytxYu+mfb/e3ztSZ/NIG7ZcblzRbX1vXtbFer8u4fP5EbRr19Gv
-	3A1Y1OvLHkma0Z5yzed/s3nzHqNktYgn1Q=
-X-Received: by 2002:a05:620a:a992:20b0:94a:ea8e:5379 with SMTP id af79cd13be357-951de3721bcmr613015785a.81.1797786368434;
-        Sun, 20 Dec 2026 09:06:08 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525408749csm309925785a.29.2026.12.20.09.06.07
+        bh=6hdQrhcmX3qAioykJQ5CatNU/YzEYhZakXY+C5eMFZM=;
+        b=X+DEwowzaQYWMt0G1Mhc9eb3Kq1D/Ew+hCXuwj8PQxpM6xaVMX8MeEMvKZvRhInoRL
+         y7lhsOaEkEztuxsBfDwdNxZHiSUk+Rerh5nbd9GKTw8a/WndjbbyBlgvcixXwAN3Ur3V
+         gV78usC4D1cWjaY5pd/21hRU6k3Xt6AOhUDHk9BxQduJe6XsYmnDhLpHAaiziZLg4k3x
+         Gtk0UHAmLnIAVxpjkYXmlg0hKP8fJDqiOuxiOr/3AvfRw7a7IRuGPUbYQ4HxaG6fPG0i
+         1Muq5YK8hfVkytQ6kav2fOBOOPUByPLHI57vduCNiKSxYh1Yy/UKrAOrMLWcKF8Do4Zp
+         nFYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797786751; x=1798391551;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6hdQrhcmX3qAioykJQ5CatNU/YzEYhZakXY+C5eMFZM=;
+        b=gG0xaYWqjxG87kvaZfWrUPCDmvRRyX2oYwFPAE7eRfc0AhLgMcP3nodzWUh0dHP/8U
+         KTxPE0HSQrG4K43KyTDeEEoV3DBoJbDNGWKdo6eeAUt8Xx/uJKrzdYWb6enx6hM7vxNp
+         Tkd28ZxyEbPkMHCbOzifKd9yDL8oKssxpGV5p6llODLzorgy+W5xfnplr0eKi9JDNjmn
+         VTuw8x3yB62+8fNGeSV9Atbiu5cAGx3UqJ3Gchf9jHlMtKm1XztwI7DwOHmHLSQMAd09
+         ZK26di6kXABL4B3PlbpcGj++ZiX91GVTki6jixaQxodVheC+Dwr9TR9v8LGs/uoCvBMs
+         t1ag==
+X-Forwarded-Encrypted: i=1; AL+hErFiqw2KENX/k9/6rBDYTgfPshZ8fpKQS40ZptvdZ7Hv4/l3MjPo3eddTffEDgOSju70GNnJT05ctohswdSOmRU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/xCgd09jtmQL3s2GjmU7RgNUeBSisQjvLmHENhlTB0xAN+dxs
+	uKtd16qKyzqFPJ0qBeLe2oQfORa2+gBjg478zyLsVcda9wNI4hHZ0zB8
+X-Gm-Gg: AZFdTZfJJQBlMyu6si0DB/d3O1TtK5PSFIWhho3+QyhAgshKo0y2JuDRcPk24dfRMux
+	sqMexoG7+dOHpOblJ1SuXs9j4xZ8i/xJGMdYj6JHStgyC3+v0dpT9k4tesOYZI7T+kUVkQVX2DX
+	VP71PYhI5We/ZF11JBvoOpziNLu21OtKOcOwOcmuB0PnkkV97J9ubRYVs5dGZrrpw2peiD7yTrP
+	CGqT2ugkrb4Fh46CWI8WO2VcJe9kc+AU908zIP3vB74/5JWx8Kda4xg8aS6g5KZqTfpWGxFpdeD
+	f4rmZawwGAza7Ehy6+MXo+eefYeCJZwl0ThkzNNPPF8dY/hLqY9w9wh7tRrexMKO9pTrUTE2R6Q
+	TqPDhoDf5BxSvkGNbpg+OpKslWBu+kbrNN+X8O1xlconlCWv+CI5IaHNQ1ekULYbbOo5uxzYZin
+	zy+iRewqKpy7FkvkC3BFsSHf2Enr9DGNJoJi28LG9/TC/pgLncC+LFbFmyfhbSJu9FEHAzZ+ZUY
+	vhKgQwDARnqyYjEq4A98uAXytkGMMvex7JM7DD5ZMtz8jeL97k1GMq7jWVy7bQoqmD5Gwk493+A
+	ib0yZGpAEaRgYxUosWVZnBGAPRRZWgDovXJvlHrZHv2PLrHcJzw4xDdgCEitRr1po0HiKygVymL
+	fFOApzdF4LDC3pBAavX6nL/4xn4w=
+X-Received: by 2002:ac8:5981:0:b0:560:7dc1:c2ba with SMTP id d75a77b69052e-5607dc1c35bmr19687951cf.70.1797786751597;
+        Sun, 20 Dec 2026 09:12:31 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92482a5bc04sm19463566d6.16.2026.12.20.09.12.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:06:07 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Shuah Khan <shuah@kernel.org>,
+        Sun, 20 Dec 2026 09:12:31 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	kvm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	Victor Nogueira <victor@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Weiming Shi <bestswngs@gmail.com>
-Subject: [PATCH net-next] selftests: tc-testing: cover failed changes that must not commit
-Date: Sun, 20 Dec 2026 12:05:48 -0500
-Message-ID: <SER-FTDC.v4.r0.20261220115540-1@mojatatu.com>
+	weibeu <deepakrajko14@gmail.com>,
+	regressions@lists.linux.dev
+Subject: [PATCH v2 0/4] KVM: Report event vectoring errors on EPT misconfig/NPF
+Date: Sun, 20 Dec 2026 20:12:25 +0300
+Message-ID: <20261220171229.35156-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220144818.1169-1-ndokutovich@gmail.com>
+References: <20261220144818.1169-1-ndokutovich@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,190 +104,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add cases for the fq, fq-pie, htb, fw and taprio change paths. Each sends
-a request that the kernel must reject and asserts that the live state is
-unchanged: an out-of-range bucket log, an immutable flow count, a class
-delete that is still referenced by a filter, a failed fw add that must
-not install its mask, and a rejected per-TC max-sdu that the next
-schedule must not inherit. They fail on an unpatched kernel and pass with
-the series' fixes.
+The report at
+https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
+shows that a guest can make KVM_RUN loop forever when an EPT misconfig
+occurs while the CPU is delivering an event (e.g., the IDT lives in an
+MMIO page).  handle_ept_misconfig() treats any non-zero return from
+vmx_check_emulate_instruction() as handled and returns 1, including
+X86EMUL_UNHANDLEABLE_VECTORING added by 47ef3ef843c0, so KVM re-enters the
+guest with the same event pending and takes the same exit again.
 
-The remaining members need a raw netlink request rather than a tc
-command (a malformed size table and a gred vq count that iproute2
-rejects), so they are covered by the series' reproducers.
+Scope and validation:
+- Patch 1 (VMX): runtime-reproduced and fixed on an Intel i7-8700K host
+  under QEMU/KVM, running the selftest in L1 against its /dev/kvm.
+- Patch 2 (SVM NPF): the same enum-as-boolean misuse in npf_interception()
+  after 01cde4eaaecaf wired up its fast-MMIO path.  Code inspection and
+  compile-tested with CONFIG_KVM_AMD=y; not runtime-tested.
+- Patch 3 (SVM): fix the vectoring predicate to test
+  SVM_EXITINTINFO_VALID instead of SVM_EXITINTINFO_TYPE_MASK (type-zero
+  external interrupts).  Compile-tested only; not separately exercised by
+  this #UD selftest.
+- Patch 4 (selftest): exercises the same guest on both vendors where
+  supported, using a five-second timeout per KVM_RUN.  The existing
+  test_mmio_during_vectoring() covers an unprimed MMIO IDT access; this
+  test primes an MMIO SPTE first and checks the hardware exit info.
 
-Conditions to recreate the bug:
-Run the new cases against an unpatched kernel: 9c28 and 244e report the
-limit changed after the rejected request, 08bb reports the retry
-succeeding, the fw case reports the mask installed, and the taprio case
-reports the next schedule inheriting the max-sdu of the rejected change.
-The fq, fq_pie, htb and fw cases need CAP_NET_ADMIN in a network namespace
-(unshare -Urn is enough). The taprio case needs root in the initial user
-namespace and CONFIG_NETDEVSIM=y to create its netdevsim device. No traffic
-is required.
+I don't have access to an AMD host, so independent SVM runtime testing
+would be appreciated.
 
-Link: https://sashiko.dev/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
-Rebased standalone on current net-next after the series' fixes were merged;
-the only change is resolving the fq_pie.json append conflict with the
-per-flow class stats case (83c0): the 244e case now follows 83c0. The test
-cases themselves are unchanged.
+Changes in v2:
+- Do not report KVM_INTERNAL_ERROR_DELIVERY_EV early from
+  handle_ept_misconfig() / npf_interception().  On
+  X86EMUL_UNHANDLEABLE_VECTORING, skip only the KVM_FAST_MMIO_BUS shortcut
+  and fall through to kvm_mmu_page_fault().  This lets
+  handle_mmio_page_fault() resolve stale or zapped MMIO SPTEs first;
+  active MMIO SPTEs reach x86_emulate_instruction(), which prepares the
+  delivery-vectoring exit (Sashiko review).
+- Selftest: reuse struct desc_ptr/set_idt(), sizeof(struct idt_entry),
+  shared UD_VECTOR and TEST_ASSERT_KVM_EXIT_REASON(), accept ndata >= 4,
+  report diagnostics through ksft_print_msg(), and use kselftest TAP
+  wrappers (Sashiko low-severity review).  The test remains standalone
+  because it needs hang detection and primed-MMIO-SPTE coverage.
 
- .../tc-testing/tc-tests/filters/fw.json       | 23 ++++++++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/htb.json       | 18 ++++++++++++++
- .../tc-testing/tc-tests/qdiscs/taprio.json    | 24 +++++++++++++++++++
- 5 files changed, 95 insertions(+)
+v1: https://lore.kernel.org/all/20261220144818.1169-1-ndokutovich@gmail.com/
+Sashiko review: https://sashiko.dev/#/patchset/20261220144818.1169-1-ndokutovich@gmail.com
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-index a9b071e1354b..f96ae95f9d72 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-@@ -1392,5 +1392,28 @@
-         "teardown": [
-             "$TC qdisc del dev $DEV1 parent root drr"
-         ]
-+    },
-+    {
-+        "id": "a1f7",
-+        "name": "Failed fw add with a mask must not install the mask",
-+        "category": [
-+            "filter",
-+            "fw"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 handle 1: root prio",
-+            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
-+        "matchPattern": "handle 0x6 classid 1:2",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 handle 1: root"
-+        ]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-index 24faf4e12dfa..b2497dcf018a 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-@@ -399,5 +399,20 @@
-         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
-         "matchCount": "1",
-         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
-+    },
-+    {
-+        "id": "9c28",
-+        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
-+        "category": ["qdisc", "fq"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p flow_limit 100p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-index 15b2667285eb..9c51f9db0754 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-@@ -67,5 +67,20 @@
-             "$TC qdisc del dev $DUMMY handle 1: root",
-             "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-         ]
-+    },
-+    {
-+        "id": "244e",
-+        "name": "Change FQ-PIE with an immutable flow count keeps the limit unchanged",
-+        "category": ["qdisc", "fq_pie"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-index cab745f9a83c..aadbb1a00add 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-@@ -257,5 +257,23 @@
-         "matchCount": "0",
-         "teardown": [
-         ]
-+    },
-+
-+    {
-+        "id": "08bb",
-+        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
-+        "category": ["qdisc", "htb"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root htb",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
-+            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC class show dev $DUMMY",
-+        "matchPattern": "class htb 1:1",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-index cd19d05925e4..10e31ba789f0 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-@@ -328,5 +328,29 @@
-             "$TC qdisc del dev $ETH root",
-             "echo \"1\" > /sys/bus/netdevsim/del_device"
-         ]
-+    },
-+    {
-+        "id": "85b3",
-+        "name": "Change taprio with an empty schedule and max-sdu keeps max-sdu unchanged",
-+        "category": [
-+            "qdisc",
-+            "taprio"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "dependsOn": "echo '' | jq",
-+        "setup": [
-+            "echo \"1 1 8\" > /sys/bus/netdevsim/new_device",
-+            "$TC qdisc add dev $ETH root handle 1: taprio num_tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2 queues 1@0 1@1 1@2 base-time 1000000000 sched-entry S 01 300000 clockid CLOCK_TAI"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $ETH root handle 1: taprio max-sdu 0 111 0",
-+        "expExitCode": "2",
-+        "verifyCmd": "bash -c \"$TC qdisc change dev $ETH root handle 1: taprio sched-entry S 01 300000 clockid CLOCK_TAI && ./scripts/taprio_wait_for_admin.sh $TC $ETH && $TC qdisc show dev $ETH\"",
-+        "matchPattern": "tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2.*max-sdu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nfp E E E E E E E E E E E E E E E E",
-+        "matchCount": "1",
-+        "teardown": [
-+            "echo \"1\" > /sys/bus/netdevsim/del_device"
-+        ]
-     }
- ]
+Fixes and dependencies:
+- Patch 1: Fixes 47ef3ef843c0 (added X86EMUL_UNHANDLEABLE_VECTORING to the
+  pre-existing handle_ept_misconfig() pre-check).
+- Patch 2: Fixes 01cde4eaaecaf (v7.0 fast-MMIO caller; before it
+  npf_interception() did not call svm_check_emulate_instruction()).
+- Patch 3: Fixes 7bd7ff99110a (v6.14 TYPE_MASK predicate).
+Patches 2 and 3 both touch the SVM fast-MMIO path.  On trees carrying
+01cde4eaaecaf, take patch 2 before patch 3; trees without that fast-MMIO
+caller (e.g. 6.18.y) can take patch 3 independently.
+
+Tested on base d36794e01533 with KVM and KVM_INTEL built-in, booted under
+QEMU/KVM on an Intel i7-8700K host; the fixed build (3d9150f70dd5) also
+compiled with CONFIG_KVM_AMD=y.  For the VMX selftest:
+- unpatched kernel: not ok 1 KVM_RUN timed out during EPT misconfig/NPF run
+  (EPT misconfig/NPF vectoring loop), PROBE_RC=1
+- patched kernel: # KVM_EXIT_INTERNAL_ERROR suberror=3 ndata=5
+  data[1]=0x31 data[3]=0x700000060, ok 1 EPT_MISCONFIG_VECTORING_RESULT=PASS,
+  PROBE_RC=0
+
+Nikolai Dokutovich (4):
+  KVM: VMX: Report event vectoring error on EPT misconfig
+  KVM: SVM: Report event vectoring error on NPF
+  KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
+  KVM: selftests: Test EPT misconfig/NPF during event vectoring
+
+ arch/x86/kvm/svm/svm.c                        |   8 +-
+ arch/x86/kvm/vmx/vmx.c                        |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/x86/ept_misconfig_vectoring_test.c    | 169 ++++++++++++++++++
+ 4 files changed, 186 insertions(+), 7 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+
 -- 
 2.43.0
 
