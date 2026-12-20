@@ -1,94 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797738612;
-	b=JO5S9J766p3u2xdDbZMNjWxqMsRkqfcXuHOguKQKPGPmX3tCe3tovxHzn3bYDYktdlP7
-	 /8/UGFtIWOQ+H48isiZLoTKkth6SggyvDznfCVdlOO11GLeE8zBsHDN92AQF/JN1+jhk7
-	 nSgqqSmudZRhRLPhjwrv5Qi9iqTZ6HrPcM09Ek78KIq0vA4NmJ9NkeCLNq/JuSsWulCZC
-	 1DxVX4UCESNtIjjA7DSLfqCbfHpPeQ3C3dXK2QX5jIVSvXFG8wRRlJEjvMJUNRJ+lcQiy
-	 q3i69SKOoYhSA14U5VnfD0/9egLEwur9Dxj2h3qgD/UDQUEcsLWAOfXEAVPF46C7xrQ==
+	t=1797754423;
+	b=epeQDU2f7O+l6LOANuLhZkllPEU77QsW69VZSlTULK1OHrbDR5j/X74+ErR79ED1E0ZJ
+	 vNCQkWvkqn5+M1L+Ot+X2jx5y+kdJaDPtI7WJmsxqCLMYqsrZIc/XvB8OEUiaJABGdXOc
+	 UV7F1rggiROxwFu6EUfOwLguTJYuN3Nc3v6I8c011VFsENJCNhV0Om6IZCLFhU8FuDNwb
+	 lbpoOmlQOaH7+QH9kU5Xg8sXa5xMWmCnSvsaSd1o332bk/V41mhmxdxryJsjRp+Qo8M4B
+	 Yy5kdIowH/yNI/wfcx3c9nzc9s42BkcinX1vXsD4q6DZwP/MZVz7xlvUSVhCTIte/dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FzTYK+iFMQ/zd2ZQMZZLaNI03yU0FP8ZbNCkbi4JTjI=;
-	b=XJkBgFFC4KjbnMGEjOpBw8hCTZmNMlaHJpMz+ADW8xeNnlL9rZOIlwIzi9SLjBgloQFA
-	 u+TU6s6jo/yBKmgMCcWGcPuiVUiJm9WOIQ3An8irZXho1DID23Epf/D+GWFCEEuwO/HZT
-	 P27UNK3T9FEDph8YM3mLoyWRS1wK5NxkcrAz69W0k0m3+xjIXJDeL+dSiQ7ywEgZpcPJZ
-	 KjNYBUOTM7HZZG0oPOF3iaokg9MQkxdjQkk7uzGMCwqTMO/GYg5AO5xiigW48RPQluWwh
-	 WIn5HzLtMeL0H+5mOotuBdyIL731rcIqijTy7UPwrjeRWmNn/KLN4e3/UuxQBJIuRsw==
+	bh=DwgXlNgEW1zEw/GFW1dD01xq4hxoiTOH/jwJ3/ugpeU=;
+	b=ivk8VR0QKRssepvZ4CYttivr3W3QZUMalU272UFnKHD8mv0IASEjExq38uncaXB9SpzQ
+	 uDH+u9bpjFA3h4SKl24jFgLM79dPL1t70xtSYCz6HSYGJN3iOWbZfWjHuYB51sQO+g9Jm
+	 aZmuO90Iid2l+FBMzXT9xKGqd52sfcyNlgzzE6uuA99KU2jht94maDShAROuZ5/RY54r6
+	 JFObd/VhF43E1XgLJWhElgnlARr6fESebQr/QQzuaS5nWOVompOlWEJSzvqkxFwbNTzf4
+	 tLwrGaiygBpyc+vy1t9dOh7qvyRWVhM4u69a0YX+u+ywaH7N1vmytcdl7GxKEsWoylQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLcT75rd;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yp4yZe/m";
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA37606A32F
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 03:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA37606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E42606A325
+	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 08:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0E42606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLcT75rd
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so973903a91.0
-        for <linux-kselftest@vger.kernel.org>; Sat, 19 Dec 2026 19:50:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yp4yZe/m
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0213202fdso17667255ad.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 00:13:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797738611; x=1798343411; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797754422; x=1798359222; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FzTYK+iFMQ/zd2ZQMZZLaNI03yU0FP8ZbNCkbi4JTjI=;
-        b=RLcT75rd55VyhKL9rHt5+fUDlM6pxqn4gtqAGwba7hhNUWhw8+eJOpgmWEj6qJPCK0
-         f52Y18truMYyebD5Y7P/hzOTLVjR0LRj7wgutVjycxLMTb5dLoQ7CeyXpoU3gdzYO97w
-         jzgYj/NI38Sh9Cblxg6Gyx9en/yKjz+2MYUVrm5UIGY6FANxtcbvN/mFdwwwwn9UVn12
-         vpn0vU3h8rnScHWjBPUIxll1hick5vxEHBKxhG22WKh3ikRJtGYX7X8AxU7JPjH5z73U
-         EpERUgS632+pGc5TOpUKINP4x5o4hJew3QQRDoDHmMLmBAycH3efXyC66faaVO1t1d4T
-         EFNQ==
+        bh=DwgXlNgEW1zEw/GFW1dD01xq4hxoiTOH/jwJ3/ugpeU=;
+        b=yp4yZe/mnocTJqGxVR1sg5bUI4M856zN83FZAC2FANbOkTi/35YCJpinEG7trL/dIQ
+         F5ZvIgcsKnbLMLwHFAi+JALwIck8ncaAW4DyxDFUM9SVTxQ2EsWF0p5rUsO4zLEXuL6X
+         FaOzXLI/SHadU8Ixc5DQ0kDNZMIuG20eoNZ1XqAdJdmtAO/fDLnam28AZ8D8zMik6wia
+         VuSBr0TbFfBzIb48WQXRvxDjeCvoU1E4WoORobNbXQ9DzS3kYnoeLAm3PcVFX6D1AS0E
+         WTIFHwNMAsA4Q8wlydJnKD+y9vf67EibQdyYRNssIxec+6XBN8iLuwGSk+8rokZ4qULd
+         Pbeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797738611; x=1798343411;
+        d=1e100.net; s=20260707; t=1797754422; x=1798359222;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FzTYK+iFMQ/zd2ZQMZZLaNI03yU0FP8ZbNCkbi4JTjI=;
-        b=Uo2TxJLW9vURuG+afU8EeLmyYobyk9CQZUw/K0sIfyRGtQ1FbnbZJ1dMmvP+T2IOCF
-         9WfmioH1RpQ9Ikn5IbLiN0AOqNpyGWm1cZHqqURD85MXLg+ynIWfjPnF3xuwoM0iv4D4
-         zU/U1uUxD+0uWoif5JDuJ/Ng8RrZUKxAtMNOdaz4UqXcdXKLZDWCRppdiOLM1naHjMXD
-         kXB7YRDVxclX7ULpxD6VOaESaqWF6Eeeexvi4U0NOK7KI+iwTEgCZp7kwhEwQoEzg1Oh
-         3RdSuTUWLYf3jWxi8bqVrolqAk1WVCen+qHIsj6ZGdfcHvpVjiCSdWox+ABWZDZ2kalv
-         OZRw==
-X-Forwarded-Encrypted: i=1; AL+hErFzIBZKxqCZkzpydc3cPSTT0qMRks4NTPEQPxNpicrvNs2fEm9gmOsftSo811v5KzUDbkqeQD5K51N8+ADAUeE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrUsMBUJVxTyayxsFJHtKZnPSvECr6zneVlnZ9iHq2XKjdkcDV
-	uFJdvO9ClLzew9rpB7IhMJCWyyLXIgvCDi2UnoH1L0ajL5txN0PSTyjE
-X-Gm-Gg: AZFdTZcdvTEOnbatu4t4u4xHf7KL2SevngnX5wdxasJ6kdddZqfuB0E5fcO+F/ELKiG
-	os1v4NjGoIlUwf2Ik020AE9wCxJYs6ZsGrdkJzY86ogrKws2qvA+mxVjW+ruMl35x6K9w2oOx3S
-	pCqyunsojdMBd+vZ5rSj1unmwkP3ixvrDbY3wj7sX021TdCvJnb1a0JNR9USoomB7Jc+E6g+WpG
-	MPT8F1PuyxizgJC3h8cD/tASElaWcCci7nx1q/WvCYZRP/3xzEPStPivja/h6XUsRqUjh1Cbf3u
-	KVYdeRYBsKK79vfhygCd+tTnuSWnJ6FQHsz+cpbGg6RiXFz8AS2fhtdHrJggdRb4eI77Ift1OA6
-	uZcQJIFSv0Be/lxbx74outjk4HKfBpTJhmDV5W1ohxTscCvQUC6RDHcEaQ7znbUdLbmhb4xLRsb
-	SMWrOteIEWsUxEgGKam55y1yipDuINBZs7vvHFsR1ChVbks81eCqw3L46tquuCNrPFkzvSktD2J
-	ZyoBWlB1QMY9MBAcxKNoWyfP+nhPNj2Ih8UEFbn7ulFwZ218y/BDVIudpTjq1ZPkyGlIiTd6nQZ
-	Q1QGuR1FidZkUc7wCDZNGluOKpyjBOJUO9NO3eFUaCb5QIE5mUxvagyJf7cBjwxZeg==
-X-Received: by 2002:a17:90b:394c:b0:3b3:be94:8ddc with SMTP id 98e67ed59e1d1-3b9b3a99605mr2530478a91.12.1797738611219;
-        Sat, 19 Dec 2026 19:50:11 -0800 (PST)
-Received: from mac ([117.185.180.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm37153a91.14.2026.12.19.19.50.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 19:50:10 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
+        bh=DwgXlNgEW1zEw/GFW1dD01xq4hxoiTOH/jwJ3/ugpeU=;
+        b=UcqfDl21JuWZb3cLlasQIVI+b0UnUH2IeP/UFI28r+caEtKOG4ubMfqoJV400z3Xr+
+         rxrVDvC66aNOv2KQXavvV91IR79jm0q8NoS6IFTovolx4XtrXUtOMqCOsJTs7Yi3HNkU
+         /9Ixvqz2QRmks0SJ2iz17ZXBNXl3GO08SiLoIE5atd7kt+llz3/KsBqIAVry0aNpIaGL
+         x0OiEAnFmrGCEj6THFEkFggitSmw6msL5PoM3QNsbcIpazRbHvf+vNalmaPh6XmypHnw
+         2Blhw0aOR7KBTCnVOgzYHG+4ZGptH4qE4loEYc/WGotuw3flpLvPDxitGVUjmwsbhhO7
+         nkWA==
+X-Forwarded-Encrypted: i=1; AL+hErGIKsQdb3ltGvY+y8OLjQbMLLVTuypPFzqLYwgr0pV79g9cSWKH83RUGd8KxIJnSFyyVfKdheu+/pV/6AkB8rc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3uQbD2ZLB+qzkv4Z2+yrRAPjveGPj2B2sORKZu8JkWhYSCTDN
+	+xAr8Br41i2TruoAge8djNEWTAhMVeTMnrX40XSdwi7Txs5X0iQLADqk
+X-Gm-Gg: AZFdTZdqR3dkZOXFPulgF0cq7ExuQJBfUy91fLVpaZF/LdqxYsLsiFy0MjWb8fD/Wf3
+	EGmbin4vvxGQ5d53CYYYWfZAU5fe7gvntMPFkvJ8P0gyUSd0uA4xFcEp1Z3k/uGREh72jhzZEBR
+	z1eS973Q0M8ppda5GiuDkNQ3TxUrGn4JDmEMhvC00RvoSnkPvO8jt9hF2QGmiYkW5Qf3tfgQBAU
+	HUb59tkVjX7zd0cuMaL9DVNs95v0GLtgBAXw2UosAB/yCdewygYFaihWMDhnJSClXDWnAdR/0G5
+	qfsUeOB+wwwiN4Re0NqtcjxkjlRpbVklEQwtqCA9LGWCELEye4UfgCg0/S13er+VHoiSUSEnVho
+	+GfAfkWadcKKMtw2vle1+VIcXPswnHmGdJGDezYBZZDhtTAra8G3GJQr5ITkHDVYvBT3bKyKVW+
+	L/ipKeFOwvdL5YGoL7nOOIgl1ea4mzQUT4jQRQjpkD1HvzZiVG0ut3eJ+9iB/B77zFok1Xi0drc
+	oZKc78FpsTyPm1moARwevGtFHEDMVWp3YxU4rvIB+wFzA2qfin766FDnH65TneB+VNJP9Gp9aCN
+	kEfpQ6hl+zX6VgMYOcfkgzCVwdHdC9fyzYc8T6vyYJ+o7u/gMvv7uOuVWplYNfOJpaAxT5rEgVm
+	APpRLfNpNQXbHa19uYFN4zMTmdqituTAy8B1oYvhqOuuzbJY7+UjJVicMPQ==
+X-Received: by 2002:a17:902:f792:b0:2e9:6b5b:3db6 with SMTP id d9443c01a7336-2f590ec267amr27585975ad.30.1797754422061;
+        Sun, 20 Dec 2026 00:13:42 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52d22fsm22057595ad.75.2026.12.20.00.13.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:13:41 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/ftrace: test uprobe behavior after executable replacement
-Date: Sun, 20 Dec 2026 11:49:53 +0800
-Message-ID: <20261220034953.38763-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v2 0/2] bpf: Fill a narrow read from inside an 8-byte scalar spill
+Date: Sun, 20 Dec 2026 00:12:13 -0800
+Message-ID: <20261220081215.3950615-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -100,165 +110,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The existing uprobe test verifies that a probe fires on execution and
-can be removed. It does not check what happens when the probed path
-starts referring to a different inode.
+A read of 1, 2 or 4 bytes from an 8-byte scalar spill gets the spilled
+value only when it starts at the low end of the spill; at any other
+offset it gets an unknown scalar. clang -O2 emits such reads, for example
+for a struct passed to a bpf_loop() callback (patch 1). This series fills
+such a read with the spill shifted right by the position of the read, as
+Alexei suggested in his review of v1, and keeps a constant 8-byte spill
+whose low half is dead.
 
-Keep a hard link to the original executable, then rename an identical
-copy over the probed path. Check that only the original inode triggers
-the event, even after disabling and re-enabling it. Recreate the event
-and check that only the replacement triggers it.
+Testing, on x86_64 with the selftests config, bpf-next 6eb627effe3d
+with and without the series:
+- The bpf_loop() example of patch 1, built with clang -O2: rejected
+  without the series, accepted with it.
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4 -t verifier:
+  verifier_spill_fill fails without the series (the new tests) and
+  passes with it. Seven other groups fail in the same way with and
+  without the series (verifier_ctx, default_trusted_ptr, kfunc_uninit,
+  kfunc_uninit_multi, private_stack, tailcall_jit, zext: they need
+  bpf_testmod, which does not load on this machine).
+- veristat over the clang-20 objects of bpf-corpus (all projects,
+  239104 programs): the same 233325 programs load with and without the
+  series. 24 programs need fewer instructions and 29 fewer states (the
+  largest change: retsnoop retsn_inj_*, 6646 -> 6430 insns); no program
+  needs more.
 
-Share the ELF entry point to file offset conversion with the existing
-test so both handle non-PIE executables.
+Changes in v2:
+- Drop patch 2 of v1 (a 4-byte spill into the half of a slot closer to
+  FP). It lost the equation of a 4-byte spill and was costly to verify.
+- Replace patches 1, 3 and 4 of v1 with Alexei's diff: any fill inside a
+  spill is the spill shifted right by its position, on either endianness;
+  a constant 8-byte spill is kept when its low half is dead.
+- Put the bpf_loop() example in the commit log of patch 1.
+- Write the three new selftests out without a macro (checkpatch).
+- Drop the RFC tag.
 
-Ran both tests five times each on an arm64 probes/for-next kernel
-under QEMU. All ten runs passed. The new test skipped on a noexec
-temporary mount and detected a deliberately rebound probe. Also
-checked the offset calculation with PIE and non-PIE executables.
+v1: https://lore.kernel.org/bpf/20261207212227.1207691-1-priya13swarn@gmail.com/
 
-AI assistance: OpenAI Codex proposed the test, prepared the change
-and changelog, and ran the tests.
 
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
----
- .../test.d/dynevent/add_remove_uprobe.tc      | 24 +-------
- .../dynevent/uprobe_file_replacement.tc       | 59 +++++++++++++++++++
- .../testing/selftests/ftrace/test.d/functions | 21 +++++++
- 3 files changed, 81 insertions(+), 23 deletions(-)
- create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/uprobe_file_replacement.tc
+Swarn Priya (2):
+  bpf: Fill a narrow read from inside an 8-byte scalar spill
+  selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
 
-diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_uprobe.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_uprobe.tc
-index 19430bd58..70f2c1b4e 100644
---- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_uprobe.tc
-+++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_uprobe.tc
-@@ -13,29 +13,7 @@ echo > dynamic_events
- 
- REALBIN=`readlink -f /bin/sh`
- 
--# Get the entry point virtual address from ELF header
--ENTRY=`readelf -hW ${REALBIN} | grep "Entry point" | awk '{print $NF}'`
--
--# Convert virtual address to file offset: find the LOAD segment containing
--# the entry point, then compute file_offset = e_entry - p_vaddr + p_offset.
--# For PIE binaries this is a no-op (vaddr == file offset), but for non-PIE
--# executables the virtual address is much larger than the file size and
--# must be converted, otherwise uprobe_register() rejects it with -EINVAL.
--ENTRY_DEC=$(printf '%d' "$ENTRY")
--OFFSET=$ENTRY
--while IFS= read -r line; do
--    set -- $line
--    [ "$1" = "LOAD" ] || continue
--    VA_DEC=$(printf '%d' "$3")
--    OFF_DEC=$(printf '%d' "$2")
--    FSZ_DEC=$(printf '%d' "$5")
--    if [ "$ENTRY_DEC" -ge "$VA_DEC" ] && [ "$ENTRY_DEC" -lt "$((VA_DEC + FSZ_DEC))" ]; then
--        OFFSET=$(printf '0x%x' "$((ENTRY_DEC - VA_DEC + OFF_DEC))")
--        break
--    fi
--done << EOF
--$(readelf -lW ${REALBIN} | grep LOAD)
--EOF
-+OFFSET=$(get_elf_entry_offset "$REALBIN")
- 
- echo "p:myevent ${REALBIN}:${OFFSET}" >> uprobe_events
- 
-diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/uprobe_file_replacement.tc b/tools/testing/selftests/ftrace/test.d/dynevent/uprobe_file_replacement.tc
-new file mode 100644
-index 000000000..314e76493
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/dynevent/uprobe_file_replacement.tc
-@@ -0,0 +1,59 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: Uprobe events follow the original inode across file replacement
-+# requires: uprobe_events readelf:program
-+
-+# Keep the name "sh" so that a BusyBox shell works through either link.
-+bin=$TMPDIR/sh
-+old=$TMPDIR/old/sh
-+mkdir "$TMPDIR/old"
-+cp -L /bin/sh "$bin"
-+if ! "$bin" -c : || ! ln "$bin" "$old"; then
-+	echo "Need an executable filesystem with hard links in TMPDIR"
-+	exit_unsupported
-+fi
-+
-+offset=$(get_elf_entry_offset "$bin")
-+enable=events/uprobes/replace_test/enable
-+
-+remove_probe() {
-+	echo 0 > "$enable"
-+	echo '-:replace_test' >> uprobe_events
-+}
-+
-+check_hit() {
-+	clear_trace
-+	"$1" -c :
-+	grep -q 'replace_test:' trace
-+}
-+
-+check_miss() {
-+	clear_trace
-+	"$1" -c :
-+	test "$(grep -c 'replace_test:' trace)" = 0
-+}
-+
-+echo "p:replace_test $bin:$offset" >> uprobe_events
-+trap 'if [ -e "$enable" ]; then remove_probe; fi; clear_trace' EXIT
-+echo 1 > "$enable"
-+check_hit "$bin"
-+check_hit "$old"
-+
-+# Replace the pathname with a byte-for-byte copy on a different inode.
-+cp "$bin" "$TMPDIR/new"
-+mv "$TMPDIR/new" "$bin"
-+check_miss "$bin"
-+check_hit "$old"
-+
-+# Re-enabling the event does not look up the path again.
-+echo 0 > "$enable"
-+echo 1 > "$enable"
-+check_miss "$bin"
-+check_hit "$old"
-+
-+# Defining the probe again must bind it to the replacement.
-+remove_probe
-+echo "p:replace_test $bin:$offset" >> uprobe_events
-+echo 1 > "$enable"
-+check_hit "$bin"
-+check_miss "$old"
-diff --git a/tools/testing/selftests/ftrace/test.d/functions b/tools/testing/selftests/ftrace/test.d/functions
-index 3cf8ac5fb..68f7c0a8c 100644
---- a/tools/testing/selftests/ftrace/test.d/functions
-+++ b/tools/testing/selftests/ftrace/test.d/functions
-@@ -238,3 +238,24 @@ get_mnt_options() {
- 
- 	echo "$opts"
- }
-+
-+# Convert the ELF entry point to a file offset for uprobes. For non-PIE
-+# executables the entry address can be much larger than the file size.
-+get_elf_entry_offset() {
-+	local entry type offset vaddr phys filesz rest
-+
-+	entry=$(readelf -hW "$1" | awk '/Entry point/ {print $NF}')
-+	entry=$(printf '%d' "$entry")
-+	while read -r type offset vaddr phys filesz rest; do
-+		[ "$type" = LOAD ] || continue
-+		vaddr=$(printf '%d' "$vaddr")
-+		filesz=$(printf '%d' "$filesz")
-+		if [ "$entry" -ge "$vaddr" ] && [ "$entry" -lt "$((vaddr + filesz))" ]; then
-+			printf '0x%x\n' "$((entry - vaddr + offset))"
-+			return
-+		fi
-+	done << EOF
-+$(readelf -lW "$1")
-+EOF
-+	return 1
-+}
+ kernel/bpf/states.c                           |  3 +
+ kernel/bpf/verifier.c                         | 33 +++++----
+ .../selftests/bpf/progs/verifier_spill_fill.c | 73 ++++++++++++++++++-
+ 3 files changed, 95 insertions(+), 14 deletions(-)
 
-base-commit: 2bfe7e5b87100719a75135550618cd19798bb589
+
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
