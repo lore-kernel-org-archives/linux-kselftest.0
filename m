@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797778030;
-	b=f2qdeXz5FlGhLShFx/lAOp6sxW1dax1yqUgtTBkju13RUxIqXoziAdvy2OLLXZJP2ktI
-	 1p253/yTKdSz7WAUsXY0ybASbNM+gxaBEIV4DOoXD6dX4tE1NtDuNbXjd1Pt8D1dmky87
-	 N/83IvRbqcXg6uqPmSZdQKIll8qIrEEjIOh25JlFQERg/BSawQQnUO/jCtYLDXJdtH44i
-	 gvr/OnJpVDOkvcRpc6pUr67rG8/VnySjR9FrpkcDGD5Sc5LWoIzK8UK7MKej14L8XFf6A
-	 ucnPRYo/fi4DBBBf8bUK5seLUuLjSuKC2TiDyHXAPGA0+u7Rn0UrV+4iU6gyGxJSqYA==
+	b=0qNz5l7Cy7dKq5MPxGTp88iEW0iAqxBK+FFDt0DFQ4KGPIZNZHSrFmy4yVkklsBlB0NL
+	 KA9Ec23npcLhmf3pghOnlYDwWCVXjTpVuhvhlJb2gqUaQHC6RNmmc6z2dx/Zcy159gxyE
+	 360Kq5h+gaZug7tW9rdeRNLmg/hcAU45c6ZlrTlr1DP+H6JtNXSsTOH8QQCw8cbjEahBV
+	 GtNr/+XfB0jaln3vl8EbsOO2JvVmVxZV1IL0Pli/3BEoixOEkOlWEw3OwTUj+/Xz+UOpH
+	 mC+RIpfiffvtEstzR72AYgOzH3oYHBtkQZx6zNmyq3F0g2Tm6xGeOYaJ4M9qEh1KVLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797778030;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
-	b=QVdOlMQ+wPvhbaur6Xm6onDDJq4WpCmlTxZSnoh6odMQxrfsy1GT8hTxxyr7EFpdjo4A
-	 UiJQj8AABl1qxsUtWkqqDC7Wt5yD2KiqsipfdC/ljXuWtYoCqmHqtaFQk3zOmC+ohovHP
-	 YSH0BlK4gyyNBk3eyBsVTxe9ZEWtUqQwsPd/Ul/1E3KbXCVHogFtFoH85MBIG4HIaY903
-	 gd0D+lzPkoruTxSzhJ+LO3hH61IyfPBE9sjy+iOZNyqROn5UjAshQWOPxIVXqmx08wr3c
-	 iqX5Y5Af1jG4Jirk8K3sXQsDTuNy3pUBHGrulSvFdp77g89aho3nBiB/7lYEFpRjbgw==
+	bh=peALDDhIQ+YvZ2pcT1p14Sir/CvNJ4W60w6YFn0tZ4g=;
+	b=P+1DbUENcFqlq+2EhigOcFCiYA/wHCuUBdSaaesqify8yYkDo25TyIqE1+/4tHD2zySc
+	 pgaweMGCjiQlYRSl1D2tyAdPA2kBIjvye7J77GOV5XXiX1kmfGe9DPwDEGQBOtKw1p9te
+	 htGRQ+p/9sZZihPZaMa3wShv7I459P7Gr7IBNw8HafTJFo4a8Mqid9KdTzkrnK4+dceaU
+	 Nf9uyXYfdBnuyhnPpawdSo6S4yrIl3tZeDN7wBXPvNxrGOVBCwnufmS01sUVanoLN6S+B
+	 A9kYEOWMx3DEfqJKvLOQ4+eT/tYWU+z8NjVsH7Jgm5SiyQbnR+LXE3nfz6x3ZjVzaqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rhIcJvLu;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A58606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F6F4606A31A;
 	Sun, 20 Dec 2026 14:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A58606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F6F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rhIcJvLu
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797778017; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
-	b=po57uCjErwUz6lhJAGm4dClWJa57wf4Rb/8aLtQqmICifNlzdsliOe9G1JcL3tuuBU+SVUmt1e+iCAVIBPbb9NnMrBl3MqujlCY+U9vjAqhXlIsfuUqw8eUAKVjYWq1qjZUtp9zjjD+NZVsxZknghUzo2l9yw+QjEH7dir1/uhk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi63_1797778014;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi63_1797778014 cluster:ay36)
+	t=1797778024; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=peALDDhIQ+YvZ2pcT1p14Sir/CvNJ4W60w6YFn0tZ4g=;
+	b=rhIcJvLuWIh9WGanZM1H4fTMrY/t0C3icNkzOwxQ4JSEVihkitewk9G6XshVYHRXQ5BTuPJvM3f5A4EMXcpHldk+pcPuelFMhsTM0VSbnWDi/3gI6q8AmeSPyKDmBciZMz915RhcAKmf84+PT2IqV3kIGV++ab+17kQcio6OXZU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi7z_1797778022;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi7z_1797778022 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 22:46:55 +0800
+          Sun, 20 Dec 2026 22:47:03 +0800
 From: fangyu.yu@linux.alibaba.com
 To: anup@brainfault.org,
 	atish.patra@linux.dev,
@@ -64,10 +64,12 @@ Cc: corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/7] RISC-V: KVM: Migrate SBI PMU hardware counter state
-Date: Sun, 20 Dec 2026 22:46:27 +0800
-Message-Id: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+Subject: [RFC PATCH 5/7] RISC-V: KVM: Support migration of raw SBI PMU events
+Date: Sun, 20 Dec 2026 22:46:32 +0800
+Message-Id: <20261220144634.46306-6-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,93 +83,100 @@ Content-Transfer-Encoding: 8bit
 
 From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-A guest can migrate with perf events open. On arm64 and x86, KVM
-already lets userspace save and restore guest PMU counter values and
-event selectors during migration.
+A guest can stop a raw counter and restart it after migration without
+configuring the event again. Rejecting all raw bindings prevents this
+even when the two hosts have compatible PMUs.
 
-On RISC-V, KVM owns the counter bindings and the address of the SBI PMU
-snapshot page. The VMM currently has no way to transfer either to the
-destination.
+Use the existing counter record for both SBI raw event types. Export
+the selector passed to perf and reject nonzero event codes, reserved
+selector bits and fixed counter slots on import. Leave the decision
+about raw event compatibility to userspace, since identical counter
+layouts can have different event semantics.
 
-In a Linux guest running perf stat, migration completed but the next
-counter read trapped as an illegal instruction in
-riscv_pmu_ctr_read_csr(). A guest that had only registered a snapshot
-page also lost that registration. Registering the same page again on
-the destination made the next snapshot succeed.
-
-Design notes
-============
-
-* Expose one GLOBAL register per vCPU and one COUNTER(i) per hardware
-  counter through ONE_REG. With the source vCPU stopped, the VMM reads
-  GLOBAL to find counters with a binding or a nonzero value. Stopping
-  a counter with SBI_PMU_STOP_FLAG_RESET releases the binding but
-  preserves the count. A zero event index lets KVM restore that count
-  without allocating a perf event. GLOBAL also carries the snapshot
-  GPA and the started and overflow masks. SIP carries the pending PMU
-  interrupt.
-
-* On the destination, the VMM restores guest RAM and stages the counter
-  records on a vCPU that has never run. Writing GLOBAL from the thread
-  that will run the vCPU lets KVM validate the complete set and create
-  its perf events before installing them. If this fails, the previously
-  installed PMU state remains intact.
-
-* Both ends must expose the same virtual counter layout. The ABI covers
-  standard hardware and cache events. For raw events, the VMM must also
-  ensure that every eligible hart interprets the selectors and filters
-  consistently. A bound SBI firmware event makes saving GLOBAL return
-  -EOPNOTSUPP, even when the counter is stopped.
-
-The series is based on Linux 7.4-rc7 plus mainline changes through
-d74658b96e25.
-
-Testing
-=======
-
-I tested round-trip migration on an RV64 L1 host running under QEMU
-TCG. Both L2 QEMU processes used KVM and the modified QEMU branch [1]
-with -cpu host,debug=off,x-kvm-pmu-state-migration=on.
-
-The guest collected 72 consecutive samples in each configuration,
-with one vCPU (aia=none) and four vCPUs (aia=aplic-imsic). I also
-verified that stopped counters retained their values across migration
-and that RESET preserved the count until CLEAR_VALUE was requested.
-
-get-reg-list --config=sbi-pmu and sbi_pmu_test passed with both 18
-and 31 hardware counters.
-
-[1] https://github.com/fangyu0809/qemu/tree/riscv-kvm-vpmu-migration-rfc
-
+Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 ---
-LLM-based coding assistants were used for code exploration,
-implementation, patch review, test execution, and drafting/editing
-commit messages and this cover letter. I reviewed and finalized all
-resulting code and text.
+ Documentation/virt/kvm/api.rst | 17 ++++++++++++++---
+ arch/riscv/kvm/vcpu_pmu.c      | 18 +++++++++++++++++-
+ 2 files changed, 31 insertions(+), 4 deletions(-)
 
-Fangyu Yu (7):
-  RISC-V: KVM: Track auto-started PMU counters
-  RISC-V: KVM: Separate PMU event allocation from installation
-  RISC-V: KVM: Support larger SBI state registers in ONE_REG
-  RISC-V: KVM: Implement ONE_REG for SBI PMU hardware state
-  RISC-V: KVM: Support migration of raw SBI PMU events
-  KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
-  KVM: riscv: selftests: Test SBI PMU state save and restore
-
- Documentation/virt/kvm/api.rst                |  83 ++++
- arch/riscv/include/asm/kvm_vcpu_pmu.h         |   9 +-
- arch/riscv/include/asm/kvm_vcpu_sbi.h         |   2 +
- arch/riscv/include/uapi/asm/kvm.h             |  35 ++
- arch/riscv/kvm/vcpu.c                         |   7 +-
- arch/riscv/kvm/vcpu_pmu.c                     | 380 ++++++++++++++++--
- arch/riscv/kvm/vcpu_sbi.c                     |  73 +---
- arch/riscv/kvm/vcpu_sbi_pmu.c                 |  30 ++
- .../selftests/kvm/riscv/get-reg-list.c        |  31 +-
- .../selftests/kvm/riscv/sbi_pmu_test.c        | 120 +++++-
- 10 files changed, 674 insertions(+), 96 deletions(-)
-
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
+index 844757d761fb..e0efbb1a8e21 100644
+--- a/Documentation/virt/kvm/api.rst
++++ b/Documentation/virt/kvm/api.rst
+@@ -2964,9 +2964,20 @@ To save PMU state, keep the source vCPU stopped while reading GLOBAL and
+ each COUNTER selected by ``counter_mask``. Save and restore the pending PMU
+ interrupt through the ``sip`` CSR independently of ``counter_overflow``.
+ 
+-Only standard hardware and cache events can be migrated. Reading GLOBAL
+-fails with EOPNOTSUPP if a raw or firmware event remains bound, even
+-when the counter is stopped. The guest must release the binding first.
++Standard hardware, cache and raw events can be migrated. Reading GLOBAL
++fails with EOPNOTSUPP if a firmware event remains bound, even when the
++counter is stopped. The guest must release the binding first.
++
++Raw events require a programmable counter and a zero event code.
++KVM_GET_ONE_REG returns the effective selector in bits 47:0 of
++``event_data`` for SBI event type 2 and bits 55:0 for type 3.
++KVM_SET_ONE_REG rejects selectors with bits set outside these ranges.
++
++Raw selectors are implementation-defined. For each raw binding, including
++stopped counters, userspace must ensure that all harts on which the vCPU
++may run interpret the selector and filters consistently and support the
++required counting and overflow behaviour. Matching counter layouts alone
++cannot guarantee compatibility.
+ 
+ Restore PMU state before the destination vCPU first runs. Subsequent
+ KVM_SET_ONE_REG writes to these registers fail with EBUSY. If the guest
+diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
+index 7091493f8ba7..f0fe2c7cb85f 100644
+--- a/arch/riscv/kvm/vcpu_pmu.c
++++ b/arch/riscv/kvm/vcpu_pmu.c
+@@ -385,6 +385,18 @@ static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, unsigned long flags,
+ 	return 0;
+ }
+ 
++/* Export only the selector bits passed to perf for raw events. */
++static u64 pmu_event_data(u64 event, u64 data)
++{
++	switch (get_event_type(event)) {
++	case SBI_PMU_EVENT_TYPE_RAW:
++	case SBI_PMU_EVENT_TYPE_RAW_V2:
++		return kvm_pmu_get_perf_event_config(event, data);
++	default:
++		return data;
++	}
++}
++
+ static bool pmu_migratable_event(unsigned int idx, u64 event)
+ {
+ 	int fixed;
+@@ -402,6 +414,9 @@ static bool pmu_migratable_event(unsigned int idx, u64 event)
+ 		    kvm_pmu_get_perf_event_config(event, 0) == U64_MAX)
+ 			return false;
+ 		break;
++	case SBI_PMU_EVENT_TYPE_RAW:
++	case SBI_PMU_EVENT_TYPE_RAW_V2:
++		return idx >= 3 && !get_event_code(event);
+ 	default:
+ 		return false;
+ 	}
+@@ -440,7 +455,7 @@ static int pmu_get_event(struct kvm_pmu *pmu, unsigned long idx,
+ 		return -EOPNOTSUPP;
+ 
+ 	event->event_idx = pmc->event_idx;
+-	event->event_data = pmc->event_data;
++	event->event_data = pmu_event_data(pmc->event_idx, pmc->event_data);
+ 	event->flags = pmc->filters;
+ 	event->value += perf_event_read_value(pmc->perf_event, &enabled, &running);
+ 	return 0;
+@@ -505,6 +520,7 @@ static int pmu_stage_event(struct kvm_pmu *pmu, unsigned long idx,
+ 		if (event->event_data || event->flags)
+ 			return -EINVAL;
+ 	} else if (!pmu_migratable_event(idx, event->event_idx) ||
++		   pmu_event_data(event->event_idx, event->event_data) != event->event_data ||
+ 		   (event->flags & ~PMU_FILTER_FLAGS)) {
+ 		return -EINVAL;
+ 	}
 -- 
 2.50.1
 
