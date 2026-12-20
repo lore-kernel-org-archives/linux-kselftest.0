@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757955;
-	b=YzMGBgrIRNkyVIPBLdgHgPyiltKNS+i2j4lHjvSzoeDXeKitC146vHLXW1acOzzDtal8
-	 IBhYyBcT/yGTsu68Fdr3aDG24SvXCaPCU9eAvZbf5qY+N0YqfVRsjxiSrwMALvaKh5P7i
-	 137nyUuELGDEw1XXJ5tTjWKqC7HY+XcW26qXdG39kt5NLNI/01EwyozRdS+Xvf9DJxV7P
-	 BA3CMnmgMgSn7DURPS8G1caULeJkITt6QSnrUnLkKKlXK9AwKuUCkHOhyu95n5/e/QB2Q
-	 /gm3KlR8Kqgo9cyMwX1xNiPrQsfWE2MlaGpPMuP+Jm6caXL7i0E7+FPFyFiGBdi2hCg==
+	t=1797762396;
+	b=b7hp6LPL3ZRjLc+vObMH5wMsDEZbFW/bG5Fi0DQuKa/r5A7bbv9wvEwB+VZLJPfqnMoI
+	 DrZNhj0FpxLwREMY5xfUlcWLLaiHF55jIuj0Iv3ridpJAHPZGn0fAs6yqdiyWzoMLlu76
+	 A/7IIQk1SaToEyVUuBGWed/L4XBcWNPDYsqANv2aNCnaBFJKaz6ujlIm7Lm6/8MFE2PUp
+	 eR+nbUn6O5Quz6TEfGEraBA8G0wYBtdHjXWrG0UUiPuv5/2jFHDH6cqMbVWKrNGaUwulP
+	 fOAA01BchU1p6uBBGWxFnyNu+sS75TmdRXI1IDRcVACA88A0D1AHp9tUGTCYoI8spAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757955;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-	b=jf6sNj3/GWAmmsbzoTJ0+rA+WIMn4WABo7ZaRe99Rh79ypjRTmfV29oQs/bHpvYCtNkv
-	 ifPVW4BEfxMPmtpxcWizE3cKuAitA0zkqsLszL9/9x9CyzYB+HqwTG/rGk5KimBVbZUE1
-	 1Ws8eayDIgvC/DgiOtK/KaKW8iLd/pDWo6Cfx2PbT40VkLQ7w7HBOtsl/EVpzQUBLQ9nb
-	 RL6avdkLtjpFRt/FCMunPtHyy6ZuUBtVv0Dmjce9wkcwsdEkdgFcEikIPhF55q4arukpY
-	 avZhky85x5DNSr1vshQ3M2nMGI6ntpgaMqGAXysKTIjjD6+aYyA9cwmZuWV4jvsAwMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EjzcrNodEHz+dJe5c1O3TWQMCkQp7GYYg6h29zCPFVg=;
+	b=xD6KE/4DQ+bU1ZmfUeIwiKqbPKxpmgPUQDCEr1huaZoK7SbJVvEDiRdtMHZpcfwAtfX3
+	 4p72HCX8EcOyoardnAeI+jgghvEGimqPL8muWfScnW/WoFjdr+zSejUfG7X98t74oyptS
+	 PlZOfb7zsXSoCYn+GaYMEXwkbgIvzVhjlWQ3aH8ncFir7/jJ8fVICK0nyJwh+1qTiJFup
+	 2lUAbF2gobqk2ROqAPC6OHGvPjsnAfTYbaI3YK0SdRa1rJGLizYJ16AGvJmECuysIdtk3
+	 dOkvhwnRxsyhm6KfDCnqWJ13wC+0MmF+daQMclANMt0h+WRlywUWY9hQt/Z/5fLWyKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="kntE/fwF";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZoudeObG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2103606A31A
-	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 09:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2103606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24830606A31A
+	for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 10:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24830606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bK6QBHRE;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kntE/fwF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797757953;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-	b=bK6QBHRENVF60V0ZPFPezOH5FUVBWeHXx1a/m0VZE2D1N8QkBoL+TbZ4p/s74Aq0ZJugdz
-	ErX8kRF49EEjsWMIMJF+iHPihy6QjlIS+nuiUiseyNOBB0RAcJurebDoKY0e/I82UQFPrw
-	y4h2S66YYCjRtI/TAM24xPJE3Kz4hLU=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-360-SWTgW1h_Nh-MMrX4ViTb0A-1; Sun, 20 Dec 2026 09:12:31 +0000
-X-MC-Unique: SWTgW1h_Nh-MMrX4ViTb0A-1
-X-Mimecast-MFC-AGG-ID: SWTgW1h_Nh-MMrX4ViTb0A_1797757950
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bdbc44a234so1950245e9.3
-        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 01:12:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZoudeObG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef905a6745so290738f8f.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 02:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797757950; x=1798362750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-        b=kntE/fwFZ0dcu2iUcaY6jOfRqi3EhhkFJmClOEuS5zs917s8yX4ew2JZviQAU2p3LT
-         ltklCnrm8XnIr83DJQwN/ynK2D9jUGhdyUGXMXTd37+WK3lm/IBSxqg9EnuumVYaWpa/
-         5Ow0Jue9owIcMPPEmab3QMHmuaR6WHYaO0LlAVMnA+XFnZjhC+Nmt6WtQGtqgfgpNfEb
-         B1SUdv/1uTTdbn+DtORe6VHeYW1gQ7EYKZEP6dnVw+6yyZNkBy2I9goSCdb2SLPO9W9U
-         36eaBUGlN3pP7Zryo/lHo7cqJNW8uZbMQi/kiWvQ+jS8/CZusKOxcCx8qiRllFfr8ewb
-         gmlQ==
+        d=gmail.com; s=20260707; t=1797762394; x=1798367194; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EjzcrNodEHz+dJe5c1O3TWQMCkQp7GYYg6h29zCPFVg=;
+        b=ZoudeObGBx99eGUu+5znMFsczcA/Ee17AGcdo7LehtYivgiV4C3L2IKCZYall5ckht
+         V4z9BStdiu93LNJ/uQUtFKy/0y6vQkOQBObKo/vL72aUxI6iJmFSFOF7UDATVaw0mLED
+         SljnWlyB9AYnFhjvPZEL1+BijWflAPeZzSNJIkt7tsjvBe9YRiZ99+TtdQgerFdneeuG
+         jrtTk7dfPAHVkDouJgMge4xcTSZT71XMn/DP9J9qkHElQpMOD/xEcV+rrI8OU7H/xWPw
+         RmpZjcbwjyyZbtGv1mrKzSAAu8s8A0nfRVIUUsQY4He5nj+ASfjcE4PtHtOOYmko+FfT
+         GHQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757950; x=1798362750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gm59il0cTont3TIVYbuYl5yZmOcTdflQ4yBKgNev7CA=;
-        b=u4qdTxZI0wx5mGDfxcw8FlxVfmQ3lpzdtqN3YGTnoTR8tkOcWl7/UEplsLgqpxW9ea
-         ASS8kKscWjDfMumRryHMdx3dptRvQZaHxG7xCgpR3R4s82LD/Ltls80IijiK2tMwSD9r
-         enBPkUTDirGZ2JG0uzuo+2LZGfJeJioIm9t9wTIQnJsguaCFqlNo2B9n++1WT9BkS4Hn
-         BFUShrDBrBTMDyPcUCI+9xTQQUcTyTmAJbII+37/jg0k+Xi4MVtWj+NjodgAhxiBrtbB
-         /NJU5mATvsVNZub3GO8b//07HefPANr/EY8XFwSddC6wGRgnvm+6PoC8bRZOEWg4MZkM
-         LchQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpDlgeHnERrynGstLgsRC9AkQE2yf3keq0glDHpa60cckLf/65hS84cubhcMUlA4nJ3xUkpjPCluCEdIJIMkg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERkoruAIqHtjvwlWoV4WF7JfJtCso3KT1gVE1C2rkkTmODtbcv
-	4hCJrie6IHK67jIMxxniEm2BwWpYp3u9vpfPoJJNcd7MplciFqj1CLJLeKaX8hV90oZhqHPiQNh
-	o5+77qRLSy1QEQgtMCvrfMWfqTXR3BUW1Mw1Coz3yJk1epXU4Pq5eULTOH9FSysd30tracQ==
-X-Gm-Gg: AZFdTZc7goabrAsZ8QuikPeAWss/uTKfbzw2OAJ6t76EloyTEFuSluHQQESuvt97V+U
-	FgXwObmlrv/9yky5jOZUZlFUi6EpjImqEYQclcDiyIuRihexs7lH1wvRKXISiFH/Qwtgz15DKzj
-	EyrHM55grSwcoOKrxYtdBrv3xdgRWxzFiwCBhfLuxGYwIZVlY8A1Uw7WTOjyDdgdzwXAQFU+VqB
-	K2ticUKYnc/r86sldVLzEHvwbTp0xaHARoLFzfUCa42+TZoCHP3Vg7dd+7s5ZpZ9CkqLKdvCLWe
-	DBx/Fox+9geBiAJKdTNMXt1lAXD++nLHHVTmaKcihT8oaCLjmAOsFaAhwxFEngGa3/pfGVA/W7C
-	8YXLxWdmrooeU9A24Ww+IVqW7Wwp2jdn3sjIw1R/8NGhAcKEdLgch//wvQCBqv1jb+vC43ehTYE
-	U7slPtsRKmQDzs7UoEqxN4acglZtv1y/UBpC9jY6m9Yh1fnKVR6jXk36U=
-X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66080205e9.3.1797757950288;
-        Sun, 20 Dec 2026 01:12:30 -0800 (PST)
-X-Received: by 2002:a05:600c:46ce:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdb273405bmr66079675e9.3.1797757949872;
-        Sun, 20 Dec 2026 01:12:29 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm126497085e9.11.2026.12.20.01.12.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 01:12:28 -0800 (PST)
-Message-ID: <d34ada91-f96b-47e5-9513-d92933b41d18@redhat.com>
-Date: Sun, 20 Dec 2026 10:12:27 +0100
+        d=1e100.net; s=20260707; t=1797762394; x=1798367194;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EjzcrNodEHz+dJe5c1O3TWQMCkQp7GYYg6h29zCPFVg=;
+        b=zfsQ4HiwXg9gIzxoEPGohZyxEnqJ1IUqlKP2AcyYgFdnB4RI2HC/XfhXCGWCSh+srq
+         74eWDYfI2baAQS3wgnPWfAVwPdM5D+FIn4RpTqSwlL+jX1F/kpKTpBWjep1jVK/72Bdo
+         OLM2WlsHay6OzZmFtoQlYUvECR+5+kGE+BhLejk8dY9wWX/tVW1PSY/3YwCyu7i67PpH
+         fTEXHAAMCKTxlYNfO+j+YMOzi2a2LFOBH6PQGZUqToVnqygW7fZ/Pa+LXaZI/LeqWz8+
+         kb7X/nCvBJYLi7ZBC1xMIjMhIJueLPCV3QXUx1M2sZJrbt1M/++sJKVQL+LU2+xz4Hav
+         i0Og==
+X-Forwarded-Encrypted: i=1; AL+hErH7qQBM01lbkVzwMRPhQ7Yz9IHNk0CKzK3IklobI0QDvqotTUgXenydayajHMXRPTWX7T2+8HjfquHGKWt0tYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSsxzgVizFxYcXS9lckxf+HIh131y6UtCZLwUFrdc11LVxoChE
+	N8tD9GtH/VrZPaw1asu+hqDLVh0Q+rwurUS20jr0eRttpObw1vc8UVlwsFUeHxj2
+X-Gm-Gg: AZFdTZfDM/yhOOC2J+mr2W+JS+gyq55yZowm2ZE+aKqJbpXqJEovtdQtoYN6vQ/BhtF
+	y7rj1Fj6qyHbgH8Zx22JybI7SB/hGtBMo5T9Jayua2usaAi611P/ibuW0VGPZ0FTy7LEJwLsZBq
+	o5NNnNwJHgGTgeW79UpvNYYc2fLtTjUSdJs2CXJQgwmyRVvrQsvX6p8uB3rYeBBgB/rmkthu7Fa
+	BxoKz9nQ8o8ByMhsCyTEqRrqqF1CjbM1/f+xGo6dj6Q9TcWw0/DFTtnjtoBD2TcedhfbqqHSbPi
+	9F6vrPzYlGzyvcNR1qCBmIS9sUYqaAKPLRc8IwnxwpUJD5V1OEqLKomMGB9JE9LbxB6/sapxRf6
+	d/6eHqtXPIR1ubLQ4ElBhdMceKUGvCp2n6YL4i5iji7NnlescMkf62hKxzHO+qHBBX2nfKBXXGD
+	9iD0z8AK1zkzOdF6cMYhx07cuNRFs3Hu+pmyCrmyhccTPGnwjwwcBqrllUDF2H/lU7YC0stC36X
+	hxSgkzeEl9cHyLVnBAkozW/gilZVhL1HZ0lVORZJkuaWBxVfifIcQdAjiZfMt6pnTQfZ5Qp0c2U
+	Vx1XG/f2ygXMYjUgG56PpWTGnQ5qAgH4Ve0Dpab/a+PeZMmY2AOYmFtRQiUfLluCZK1COSVTRfk
+	1lntlZlKMck1EJtv1
+X-Received: by 2002:a05:6000:290d:b0:4e1:e05c:c1fc with SMTP id ffacd0b85a97d-4eee2a44765mr6690954f8f.53.1797762394147;
+        Sun, 20 Dec 2026 02:26:34 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm9681860f8f.31.2026.12.20.02.26.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 02:26:33 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	Andrew Jones <andrew.jones@oss.qualcomm.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] selftests: riscv: Handle a missing IMA_EXT_1 in which-cpus
+Date: Sun, 20 Dec 2026 10:25:22 +0000
+Message-ID: <20261220102608.2558701-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204202918.1884856-1-christian.sagstetter@gmail.com>
+References: <20261204202918.1884856-1-christian.sagstetter@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,82 +106,141 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/5] net: add dev_scrub_upper_xnet() helper
-To: Zhenchen Wang <zhenchenwang@foxmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- andrew+netdev@lunn.ch, horms@kernel.org, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216051107.1248419-1-zhenchenwang@foxmail.com>
- <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <tencent_C40532DD94BF73342ED820879C326A26A606@qq.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 06:11, Zhenchen Wang wrote:
-> A tool-assisted review found that VLAN, macvlan and ipvlan pass an
-> skb to an upper device in another network namespace without scrubbing
-> it; in UML, an nftables rule in the receiving namespace matched a
-> mark set by tc on the lower device.
-> 
-> Add dev_scrub_upper_xnet() to scrub the skb before skb->dev changes
-> to the upper device. When the namespaces differ, it calls
-> skb_scrub_packet(skb, true) and clears skb->priority, matching
-> ____dev_forward_skb().
-> 
-> The receive path can resume at another_round in
-> __netif_receive_skb_core() after the software timestamp check, so
-> the helper keeps skb->tstamp. It also keeps skb->pkt_type for the
-> VLAN PACKET_OTHERHOST check.
-> 
-> Signed-off-by: Zhenchen Wang <zhenchenwang@foxmail.com>
-> 
-> ---
->   include/linux/netdevice.h | 26 ++++++++++++++++++++++++++
->   1 file changed, 26 insertions(+)
-> 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index d2d1371abe31..40b4b0427bd5 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -4545,6 +4545,32 @@ static __always_inline int ____dev_forward_skb(struct net_device *dev,
->   	return 0;
->   }
->   
-> +/**
-> + * dev_scrub_upper_xnet - scrub an skb before delivery to an upper device
-> + * @upper: destination device
-> + * @skb: packet received on the lower device
-> + *
-> + * Call before changing skb->dev to @upper. If the devices are in
-> + * different network namespaces, scrub the skb and clear its priority.
-> + * Preserve the packet type and software receive timestamp.
-> + */
-> +static inline void dev_scrub_upper_xnet(const struct net_device *upper,
-> +					struct sk_buff *skb)
-> +{
-> +	ktime_t tstamp;
-> +	u8 pkt_type;
-> +
-> +	if (net_eq(dev_net(upper), dev_net(skb->dev)))
-> +		return;
-> +
-> +	pkt_type = skb->pkt_type;
-> +	tstamp = skb->tstamp;
-> +	skb_scrub_packet(skb, true);
-> +	skb->pkt_type = pkt_type;
-> +	skb->tstamp = tstamp;
-> +	skb->priority = 0;
+The which-cpus selftest started requiring IMA_EXT_1 when support for
+that key was added. Older kernels that support WHICH_CPUS return -1
+in the key field as specified. The assertion in the selftest then
+aborts before it can run any of the seven checks.
 
-This can potentially causes regressions to existing setup; I clear
-justification (relevant use-case) would help.
+Build the CPU filters from the extension keys that hwprobe recognizes.
+Keep requiring BASE_BEHAVIOR and IMA_EXT_0. Omit an unknown optional
+key wherever it appears in the list, and keep a recognized key even
+when its bitmap is zero. Reuse those filters for the two positive
+queries and complement the extension bitmaps for the negative query.
 
-AFAICS every caller sets skb->dev to upper, such assignement should
-be moved here.
+On two-CPU riscv64 QEMU guests, all seven checks pass on Linux 6.12.117
+without IMA_EXT_1 and Linux 7.0.13 with it. Codex helped identify the
+selftest regression, draft the change and commit message, and test it.
 
-I'm not good at picking names, but this is rx path only so possibly
-some variation of __skb_tunnel_rx() would be a better name.
+Fixes: 462a94fb8ae8 ("riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1")
+Reviewed-by: Clément Léger <clement.leger@linux.dev>
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+Changes since v2:
+- Rebase onto riscv/for-next at 5789f030ad97. Keep the upstream
+  IMA bit check and request only IMA in the base filter, even when
+  the probe reports additional base behavior bits.
+- Retest both kernels. In a separate run, simulate the RVA23U64 bit
+  in the probe result and verify the base filter in all three queries.
 
-/P
+v2: https://lore.kernel.org/r/20261204202918.1884856-1-christian.sagstetter@gmail.com/
+
+Changes since v1:
+- Append recognized extension keys as they are probed, instead of
+  shortening a fixed list. An unknown key can appear before a known one.
+- Clarify that Fixes identifies the commit that introduced the selftest
+  assertion. Both kernels returned the documented hwprobe results.
+- Tested the ordering case by inserting an unknown key before IMA_EXT_0.
+  Traced all three filter queries on 6.12.117 and 7.0.13. The supported
+  keys after the missing key remained in each query.
+
+v1: https://lore.kernel.org/r/20261204124130.1830295-1-christian.sagstetter@gmail.com/
+Review: https://lore.kernel.org/r/d504117f-c34e-4963-9e5f-6a191ab73dbd@linux.dev/
+
+ .../selftests/riscv/hwprobe/which-cpus.c      | 53 +++++++++++--------
+ 1 file changed, 31 insertions(+), 22 deletions(-)
+
+diff --git a/tools/testing/selftests/riscv/hwprobe/which-cpus.c b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+index f8c797b1d..d8c7ceb7b 100644
+--- a/tools/testing/selftests/riscv/hwprobe/which-cpus.c
++++ b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+@@ -83,9 +83,19 @@ static void do_which_cpus(int argc, char **argv, cpu_set_t *cpus)
+ 
+ int main(int argc, char **argv)
+ {
+-	struct riscv_hwprobe pairs[3];
++	static const __s64 ext_keys[] = {
++		RISCV_HWPROBE_KEY_IMA_EXT_0,
++		RISCV_HWPROBE_KEY_IMA_EXT_1,
++	};
++	struct riscv_hwprobe filters[1 + ARRAY_SIZE(ext_keys)] = {
++		{
++			.key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR,
++			.value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA,
++		},
++	};
++	size_t nr_filters = 1;
++	struct riscv_hwprobe pairs[2];
+ 	cpu_set_t cpus_aff, cpus;
+-	__u64 ext0_all, ext1_all;
+ 	long rc;
+ 
+ 	rc = sched_getaffinity(0, sizeof(cpu_set_t), &cpus_aff);
+@@ -107,15 +117,18 @@ int main(int argc, char **argv)
+ 	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_BASE_BEHAVIOR &&
+ 	       (pairs[0].value & RISCV_HWPROBE_BASE_BEHAVIOR_IMA));
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, };
+-	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_0);
+-	ext0_all = pairs[0].value;
++	for (size_t i = 0; i < ARRAY_SIZE(ext_keys); i++) {
++		struct riscv_hwprobe pair = { .key = ext_keys[i] };
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, };
+-	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
+-	ext1_all = pairs[0].value;
++		rc = riscv_hwprobe(&pair, 1, 0, NULL, 0);
++		assert(rc == 0);
++		if (pair.key == -1 && ext_keys[i] != RISCV_HWPROBE_KEY_IMA_EXT_0) {
++			ksft_print_msg("Omitting unsupported extension key %lld\n", ext_keys[i]);
++			continue;
++		}
++		assert(pair.key == ext_keys[i]);
++		filters[nr_filters++] = pair;
++	}
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+ 	CPU_ZERO(&cpus);
+@@ -137,25 +150,21 @@ int main(int argc, char **argv)
+ 	rc = riscv_hwprobe(pairs, 2, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0, "duplicate keys\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	CPU_ZERO(&cpus);
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == sysconf(_SC_NPROCESSORS_ONLN), "set all cpus\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_EQUAL(&cpus, &cpus_aff), "set all affinity cpus\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ~ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ~ext1_all, };
++	for (size_t i = 1; i < nr_filters; i++)
++		filters[i].value = ~filters[i].value;
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == 0, "clear all cpus\n");
+ 
+ 	ksft_finished();
+
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+-- 
+2.53.0
+
