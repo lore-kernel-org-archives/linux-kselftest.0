@@ -1,49 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778208;
-	b=sFquTozyycmjPA+nF8gVGb+3y5fIkA+g9ig+t6nuMthMox1hCnX36HW5cE/R/r0iig3A
-	 29Ymws9B1cihUr4mPKxPAgNrr2y+Cs4mu/vmKEQowFkOavutSAsxSNOeAKvv0of0WOuyZ
-	 qC9KKV5Wdd4yrhYfGXmz103nsBb8AeqkB8lJnYYeQjPwJIfU8HhjMpy5ALVBI68O3sb8V
-	 XSAp21yjfmg9SnmYU8g23sFtl4gqYEmv/1j96v5ydITlJGgeJravA+u1hg0AUIbSgOsVo
-	 xpFiC9WKc4y0Ur8rdFXCFsW2WbWHCDFSZr62FFIuiKbeAONYn956qpZFdGCTnyw8mEQ==
+	t=1797778497;
+	b=G6O9Xk62T6IfOplgEtWMMGFnpW5e69/UdN6wJRc5xYaWLlxD53mduXSaXMAolDVPphrq
+	 06G4kNtPSgQmKbrmAKMltPBg9jLPuJFy5cDIG8qetwOXO9LKRKHaj7jkYZZ19ytEErV40
+	 kZFBhuKaaadAiA+l3FPB+Er0h+uenlFg0C2Mn0VQyYLqPIYMh6FV2Gpcc5z6DIRU7nYCc
+	 ADcAvIG4Ep6FBp8pIx7litVFA5dAazyMjrxx2MxyKmpRCNvKwhSXaKTpnbdMv/WE++jCW
+	 t5ZlbAg9YuPOiFAVajaoDdmHaFo15t00sI2m/MPVmHNOVl1wCjLBJ+fi8z+JGn3qW/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=tXoH4+84o7zgOVZf5apHspv2JuFvHPLDLuJnI54PHAU=;
-	b=au/YQkM3mXLR/UDkGfOTy8hwlQlnD6R1A58N503RHBY2ctLYzu62jeFRB7BqredgZWET
-	 8POqLW659RlwMbCKmiOB6LOtlBa2/dADMuZVMIj1i4Gnqj8zwnE+yPF0EiozKOR5up/Fb
-	 YCbYzQHy+cIsA6AEYRnsBva6wK6PCyzNz9psfk8aGTxXtcaMZAjAsLtRc5h0Y4jQfMkYT
-	 wDTcunAvRLdmxYHRBIu9JThqBXCRtxaJ86ZJYigrGCe9esyslMzTIdKTTdxh6ltzaU9zG
-	 o2DtYv3dqsoueH45C3PQAPn7TprOpDSQhnnQ6BbYAee3bkIjT4GGCegWXk+E+uoWbXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778497;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jPuwify1Wo+k5OV51KAyUZT2JPZVmPh2Jta7kj1WRO0=;
+	b=DkwtqRyMjo7tUr/8N8+o80wguC2u/JR/dt6MpRxu5roGDz5ur0Ug+tXnmE+E3uATsbiq
+	 1D0nJ0lEIPvlSmO7c4AHOBoa77CMrYeWtf/LXc8G6F9uB2bvXAE5Sv4tZITF/VmONDvwm
+	 p/avOmM4weq8i+aeTjg/tbiX2BX6nRioe9C+cdbyvRrLWofmU+cPjZ0WuioN3Qukcv0wY
+	 /nlHYu/rMVk4tPFcbL2vfPUioT7E3Bzv3fuSvP/3b+j1CD+VHOLY7TlWNqD0vfNCJm1FX
+	 WTMzSr68U4rgbdTRfaOYruVjEtJDJl+bx9PvwmfHnakeT63w+gOfCY18wTSyj/OnJTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+nlMt6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jd0elJdK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ADE606A31A;
-	Sun, 20 Dec 2026 14:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A531606A32F;
+	Sun, 20 Dec 2026 14:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+nlMt6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78AB1F000D9;
-	Sun, 20 Dec 2026 14:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jd0elJdK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994D51F000DB;
+	Sun, 20 Dec 2026 14:54:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778207;
-	bh=tXoH4+84o7zgOVZf5apHspv2JuFvHPLDLuJnI54PHAU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=W+nlMt6dptjgm/WsppIjXFcD/gPQ1zoc1zpyJw6qC823/HIShIvQcsjtFXxHdbLs7
-	 Mq+iLmkmBfHSjM8+kWeQXnOFHIA3daUHLRfXKTv5PAsvLV1H63qJJ/iwixlvV6lmjV
-	 ETrK7KhEWkM+iiudkFdOXKkRdlP0vE4MiSjkVxusE7NFJGedh0RCY3KmWRy69rhO2/
-	 6RCkoF942AKl7oAQUUZ1LCI2RcRm/NZRfcBvCRhqEdFAEgVK26w3njH6oG7hOzaKN+
-	 Y9bxuwW0YXa63kclLzYTjwrgmUuP1ARrMKWWwtOMahPC8MsZTfNagYDUPO5RdoM4xZ
-	 Z1n0jh9291XEg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC1B3AA93B8;
-	Sun, 20 Dec 2026 14:50:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797778497;
+	bh=jPuwify1Wo+k5OV51KAyUZT2JPZVmPh2Jta7kj1WRO0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Jd0elJdKaSmAaC03i5wvEFQVW5W5mK34PAF8RaCJKS25/7EsF3j3VlwxsXrSZB9Mi
+	 14TtoI/UTMIFHVp8oa7GgsrKKB209cPjvuHSVe01FFgtn1dHmppYARL6mBVbaSfrYz
+	 VKXc7MTq1y5VNE9Bp2g+W4UHr13gDWSqZzTh7GTfXSr1zNB9cbZocC0NAKtkcWojA+
+	 fWY54Rb4d8my+LNLWsETG6Ee/YqNUAW0nbOWtufnoYzaH6ilww6NKenzpxP38GS65J
+	 NE43x+I9vRQfIVjMovO4YwnZRK/0RotxAvW5oZkLTi3WYW+1PG1YRbsnifkwo2Cwg9
+	 XKjD003eYGCKA==
+Date: Sun, 20 Dec 2026 06:54:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shawnq1@163.com, victor@mojatatu.com, ycheng@google.com,
+ ncardwell@google.com, mohitbhasi1998@gmail.com, tahiliani@nitk.edu.in,
+ lesliemonis@gmail.com, vsaicharan1998@gmail.com, sdp.sachin@gmail.com,
+ gautamramk@gmail.com, david.ward@ll.mit.edu, vinicius.gomes@intel.com,
+ vladimir.oltean@nxp.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 0/8] net/sched: do not commit a change that
+ fails
+Message-ID: <20261220065456.7600b46a@kernel.org>
+In-Reply-To: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
+References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,45 +64,10 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179777820650.2811864.14471669628815676565.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 14:50:06 +0000
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-To: Tobias Wiesing <tobias@hueske.digital>
-Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- stable@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Wed, 16 Dec 2026 08:31:48 -0500 Jamal Hadi Salim wrote:
+>  8/8 selftests: tc-testing: cover failed changes that must not commit
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Mon, 14 Dec 2026 19:45:13 +0100 you wrote:
-> A request socket answers an out-of-window segment, a keepalive probe
-> for example, with an ACK whose TSval tcp_check_req() does not know, and
-> drops the peer's echo of it since 3ba075278c11. With TCP_DEFER_ACCEPT,
-> Apache's default on Linux, the request then waits for the end of the
-> defer period, 31 s or more, whenever a keepalive probe reaches the idle
-> connection first.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,1/2] tcp: record the TSval of ACKs sent by a request socket
-    https://git.kernel.org/netdev/net/c/c84d3ccd714f
-  - [net,2/2] selftests/net: packetdrill: add a TSecr test for ACKs of a request socket
-    https://git.kernel.org/netdev/net/c/e2b93c263744
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+trivial conflict on this one, please resend just the test
