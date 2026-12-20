@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734817;
-	b=aF8/BWhh1J3vKFvuGCYnyHEspzZ1ADiIpBn0ZSdlwwdZxP/abpaa9D5reEw8BrS5D5EN
-	 QX2HIgyI2ZD/LlRsjtDJZ1TAjMgMplEKXsJu3whG4PSP+Uwj29CIsrcGgkEqTKWutLSn5
-	 +HM2V5BBmxdCC/pbHIFbjsTpudPKkwEBEinJ/FZrtLX0VWHJHmVBFWDk8en2nU1sUQb/A
-	 ZBpZ9mfWra/Fkp05xWd9aZlZAOYHcw6hFZyzfsYBpUWuNWQEpEWlwhtP00w6jbZpdNvSs
-	 BSP9LwsL6rbtKP+iKeq3wQCpfke8qovp2BGKpEZ87LXGpD3bT5RYVfrz9T3gZZiXEWw==
+	t=1797734822;
+	b=uNSzZTK19qjZLhcVMuUZptvliNR3PJ5itR8Ox8l9a1tPkODqAGP+NfZhFBG3ES4ue2Cx
+	 4jSdAmSe2qEEhiefyMBSyB8GJyPBC/DmpRBDFZHZzrjv/rwxJM2NUyfpToq6NNvXY22Dk
+	 X7CDa5YCzQXPsf7u0ccKPxWdTMnX3gHeJI2ea593q2VdsjYtU2DHF/UXq+Nguc6eIr/sG
+	 zKshUKJslgA518G06R08UdMjJ+i+Btr/7kYIzuUDuS9SxiG5OqGiRcVDEMhVDib6d3fGo
+	 UalBwFo6sfvMdIg7BOfSMREK2MjNLOs6SwcVwXSzorbFi7r1MqJGsrYxYaFlShHOyxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+tLR+K/5MjGhaKlAca8NdzS1hPAka0tijXrMYuc3u+k=;
-	b=F2FEvZ9ZcAoL6Mhkej0mLhwYSIsA0iYEgm0eSrWC1grXQJJInKGPNLxX518ICWDwLIrX
-	 h0FtE+MFwL4wxIp3Dkdb5KODbBbEJ72viGQF/q7KP2xGlTD0rBKF8QLBa8v8k0Pfo/kWE
-	 ySYky77jI7wdGDWt1xa9rPZFxgA1xgjoB2Dc8UZKEvayTvxgaJWRM2S3s4irf1IajkW+y
-	 3oKfgtI6kIoZut3oRMSkic84OPU9TtMd+bHipNQukytjsyypIMsSroyW0Hr4HxmtBL6aF
-	 qjkVZREKPSEv26pUCGIiiccGXqpJB+LAIAFRwmfn0ys6B/4BC/MA+2Tyam5cG8uoL8A==
+	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
+	b=yQuZoFz09fgc6d2THObH+tnm82w03O4DL5ju38r5IGWTFq+0yURNYSa5KJ+ZzVOkOwXK
+	 7aFHDRO6jb3TlQgHJW/j0JBisyajNAj1Q7ih8pvihqDai0lgnUzSVOzLKGSYXkCe50FNO
+	 a9iQQCamjUz3HPftlyo3cxvBOAn5Ii78p6k3tfOqErhJ4CwkS4Jy8iXbsl9mjlONTspNZ
+	 9xAAK6ffwZFsad7jSIEhzT1Z+ZUpjDvj5x8lJ4Z8/7jUkOEAQi5jXCsReezG5DOSHfjob
+	 9+I5AriHFEr7YSrXfVHTRW+5Ax3RKlTX/xE4RbC22kfSK586z4rbknXXJiVokntB2yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oj3JDBfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B49606A33A;
-	Sun, 20 Dec 2026 02:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B142606A68A;
+	Sun, 20 Dec 2026 02:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oj3JDBfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C66F1F000D9;
-	Sun, 20 Dec 2026 02:46:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E1B1F000D9;
+	Sun, 20 Dec 2026 02:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734817;
-	bh=+tLR+K/5MjGhaKlAca8NdzS1hPAka0tijXrMYuc3u+k=;
+	s=k20260515; t=1797734822;
+	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oj3JDBfFMQZ+XLSyeZjRzVsRkS8e6PJRce850Bhtp1xDRVtEPrBVTiUWVC660mnoO
-	 e1xloj4TdmNhzBEHfYT8V0LAKkUYUnxERrT+0pGlVFvzOd2L5DJRYKgkYh47a0qe32
-	 1qy3KHbDEWUyPYqopLytuS+3rEvdOoZVNc2A38InCLVTzz4yxQr/e8YAewijZfVB+q
-	 YGGJpwm8sYmta40fPwYamMwYIITZo0duvLxnicUJ9oD8qHQbRcdwT5GVtG5Cw3fGVo
-	 YOfJBq3aClOKmTOra4ZENpf+dKAUpKuc8q693TbuXuE7WT01ccUhWM8kMWUrHng1Ht
-	 LCkkZ5cQ/h5iA==
+	b=eUiZaXGjOloNfB5qcCor2T7f5/g+qCDL2XlHgpMsi80SZUtWkFhSa3OAwKYf6k7+3
+	 l2XL6EBdpC3xdTNqvF5Zhhjv9HzMxnmYxUxZHO69BR1j/8FtxF/mbMtARCkpV/R+jP
+	 X/5dCA/6BtS/mglpe3oVKbJbmFeS9c/G71yMWlutKSYH8NgRTQ5dtkGXrXcCjs6mPC
+	 HgISFouOZzikp43zyhKRt9X9c/EeRk8Bekmi1USrUVjabeTj9yhtJGq0HJ6HEtLwOT
+	 6GArsNFHsHq8S16J/AJ3ls+tv0BoY7giIqZT2WcMgVAVj3llfllXbGzd+hmNMQHF6L
+	 1iK+qtp0fIATg==
 From: Sasha Levin <sashal@kernel.org>
 To: Nathan Chancellor <nathan@kernel.org>,
 	Nicolas Schier <nsc@kernel.org>,
@@ -61,9 +61,9 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Thorsten Leemhuis <linux@leemhuis.info>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 6/9] tools: build perf in tools_build
-Date: Sat, 19 Dec 2026 21:46:37 -0500
-Message-ID: <20261220024640.1480089-7-sashal@kernel.org>
+Subject: [PATCH v5 8/9] Documentation: describe building tools with the kernel
+Date: Sat, 19 Dec 2026 21:46:39 -0500
+Message-ID: <20261220024640.1480089-9-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220024640.1480089-1-sashal@kernel.org>
 References: <20261220024640.1480089-1-sashal@kernel.org>
@@ -78,86 +78,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add CONFIG_TOOLS_BUILD_PERF. perf is built as it is built standalone,
-with optional features enabled when their libraries are installed, and
-with perf's WERROR setting following CONFIG_WERROR. The feature table is
-left out of the kernel build log.
-
-CONFIG_TOOLS_BUILD_PERF_MINIMAL builds it with MINIMAL=1 instead, which
-turns every optional feature off, so the result does not depend on the
-build machine. Without MINIMAL=1 perf does not build when pkg-config,
-libelf or libtraceevent is missing for the target, or when the build
-machine has no python-config whose Python is 3.9 or later, which jevents
-needs. The option can therefore only be turned off when Kconfig finds
-all of them, and never with CONFIG_COMPILE_TEST. A build test,
-randconfig included, then does not fail over something the machine does
-not have.
+Mention CONFIG_TOOLS_BUILD and "make tools_build" in the submit
+checklist, ask for libc-only selftests to be added to tools/Kconfig,
+and note that USERCFLAGS and USERLDFLAGS also apply to the tools.
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/Kconfig         | 26 ++++++++++++++++++++++++++
- tools/Makefile.kbuild | 10 ++++++++++
- 2 files changed, 36 insertions(+)
+ Documentation/dev-tools/kselftest.rst      | 4 ++++
+ Documentation/kbuild/kbuild.rst            | 4 +++-
+ Documentation/process/submit-checklist.rst | 5 +++++
+ 3 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/tools/Kconfig b/tools/Kconfig
-index 99de0437c14af..73832c137089c 100644
---- a/tools/Kconfig
-+++ b/tools/Kconfig
-@@ -57,6 +57,32 @@ config TOOLS_BUILD_IIO
- 	help
- 	  Build tools/iio (lsiio, iio_event_monitor, iio_generic_buffer).
+diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
+index 0772525cbc627..9dc771ee185fb 100644
+--- a/Documentation/dev-tools/kselftest.rst
++++ b/Documentation/dev-tools/kselftest.rst
+@@ -371,6 +371,10 @@ Contributing new tests (details)
  
-+config TOOLS_BUILD_PERF
-+	bool "perf"
-+	help
-+	  Build tools/perf. As in a standalone perf build, optional
-+	  features are enabled when the libraries they need are installed.
-+
-+# What perf does not build without, unless it is built with MINIMAL=1
-+config TOOLS_BUILD_PERF_LIBS
-+	def_bool $(success,command -v $(CROSS_COMPILE)pkg-config || command -v pkg-config) && \
-+		 $(success,echo 'int main(void) { return 0; }' | $(CC) $(CLANG_FLAGS) $(USERCFLAGS) $(USERLDFLAGS) $(m64-flag) `$(CROSS_COMPILE)pkg-config --cflags --libs libtraceevent 2>/dev/null || pkg-config --cflags --libs libtraceevent` -include libelf.h -include trace-seq.h -x c - -o /dev/null -lelf) && \
-+		 $(success,p=`command -v python3-config || command -v python-config || command -v python2-config` && ${p%-config} -c 'import sys; sys.exit(sys.hexversion < 0x03090000)')
-+
-+config TOOLS_BUILD_PERF_MINIMAL
-+	bool "Build perf with all optional features disabled" if TOOLS_BUILD_PERF_LIBS && !COMPILE_TEST
-+	depends on TOOLS_BUILD_PERF
-+	default !TOOLS_BUILD_PERF_LIBS || COMPILE_TEST
-+	help
-+	  Build perf with MINIMAL=1, which turns off every optional
-+	  feature, so that the result does not depend on which libraries
-+	  the build machine has installed. This is always on when
-+	  pkg-config, libelf or libtraceevent is missing for the target,
-+	  or python-config and Python 3.9 on the build machine, as perf
-+	  does not build without them otherwise, and with COMPILE_TEST,
-+	  which keeps build tests such as allmodconfig the same on every
-+	  machine.
-+
- config TOOLS_BUILD_SPI
- 	bool "SPI tools"
- 	help
-diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
-index ff9fa17274bba..e599432a6de5a 100644
---- a/tools/Makefile.kbuild
-+++ b/tools/Makefile.kbuild
-@@ -104,6 +104,16 @@ PHONY += $(tool-targets)
- $(tool-targets): tool-%: FORCE
- 	$(call build,$*,$(outdir)/$*,O=$(outdir)/$* CC='$(call escsq,$(tools-cc))',,TOOLS_BUILD_$(shell echo $* | tr a-z A-Z))
+     TARGETS += android
  
-+# perf, without the feature table in the kernel build log
-+perf-flags := CC='$(call escsq,$(tools-cc))' FEATURE_DISPLAY= WERROR=$(if $(CONFIG_WERROR),1,0)
-+perf-flags-$(CONFIG_TOOLS_BUILD_PERF_MINIMAL) += MINIMAL=1
++ * If the test builds with only a C library, add an entry for it to the
++   "Kernel selftests" menu in tools/Kconfig and to tools/Makefile.kbuild,
++   so that it is built together with the kernel.
 +
-+__tools_build: $(if $(CONFIG_TOOLS_BUILD_PERF),perf)
-+
-+PHONY += perf
-+perf: FORCE
-+	$(call build,perf,$(outdir)/perf,-f Makefile.perf O=$(outdir)/perf $(perf-flags) $(perf-flags-y),,TOOLS_BUILD_PERF)
-+
- PHONY += FORCE
- FORCE:
+  * All changes should pass::
  
+     kselftest-{all,install,clean,gen_tar}
+diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
+index e71a692a559ac..ea48a11b513e7 100644
+--- a/Documentation/kbuild/kbuild.rst
++++ b/Documentation/kbuild/kbuild.rst
+@@ -131,12 +131,14 @@ of the same name.
+ 
+ USERCFLAGS
+ ----------
+-Additional options used for $(CC) when compiling userprogs.
++Additional options used for $(CC) when compiling userprogs and the tools
++selected in tools/Kconfig.
+ 
+ USERLDFLAGS
+ -----------
+ Additional options used for $(LD) when linking userprogs. userprogs are linked
+ with CC, so $(USERLDFLAGS) should include "-Wl," prefix as applicable.
++The tools selected in tools/Kconfig get these options in LDFLAGS.
+ 
+ KBUILD_KCONFIG
+ --------------
+diff --git a/Documentation/process/submit-checklist.rst b/Documentation/process/submit-checklist.rst
+index beb7f94279fdb..9857b05824c2d 100644
+--- a/Documentation/process/submit-checklist.rst
++++ b/Documentation/process/submit-checklist.rst
+@@ -91,6 +91,11 @@ Build your code
+      Use ``make htmldocs`` or ``make pdfdocs`` to check the build and
+      fix any issues.
+ 
++  e) Changes to tools/ or to UAPI headers do not break the userspace tools
++     selected by ``CONFIG_TOOLS_BUILD``. ``allmodconfig`` turns it on when
++     the compiler can link glibc programs for the target (currently x86_64
++     and arm64), and ``make tools_build`` builds only the tools.
++
+ 2) Builds on multiple CPU architectures by using local cross-compile tools
+    or some other build farm.
+    Note that testing against architectures of different word sizes
 -- 
 2.53.0
 
