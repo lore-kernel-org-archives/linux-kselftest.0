@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797806524;
-	b=HfvrjyDPsE9aJt1jF/7dCuRB5L9tOQVVt5Mjho6PlfqUUfWb9XC6/1Y7/oJWhjkAwtCJ
-	 LPiQ7Cybqjq5wMZFRvVqC8q7za7RMnT5QPE93E1Nl+ju5fJaGiWwQaIO8ilf/KZcNzTAD
-	 pqi/iAERHkROK/ldk9UyoDAOj8En0GkuDLFlCvSOOX2O4Avp+/DdRN/g+0FaJb2C+5rxL
-	 KwFGzU9cMNa+UDStjupiXLLFZGHoBXZb9lGnRtOTT9Q9AzeMc8DvM7YgPbrSsEKRpgKoi
-	 eQTYSe6cIl5dINsHdntRgo2cf1Gf37IIZc+9USDWZI7IG0a8BQrbQmLlOAPEz8HXvgg==
+	t=1797806526;
+	b=liQTmnwDp0s1wxBptvJimP0AjSdO5EmJl/ZQ3IxSIifRln08gKpRaYaA33rAxk+ovyuo
+	 vFDgZDtLoFVuxZGygYit4dFRrMAOI9blSyoqx/pBiCnxDq1ZveAxeiwJ4LEvsaqGkD2ai
+	 7vf/MtsfN56H1Z4ddEPnrhEW2w3VmrwsWxhDQMynqiKoM03aHrr5o0nKo2Gw1PiMeYYQc
+	 WothJA5Uk3GfW4Kn273lA5nKbPdHgMEUM5lHWKlAZ15ZOFqaTsD6B/cllE/hYHNQ/0xlF
+	 fdyQqzoXRW58eCgmL95tA3RJL1OUhkFWRIdCzsqNHHkYd2K+2kL1I4n+gfzIxcODXsA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806526;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BHFrSErkw7CphmcKI6PNCR3F8g6KW2tJCCmDxERXJyg=;
-	b=Q6jx/mTMHTytNyU/CG67Fnd4LQrun/0N6iWjJYJR1R9oyW7qawLRj5gWzEppFBgFKz0J
-	 svPKkiu4tdN+YkqC83uTxprFGMf7zOZRhTmfROJ+m+/L9pZGRQkQYRUiNuVim0Pm93zwJ
-	 WEpovBetISKCvpKNYIECOUBCCkM+8TT/0EiBSPmloLJ4yQ69paVZsEvk6WAsqEotZPZk7
-	 Ku0D/76iovae22AN7CdzV3uy4YEYUWMAGS6YzIsxGQrAQuJfTM0toPbOmDW9M5MhLqe73
-	 oP3a0PXuq4c4kla6rGyxXnnJ4EDnXtcDQkhdz0Z96pX14oa1hgOciwnr5TUQ7Sa3mTw==
+	bh=zadqcrV2Ovi3onRyYSRsXZaacgfaS0fMnJaAOSOY6Q4=;
+	b=iLSwOXcsJD9grhECLLmh1b4RT4man52nOL1SjgLTHThqQAHtaeFUr6gtH2MCS/oJ/VUM
+	 ++xMIYx0q7KwYZ4sIPjEOMsz8MW8oqVD/wIrToj3YDRGAhivlXVkbozbo0PtjtDXzWcB5
+	 63P4bnbtW87OkkRpuBMP91Ql7Qcr0jUm6qDmWB/ldCNQO3Z2mLmpFfHPr5pv0dpalXl0C
+	 pqLlTwU7suWYxwqU1lWlja0LOywkOV6G7GKpELiNcgh5p3Q5WZXpz1PfABMO4q4b7FKb9
+	 /AO44zmMoTo0QrXoHJHJYH9iKr+FB7erWnHD6fK3P639IsHCuw3ZHECyMAxs25YSNvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePp1ogM8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l59l289/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9297660A262C;
-	Sun, 20 Dec 2026 22:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EFC606A6AB;
+	Sun, 20 Dec 2026 22:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePp1ogM8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l59l289/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797806524;
-	b=Pd5pTk4UkWXabsMV7Mq1OgraA+m339WoEmtq+cwm4X7bNgkHa8Rww3Ph7p+HcbBl/UwQ
-	 QboD7/AzWI2cdlFEGvkwINVRWNC6+/Wrv2rUw959pYg9ZGENZKbI++j404Cdm2iap9fLf
-	 2hA/2kR+pmqIf9KqsSmgkUIz7SVLLFFeH107IF2yNU//7V5pVfiQM8vWVY7NHwX8giIZQ
-	 MW4TGZG33IrjA/PQKCDyuKnRDehShFstMYnXihXieMCBCPEZJABHOi/jthEuU6O/iMxDh
-	 fzVfFoxU4CqYTZYMjcVZSEQv1/TMSoe7fA9qGJpra4f3c+jvNjbiQReIsLOAb9D2y3w==
+	t=1797806525;
+	b=wxv9gSKTRhAzffDS0T0SC626yfAiwIfQnunzonMrpRB9VdbAnSRLZHkyfkun5WVG/4bh
+	 MRERtCafkL9vpMWejgSl/IHGXhf9GdNjUdylq6TfbTOTc2uWgeaHr47ItA3r70PEbhidp
+	 xdUoEoNcZqe9thCoumYlHsBKu0MtO/tbz1iggSu3IIc6C5236KmCKDPtiab90AkHIfNb8
+	 +SLWUW7Jz2aIpw7xc+eNIyxNzHTXGDG/li2Id+O1pjTgbqZLu2UsRCYTVQQpveaTCFXkX
+	 +1Wvme6rFtk7EBx8923T5tQVNDTNvD/tn0V0sNZmz3rORY4RYlnq0ouxF5SmRPmNzzg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797806524;
+	c=relaxed/relaxed; t=1797806525;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BHFrSErkw7CphmcKI6PNCR3F8g6KW2tJCCmDxERXJyg=;
-	b=s1Mrbhkgp+FMKPalBPrhQqkr/rRkBGXLXuExL3GK7vhUkIgiSpR94BnXsDpx3+8ajzBM
-	 8JthF6otuBDZyxmf9g78Eg9WUEwb6lU4yGTPTujVXTXEznObZJbit5Zgu1f2MSPTDmK8J
-	 /9/oXGdG2tICd8m78l1sEQAMnTxmSdnq8PnX76nzlzYwweeq5naoBFwVkGZ7OF6Cijbt3
-	 nYbCKbfg3wdRgsnynMVYzM09SVsOqVASc3aqLYXqv3qQGY3yRgHknisEy099Mz/6ug/Us
-	 hsjdm/ebFVyi3Fin5fORkti1e3+5ER2MlxtaayCNH6ABNh+9G7u1vm+PW2xVdyICW3w==
+	bh=zadqcrV2Ovi3onRyYSRsXZaacgfaS0fMnJaAOSOY6Q4=;
+	b=EWBusjXeY8443Vvx8Wt6GRIJ0sfSpUPcWQTso336QLAU/J1rOH10KDMgS53LG4739hHf
+	 Q2lCglBDfE8lJv/S2uoW4m41bvreSxsJLhuErLyc9vjCqrtIfkk+AcrTRr4CDUAveL/dG
+	 /9v3Asw7f3pdhC88e+AZAR4SOYKc554FdKsxPvuUxkjO9FR1jatg3Vry/CVLmyPZ2+yHJ
+	 GARQShI6rIJc5wtKbAjWDkzUSAVXENBtMsiOnQUiJAr5XpSME6lEXtofPrDuaE/WzAJ+O
+	 b7Y8HCgcr7H+V1UDLHUDp3Nx2LurTx/H5uEn6FX0S+FkJCeixoLztbOdSJi56S3I/Mg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 793BA1F000DE;
-	Sun, 20 Dec 2026 22:42:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C9D191F000DD;
+	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806524;
-	bh=BHFrSErkw7CphmcKI6PNCR3F8g6KW2tJCCmDxERXJyg=;
+	s=k20260515; t=1797806525;
+	bh=zadqcrV2Ovi3onRyYSRsXZaacgfaS0fMnJaAOSOY6Q4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ePp1ogM8YiXzrlE3Tg8w5oVJjomRoxw6NgU+ObtbgO+VPyGlBqtTyd7ClzcZn3ECI
-	 +S2TKgokqAnaw1eXkHgFjc8QivWdVRcA8Af+mEf1LjeZbs9UxBMfPPH1FymLL8djxD
-	 JbqtyY2PNkB+6/k09BT1Rm0qH0nusrUOek1VzN+hDHFT7GfiWv+4vkUb9Cr1R6uRv0
-	 fYwnEXhFbptjM05dzUDzZmM+EvnzGzr/mcmBGqkxwpcgzfhopMBGi0A94PmCqma+8p
-	 A/h1x6cfKguRldJkPMSrgdPqtV0aj1g7y9T045ZfnedfzLdfshasMsB0jQn6BdgsYE
-	 Ad3CFzcbAJdhg==
+	b=l59l289/aFPuoEoPxvlrLeGZEAVSGN0YGa7AmTEweBGbVEPMHKJAOXo7mVFNmzZD6
+	 SuoKg2VZldaPH2NGvVb1HP9/HTnehSTewuat55iDbCLTu/UA2JmfzlhtTXZJo2dVtP
+	 NPB2k4zQqkVwssKIXyuWoiVeIe8U9fSvDcSHzjk1LBnfRCFVG67UvoJvwGJbz7Vq7B
+	 cNVmF8lf81mLe63zhnPLL0Xgjye31toO3rYB08d4Js4LMCj5dJxIGMqvqdIWib0dhP
+	 lcl6TEDVWlWqqnnsApIF8ibcvFe0gzjkDzbm11eUXjpkxjLoTnXONPBOPBt+fJG4Dx
+	 Z/clhk88mjF5A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8407455E16;
+	by lkml.kernel.org (Postfix) with ESMTP id 4A54455E12;
 	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
 From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Sun, 20 Dec 2026 23:41:57 +0100
-Subject: [PATCH RFC v7 5/5] selftests: net: add a scale test for LISP
+Date: Sun, 20 Dec 2026 23:41:56 +0100
+Subject: [PATCH RFC v7 4/5] selftests: net: add a test of the LISP devices
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-for-upstream-lisp-v1-v7-5-5a9c59f1870e@free.fr>
+Message-Id: <20261220-for-upstream-lisp-v1-v7-4-5a9c59f1870e@free.fr>
 References: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
 In-Reply-To: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -101,11 +101,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  Stephen Hemminger <stephen@networkplumber.org>, 
  Willem de Bruijn <willemb@google.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806519; l=17670;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806519; l=47370;
  i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=C/XwqyG7u6TFR8jLvK6p5h5F0hVVxbsdJ4iS7B5bHa4=;
- b=BKntWEOxLiENXpj+DPbnQoxq5pRrw0YT1ldMSwA6d9pA96otQEztCDtRMAY/OwEMcPZdAN57D
- eiTTCGYJ9buCwrX32tfy64w41gdb54/X1ItGyo5tpriY/m7xPD+BAnz
+ bh=MlfWJ/5zA4AFDG3wrBxwvWrlAABPHAmkY093X3GRqeY=;
+ b=LiLeJ/Ratx8i9CKx1/XKAhN38C/NsRA+mlxoW49zOcpiYLkOvr+61fuzoNos3x0C/a+HW2nyg
+ oFuqEZyyHzGBqF1/A0g6WxOUUdVJwtJyYPvbtPRYZ14Qj8v8nHY8jkO
 X-Developer-Key: i=vjardin@free.fr; a=ed25519;
  pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
 X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
@@ -116,286 +116,355 @@ Content-Transfer-Encoding: 7bit
 
 From: Vincent Jardin <vjardin@free.fr>
 
-Scenario: an xTR with the mappings of many remote sites on one LISP
-device.
-1 nexthop per site, half of them with an IPv4 RLOC and half with an
-IPv6 one, and 4 routes per site, 2 IPv4 and 2 IPv6 EID prefixes.
-
-Another xTR stands for all the sites.
-
-The CI of netdev ran it in 18 s, with its 40000 sites, and in 55 s on
-its debug kernel, with 8000 sites.
+Scenario: 2 xTRs carry the packets of 2 hosts through a core router.
+The EIDs of the first one are in a VRF and its RLOCs in another one,
+the second one uses its main table.
 
 Signed-off-by: Vincent Jardin <vjardin@free.fr>
 ---
- tools/testing/selftests/net/Makefile      |   1 +
- tools/testing/selftests/net/lisp_scale.sh | 591 ++++++++++++++++++++++++++++++
- 2 files changed, 592 insertions(+)
+ MAINTAINERS                          |    1 +
+ tools/testing/selftests/net/Makefile |    1 +
+ tools/testing/selftests/net/config   |    4 +
+ tools/testing/selftests/net/lisp.sh  | 1347 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 1353 insertions(+)
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4fd5dc8737a8..06920dab3294 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15511,6 +15511,7 @@ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/networking/lisp.rst
+ F:	drivers/net/lisp.c
++F:	tools/testing/selftests/net/lisp*.sh
+ 
+ LIST KUNIT TEST
+ M:	David Gow <david@davidgow.net>
 diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index d76c0fa415fb..9c604d75968d 100644
+index 7f9f95094e0c..d76c0fa415fb 100644
 --- a/tools/testing/selftests/net/Makefile
 +++ b/tools/testing/selftests/net/Makefile
-@@ -65,6 +65,7 @@ TEST_PROGS := \
+@@ -64,6 +64,7 @@ TEST_PROGS := \
+ 	l2_tos_ttl_inherit.sh \
  	l2tp.sh \
  	link_netns.py \
- 	lisp.sh \
-+	lisp_scale.sh \
++	lisp.sh \
  	lwt_dst_cache_ref_loop.sh \
  	macvlan_mcast_shared_mac.sh \
  	msg_zerocopy.sh \
-diff --git a/tools/testing/selftests/net/lisp_scale.sh b/tools/testing/selftests/net/lisp_scale.sh
+diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
+index 18dfb45fb914..77c18b1198b4 100644
+--- a/tools/testing/selftests/net/config
++++ b/tools/testing/selftests/net/config
+@@ -31,8 +31,10 @@ CONFIG_IP6_NF_MATCH_SRH=m
+ CONFIG_IP6_NF_NAT=m
+ CONFIG_IP6_NF_RAW=m
+ CONFIG_IP6_NF_TARGET_REJECT=m
++CONFIG_IP_ADVANCED_ROUTER=y
+ CONFIG_IP_MROUTE=y
+ CONFIG_IP_MULTICAST=y
++CONFIG_IP_MULTIPLE_TABLES=y
+ CONFIG_IP_NF_FILTER=m
+ CONFIG_IP_NF_IPTABLES=m
+ CONFIG_IP_NF_IPTABLES_LEGACY=m
+@@ -42,6 +44,7 @@ CONFIG_IP_NF_NAT=m
+ CONFIG_IP_NF_RAW=m
+ CONFIG_IP_NF_TARGET_REJECT=m
+ CONFIG_IP_NF_TARGET_TTL=m
++CONFIG_IP_ROUTE_MULTIPATH=y
+ CONFIG_IP_SCTP=m
+ CONFIG_IPV6=y
+ CONFIG_IPV6_FOU=m
+@@ -64,6 +67,7 @@ CONFIG_L2TP=m
+ CONFIG_L2TP_ETH=m
+ CONFIG_L2TP_IP=m
+ CONFIG_L2TP_V3=y
++CONFIG_LISP=m
+ CONFIG_MACSEC=m
+ CONFIG_MACVLAN=y
+ CONFIG_MACVTAP=y
+diff --git a/tools/testing/selftests/net/lisp.sh b/tools/testing/selftests/net/lisp.sh
 new file mode 100755
-index 000000000000..80f7fff25179
+index 000000000000..baa1811c0017
 --- /dev/null
-+++ b/tools/testing/selftests/net/lisp_scale.sh
-@@ -0,0 +1,591 @@
++++ b/tools/testing/selftests/net/lisp.sh
+@@ -0,0 +1,1347 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
 +#
-+# Scale of the LISP data plane of drivers/net/lisp.c: the mappings of many
-+# remote sites on one device of an xTR. A site is an RLOC, which is a nexthop,
-+# and EID prefixes, which are routes to it. The sites with an even number have
-+# an IPv4 RLOC, the others an IPv6 one. Each site has two IPv4 and two IPv6 EID
-+# prefixes.
++# Test the LISP data plane of drivers/net/lisp.c between two xTRs.
 +#
-+# x2 stands for all the remote sites: their RLOCs and their EIDs are local to
-+# it, and it answers to the EIDs of x1.
++# The EIDs of x1 are in the VRF "site" and its RLOCs in the VRF "wan". x2 keeps
++# everything in its main table. The instance 101 has one LISP device on each
++# xTR. The instance 102 has a device on x1, in the VRF "site2", and uses a
++# device that collects metadata on x2.
 +#
-+#   x1 (VRF "site")                                    x2
-+#   172.16.0.1, fd01::1    lisp101 ...... lisp101      10.0.0.0/8, fd00::/16
-+#   192.0.2.1, 2001:db8:1::1  veth        veth         198.18.0.0/15,
-+#                                                      2001:db8:ffff::/48
-+#
-+# LISP_SITES is the number of sites: 40000 by default, 8000 on a slow machine,
-+# which is also the least: the tests change sites of their own, below 8000.
-+# setup() installs them, so that a test can run without the others.
++# h1         x1                        core               x2           h2
++# 10.1.0.2   10.1.0.1 (site)                              10.2.0.1     10.2.0.2
++# fd00:1::2  fd00:1::1                                    fd00:2::1    fd00:2::2
++#       veth      lisp101 (site)                   lisp101      veth
++#                 lisp102 (site2)                  lispmd
++#                 192.0.2.1 (wan)     192.0.2.2
++#                 2001:db8:1::1  veth 2001:db8:1::2
++#                                     198.51.100.2        198.51.100.1
++#                                     2001:db8:2::2  veth 2001:db8:2::1
 +
 +# shellcheck disable=SC2154 # variables assigned by setup_ns
 +source lib.sh
 +
-+if [[ $KSFT_MACHINE_SLOW == yes ]]; then
-+	: "${LISP_SITES:=8000}"
-+else
-+	: "${LISP_SITES:=40000}"
-+fi
++# shellcheck disable=SC2155 # prefer RO variable over return value from cmd
++readonly CLI="$(dirname "$(readlink -f "$0")")/../../../net/ynl/pyynl/cli.py"
 +
 +ALL_TESTS="
-+	install_test
-+	stats_test
-+	move_test
-+	replace_test
-+	withdraw_test
-+	churn_test
-+	down_test
++	netlink_test
++	ping_test
++	fields_test
++	mtu_test
++	pmtu_test
++	multipath_test
++	instance_test
++	redirect_test
++	receive_test
++	rpfilter_test
++	updown_test
++	tcp_test
++	cross_vrf_test
++	cross_netns_test
++	netns_test
 +"
++
++LISP_PORT=4341
++IID=101
 +
 +X1_RLOC4=192.0.2.1
 +X1_RLOC6=2001:db8:1::1
++X2_RLOC4=198.51.100.1
++X2_RLOC6=2001:db8:2::1
 +
-+# The nexthop of a site has its number plus 1 as ID. Those of the sites that
-+# move are above the others, and the groups above them.
-+NH_MOVED=1000000
-+NH_GROUP=2000000
++# ID of the nexthop that reaches the other xTR at its RLOC of a family
++NH4=14
++NH6=16
++# IDs of the nexthops that a test makes for itself
++NH_FIELDS=24
++NH_GROUP=30
++NH_INSTANCE=40
++NH_OTHER=99
++
++# An RLOC that is not the one of an xTR
++OTHER_RLOC4=203.0.113.9
++# A local RLOC of x2 for another LISP device
++X2_OTHER_RLOC4=203.0.113.5
++
++# More devices than the kernel lets be nested, MAX_NEST_DEV
++NESTED_DEVS=16
++
++TCP_PORT=5000
++TCP_TIMEOUT=60
++TCP_DIR=
 +
 +################################################################################
 +# Helpers
 +
-+site_addr()
++h1_ping()
 +{
-+	local site=$1; shift
-+	local format=$1; shift
-+
-+	awk -v i="$site" "BEGIN { printf \"$format\", $* }"
++	ip netns exec "$h1" ping -q -c 1 -W 2 "$@" > /dev/null 2>&1
 +}
 +
-+site_rloc()
++h2_ping()
 +{
-+	local site=$1; shift
-+
-+	if (( site % 2 )); then
-+		site_addr "$site" "2001:db8:ffff:%x::1" i
-+	else
-+		site_addr "$site" "198.18.%d.%d" "int(i / 256), i % 256"
-+	fi
++	ip netns exec "$h2" ping -q -c 1 -W 1 "$@" > /dev/null 2>&1
 +}
 +
-+# The IPv4 RLOC that a site gets when a test moves it.
-+site_moved_rloc()
++tc_packets()
 +{
-+	site_addr "$1" "198.19.%d.%d" "int(i / 256), i % 256"
-+}
++	local ns=$1; shift
++	local dev=$1; shift
++	local pref=$1; shift
 +
-+site_eid4()
-+{
-+	site_addr "$1" "10.%d.%d.129" "int(i / 256), i % 256"
-+}
-+
-+site_eid6()
-+{
-+	site_addr "$1" "fd00:%x:1::1" i
-+}
-+
-+sites_batch()
-+{
-+	local family=$1; shift
-+	local first=$1; shift
-+	local last=$1; shift
-+	local program=$1; shift
-+
-+	awk -v first="$first" -v last="$last" -v moved="$NH_MOVED" \
-+	    -v group="$NH_GROUP" "
-+	BEGIN {
-+		for (i = first; i < last; i++) {
-+			nh = i + 1
-+			hi = int(i / 256)
-+			lo = i % 256
-+			if (i % 2) {
-+				encap = \"ip6\"
-+				rloc = sprintf(\"2001:db8:ffff:%x::1\", i)
-+			} else {
-+				encap = \"ip\"
-+				rloc = sprintf(\"198.18.%d.%d\", hi, lo)
-+			}
-+			$program
-+		}
-+	}" | ip -n "$x1" ${family:+-$family} -batch -
-+}
-+
-+SITE_ROUTES='
-+	printf "route %s 10.%d.%d.0/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s 10.%d.%d.128/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s fd00:%x:0::/64 vrf site nhid %d\n", cmd, i, to
-+	printf "route %s fd00:%x:1::/64 vrf site nhid %d\n", cmd, i, to
-+'
-+
-+sites_add()
-+{
-+	local first=$1; shift
-+	local last=$1; shift
-+
-+	sites_batch 6 "$first" "$last" '
-+		printf "nexthop add id %d encap %s dst %s dev lisp101\n", \
-+			nh, encap, rloc
-+	' && sites_batch "" "$first" "$last" \
-+		"cmd = \"add\"; to = nh; $SITE_ROUTES"
-+}
-+
-+count_nexthops()
-+{
-+	ip -n "$x1" nexthop show dev lisp101 | wc -l
-+}
-+
-+count_routes()
-+{
-+	local family=$1; shift
-+
-+	ip -n "$x1" "-$family" route show vrf site | grep -c " nhid "
-+}
-+
-+eid_ping()
-+{
-+	local eid=$1; shift
-+
-+	ip netns exec "$x1" ping -q -c 1 -W 2 -I site "$eid" > /dev/null 2>&1
-+}
-+
-+site_ping()
-+{
-+	local site=$1; shift
-+
-+	eid_ping "$(site_eid4 "$site")" && eid_ping "$(site_eid6 "$site")"
-+}
-+
-+rloc_filter()
-+{
-+	local rloc=$1; shift
-+	local protocol=ip
-+
-+	[[ $rloc == *:* ]] && protocol=ipv6
-+	tc -n "$x2" filter add dev eth0 ingress protocol "$protocol" pref 1 \
-+		flower dst_ip "$rloc" action pass
-+}
-+
-+rloc_packets()
-+{
-+	tc -n "$x2" -j -s filter show dev eth0 ingress pref 1 |
++	tc -n "$ns" -j -s filter show dev "$dev" ingress pref "$pref" |
 +		jq '[.[] | select(.options.actions) |
 +		     .options.actions[0].stats.packets] | add'
-+	tc -n "$x2" filter del dev eth0 ingress pref 1
 +}
 +
-+site_check()
++# On the core, coming from x1.
++core_packets()
 +{
-+	local site=$1; shift
-+	local rloc=$1; shift
-+
-+	rloc_filter "$rloc"
-+	site_ping "$site"
-+	check_err $? "no answer from the site $site"
-+	(( $(rloc_packets) == 2 ))
-+	check_err $? "the site $site is not reached through $rloc"
++	tc_packets "$core" c1 "$1"
 +}
 +
-+elapsed()
++h2_packets()
 +{
-+	local start=$1; shift
++	tc_packets "$h2" eth0 "$1"
++}
 +
-+	echo "$(( $(timestamp_ms) - start )) ms"
++link_stat()
++{
++	local ns=$1; shift
++	local dev=$1; shift
++	local stat=$1; shift
++
++	ip -n "$ns" -j -s -s link show dev "$dev" | jq ".[0].stats64$stat"
++}
++
++link_add_refused()
++{
++	local ns=$1; shift
++	local rc
++
++	ip -n "$ns" link add "$@" 2>&1
++	rc=$?
++	((rc)) || ip -n "$ns" link del t0
++
++	return "$rc"
++}
++
++# What the kernel answers to the creation of a device with these attributes,
++# which ip refuses to send.
++ynl_add()
++{
++	local data=$1; shift
++
++	ip netns exec "$x2" "$CLI" --family rt-link --create --excl \
++		--do newlink --json "{\"ifname\": \"t0\", \"linkinfo\":
++			{\"kind\": \"lisp\", \"data\": $data}}" 2>&1
++}
++
++ynl_add_refused()
++{
++	ynl_add "$@"
++	ip -n "$x2" link del t0 2> /dev/null
++}
++
++x2_unreachs()
++{
++	ip netns exec "$x2" nstat -asz IcmpOutDestUnreachs |
++		awk '$1 == "IcmpOutDestUnreachs" { print $2 }'
++}
++
++# The EID prefixes of the instance 101 use the RLOCs of a family.
++use_rlocs()
++{
++	local family=$1; shift
++	local nh=NH$family
++
++	ip -n "$x1" route replace 10.2.0.0/24 vrf site nhid "${!nh}"
++	ip -n "$x1" -6 route replace fd00:2::/64 vrf site nhid "${!nh}"
++	ip -n "$x2" route replace 10.1.0.0/24 nhid "${!nh}"
++	ip -n "$x2" -6 route replace fd00:1::/64 nhid "${!nh}"
++}
++
++core_send()
++{
++	local bytes=$1; shift
++
++	ip netns exec "$core" bash -c \
++		"printf '$bytes' > /dev/udp/$X1_RLOC4/$LISP_PORT"
 +}
 +
 +################################################################################
 +# Setup
 +
++host_setup()
++{
++	local ns=$1; shift
++	local id=$1; shift
++
++	ip -n "$ns" link set eth0 up
++	ip -n "$ns" addr add "10.$id.0.2/24" dev eth0
++	ip -n "$ns" addr add "fd00:$id::2/64" dev eth0 nodad
++	ip -n "$ns" route add default via "10.$id.0.1"
++	ip -n "$ns" -6 route add default via "fd00:$id::1"
++	tc -n "$ns" qdisc add dev eth0 clsact
++}
++
 +setup()
 +{
-+	local start
 +	local ns
 +
-+	setup_ns x1 x2 || return
++	setup_ns h1 x1 core x2 h2 || return
 +
-+	ip link add eth0 netns "$x1" type veth peer name eth0 netns "$x2"
-+	for ns in "$x1" "$x2"; do
++	for ns in "$h1" "$x1" "$core" "$x2" "$h2"; do
++		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.accept_dad=0
++		ip netns exec "$ns" sysctl -wq \
++			net.ipv6.conf.default.accept_dad=0
++	done
++	ip netns exec "$x2" sysctl -wq net.ipv6.bindv6only=1
++
++	ip link add eth0 netns "$h1" type veth peer name eth0 netns "$x1"
++	ip link add eth1 netns "$x1" type veth peer name c1 netns "$core"
++	ip link add eth1 netns "$x2" type veth peer name c2 netns "$core"
++	ip link add eth0 netns "$h2" type veth peer name eth0 netns "$x2"
++
++	for ns in "$x1" "$core" "$x2"; do
 +		ip netns exec "$ns" sysctl -wq net.ipv4.ip_forward=1
 +		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.forwarding=1
-+		ip -n "$ns" link set eth0 up
 +	done
 +
-+	ip -n "$x1" addr add $X1_RLOC4/30 dev eth0
-+	ip -n "$x1" addr add $X1_RLOC6/64 dev eth0 nodad
-+	ip -n "$x1" route add 198.18.0.0/15 via 192.0.2.2
-+	ip -n "$x1" -6 route add 2001:db8:ffff::/48 via 2001:db8:1::2
++	host_setup "$h1" 1
++	host_setup "$h2" 2
++
++	ip -n "$core" link set c1 up
++	ip -n "$core" link set c2 up
++	ip -n "$core" addr add 192.0.2.2/30 dev c1
++	ip -n "$core" addr add 2001:db8:1::2/64 dev c1 nodad
++	ip -n "$core" addr add 198.51.100.2/30 dev c2
++	ip -n "$core" addr add 2001:db8:2::2/64 dev c2 nodad
++	tc -n "$core" qdisc add dev c1 clsact
++	tc -n "$core" qdisc add dev c2 clsact
++
++	# The packets of the instance 101, by family of RLOC: the I flag and
++	# the instance ID after the UDP header, and DF in the IPv4 header.
++	tc -n "$core" filter add dev c1 ingress protocol ip pref 4 u32 \
++		match ip protocol 17 0xff match ip dport $LISP_PORT 0xffff \
++		match u16 0x4000 0xffff at 6 match u8 0x08 0xff at 28 \
++		match u32 $((IID << 8)) 0xffffffff at 32 action continue
++	tc -n "$core" filter add dev c1 ingress protocol ipv6 pref 6 u32 \
++		match ip6 protocol 17 0xff match ip6 dport $LISP_PORT 0xffff \
++		match u8 0x08 0xff at 48 \
++		match u32 $((IID << 8)) 0xffffffff at 52 action continue
++
 +	ip -n "$x1" link add site type vrf table 10
++	ip -n "$x1" link add wan type vrf table 20
++	ip -n "$x1" link add site2 type vrf table 30
 +	ip -n "$x1" link set site up
-+	ip -n "$x1" link add lisp101 type lisp id 101 \
++	ip -n "$x1" link set wan up
++	ip -n "$x1" link set site2 up
++	ip -n "$x1" link set eth0 master site up
++	ip -n "$x1" link set eth1 master wan up
++	ip -n "$x1" addr add 10.1.0.1/24 dev eth0
++	ip -n "$x1" addr add fd00:1::1/64 dev eth0 nodad
++	ip -n "$x1" addr add $X1_RLOC4/30 dev eth1
++	ip -n "$x1" addr add $X1_RLOC6/64 dev eth1 nodad
++	ip -n "$x1" route add default vrf wan via 192.0.2.2
++	ip -n "$x1" -6 route add default vrf wan via 2001:db8:1::2
++
++	ip -n "$x1" link add link wan name lisp101 type lisp id $IID \
 +		local $X1_RLOC4 local $X1_RLOC6 || return
 +	ip -n "$x1" link set lisp101 master site up
-+	ip -n "$x1" addr add 172.16.0.1/32 dev lisp101
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
++	ip -n "$x1" -6 nexthop add id $NH4 encap ip dst $X2_RLOC4 dev lisp101
++	ip -n "$x1" -6 nexthop add id $NH6 encap ip6 dst $X2_RLOC6 dev lisp101
 +
-+	ip -n "$x2" addr add 192.0.2.2/30 dev eth0
-+	ip -n "$x2" addr add 2001:db8:1::2/64 dev eth0 nodad
-+	ip -n "$x2" route add local 198.18.0.0/15 dev lo
-+	ip -n "$x2" -6 route add local 2001:db8:ffff::/48 dev lo
-+	ip -n "$x2" route add local 10.0.0.0/8 dev lo
-+	ip -n "$x2" -6 route add local fd00::/16 dev lo
-+	ip -n "$x2" link add lisp101 type lisp id 101
++	ip -n "$x2" link set eth0 up
++	ip -n "$x2" link set eth1 up
++	ip -n "$x2" addr add 10.2.0.1/24 dev eth0
++	ip -n "$x2" addr add fd00:2::1/64 dev eth0 nodad
++	ip -n "$x2" addr add $X2_RLOC4/30 dev eth1
++	ip -n "$x2" addr add $X2_RLOC6/64 dev eth1 nodad
++	ip -n "$x2" route add default via 198.51.100.2
++	ip -n "$x2" -6 route add default via 2001:db8:2::2
++
++	ip -n "$x2" link add lisp101 type lisp id $IID
 +	ip -n "$x2" link set lisp101 up
-+	ip -n "$x2" route add 172.16.0.1/32 encap ip dst $X1_RLOC4 dev lisp101
-+	ip -n "$x2" -6 route add fd01::1/128 encap ip6 dst $X1_RLOC6 \
-+		dev lisp101
-+	tc -n "$x2" qdisc add dev eth0 clsact
++	ip -n "$x2" -6 nexthop add id $NH4 encap ip dst $X1_RLOC4 dev lisp101
++	ip -n "$x2" -6 nexthop add id $NH6 encap ip6 dst $X1_RLOC6 dev lisp101
 +
-+	start=$(timestamp_ms)
-+	sites_add 0 "$LISP_SITES" || return
-+	INSTALL_TIME=$(elapsed "$start")
-+	INSTALL_COUNTS="$(count_nexthops) $(count_routes 4) $(count_routes 6)"
++	use_rlocs 4
 +}
 +
 +cleanup()
 +{
-+	defer_scopes_cleanup
++	[[ -n $TCP_DIR ]] && rm -rf "$TCP_DIR"
 +	cleanup_all_ns
 +}
 +
@@ -404,47 +473,415 @@ index 000000000000..80f7fff25179
 +	ip -n "$probe" link add site type vrf table 10 &&
 +		ip -n "$probe" addr add 2001:db8::1/128 dev lo nodad &&
 +		tc -n "$probe" qdisc add dev lo clsact &&
-+		tc -n "$probe" filter add dev lo ingress protocol ip \
-+			flower action pass
++		tc -n "$probe" filter add dev lo ingress protocol ip u32 \
++			match u32 0 0 action pedit ex munge ip tos set 0 \
++			pipe action csum ip4h pipe action continue &&
++		tc -n "$probe" filter add dev lo egress protocol ip flower \
++			action tunnel_key set src_ip 192.0.2.1 \
++			dst_ip 192.0.2.2 id 1 \
++			pipe action mirred egress redirect dev lo
 +}
 +
 +################################################################################
 +# Tests
 +
-+install_test()
++netlink_test()
 +{
-+	local routes=$((4 * LISP_SITES))
-+	local site
++	local addr
++	local prev
++	local out
++	local i
 +
 +	RET=0
 +
-+	log_info "$LISP_SITES sites installed in $INSTALL_TIME"
++	out=$(link_add_refused "$x2" t0 type lisp id "$IID")
++	check_fail $? "an instance ID is used twice"
++	[[ $out == *"already has this instance ID"* ]]
++	check_err $? "unexpected error for a used instance ID: $out"
 +
-+	[[ $INSTALL_COUNTS == \
-+	   "$LISP_SITES $((2 * LISP_SITES)) $((2 * LISP_SITES))" ]]
-+	check_err $? "unexpected counts of nexthops and routes: $INSTALL_COUNTS"
++	ip -n "$x2" link add t1 type lisp external
++	check_err $? "no device that collects metadata"
++	out=$(link_add_refused "$x2" t0 type lisp external)
++	check_fail $? "two devices collect metadata"
++	[[ $out == *"already collects the metadata"* ]]
++	check_err $? "unexpected error for a second device with metadata: $out"
++	out=$(ip -n "$x2" -d -j link show dev t1 |
++	      jq -c '.[0].linkinfo.info_data')
++	[[ $out == '{"external":true}' ]]
++	check_err $? "unexpected attributes with metadata: $out"
++	ip -n "$x2" link del t1
 +
-+	for site in 0 1 4500 4501 $((LISP_SITES - 2)) $((LISP_SITES - 1)); do
-+		site_check "$site" "$(site_rloc "$site")"
++	for addr in 224.0.0.1 127.0.0.1 169.254.0.1 fe80::1 ::1; do
++		out=$(link_add_refused "$x2" t0 type lisp id 7 local "$addr")
++		check_fail $? "$addr is accepted as a local RLOC"
++		[[ $out == *"not a global unicast address"* ]]
++		check_err $? "unexpected error for the local RLOC $addr: $out"
 +	done
 +
-+	log_test "$LISP_SITES sites: $LISP_SITES nexthops, $routes routes"
++	# A change that the kernel makes all the same is undone.
++	out=$(ip -n "$x2" link set lisp101 type lisp id 7 2>&1) &&
++		ip -n "$x2" link set lisp101 type lisp id "$IID"
++	check_fail $? "the instance ID of a device can be changed"
++	[[ $out == *"Operation not supported"* ]]
++	check_err $? "unexpected error for a change: $out"
++	out=$(ip -n "$x1" link set lisp101 type lisp id "$IID" \
++		local 192.0.2.99 2>&1) &&
++		ip -n "$x1" link set lisp101 type lisp id "$IID" \
++			local "$X1_RLOC4"
++	check_fail $? "a local RLOC of a device can be changed"
++	[[ $out == *"Operation not supported"* ]]
++	check_err $? "unexpected error for a change of a local RLOC: $out"
++
++	ip -n "$x2" link add t0 type lisp id 16777215 local 192.0.2.9 \
++		local 2001:db8::9
++	check_err $? "the highest instance ID is refused"
++	out=$(ip -n "$x2" -d -j link show dev t0 | jq -c \
++		'.[0] | [.mtu, .linkinfo.info_data.id,
++			 .linkinfo.info_data.local,
++			 .linkinfo.info_data.local6]')
++	[[ $out == '[1444,16777215,"192.0.2.9","2001:db8::9"]' ]]
++	check_err $? "unexpected attributes: $out"
++	ip -n "$x2" link del t0
++
++	[[ $(ip -n "$x1" -j link show dev lisp101 | jq -r '.[0].link') == wan ]]
++	check_err $? "the link of the RLOCs is not reported"
++
++	# The same instance ID can be used with RLOCs of another l3mdev, but
++	# not twice with the same one.
++	ip -n "$x1" link add link site2 name t0 type lisp id "$IID"
++	check_err $? "an instance ID cannot be used with two l3mdevs"
++	ip -n "$x1" link set t0 up
++	check_err $? "an instance ID cannot be up with two l3mdevs"
++	ip -n "$x1" link del t0
++
++	out=$(link_add_refused "$x1" link eth1 name t0 type lisp id "$IID")
++	check_fail $? "an instance ID is used twice with the links of an l3mdev"
++	[[ $out == *"already has this instance ID"* ]]
++	check_err $? "unexpected error for a used l3mdev: $out"
++
++	# A link that joins the l3mdev later: the device cannot be up.
++	ip -n "$x1" link add port9 type dummy
++	ip -n "$x1" link add link port9 name t0 type lisp id "$IID"
++	check_err $? \
++		"an instance ID cannot be used with a link of the main table"
++	ip -n "$x1" link set port9 master wan
++	out=$(ip -n "$x1" link set t0 up 2>&1)
++	check_fail $? "an instance ID is up twice with the same l3mdev"
++	[[ $out == *"Device or resource busy"* ]]
++	check_err $? "unexpected error for a used l3mdev: $out"
++
++	# A device goes with its link.
++	ip -n "$x1" link del port9
++	busywait "$BUSYWAIT_TIMEOUT" bash -c \
++		"! ip -n $x1 link show dev t0 > /dev/null 2>&1"
++	check_err $? "a device outlives its link"
++
++	ip -n "$x1" link add port7 type dummy
++	prev=port7
++	for i in $(seq 1 "$NESTED_DEVS"); do
++		ip -n "$x1" link add link "$prev" name "t$i" type lisp \
++			id "$((1000 + i))" 2> /dev/null || break
++		prev=t$i
++	done
++	[[ $prev == "t$NESTED_DEVS" ]]
++	check_fail $? "$NESTED_DEVS devices are stacked"
++	ip -n "$x1" link show dev t2 > /dev/null 2>&1
++	check_err $? "no device is stacked on another one"
++	ip -n "$x1" link del port7
++	busywait "$BUSYWAIT_TIMEOUT" bash -c \
++		"! ip -n $x1 link show dev $prev > /dev/null 2>&1"
++	check_err $? "a stack of devices outlives its link"
++
++	# A device that is up keeps the l3mdev that it was set up with
++	ip -n "$x1" link add port8 type dummy
++	ip -n "$x1" link set port8 master site2
++	ip -n "$x1" link add link port8 name t1 type lisp id 7
++	ip -n "$x1" link set t1 up
++	ip -n "$x1" link set port8 master wan
++	out=$(link_add_refused "$x1" link site2 name t0 type lisp id 7)
++	check_fail $? "an instance ID is used twice with the l3mdev of a device"
++	[[ $out == *"already has this instance ID"* ]]
++	check_err $? "unexpected error for the l3mdev of a device: $out"
++	ip -n "$x1" link add link wan name t0 type lisp id 7
++	check_err $? "an instance ID is taken by a link that moved"
++	ip -n "$x1" link set t0 up
++	check_err $? "an instance ID is busy where a link moved to"
++	ip -n "$x1" link del t0
++	ip -n "$x1" link del port8
++
++	log_test "Device attributes"
++
++	if ! "$CLI" --family rt-link --list-ops > /dev/null 2>&1; then
++		log_test_skip "Device attributes that ip does not send" \
++			"YNL CLI not usable"
++		return
++	fi
++
++	RET=0
++
++	out=$(ynl_add_refused '{"id": 16777216}')
++	[[ $out == *"Numerical result out of range"* ]]
++	check_err $? "unexpected answer to an instance ID of 25 bits: $out"
++	out=$(ynl_add_refused '{"local": "192.0.2.9"}')
++	[[ $out == *"Invalid argument"* ]]
++	check_err $? "unexpected answer without instance ID: $out"
++	out=$(ynl_add_refused '{"id": 7, "collect-metadata": true}')
++	[[ $out == *"Invalid argument"* ]]
++	check_err $? "unexpected answer with an instance ID and metadata: $out"
++	out=$(ynl_add '{"id": 7, "local": "192.0.2.9"}')
++	check_err $? "unexpected answer to valid attributes: $out"
++	ip -n "$x2" link del t0
++
++	log_test "Device attributes that ip does not send"
 +}
 +
-+lisp101_packets()
++rloc_family_test()
 +{
-+	local dir=$1
++	local family=$1; shift
++	local other=$1; shift
++	local before_other
++	local before
 +
-+	ip -n "$x1" -j -s link show dev lisp101 |
-+		jq ".[0].stats64.$dir.packets"
++	RET=0
++
++	use_rlocs "$family"
++	before=$(core_packets "$family")
++	before_other=$(core_packets "$other")
++
++	h1_ping 10.2.0.2
++	check_err $? "no answer from the IPv4 EID"
++	h1_ping fd00:2::2
++	check_err $? "no answer from the IPv6 EID"
++
++	(( $(core_packets "$family") - before == 2 ))
++	check_err $? "unexpected LISP header with IPv$family RLOCs"
++	(( $(core_packets "$other") == before_other ))
++	check_err $? "packets sent to IPv$other RLOCs"
++
++	log_test "IPv4 and IPv6 EIDs with IPv$family RLOCs"
 +}
 +
-+stats_test()
++ping_test()
 +{
-+	local name="Counters of the device and of a group"
-+	local rx_before
-+	local tx_before
-+	local packets
++	rloc_family_test 4 6
++	rloc_family_test 6 4
++	use_rlocs 4
++}
++
++# The TTL and the DSCP of a packet go to the outer header, then come back with
++# what the core did to them. The host sends 20, x1 forwards 19, which the core
++# gets in the outer header and forwards as 18. x2 forwards 17.
++fields_test()
++{
++	RET=0
++
++	tc -n "$core" filter add dev c1 ingress protocol ip pref 10 u32 \
++		match ip dport "$LISP_PORT" 0xffff match ip tos 0x28 0xff \
++		match u8 19 0xff at 8 action pass
++	tc -n "$h2" filter add dev eth0 ingress protocol ip pref 10 u32 \
++		match ip protocol 1 0xff match ip tos 0x28 0xff \
++		match u8 17 0xff at 8 action pass
++	tc -n "$h2" filter add dev eth0 ingress protocol ipv6 pref 11 u32 \
++		match ip6 protocol 58 0xff match ip6 priority 0x28 0xff \
++		match u8 17 0xff at 7 action pass
++
++	h1_ping -t 20 -Q 0x28 10.2.0.2
++	check_err $? "no answer from the IPv4 EID"
++	h1_ping -t 20 -Q 0x28 fd00:2::2
++	check_err $? "no answer from the IPv6 EID"
++
++	(( $(core_packets 10) == 2 ))
++	check_err $? "the outer header did not inherit the TTL and the DSCP"
++	(( $(h2_packets 10) == 1 ))
++	check_err $? "the IPv4 packet did not get the outer TTL and DSCP"
++	(( $(h2_packets 11) == 1 ))
++	check_err $? "the IPv6 packet did not get the outer TTL and DSCP"
++
++	tc -n "$core" filter del dev c1 ingress pref 10
++	tc -n "$h2" filter del dev eth0 ingress pref 10
++	tc -n "$h2" filter del dev eth0 ingress pref 11
++	log_test "TTL and DSCP inherited"
++
++	RET=0
++
++	ip -n "$x1" -6 nexthop add id "$NH_FIELDS" encap ip dst "$X2_RLOC4" \
++		ttl 5 tos 0x40 dev lisp101
++	ip -n "$x1" route replace 10.2.0.0/24 vrf site nhid "$NH_FIELDS"
++	ip -n "$x1" -6 route replace fd00:2::/64 vrf site nhid "$NH_FIELDS"
++
++	tc -n "$core" filter add dev c1 ingress protocol ip pref 10 u32 \
++		match ip dport "$LISP_PORT" 0xffff match ip tos 0x42 0xff \
++		match u8 5 0xff at 8 action pass
++	tc -n "$core" filter add dev c2 egress protocol ip pref 10 u32 \
++		match ip dport "$LISP_PORT" 0xffff match ip tos 0x02 0x03 \
++		action pedit ex munge ip tos set 0x03 retain 0x03 \
++		pipe action csum ip4h
++	tc -n "$h2" filter add dev eth0 ingress protocol ip pref 10 u32 \
++		match ip protocol 1 0xff match ip tos 0x43 0xff \
++		match u8 3 0xff at 8 action pass
++	tc -n "$h2" filter add dev eth0 ingress protocol ipv6 pref 11 u32 \
++		match ip6 protocol 58 0xff match ip6 priority 0x43 0xff \
++		match u8 3 0xff at 7 action pass
++
++	h1_ping -Q 0x2a 10.2.0.2
++	check_err $? "no answer from the IPv4 EID"
++	h1_ping -Q 0x2a fd00:2::2
++	check_err $? "no answer from the IPv6 EID"
++
++	(( $(core_packets 10) == 2 ))
++	check_err $? \
++		"the outer header did not get the TTL and DSCP of the nexthop"
++	(( $(h2_packets 10) == 1 ))
++	check_err $? "the IPv4 packet did not get the outer TTL, DSCP and ECN"
++	(( $(h2_packets 11) == 1 ))
++	check_err $? "the IPv6 packet did not get the outer TTL, DSCP and ECN"
++
++	tc -n "$core" filter del dev c1 ingress pref 10
++	tc -n "$core" filter del dev c2 egress pref 10
++	tc -n "$h2" filter del dev eth0 ingress pref 10
++	tc -n "$h2" filter del dev eth0 ingress pref 11
++	use_rlocs 4
++	ip -n "$x1" nexthop del id "$NH_FIELDS"
++	log_test "TTL and DSCP of the nexthop, congestion marked by the core"
++}
++
++mtu_test()
++{
++	local family
++
++	for family in 4 6; do
++		RET=0
++		use_rlocs "$family"
++
++		h1_ping -M "do" -s 1416 10.2.0.2
++		check_err $? "an IPv4 packet of 1444 bytes is lost"
++		h1_ping -M "do" -s 1417 10.2.0.2
++		check_fail $? "an IPv4 packet of 1445 bytes goes through"
++		h1_ping -s 1396 fd00:2::2
++		check_err $? "an IPv6 packet of 1444 bytes is lost"
++		h1_ping -s 1397 fd00:2::2
++		check_fail $? "an IPv6 packet of 1445 bytes goes through"
++		h1_ping -s 3000 10.2.0.2
++		check_err $? "IPv4 fragments are lost"
++
++		log_test "Device MTU with IPv$family RLOCs"
++
++		# The next pass must not start from the path MTU of this one.
++		ip -n "$h1" route flush cache
++		ip -n "$h1" -6 route flush cache
++	done
++
++	use_rlocs 4
++}
++
++pmtu_family_test()
++{
++	local family=$1; shift
++	local hlen=$1; shift
++	local mtu=$((1400 - hlen))
++
++	RET=0
++	use_rlocs "$family"
++
++	h1_ping -M "do" -s 1372 10.2.0.2
++	check_fail $? "a packet goes through a path that is too small"
++	h1_ping -M "do" -s 1372 10.2.0.2
++	check_fail $? "a packet goes through a path that is known as too small"
++	ip -n "$h1" route get 10.2.0.2 | grep -qw "mtu $mtu"
++	check_err $? "no IPv4 path MTU of $mtu on the host"
++	h1_ping -M "do" -s $((mtu - 28)) 10.2.0.2
++	check_err $? "an IPv4 packet of the path MTU is lost"
++
++	h1_ping -s 1352 fd00:2::2
++	check_fail $? "an IPv6 packet goes through a path that is too small"
++	ip -n "$h1" -6 route get fd00:2::2 | grep -qw "mtu $mtu"
++	check_err $? "no IPv6 path MTU of $mtu on the host"
++	h1_ping -s $((mtu - 48)) fd00:2::2
++	check_err $? "an IPv6 packet of the path MTU is lost"
++
++	log_test "Path MTU with IPv$family RLOCs"
++
++	ip -n "$h1" route flush cache
++	ip -n "$h1" -6 route flush cache
++	ip -n "$x1" route flush cache
++	ip -n "$x1" -6 route flush cache vrf wan
++}
++
++frag_family_test()
++{
++	local family=$1; shift
++
++	RET=0
++	use_rlocs "$family"
++
++	# x1 learns the path MTU to the RLOC with a first packet.
++	h1_ping -s 1232 fd00:2::2
++	h1_ping -s 1232 fd00:2::2
++	check_err $? "an IPv6 packet of 1280 bytes is lost"
++	h1_ping -s 1233 fd00:2::2
++	check_fail $? "an IPv6 packet of 1281 bytes goes through"
++	ip -n "$h1" -6 route get fd00:2::2 | grep -qw "mtu 1280"
++	check_err $? "no IPv6 path MTU of 1280 on the host"
++
++	log_test "Path that leaves less than 1280 bytes, IPv$family RLOCs"
++
++	ip -n "$h1" -6 route flush cache
++	ip -n "$x1" route flush cache
++	ip -n "$x1" -6 route flush cache vrf wan
++}
++
++min_pmtu_test()
++{
++	local min_pmtu
++
++	RET=0
++	min_pmtu=$(ip netns exec "$x1" sysctl -n net.ipv4.route.min_pmtu)
++	ip -n "$core" route add "$X2_RLOC4" dev c2 mtu "$min_pmtu"
++
++	# x1 learns the path MTU to the RLOC with a first packet.
++	h1_ping -s $((min_pmtu - 28)) 10.2.0.2
++	h1_ping -s $((min_pmtu - 28)) 10.2.0.2
++	check_err $? "an IPv4 packet of $min_pmtu bytes is lost"
++	h1_ping -M "do" -s $((min_pmtu - 27)) 10.2.0.2
++	check_fail $? "an IPv4 packet of $((min_pmtu + 1)) bytes goes through"
++	ip -n "$h1" route get 10.2.0.2 | grep -qw "mtu $min_pmtu"
++	check_err $? "no IPv4 path MTU of $min_pmtu on the host"
++	h1_ping -s $((min_pmtu - 28)) 10.2.0.2
++	check_err $? "an IPv4 packet of the path MTU is lost"
++
++	log_test "Path that leaves less than net.ipv4.route.min_pmtu"
++
++	ip -n "$core" route del "$X2_RLOC4" dev c2
++	ip -n "$h1" route flush cache
++	ip -n "$x1" route flush cache
++}
++
++pmtu_test()
++{
++	ip -n "$core" link set c2 mtu 1400
++	ip -n "$x2" link set eth1 mtu 1400
++
++	pmtu_family_test 4 36
++	pmtu_family_test 6 56
++
++	ip -n "$core" link set c2 mtu 1300
++	ip -n "$x2" link set eth1 mtu 1300
++
++	frag_family_test 4
++	frag_family_test 6
++
++	ip -n "$core" link set c2 mtu 1500
++	ip -n "$x2" link set eth1 mtu 1500
++	use_rlocs 4
++
++	min_pmtu_test
++}
++
++multipath_test()
++{
++	local name="Group of nexthops"
++	local before4
++	local before6
 +	local i
 +
 +	RET=0
@@ -454,264 +891,621 @@ index 000000000000..80f7fff25179
 +		return
 +	fi
 +
-+	ip -n "$x1" nexthop add id "$NH_GROUP" group 6001/6002
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = group; $SITE_ROUTES"
++	for i in $(seq 16 47); do
++		ip -n "$h2" addr add "10.2.0.$i/24" dev eth0
++	done
++	ip -n "$x1" nexthop add id "$NH_GROUP" group "$NH4"/"$NH6"
++	ip -n "$x1" route replace 10.2.0.0/24 vrf site nhid "$NH_GROUP"
 +
-+	tx_before=$(lisp101_packets tx)
-+	rx_before=$(lisp101_packets rx)
-+	for i in $(seq 6000 6063); do
-+		site_ping "$i"
-+		check_err $? "no answer from the site $i"
++	before4=$(core_packets 4)
++	before6=$(core_packets 6)
++	for i in $(seq 16 47); do
++		h1_ping "10.2.0.$i"
++		check_err $? "no answer from 10.2.0.$i"
 +	done
 +
-+	(( $(lisp101_packets tx) == tx_before + 128 ))
-+	check_err $? "unexpected count of sent packets"
-+	(( $(lisp101_packets rx) == rx_before + 128 ))
-+	check_err $? "unexpected count of received packets"
++	(( $(core_packets 4) > before4 ))
++	check_err $? "nothing was sent to the IPv4 RLOC of the group"
++	(( $(core_packets 6) > before6 ))
++	check_err $? "nothing was sent to the IPv6 RLOC of the group"
++	(( $(core_packets 4) + $(core_packets 6) - before4 - before6 == 32 ))
++	check_err $? "packets were not sent once"
 +
-+	packets=$(ip -n "$x1" -j -s nexthop show id "$NH_GROUP" |
-+		  jq -c '[.[0].group_stats[].packets]')
-+	(( $(jq 'add' <<< "$packets") >= 128 ))
-+	check_err $? "unexpected count of the packets of the group: $packets"
-+	[[ $(jq 'min' <<< "$packets") != 0 ]]
-+	check_err $? "an RLOC of the group is not used: $packets"
++	# The group counts what it sends to each RLOC.
++	(( $(ip -n "$x1" -j -s nexthop show id "$NH_GROUP" |
++	     jq --argjson id "$NH4" \
++	     '.[0].group_stats[] | select(.id == $id) | .packets') ==
++	   $(core_packets 4) - before4 ))
++	check_err $? "unexpected count of the packets sent to the IPv4 RLOC"
++	(( $(ip -n "$x1" -j -s nexthop show id "$NH_GROUP" |
++	     jq --argjson id "$NH6" \
++	     '.[0].group_stats[] | select(.id == $id) | .packets') ==
++	   $(core_packets 6) - before6 ))
++	check_err $? "unexpected count of the packets sent to the IPv6 RLOC"
 +
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = nh; $SITE_ROUTES"
++	use_rlocs 4
 +	ip -n "$x1" nexthop del id "$NH_GROUP"
++	for i in $(seq 16 47); do
++		ip -n "$h2" addr del "10.2.0.$i/24" dev eth0
++	done
 +	log_test "$name"
 +}
 +
-+move_test()
++# Another instance uses the same sockets: a device in another VRF of x1, and
++# the device that collects metadata on x2, where the routes give the instance
++# ID.
++instance_test()
 +{
-+	local nexthops
-+	local start
++	local tx_packets
++	local rx_before
++	local tx_errors
++	local unreachs
++	local family
++	local addr
 +
 +	RET=0
 +
-+	nexthops=$(count_nexthops)
-+	start=$(timestamp_ms)
-+	sites_batch 6 1000 2000 '
-+		printf "nexthop add id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", moved + i, hi, lo
-+	' && sites_batch "" 1000 2000 \
-+		"cmd = \"replace\"; to = moved + i; $SITE_ROUTES" &&
-+	sites_batch "" 1000 2000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not moved"
-+	log_info "1000 sites moved to new nexthops in $(elapsed "$start")"
++	ip -n "$x1" link add link wan name lisp102 type lisp id 102
++	ip -n "$x1" link set lisp102 master site2 up
++	ip -n "$x1" addr add 10.9.1.1/32 dev lisp102
++	ip -n "$x1" addr add fd00:91::1/128 dev lisp102 nodad
 +
-+	(( $(count_nexthops) == nexthops ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 999 "$(site_rloc 999)"
-+	site_check 1000 "$(site_moved_rloc 1000)"
-+	site_check 1999 "$(site_moved_rloc 1999)"
++	ip -n "$x2" link add lispmd type lisp external
++	ip -n "$x2" link set lispmd up
++	ip -n "$x2" link add dummy0 type dummy
++	ip -n "$x2" link set dummy0 up
++	ip -n "$x2" addr add 10.9.2.1/24 dev dummy0
++	ip -n "$x2" addr add fd00:92::1/64 dev dummy0 nodad
++	tc -n "$x2" qdisc add dev lispmd clsact
 +
-+	log_test "RLOC changed with new nexthops"
++	for family in 4 6; do
++		if [[ $family == 4 ]]; then
++			ip -n "$x1" -6 nexthop add id "$NH_INSTANCE" encap ip \
++				dst "$X2_RLOC4" dev lisp102
++			ip -n "$x2" -6 nexthop add id "$NH_INSTANCE" encap ip \
++				id 102 dst "$X1_RLOC4" dev lispmd
++			tc -n "$x2" filter add dev lispmd ingress pref 1 \
++				flower enc_key_id 102 enc_src_ip "$X1_RLOC4" \
++				action pass
++		else
++			ip -n "$x1" -6 nexthop replace id "$NH_INSTANCE" \
++				encap ip6 dst "$X2_RLOC6" dev lisp102
++			ip -n "$x2" -6 nexthop replace id "$NH_INSTANCE" \
++				encap ip6 id 102 dst "$X1_RLOC6" dev lispmd
++			tc -n "$x2" filter add dev lispmd ingress pref 1 \
++				flower enc_key_id 102 enc_src_ip "$X1_RLOC6" \
++				action pass
++		fi
++		ip -n "$x1" route replace 10.9.2.0/24 vrf site2 \
++			nhid "$NH_INSTANCE"
++		ip -n "$x1" -6 route replace fd00:92::/64 vrf site2 \
++			nhid "$NH_INSTANCE"
++		ip -n "$x2" route replace 10.9.1.0/24 nhid "$NH_INSTANCE"
++		ip -n "$x2" -6 route replace fd00:91::/64 nhid "$NH_INSTANCE"
++
++		rx_before=$(link_stat "$x1" lisp101 .rx.packets)
++		for addr in 10.9.2.1 fd00:92::1; do
++			ip netns exec "$x1" ping -q -c 1 -W 2 -I site2 "$addr" \
++				> /dev/null 2>&1
++			check_err $? \
++				"no answer from $addr with IPv$family RLOCs"
++		done
++
++		(( $(tc_packets "$x2" lispmd 1) == 2 ))
++		check_err $? "no metadata with IPv$family RLOCs"
++		(( $(link_stat "$x1" lisp101 .rx.packets) == rx_before ))
++		check_err $? "packets received by another instance"
++
++		tc -n "$x2" filter del dev lispmd ingress pref 1
++	done
++
++	h1_ping 10.2.0.2
++	check_err $? "the first instance is lost"
++
++	# An instance ID that does not fit the header: the device refuses it.
++	ip -n "$x2" -6 route del fd00:91::/64
++	ip -n "$x2" -6 nexthop replace id "$NH_INSTANCE" encap ip id 16777216 \
++		dst "$X1_RLOC4" dev lispmd
++	tx_errors=$(link_stat "$x2" lispmd .tx.errors)
++	ip netns exec "$x2" ping -q -c 1 -W 1 10.9.1.1 > /dev/null 2>&1
++	check_fail $? "an instance ID of 25 bits is sent"
++	(( $(link_stat "$x2" lispmd .tx.errors) == tx_errors + 1 ))
++	check_err $? "an instance ID of 25 bits is not refused by the device"
++
++	# The metadata that tc gives to a packet are no route: when the packet
++	# does not fit the path to the RLOC, no error can be sent back.
++	ip -n "$x2" link set dummy0 mtu 2000
++	ip -n "$x2" route add 10.9.3.0/24 dev dummy0
++	tc -n "$x2" qdisc add dev dummy0 clsact
++	tc -n "$x2" filter add dev dummy0 egress protocol ip pref 1 flower \
++		dst_ip 10.9.3.9 action tunnel_key set src_ip "$X2_RLOC4" \
++		dst_ip "$X1_RLOC4" id 102 pipe \
++		action mirred egress redirect dev lispmd
++	tx_packets=$(link_stat "$x2" lispmd .tx.packets)
++	ip netns exec "$x2" ping -q -c 1 -W 1 10.9.3.9 > /dev/null 2>&1
++	(( $(link_stat "$x2" lispmd .tx.packets) == tx_packets + 1 ))
++	check_err $? "a packet with the metadata of tc is not sent"
++	tx_errors=$(link_stat "$x2" lispmd .tx.errors)
++	unreachs=$(x2_unreachs)
++	ip netns exec "$x2" ping -q -c 1 -W 1 -s 1600 10.9.3.9 > /dev/null 2>&1
++	(( $(link_stat "$x2" lispmd .tx.errors) == tx_errors + 1 ))
++	check_err $? "a packet with the metadata of tc is sent on a small path"
++	(( $(x2_unreachs) == unreachs ))
++	check_err $? "an error is sent for a packet with the metadata of tc"
++
++	ip -n "$x2" route del 10.9.1.0/24
++	ip -n "$x2" nexthop del id "$NH_INSTANCE"
++	ip -n "$x2" link del dummy0
++	ip -n "$x2" link del lispmd
++	ip -n "$x1" link del lisp102
++	log_test "Instances with a device each and with metadata"
 +}
 +
-+replace_test()
++# The route to the RLOC is cached per CPU: the packets are sent from one.
++redirect_test()
 +{
-+	local start
++	local name="Packets redirected to another LISP device"
++	local cpu
 +
 +	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_batch 6 2000 2100 '
-+		printf "nexthop replace id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", nh, hi, lo
-+	'
-+	check_err $? "the nexthops are not replaced"
-+	log_info "100 nexthops replaced in $(elapsed "$start")"
-+
-+	site_check 2000 "$(site_moved_rloc 2000)"
-+	site_check 2099 "$(site_moved_rloc 2099)"
-+	site_check 2100 "$(site_rloc 2100)"
-+
-+	log_test "RLOC changed in place"
-+}
-+
-+withdraw_test()
-+{
-+	local nexthops
-+	local routes4
-+	local routes6
-+	local start
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	routes4=$(count_routes 4)
-+	routes6=$(count_routes 6)
-+	start=$(timestamp_ms)
-+	sites_batch "" 3000 4000 '
-+		printf "route del 10.%d.%d.0/25 vrf site\n", hi, lo
-+		printf "route del 10.%d.%d.128/25 vrf site\n", hi, lo
-+		printf "route del fd00:%x:0::/64 vrf site\n", i
-+		printf "route del fd00:%x:1::/64 vrf site\n", i
-+	' && sites_batch "" 3000 4000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not withdrawn"
-+	log_info "1000 sites withdrawn in $(elapsed "$start")"
-+
-+	start=$(timestamp_ms)
-+	sites_batch "" 4000 4100 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the nexthops are not removed"
-+	log_info "100 nexthops removed with their routes in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == nexthops - 1100 ))
-+	check_err $? "unexpected count of nexthops"
-+	(( $(count_routes 4) == routes4 - 2200 ))
-+	check_err $? "unexpected count of IPv4 routes"
-+	(( $(count_routes 6) == routes6 - 2200 ))
-+	check_err $? "unexpected count of IPv6 routes"
-+
-+	eid_ping "$(site_eid4 3500)"
-+	check_fail $? "an IPv4 answer from a site that left"
-+	eid_ping "$(site_eid6 3500)"
-+	check_fail $? "an IPv6 answer from a site that left"
-+	eid_ping "$(site_eid4 4050)"
-+	check_fail $? "an IPv4 answer from a site whose nexthop was removed"
-+	eid_ping "$(site_eid6 4050)"
-+	check_fail $? "an IPv6 answer from a site whose nexthop was removed"
-+	site_check 4100 "$(site_rloc 4100)"
-+
-+	log_test "Sites withdrawn"
-+}
-+
-+churn_test()
-+{
-+	local nexthops
-+	local loops=()
-+	local pids=()
-+	local rounds=0
-+	local site
-+	local out
-+	local pid
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	if ! out=$(mktemp -d); then
-+		log_test_skip "Mappings changed under traffic" \
-+			"no temporary directory"
++	if ! command -v taskset > /dev/null; then
++		log_test_skip "$name" "taskset not installed"
 +		return
 +	fi
-+	defer rm -rf "$out"
-+	for site in 5500 5501; do
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid4 "$site")" > "$out/$site.4" 2>&1 &
-+		pids+=($!)
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid6 "$site")" > "$out/$site.6" 2>&1 &
-+		pids+=($!)
-+	done
++	cpu=$(awk '/^Cpus_allowed_list/ {split($2, c, "[,-]"); print c[1]}' \
++		/proc/self/status)
 +
-+	# The loops end with the first ping.
-+	for site in 5000 5001; do
-+		while kill -0 "${pids[0]}" 2> /dev/null; do
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid4 "$site")"
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid6 "$site")"
-+		done > /dev/null 2>&1 &
-+		loops+=($!)
-+	done
++	ip -n "$x2" addr add "$X2_OTHER_RLOC4/32" dev eth1
++	defer ip -n "$x2" addr del "$X2_OTHER_RLOC4/32" dev eth1
++	ip -n "$x2" link add lisp103 type lisp id 103 local "$X2_OTHER_RLOC4"
++	defer ip -n "$x2" link del lisp103
++	ip -n "$x2" link set lisp103 up
++	tc -n "$core" filter add dev c2 ingress protocol ip pref 103 u32 \
++		match ip src "$X2_OTHER_RLOC4/32" action continue
++	defer tc -n "$core" filter del dev c2 ingress pref 103
++	tc -n "$x2" qdisc add dev lisp101 clsact
++	defer tc -n "$x2" qdisc del dev lisp101 clsact
++	if ! tc -n "$x2" filter add dev lisp101 egress pref 1 matchall \
++			action mirred egress redirect dev lisp103; then
++		log_test_skip "$name" "no matchall filter or mirred action"
++		return
++	fi
++	tc -n "$x2" filter del dev lisp101 egress pref 1
 +
-+	while kill -0 "${pids[0]}" 2> /dev/null; do
-+		sites_batch "" 5000 5200 'printf "nexthop del id %d\n", nh'
-+		check_err $? "the sites are not removed"
-+		sites_add 5000 5200
-+		check_err $? "the sites are not installed again"
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap ip" \
-+				" dst 198.19.%d.%d dev lisp101\n", nh, hi, lo
-+		'
-+		check_err $? "the RLOCs of sites are not replaced"
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap %s dst %s" \
-+				" dev lisp101\n", nh, encap, rloc
-+		'
-+		check_err $? "the RLOCs of sites are not restored"
-+		rounds=$((rounds + 1))
-+	done
-+	log_info "$rounds rounds of changes under traffic"
++	use_rlocs 4
++	ip netns exec "$h2" taskset -c "$cpu" ping -q -c 1 -W 1 10.1.0.2 \
++		> /dev/null 2>&1
++	check_err $? "no answer from h1"
 +
-+	wait "${loops[@]}"
-+	for pid in "${pids[@]}"; do
-+		wait "$pid"
-+		check_err $? "no answer from a site that did not change"
-+	done
++	tc -n "$x2" filter add dev lisp101 egress pref 1 matchall \
++		action mirred egress redirect dev lisp103
++	ip netns exec "$h2" taskset -c "$cpu" ping -q -c 3 -i 0.2 -W 1 \
++		10.1.0.2 > /dev/null 2>&1
++	(( $(tc_packets "$core" c2 103) == 3 ))
++	check_err $? "the packets take the route of the first device"
 +
-+	# The changes of the other sites cost them less than half their packets.
-+	for site in 5500 5501; do
-+		awk '/packets transmitted/ { n++; if ($4 * 2 < $1) lost = 1 }
-+		     END { exit lost || n != 2 }' "$out/$site.4" "$out/$site.6"
-+		check_err $? \
-+			"most packets of a site that did not change are lost"
-+	done
-+
-+	(( $(count_nexthops) == nexthops ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 5002 "$(site_rloc 5002)"
-+	site_check 5199 "$(site_rloc 5199)"
-+	site_check 5500 "$(site_rloc 5500)"
-+
-+	log_test "Mappings changed under traffic"
++	log_test "$name"
 +}
 +
-+down_test()
++receive_test()
 +{
-+	local start
-+	local duration
-+	local pid
++	local frame_errors
++	local length_errors
++	local rx
 +
 +	RET=0
 +
-+	ip netns exec "$x1" ping -q -f -w 4 -I site "$(site_eid4 7500)" \
-+		> /dev/null 2>&1 &
-+	pid=$!
++	rx=$(link_stat "$x1" lisp101 .rx.packets)
++	frame_errors=$(link_stat "$x1" lisp101 .rx.frame_errors)
++	length_errors=$(link_stat "$x1" lisp101 .rx.length_errors)
 +
-+	busywait_for_counter "$BUSYWAIT_TIMEOUT" 1 lisp101_packets tx \
-+		> /dev/null
-+	check_err $? "no packet before the device goes down"
++	# Neither IPv4 nor IPv6 after the header.
++	core_send '\x08\x00\x00\x00\x00\x00\x65\x00\x00\x00\x00\x00'
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		"== $((frame_errors + 1))" \
++		link_stat "$x1" lisp101 .rx.frame_errors > /dev/null
++	check_err $? "a payload of an unknown version is not counted"
 +
-+	start=$(timestamp_ms)
++	# An IPv4 header that is cut.
++	core_send '\x08\x00\x00\x00\x00\x00\x65\x00\x45\x00\x00\x00'
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		"== $((length_errors + 1))" \
++		link_stat "$x1" lisp101 .rx.length_errors > /dev/null
++	check_err $? "a short payload is not counted"
++
++	# Nothing after the header.
++	core_send '\x08\x00\x00\x00\x00\x00\x65\x00'
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		"== $((length_errors + 2))" \
++		link_stat "$x1" lisp101 .rx.length_errors > /dev/null
++	check_err $? "a header without payload is not counted"
++
++	# An encrypted payload, an unknown instance, and no instance.
++	core_send '\x09\x00\x00\x00\x00\x00\x65\x00\x00\x00\x00\x00'
++	core_send '\x08\x00\x00\x00\x00\x00\x66\x00\x00\x00\x00\x00'
++	core_send '\x00\x00\x00\x00\x00\x00\x65\x00\x00\x00\x00\x00'
++	core_send '\x08\x00\x00\x00\x00\x00\x65\x00\x00\x00\x00\x00'
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		"== $((frame_errors + 2))" \
++		link_stat "$x1" lisp101 .rx.frame_errors > /dev/null
++	check_err $? "packets of other instances are counted"
++
++	# Without the I flag, the instance is 0.
++	ip -n "$x1" link add link wan name lisp0 type lisp id 0
++	ip -n "$x1" link set lisp0 up
++	core_send '\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x00'
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== 1" \
++		link_stat "$x1" lisp0 .rx.frame_errors > /dev/null
++	check_err $? "a packet without instance ID is not for the instance 0"
++	ip -n "$x1" link del lisp0
++
++	(( $(link_stat "$x1" lisp101 .rx.packets) == rx ))
++	check_err $? "packets were received"
++
++	# A route without RLOC.
++	ip -n "$x1" route add 10.3.0.0/24 vrf site dev lisp101
++	rx=$(link_stat "$x1" lisp101 .tx.errors)
++	h1_ping -W 1 10.3.0.1
++	(( $(link_stat "$x1" lisp101 .tx.errors) == rx + 1 ))
++	check_err $? "a packet without RLOC is not counted"
++	ip -n "$x1" route del 10.3.0.0/24 vrf site
++
++	log_test "Packets that are dropped"
++}
++
++# the reverse path filter of IPv4 dropped on x1
++x1_filtered()
++{
++	ip netns exec "$x1" nstat -asz TcpExtIPReversePathFilter |
++		awk '$1 == "TcpExtIPReversePathFilter" { print $2 }'
++}
++
++h1_echos()
++{
++	ip netns exec "$h1" nstat -asz IcmpInEchos |
++		awk '$1 == "IcmpInEchos" { print $2 }'
++}
++
++rpfilter_test()
++{
++	local filtered
++	local echos
++	local all
++
++	RET=0
++
++	use_rlocs 4
++	all=$(ip netns exec "$x1" sysctl -n net.ipv4.conf.all.rp_filter)
++	ip netns exec "$x1" sysctl -qw net.ipv4.conf.all.rp_filter=0
++	ip netns exec "$x1" sysctl -qw net.ipv4.conf.lisp101.rp_filter=1
++
++	h2_ping 10.1.0.2
++	check_err $? "a source is dropped, whose route sends to the device"
++
++	# The route of the source has another RLOC than the one of x2.
++	ip -n "$x1" -6 nexthop add id "$NH_OTHER" encap ip dst "$OTHER_RLOC4" \
++		dev lisp101
++	ip -n "$x1" route replace 10.2.0.0/24 vrf site nhid "$NH_OTHER"
++	echos=$(h1_echos)
++	h2_ping 10.1.0.2
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== $((echos + 1))" \
++		h1_echos > /dev/null
++	check_err $? "a source is dropped for the RLOC that it comes from"
++
++	ip -n "$x1" link add nomap type dummy
++	ip -n "$x1" link set nomap master site up
++	ip -n "$x1" route replace 10.2.0.0/24 vrf site dev nomap
++	filtered=$(x1_filtered)
++	h2_ping 10.1.0.2
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== $((filtered + 1))" \
++		x1_filtered > /dev/null
++	check_err $? "a source without mapping is not dropped by the filter"
++
++	ip netns exec "$x1" sysctl -qw net.ipv4.conf.lisp101.rp_filter=0
++	echos=$(h1_echos)
++	h2_ping 10.1.0.2
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is "== $((echos + 1))" \
++		h1_echos > /dev/null
++	check_err $? "a source without mapping is dropped without the filter"
++
++	ip netns exec "$x1" sysctl -qw net.ipv4.conf.all.rp_filter="$all"
++	ip -n "$x1" link del nomap
++	ip -n "$x1" nexthop del id "$NH_OTHER"
++	use_rlocs 4
++	h2_ping 10.1.0.2
++	check_err $? "no connectivity after the test"
++
++	log_test "Reverse path filter on a device"
++}
++
++updown_test()
++{
++	RET=0
++
++	ip -n "$x1" link add link wan name lisp102 type lisp id 102
++	ip -n "$x1" link set lisp102 up
 +	ip -n "$x1" link set lisp101 down
-+	duration=$(elapsed "$start")
-+	log_info "device down with its nexthops and routes in $duration"
-+	(( $(count_nexthops) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	(( $(count_routes 4) == 0 && $(count_routes 6) == 0 ))
-+	check_err $? "routes outlive the device"
++	h1_ping -W 1 10.2.0.2
++	check_fail $? "an answer through a device that is down"
 +
++	ip -n "$x1" nexthop show id "$NH4" > /dev/null 2>&1
++	check_fail $? "a nexthop outlives its device"
 +	ip -n "$x1" link set lisp101 up
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
-+	sites_add 7000 7100
-+	check_err $? "no site can be installed again"
-+	site_check 7000 "$(site_rloc 7000)"
-+	site_check 7099 "$(site_rloc 7099)"
++	ip -n "$x1" -6 nexthop add id "$NH4" encap ip dst "$X2_RLOC4" \
++		dev lisp101
++	ip -n "$x1" -6 nexthop add id "$NH6" encap ip6 dst "$X2_RLOC6" \
++		dev lisp101
++	use_rlocs 4
++	ip -n "$x1" link del lisp102
++	h1_ping 10.2.0.2
++	check_err $? "no answer once the device is up again"
 +
-+	start=$(timestamp_ms)
-+	ip -n "$x1" link del lisp101
-+	log_info "device deleted in $(elapsed "$start")"
-+	(( $(ip -n "$x1" nexthop | wc -l) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	wait "$pid"
++	ip -n "$x1" link set lisp101 down
++	ip -n "$x1" link set lisp101 up
++	ip -n "$x1" -6 nexthop add id "$NH4" encap ip dst "$X2_RLOC4" \
++		dev lisp101
++	ip -n "$x1" -6 nexthop add id "$NH6" encap ip6 dst "$X2_RLOC6" \
++		dev lisp101
++	use_rlocs 4
++	h1_ping fd00:2::2
++	check_err $? "no answer with a new socket"
 +
-+	log_test "Device down and deleted"
++	log_test "Devices going down and up"
++}
++
++tcp_family_test()
++{
++	local family=$1; shift
++	local addr=$1; shift
++	local pid
++
++	ip netns exec "$h2" timeout "$TCP_TIMEOUT" socat -u \
++		"TCP$family-LISTEN:$TCP_PORT,reuseaddr" \
++		"OPEN:$TCP_DIR/out,creat,trunc" &
++	pid=$!
++	wait_local_port_listen "$h2" "$TCP_PORT" tcp
++	if ip netns exec "$h1" timeout "$TCP_TIMEOUT" \
++			socat -u "OPEN:$TCP_DIR/in" \
++			"TCP$family:$addr:$TCP_PORT"; then
++		wait "$pid"
++		check_err $? "the listener of $addr did not end"
++	else
++		check_err 1 "no TCP connection to $addr"
++		kill_process "$pid"
++	fi
++
++	cmp -s "$TCP_DIR/in" "$TCP_DIR/out"
++	check_err $? "the data sent to $addr is not what was received"
++}
++
++tcp_test()
++{
++	local family
++
++	if ! command -v socat > /dev/null; then
++		log_test_skip "TCP" "socat not installed"
++		return
++	fi
++
++	if ! TCP_DIR=$(mktemp -d); then
++		log_test_skip "TCP" "no temporary directory"
++		return
++	fi
++	head -c 16M /dev/urandom > "$TCP_DIR/in"
++
++	for family in 4 6; do
++		RET=0
++		use_rlocs "$family"
++		tcp_family_test 4 10.2.0.2
++		tcp_family_test 6 "[fd00:2::2]"
++		log_test "TCP with IPv$family RLOCs"
++	done
++	use_rlocs 4
++}
++
++# Two xTRs whose EIDs and RLOCs are in two routing domains with the same
++# addresses: the EID of an xTR is the RLOC of the other one. A packet and its
++# outer header have then the same addresses, the other way around, and they
++# only reach their destinations when each one is routed in its own domain.
++CROSS_A4=192.0.2.9
++CROSS_A6=2001:db8:3::1
++CROSS_B4=192.0.2.10
++CROSS_B6=2001:db8:3::2
++
++cross_nexthops()
++{
++	local ns=$1; shift
++	local rloc4=$1; shift
++	local rloc6=$1; shift
++
++	ip -n "$ns" -6 nexthop add id "$NH4" encap ip dst "$rloc4" dev lisp0
++	ip -n "$ns" -6 nexthop add id "$NH6" encap ip6 dst "$rloc6" dev lisp0
++}
++
++cross_routes()
++{
++	local ns=$1; shift
++	local nh=$1; shift
++	local eid4=$1; shift
++	local eid6=$1; shift
++
++	ip -n "$ns" route replace "$eid4/32" "$@" nhid "$nh"
++	ip -n "$ns" -6 route replace "$eid6/128" "$@" nhid "$nh"
++}
++
++cross_ping()
++{
++	local ns=$1; shift
++	local eid4=$1; shift
++	local eid6=$1; shift
++	local before
++
++	before=$(link_stat "$ns" lisp0 .rx.packets)
++	ip netns exec "$ns" ping -q -c 1 -W 2 "$@" "$eid4" > /dev/null 2>&1
++	check_err $? "no answer from the EID $eid4"
++	ip netns exec "$ns" ping -q -c 1 -W 2 "$@" "$eid6" > /dev/null 2>&1
++	check_err $? "no answer from the EID $eid6"
++	(( $(link_stat "$ns" lisp0 .rx.packets) == before + 2 ))
++	check_err $? "the answers did not come through the LISP device"
++}
++
++# The first xTR has its EIDs in a VRF and its RLOCs in the main table, the
++# second one has its RLOCs in a VRF and its EIDs in the main table.
++#
++#   y1                                           y2
++#   VRF "eid", lisp0: B4, B6 ................... lisp0: A4, A6
++#   eth0: A4, A6 ------------------------------- VRF "rloc", eth0: B4, B6
++cross_vrf_test()
++{
++	local family
++	local before
++	local ns
++	local nh
++	local msg="EIDs and RLOCs in a VRF and the main table"
++
++	setup_ns y1 y2
++	ip link add eth0 netns "$y1" type veth peer name eth0 netns "$y2"
++
++	for ns in "$y1" "$y2"; do
++		ip -n "$ns" rule add pref 32765 table local
++		ip -n "$ns" rule del pref 0
++		ip -n "$ns" -6 rule add pref 32765 table local
++		ip -n "$ns" -6 rule del pref 0
++	done
++
++	ip -n "$y1" link set eth0 up
++	ip -n "$y1" addr add "$CROSS_A4"/30 dev eth0
++	ip -n "$y1" addr add "$CROSS_A6"/64 dev eth0 nodad
++	ip -n "$y1" link add eid type vrf table 10
++	ip -n "$y1" link set eid up
++	ip -n "$y1" link add lisp0 type lisp id 7
++	ip -n "$y1" link set lisp0 master eid up
++	ip -n "$y1" addr add "$CROSS_B4"/32 dev lisp0
++	ip -n "$y1" addr add "$CROSS_B6"/128 dev lisp0 nodad
++	cross_nexthops "$y1" "$CROSS_B4" "$CROSS_B6"
++
++	ip -n "$y2" link add rloc type vrf table 10
++	ip -n "$y2" link set rloc up
++	ip -n "$y2" link set eth0 master rloc up
++	ip -n "$y2" addr add "$CROSS_B4"/30 dev eth0
++	ip -n "$y2" addr add "$CROSS_B6"/64 dev eth0 nodad
++	ip -n "$y2" link add link rloc name lisp0 type lisp id 7
++	ip -n "$y2" link set lisp0 up
++	ip -n "$y2" addr add "$CROSS_A4"/32 dev lisp0
++	ip -n "$y2" addr add "$CROSS_A6"/128 dev lisp0 nodad
++	cross_nexthops "$y2" "$CROSS_A4" "$CROSS_A6"
++
++	for family in 4 6; do
++		RET=0
++		nh=NH$family
++		cross_routes "$y1" "${!nh}" "$CROSS_A4" "$CROSS_A6" vrf eid
++		cross_routes "$y2" "${!nh}" "$CROSS_B4" "$CROSS_B6"
++
++		cross_ping "$y1" "$CROSS_A4" "$CROSS_A6" -I eid
++		cross_ping "$y2" "$CROSS_B4" "$CROSS_B6"
++
++		# In the main table of y1, the same addresses are the RLOCs
++		# of y2, which answer without LISP.
++		before=$(link_stat "$y1" lisp0 .tx.packets)
++		ip netns exec "$y1" ping -q -c 1 -W 2 "$CROSS_B4" \
++			> /dev/null 2>&1
++		check_err $? "no answer from the RLOC $CROSS_B4"
++		ip netns exec "$y1" ping -q -c 1 -W 2 "$CROSS_B6" \
++			> /dev/null 2>&1
++		check_err $? "no answer from the RLOC $CROSS_B6"
++		(( $(link_stat "$y1" lisp0 .tx.packets) == before ))
++		check_err $? "packets for an RLOC were sent to the LISP device"
++
++		log_test "$msg, IPv$family RLOCs"
++	done
++
++	cleanup_ns "$y1" "$y2"
++}
++
++# Both xTRs have their EIDs in a netns and their RLOCs in another one. The
++# netns of the EIDs has no other device than the LISP one.
++#
++#   ain                                          bin
++#   lisp0: B4, B6 .............................. lisp0: A4, A6
++#   aout                                         bout
++#   eth0: A4, A6 ------------------------------- eth0: B4, B6
++cross_netns_test()
++{
++	local family
++	local nh
++
++	setup_ns ain aout bin bout
++	ip link add eth0 netns "$aout" type veth peer name eth0 netns "$bout"
++
++	ip -n "$aout" link set eth0 up
++	ip -n "$aout" addr add "$CROSS_A4"/30 dev eth0
++	ip -n "$aout" addr add "$CROSS_A6"/64 dev eth0 nodad
++	ip -n "$ain" link add lisp0 link-netns "$aout" type lisp id 8
++	ip -n "$ain" link set lisp0 up
++	ip -n "$ain" addr add "$CROSS_B4"/32 dev lisp0
++	ip -n "$ain" addr add "$CROSS_B6"/128 dev lisp0 nodad
++	cross_nexthops "$ain" "$CROSS_B4" "$CROSS_B6"
++
++	ip -n "$bout" link set eth0 up
++	ip -n "$bout" addr add "$CROSS_B4"/30 dev eth0
++	ip -n "$bout" addr add "$CROSS_B6"/64 dev eth0 nodad
++	ip -n "$bin" link add lisp0 link-netns "$bout" type lisp id 8
++	ip -n "$bin" link set lisp0 up
++	ip -n "$bin" addr add "$CROSS_A4"/32 dev lisp0
++	ip -n "$bin" addr add "$CROSS_A6"/128 dev lisp0 nodad
++	cross_nexthops "$bin" "$CROSS_A4" "$CROSS_A6"
++
++	for family in 4 6; do
++		RET=0
++		nh=NH$family
++		cross_routes "$ain" "${!nh}" "$CROSS_A4" "$CROSS_A6"
++		cross_routes "$bin" "${!nh}" "$CROSS_B4" "$CROSS_B6"
++
++		cross_ping "$ain" "$CROSS_A4" "$CROSS_A6"
++		cross_ping "$bin" "$CROSS_B4" "$CROSS_B6"
++
++		log_test "EIDs and RLOCs in two netns, IPv$family RLOCs"
++	done
++
++	cleanup_ns "$ain" "$aout" "$bin" "$bout"
++}
++
++netns_test()
++{
++	local port
++
++	RET=0
++	port=$(printf ':%04X' "$LISP_PORT")
++
++	setup_ns eid rloc
++	ip -n "$eid" link add lisp0 link-netns "$rloc" type lisp id 5
++	check_err $? "no device with a link netns"
++	ip -n "$eid" link set lisp0 up
++	ip -n "$eid" -d link show dev lisp0 | grep -q link-netns
++	check_err $? "the link netns is not reported"
++	ip netns exec "$rloc" grep -q "$port " /proc/net/udp /proc/net/udp6
++	check_err $? "no socket in the link netns"
++	ip netns exec "$eid" grep -q "$port " /proc/net/udp /proc/net/udp6
++	check_fail $? "a socket in the netns of the device"
++
++	cleanup_ns "$rloc"
++	busywait "$BUSYWAIT_TIMEOUT" bash -c \
++		"! ip -n $eid link show dev lisp0 > /dev/null 2>&1"
++	check_err $? "the device outlives the netns of its RLOCs"
++	cleanup_ns "$eid"
++
++	log_test "RLOCs in another netns"
 +}
 +
 +################################################################################
 +# Main
 +
 +require_command jq
++require_command nstat
 +require_command tc
 +
 +if ! ip link help lisp 2>&1 | grep -q "^Usage: ... lisp"; then
 +	echo "SKIP: iproute2 does not know the lisp devices"
-+	exit "$ksft_skip"
-+fi
-+
-+if (( LISP_SITES < 8000 || LISP_SITES > 65536 )); then
-+	echo "SKIP: LISP_SITES must be between 8000 and 65536"
 +	exit "$ksft_skip"
 +fi
 +
@@ -724,7 +1518,8 @@ index 000000000000..80f7fff25179
 +	exit "$ksft_skip"
 +fi
 +if ! features; then
-+	echo "SKIP: no VRF, IPv6, clsact, flower or gact in the kernel"
++	echo "SKIP: no VRF, IPv6, clsact, u32, flower, gact, pedit, csum," \
++		"tunnel_key or mirred in the kernel"
 +	exit "$ksft_skip"
 +fi
 +cleanup_ns "$probe"
