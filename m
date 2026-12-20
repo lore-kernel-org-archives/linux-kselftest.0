@@ -1,62 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780216;
-	b=l4kMjMQDxY/AC0JzgCNmXZ0H7yA+fF2ijy3mZ99v4aU1jHxUjPpsKZnCe7BILaxx3SYJ
-	 UNLReOm36awCODBXoMV4OBsyfhb9EalMFYK/Me//sC/qPV/bTQ6Uqv4X1qiOY3o2NVzux
-	 pLIts/TQqKDYa7KzwhYP0ToMbC69lbXF4s7bE/7H7pUzDfW1ExU+rwBIs+SXr/Odrk+u2
-	 E14tQS7nSLrb2nEhCpIdraO3WrZCLQwzk0Zhd6xKU+/ME08TumdrJknyAlJZ+deMPD/1n
-	 /F6/7+11NjUoWDh7xogqbJY08ZbKtC5ANJbPCsCwN51TM9ZprcXUSUh/0MgUfjxDskQ==
+	t=1797781630;
+	b=4Gy9O7zFN2LnHCwQ29rZr1KcJ8zwATbdqFN0c3gK4D8ARnx8Z5qMyTfGbsh4/UTjhzEz
+	 OspEycEAtzEz4RxVujNlAQTuXeh01UdXT0qdWbEGb2GBy2sF664BN2DEmiABR9kxXLj2+
+	 bl6hjzBJAg+6VFApbhT9JeWFEDZ7qI4zUznnIHwCoRnK5YHk2HyYdQQtcD/CDlXAM08uf
+	 IxkiE51Y40zOuAqXQAAJXGFx3rDSV2sKXAz5a+ToAfK2+pQjWcmBHcm5FwSjMGKnwBTmx
+	 e4pi47yTeG5yoB2RK15fRbE4AMgm8uRZCvVk3oL2+ZQE9bE3MpqTsTyOLV/GBvXnaOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781630;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
-	b=hzaNJ6Mpkru6mVb0IGyrmaCPlOacq1IMyJ/yLQkdCVU9k2MZW8tGtqiqJc0wrJT9OPtf
-	 6zjR3Lnue2XDF0OMSyZ8GC9y8RA5KxYhp4hSgtphsxNhqsuXKx7KL9CKKbMhtcCSHyCHl
-	 0xPecJe5cOLQld2dANZi6WXDJe6QEhc6yaSVuwJvSCWWnrqJKqMuL+1MGnMfY3oetixD7
-	 RZuIHvQaO+8u7HOQTfss7PQRW0Y8IDhpOgkYvMdt7VDNq9Z0QMjYBaswa+vXlfG0qoZAe
-	 ozEDc8gLz/rXqOqeYSPxP6rIH7qLmCT/lo3E+jg+mT+bNocHsRSiPve4slXMAvJ9rkg==
+	bh=czYYMg6CMP5Z25Ybe4WQo73J2fwIJVYGsm8OAf3Mq4g=;
+	b=tVk3NUgTDAaXovgE8B1zIbK4ukj/oyG8sXu+1KTTY4KPRWwQaLK+9+ephR3QmEeh+Rj8
+	 sF8J2IkHm21eC1kr8w964gZvJFPQGFaVCB3P76/twri6bzogB7NuBskOFH0omXHn+fCJQ
+	 h2GC0dnvooRz6opM9RlbOzJiNvAaE3A3IrPctcciNL0vAKXlLLyioxRSSB7pDFCy1bfen
+	 AWDV4uQ0I7tNN1T+RWdhGLsJ53ZbaMDVcP6BC84a5SvGXDK3s99D+XNYiqJOouoTJ3ZF+
+	 IqMz2fXGiU7A1+9leEQ36k8+zq02R6RcZHiuQ+tC+2Fouc0sCkZZve4QksfseUwKc0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmHfvJAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5684606A31A;
-	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC4F606A31A;
+	Sun, 20 Dec 2026 15:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265BF1F000D9;
-	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmHfvJAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012861F000D9;
+	Sun, 20 Dec 2026 15:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780215;
-	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
+	s=k20260515; t=1797781629;
+	bh=czYYMg6CMP5Z25Ybe4WQo73J2fwIJVYGsm8OAf3Mq4g=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mLpOlCQmpyjZLTz9BOb4vglai4RwbBzvNzcMgGhAGrzDFQNY0vmuODSl3phbB9lmH
-	 6c8NOZjdq9xveTjSrn4OsIuMkDLEE38JovhipKhoHLKHjV0nDqW/R3KwSGapLIwBrm
-	 KERvj8v/nhXw8QSOGiS7DpxlYva/4u8Kw9gKTvEzDg2fRYRTug9guW1uMOqt4awg9L
-	 ofKR+K7HO++TdpX5aZ4lQISPreu8a/+otktwK+IpJevu5sP1lL+SCEdajp7fA8wTZs
-	 DzbPdPD5n6JqxLcyMpp67k92opC6SkkpiPFupC7j/i65vQnZxRoXQW0smzxXDGV3g+
-	 kClvyf1slAEcQ==
-Date: Sun, 20 Dec 2026 07:23:34 -0800
+	b=KmHfvJAvXd/pg+B5JybSM1VQWAILvRrjAJTtSQg8s3i6D+Q5NSi/C96mILWdKugDt
+	 bPV3p3OqUOzUUvrGr2EQM5RlWcBVtzEcBwAdzyEsbBU/lU9JOCdDnlLUGLg1LHzxQS
+	 1G6OHNvvMVCQQCO3PXRulNp5G0cPaSpLh4w6GO+zpXemhBk+2ntSqTloRr9tpJNlZ4
+	 3DVO8c1sSaVYyHUaFS5kizSSV/cRtkGDWeMYul/bfYGrDHtmgosCSC3vYznfdMznQk
+	 vmL39DYZq0VYgTn+aTe8QrXZvhJE3L29OmgW/QHL+Rjp6xZ7lFuvVv23Q6mYH9bhBj
+	 +visES1hErqlg==
+Date: Sun, 20 Dec 2026 07:47:08 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Tianyi Gao <tianyi@cloudflare.com>
-Cc: netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet
- <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, "David S.
- Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, Simon
- Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Bryon
- Fryer <bryon@fryer.io>, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, tianyi.gao@linux.dev
-Subject: Re: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and
- forwarded skbs
-Message-ID: <20261220072334.5ebd0735@kernel.org>
-In-Reply-To: <20261217224415.51884-1-tianyi@cloudflare.com>
-References: <20261217224415.51884-1-tianyi@cloudflare.com>
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
+ Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
+ Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Shuah
+ Khan <shuah@kernel.org>, Dragos Tatulea <dtatulea@nvidia.com>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 0/2] xsk: Give zero-copy multi-buffer pools the
+ whole chunk
+Message-ID: <20261220074708.3b786284@kernel.org>
+In-Reply-To: <20261218081905.831289-1-bjorn@kernel.org>
+References: <20261218081905.831289-1-bjorn@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,17 +72,17 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 17 Dec 2026 22:44:13 +0000 Tianyi Gao wrote:
-> Enabling GRO on a veth device enables NAPI on its RX queues, but not
-> all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
-> napi usage") [1] added a check in veth_xmit() to avoid the GRO
-> overhead. For skbs that GRO is unlikely to aggregate, the check skips
-> the NAPI and uses the backlog of the sending CPU. With GRO enabled on
-> veth1, the check on veth0 picks the path as follows:
+On Fri, 18 Dec 2026 09:19:01 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
+> Commit 4c75f44bd87d ("xsk: Keep the shared info of zero-copy buffers
+> in kernel memory") in net moved the shared info of zero-copy buffers
+> into the buffer pool [1]. It left the tailroom that multi-buffer pools
+> reserve for it to net-next, as handing that to the device changes
+> buffer sizes.
 
-We are wrapping up 7.5, please repost after the merge window
--- 
-pw-bot: cr
+Tempting to apply but people likely didn't have enough time to ack.
+So let's revisit after the merge window pls
+--=20
+pw-bot: defer
