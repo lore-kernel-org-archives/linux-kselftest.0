@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779420;
-	b=kKDjXIXTBkz4n7pXahUQPoUNMdJpNCxLHmeDBlR4belKgbm2/6oUrbq2a7qf05ZJUyl5
-	 6ALw2pexuiUHr/kAOsOnx4VW1bKB5ymI4GR+xyuz1U8vlWduoX0rWP8ANBqf3y2z9y3j2
-	 lc3c+4KgJef250GSl7NO6J7VJou0uQMHITAnaU8fYRa6ZzyHIEkx+GWQDe59mVryf98CS
-	 i2Wb8NwsokBTej/qupI5pwUEwSn5zwjiKFRd3tROzaXyvDn/5aE1NpIDQ98gd/xxE+cPy
-	 mDVWj/mYQgqGgEgqJljtl3dAAuvDM6BbsEW1C2HW+QXum+OClpQfnTj/ZsnMKq/8Pmg==
+	t=1797779422;
+	b=dhy4Mb3E6tZMigaixz6f82Fk2QZMhm1J9cYXd2x1FiM84PYMM26emFtWrGtxKTbVWGRb
+	 ds9dEn7j0XGXkVGvRkh1XNfu8c9DATZ1sFvk/oDmkqJjTWloOfTlldX9Cc9W6n4c4nMCa
+	 PMri/S3hUvIoLYb3LQZapY97NwNmHgxVEzSg1g8EDfARbGGpd/KPUWVcNSn6rs7jXjF6D
+	 tkj9QL4zelf1pPWMr/LvKkfwFMQVO9VkjDaZo7+kfoBzgxKIB4tcfTYn+DTNVGyW/ZnKV
+	 FnbYTPduRuXb0zgBVICQ++fQT4VfGsMkiiwm8VJkEhx6GNvK/kva2C3wBCyFRxQI4dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779422;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=W0bh73+ueVLuVb33ef6oRSuI9O0UDKl8RqzxwfH68fQ=;
-	b=zPjcIUbrmHEb6QpGSoSb0xY+z+aICXERY3wxWtRDGtBi3O07oIJr0cjLxfrSRsGt+rLA
-	 4GWYOuYr+k+4ZDmo10m3ybGhyIAaeOKNt+UqYd1redvc/Fcvav3H/vrV//JUSw1HZ+9mO
-	 HxSnEGufUkKUBiFBBNHwZ06uyQh1ObNtw2/V83PGAqwC0Zl8JdHXrXarrkFOrDrhRgCDI
-	 musy3zEujYW7QfxcCicDXxfM567V0u8ficJmovajxOxgQQfgAbWXu27KtK3xgot86Iizc
-	 npEEzw5V/VVuYm9IQU/aN+SyXLs0i+6nfAUrj8VSXFCJnF9/OgJ+HW2KLJxs5Kdy9mw==
+	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
+	b=oxAejSK9G/H5Yr2Ss4a8aQ/rcklu7d4slFk6P4DCV/zW7NGI9RoN/F918wppFY5vJFAk
+	 sEo7pW4CTfamjxgp5+xTAv7kKZ4v9sqRZtQaIgH1SFOPLyAISsFNTOfaQV93Rj6iUYhEY
+	 /jz961wY6//axnsAALuwKwyRWFrdNc9cblCTqsUz2rBauqf+OVBWlrQ/58mCA0fFZgT32
+	 k0I7tE0lKasAzryueuQ1H8YtoJXl3sbU4QNNfLUgVlQ5ooJ8Qq9HNwAOLi9CVMhGjGEiM
+	 utw0dUg+T3blkB+JrjXiKRLYkRgJyNJyK7NnGrlyksuNq2v2ofu8DIuB9ZEWls3s3hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7fEpmF6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76FA606A31A;
-	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21187606A33A;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7fEpmF6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA131F000D9;
-	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60781F000DB;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779420;
-	bh=W0bh73+ueVLuVb33ef6oRSuI9O0UDKl8RqzxwfH68fQ=;
+	s=k20260515; t=1797779421;
+	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=c7fEpmF6iYQR1EdS510OkVoJc/1XooIGkKvm2P7PCsmKqFq1KC4OkjOTh+91MrvJX
-	 T3yoa3b0Q9rwc5PC+yniXH9nTFovGBr3oN6yaNQqLOzGPa1arpN1Swj0J8jtmC4WgV
-	 yulX1uuTYMh3WBFq4Dv/xThP96gZcXNlHxxXrBi2lAQrVx2t/QvJ1T9txnzCvXMHtU
-	 ZxeMJqVrboZ2eHYLjMsrj1rk2cMO1hFMorcbEoSDCP1VaUNJYBoIF3B2eCpJaFaAAx
-	 UYD9/7cQSBk0jsNRz/TYHKz/hvwN3Mcofc5ogbm3Hbzd7Lty//ZaTjXmV2qICwqpeA
-	 bDYWQsN+aMdyQ==
+	b=loOrm+rUnOgkMa6hvlA/ljQr5BJ0OvBzDpEeQXW2fpyKZjzc8/WLFa/uR5tj0tDri
+	 3yRqkN3xWYFmRRnuxRqchO/DvW0u1X2FQ73e726eJixodcv9g3rVTCXZ6UeiXunice
+	 7lviXunvCiDZDxCto7dG5uHHjZYan3aqyPNyouCspP3Gw8Nd/B8WsDKmMsbeWoN1j2
+	 kkJQNhd41XmtJkfDSzJd/og9KAZr4a1xt73R9GaC8MpDnEmW/ZCdkZuEbgN4ZCF8xy
+	 MyHOSy9RQX5X5xF1mAYUysRTzs5WuGbOHtW1cHGiu45fpl++srdU8K1sCNpn3xsZWY
+	 AlRaQS8pdFI6g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32ADC3809A18;
-	Sun, 20 Dec 2026 15:10:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBA13809A18;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -54,62 +54,48 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/8] net/sched: do not commit a change that
- fails
+Subject: Re: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow
+ class
+ statistics
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179777941875.2821431.9340151207845462330.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:10:18 +0000
-References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
-In-Reply-To: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shawnq1@163.com, victor@mojatatu.com, ycheng@google.com,
- ncardwell@google.com, mohitbhasi1998@gmail.com, tahiliani@nitk.edu.in,
- lesliemonis@gmail.com, vsaicharan1998@gmail.com, sdp.sachin@gmail.com,
- gautamramk@gmail.com, david.ward@ll.mit.edu, vinicius.gomes@intel.com,
- vladimir.oltean@nxp.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+ <179777942024.2821431.4678420951514000181.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:20 +0000
+References: <20261215185434.389210-1-hemendranaik@gmail.com>
+In-Reply-To: <20261215185434.389210-1-hemendranaik@gmail.com>
+To: Hemendra M. Naik <hemendranaik@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
+ jhs@mojatatu.com, shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net,
+ toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ vishy0777@gmail.com, tahiliani@nitk.edu.in
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 08:31:48 -0500 you wrote:
-> A control-plane request that returns an error must not change live state.
-> Each patch closes one verified instance of that rule. They are posted
-> together so they can be read against the same invariant, not because they
-> share a file.
+On Wed, 16 Dec 2026 00:24:30 +0530 you wrote:
+> FQ-PIE runs an independent PIE controller per flow but exposes no
+> per-flow statistics. This series wires up fq_pie_class_ops to expose
+> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+> 'tc -s class show', following a similar pattern as FQ-CoDel.
 > 
->  1/8 net/sched: validate the size table before a qdisc change
->  2/8 net/sched: unbind class filters only after a successful delete
->  3/8 net/sched: cls_fw: publish the head only after the filter is added
->  4/8 net/sched: sch_fq: validate a change before committing it
->  5/8 net/sched: sch_fq_pie: validate a change before committing it
->  6/8 net/sched: sch_gred: validate a change before committing it
->  7/8 net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
->  8/8 selftests: tc-testing: cover failed changes that must not commit
+> This patch series is accompanied by a companion iproute2 patch series that
+> will be posted on net-next as well.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3,1/8] net/sched: validate the size table before a qdisc change
-    https://git.kernel.org/netdev/net-next/c/9a03520119de
-  - [net-next,v3,2/8] net/sched: unbind class filters only after a successful delete
-    https://git.kernel.org/netdev/net-next/c/6ad54cc5d99d
-  - [net-next,v3,3/8] net/sched: cls_fw: publish the head only after the filter is added
-    https://git.kernel.org/netdev/net-next/c/de007db60daa
-  - [net-next,v3,4/8] net/sched: sch_fq: validate a change before committing it
-    https://git.kernel.org/netdev/net-next/c/8a2ca41a7e11
-  - [net-next,v3,5/8] net/sched: sch_fq_pie: validate a change before committing it
-    https://git.kernel.org/netdev/net-next/c/68e14e15f46e
-  - [net-next,v3,6/8] net/sched: sch_gred: validate a change before committing it
-    https://git.kernel.org/netdev/net-next/c/f6b9704d4440
-  - [net-next,v3,7/8] net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
-    https://git.kernel.org/netdev/net-next/c/1727098f99de
-  - [net-next,v3,8/8] selftests: tc-testing: cover failed changes that must not commit
-    (no matching commit)
+  - [net-next,v12,1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
+    https://git.kernel.org/netdev/net-next/c/7fb20b4b417a
+  - [net-next,v12,2/4] selftests: tc-testing: add fq_pie per-flow class stats test
+    https://git.kernel.org/netdev/net-next/c/9a67a643d5a6
+  - [net-next,v12,3/4] net/sched: pie: correct tc_pie_xstats field documentation
+    https://git.kernel.org/netdev/net-next/c/49f99fe32c65
+  - [net-next,v12,4/4] Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+    https://git.kernel.org/netdev/net-next/c/8f76771cd797
 
 You are awesome, thank you!
 -- 
