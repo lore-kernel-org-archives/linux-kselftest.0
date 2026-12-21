@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873608;
-	b=c7p4MJhW1gBxmOqFMD2ZH001u+YT7UMtQi0vaENXD0id+TU7IM5O2c5bQCCaqITBgr1E
-	 XStEzOQqVTjGibBblLNN7irQP+X4gn4hd4hnP8EnxxVhIokzo3dMsLBWv76Y8CtUVVSXt
-	 5CWBcYQlIDNEkedZsBE1CtS8YGPE/6biCmmbekJpzJy/AeqkzveZaMMfbXoNarE2jWW51
-	 97IFXv2Pszw3AmK4Iv08K8iRSTl5Qjs3rVWRXHpKptmF9QySQaPIJRQuKq22w/H6ieIIE
-	 tcP3DrJ3+Cs6v9n0Ujf1yrYSjIVHimHk6vAhcm7an8DuX+tTPCQTpRC4YDn99a77Rrw==
+	t=1797873618;
+	b=Hae6fMrzOcw3BX5eIDINC8qcXrfVxCjXRDMFoRlb/E1tBTi/E1t2or5Knxf+MZiV/0hk
+	 /2zGdAFpyTnkH/VZZYdoFNQkbeIUf3TyePaZWpyZkkTRFfezud50tTRXPmALVc7fSiZaN
+	 XtGdDika5vbXUTwE1MvYsV+nSkAafsB8fzsX4PaXHrNa+ybTdVTrjwXAj3pbY2rZemL90
+	 nkj3ZW1bz93IW48bwSi72FH6baPXb6762Iezf6WfXs4tuFU3aD0z25DD5riyGl8m4t1UI
+	 g1ni+7eUrcqL3vWGNxwlf0rnsw9lJN/UIuVh/XRENASJnIQ3oKmsXUIH6WfSRYB+eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
-	b=hYIDLbRFfwiWj6undh+8ESbdN9nCCAI97OxYHKW2GuVF2AN/ODhItOVTuFe/OG7aeLC+
-	 XScELlVNae9x75pU131gkMsi24NVmct9bFBz8ptOkROYH7vFI6+JQtEtD92u5LfE/oVvH
-	 rGpQwZisvL07i4lg/ZmplmaMe1CQu36Bh9rFFaGva1m+R9viv9W9smLZVRYyHPmCrFze3
-	 sILqK2fPibbGdArKjFoFGC26ggH4mKhF7gzvqb0hJr1uHiFDMYSYizBxO6HEZbWjkI9MZ
-	 f7H27SfOA5SK4iyvdiB4pDRKayKCUFWKDBMrSLNZbEKXXqMzp2xfYNb/TmkSir82f9g==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
+	b=jWwR29AGj47ZZN1fl9Kb17QPONpzkfCLcXn+QL3ceS2vLSiW4gclCg3NG4eGgTVGTrix
+	 w396bOg9Y+h+2GRuNMIiX2EFFup6KY2ykE8c3vDRDFItBkg1UWmxXOzZGR9bCJ2dcLQyy
+	 PaOhYQd/JdCmHuhHHK7jvhEPdCMuis4yYIoMCwIxGZUXLF/xNGdVK596gpMgaZbOm3m5x
+	 vCegN+sZ2gxYiWw8QnjghdYYGiV7N5KBunNXMdxEXsi9BbB/NQ8mgMDqqC2i+Ndp8046W
+	 L4I8/jtW5lVF9BQDyFSYR3LUABBhNTyQ9n31Qvamif7eYyfYHKbNWxquFA39t9MdOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6136097328;
-	Mon, 21 Dec 2026 17:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38D606A64C;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDF51F000DD;
-	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDFB1F000E8;
+	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873607;
-	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
+	s=k20260515; t=1797873618;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j5N1ur5DGhLxBAOuSveR7ZwI/BmSXGCuZc4SUsZpv/7HMWk/mxJoM0WOSEi2FsdF0
-	 JtcnRBeGfvly3SW/77ppOYdXf8ImkqcZU3/7QB1xUTs6LMr/3gJv6EaChIxlrgNQY2
-	 6zBPvPCqj5s0KRSPqYLD69szMJ1wvoEH0VFWxcxvthIvzVUICIfTTl9wATZdjJpBpE
-	 4PkKOWLBuH1j8uBkHPSjzWF4LtUHySt2EpBKYXAimsxmtSDDvGKMMaKDfYISUt5l+K
-	 u3qtLDbbPJVQYwwtIhRd9TydnUTrsUGxkyMS5+HKY/kyNBxfVUhMWQTqAFPQ5/TTQg
-	 jCm6YSrS2d02A==
+	b=Kxbm5dy2paXQdUSYoUPH8JY1HrgCm4ZEdfxJnu2bahey8AT2Pm180jVVmKUBoR4Zb
+	 zpSL/bYcAJqOt6NObJiseMKLxZSCtIslrgjHZ0IhP0IKpZ2KV0RDr/d49BiPoVCm4k
+	 dBSpYhjrNWwSiyAwahQLTKRhzxoWi62rmcAbBQm5cnnbHZG60+1VbfmWGLeO74iQW9
+	 cgPKsnLP/RHV0d/xKQwd6GFHZHhdZKFGpNRq9tTKj+BjBYiV5qHAL+J56i9AxZ4pQ9
+	 yIvXoTOBQTepqYXHpYZ6aILDLET0Kx76rLAB6+srO0OwTOGHstarUyxbY9ZfRwscSt
+	 ytlcBHNSuACKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Woojin Ji <random6.xyz@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
 	shuah@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: probe for sanitizer support in fchmodat2 and openat2
-Date: Mon, 21 Dec 2026 11:52:17 -0500
-Message-ID: <20261221171316.1184659-222-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test out-of-range index bits in bpf_get_func_arg()
+Date: Mon, 21 Dec 2026 11:52:23 -0500
+Message-ID: <20261221171316.1184659-228-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,363 +71,266 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02 ]
+From: Woojin Ji <random6.xyz@gmail.com>
 
-The fchmodat2 and openat2 tests are always built with -fsanitize=address
-and -fsanitize=undefined. Toolchains without the sanitizer runtimes,
-such as clang without the compiler-rt package, cannot link them and the
-tests fail to build:
+[ Upstream commit 38dbc3047a2fa706f6b4485679eb5eb62ff55b87 ]
 
-  ld: cannot find /usr/lib/llvm-21/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.asan_static.a: No such file or directory
+The inlined expansion of bpf_get_func_arg() bounds-checks only the low 32
+bits of the index, so a helper prototype that keeps the upper bits of the
+index is needed to reach it.
 
-The same happens with USERLDFLAGS=-static, which AddressSanitizer does
-not support. KernelCI's clang builds fail this way on every
-architecture.
+Add check_wide_index() and call it from the fexit and tp_btf tests. It
+drives the helper with indices that have upper bits set and with indices
+whose low 32 bits are out of range, and it checks that the destination is
+left untouched when the helper reports -EINVAL. Without the previous patch
+the wide index is shifted as 64-bit and the load uses an address far
+outside the context.
 
-Link an empty program with the sanitizer flags first, and only add them
-when that works. With the runtimes available the tests are built as
-before.
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103142756.132111-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://patch.msgid.link/20261018-get-func-arg-v2-2-048848b3eddf@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e00d0eb8e3e7` to the checked-out **v7.3.6** tree. I reproduced
-both reported build failures. With either static GCC linking or Clang
-missing its sanitizer runtimes, the original Makefiles produced **zero
-of five** selftest binaries. The patch produced **all five** in both
-configurations. Ordinary GCC and Clang builds retained both sanitizers.
+I recommend backporting this to 7.3.6 (YES). It's the regression test
+for a fix this tree already has, and it applies cleanly.
 
-### Phase 1 — Commit message
+**The fix it tests is already here.** The companion patch is
+`1c1dda9ba9f3a ("bpf: Zero-extend the index in inlined
+bpf_get_func_arg()")`. It was backported as `85f8579916b99` and first
+shipped in v7.3.6. `kernel/bpf/fixups.c:2333` already has
+`BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3)`. That fix closes a real verifier
+hole. The inlined helper checked only the low 32 bits of the index, then
+shifted all 64 bits to compute the address. An index like `1ULL << 32`
+passed the check as index 0, and the load then read from `ctx + (1ULL <<
+35)`, far outside the context.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `selftests`, verb `probe`. The patch checks
-whether the toolchain can link with sanitizers before enabling them for
-`fchmodat2` and `openat2`. |
-| 1.2 Tags | `Signed-off-by: Sasha Levin <sashal@kernel.org>` · `Link:`
-[original submission](https://patch.msgid.link/20261103142756.132111-1-
-sashal@kernel.org) · `Signed-off-by: Christian Brauner (Amutable)
-<brauner@kernel.org>`. These are the complete trailers. |
-| 1.3 Body | The author reports a missing Clang ASan archive and a
-second failure with `USERLDFLAGS=-static`. The symptom is a link error
-while building the tests. The message identifies Clang 21 and reports
-failures across KernelCI architectures. It gives no affected kernel-
-version range. [Commit](https://linux.googlesource.com/linux/kernel/git/
-torvalds/linux.git/+/e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02) |
-| 1.4 Hidden fix | The build failure is explicit. The subject describes
-the remedy, and the body supplies the linker diagnostic. |
+**It applies cleanly.** The local test file is byte-identical to the
+file this patch was written against, and `git apply --check` passes.
 
-### Phase 2 — Diff
+**It runs as-is here.** The harness already checks the two result
+variables the test feeds into. Both traced functions exist in this tree
+and are called with arguments 2 and 3, which the test assumes.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | Two Makefiles, one hunk each, each **+13/−5**. Total
-**+26/−10**. No C functions change. [fchmodat2
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/fchmodat2/Makefile:3) · [openat2
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/filesystems/openat2/Makefile:3) |
-| 2.2 Before and after | Both hunks remove the unconditional sanitizer
-flags and include `lib.mk` before probing, so the probe sees the
-selected `CC` and `USERLDFLAGS`. `fchmodat2` retains its one program.
-`openat2` retains its four programs and its `helpers.h` dependency. |
-| 2.3 Mechanism | During Makefile evaluation, the compiler links a
-trivial `main` with ASan, UBSan and, on the non-LLVM path, `-static-
-libasan`. A successful link enables the flag set. A failed link leaves
-it out. The probe does not execute the resulting program. |
-| 2.4 Quality and risk | The probe tests the operation that failed,
-including the link step. I verified two limits on `fchmodat2`. First,
-the new flag order overrides an explicit `USERCFLAGS=-fno-sanitize=all`
-on a capable GCC build. Second, putting Clang’s runtime-directory
-override solely in `CPPFLAGS` makes the probe miss it and the real link
-still fail. The first is a behavior change. The second is a
-configuration the patch leaves unfixed. |
+**There is precedent in this branch.** 31 commits since v7.3 touch the
+BPF selftests, and that includes fix-plus-test pairs. One pair is from
+the same author: `69fdbe63e1691` with its test `e693da913d2cd`.
 
-### Phase 3 — Git history
+**Risk is effectively zero.** It is 36 added lines in one test program
+and touches no kernel code.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `openat2` required both sanitizers from its
-introduction in `b28a10aedcd4d`, first released in v5.6. `fchmodat2` did
-so from `4859c257d2959`, first released in v6.6. Both commits are
-ancestors of local `HEAD`. Blame identifies later edits to the current
-lines, but the original Makefiles establish when the requirement began.
-|
-| 3.2 Fixes target | There is no `Fixes:` trailer. The two introducing
-commits were verified directly. |
-| 3.3 Related changes | `c652df8a4a9d7` added static libasan linkage.
-`ed3994ac847e0` and `442b15a2d7a3f` later made `-static-libasan`
-conditional for Clang compatibility. Both Makefiles continued to require
-ASan and UBSan. The subsequent `openat2` directory move and
-`O_EMPTYPATH` addition are present locally. |
-| 3.4 Author | Sasha Levin also authored the nearby `mount_setattr`
-build fix `8fa19db00bf36` and `statmount` format fix `de48f2a93e4f2`.
-`MAINTAINERS` lists Shuah Khan for kselftest and Christian Brauner as a
-VFS maintainer. |
-| 3.5 Dependencies | The patch needs only the compiler selection, user
-flags, and link rules already in local `lib.mk`. Neither neighboring fix
-is required. The build succeeded with this patch alone. |
+---
 
-### Phase 4 — Mailing list
+## Phase 1: Commit message
+- **1.1** Subject: `selftests/bpf`, verb "Test". It adds coverage for
+  out-of-range index bits in `bpf_get_func_arg()`. It is a test, not a
+  code fix.
+- **1.2** Tags: Signed-off-by Woojin Ji (author) and Alexei Starovoitov
+  (BPF maintainer); Acked-by Jiri Olsa; Link to the v2 patch 2/2
+  message. There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3** The body says the helper's inlined form checks only the low 32
+  bits of the index. Without the previous patch, a wide index is shifted
+  as a 64-bit value and the load lands far outside the context. The test
+  sends indices with high bits set. It checks that low-32 in-range
+  values select arguments 0 and 1, and that out-of-range values return
+  -EINVAL without writing to the destination.
+- **1.4** This is not a hidden fix. It only verifies `1c1dda9ba9f3a`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted November 3, 2026. The thread contains
-the submission and Brauner’s November 5 reply accepting it into
-`vfs.fixes`. It contains no objection, requested revision, or stable
-nomination. [Submission](https://patch.msgid.link/20261103142756.132111-
-1-sashal@kernel.org) · [Maintainer
-reply](https://lore.kernel.org/all/20261105-erlauben-zureden-
-fanartikel-4e2f6df8cb89@brauner/) |
-| 4.2 Recipients | Shuah Khan, Christian Brauner, Aleksa Sarai, John
-Hubbard, Nathan Chancellor, and the kselftest, fsdevel, LLVM, and kernel
-lists were included. Brauner replied. The commit carries no formal
-`Reviewed-by:` or `Tested-by:` trailer. [Original
-recipients](https://lists.openwall.net/linux-kernel/2026/11/03/2517) |
-| 4.3 Report and testing | The submission records x86-64 testing with
-GCC 16 and Clang 21, including successful fallback builds and matching
-test results. The archive search found the patch thread. Independent
-KernelCI job logs, the architecture count, and the number of affected
-users remain unverified. [Author’s test report](https://www.mail-
-archive.com/linux-kselftest%40vger.kernel.org/msg31423.html) |
-| 4.4 Series | Standalone patch. `b4 dig -a` found a single patch, and
-Brauner identified it as `[1/1]`. |
-| 4.5 Stable discussion | The stable archive returned “No results found”
-for both the exact subject and a query combining `fchmodat2`, `openat2`,
-and `compiler-rt`. |
+## Phase 2: The diff
+- **2.1** One file,
+  `tools/testing/selftests/bpf/progs/get_func_args_test.c`, +36/-0. It
+  adds a function-pointer alias `bpf_get_func_arg_wide` and a helper
+  `check_wide_index()`. Two programs now call it: `test2` (fexit) and
+  `tp_test2` (tp_btf).
+- **2.2** Before the change, only indices 0, 1 and 2 were tested. After
+  it, eight more checks run with bit 32 or bit 59 set: four in range and
+  four out of range.
+- **2.3** It is regression coverage for an out-of-bounds read reachable
+  from the verifier.
+- **2.4** It is test-only with no runtime kernel risk. Its only
+  weakness: it could fail in a tree that lacks the fix, and this tree
+  has the fix.
 
-### Phase 5 — Build-path analysis
+## Phase 3: Git history
+- **3.1** The local file's last change is `c1eee8d1e84fd`. Its blob
+  `1bf47f64d0967` matches the parent of `38dbc3047a2fa` in linux-next
+  exactly.
+- **3.2** The companion's Fixes: target is `f92c1e183604`, first in
+  v5.17-rc1, and it is an ancestor of HEAD.
+- **3.3** The series has two patches: the fix (1/2) and this test (2/2).
+  The fix is already in this tree as `85f8579916b99`, so no other
+  prerequisites are needed.
+- **3.4** The author has an earlier fix-plus-test pair in this tree
+  (`69fdbe63e1691` and `e693da913d2cd`). This series was applied by
+  Alexei Starovoitov, the BPF maintainer.
+- **3.5** The only dependency is the fix, which is present.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The affected entry points are the two
-suite Makefiles. |
-| 5.2 Callers | The selftests Makefile lists both suites in `TARGETS`.
-Its `all` recipe invokes each suite’s Makefile. Direct per-suite builds
-use the same rules. [Target list](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:34) · [Recursive
-build](/home/sasha/linux-cve/tools/testing/selftests/Makefile:227) |
-| 5.3 Callees | `lib.mk` selects GCC or Clang, incorporates `USERCFLAGS`
-and `USERLDFLAGS`, and invokes `$(LINK.c)` for generated C programs.
-[Compiler selection](/home/sasha/linux-
-cve/tools/testing/selftests/lib.mk:3) · [Flags and link
-recipe](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
-| 5.4 Reachability | A user building either suite reaches the affected
-link step. I reproduced it as UID 1000. The failure occurs before any
-selftest syscall runs. |
-| 5.5 Siblings | A selftest Makefile search found the unconditional
-ASan/UBSan pair in these two suites. BPF gates ASan on `ASAN`, and
-nolibc probes a UBSan trap-mode compiler option. |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds the series `[PATCH bpf v2 0/2]` dated
+  2026-10-18; v2 was applied. It was posted against `bpf`, the fixes
+  tree.
+- **4.2** Recipients included the BPF maintainers and reviewers (ast,
+  daniel, andrii, eddyz87, jolsa, yonghong, martin.lau, song), plus
+  linux-kselftest and LKML.
+- **4.3** There is no bug report. The thread has one reply from the bpf-
+  ci AI bot on patch 1/2. It questions only a changelog statement about
+  the raw_tp bound. It confirms the code is correct and that the shifted
+  value fits in 32 bits.
+- **4.4** There are no NAKs. The patchwork bot confirmed that both
+  patches were applied.
+- **4.5** I found no stable-specific discussion.
 
-### Phase 6 — Local applicability
+## Phase 5: Code analysis
+- **5.1** Functions touched: `check_wide_index()` (new), `test2`,
+  `tp_test2`.
+- **5.2** The results are checked by
+  `prog_tests/get_func_args_test.c:40` (test2) and `:44` (test6).
+- **5.3** Traced functions: `bpf_fentry_test2(int a, u64 b)`, called
+  with 2 and 3 in `net/bpf/test_run.c:705`, and
+  `trace_bpf_testmod_fentry_test2_tp` in `bpf_testmod.c:537`. Both exist
+  locally and match the test's assumptions.
+- **5.4** Both program types are TRACING programs, so both hit the
+  inlined expansion in `bpf_do_misc_fixups()`. The fexit path reads the
+  argument count from `ctx-8`; the raw_tp path uses the BTF argument
+  count minus one.
+- **5.5** Not applicable; this is a test.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both local Makefiles contain the unconditional sanitizer
-flags. Both failures reproduced here. |
-| 6.2 Backport difficulty | **Clean apply.** The local Makefile blobs
-exactly match the candidate’s parent in both paths. `git apply --check
---verbose` succeeded. No path or context adjustment is needed. |
-| 6.3 Equivalent fix | The local file histories and current recipes show
-the earlier Clang flag fix but no equivalent link probe. The pre-patch
-build results confirm the bug persists. |
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The fixed code is present at
+  `kernel/bpf/fixups.c:2317-2336`.
+- **6.2** It applies cleanly (`git apply --check` passes).
+- **6.3** The fix is already applied as `85f8579916b99`. This test is
+  the missing coverage for it.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
+- **7.1** BPF selftests. Coverage for the BPF verifier, which is
+  important for security.
+- **7.2** It is active in stable: 31 commits since v7.3 touch the BPF
+  selftests.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for kernel runtime impact. The
-changed files build userspace filesystem selftests. Their availability
-matters to people and CI systems validating the kernel. |
-| 7.2 Activity | The latest 20 local selftest changes show active
-maintenance across multiple suites. The narrower histories show four
-commits touching the `fchmodat2` Makefile and three touching the current
-`openat2` Makefile path. |
+## Phase 8: Impact and risk
+- **8.1** It affects only people running the BPF selftests, such as
+  stable CI and distribution testing.
+- **8.2** Not applicable; no runtime trigger.
+- **8.3** The benefit is regression detection for an out-of-bounds
+  kernel read, which is serious if the fix ever regresses in this
+  branch.
+- **8.4** Benefit is moderate and risk is effectively zero.
 
-### Phase 8 — Impact and risk
+## Phase 9: Synthesis
+- **9.1** For: the fix it tests is in this tree, it applies cleanly, the
+  maintainer applied it and Jiri Olsa acked it, the branch already takes
+  this kind of pair, and it has no runtime impact. Against: it fixes
+  nothing on its own. Open question: I did not build or run the test
+  locally.
+- **9.2** Stable rules:
+  1. Correct and tested: PASS (reviewed and acked).
+  2. Real bug: PASS (it covers a real fix that this tree has).
+  3. Important: PASS (it guards a fix for an out-of-bounds read).
+  4. Small: PASS (+36 lines, one file).
+  5. No new features: PASS (test only).
+  6. Applies: PASS (verified).
+- **9.3** It falls under "selftest accompanying a backported fix".
+- **9.4** YES.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Toolchain-specific. Affected users build either suite
-with unavailable sanitizer runtimes or an incompatible static-link
-configuration. |
-| 8.2 Trigger | An ordinary unprivileged build suffices. Both
-configurations failed on every attempted pre-patch binary in the local
-x86-64 check. |
-| 8.3 Severity | **MEDIUM.** The failure prevents five validation
-programs from building. Its demonstrated impact is lost test coverage. |
-| 8.4 Risk versus benefit | **High benefit for affected builders, low
-overall backport risk.** Both suites become buildable, and default
-sanitizer-capable builds retain instrumentation. The explicit opt-out
-regression is the principal downside. |
-
-### Phase 9 — Decision
-
-**9.1 Record:** The strongest evidence for backporting is the local
-before-and-after result across five binaries, the exact preimage match,
-and the preservation of instrumentation on ordinary builds. The evidence
-against is the changed precedence of `USERCFLAGS` and the incomplete
-probe for configurations that supply link-relevant options through
-`CPPFLAGS`. The decision does not depend on the unverified breadth of
-the KernelCI failures.
-
-**9.2 Record:** The local stable rules explicitly include build errors.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Correct and tested for the reported failures | PASS | Both failures
-reproduced and cleared locally. Both sanitizer-capable controls retained
-instrumentation. The flag-handling limits are recorded in 2.4. |
-| 2. Fixes a real user-facing bug | PASS | Both suites failed to link
-with the original Makefiles. |
-| 3. Important issue | PASS | Reproducible build failure eliminates five
-selftest binaries. Build errors qualify under the local rules. |
-| 4. Small and contained | PASS | Two Makefiles, +26/−10, 68 diff lines
-including context and headers. |
-| 5. No new feature or API | PASS | Only build-time selection of
-existing compiler flags changes. |
-| 6. Applies to this tree | PASS | Exact preimages, successful apply
-check, successful local builds. |
-
-**9.3 Record:** Build-fix exception.
-
-**9.4 Record:** The reproducible recovery of both suites justifies the
-backport to v7.3.6. The observed flag-precedence issue narrows the claim
-that every previously working configuration behaves identically.
-
-### Verification
-
-- **Phase 1.** Located the upstream commit with a path-limited subject
-  search and read its complete message and trailers with `git show`.
-- **Phase 2.** Inspected both hunks, `--numstat`, the common link
-  recipe, and the 68-line diff. Built `fchmodat2` before and after with
-  an explicit sanitizer opt-out and with a runtime-directory override in
-  `CPPFLAGS`. The verbose commands and binary symbols confirmed both
-  limitations.
-- **Phase 3.** Used line-limited blame, path-limited logs including the
-  former `openat2` path, original Makefile contents, author history, and
-  `MAINTAINERS`. `git merge-base --is-ancestor` against adjacent release
-  tags and `HEAD` confirmed both introduction versions and local
-  ancestry.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both
-  messages in the resulting thread. Direct browser and generic HTTP
-  archive requests failed. The b4 archive interface retrieved the
-  discussion and returned explicit no-match responses for both stable
-  queries.
-- **Phase 5.** Traced the top-level kselftest target, suite recursion,
-  compiler selection, user flags, and final link command directly in the
-  Makefiles. Searched sibling Makefiles for sanitizer flags.
-- **Phase 6.** Checked `HEAD`, the version Makefile, preimage blob IDs,
-  candidate ancestry, and clean patch application. Used temporary
-  patched Makefiles with the checkout’s real sources and `lib.mk`. A
-  final targeted `git diff` confirmed the reviewed files stayed
-  unmodified.
-- **Phase 7.** Read the most recent 20 selftest changes and the
-  histories of both affected Makefiles.
-- **Phase 8.** Built as UID 1000 on x86-64 using GCC 16.2 and Clang
-  21.1.8. `nm` checked ASan and UBSan symbols in each binary. `file`
-  confirmed all five GCC static outputs were statically linked.
-
-  | Local configuration | Original v7.3.6 | With patch |
-  |---|---:|---:|
-  | GCC, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
-  | Clang, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
-  | GCC, `USERLDFLAGS=-static` | 0/5, incompatible ASan flag | 5/5
-  static, without sanitizers |
-  | Clang, resource directory containing headers but no runtimes | 0/5,
-  missing ASan archives | 5/5 without sanitizers |
-
-- **Phase 9.** Compared the measured results and diff against the
-  checked-out stable rules. Local verification covered building and
-  linking. Runtime equivalence comes from the author’s test report.
-  Independent cross-architecture KernelCI results remain unverified.
+## Verification
+- [Phase 1] Read the full commit `38dbc3047a2fa` in `linux-next/master`.
+  Its parent is `1c1dda9ba9f3a`, the fix.
+- [Phase 2] Reviewed the diff: one file, +36 lines, two call sites
+  added.
+- [Phase 3] `git merge-base --is-ancestor f92c1e183604 HEAD`: present,
+  first in v5.17-rc1.
+- [Phase 3] Found the local backport of the fix, `85f8579916b99`, with
+  `[ Upstream commit 1c1dda9ba9f3a... ]`. `git describe --contains`
+  gives `v7.3.6~517`.
+- [Phase 3] `git rev-parse` showed the local test file and the upstream
+  parent have the same blob, `1bf47f64d0967`.
+- [Phase 3] Same author's earlier pair `69fdbe63e1691` + `e693da913d2cd`
+  is present in this tree.
+- [Phase 4] `b4 dig -a` found series v2 0/2 dated 2026-10-18. The saved
+  thread has one bpf-ci bot reply, which questions only the changelog
+  and confirms the code. The patchwork bot reports both patches applied.
+- [Phase 5] Grep confirmed the harness assertions (lines 40 and 44),
+  `bpf_fentry_test2(2, 3)` in `test_run.c`, and the testmod tracepoint.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `fixups.c:2333` already
+  has the 32-bit shift. `git format-patch | git apply --check` passed.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf` lists 31
+  commits, including fix-plus-test pairs.
+- UNVERIFIED: I did not build or run the selftest on this tree. The pass
+  expectation rests on the identical test file and the fix being
+  present.
 
 **YES**
 
- tools/testing/selftests/fchmodat2/Makefile     | 18 +++++++++++++-----
- .../selftests/filesystems/openat2/Makefile     | 18 +++++++++++++-----
- 2 files changed, 26 insertions(+), 10 deletions(-)
+ .../selftests/bpf/progs/get_func_args_test.c  | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/tools/testing/selftests/fchmodat2/Makefile b/tools/testing/selftests/fchmodat2/Makefile
-index 4373cea79b794..21f6b0b0cdc8f 100644
---- a/tools/testing/selftests/fchmodat2/Makefile
-+++ b/tools/testing/selftests/fchmodat2/Makefile
-@@ -1,15 +1,23 @@
- # SPDX-License-Identifier: GPL-2.0-or-later
+diff --git a/tools/testing/selftests/bpf/progs/get_func_args_test.c b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+index 1bf47f64d0967..9b0beb58d88d5 100644
+--- a/tools/testing/selftests/bpf/progs/get_func_args_test.c
++++ b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+@@ -6,6 +6,40 @@
  
--CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(KHDR_INCLUDES)
-+CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
+ char _license[] SEC("license") = "GPL";
+ 
++/* Keep the upper index bits: the inlined expansion must truncate them. */
++static long (*bpf_get_func_arg_wide)(void *ctx, __u64 n, __u64 *value) =
++	(void *)BPF_FUNC_get_func_arg;
 +
-+TEST_GEN_PROGS := fchmodat2_test
++/* Both traced functions are called with arguments 2 and 3. */
++static __always_inline int check_wide_index(void *ctx)
++{
++	__u64 a = 0, z = 0xdeadbeefdeadbeefULL;
++	__s64 err;
++	int ok = 1;
 +
-+include ../lib.mk
- 
- # gcc requires -static-libasan in order to ensure that Address Sanitizer's
- # library is the first one loaded. However, clang already statically links the
- # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
- # -static-libasan for clang builds.
-+SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
- ifeq ($(LLVM),)
--    CFLAGS += -static-libasan
-+    SANITIZER_CFLAGS += -static-libasan
- endif
- 
--TEST_GEN_PROGS := fchmodat2_test
--
--include ../lib.mk
-+# Build without the sanitizers when the toolchain cannot link them.
-+ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
-+	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
-+	echo y),y)
-+CFLAGS += $(SANITIZER_CFLAGS)
-+endif
-diff --git a/tools/testing/selftests/filesystems/openat2/Makefile b/tools/testing/selftests/filesystems/openat2/Makefile
-index d848aac96bded..2f712dfcbf75c 100644
---- a/tools/testing/selftests/filesystems/openat2/Makefile
-+++ b/tools/testing/selftests/filesystems/openat2/Makefile
-@@ -1,17 +1,25 @@
- # SPDX-License-Identifier: GPL-2.0-or-later
- 
- CFLAGS += $(KHDR_INCLUDES)
--CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(TOOLS_INCLUDES)
-+CFLAGS += -Wall -O2 -g $(TOOLS_INCLUDES)
- TEST_GEN_PROGS := openat2_test resolve_test rename_attack_test emptypath_test
- 
-+LOCAL_HDRS += helpers.h
++	/* The index is truncated to u32, so these select arguments 0 and 1. */
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 32, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 1, &a);
++	ok &= err == 0 && a == 3;
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 59, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 1, &a);
++	ok &= err == 0 && a == 3;
 +
-+include ../../lib.mk
++	/* Out of range: -EINVAL and no store into the destination. */
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
 +
- # gcc requires -static-libasan in order to ensure that Address Sanitizer's
- # library is the first one loaded. However, clang already statically links the
- # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
- # -static-libasan for clang builds.
-+SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
- ifeq ($(LLVM),)
--    CFLAGS += -static-libasan
-+    SANITIZER_CFLAGS += -static-libasan
- endif
++	return ok;
++}
++
+ __u64 test1_result = 0;
+ SEC("fentry/bpf_fentry_test1")
+ int BPF_PROG(test1)
+@@ -63,6 +97,7 @@ int BPF_PROG(test2)
+ 	/* return value */
+ 	err = bpf_get_func_ret(ctx, &ret);
+ 	test2_result &= err == 0 && ret == 5;
++	test2_result &= check_wide_index(ctx);
+ 	return 0;
+ }
  
--LOCAL_HDRS += helpers.h
--
--include ../../lib.mk
-+# Build without the sanitizers when the toolchain cannot link them.
-+ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
-+	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
-+	echo y),y)
-+CFLAGS += $(SANITIZER_CFLAGS)
-+endif
+@@ -162,6 +197,7 @@ int BPF_PROG(tp_test2)
+ 	/* not valid argument */
+ 	err = bpf_get_func_arg(ctx, 2, &z);
+ 	test6_result &= err == -EINVAL;
++	test6_result &= check_wide_index(ctx);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
