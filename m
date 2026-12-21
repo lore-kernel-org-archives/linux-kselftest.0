@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852158;
-	b=LtpMebQ2w8j1ydAoEtJHVYH+K0UJcap1ptKMSql1r9L6WW+YO/dN+F6W7kiXX8kEcGH6
-	 t+un73UsWhaZxBYya00WmUCpMZ5UhfrcCDyijt0aSuyzuA6pI4y0VfGEMAnA1xkm9O3Xg
-	 2KfhIje4P7QtIr+yQcjLgg33f5mZLxkIVGm7JpZZ0dOSshDonfbzzTBOWuc3bp4UhfyTD
-	 xqyz02FO50NJ4WTLuCsvC6KRDKj1A8OfH1TKrHag3ZrQ270FMYmjEecdpfCoT4acb43mv
-	 sVOjp/U9Q1nbucVWxYpCjutB7jvBsK5mId2b57BBjPr+lCJ2U+rhRlOJxZKzJdzwRnw==
+	t=1797852941;
+	b=tivVYhL+yhzBubxEpu9MrdEUONc3TweYYt/qkEuMrQZN9mCyYlusWt2AoIYbvnTWBaAx
+	 33fu5HS9CYoaUK7HeJVv930F3bY6CbreG67JdjgddsUhJV+Ovf5EhAZHU32ibPe9/cHia
+	 NR7BRKhF/MgZf8EzUTOUja4cYzWJrdAfhZCUXyQvHftD5HieCfPB3iJLOcevbU1S/82VW
+	 ukDlU5vkl2+glAsLm+4Val8XSZegdXVmzBdlg9K5UsZ9XMrXuOFiGStj8IMh85NfjViIc
+	 cUzOFHBTJ5AQtzLBN/tYNJ9Abk5/6fpw/Kb7WyB0EFS6/mKbgUZZFOoOEI07oG9sA6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852158;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-	b=w+39HG7ztA0iT+7xU6bnkdGMxgpxE8LHtNrkKaeQBEMUIH+e26sZCqmYxOXY1c/hhd+m
-	 AVdIyvD92VWK7NVQcesHJIQmT0VQi4XUyjopK1OT4rfKTwpQeMlRM9C5/DupgyZRJpitc
-	 i6yWG8TJyDL4YQArDKC6avFd3wKeCiN/dkgPNUeHd5PoUbUjhyklqg1uhEUJcRxUfRZoY
-	 nLGzwmfS4w1HNe4JqRM5DeG0rrqVuiJor53eyZ6enNzWLfKy6SwMZNEP71F7KwLbdWBQk
-	 bemSNcXT185HnX2Jj6Jico+QJxLo5L8tzWT0QnXfc4vPvxEpw6pUnw8eIfNm3s/A+RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852941;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=0yKG6KGENxMEF/VHW11nMR6+HWoYyDS73/FWX/fqoPU=;
+	b=ccgOb+XPemnaX9iwHkCTdI6QZwis6kOItsaDBwElX/rttsm4a+WTAO3XVm8RCmmwQLbG
+	 SN+gE/otyrNlconq83XJXre/wH22XmaUQPWqQp54s/SAm3P4+BN4IJxNC6mMoIX93QuMf
+	 B6nW9nA0TutA8vlvkua35tVY79MKl5AkWJbf4715Dn9mQBu3hU9Pu49JMFmN6ERUFoiM4
+	 V9sLf73zkms7F867WebRs7GnVlHKDCRLsqs1qAx1VTFSRIPnOVjV/DI+hOdtQ5/rFHoc0
+	 asnU9LNMkTuzNaFjfwRJ2U2xCaC+YMVMLPJ2T1qxNageR7X9UMRDm3KiozxPsd1gKhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663AC606A334;
-	Mon, 21 Dec 2026 11:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663AC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797852158; x=1829388158;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-  b=avZ7SrsOu4ZY497SNgKoeyeq77BK7nfQYE8nr8EzUj10HRReYYkhDWa+
-   DnZohhZv8oSuxAyvfuVWOVy/mCoh/pTaZ31P6O1yOAeQLrjMrf43pAgEo
-   Y7tBrkJCFpvXAPwnxG9qRswzvwhyUX9tP0NDvsQTR4wisO4BrD0oxo2JD
-   3ctTABwhFlXLX6VbXB6OuhExFESyOGtD89wLSmpCwLhdTXcHrqiVCjXdi
-   CkvpDxtkvYtbhSZz1n3/x/0Zjlfik+i3e8XNgNPVT1+4Xb1bu2Mbfbe6A
-   HmLNYVHczgh8Ni9tZmNw6Us/lEsqRHigVQeFvjngTc4jYUuiQvjxJGg2o
-   Q==;
-X-CSE-ConnectionGUID: NH55cUAPS0aCmgoDBksz6w==
-X-CSE-MsgGUID: M2iZ2fMHQNaqjbBN4L4qkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6817578"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6817578"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:22:37 -0800
-X-CSE-ConnectionGUID: nvoWnDAuQse0IU9Elnv65w==
-X-CSE-MsgGUID: /mTJgE1eT/CLvbkfKqXxhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20361773"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 03:22:33 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfbTH-000000000Nv-0Sl8;
-	Mon, 21 Dec 2026 11:22:27 +0000
-Date: Mon, 21 Dec 2026 12:21:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <20261221121842.6RpCe6Ib-lkp@intel.com>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EC5C606A6A4;
+	Mon, 21 Dec 2026 11:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC5C606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxS_AHDylrRtMqAA--.51014S3;
+	Mon, 21 Dec 2026 19:35:35 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxxMwADylr2ew_AA--.33676S2;
+	Mon, 21 Dec 2026 19:35:30 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: BPF: Advertise JIT support for kfunc
+ ret_reg_pair
+To: Yangyang Lian <lianyangyang@kylinos.cn>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Yonghong Song <yonghong.song@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Hengqi Chen <hengqi.chen@gmail.com>, Huacai Chen <chenhuacai@kernel.org>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <b430676f-d670-02ae-05ef-1ed2185c811a@loongson.cn>
+Date: Mon, 21 Dec 2026 19:35:28 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,50 +60,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+In-Reply-To: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJDxxMwADylr2ew_AA--.33676S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7Zr47CF48Zw1kJFy8WFWkZrc_yoW8uFy8pF
+	WfGw4Ykr1DGr43JFn7Xa1jqr4fAFy3XFW5Kr10kryDuwnxJrWIyr4fKayq9as8u34rWFWY
+	vw4xXa9xCa1DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUUx529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUPab4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUAVWUtwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	AVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67
+	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIY
+	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+	v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8
+	JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcbAwUU
+	UUU
 
-Hi Chris,
+On 12/21/26 5:21 PM, Yangyang Lian wrote:
+> The verifier rejects a kfunc returning more than 8 bytes unless the JIT
+> declares support for the R0:R2 return register pair. LoongArch already
+> satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
+> integer return register per the LoongArch psABI, so the upper half of a
+> 16-byte return naturally lands in BPF R2 and needs no extra move. The
+> lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
+> after every call.
+> 
+> Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
+> true, like arm64 and riscv64 do. Enable the aggregate_ret_kfunc_precise
+> selftest on LoongArch and allow the i128 kfunc in bpf_testmod there so
+> the new capability is covered.
+> 
+> Testing:
+>    On LoongArch64, with the selftest enabled but without the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:FAIL
+>        "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
+>         supported by JIT" (-EOPNOTSUPP)
+> 
+>    With the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:OK
+>      Summary: 1/1 PASSED, 1 SKIPPED, 0/0 FAILED
+> 
+> Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
+> ---
+>   arch/loongarch/net/bpf_jit.c                            | 5 +++++
+>   tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c | 2 +-
+>   tools/testing/selftests/bpf/test_kmods/bpf_testmod.c    | 4 ++--
 
-kernel test robot noticed the following build warnings:
+Please split this into two patches:
+one for the JIT changes and one for the selftests.
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+Usually, the loongarch-next tree takes the JIT patches,
+while the bpf-next tree takes the selftest patches.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221121842.6RpCe6Ib-lkp@intel.com/reproduce)
+For now, please submit the JIT patch to the loongarch
+and bpf lists.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221121842.6RpCe6Ib-lkp@intel.com/
+It is also recommended to send the selftest patch as
+[PATCH RFC] to the loongarch list only (without the bpf
+list) so reviewers can easily test it.
 
-All warnings (new ones prefixed by >>):
+Once the JIT patch lands in bpf-next (i.e., after the
+trees converge), please formally send the selftest patch
+with [PATCH bpf-next] in the subject to bpf@vger.kernel.org.
 
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
-   Declaration is '.. c:function:: unsigned int jiffies_to_usecs (const unsigned long j)'. [duplicate_declaration.c]
+Also, when preparing the selftest patch, please enable all
+the remaining related test cases.
 
+Thanks,
+Tiezhu
 
-vim +10 Documentation/ABI/testing/sysfs-kernel-liveupdate
-
-     9	
-  > 10	What:		/sys/kernel/liveupdate/incoming/state
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
