@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797806524;
-	b=A5ut8USi+w1tsVJuoKbdECw93dHe04PTA5bjRXriWhvgbjzJ+diBcR1W2GdbRA9W5Hof
-	 Flq/iHPLXLdYXnm/j7dM8NddxRO6nlTlAGD47tK2xvZsVfshWrSsL/eIfs8ybS6rV20LG
-	 CNoMyxcF2SSZqsZhQ6159aKa1rd2573tYp8daZjNmR1VhHXJkuprGtUmDASTuxOE/0YNw
-	 e1quVL4wTuqOSvnwh7rN/7nErMNAQ9Uduh5pSiP/9Id3N+zziwL9ijl3sofahiNHENHxb
-	 wMAB+syD53wIwSXpUO+f51VZFEWAH2O6ta14JkOHScm7Lvkg8V3Pj7iSexCcdvBOpPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	b=2oCgitnEk4Ll0eNBSO19Oks2ILrrGlEq+hNSMZJQTzZiDPgZV0kfGBNPuk60K4MkcvCQ
-	 HXPR66ydwLoUNHrofoSy9WMwcO8ZiKWNpSLZMWc8o4EJOOEf5nqWTrnKTruTogn1anfFm
-	 VkwR3hNtdC71NSlpfhdS32VAs3n53BfJLcUg1inbVIkFxby62o+rFi38gyiVWKloLUSg6
-	 Iq+yqsvw+N7R8oKhLkaM4GEalKksWQaS93PvbIh14LgplL0uEIRme39Cxbx3UzoMR96hl
-	 MtJjI8PTkI6QIxLO63PEwziaxNsQjE0D2KL9VA9fJ1xwQgS/rg2eSgkV21/q+ijXE8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbrewAPl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241BA60A2605;
-	Sun, 20 Dec 2026 22:42:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbrewAPl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797806523;
-	b=QeiXyGgUZXsI1BVEiXqTZ/s1zIZozr5EilqTYl4Dk5hGHeB6kCgZUAebR6q3t+Ao4pq7
-	 CUjFpm8eIXwj3Cmi/Qi2X4XNLc4zRYRh1Ag4CA0EUe0WtHgwQFSxvxllt5OfIOsT4bj1G
-	 kVTeYefcxW2zYTKfAktRsChsCXw/UXkrUHJ86Shyf+5UGUHladydh2e5/ZOuEyoCFO4O0
-	 UAkjsMBqHkp63uULbzb4wG9BOOL0Kd7HAQ9kQmPnifFAfWbZTld+1MrSkdFx+NRzqCnF0
-	 UgQex09YhZr9Dwwoh5Z6FjUQbW3rBgyBn7QVk4D0BeVNPGP6I35Keak+fAHT78GsHhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797806523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	b=OR8LzH7xUAAY3ocdfJTDgDPSMQY5xHUlTEdsucIk23BBaIl7eYBpt+UiwgqOagSMrXVq
-	 rU1iD2mTaOpF8u7F/CyMETG+2+otk50jYcF9UaOXtB7NyZO1ceQc+6DLl533WSvUX4+iw
-	 A4csbikPL3tw6rLgrFemECXd/1OFwfQE3F7Aoe73phFuYexwddeI5oeK4P4ih4FGCyKhZ
-	 BmxlvxDsKOZtdaAShpOq424FwiF5FmNVpn2hwIKS7O9uulYax/4awSFsVv9A0raEnV3ed
-	 VJIWM1BGTLvOEK2AhLGO4caPXgRnVY5ZeOIrwRqBXx8iHDF23mCMPt7baBWrYs9G5iQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797812156;
+	b=Eg/VE1y7mp7eM6I7a+2H6IwOdltfHzprcs4xNbk8IxwwxdWebMIIDYSp+O1ch72yLlpT
+	 xsD/hwSvGK7DQE0C5nsjOlpMCOGgFb4aDFZPbMqwsfbEDVpja/P+dUXQtZ3hpuY5bw332
+	 iBCQcuASqI++38GkcuhGVSon5xHWaTDZO/HVPl88LuC+e09H2Jy3/N/7vDv4t3mVWRa8f
+	 rzY06tyUzLVWObg5e37YqVtNIeMpOWdUYsaWEuA+TJaYWsKL1sKz5J36xDizu/YKBi9Fm
+	 +RTIh0Z+GPJi+0+anmZh7Gk/C++zMO7uzd+5rhyH8cfr/MZ7y4dwhCY0SCCdBy/ZqXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b0XJoZu+mxo82sijkfhy8rY16lmHzrSVRyU1B7LBMVg=;
+	b=VQ8DLJZzvQA+CFivck1wl/2Vu+hRFcDy/WunXhH452MmeUEPpjfcOBoCtOthKaAcoaGt
+	 +12qfjusCi0s4bCYmIbKvDqqHl7k5QXraQzdQuu8MZE/MdlcXnFrMil7cWDNaFZM0AFRP
+	 DEMExLSorRhfEbah0AxtMgcH4gMHVjSdu3Gp5H+nXz3Pui2eJQmuy511zbT6JGyfYYA2b
+	 nIIHRtmQuJ/awNjsGUwn1/Zr7tvM2Aymd1zrARG+uaTnK6+FT5Z2ZHllCqNRyRMebWCPC
+	 cwHupir/fhPWalONKewOSA7FEEEuZb5YGY84BPjvYIfYySG/mqkJ7EtWuQIbYslcOLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SGpudBtQ;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 880321F000DC;
-	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806523;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LbrewAPlZ0/3gMCazrxnhg7V4iKSGXL6OAednu7N0j7erOGtCV8B7K2DEvZu+CT0+
-	 LskIoXTI5m6H1oTfec7z98O3dTQ++X2TlLXqPLKcONcaoxixGX6gxtZNMApSnX7Otz
-	 aHpxFekELKogIWB30mVgPruIUj38H+JXKOhPkuqVc4409CVTZiouog/Q3lmwBa4aa1
-	 3FLpwLyBeXoNZCwZUdGQbPSFYgLdrAUxDgSnl6Fp2jIreUXKRnjLzqGKswMqdVzB4B
-	 0K5teHE+RXm7yMaL0CEqkjImrP5xSQUpl/1lfNdS4u5MeHThooWwYf75ZqKogZNY5k
-	 PBMdMHM3THRAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0E29F55E0E;
-	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Sun, 20 Dec 2026 23:41:55 +0100
-Subject: [PATCH RFC v7 3/5] docs: net: document the LISP devices
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0B5606A32F
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 00:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0B5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SGpudBtQ
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2761c69fbso8389138c88.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 16:15:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797812155; x=1798416955; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b0XJoZu+mxo82sijkfhy8rY16lmHzrSVRyU1B7LBMVg=;
+        b=SGpudBtQSGeQ/2aMXEpbPQYdO6x1wyRs084KIQ25F/2TXudAJkrk4nA+22HLdkNpxP
+         vaJTiHfK53P/rD9NQyKM4BydBv8SOWc/iXAeXOR3HzjPwORTAoBgYEkJimswia5orJXw
+         5R4yWDblNgd+4WsV75KCx89XshJtKyBkVpalOVko9QTkwMPTiYYhuFIu7eTQPPkEdSQ4
+         PH4mDdOrsgls5DsTJyLhTa6EH3er+fIcvUooeN2w7Ke3LknJmiND36olQhMgCqz68t0T
+         4hd5du/6fzxmbUR3XO573DT99tpszCakVBdnIkrKSB08YtgeZHF3X1/agGMNTPbITaAU
+         z5pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797812155; x=1798416955;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b0XJoZu+mxo82sijkfhy8rY16lmHzrSVRyU1B7LBMVg=;
+        b=h2QX967+iUZ4o8P1NfR29gkj/D9uv4ezga/NM8NFFw3qaPsALhS0xBcS3cUfMKS/U7
+         8HoY/IxhLakIYWWceuTu9G4zC17QfNEqxAEDLr5WNhjClag0Rf0C/QlJk8z3DBI46yAw
+         nLqfMtywLy5vUS3IrQ/BqLnfh7InBiVG3DiHVH4R+eaEHovJaYzRdiMweF+st+ZUDHtq
+         3VXQufVz13HHMjQWXYGfGIAVUxD0snRKwE+0676ke+zVTiZNAxHd0iWlNryjsRrudXtK
+         tWUQUot7cxLQB7ERDVkqDY/yh6YIZb6ANtSduLnxe39lnD+kP/nPunCdXmF7fXKV5mzt
+         1Z1g==
+X-Forwarded-Encrypted: i=1; AL+hErFZelzIsQoH0j9GA+GEDPu4t4okQnBh3uj0yGqYEeDan5eK2PaBdPANRYUe3tdtSzOwF5oVGOx99zOPEp0ZF+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG518GuRh0JICW8gbL89CHTA9CgQ/DF2vuj3zjyGyYu7V1VcJkH
+	0jT1ZUk1Pi8LsskHb1vuKlMu6SX3w1zn6KOtiMMZEuzYS6XyXc0PBnTE
+X-Gm-Gg: AZFdTZcx5+WdEPRmOhiP31OfVtWNk2Ut2CWZ/IofixdPDCMsQuWInIb+DOOuqJBuwwL
+	8nz/r5jjVh3yVHSgPvBwLHjIpf54O+T+ZBA/DpgYC6ETjBixYKZXlS38OtefFsyXJWctuFkwyEZ
+	q+TbC0cs7+9QSCbHRndW0Xd4RXPu4sikLRbd3XFULARU982Fv89s7UGQD8eQS4pHK1F9TKA2VEH
+	sImfcJfpffoTjlUhj+2ldLteHS4FkUi3yA30Wk/L0AdkDl30hzpGsjJ2ZEzEps+TeqjeE1b/IA3
+	7IQFJmyhSQguK3kuSKQvqRN9ii+g+G96Ha7N1WloipJSAC6TuWYyugn744p2v9FlTcyqVqrwIQD
+	65+lmYJGBw/MTOmzk0JTr/8XjUjTTnxt9OvfS5OhD+/6IUCfaSjw9uNPDa3yxK9g3ZusYmzMgXH
+	DqZs31NXBEgtgFIHlfIiQ6yy+961jDShHs0v46Mky234XN+9/iA0S2TxamDIbJrO9zPcaZvFRaK
+	5Qxd5qwAK922VLUaeh1E93PG4reqX1yStSlRkF+9v/jCeVtncbdoLxjPa3r34ZXwgRLYOAK3QbP
+	HJT5rD9NV5BcA/yYmI+R6RoVItveU6Swzsp2TDh1WWGtbv4/w9hEoA6P/9XWDMdT0X1xAuwd4V1
+	KVJODOY0PTT765ZSVomohoOp/o1hlvuEFWnH0cZx3Cg1L5MhCDRPhd+DAL37zWxmuY035oiNdQR
+	V4FuSSlzpgUem1fFjA1hv/WXI=
+X-Received: by 2002:a05:701a:694a:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1c1498d5903mr5516559c88.1.1797812154598;
+        Sun, 20 Dec 2026 16:15:54 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm19239306c88.7.2026.12.20.16.15.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 16:15:54 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Austin Schuh <austin.linux@gmail.com>
+Subject: [PATCH net v2 0/9] sctp: fix abandoned messages, late fragments and partial delivery
+Date: Sun, 20 Dec 2026 16:15:42 -0800
+Message-ID: <20261221001551.3139473-1-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,311 +107,161 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-for-upstream-lisp-v1-v7-3-5a9c59f1870e@free.fr>
-References: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
-In-Reply-To: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Danielle Ratson <danieller@nvidia.com>, 
- Stephen Hemminger <stephen@networkplumber.org>, 
- Willem de Bruijn <willemb@google.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806519; l=12300;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=bgUmkOr0Dtkcvy8L3T6n0O17EWU/wGS57LelrKsxa8M=;
- b=Xj/o160aN4gHQWibSOVMGJTsZdr9HmsK5FVq2XHDhLwxqD0+kI+hE9abUCIzotPQkGrTyLl38
- hGRS8Ky7La3DQlcMVnVDBheKURbfhBjQdTLmbWYZFRtudQfXLBOblpl
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Vincent Jardin <vjardin@free.fr>
+This series fixes six problems in the SCTP data path, found while working
+on our userspace SCTP message bridge application, which uses PR-SCTP,
+and adds selftests that reproduce each of them on an unmodified kernel.
 
-Describe the LISP devices, how the routes and the nexthops
-give the RLOCs and what checks the sources of the packets that a
-device decapsulates.
+Sender, PR-SCTP:
 
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
----
- Documentation/networking/index.rst |   1 +
- Documentation/networking/lisp.rst  | 213 +++++++++++++++++++++++++++++++++++++
- MAINTAINERS                        |   1 +
- drivers/net/Kconfig                |   3 +-
- 4 files changed, 217 insertions(+), 1 deletion(-)
+ 1. A message abandoned after part of it was sent and acked, because its
+    lifetime ran out or a message of higher priority pruned it, is never
+    skipped: the unsent rest is freed without TSNs and no FORWARD TSN is
+    sent, so the receiver waits for it forever and the stream, then the
+    association, stalls.
+ 2. If the chunk a transport is timing for RTT is abandoned, RTT
+    measurement stops for good on that transport, and the RTO stays where
+    it was, backed off or not.
 
-diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
-index 44a422ad3b05..f2bc062f80d8 100644
---- a/Documentation/networking/index.rst
-+++ b/Documentation/networking/index.rst
-@@ -69,6 +69,7 @@ Contents:
-    kcm
-    l2tp
-    lapb-module
-+   lisp
-    mac80211-injection
-    mctp
-    mpls-sysctl
-diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
-new file mode 100644
-index 000000000000..6aa789776577
---- /dev/null
-+++ b/Documentation/networking/lisp.rst
-@@ -0,0 +1,213 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
-+
-+=============================================
-+Locator/ID Separation Protocol (LISP) devices
-+=============================================
-+
-+LISP separates the addresses of the hosts, the endpoint identifiers (EIDs),
-+from the addresses of the routers that the hosts are reachable through, the
-+routing locators (RLOCs). A LISP router, an xTR, carries the packets that are
-+sent to a remote EID over UDP to an RLOC of the site of that EID (:rfc:`9300`).
-+
-+A LISP device is the data plane of an xTR. It encapsulates IPv4 and IPv6
-+packets in a LISP header, UDP port 4341, and an IPv4 or IPv6 header, and it
-+decapsulates what it receives. The family of the RLOCs is independent from the
-+family of the EIDs.
-+
-+The kernel has no LISP control plane and no map-cache: the association of an
-+EID prefix with its RLOCs, a mapping, is a route. Its nexthop gives the RLOC as
-+a lightweight tunnel encapsulation, ``encap ip`` for an IPv4 RLOC and ``encap
-+ip6`` for an IPv6 one, and has the LISP device as output device. The routes are
-+configured, or installed by a LISP control plane in user space (:rfc:`9301`)
-+as any routing daemon does. A packet whose destination has no route with an
-+RLOC is not resolved by the kernel.
-+
-+Devices
-+=======
-+
-+There are two kinds of LISP devices.
-+
-+A device (1) with an instance ID sends and receives the packets of that instance::
-+
-+  ip link add site type vrf table 10
-+  ip link set site up
-+  ip link add lisp101 type lisp id 101
-+  ip link set lisp101 master site up
-+
-+It is meant to be in the VRF of the EIDs of the instance: what it receives is
-+routed in that VRF, and the routes of that VRF send to it. A site has one
-+device per instance, whatever the number of remote sites.
-+
-+A device (2) that collects metadata receives the packets of all the instance
-+IDs that have no device of their own::
-+
-+  ip link add lisp0 type lisp external
-+  ip link set lisp0 up
-+
-+The instance ID then comes with the RLOC, as the ``id`` of the encapsulation
-+of the nexthop. The packets that the device receives have it in their tunnel
-+metadata, where a routing rule (``ip rule add tun_id``), a traffic control
-+filter or a BPF program finds it.
-+
-+The device sends with the ``id`` of the encapsulation, from 0 to 16777215,
-+even when another device has that instance ID: what comes back is then
-+received by that other device. A packet with a larger ``id`` is dropped and
-+counted as a transmit error.
-+
-+A device with an instance ID takes the packets of its instance only while it
-+is up: while it is down, they go to the device that collects metadata, if
-+there is one.
-+
-+Both kinds take the RLOC from the tunnel metadata of the packet. A packet
-+without metadata, sent by a route that has no encapsulation, is dropped and
-+counted as a transmit error.
-+
-+A packet that does not fit the path to the RLOC is dropped and counted as a
-+transmit error, unless it is not larger than the minimum path MTU of its
-+protocol, which goes in an outer packet that may be fragmented. Its sender is
-+told the size to send (:rfc:`9300`, section 7.2), unless the metadata come
-+from a traffic control action or from a BPF program, which give the packet no
-+route that an error can take.
-+
-+``id IID``
-+  The instance ID, from 0 to 16777215. The header of the packets of the
-+  instance 0 has no instance ID, and a packet without instance ID is received
-+  by the instance 0.
-+
-+``external``
-+  The device collects metadata.
-+
-+``local ADDR``
-+  The source address of the packets that are sent to an RLOC of the same
-+  family, a local RLOC. It can be given once per family, and it is a unicast
-+  address of global scope: a loopback or a link-local address is refused. A
-+  source address in the encapsulation of the nexthop is used instead. Without
-+  either, the route to the RLOC gives the source address.
-+
-+``link DEVICE``
-+  A generic option of ``ip link add``, before ``type lisp``. The packets are
-+  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
-+  VRF device, by its own routes otherwise. The LISP device receives what
-+  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
-+  link that is in no VRF, the RLOCs are in the main table. The LISP device
-+  sends through the VRF that ``DEVICE`` is in now, but receives from the one
-+  it was in when the LISP device went up: after ``DEVICE`` moves to another
-+  VRF, set the LISP device down and up, then install its nexthops and routes
-+  again, which the down removed. The LISP device is removed with ``DEVICE``::
-+
-+    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
-+
-+The devices that have the same VRF of RLOCs share their UDP sockets, one per
-+address family. The sockets are in the network namespace of ``DEVICE``: the
-+one that the LISP device is created from, unless ``link-netns`` names another
-+one, which the LISP device is then removed with. Per VRF of RLOCs, one device
-+has a given instance ID and one device collects metadata: the VRF that a
-+device was set up with while it is up, the one of ``DEVICE`` otherwise. The
-+sockets of a VRF and those of the main table cannot coexist: the RLOCs of a
-+network namespace are either in VRFs or in the main table.
-+
-+Mappings
-+========
-+
-+The RLOC of an EID prefix is a nexthop, shared by the prefixes of the same
-+site, or a group of nexthops for the RLOCs that share the traffic::
-+
-+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
-+  ip -6 nexthop add id 2 encap ip6 dst 2001:db8::1 dev lisp101
-+  ip nexthop add id 3 group 1,3/2,1
-+
-+  ip route add 10.1.0.0/16 vrf site nhid 1
-+  ip -6 route add 2001:db8:1::/48 vrf site nhid 3
-+
-+An IPv6 nexthop is used by IPv4 and IPv6 routes. With the device that
-+collects metadata, the nexthop gives the instance ID too::
-+
-+  ip -6 nexthop add id 4 encap ip id 102 dst 198.51.100.1 dev lisp0
-+
-+A route can carry the encapsulation itself, without nexthop object. This does
-+not scale with the number of RLOCs: the IPv4 routes that only differ by their
-+encapsulation are compared with each other when one is added.
-+
-+A group counts the packets that it forwards to each of its nexthops
-+(``ip -s nexthop``).
-+
-+A nexthop is removed with its routes when the device goes down.
-+
-+Header
-+======
-+
-+The device sends the LISP header with the instance ID of the packet when it
-+is not 0, and nothing else: no nonce, no locator status bits, no Map-Version.
-+It ignores them in what it receives, and it drops what is encrypted
-+(:rfc:`8061`).
-+
-+The outer header has the DSCP and the TTL of the packet, unless the tunnel
-+metadata set them, as the encapsulation of a nexthop can. It has the ECN field
-+of the packet too, except a congestion mark, which stays in the packet
-+(:rfc:`3168`, section 9.1.1). A packet that is received gets the DSCP of its
-+outer header, the congestion that this header reports (:rfc:`6040`), and its
-+TTL when it is lower.
-+
-+The UDP source port is a hash of the flow of the packet. The UDP checksum is
-+0, also over IPv6, unless the tunnel metadata ask for one, as ``csum`` in the
-+encapsulation of a nexthop does. A packet is received with or without a
-+checksum.
-+
-+Checking the IP sources
-+=======================
-+
-+The device decapsulates what comes for its instance ID, from any RLOC: it
-+does not check the source of a packet. What the kernel has for any device
-+applies to it.
-+
-+The reverse path filter of IPv4 checks the source EID. With ``rp_filter`` set
-+to 1 for a device with an instance ID, a packet is dropped unless the route to
-+its source sends to that device, that is, unless its source has a mapping in
-+that instance. The packets that it drops are counted as
-+``IPReversePathFilter``::
-+
-+  sysctl -w net.ipv4.conf.lisp101.rp_filter=1
-+
-+The kernel uses the larger of the value of the device and of ``all``. The
-+value 2, the loose check that some distributions set for ``all``, differs only
-+for a device that has an IPv4 address: without one, as in these examples, it
-+is the same check.
-+
-+IPv6 has no ``rp_filter``: the ``rpfilter`` match of ip6tables, or the ``fib``
-+expression of nftables, makes the same check::
-+
-+  ip6tables -t raw -A PREROUTING -i lisp101 -m rpfilter --invert -j DROP
-+
-+These checks do not look at the RLOC that a packet comes from. With mappings
-+that user space installs when packets need them, they drop what a site sends
-+until the mapping of that site is there.
-+
-+They do not look at the instance ID either: their lookup has no tunnel
-+metadata, which a routing rule with ``tun_id`` needs. With a device that
-+collects metadata, the source is checked in the tables that the other rules
-+give, not in the table of the instance of the packet.
-+
-+The packets that a device that collects metadata receives have the RLOC that
-+they come from and their instance ID in their tunnel metadata, which a traffic
-+control filter matches with the source EID. These filters accept an EID
-+prefix from the RLOC of its site and drop what else the device receives,
-+which the last one counts::
-+
-+  tc qdisc add dev lisp0 clsact
-+  tc filter add dev lisp0 ingress protocol ip pref 10 flower \
-+      enc_key_id 102 enc_src_ip 198.51.100.1 src_ip 10.1.0.0/16 action pass
-+  tc filter add dev lisp0 ingress pref 100 matchall action drop
-+
-+A device with an instance ID gives its packets no tunnel metadata: nothing
-+checks the RLOC that they come from.
-+
-+LISP does not authenticate the RLOC that a packet comes from: any host that
-+reaches the UDP port 4341 of the xTR, at any of its addresses in the VRF of
-+the RLOCs, can send to an instance, with a source EID that these checks
-+accept. Where the RLOCs of the sites are known, filter that port to them, with
-+netfilter or in the network of the RLOCs.
-+
-+With the RLOCs in the main table and ``net.ipv4.udp_l3mdev_accept`` set to 1,
-+the sockets also receive what comes to that port in any VRF, the VRFs of the
-+EIDs included: leave it at 0, or filter the port in these VRFs.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f3f48cacded..4fd5dc8737a8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15509,6 +15509,7 @@ LISP DATA PLANE DRIVER
- M:	Vincent Jardin <vjardin@free.fr>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/networking/lisp.rst
- F:	drivers/net/lisp.c
- 
- LIST KUNIT TEST
-diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index 16f398a7a87f..c18fdb9817ee 100644
---- a/drivers/net/Kconfig
-+++ b/drivers/net/Kconfig
-@@ -280,7 +280,8 @@ config LISP
- 	  (LISP, RFC 9300): a tunnel device that carries the IPv4 and IPv6
- 	  packets of an instance ID over UDP, to the routing locator (RLOC)
- 	  that the route or the nexthop of their destination gives as a
--	  lightweight tunnel encapsulation.
-+	  lightweight tunnel encapsulation. See
-+	  Documentation/networking/lisp.rst.
- 
- 	  The mappings of the destinations to the RLOCs come from user space,
- 	  from a LISP control plane or from the configuration.
+Receiver:
 
+ 3. A fragment of a skipped message can arrive after the FORWARD TSN.
+    For an ordered message, the receiver then aborts the association.
+    For an unordered I-DATA message, the fragment is merged into the
+    next message.  With DATA, fragments that arrived before it are not
+    freed either.
+ 4. With fragment interleave on, messages that waited in the lobby during
+    partial delivery are overtaken by the ones the reassembly queue
+    releases when it ends.
+ 5. With SCTP_PARTIAL_DELIVERY_POINT set, partial delivery starts with a
+    gap below the message: an ordered message is handed over ahead of
+    the one before it, or the stream stalls.
+ 6. A FORWARD TSN about an earlier message, retransmitted ones included,
+    aborts a live partial delivery, losing a reliable message and
+    stalling its stream.
+
+Patches 7-9 add the selftests.  7 and 8 add cases to sctp_ifwdtsn.sh for
+1 and 2.  9 adds sctp_inject, a scripted peer that sends exact chunk
+sequences over AF_PACKET, for 3-6: the orders that trigger them only
+come up by chance with a real sender over a lossy link.  Each fix names
+the cases that fail without it.
+
+The fixes are independent, except that 6 needs 5: a partial delivery
+that 6 no longer aborts could have started with a gap below it, and then
+not continue.  They should be backported together.
+
+Testing: on net/main (base below) in a virtme-ng VM with KASAN, lockdep
+and kmemleak:
+ - each commit built and run on its own against the final selftests:
+   every case for a fix fails until that fix and passes from then on,
+   apart from a few that check what net/main already gets right, and
+   on the tip the sctp_ifwdtsn cases for 1 and 2 pass 10 runs out of 10
+   and the sctp_inject ones 5 out of 5;
+ - with any one part of a fix taken out (each of the four places 1
+   skips the unsent rest from, its SEND_FAILED change and its PRIO
+   accounting, each of the three RTT measurement clears in 2, the
+   reassembly queue flush, the unordered skip expiry, keeping the
+   newest unordered skip and forgetting the skips on a reset in 3, each
+   of the three partial delivery checks and the lobby for whole
+   messages in 6), only the cases for that part fail;
+ - the RTT cases also pass with HZ=250;
+ - sctp_ifwdtsn.sh, sctp_inject.sh and sctp_vrf.sh pass;
+ - lksctp-tools func_tests pass, v4 and v6;
+ - the bridge's own SCTP tests pass; two of them fail on net/main and
+   pass from 1 on;
+ - no KASAN, lockdep or kmemleak reports.
+Patches 1 and 3 were also reproduced with the bridge itself between two
+ARM64 boards, on a 6.12 vendor kernel, and fixed there by backports of
+earlier versions of them.  Earlier versions of the patches, on 6.12 and
+6.18, have also run in stress tests (large messages, PR-SCTP lifetimes,
+loss, reordering and duplication from netem) and soaks on two ARM64
+boards.
+The series adds no warnings to net/sctp with W=1 under gcc, clang and
+i386 allmodconfig, or with sparse.
+
+The fixes, selftests and commit messages were written by an LLM coding
+agent (Claude) working with me on the message bridge, and several were
+also checked by a second review agent.  I also ran several rounds of
+sashiko review on v2 locally, as on v1, and fixed what it found, except
+for a few Low findings.  I reviewed every line before posting.  1 was
+found by a unit test of the bridge, and 2 by running the bridge on an
+ARM64 board.  3 was reported by Tim Budding while he was fixing
+I-FORWARD-TSN; thanks, Tim:
+https://lore.kernel.org/all/20261026052706.187296-1-tim.budding@gmail.com/
+4-6 were found by a stress test program the agent wrote to exercise
+partial delivery, which the bridge doesn't reach as configured today.
+Each commit message says how its bug was found.
+
+Changes in v2, mostly from sashiko's review of v1 (thanks):
+ - 1: give the unsent rest of the message one TSN instead of one per
+   fragment, which could push the next message past the peer's TSN map,
+   and drop the TSN map limit that is no longer needed.  Also do it
+   when sent fragments are pruned for a message of higher priority or
+   abandoned on retransmission, which could hang the same way, keeping
+   the PRIO pruning accounting and the SCTP_SEND_FAILED events; new
+   unsent_tail_prio, unsent_tail_t3 and unsent_tail_rtxq cases.
+ - 3: with DATA, also free fragments of the skipped message that arrived
+   before the FORWARD TSN, in one pass over the reassembly queue per
+   FORWARD TSN; new early_ordered_data case.  Say that unordered DATA
+   isn't covered.  New unordered_skip_highest and reset_skip cases for
+   which skip is remembered.
+ - 4: report the messages sctp_clear_pd() moves out of the lobby, so
+   the reader is woken for them; put the stray comment back.
+ - 6 (5 in v1, now after 5, which it needs): compare the FORWARD TSN
+   with the first fragment of the message in partial delivery, not the
+   last one handed over, which missed a FORWARD TSN that stopped in
+   between.  While partial delivery goes on, send a whole reassembled
+   message that the FORWARD TSN releases from the ordering lobby to the
+   partial delivery lobby, instead of appending it to the message in
+   partial delivery.  New fwdtsn_reaches_pd_start, fwdtsn_names_pd_only
+   and pd_lobby_reaped cases.
+ - 7, 8: the SEND_FAILED check compares with the number of fragments
+   sent, and the unsent_tail_prio cases check the PRIO statistics; fix
+   comments and headers.  7 also gets the new cases for 1 and 3.
+ - 9: end the association with an ABORT, so a passing case doesn't
+   leave it and its namespace for minutes; check that the receiver holds
+   no data at the end, and that I-DATA partial delivery aborts name
+   stream 1; make the late unordered fragments ones a sender could send,
+   after another message; new unordered_skip_remembered case.
+ - rebased on net/main.
+v1: https://lore.kernel.org/all/20261213211121.1036527-1-austin.linux@gmail.com/
+
+Austin Schuh (9):
+  sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+  sctp: restart RTT measurement when the timed chunk is abandoned
+  sctp: drop late fragments of skipped messages
+  sctp: deliver the lobby first when partial delivery ends
+  sctp: only start partial delivery when the message can finish
+  sctp: only abort the partial delivery a FORWARD TSN skips
+  selftests: net: sctp: test an expired message that was only partly
+    sent
+  selftests: net: sctp: test RTT measurement after the timed chunk is
+    abandoned
+  selftests: net: sctp: feed the receiver exact chunk sequences
+
+ include/net/sctp/stream_interleave.h        |   1 +
+ include/net/sctp/structs.h                  |   5 +
+ include/net/sctp/ulpqueue.h                 |  10 +-
+ net/sctp/chunk.c                            |   3 +-
+ net/sctp/outqueue.c                         |  75 +-
+ net/sctp/sm_statefuns.c                     |   6 +
+ net/sctp/stream.c                           |  17 +-
+ net/sctp/stream_interleave.c                |  80 +-
+ net/sctp/ulpqueue.c                         | 149 +++-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/config          |   1 +
+ tools/testing/selftests/net/sctp_ifwdtsn.c  | 595 ++++++++++++--
+ tools/testing/selftests/net/sctp_ifwdtsn.sh | 161 +++-
+ tools/testing/selftests/net/sctp_inject.c   | 834 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_inject.sh  | 253 ++++++
+ 16 files changed, 2106 insertions(+), 87 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_inject.c
+ create mode 100755 tools/testing/selftests/net/sctp_inject.sh
+
+
+base-commit: f9586e5537ad77b981cc3d4647fe3de68c49c69c
 -- 
-2.43.0
-
+2.47.3
 
