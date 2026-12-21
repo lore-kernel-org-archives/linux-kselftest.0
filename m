@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797854255;
-	b=tExuaDuuM3ohAVxQbeqDGLgbdPpUvjLVSIj0BEfOsYhm4OzSQnNyvfd2OltViEiJDr1x
-	 jZ6OOutzqM9yOEKfL2Fd1RbzCj0FcNUzFQ71/pMwhhwVgy8DgPhYq6J6U8N7yLNHq27rs
-	 5gYuMjYTnT+K8MVKBeCJKiyf/2dfYgobIQKtpA1OWA2glPMrABWzU/t1JHHT6jwQfSHIq
-	 TEc+R1wk/1+ignOox/8uXNki7ghutKYo6R08P0MTN23aJYLVhV2G81Lc0Zmi7kgDJYhOb
-	 jT2FGQswLGqru2xf92IMR5UNE3p2c85X0pGd+OQ+x5EmiMSuLLsqPSfC/Gvc4mOBEeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854255;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797854402;
+	b=quY/PrznSZJleI0I2QAzUpUh6N6kDxVP27olDLmKCylr3BypLokuS9c5Ew/0HMZHUWqb
+	 tKiMB25dscFIcB1CYqm0eMjoemg8IUGix0HGvNvHcJ/jeO129GL/e6mqfjA31R5BcXoNM
+	 vE1N/rd89wKvEWwA+uiHj7BwvynzwBTxu0NcpXx/wQUaqBKCaNHl92w2Vi/fC7f2l4h3D
+	 Xi1o77s+DwxZYdXxK+5NS87c6w4msMPjjF+xCAod8k7ipw6rBIs/OvlwT4DHdqrvkpt0l
+	 w161Y0fmFhRkhIf0OldJa3y428GOb4ZUwA+olaz2Qpyg6kwLLw5GKhrrAr+EzMlEHKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-	b=22PGYnzgyCu0K9NlzebQviASIp2OE6K+Kbp+PiVEAvm31bsEJ6ha3pBHEvEsWIu/0m0g
-	 VzfbhwQwn6SZrYCkO/uv3EFFbJ7jlhZQAv9xuMntZjVMV3u3bCBw3uN6xQY4dFBXKi+po
-	 ovZoVkbsBEjH4T6d6XgsBLcOBxs1g6+XIwaDk7MckazIFTckNORGP8YiiWRu5NleM3Sa2
-	 zsezKXPCtX+RPob0HfQGtqeBIfl3rQP/jB9BWhYRK3RKsuzS3nPBwRlYGqihEsmkEAZY9
-	 PUANc2Z6/THgw3wrMaWCmPY1kl6eDCqdnl9NELex/bMfPVWd+JXQIvrH+fTKsTOESaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
+	b=4igpeNYl9b2ctJJLv+zSOqoHGCFfEkrIsRfW5bwQwKKP6sdybPhro/lDJnaqf4SC0SXU
+	 uq4N9MMh1tJIxcvK4RJfM292UvR7Fla+ou2Ui2WaPyH3u1VeZSLR+abzjEH+JoVzot7Rb
+	 ndikx8w281mokX7/E1b5/2b6GvULGI0NacXWJps99x5TXpqsalXT30Y+pd9BNkwAet9+n
+	 7x2NrQtnl81+Xeqbb8SBjS6tL0GkXX4rgo7uCJUlAffjpeOdfdoDHLmkPxZhlac+Y8Nna
+	 Kc1hhbldlrJpyJ/bAf1Vq6UYzdaeT1/kJGtpG1tAc7/lMhLLhVW0QRMZhAEGQwVtxTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA60D606A339
-	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 11:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA60D606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BB9606A680
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 12:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BB9606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso5600257a12.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 03:57:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797854253; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Zt0Y/OGHaoO7hyL34cYB/fQyz010oi0ikmt+d/u+/eJ+iuwCbDwImLawiMcrg7oKc1
-         DKjbWA54HjAM7eiPXXttUbL0w98UYil1Mxq9O2ItqlFwtVNkQzK2ufeJ1yLBsMwHz6im
-         ii6pFuzMNuAE8Ljbtf/KmBp2nem+shLq4fcC7+RqWaEueEdl+vInEtDyo/FQz80DUf57
-         m99/XHA7wSXUgLeLmadqRC3fwLR0dn3FfPxxmf5BKfkjQQ4aGFOy4e64CXm1eLxJWGJj
-         TIbPv3b4syPt9fGmkc9nyiy9uTEI/SigMs34TfPjiHdB9pweIyIBqjF9eo9f0wjYPaWk
-         rOCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        fh=NjRnYniMDWUupt579nC60neIsxkrUGEl1vGdul2/8Vc=;
-        b=SeqHzw0qs7IfibiW5VANQvGO3y4Zc2QoPp6/UuB3u+5POfmR/+KPagEuUhN0uWOqkb
-         e3ORLUrH4HQIC5YzyXM91Rn6r7YcVSLsDJikynHoDT8/3Li/R4ve9OC0vJYJx4tzA0em
-         bgK2eui35Wo6AxQ28kxvGPkMYy/Q5DRg5NippgaRa/cc0tgTX9IJgFZEbmPfP4KcQWKx
-         NCyoWqSyBD5pUwlq18zM7SCr1nXIPeqLEpn3rqz2CkCYqoaPgScuf5vvfkmjPRt+QI8e
-         od8vOanOeJ+09cFFoeOsa2Zgi8D+rjR/I4e+sZQ1ThnTrw+8yXIuEqMcqMpPJQ5+rrwf
-         VmuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso725195e9.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 04:00:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854253; x=1798459053; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        b=qFBrreAiuaMOiO8dmmmTRqmd/IB9OVc0MgbzpPNUH+2NE9Nr/ZwwW1aoBV6A34irgY
-         QAmlv+0CTghoPQ9/wlNcsoA1ntzcP9Zyq5qwugnDUKPdhpOcXtgyd+Vt+oiO//KwuKDK
-         YyL2PbHnPmMXaPBA9m/Vs4hBoU3Ixcx2bXp+czpEywGzaEl7iiTOLXRUJLMMYCMW5bvt
-         ZVU4XxljQhMjI6gvikQ9d4fwF6X/jYt3O8fR43mpj9U3IBIzgHhBs1YI2LgzjjolN4L1
-         KSvS7ycjRpRjQCWY2Z1H2nFAKDYpAJlbU7L5tkboIr2SvVP71RE/rkBN9feOfEPQ50A4
-         jx7A==
+        d=gmail.com; s=20260707; t=1797854401; x=1798459201; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
+        b=v4zsEpO4iK4wBAlFCVFmpiMp4/qyDHXGiw7pGkzs38DqFJ//iZFS3US6TNqIfVdcOm
+         rKIiBG12mZSoRRO2rXwy0AEKXcUGH+UaoQ0Ti9yGeAWxm/hckfQb+jN43/nvHb6Qw0id
+         KDDIwqM/9CCCcqfF+G9MZuPY9EGM4PkXtq+bhH95M/AE3zDaimjoO9FtnGBjvB4L4ZqI
+         s12CZrP3t9r9QiLQLJ+bJI+/ddh3no3HKjsQbpVWr8EVY5yLJl4kk4rpuPFnaBlC9pAt
+         W7DeAUjelDslWp0AwyFPFDcC/LbXDrz4+tLBHfZGx6i+9ShT8/00GrYBUlDbFxoehRUm
+         kbKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854253; x=1798459053;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
-        b=j6D7pQj+HpMzuxUwHiy0bYx9I4BE4UFS2XPTcpjUl797vWk2nnpEobmuiZvGw7n5bp
-         D7Pjp7Ma0P9w7SXGhzWVMS2T8wP21RSCBDNMy7WNZ60kyHqeY8jBgT+26UWzfkoYrbHr
-         TdvylSc0cA2/UtA+7N7fmQrFQfm5Rs1G2I4xrV+VcvXOMIu5A4O1ElGLjNG4YK3ge9qu
-         SUxD8feXJQi0Cy3lQmUbcmnkiwBKj/GtnoEdXqQ6vaAg6yUf8qFd4jQvNfuaKgfjlxOM
-         RMCToOGeSsf1iESVrqL03DGq7ujZUE0Uyq14MD+z2oodeXz8Mtzvm7X31f0YA/G+ccr0
-         mlUw==
-X-Forwarded-Encrypted: i=1; AL+hErFJj9p7kDMNd2C30oxDvnsOsPMe7+LsYcBuO7DaDuFLEONWQS63+ICooK5WKaU26F2CO9422ImautN1He4RpBs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtwLsqn/agbsatLPNbZ/pH3lpwWaK5n2YoslmYC1qa2591ba01
-	d7TOHasHA/1JozzpY9N3XBU4G/0Q/BPbZEKyk1dniCfWZR8Gggb4z2gIlrtw8ZmlrVT89CqZjjh
-	DNJun/2kiwVPzBaPH2Hwrqxk0UAvua8A=
-X-Gm-Gg: AZFdTZfSGG8EY/vvIUpyEeb1bUhD9ErZ0NuDPIhs3xm0VTYfN/AdnzCWN0WWIeN2feT
-	eIiXvFO8IdIhAeoQQE2U0bwJGPbkXHbvrZxuLFyRYyjZ4RX6m0musaWPUfKLjcKD31SDE7bcsi/
-	zbRwjlX2Gk/mGwr4PCRlEUEqz/BrBujNBY8PZmV0T1z4ugJQCUg/K4OxTZxrMvFefhLes6wq8YA
-	7rHBLZi08fyba6Qq7IdlnaJSn23zxomR5d8DF3zGRsFbMghPurrHMm3IVavPkjMPcf9msrBJjtF
-	8NV/jEp/nU5G2ZWUuBOpyVjYTnG5tLtYJp/kjFuNlw/y+4rH6lru9DlG7EaZztcXIVmAaF6bsID
-	bYTpzMZNhGB3YeDLe2lDy0okhR9TWJKfZw8M+2/T6nZ8v56L8ytxAZg9lvjpRWk35mIZ0mHOJZw
-	==
-X-Received: by 2002:a05:6402:2488:b0:6bc:5423:2976 with SMTP id
- 4fb4d7f45d1cf-6ce612ece57mr3260828a12.2.1797854252948; Mon, 21 Dec 2026
- 03:57:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797854401; x=1798459201;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
+        b=YBKpkTdvddmuwYeM2h44O+E2IAQj36KqArBX1ENqJcC9poTTPUk3sxrIEJDg2zz5UU
+         wfvjGpwT2G6GU4C2eB954lHX1EqobK+jw6Qqz4zgaA/7i/swu3CJ5foTThoEODN5SAyJ
+         5CdLUrU2IFaQBeyKUenI8ucmdeWJD0e41o2OkmBJzqguQ4tJ5pKhE1KCP/1YcpyKJb34
+         E3fMTLB4G1RM3ut6xUdVEA1kM90F0ssC6i1PlxusBemnOUhfR2tzBsD9hhO3JvAK++91
+         t5ixk2M/8ZffA2WjzdWAkl8CFhBc5tgeu+9Jq6QvhoSWoUXC03mwRSMsWrLVKeWNKi75
+         AtXA==
+X-Forwarded-Encrypted: i=1; AL+hErFNyfjnYYpiQW/Aj5cgf1ywGGh7kWxlT1cz7ylRvZLE/Ba8LLx0NoqZJvSM9SndHBUutRf4AOkGuwn4HbNNSQg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG29IJqpspaNj8CUlRjzNnQ33LV1M/i2DBXMz4NHmtyKrj+STUq
+	+ZWtZpzFTkaI52P2Bu4g/CP3IuPLtGY5vDS9j6pWcRaZjU+WB2jBMNIC
+X-Gm-Gg: AZFdTZdGax06EuyqBpE5v2AYhzgcM1JddquRRVxT5HjcFHip4+tGQxKfvEFVq+ij2nq
+	yq6LGtfW1lo9wAKE+mwnBq72L3gEIhXReKCBk32rIphO3Ghemy9wn3v+lY5xDHmPM1cGX+V4ma+
+	ByNXEKP50J0gTQ/Jqu82jdmf1cxuPEaOnFVSf8nvv5Pwo1XmQ05rmROhfkFEy8/se0yIE6dbyyv
+	Df3czjsf3BIXxkP66MmV9PFQmK8OkmT8eiVtmMzclXsLKbcFiEcmbCLGk/a+j8WTDM8bV8VBr4A
+	QvJSvDx4C2yPDqOT1Sfz33jJqlJZl8IaE/+V3tTa/Kop7Pd/5lJ112a7sQsck9pFxNyO6MJSkDC
+	HFImwcPTew06lwjTnBgQcixSvVcNhQox3gZZo5erJqU2fWJ7HsB6M2mZ9F0rzTOTDYRLluQfo5Z
+	oUf1cTQGoB//qqZmpyg+K6PQCZNxNmwOo8wsHMx9Bcqgbw5MA7/6+ua0gD+/xTrDJcicPJJ3FRU
+	uBpH9k6Od3w8l/vg/hgHyjiVs1oN2o1CqR8CXUrp4ATZ5v6FPzLzi3ozbNZxxWRGq6spEQO/jtc
+	JVo8bHTtwjJt36Ek40+j3xw8Kti+X7sIxC+cxA70JrZgNjM+5CNKPWFVjx/2yoX3JVSytBOVD+U
+	=
+X-Received: by 2002:a05:600c:678c:b0:4bd:c62f:a9be with SMTP id 5b1f17b1804b1-4bdc62faaa7mr35347005e9.9.1797854400608;
+        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm16087885f8f.39.2026.12.21.03.59.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
+Date: Mon, 21 Dec 2026 12:59:54 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 11/27] selftests/landlock: Assert helper results that
+ are used afterwards
+Message-ID: <20261221.e385d3cb27d8@gnoack.org>
+References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+ <20261104-selftests-refactor-v2-11-c52f23f7ce33@gmail.com>
+ <20261204.IeToh1phai9E@digikod.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,66 +103,65 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260810164622.1829843-1-puranjay@kernel.org> <CANk7y0ixo5a3Vfzj_HVhVHRNce2Rsit4pP27GCtXd4jHHzmiKg@mail.gmail.com>
- <CAEf4BzapC=7YM2QLMyKKfyOWGgBTfEJmPPN8e9Jf5xT9SutBTQ@mail.gmail.com>
- <dfa8362e-0dad-4f23-9d2e-dde03cb5facc@linaro.org> <CAEf4BzZ=ahQNtA-1KdZFRONXMOEkV9Nb1OUY==JRQCarkbMM0Q@mail.gmail.com>
- <5c7f4a5f-fe5e-4367-9c60-86f1818346e8@linaro.org> <20261126180214.GB809232@e132581.arm.com>
- <9a471409-04c2-4f6e-aec9-0b23bb9b69f0@linaro.org> <20261127111128.GB861809@e132581.arm.com>
- <20261127112426.GC861809@e132581.arm.com>
-In-Reply-To: <20261127112426.GC861809@e132581.arm.com>
-From: Puranjay Mohan <puranjay12@gmail.com>
-Date: Mon, 21 Dec 2026 11:57:21 +0000
-X-Gm-Features: Aa3M54pR-76Z5RdDw7DraGuD4p1L1TbjmqK7WvCRPT23vb1v0mHZcE6XGuN16Y4
-Message-ID: <CANk7y0hknQTKYwak=nEq0SWVUHQky3hY7Bq3AyS7fD4jm7sYjA@mail.gmail.com>
-Subject: Re: [PATCH v6 0/3] arm64: Add BRBE support for bpf_get_branch_snapshot()
-To: Leo Yan <leo.yan@arm.com>
-Cc: James Clark <james.clark@linaro.org>, vladimir.murzin@arm.com, 
-	Mark Rutland <mark.rutland@arm.com>, Will Deacon <will@kernel.org>, bpf@vger.kernel.org, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Rob Herring <robh@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Shuah Khan <shuah@kernel.org>, 
-	Breno Leitao <leitao@debian.org>, Ravi Bangoria <ravi.bangoria@amd.com>, 
-	Stephane Eranian <eranian@google.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
-	linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204.IeToh1phai9E@digikod.net>
 
-On Fri, Nov 27, 2026 at 11:24=E2=80=AFAM Leo Yan <leo.yan@arm.com> wrote:
->
-> On Fri, Nov 27, 2026 at 11:11:28AM +0000, Leo Yan wrote:
->
-> [...]
->
-> > > If any sampling BRBE event gets scheduled then the snapshots just sta=
-rt
-> > > skipping and returning empty.
-> >
-> > BPF program can be attached to interrupt handlers (even it can be
-> > attached to PMU interrupt handler). As you suggested, we can use per-CP=
-U
-> > flag to return an empty snapshot for the nested call.
->
-> I should have distinguished the two cases in my previous reply.
->
-> BRBE driver could return an empty snapshot if a sampling event is active
-> on the CPU. In free-running mode, a nested call could do the same while
-> another snapshot is in progress on that CPU.
+On Fri, Dec 04, 2026 at 06:07:35PM +0100, Mickaël Salaün wrote:
+> On Wed, Nov 04, 2026 at 10:08:57PM +0100, Günther Noack wrote:
+> > Some helpers check a result with EXPECT_*() and then use it:
+> > cap_get_proc() in _init_caps() and _change_cap(), and
+> > landlock_create_ruleset() in drop_access_rights(), create_domain() and
+> > create_fs_domain().  On failure they pass NULL or -1 to the next calls,
+> > which then fail with misleading messages.
+> > 
+> > Use ASSERT_*() for these checks, as create_scoped_domain() already does.
+> > 
+> > Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+> > ---
+> >  tools/testing/selftests/landlock/common.h                    | 6 +++---
+> >  tools/testing/selftests/landlock/ptrace_test.c               | 2 +-
+> >  tools/testing/selftests/landlock/scoped_abstract_unix_test.c | 2 +-
+> >  3 files changed, 5 insertions(+), 5 deletions(-)
+> > 
+> > diff --git a/tools/testing/selftests/landlock/common.h b/tools/testing/selftests/landlock/common.h
+> > index 6c2aa913ff11..a662a68bee7b 100644
+> > --- a/tools/testing/selftests/landlock/common.h
+> > +++ b/tools/testing/selftests/landlock/common.h
+> > @@ -55,7 +55,7 @@ static void _init_caps(struct __test_metadata *const _metadata, bool drop_all)
+> >  		EXPECT_EQ(0, cap_set_secbits(noroot));
+> >  
+> >  	cap_p = cap_get_proc();
+> > -	EXPECT_NE(NULL, cap_p);
+> > +	ASSERT_NE(NULL, cap_p);
+> >  	EXPECT_NE(-1, cap_clear(cap_p));
+> >  	if (!drop_all) {
+> >  		EXPECT_NE(-1, cap_set_flag(cap_p, CAP_PERMITTED,
+> > @@ -91,7 +91,7 @@ static void _change_cap(struct __test_metadata *const _metadata,
+> >  	cap_t cap_p;
+> >  
+> >  	cap_p = cap_get_proc();
+> > -	EXPECT_NE(NULL, cap_p);
+> > +	ASSERT_NE(NULL, cap_p);
+> 
+> If _change_cap() aborts during cleanup_layout(), we never reach
+> audit_cleanup(). Could it return an error when cap_get_proc() fails,
+> so teardown can still try to clean up audit state?
 
-Hi Leo, James,
+The intent here was that we don't accidentally continue using an
+invalid cap_p pointer going forward, but in this specific case, the
+functions below are dealing with that possibility gracefully and
+return -1 with errno EINVAL rather than dereferencing a null pointer.
 
-Thanks for catching the PMCR_EL0.E problem, and for the free-running
-idea. Not having to mask NMIs or stop the counters is much simpler,
-and It removes that problem too. I'll work on it for v7.
+IMHO this might not be worth the hassle; the condition here is anyway
+only reachable if malloc() fails (I read the libcap code). -- I'll
+revert that to use EXPECT_NE().
 
-Mark, Will, Vladimir, before I respin, could you say whether this
-direction works for you?
+> Also, cap_stacking.two_layers can pass a negative FD to add_cap_rule()
+> before checking it. Could you check the FD before adding the rule and
+> keep the check for the FS-only branch?
 
-Thanks,
-Puranjay
+Done.  I'll make it part of the same commit.
+
+–Günther
