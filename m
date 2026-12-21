@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873540;
-	b=eBZ6MzyFc2hitAtefx7ggZ20OmeatwCEdHZmt1wCn3voYSji5TtkrmHSXZUmvUboiCFh
-	 TIclUke/u069oe2Gm2v5jsGpG/XqE9dnDpIt3OleK8IZcz+EQAEawAfYk5D3D2++DATPP
-	 +4E1nD6WGuaBW/YexgnEUreyPwUS4VZtZ+AFyhYTjOOCg/whRM5mENRdmwenLnsUZqSf6
-	 B2XcTkNPsx3V12/YRXWc722z5wfOlMNjqoj4aufjkAPw6hKvakI1VPRQHd0ntQm1wnirP
-	 F2yNLWY1Pemby2O9QAMwMXES1LZHOjirx/97zHyPTydnnQYKRhHc/zcwzY7gsyjufxw==
+	t=1797873536;
+	b=1d8j10D+PLCIWXQ3T1G2ib0exvnXnpaswpHOR4+bnpCWTxUDhdaStot3KEu1EHicSwbs
+	 VO+DkO0IPi77wIsRaNJKQO/TvcGR3twPYMwINH+K2CollSLZnn2bHLCBds7jiq+GrVHU2
+	 MdNw/uNgpcl4bU8e/5YklHxT5tvPrEaVBpR23O2R964rnwSvYD8CIvSoBMizh8kzwJefN
+	 erDk1yHlQQXbx2Q9vVuovgFYIefhwz6CZSbLOR8bWuFTAzC9DFbdDCafjksqn/xgVd3Ie
+	 gUHliUowUghTQlsRmCNt+6D38ofpYEZEZBSk+LGOwqWqz8q7SQ9ZhLTfcygASDbLUHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
-	b=0ICg0G/6blJGWgG/+iC01q2qntV3Ii7NQA+OlSBT5CTHjSFH7esqL3i0KNnajxG9XzO8
-	 fYSKMeEu487Y3VXuBkrJREXkpAHbKN8gDV8wMHymvWtH+WLbsy6SfwMWIbpMioWQ5JFZz
-	 mZiWDXADImuEXIXkuQ/6JW5nUMmpsEOROypj7SQcngf0ySnkE34I85ZI8s83UP04YOhTs
-	 iNpZACafjEmfhEMXA/rEvXKlhtlPcPJLvL7bOQfTdRsUH5JOmLVLIxOVdGL8fe3tYImpY
-	 So9dS+m98dIHZFd2adUjzNqnEA9qrPMDucdbgZdzijSDVm9tnciWcY0Hr4tNcx2Ef5Q==
+	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
+	b=DmTWAuIrjp0m9LJM0CiRDXmI5IvUIYtL3nIoWZMFBh9nt+KTVmQl/h6zbUuA4bs5VZxy
+	 ozhre9gIFk0l6fqrwEWYKytEHqO45hwdxgFscn14FRDYleZ8d1qGt6yQrP6o6m6P21Kw0
+	 Yx6TONV2vPYq5dLCiPDtRyPoz6JG4bswxiY7Eed8rVbff2kKdA0OfpIVNMfcnwwHcV5xv
+	 PCE8m63Ne5J0TNjF3QhS07TgahzqNBFOxEglwnZYAhSMJvnoopHH82dDvSqJxfNSwQoHK
+	 KLKw5Eq7xYOoN9ZuMdW600dT6Vdh6ZhRbkxJAmUpR+2fzdEc5ySoT62N6uoPSLtTgEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YylEgWYV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F2A607351A;
-	Mon, 21 Dec 2026 17:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83597607541B;
+	Mon, 21 Dec 2026 17:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YylEgWYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8191F008B3;
-	Mon, 21 Dec 2026 17:18:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB8F1F008B5;
+	Mon, 21 Dec 2026 17:18:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873540;
-	bh=QT/nSwgUKIRM5su3HlCllDhbMnnp3n3hd7kqDquSXG0=;
+	s=k20260515; t=1797873536;
+	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YylEgWYVZUNZzVHXnauIVjH32ywB78Eroym7bmH+7ewJ/nDXunNY+c1+pkFRWhlxZ
-	 0OZgkfLePLB+dObx2hPMtCI+q5i0XmHz4+pYlG0piNv30SMbH+FAp5fBWEx2tAwmbL
-	 93uij9jNYay0btMQpwBNe3CPAJuG0iCTiyOhQlb4hccpMl3ekVwYbeNlvSuK3pTChH
-	 nmUUJEOqvpy1UpwYgUSKfj3D6cy0TpKYo23c1OeZurgmIf4iGkDhnJ0vRKNjJ5CK/N
-	 YqC9OqpYy69Q+JR8H/T9QUDyGdBX8x+h5EEakr+y/W75dLLJZ2G+e6VFGE973AmzuZ
-	 rKij1m4L6qjcg==
+	b=js4vhjZ5S+uVl/ko1OHiuESIq0F5SIzOeEz6x1+jKtH/VjWJ5+l//E18Zpgzel+HB
+	 GD3l3Atp7G5ONltGSBa1JrHmuCoSMPB4Z2Kd64hRELALnlaBvCmyYpwVU1spziBXdG
+	 MHwSvdALK+dpT278z0mzue/oljtc4EGdMcUWkIv+WXjKL8jdr5e7vHIGW//KdK55Nh
+	 WILQe4M7LLLPk/ZugBM+C7OM6zg9EYjaoIu/14oCYUWDBHOUCXeHelM95TsiKx4Jh1
+	 CRenHARr50dAz90BXr4bEuc5ltF9PNKFpalxkkIkTa8zq4mxOWoxoHr5Gg0RNRQMjO
+	 qluuD0Lm4FNZA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Khorenko <khorenko@virtuozzo.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Jin Li <jinli@lanxincomputing.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeelb@google.com,
-	lizefan.x@bytedance.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: cgroup: skip test_memcg_sock under cgroup.memory=nosocket
-Date: Mon, 21 Dec 2026 11:51:40 -0500
-Message-ID: <20261221171316.1184659-185-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: net: forwarding: bridge_vlan_mcast: Allow default startup query interval to vary by HZ
+Date: Mon, 21 Dec 2026 11:51:38 -0500
+Message-ID: <20261221171316.1184659-183-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,217 +75,204 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
+From: Jin Li <jinli@lanxincomputing.com>
 
-[ Upstream commit 216a983640bce942e25c62e9d2f901dfba888cca ]
+[ Upstream commit 9e2ba4a17735de011acf3ba3f6af977d29da5ff4 ]
 
-With cgroup.memory=nosocket the memory controller does not charge
-socket memory, so the "sock " entry of memory.stat stays 0 and
-memory.current moves only by the kernel objects accept() allocates.
-tcp_client() then passes on 0 == 0 without having checked any
-accounting, or fails if those objects took a fresh charge batch.
+The mcast_startup_query_interval default value is calculated as
+125 * HZ / 4. With CONFIG_HZ=250, this results in 3124 instead of
+3125 due to integer truncation. The test currently hardcodes 3125,
+which fails on kernels built with CONFIG_HZ=250.
 
-Look for nosocket among the cgroup.memory= options on the kernel command
-line and skip the test there.
+Allow a +/- 1 tolerance for the default value check to account for
+this rounding, while still catching genuine regressions in the
+default value.
 
-Assisted-by: LLM
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Jin Li <jinli@lanxincomputing.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261022103023.834927-1-jinli@lanxincomputing.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests: cgroup: skip test_memcg_sock under
-cgroup.memory=nosocket (upstream 216a983640bce)
+I recommend backporting this to 7.3.6 (YES). It changes only the
+selftest, it fixes a test failure on every kernel built with
+`CONFIG_HZ=250`, and it applies cleanly.
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `selftests: cgroup` (memcg). Verb is "skip". The
-  commit makes the memcg socket-accounting test skip itself when socket
-  accounting is turned off at boot.
-- **1.2** Tags: `Assisted-by: LLM`, SoB from the author (Konstantin
-  Khorenko, Virtuozzo), SoB from Tejun Heo (cgroup maintainer, who
-  applied it). There is no Reported-by, Tested-by, Link, Fixes or Cc:
-  stable.
-- **1.3** Booting with `cgroup.memory=nosocket` turns off socket
-  charging, so the `sock` entry in memory.stat stays 0. `tcp_client()`
-  then either passes on 0 == 0 without checking anything, or fails if
-  accept()'s kernel objects take a fresh charge batch. So the test is
-  either a false pass or a false failure.
-- **1.4** This is a hidden bug fix, but only in the test: it removes a
-  spurious failure in a configuration the test cannot handle. It does
-  not fix a kernel bug.
+## Phase 1: Commit message
 
-### Phase 2: Diff
-- **2.1** One file, +21 lines: a new helper `memcg_sockets_disabled()`
-  and a 2-line early return in `test_memcg_sock()`.
-- **2.2** The helper reads `/proc/cmdline` and checks every
-  `cgroup.memory=` option for `nosocket` within that option's token. If
-  it finds one, the test returns `KSFT_SKIP` before allocating anything.
-- **2.3** Category: test logic correctness (false fail/pass caused by a
-  kernel config the test doesn't account for).
-- **2.4** The fix is obviously correct. The early return happens before
-  `memcg` is allocated, so nothing leaks. `read_text()` NUL-terminates
-  the buffer, and `strchrnul` is covered by `_GNU_SOURCE`, which the
-  file already defines. Kernel runtime risk is zero.
+- **1.1 Subject.** Record: [selftests: net: forwarding:
+  bridge_vlan_mcast] [Allow] the default `mcast_startup_query_interval`
+  check to vary with HZ, which fixes a false failure in the test.
+- **1.2 Tags.** Record: Signed-off-by Jin Li (the author); Reviewed-by
+  Ido Schimmel (bridge/forwarding selftest reviewer); Link to
+  patch.msgid.link 20261022103023.834927-1-jinli@lanxincomputing.com;
+  Signed-off-by Jakub Kicinski (netdev maintainer). There are no Fixes:,
+  Reported-by:, Tested-by: or Cc: stable tags.
+- **1.3 Body.** Record: the kernel's default is `125 * HZ / 4` jiffies,
+  and it is reported in USER_HZ clock ticks. With HZ=250 the value comes
+  out as 3124, but the test hardcodes 3125, so it fails on every HZ=250
+  kernel. The fix accepts 3124 to 3126.
+- **1.4 Hidden fix?** Record: it isn't hidden. It openly fixes a false
+  failure in the test. The kernel is correct; the test's expected value
+  is wrong.
 
-### Phase 3: Git history
-- **3.1** `test_memcg_sock` was added by 5f8f019380b86f (Mike Rapoport,
-  v4.18), so the problem exists in every tree since then.
-- **3.2** No Fixes: tag.
-- **3.3** It is patch 1/2. Patch 2/2 (eb69e955de7bd) is a separate,
-  larger rework of the flush timing, and patch 1 does not depend on it.
-  The tree already has the sibling skip fix 2d028f3e4bbbf (EAFNOSUPPORT
-  skip), plus c774ec8f0a5d0 and 0c893d170ff8e.
-- **3.4** The author works at Virtuozzo and has other selftest fixes
-  upstream. The patch went through the cgroup maintainer.
-- **3.5** No prerequisites. `BUF_SIZE` (6e9f5c2eecd10) and `read_text()`
-  are both in v7.3.6.
+## Phase 2: Diff analysis
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found one revision, v1 [PATCH 1/2], posted
-  2026-10-12. The cover letter is "fix the flaky and vacuous
-  test_memcg_sock". Tejun replied "Applied 1-2 to cgroup/for-7.4" the
-  same day.
-- **4.2** Recipients were Tejun, Michal Koutný, Shakeel Butt, Johannes
-  Weiner, Hocko, Roman Gushchin, Muchun Song, Shuah Khan, and the
-  cgroups, linux-mm and linux-kselftest lists.
-- **4.3** No bug report is linked.
-- **4.4** The series has two patches, and this one stands alone.
-- **4.5** A lei search turned up no stable-specific discussion. The
-  series went upstream in the v7.4 cgroup pull.
+- **2.1 Scope.** Record: one file,
+  `tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh`, +2/-1,
+  in `vlmc_startup_query_test()`. Test-only, surgical.
+- **2.2 Flow.** Record: the jq filter `== 3125` becomes `>= 3124 and <=
+  3126`. Nothing else changes. The later steps still set the interval to
+  100 and then restore 3125 explicitly (line 411).
+- **2.3 Mechanism.** Record: the expected test value ignored integer
+  truncation. I worked it through with the tree's
+  `jiffies_to_clock_t()`. With HZ=250, `TICK_NSEC %
+  (NSEC_PER_SEC/USER_HZ)` is not 0, so it uses `div_u64(7812 * 4000000,
+  10000000)`, which gives 3124. With HZ=100, 300 or 1000 the result is
+  3125.
+- **2.4 Quality.** Record: obviously correct, and the window is still
+  tight enough to catch real regressions. It has no effect on the kernel
+  at runtime.
 
-### Phase 5: Semantics
-- **5.1–5.4** The only change is the new `memcg_sockets_disabled()`
-  helper and its call from `test_memcg_sock()`. No kernel code is
-  touched. On the kernel side, `mm/memcontrol.c:4281` and
-  `mm/memcontrol.c:4413` only enable socket accounting when
-  `!cgroup_memory_nosocket`, and `nosocket` is parsed at
-  `mm/memcontrol.c:5736`. That confirms the premise: with `nosocket`,
-  `sock` stays 0.
-- **5.5** This follows the existing EAFNOSUPPORT skip pattern in the
-  same test.
+## Phase 3: Git history
 
-### Phase 6: Local tree (v7.3.6)
-- **6.1** The test code and the `nosocket` option are both present.
-- **6.2** `git apply --check` passes. The patched file also compiles
-  (`-fsyntax-only` with `-O2 -D_FORTIFY_SOURCE=3`).
-- **6.3** No equivalent fix is in the tree.
+- **3.1 Blame.** Record: lines 383–388 come from bdf1b2c05e09b2 (Nikolay
+  Aleksandrov, 2021-11, first released in v5.17). The `125 * HZ / 4`
+  default dates from eb1d16414339 (original bridge multicast code). So
+  the test has failed on HZ=250 since v5.17.
+- **3.2 Fixes: tag.** Record: none. The effective origin is
+  bdf1b2c05e09b2, and it is in this tree.
+- **3.3 File history.** Record: recent changes to the file
+  (ae743a8ca8dbd, 529dbe762de03, efaa71faf2123, and others) don't touch
+  these lines. The patch is standalone, not part of a series.
+- **3.4 Author.** Record: Jin Li is an occasional contributor. The patch
+  was reviewed by Ido Schimmel, who effectively maintains these tests.
+- **3.5 Dependencies.** Record: none. The patch only edits a jq
+  expression.
 
-### Phase 7: Subsystem
-- **7.1** This is kselftest for cgroup/memcg. It is peripheral to kernel
-  runtime but matters to the CI systems that test stable kernels.
-- **7.2** The test file sees active fixing in 7.3/7.4.
+## Phase 4: Mailing list
 
-### Phase 8: Impact and risk
-- **8.1–8.2** It affects anyone running the cgroup kselftests on a
-  kernel booted with `cgroup.memory=nosocket`.
-- **8.3** The failure is a false failure or vacuous pass in the test.
-  Severity is LOW, but it produces CI noise on stable kernels.
-- **8.4** Benefit is small: correct test results in that config. Risk is
-  effectively zero, since the change is test-only, 21 lines, and returns
-  early.
+- **4.1 Discussion.** Record: `b4 dig -a` found v1 (2026-10-09) and v2
+  (2026-10-22, net-next); the applied version is v2. On v1, Ido asked
+  for the `[PATCH net-next]` prefix "given that this never worked" and
+  for tab-folded indentation, and v2 made those changes. On v2, Ido gave
+  his Reviewed-by. The patchwork bot confirmed it was applied.
+- **4.2 Reviewers.** Record: the netdev maintainers, Shuah Khan, netdev
+  and linux-kselftest were all on Cc.
+- **4.3 Bug report.** Record: no separate report exists; the author hit
+  the failure directly.
+- **4.4 Related patches.** Record: none; this is a single patch.
+- **4.5 Stable discussion.** Record: none found. Ido routed it to net-
+  next because the test never passed on HZ=250, which is netdev's net vs
+  net-next policy. Nobody raised a stable objection.
 
-### Phase 9: Synthesis
-- **For:**
-  - It removes a real false failure / vacuous pass in a stable-tested
-    selftest.
-  - The patch is tiny and self-contained, applies cleanly and compiles.
-  - The cgroup maintainer applied it.
-  - There is direct precedent: the sibling skip fix for the same test
-    (2d028f3e4bbbf) was backported to 6.18.y (2fdb6c1e743d2) and 6.12.y
-    (a52f3a289fdee). Two other cgroup selftest fixes from the same
-    period were backported too.
-- **Against:** It is not a kernel bug fix. It only matters with an
-  uncommon boot option. Tejun queued it for for-7.4 rather than
-  for-7.3-fixes.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS, in the test.
-  3. Important issue: FAIL in the strict sense; it falls under the
-     accepted selftest-fix category.
-  4. Small and contained: PASS (+21 lines).
-  5. No new features: PASS (test-only).
-  6. Applies to the local tree: PASS (clean apply, compile verified).
-- **Exception category:** test/selftest fix, which stable routinely
-  takes.
+## Phase 5: Code semantics
 
-Verification:
-- [Phase 1] `git show 216a983640bce`: tags are Assisted-by plus the two
-  SoBs (author, Tejun Heo); no Reported-by, Link or Fixes.
-- [Phase 2] Diff: +21 lines in `test_memcontrol.c`, one new helper and
-  an early `KSFT_SKIP` before any allocation.
-- [Phase 2] `read_text()` in `lib/cgroup_util.c`: NUL-terminates and
-  returns the length or -errno.
-- [Phase 3] `git blame`: `test_memcg_sock` came from 5f8f019380b86f
-  (v4.18).
-- [Phase 3] `git merge-base --is-ancestor 6e9f5c2eecd10 HEAD`: the
-  BUF_SIZE rename is in v7.3.6.
-- [Phase 3] `git log origin/master`: patch 2/2 is eb69e955de7bd, a
-  separate commit.
-- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Tejun's "Applied
-  1-2 to cgroup/for-7.4".
-- [Phase 4] lei search: no stable-specific discussion; the v7.4 cgroup
-  pull contains it.
-- [Phase 5] `mm/memcontrol.c` lines 4281/4413/5736: `nosocket` turns off
-  socket accounting.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check`: clean.
-  Scratch compile with fortify: OK.
-- [Phase 6] `git log stable/linux-6.18.y` / `stable/linux-6.12.y`: the
-  sibling EAFNOSUPPORT skip and two other cgroup selftest fixes were
-  backported (precedent).
-- UNVERIFIED: I did not run the test on a `nosocket`-booted kernel to
-  watch the false failure happen.
+- **5.1–5.4 Reachability.** Record: the default is set at
+  `net/bridge/br_multicast.c:4196` (`125 * HZ / 4`) and reported through
+  `jiffies_to_clock_t()` in `br_vlan_options.c:441`. The patch only
+  affects how the test reads that value; no kernel code path changes.
+- **5.5 Similar patterns.** Record: only line 386 checks a hardcoded HZ-
+  dependent default in this file.
 
-**Conclusion:** This is a small, zero-risk selftest fix that stops the
-memcg socket test from producing a false or meaningless result under
-`cgroup.memory=nosocket`. It is standalone, applies and builds on 7.3.6,
-and matches selftest fixes stable has already taken for the same test.
+## Phase 6: Local tree
+
+- **6.1 Code present?** Record: the tree is v7.3.6 and contains the
+  hardcoded `== 3125` at line 386. 9e2ba4a17735d is not an ancestor of
+  HEAD.
+- **6.2 Apply.** Record: `git apply --check` of the upstream patch
+  succeeds, so it applies cleanly.
+- **6.3 Related fixes.** Record: none are already in the tree.
+
+## Phase 7: Subsystem
+
+- **7.1 Subsystem.** Record: net selftests (bridge VLAN multicast).
+  PERIPHERAL as far as runtime is concerned, but these tests are part of
+  stable validation.
+- **7.2 Activity.** Record: the file is actively maintained.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Record: anyone running net forwarding
+  selftests on a kernel built with `CONFIG_HZ=250`. That is the Kconfig
+  default HZ, so it covers many distro builds and the CI systems that
+  test stable.
+- **8.2 Trigger.** Record: deterministic. The test fails on every run on
+  an HZ=250 kernel.
+- **8.3 Severity.** Record: LOW to MEDIUM. It is a false test failure
+  with no kernel misbehavior, but it adds noise to stable test results
+  and can hide real regressions.
+- **8.4 Risk and benefit.** Record: the risk is essentially zero (a
+  2-line change to a test). The benefit is that a persistent false
+  failure disappears from stable validation. The trade-off clearly
+  favors backporting.
+
+## Phase 9: Synthesis
+
+- **For:** it fixes a deterministic false failure on a very common
+  configuration, it's tiny and obviously correct, the right reviewer
+  approved it, it applies cleanly, and it can't cause a runtime
+  regression. Stable trees regularly take selftest fixes like this.
+- **Against:** no runtime bug is fixed, and the maintainer called it
+  net-next material because the test "never worked" (a netdev policy
+  call, not a stable NAK).
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS.
+  2. Real bug: PASS. The selftest is wrong on HZ=250.
+  3. Important: PASS, under the test-fix category. It isn't a runtime
+     fix, but it keeps stable validation reliable.
+  4. Small: PASS (+2/-1).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** test-only fix, the same zero-risk kind as a
+  build or documentation fix.
+
+## Verification
+
+- [Phase 1] Parsed the tags in `git show 9e2ba4a17735d`: Reviewed-by Ido
+  Schimmel, SoB Kuba, Link present, no Reported-by or Fixes.
+- [Phase 2] Checked `jiffies_to_clock_t()` in `kernel/time/time.c`: with
+  HZ=250 it takes the `div_u64` branch, and 7812 jiffies give 3124.
+- [Phase 2] `net/bridge/br_multicast.c:4196` contains `125 * HZ / 4`;
+  `br_vlan_options.c:441` reports the value with `jiffies_to_clock_t`.
+- [Phase 3] `git blame` puts lines 383–388 in bdf1b2c05e09b2 (2021-11,
+  first in a v5.17 merge).
+- [Phase 3] `git log -S` traces the `125 * HZ / 4` default to
+  eb1d16414339.
+- [Phase 4] `b4 dig -a` found v1 (10-09) and v2 (10-22); v2 was applied.
+- [Phase 4] Read the thread mbox: Ido's v1 review asked for net-next
+  ("never worked") and indentation fixes, and he gave Reviewed-by on v2.
+  No NAKs.
+- [Phase 6] `git describe` is v7.3.6. 9e2ba4a17735d is not an ancestor
+  of HEAD, and `git apply --check` succeeds.
+- UNVERIFIED: I didn't check whether a specific CI system (LKFT,
+  KernelCI) actually reports this failure on stable.
+
+This is a tiny, zero-risk selftest fix for a failure that happens every
+time on `CONFIG_HZ=250` kernels, and it applies cleanly to this tree.
 
 **YES**
 
- .../selftests/cgroup/test_memcontrol.c        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 047d487f6dd57..6a969b4366478 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1379,6 +1379,24 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	return ret;
- }
+diff --git a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
+index c4cd2078a8db7..c07c2af5df943 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
+@@ -383,7 +383,8 @@ vlmc_startup_query_test()
  
-+static bool memcg_sockets_disabled(void)
-+{
-+	char buf[4 * BUF_SIZE], *opt;
-+
-+	if (read_text("/proc/cmdline", buf, sizeof(buf)) <= 0)
-+		return false;
-+
-+	for (opt = strstr(buf, "cgroup.memory="); opt;
-+	     opt = strstr(opt + 1, "cgroup.memory=")) {
-+		char *end = strchrnul(opt, ' ');
-+		char *ns = strstr(opt, "nosocket");
-+
-+		if (ns && ns < end)
-+			return true;
-+	}
-+	return false;
-+}
-+
- /*
-  * This test checks socket memory accounting.
-  * The test forks a TCP server listens on a random port between 1000
-@@ -1394,6 +1412,9 @@ static int test_memcg_sock(const char *root)
- 	char *memcg;
- 	long sock_post = -1;
+ 	echo -n $goutput |
+ 		jq -e ".[].vlans[] | select(.vlan == 10 and \
+-					    .mcast_startup_query_interval == 3125) " &>/dev/null
++					    .mcast_startup_query_interval >= 3124 and \
++					    .mcast_startup_query_interval <= 3126) " &>/dev/null
+ 	check_err $? "Wrong default mcast_startup_query_interval global vlan option value"
+ 	log_test "Vlan mcast_startup_query_interval global option default value"
  
-+	if (memcg_sockets_disabled())
-+		return KSFT_SKIP;
-+
- 	memcg = cg_name(root, "memcg_test");
- 	if (!memcg)
- 		goto cleanup;
 -- 
 2.53.0
 
