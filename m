@@ -1,45 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797889884;
-	b=PQu0q9Ki94KNjqzKLU4VvQCxMiYDR01Vxr7uNDLwZ9MmPgP2Qr0jjQ7EYE1zKI8c5zZ0
-	 C3/GzWisKAomck/b//Y1j7klMhZVleLnI7gx6sLnTHtiJSkab/SYNp+EonuymKD6ilUhu
-	 gkZLu/vYxQlesfZ65gEVdEc4su0h7hVPzGrkcaNIc+F4PjmU8AhUjXOfZnmf8HhCS4qpR
-	 8rf4UwM2Dg6uvlVq2eGI0YdG5w2l3uce1dTQ1jlG/OVrd7DUyTAFIt6fJh/VbwfTpCGv3
-	 wPnFZpqecYFs0q9YMst/NyiY4ZHck2pSSYu38SYq1B2bdjOeq0zAm9a0gQmL7njAtXg==
+	t=1797890004;
+	b=BgBgBdg+QZjKLlE252KWxzoydMKjflQUvs6FJxYoX1m24f+IK+POPy/rSsuH+Chy3lQZ
+	 7X0FMGVUZKpHB/o5R9NRzmh90sx6/GFEYLuJyqJ1S0ftSPofPEFrCAAB4EKegAdwMpoy+
+	 NAcHARmNZyI9yx/zazTgRaGZz4n9CKREDTXh1MQKEgxQEdQXcX9CGDOmJvQqG9z7QBc18
+	 qo4Z9BRKDas2I+5Gq1PvZm42tIkcUH6PNEbwzKsMJqv0S2Pn19EJh+IM9RbHgaTwEI9/Y
+	 nzfOC19xElm7xiRyCK0DAzb+Vf9fVlxi36G8i0YnDHKblTqawm92SFqemeVDN8fKjQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889884;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7xb6CrOkNIQcbLEQnudW03YBAwLFTvb2Q0ztWQTziWg=;
-	b=nodhS7YgTeh2t8k3DNSxMnwkQ7knPhj511KyIQQ7w5gXwtqyofQ0oBQoN52+rb2JOlk5
-	 Sq6vs4+MZzfBUE16NcQuGSAZAoVWgCPKNbrD+TZpiD5B5oslGHfgk7xeVRpnB/gkxQm5V
-	 Frg7p6Mc4//m9A9DVZaZPgpDf0SstopMdd6Rzn0hE0a/K/9lLjNcQ6OQm+f6VupGqkHdp
-	 27itYJSfSl9fa6D3Ive+cLu10z8gBFAlfkJzT8tbyqIE3UKvFfk2jPLkRqoI5ITaAXhz2
-	 IBBe2mH0Y/Tu6qFZDOCceotP1Z5puxGR/k5HjAiv2KIy8yNrm5cl/5sSq+xMdlmtWmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DrLdmlSAGEmpbro5OkfTBZkc8mck3+FuGMhIk77/Hs0=;
+	b=L0SdR6IJT+HqWwjpUZE1NPnAQsSweRa38zr3ImhUk9rFS4XkRUFc4QfKqRch4Kz8bhL+
+	 5CKyhs8VyFu79iZ62lFn2MzgemvF7xYMX15g7t+5OlokJ1ACTel+Zqwdd2Dn2LlA3NbuM
+	 bTx9BSVjYJyJ4ezB8lz6AESRScDTM1DuRAWY7QfGm9djI/LcvsAq1zk2fE+/fqeEpzNgj
+	 e8eKuG7mBUiVtKJbc+X+Yyr/GBGQtIJe+DpkByLWb+YZ+a00eRPyIp6p94OywQZfdoJg0
+	 MCxHDCCxQZ8KoaLM/cWcvUmIt9z7X0uRTMdKYBwUP6GutImXOZu5Wmoqlbtxufjwzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcCCjN4v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DLlCyU8;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFB0606A33D;
-	Mon, 21 Dec 2026 21:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7F6606A695
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 21:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7F6606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcCCjN4v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C739B1F000DD;
-	Mon, 21 Dec 2026 21:51:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797889883;
-	bh=7xb6CrOkNIQcbLEQnudW03YBAwLFTvb2Q0ztWQTziWg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CcCCjN4vb84clQfnhp2+YGxzBJoOJ8IDJbT+nsZDvkCYuMhhlwkb/OdjOgMKsq4PY
-	 dgiTkAzEXifcpkVhr36UqRM/RaFRGPE+LSu+5SFz1Z+eZVcFGMuJ25mNWHTbMAV7ol
-	 SlITOOlKTc171/ggKkCvS0k1h23mBnpW0DuhaHib7513DSMNO9EZDTlJgY2kVLguHe
-	 ClX3PJc7J+74UDio5kyU3eRC5KpWuSknr7V28Z4Sne0c0eZTpwgRicUN91cPqxHChf
-	 4eCKrG0LXGLJJYAGMBPzGHk/PzdfP5/puVdpf7vBGN3aTNcMIyeSH4EXJORjAxzMIq
-	 Cv6QoGuNUAhjw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DLlCyU8
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so1849365e9.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 13:53:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797890003; x=1798494803; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DrLdmlSAGEmpbro5OkfTBZkc8mck3+FuGMhIk77/Hs0=;
+        b=0DLlCyU85MyLOybbsADQzmtDC4pg2lSg7UZc4uXcubImQaq4q1nH2n8bngMoAi4a+N
+         QuQAR75cvkM1xDXy/qGAaB3nXPMIb1G+8tntlIlgLbdRjz1buyXJ3Txdhpy1syEQZs72
+         +ZEw8BW1zlQHmxQmfMry84qW6vs9PXWFKlycxJcq4UH3lxyci6eW8qEIogQRkzQYYUdm
+         chabSBOQ9ur3lAdqagTaybayKJ6T/hVIeZzbEl3RxtUHV24tD/u6MKNiUuCAzJV45gdD
+         wz4Un68decbw8F2ZdUvdzJXqHDNbKlHmOUYVaDFA650HqyhnFIcDEKspreAE7v4Xdgn0
+         ElIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797890003; x=1798494803;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DrLdmlSAGEmpbro5OkfTBZkc8mck3+FuGMhIk77/Hs0=;
+        b=ebZo1j+DhS+WLnFibLeS/55qrZ0dvkxSvHejKnds+UnvpBHyDuSvaUS74ZCGi60R7t
+         8vH8mk+dQdJSx7ubCoJbfpzqacuNngZtm/NBOHkpm8WBwT7gBCmgCOpOygAWLCU0LciA
+         2+ttAZ2OtRWuK7xet+8m/rCTdboAgfLzCTCj4ddhw1+nHxFobPayVAGqPSQ4+aWFW/RE
+         rFg7zgrqkSA+1a0q8aLU5NrctN+ljrPKWfPZ3VgrmE1FcrOeEYtoFgGP1oJDkzcooxPd
+         qQYZtgLD5N1yuuna/P9TCuOFAfrHqlyM5Y+kwwmacYa/prJU+w3dzbGdMdKtoAdDBMiP
+         2j/w==
+X-Forwarded-Encrypted: i=1; AL+hErGXmTHmUuNgRVifibAT4Ma9hvciaCvdzdAzJ04UMmDGbB3BfTH25nfA7hAcTDJe7s21QUbx5EiuOOed5Wj6nLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGJEunTMQAfScvkWTCCKE7m0UCJyqqshW3rl6B+u9nXOedHVUD
+	MAVtMLYeQ+11F+5ZovOFZvf4u7nFHbI0ac/goERKR4U/dzaPGJQ619Tm
+X-Gm-Gg: AZFdTZdYaD1xb6UIoDpAzCUQMwFJNSxyYWltgi71V5X0vKu2hfSogsHGbVJsj8/4Zu+
+	WA+C1+L/rwaZZpBG7JLjo9RkayDpvyRQJhR75jhzYWOe206S7hMxMpE36LNHLSxqxDHUg/RbcXa
+	fJnLpsdFrkFuZSDU/RfKg3tJxeG1h5BGglLiX0bugniOwM301GhwnmgU3kWgxsFK3aaVimbgKX+
+	qumZCnhZcRpcKKF4XO8BAj3vbSLDOrELVVTJh/Lp1j9bt2pkU2JWVMFPuTYcjdAW7WDOzU1DrMO
+	oG6jcSIpVDb7Ien/NktkVWmHCNUqmyck1F3FfOf7MZCwGshRh0StSAiyrWYsqSL/3zp8nWZETQg
+	4AHRNy2vjDoB8gh1MP+SYGxPRFGABRdtSa5sAq/XVc6gYar910LWu6nLfhkSzoRaEHwNhwrJdcj
+	aEPSZ8ccN0Ku7PRfa+XNCkzcYR4Dr2UTBySJCRCvMMYfUDIRISJmAZioQ/m4IfLsIitK2JtQpr7
+	pSLH6zTsL1TRPs0SauGS3y9acOwUD8osfnXOy0s4ojFpl8y/6jBSV73aj+pRV7r654OdNZnZwSn
+	lqJ8e4jEdFGP6oDgCypyTpewxPwFluVZvwTa6m3Ww4TQ+8SFjrivr4khioAXB/VNkXwBpatKQJL
+	zgi1yRnpCIdd2ov1s9A==
+X-Received: by 2002:a05:600d:2:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcf8b1e9emr1611795e9.25.1797890002808;
+        Mon, 21 Dec 2026 13:53:22 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm149024775e9.5.2026.12.21.13.53.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 13:53:22 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: kees@kernel.org,
+	shuah@kernel.org
+Cc: linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v2] selftests/exec: check the relocated AT_ENTRY in load_address
+Date: Mon, 21 Dec 2026 22:53:07 +0100
+Message-ID: <20261221215307.784304-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,60 +96,103 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 2/2] selftests/liveupdate: verify seals cannot be
- added while preserved
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Long Wei <longwei27@huawei.com>
-Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>, 
- linux-mm@kvack.org, kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, hewenliang4@huawei.com, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261219104039.40070-3-longwei27@huawei.com>
-References: <20261219104039.40070-1-longwei27@huawei.com>
- <20261219104039.40070-3-longwei27@huawei.com>
-Date: Mon, 21 Dec 2026 16:51:18 -0500
-Message-Id: <179788987842.2593083.8933576121192547386.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=716; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=cyl6o4einkDLUzOmtIg7we+SZU68WdWFG8s4t097Lrk=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZ9YGJ/Z0TLZGfKKThoS5GL+QWevyBUq3gSJl
- /WL0KZTKKSJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymfWAAKCRC7dyhM23N6
- 3nPVEACKmtW5OiEwHY4LDLwjhUJnGtjScjLZ6WZgmOZPeeAWeeQPzysO1n2LUr5Ive0L8iknkfi
- ehQlp2oZ4PkEhEwfZBt3coL99nJwziAvIYJJsIKsp+QSulQ0jgwhR347NipfMZtKa11M9tmc0m2
- mcr0dKXIxjx3fa2eAvMfs5wq3hj/gFoRKLP6jO3Elre4DVeoaMQqro4pUt3Ou61HQuHNVL/Xvq/
- 9qNFrntMXB2rEkoA5tFbTF15Dp8U/JX7CJ6HeTQrTd5QVD19ObxKn5Xuy6iZH9uknAsWoJbtURg
- u81UbdgD+WZdZ0K8vC1RA7SHlQdm/zVguv4EySZE0Wox2xZJke/WCrWMbLH4ffSrSMtnpsttvgK
- 00p//CNpr+7x056o1mfvJSLHanpE1ABkJ7iz1k5tuCCAQBlBXNLaVpjGYeakyeCl5+zosELDFtE
- KGbxkahTUYPL9FAXPHgH/S7Dw/Kb3zaqXvgbXMR/0bE/rVZ7cOTHjFMNDDz6+reptxDb7VscD8u
- iYYQpkHuTKeV3LpFNXRWmwVMjxkOyQORqZ0ZrSO/I3Nv3rYSdsLmQF1peDHDOtMQNt8zoUjTPPD
- CHGnpotMtODuJQ0OzaQg7wgrA37JU27EjAGhyBf7oQc8+Ar6pnhHphYV/mCU6KaXg4GSiWJTUNv
- H0xSJHHS2W0kTVA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
 
-> Add a non-kexec case to liveupdate.c.  While a memfd is preserved,
+load_address checks the alignment of the main image but does not
+check the entry address advertised to userspace. An aligned load
+bias alone cannot tell us whether AT_ENTRY includes that bias.
 
-Drop the first sentence, it isn't needed in the commit message.
+Read e_entry from /proc/self/exe and add the load bias obtained
+from dl_iterate_phdr(). Compare that address with AT_ENTRY in
+the existing dynamic and static PIE cases. This checks the exact
+address, including for binaries loaded via an interpreter, without
+assuming that the ELF entry is a pointer to executable code.
 
-> adding a new seal must fail with -EBUSY; re-adding a seal it
-> already has must succeed as a no-op; adding any seal to a memfd
-> that already has F_SEAL_SEAL must fail with -EPERM, which takes
-> precedence over the frozen state.  Sealing must work again after
-> the session is closed and the memfd unpreserved.
-> 
-> The test creates its own memfd with MFD_ALLOW_SEALING instead of
-> using the create_and_preserve_memfd() helper, which creates the
-> memfd without it and thus unsealable.
+Skip the additional check if the executable cannot be opened for
+reading. If the ELF header cannot be read, report a test error so
+that all five planned results are accounted for.
 
-Otherwise:
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+Changes in v2:
+- Close the executable after fread() and use ksft_test_result_error()
+  on a short read. This reports test 5 and still exits with failure.
+  Thanks to Sashiko for pointing out the incomplete TAP plan.
 
--- 
-Pasha
+v1: https://lore.kernel.org/linux-kselftest/20261220211637.367431-1-nenkov2004@gmail.com/
+Review: https://lore.kernel.org/linux-mm/sashiko-outbox-283333@kernel.org/
 
+Tested on x86-64 with the sources from next-20261218 (1c7085b7b1c1).
+Dynamic and static PIE with 4 KiB, 2 MiB and 16 MiB alignment passed
+24/24 checks before the patch and 30/30 with v2.
+
+Separate test builds used linker wrappers to simulate a short file
+and a read error. Both cases produced four passes, one error and
+exit status 1 in all six variants. Denying access to /proc/self/exe
+skipped the check. Altering AT_ENTRY by one made the check fail.
+
+ tools/testing/selftests/exec/load_address.c | 31 ++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/exec/load_address.c b/tools/testing/selftests/exec/load_address.c
+index 55fd3732f02947528680b169694e6d7266d73422..0464c9e529acf57d04886a71983cda7cbed91aa4 100644
+--- a/tools/testing/selftests/exec/load_address.c
++++ b/tools/testing/selftests/exec/load_address.c
+@@ -6,6 +6,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <stdbool.h>
++#include <sys/auxv.h>
+ #include "kselftest.h"
+ 
+ struct Statistics {
+@@ -47,6 +48,33 @@ int ExtractStatistics(struct dl_phdr_info *info, size_t size, void *data)
+ 	return 1;  // Terminate dl_iterate_phdr.
+ }
+ 
++/* AT_ENTRY describes the main executable even when it has PT_INTERP. */
++static void check_entry(unsigned long load_bias)
++{
++	ElfW(Ehdr) ehdr;
++	unsigned long entry, expected;
++	size_t nread;
++	FILE *exe;
++
++	exe = fopen("/proc/self/exe", "rb");
++	if (!exe) {
++		ksft_test_result_skip("Cannot open /proc/self/exe: %s\n", strerror(errno));
++		return;
++	}
++
++	nread = fread(&ehdr, sizeof(ehdr), 1, exe);
++	fclose(exe);
++	if (nread != 1) {
++		ksft_test_result_error("Failed to read ELF header from /proc/self/exe\n");
++		return;
++	}
++
++	entry = getauxval(AT_ENTRY);
++	expected = load_bias + ehdr.e_entry;
++	ksft_test_result(entry == expected, "AT_ENTRY=%#lx, expected %#lx\n",
++			 entry, expected);
++}
++
+ int main(int argc, char **argv)
+ {
+ 	struct Statistics extracted = { };
+@@ -57,7 +85,7 @@ int main(int argc, char **argv)
+ 	int ret;
+ 
+ 	ksft_print_header();
+-	ksft_set_plan(4);
++	ksft_set_plan(5);
+ 
+ 	/* Dump maps file for debugging reference. */
+ 	maps = fopen("/proc/self/maps", "r");
+@@ -101,5 +129,6 @@ int main(int argc, char **argv)
+ 	ksft_test_result(misalign == 0, "Load Address is %saligned (%#llx)\n",
+ 			 misalign ? "MIS" : "", misalign);
+ 
++	check_entry(extracted.load_address);
+ 	ksft_finished();
+ }
