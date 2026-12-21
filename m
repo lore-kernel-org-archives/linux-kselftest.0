@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864101;
-	b=eF6OrtgItre2OTY+XFiafpuDGlmklPwP92KF3jdjRu93Dk5zoMjm8OrBtJ5bqQvfI3MT
-	 EhRx1ir8KEjrRXOABPRNYVp4rTbd7DRrmngIGW+naw33LQWBm2NgtkUYB36uhG76XYWMG
-	 Prrrcmoghq+sHPahjmMZaWNwcOMDu1eRI/27WZbyX5YtRQKxIQ8QZPMYkI5/xUwvmZCx+
-	 fJj1TcwOJClyWcMU9tomQiXZ9aVv/p+uMWyCIcHxsozlYyCdZXZ4957z4W7z2GF36zNcl
-	 j5qGpD5mmhDLgbzfu4pC7r/dTS7f01bmZmZieWwcI0AOsqmjIjwd7OLPzSb+T0TwOoQ==
+	t=1797864957;
+	b=2sm2UVLO11d+sYBZr6ZKmnikBmx5SpT8sUABGOaB/xR1GDeC3BT1ofAVBYIfEkRbllzK
+	 eH8Xlz2aFXViK6oE7qf2PpwliuRY37Y0eExViR0kK2hsvxIq2GeByEM5YQJAMAvSTGCWn
+	 CFuCrRmDuExx0LhIuOQQtOEqZqz+KIeBOghwFWFlhpQwQmIzv/AXWJA8qcCBg15kcCokl
+	 WBf1nmTABJA39sMy75r6M28P/HFQkRZrJ9VYfxhzxZ61bVm9xIUaV6dSIBCAlg0MPHZTc
+	 U9npFzuiBaN0jV8wwuTb1qkALj79D9EpRzlO5KlBuQQD3SjxlzsFkkipLdRKD4IGYvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
 	 In-Reply-To;
-	bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
-	b=q/uC0sTgIO1CHRtJiGgpaRdSxFgAuCIKJlS7mu8r96dKbaMNikdditsNCnz1MbRuATiZ
-	 nvGCNfp+ZtDlAjo0Kz+vw/lBVWJdbus6Vj+ZEUskSdLXUrQyfhVW32yGfCWf+uP2I5HXZ
-	 mFrxw9GFNKWT3AXJdpyi9/EC7uZUcFTDpNRwX6BBUvNBU2/SYuzAY6Lj5Hc1z2JBIsDAF
-	 WAsPQP3gO6PwMkDgs25M0otpPftI2DUNBc9cPi6AF/5Tv2Hh4+LP2rC9utTLYuaYPkSUh
-	 jQtnRTBtBfJSZ2p4Tx5F7eKUIoNHxNJ018P7pm73nKhNxZhUpwo1wwC2o/t6MCtfuWg==
+	bh=2FnoXdCs3h3SHtPNSZ/M75SoFiHb8PlVFgf9fkbO5ks=;
+	b=yMk7v7TDikkvQK+Zub64sLEjMwkoi0xGNl4fwWGjn+CQA8O9IJYOLg8uWVqG2dkea32h
+	 wr46KAKztp+rhObs6JuG84k6nh4Lj46PWH/iNjbdR/s1AV1QT+HaoPAhyBzOdRKvyJZYK
+	 5gFg5lu1vvRwt05VbHQvDkeIHvkT3gPZhXDYh/1AHohMVz8o/b/UHn3w302NgllRjon4o
+	 rxpb1Od7CdxkpaoU/KQCnds1jWxEIGLtMhjxX0NtgWjRFdZQEenNrrA9iPXsQZE07eum7
+	 4F1wU8Z40jVP+e80eysV8gqtejQ8K+bhA+gn74BAxXZdKv8DE66cL6sIuBWGq1Lfulg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cedxlAFP;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2ZYNBig;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF0B606A334
-	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 14:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF0B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65750606A334
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 14:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65750606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cedxlAFP
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso40824635e9.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 06:41:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2ZYNBig
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso1187583f8f.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 06:55:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797864099; x=1798468899; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797864956; x=1798469756; darn=vger.kernel.org;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
-        b=cedxlAFPiRXOA7iLuMVYuc2tUVkwnSpJY88QLNHnU3L8z7c13emhjyydU86fF+jlAJ
-         yaU8thOljHgdXA9ku+RCJC/MCP1GUQfNG3jirqmVqRpEhctYDaS0UTP3sFH5rlFsjQJO
-         SAy7LruiFXNydeHZkQhaTXqQ7RcmuWK0lt+nCP5MCIjcP5u3ZCdsZB4SsvD8opwOHYpl
-         mS3ctqsLuhvwveZqxTa3fscwr4U48sfGGMqUDoaA3PCbdo8lmE3KO4Tde6A0+V+kdPJ7
-         ff5fsA8BoTSVj/3Rc9hyXGF1oysuOgY70jWu3orl9F0qJegni5LCVJjdj9qrdcrqx+0l
-         6i/Q==
+        bh=2FnoXdCs3h3SHtPNSZ/M75SoFiHb8PlVFgf9fkbO5ks=;
+        b=i2ZYNBigeU4TfsbYfY+rEbqpcjeAOnNvDXiuDbuBPBkOt2X/8QkoLCVzFOAgtw+Asu
+         rddY0mJyLHhwX986nKJ6gj21/1VzPE61iXkAFN9VHG9p8963H3zFJKrTrpaqNok2kqkd
+         sDwt2fcVjN3zgC2WE5PbCf1hNbjMNXOSbeOnGew6KTluoZPjqJ0DJqgLsysIJC9tRPll
+         wY05RpuYYTSgj+Zt0KiDy8WfGcCf90Kr8gLd7RYIzfLMrCDTcA3b7BqpMU1OvfnHvte2
+         qTn+GXFn0+xAHR+n7w5gamG+aBCtHEkvOdCVs9c1fvO0FR50xM5D9PpJcQuHbSU3QnhR
+         qzXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864099; x=1798468899;
+        d=1e100.net; s=20260707; t=1797864956; x=1798469756;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
-        b=wWItmJrfHlk4EjecobD1E+OX9EsQ+IIlxKxO7/ZaV2nQJmtmOZ/c0q6H/fgygP8kEm
-         O+OWNdijrDy8ZDKqINDFKDXlyBmRImLN+uLywLtU2HeUazstA0oRPEiyDeViDasUd7oz
-         5XGBN9wCIELz0LNdk40sdWuPF4tp8jFrka6O3joTbLTuKONoI42FB/rWYZnHdIYtN7RF
-         B8sUoLu2B7pn96Jb0SVYkNELbUXSVStcfnqqE/XkOKftW21PxwQko9daboC0Fn+95fZz
-         qgx+3o1p9NshvzwdiuMb4E95wMfoIymFeOTCge5IlDuGCdBUPREnCfY/EuxtYKM3BopZ
-         FOrA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ1SCfgqAaeK28yCgLVkDjm3/lWqe2W1T4O9WPl2SUJ+ooRmL00CF8Ib66LaNAtxnHZE5UW5oVJf+JxmZSV0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEevQ1V/HJgXYtEc4ltb9r94qLiDFkPI9L/fPssPoVLkGFSvt7
-	2D4Gf1GGGlFxgSA8zbj1E3T+DMNGMtARP3Hx7iVzl9zdj7l4dHq08pzl
-X-Gm-Gg: AZFdTZcc+dQLXtWhWA45PPOGA1RJ97M/D0IGuXpFYAuDISBKK6v1uKDya4AuEa7+TGk
-	8CSlUoWXQPeV39YFdeuiackHOFY5S3IBVLviVJEpW0b2rYYbOMaO8biZ0vAVxlp6I1afFTcTGpQ
-	0bHYhawygNLEFGrKbMpUKPGoxpx1r2eCOK532ukEYTBzNG+FBR/1WNqGsJZ4YGePp2b25022Arb
-	9zCr4NsLEYTigYwFDcKpyDhiODZ3E7BkHWpNpdOKdMaV048CG2odwgxUk6CQEzUFlGrImQ4Oyab
-	sfSkvh5gUelpAuu2WMxbI90uk2ETw2N0GxDawZhSf+aZF4LLC1U8LmN3XvRAINPLsyn7kDO4xy4
-	v90OPyKkIk9PDY+8iSlxsMM1Mz067wcx7vAq4D1OuhEWa1Z0IrT31UdkOXygzeWbKrHZjkGFgch
-	FHHu/SLou0yo0+IpjBSy4X0grvKSxYXb3L1po/1hsZZljLzN+Kal9Fo4vx/zUAEa2lFCatOHKjZ
-	o4BV4Q3gB8NTWWkOP/APnqdHb/HCufxDsn6jh8yKADCilHH08UAlMXu6KiKRnXk6ffCm/z/GSD1
-	+2QMoUjOriA2fHLIRNAgnJXdqyUenfzMsyLTCKPwBxagq5FOoURtdw9gQrslByFLzw7MgwdmZn0
+        bh=2FnoXdCs3h3SHtPNSZ/M75SoFiHb8PlVFgf9fkbO5ks=;
+        b=cpR0/O89yRqnsgpMKjoTlCDOo9tbsXkwsLuDY4AupgLBHBbQbvKuT7jtebuRczw9pX
+         JgbU28Q64gBEdpoUf68DOxPneRddKutees7cL8cyckFN6pnOS//faDo3SWD2UTSBAShL
+         oNEwbpWOkgoiJnef19p4oGjFGLHhn7sYxFJxvAw3C4RPyH9bhUDC7nos6UXtP2gffFJA
+         qpd69q2wwXUhqpMrh6764YNisLw/fwNOxMh04MlC13xbLqa926xF6NX0Pl0rnzeBifwB
+         iDefqrth8hVapXWzkTLfMXVGcvWmKfH24PVqxGTHTqunTByPS1wO6rHK3wVmMdc9dyEe
+         ymrw==
+X-Forwarded-Encrypted: i=1; AL+hErEP1BqLAihLR4kjEs6AfVkditZjDay6iH7QS7WWwEy/8uGK39BCggkIaVMvuuWYyDVsJulJ/ohF5YtHaMXk4S4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXFXfqbh+YWGShKtaWg0ro4KwTdpYa62ZAd5sN/+VxHOLDCrp3
+	NqX526UJirh4pFufNkATc17hELs4Kapzp479Imomg2Kk47WF/kNuckje
+X-Gm-Gg: AZFdTZeZcPh0tCg9iKVxhHl36VKScuKVfUaazfRXTgJ2KC1oGQZQj2Ehutcb+H01zxP
+	GbcEBKvcTji5op2klkzf1WeZDU2c/7emC4mBRInZ4wsMJj1T89G97PY51J1VP0FjLlgojRwCeoo
+	paI5Yh/yV5MFB7aOn+eWr5EPJ8tYxFrCo3i0Pz5L7D3VD9P9rV6pvktezDhti0T5q3cnaUoGjad
+	4M/V/jLtLSaPyZXdJiL6eTIgJ4g0gGcjTT+fveK8YDUYssZ0NaBa8pUa7rj/9DaPQd8vOy49e/y
+	vqkCZBMXighMdI3syyVynocmP20VnNfPQykFcBYqj681j/8xxq4A+WmL24dG2wx+BHmb6aWB9gi
+	qzBSyYx7IC/tLzhmDxDt9XQ6gvEkVgTfD/bTouuxJ6z7k8o5kqRAzZOBLkS24UJPqR2ShODD3LQ
+	xWKRNIpThTuXaJZHFlveBlLYug5Vz2P+NmzralYEAhFcizFeY6uHhvekRW+I+8R8UU9vDyg6iHs
+	JMzCyfJ3pxzXcMQHcZeIin4+RbVdb2Bf9lY1dFtnbPv5WhVuNshqmqLNqgSU7qNEXW1CY4LUux7
+	c/9FcWRXNOUr5NaFwe9z6sZqO3FYbwgvVHbhsNjkRni3OFgycFjeObnscNzD52mbCW85Le0sVOw
 	=
-X-Received: by 2002:a05:600c:4f87:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdb6b56af6mr107646085e9.7.1797864099118;
-        Mon, 21 Dec 2026 06:41:39 -0800 (PST)
+X-Received: by 2002:adf:e907:0:b0:4ed:781b:6596 with SMTP id ffacd0b85a97d-4eef68eef44mr9631706f8f.34.1797864955661;
+        Mon, 21 Dec 2026 06:55:55 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm167936985e9.12.2026.12.21.06.41.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff14707a8sm4362748f8f.41.2026.12.21.06.55.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:41:38 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:41:22 +0100
+        Mon, 21 Dec 2026 06:55:55 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:55:54 +0100
 From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
 To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
 Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-security-module@vger.kernel.org,
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 12/27] selftests/landlock: Assert
- audit_count_records() before using its result
-Message-ID: <20261221.8018a8a25339@gnoack.org>
+Subject: Re: [PATCH v2 24/27] selftests/landlock: Use ASSERT for syscall
+ failures before errno checks
+Message-ID: <20261221.fa67df1ec4d0@gnoack.org>
 References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-12-c52f23f7ce33@gmail.com>
- <20261204.Eem7IuNg8Tha@digikod.net>
+ <20261104-selftests-refactor-v2-24-c52f23f7ce33@gmail.com>
+ <20261204.saph4sah8EiT@digikod.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,25 +106,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.Eem7IuNg8Tha@digikod.net>
+In-Reply-To: <20261204.saph4sah8EiT@digikod.net>
 
-On Fri, Dec 04, 2026 at 06:07:44PM +0100, Mickaël Salaün wrote:
-> In audit_exec.signal_and_open, the helper is still waiting on a pipe
-> when we count the records. If the count fails, can we skip checking the
-> counts but still close the pipes and wait for the helper?
+On Fri, Dec 04, 2026 at 06:07:56PM +0100, Mickaël Salaün wrote:
+> On Wed, Nov 04, 2026 at 10:09:10PM +0100, Günther Noack wrote:
+> > @@ -414,11 +414,11 @@ TEST_F(audit, trace)
+> >  	ASSERT_EQ(1, read(pipe_child[0], &buf_parent, 1));
+> >  
+> >  	/* The child should not be traced by the parent. */
+> > -	EXPECT_EQ(-1, ptrace(PTRACE_DETACH, child, NULL, 0));
+> > +	ASSERT_EQ(-1, ptrace(PTRACE_DETACH, child, NULL, 0));
+> >  	EXPECT_EQ(ESRCH, errno);
+> >  
+> >  	/* Tests PTRACE_ATTACH on the child. */
+> > -	EXPECT_EQ(-1, ptrace(PTRACE_ATTACH, child, NULL, 0));
+> > +	ASSERT_EQ(-1, ptrace(PTRACE_ATTACH, child, NULL, 0));
+> 
+> I agree with Sashiko here: if PTRACE_ATTACH succeeds when it shouldn't,
+> we still need to wait for the stop and detach. Could you leave both
+> checks as EXPECT and only check EPERM if the attach failed?
 
-Good point; I'll change these places to:
+Done, OK.
 
-  err = audit_count_records(...);
-  EXPECT_EQ(0, err);
-  if (!err) {
-      /* use the results of audit_count_records() */
-  }
+Slightly longer now, but understandable.
+
+In one case, in the audit.trace test, I also added proper teardown.
 
 
-> It shouldn't
-> inherit the audit socket across exec either.
+> The same applies to the namespace tests. If clone3() creates a child,
+> wait for it even if we expected a denial. If setns() succeeds in the
+> cross-process test, we still need to release the child and wait for it.
+> Only check errno if the syscall failed.
 
-Adding that one as a separate commit to keep it separated.
+Done.
+
+I'll also rephrase the commit message slightly for these cases.
 
 –Günther
