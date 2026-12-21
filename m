@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874990;
-	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
-	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
-	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
-	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
-	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
+	t=1797875003;
+	b=Rzx9F4F6JO1y02Wlabr7kBEQfxbAxzwfT9r4qekah7T3hYydHKQcfLy4x+1g7msNoC8e
+	 n4bg8TiIIWfno6lfe5mtuoY6zUbLrO6IaU77Wb/XuI4Hmphi17Nt+jwuRaKNFEybqk4af
+	 RM3gc6UEh61RskxnXAL9aoGv8pbxbwpUdm3qkBalZToc4Qn4qGPu8gHkGheyxrfpJevnp
+	 41xIqQqmy9TofyVrB8WpdLbDHHSAbc3yJPvo4PemLLXOwpToyxzf3MVGU+4n0Ue01b7h4
+	 9PNGOTE/UiF81tS+FaUjRdEWYpCfDKpxHTcCFqjOUV1cv00G9/mo/CBl040vn0EPosg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
-	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
-	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
-	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
-	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
-	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
+	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
+	b=zy6KTkyBlfBVZunYctnl9gj4yUW/SnY3+PB8hpJgv1Dxe1HypkfXDfWJsdEvkj7Jzfzd
+	 P1h57YWYlM+RLFmRsDN1B3kWZvUnrVVJXGuGXY4OtOQW2r0jOrujVVE2EK6fOmjFpZ7W6
+	 n0MKmsOltIb0HEbVAlemidYSDbUoNwcfXETGardKvsLoHX/A7oHu81/mv0OMS8IeDfQJo
+	 GYv4/YqZbbSlbBIV796bUJAkQ1NPfiiKUgqdJHg60ULzWf8fnWFsNeEEC8AxXeXW9f8RG
+	 RuAbQfG/2qDa6ZmB1/+BebeeRoEWMOnV2mseriY0gMXKbkc3FTQwQO6GlUOYVUvhwWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
-	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129F260C70F6;
+	Mon, 21 Dec 2026 17:43:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
-	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A11E1F008B4;
+	Mon, 21 Dec 2026 17:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874989;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	s=k20260515; t=1797875002;
+	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
-	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
-	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
-	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
-	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
-	 XSQx0kxmFrIBA==
+	b=mL50SFYX9Oi27w6GOcbG9U40qJEzP0HzPu6VquAPkyGsFH6g3Fo81cmjpXvP3L+z9
+	 KuZ9eaEl0SrZwtFJO8D/IAgfcK/Ze3zH9nPWTx/OxpBol5rIPL+7t/PLQgjcdPi/zq
+	 VjH800vlaaz10+VHxQv14k1y/k5oRO1DgnD4mWWrEYCS0PbRgG/WCRjz03Fn6HiQ/n
+	 zGMP75b9vL4cx6PUpHQEphtHh5+PFDLpnLk2Lt3a7ENbLmgk3pWdRKjcRWLO2FBh/g
+	 mQV+5RDhLaqOhCScNnGUj1WBmJVmPZJMIRhaRBjokNPqP2pUlhql4Ph58sWW7UCnCm
+	 ixAiBlEMWRnUA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <nikolay@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
@@ -55,9 +54,9 @@ Cc: Ido Schimmel <idosch@nvidia.com>,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
-Date: Mon, 21 Dec 2026 12:04:54 -0500
-Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: netfilter: use KHDR_INCLUDES in CFLAGS
+Date: Mon, 21 Dec 2026 12:05:01 -0500
+Message-ID: <20261221171316.1184659-986-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,486 +75,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
+[ Upstream commit 9a5d20a88afb5dbb27bbe9003216f06fbdfd1e38 ]
 
-Add a test that checks that MDB entries that are rejected because the
-port reached its maximum number of MDB entries (mcast_max_groups) do not
-count towards the maximum number of MDB entries in the bridge
-(mcast_hash_max).
+KHDR_INCLUDES is typically used to include headers from the kernel
+source directory instead of only relying on the ones from the host: they
+can be missing or outdated.
 
-The test lowers mcast_hash_max so that only three more entries can be
-added. It then configures the port's maximum so that new (*, G) entries
-are rejected and tries to add four of them. Next, it raises the maximum
-by one so that a new (*, G) entry is accepted, but its (S, G) entry is
-rejected, and tries this with four groups. Finally, it checks that
-multicast snooping was not disabled because the bridge ran out of MDB
-entries.
+The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
+target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
+$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
+was built in a different build directory.
 
-Like the other tests, the test is run for entries added both by the
-control path (IGMP / MLD reports) and by the configuration path
-(RTM_NEWMDB), and for both the port and port-VLAN maximums.
+Other net targets have KHDR_INCLUDES added to their CFLAGS.
 
-Without "bridge: mcast: Delete empty MDB entry when port group creation
-fails", the new tests fail (other tests omitted):
-
- # ./bridge_mdb_max.sh
- INFO: 802.1d tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q mcast_vlan_snooping 1 tests
- TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
-
-Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
+Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
+Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-1-92455af428e9@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
-rejected MDB entries (upstream 335ae22c2e9db)
+**Backport `9a5d20a88afb` to the checked-out Linux v7.3.6 tree.** I
+reproduced a build failure in this tree’s `conntrack_dump_flush`
+selftest helper. With older Debian UAPI headers on the compiler’s search
+path, the unpatched build failed on an undeclared `__NR_pidfd_open`,
+even though the exported v7.3.6 headers defined it. The candidate made
+the compiler use those headers, and all seven netfilter helpers built.
+The patch applies cleanly and changes one Makefile assignment.
 
-The local tree is **v7.3.6**. I recommend backporting. This test is
-patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
-already in this tree as 3842c22aaf34d. The test applies cleanly, changes
-no kernel code, and gives 7.3.y a regression check for that fix.
+## Verification
 
-### Phase 1: Commit message
-- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
-  adds a regression test for rejected MDB entries.
-- **1.2 Tags:**
-  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
-  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
-  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
-  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body:** The test checks that entries rejected because of the
-  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
-  It lowers `hash_max` to leave three free slots, then pushes rejected
-  (*,G) and (S,G) entries. Last, it checks that snooping is still
-  enabled. The commit shows all 12 variants failing without "bridge:
-  mcast: Delete empty MDB entry when port group creation fails".
-- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
-  kernel fix.
+### Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
-  - Three new helpers: `bridge_mcast_snooping_get`,
-    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
-  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
-    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
-  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
-    unchanged.
-- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
-  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
-- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
-  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
-  limit can disable snooping on the whole bridge.
-- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `git show` identified the subsystem as `selftests:
+netfilter`, the action as `use`, and the intent as passing
+`KHDR_INCLUDES` to the compiler through `CFLAGS`. |
+| 1.2 Tags | `Signed-off-by: Matthieu Baerts (NGI0)
+<matttbe@kernel.org>` · `Reviewed-by: Ilya Maximets
+<i.maximets@ovn.org>` · `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. The two `Link` trailers point to the [kselftest
+documentation](https://docs.kernel.org/dev-
+tools/kselftest.html#contributing-new-tests-details) and the [patch
+submission](https://patch.msgid.link/20260904-net-sft-nf-
+khdr_includes-v1-1-92455af428e9@kernel.org). No other trailers appear in
+the commit. |
+| 1.3 Body | The author describes reliance on potentially missing or
+outdated host headers. The body identifies the include-path mechanism
+and its default. It gives no compiler diagnostic, crash report, or
+affected release. |
+| 1.4 Hidden fix | The neutral verb understates a build bug. The
+original reporter confirmed that the netfilter build ignored his UAPI
+changes until he supplied `USERCFLAGS` manually. [Original report](https
+://lore.kernel.org/275ba183-49fd-45b1-881d-0f362b4c74c0@ovn.org/) |
 
-### Phase 3: Git history
-- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
-  selftest"). The latest local change is a8470953b4caf. The kernel bug
-  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
-  here.
-- **3.2 Fixes target:** None on the test itself. The companion fix
-  carries `Fixes: b57e8d870d52`, which is in this tree.
-- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
-  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
-  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
-  confirms it is in HEAD.
-- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
-  and the fix.
-- **3.5 Dependencies:**
-  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
-    arguments (file lines 186-312).
-  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
-    1335).
-  - It applies standalone.
+### Phase 2 — Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only (v1). The series is
-  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
-  entries". The 5-message thread has the cover letter, both patches,
-  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
-  notice. There are no objections and no explicit stable discussion.
-- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
-  applied it.
-- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
-  Closes:). The test has no report of its own.
-- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
-- **4.5** I found no stable-specific discussion in the thread. I did not
-  do a separate lore/stable search.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat --patch` showed one file, one
+hunk, **+2/−0**. The additions are `CFLAGS += $(KHDR_INCLUDES)` and a
+blank line. No function changed. [Netfilter Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/netfilter/Makefile:3) |
+| 2.2 Before and after | Before the patch, none of the seven compiler
+commands passed the selected UAPI directory. Afterward, all seven passed
+it with `-isystem`. The existing target-specific libmnl flags still
+appeared on the commands that needed them. |
+| 2.3 Mechanism | The parent selftest Makefile exports `KHDR_INCLUDES`
+for the source or output tree. For a direct build, `lib.mk` supplies a
+default. Netfilter omitted the assignment that connects either value to
+the C compiler. [Parent Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:209) · [Default in
+lib.mk](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:77) |
+| 2.4 Quality | The change follows the documented kselftest convention
+and preserves the other compiler flags. GCC dependency files confirmed
+that the selected headers were actually read. The diff touches only
+userspace selftest compilation. |
 
-### Phase 5: Code semantics
-- **5.1-5.4** The test drives the paths the fix changed:
-  - The ctl tests send IGMP/MLD reports, which go through
-    `__br_multicast_add_group()` and then
-    `br_multicast_new_port_group()` failure followed by
-    `br_multicast_del_group()`.
-  - The cfg tests use RTM_NEWMDB, which goes through
-    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
-    are present in this tree with the fix.
-- **5.5** It follows the same pattern as the existing
-  `test_maxgroups_too_many_entries` tests.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** Both the test file and the fixed kernel code exist here.
-- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
-  so the local file matches upstream's pre-image byte for byte. `git
-  apply --check` passes.
-- **6.3** The companion fix is present. The test itself is not.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `git blame -L 1,9` attributed the present
+Makefile opening to `3f189349e52a`, the move into `net/`, first released
+in v6.10. Inspecting the old path traced the underlying omission to
+`a64d558d8cf9`, which added the first compiled netfilter helper without
+a kernel-header include path. Ancestry checks placed that commit in v5.6
+and outside v5.5. |
+| 3.2 `Fixes` history | The committed message has no `Fixes` trailer.
+The posted v1 named the directory move. I checked that commit, its
+predecessor Makefile, and the reviewer’s proposed first-helper commit.
+Both historical commits are ancestors of local `HEAD`. The move carried
+the omission forward. |
+| 3.3 File history | The path-limited 20-entry log showed test additions
+and `f07f91a36090`, which reformatted the Makefile. The log from the
+directory move through `HEAD` showed no intervening correction to header
+selection. |
+| 3.4 Author | The author-filtered networking-selftests log showed
+Baerts contributing to MPTCP, OpenVPN and Open vSwitch selftests.
+`MAINTAINERS` lists him as an MPTCP maintainer and lists Pablo Neira
+Ayuso and Florian Westphal for Netfilter. |
+| 3.5 Prerequisites | `git show` and `git merge-base --is-ancestor`
+confirmed that `a52540522c95`, which made the `lib.mk` default available
+to direct builds, is in this checkout. The candidate uses that existing
+facility and builds independently of its series companion. |
 
-### Phase 7: Subsystem
-- Selftests for net/bridge multicast snooping. The bridge is in the
-  IMPORTANT tier, and its tests are regularly maintained.
-- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
-  1c7e736601bf7 and 781f1375270ef.
+### Phase 4 — Mailing lists and external research
 
-### Phase 8: Impact and risk
-- **8.1** It affects only people who run kselftests: CI, distros and the
-  stable testing farms.
-- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
-  changes.
-- **8.4**
-  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
-    a host behind a limited port can trigger.
-  - **Risk:** essentially zero. The worst case is a test failure in
-    environments with an old iproute2, and the script already gates on
-    that (line 1423).
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig -c 9a5d20a88afb` matched the
+submission by patch ID. `-a` found v1 only, and `-m` retrieved the
+discussion. Maximets confirmed the change solved his local build problem
+and supplied `Reviewed-by`. His objection concerned the historical
+`Fixes` target. Kicinski separately attributed a CI interruption to a
+Rust build mixing source trees. [Patch review](https://lore.kernel.org/5
+d871ca2-1db4-47b8-bd48-34b3fa42961e@ovn.org/) · [CI
+discussion](https://lore.kernel.org/20260904115127.1c316a33@kernel.org/)
+|
+| 4.2 Recipients | `b4 dig -w` confirmed that the original recipients
+included Neira Ayuso, Westphal, Phil Sutter, Kicinski, Shuah Khan and
+Maximets, plus `netfilter-devel`, `netdev` and `linux-kselftest`.
+Maximets is the reviewer credited on the commit. |
+| 4.3 Bug report | `b4 mbox` retrieved the cover letter’s linked report.
+Maximets specifically identified **netfilter** as the target that
+ignored his modified UAPI headers. That establishes one affected
+developer. My separate reproduction used unmodified v7.3.6 test sources.
+[Reporter’s account](https://lore.kernel.org/275ba183-49fd-45b1-881d-
+0f362b4c74c0@ovn.org/) |
+| 4.4 Series | This was patch 1/2. `git show f1f4394a8bb4` confirmed
+that patch 2 changes only `net/forwarding/Makefile`. The netfilter build
+passed with patch 1 alone. [Series cover
+letter](https://lore.kernel.org/20260904-net-sft-nf-
+khdr_includes-v1-0-92455af428e9@kernel.org/) |
+| 4.5 Stable discussion | The author explicitly discussed the benefit to
+CI using stable selftests. I found no reviewer request for stable and no
+technical objection to backporting in the retrieved thread. Direct
+archive web requests failed, but `b4` retrieved both threads. A stable-
+list exact-subject search returned no match, and a broader search
+returned unrelated release messages. [Author’s stable discussion](https:
+//lore.kernel.org/3ce5323e-18a5-41d0-860b-588b79074589@kernel.org/) |
 
-### Phase 9: Synthesis
-- **For:**
-  - It pairs with a fix already in this tree.
-  - Same author and series.
-  - Acked and tested.
-  - Applies cleanly.
-  - Zero runtime risk.
-  - It checks a security-relevant fix (snooping can be disabled from a
-    port that hit its limit).
-- **Against:** It is not itself a bug fix.
-- **Unresolved:** I did not run the test in a VM.
+### Phase 5 — Code semantics
 
-**Stable rules checklist:**
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The hunk changes a Make variable. There are no
+modified C functions. I traced the build rules with `git grep` and
+direct source inspection. |
+| 5.2 Callers | The parent `all` target recurses into `net/netfilter`.
+Its local Makefile lists seven helpers in `TEST_GEN_FILES`, all of which
+use the common C build rule. [Parent recursion](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:227) · [Helper
+list](/home/sasha/linux-
+cve/tools/testing/selftests/net/netfilter/Makefile:48) |
+| 5.3 Callees | The common rule invokes `$(LINK.c)`. For the failing
+helper, `conntrack_dump_flush.c` includes `kselftest_harness.h`, which
+includes `<linux/unistd.h>` and uses `__NR_pidfd_open`. The compiler
+dependency file identified the actual `asm/unistd_64.h` selected.
+[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
+· [Helper include](/home/sasha/linux-
+cve/tools/testing/selftests/net/netfilter/conntrack_dump_flush.c:13) ·
+[Failing use](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:987) |
+| 5.4 Reachability | An ordinary unprivileged `make -C
+tools/testing/selftests TARGETS=net/netfilter` build reached the
+affected rule. The compiler failure occurred before any selftest ran. |
+| 5.5 Similar patterns | `git grep` confirmed that the sibling `net`,
+`net/mptcp` and `net/openvswitch` Makefiles already consume
+`KHDR_INCLUDES` in `CFLAGS`. [Net Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:5) · [MPTCP
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/net/mptcp/Makefile:5) |
 
-| # | Criterion | Result |
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The top-level Makefile independently reported 7.3.6. The
+local netfilter Makefile blob is `f88dd4ef8d264`, exactly the
+candidate’s preimage. |
+| 6.2 Application | `git apply --check --index` succeeded on the
+upstream diff. No context adjustment or prerequisite backport is needed.
+Verification builds used a temporary source copy, and the checkout’s
+Makefile remained unchanged. |
+| 6.3 Equivalent fixes | Path-limited history searches found no
+equivalent local fix. The baseline compiler commands and dependency
+files independently confirmed the omission on `HEAD`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | **PERIPHERAL** in runtime impact. `MAINTAINERS`
+assigns this directory to Netfilter. The only changed file builds the
+userspace test helpers. [Netfilter ownership](/home/sasha/linux-
+cve/MAINTAINERS:18837) |
+| 7.2 Activity | The local 20-entry subsystem log showed active
+maintenance, including `736fb8632217` changing `conntrack_dump_flush`
+and `1c7e736601bf` fixing a zone subtest. |
+
+### Phase 8 — Impact and risk
+
+I exported fresh x86 UAPI headers from a temporary copy of `HEAD` and
+verified that its generated `linux/version.h` reported **7.3.6**. I
+supplied the missing libmnl development files from a Debian package
+whose SHA-256 matched the package index. For the older-header
+comparison, I used Debian’s `linux-libc-dev` **4.19.249-2** as the
+compiler’s fallback UAPI. Each comparison used the same sources,
+dependencies and build flags on both sides of the patch.
+
+| Build condition | Unpatched v7.3.6 | With candidate |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
-| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
-by 3842c22aaf34d |
-| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
-disable) |
-| 4 | Small and contained | PASS (+138, test-only) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS (`apply --check` clean) |
+| Direct netfilter build, current host headers available | 7/7 built.
+`audit_logread` used `/usr/include/linux/audit.h`. | 7/7 built.
+`audit_logread` used the source tree’s exported `linux/audit.h`. |
+| Parent selftest build with `O=`, older fallback UAPI, v7.3.6 headers
+available in the output tree | 6/7 built. `conntrack_dump_flush` failed
+on undeclared `__NR_pidfd_open`. | 7/7 built. All seven compiler
+commands included the output tree’s UAPI directory. |
 
-- **9.3 Exception category:** A selftest that accompanies a fix
-  backported to the same tree. Stable routinely takes these.
-- **9.4 Decision:** YES.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers, packagers and CI systems building the
+netfilter selftests are affected. |
+| 8.2 Trigger | The omission occurs on ordinary builds. Its visible
+effect depends on how the host headers differ from the selected kernel
+headers. I verified it as an unprivileged user, without a timing or
+kernel configuration dependency. |
+| 8.3 Severity | **MEDIUM** for test infrastructure. The verified
+failure prevents a regression-test helper from being built. The reporter
+also demonstrated that a build can silently miss the UAPI change under
+test. |
+| 8.4 Risk and benefit | **Very low backport risk, demonstrated build
+benefit.** The change is confined to header selection for seven test
+helpers. Both tested build layouts passed with the patch, including the
+layout that failed before it. |
 
-### Verification
-- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
-  by: on the test.
-- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
-  and 12 wrappers wired into the existing suites.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
-  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
-  b57e8d870d52`.
-- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
-  335ae22c2e9db, both in next-20261021, so they are one series.
-- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
-  and calls it on failure in `br_mdb_add_group()`,
-  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
-- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
-  is a8470953b4caf.
-- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
-  the local copy is identical to the upstream pre-image.
-- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
-  succeeds.
-- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
-  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
-- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
-- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
-  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
-  stable discussion.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
-  commits, so selftest backports already happen in 7.3.y.
-- UNVERIFIED: I did not run the test in this tree.
+### Phase 9 — Synthesis and stable rules
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reproduced compiler failure, reporter-
+confirmed fix, correct header selection in dependency files, exact
+preimage match and successful builds. **Limits:** compatible host
+headers can mask the defect. Runtime selftests and non-x86 builds were
+not exercised, and the number of affected installations is unverified. |
+| 9.2 Rules | The six checks below use the local stable rules, which
+explicitly list build errors among qualifying problems. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | **Build fix.** The candidate restores an existing
+selftest build using the kernel’s documented header-selection mechanism.
+|
+| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
+The failed-before, passed-after build establishes its value
+independently of the series history. |
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Compiler dependencies show the
+intended headers. The reporter confirmed the fix, and both local patched
+builds passed. |
+| Fixes a real user problem | PASS | A developer reported ignored UAPI
+changes. The local build also reproduced a missing declaration. |
+| Important issue | PASS | The build-fix exception applies to a
+demonstrated failure that prevents building `conntrack_dump_flush`. |
+| Small and contained | PASS | One Makefile, one assignment and one
+blank line. |
+| No new feature or API | PASS | Reuses `KHDR_INCLUDES` and the existing
+compile rule. |
+| Applies to the local tree | PASS | Exact preimage, clean apply check,
+successful v7.3.6 builds. |
 
 **YES**
 
- .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
- 1 file changed, 138 insertions(+)
+ tools/testing/selftests/net/netfilter/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-index 625162fd7e8b4..4ebffe4588a20 100755
---- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
- 	bridge vlan set $locus mcast_max_groups $max
- }
+diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
+index f88dd4ef8d264..df3c20c90f5d8 100644
+--- a/tools/testing/selftests/net/netfilter/Makefile
++++ b/tools/testing/selftests/net/netfilter/Makefile
+@@ -2,6 +2,8 @@
  
-+bridge_mcast_snooping_get()
-+{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_snooping'
-+}
-+
-+bridge_mcast_hash_max_get()
-+{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_hash_max'
-+}
-+
-+bridge_mdb_entries_count()
-+{
-+	bridge -j mdb show dev br0 |
-+	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
-+}
-+
- test_ngroups_reporting()
- {
- 	local CFG=$1; shift
-@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
- 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
- }
+ top_srcdir = ../../../../..
  
-+test_maxgroups_hash_max()
-+{
-+	local CFG=$1; shift
-+	local context=$1; shift
-+	local locus=$1; shift
++CFLAGS += $(KHDR_INCLUDES)
 +
-+	local hash_max n i
-+
-+	RET=0
-+
-+	hash_max=$(bridge_mcast_hash_max_get)
-+
-+	# Make sure the port has entries, so that max == n is not 0 (no limit).
-+	${CFG}_entries_add "$locus" temp 2 120
-+	check_err $? "$locus: Couldn't add MDB entries"
-+	n=$(bridge_${context}_ngroups_get "$locus")
-+
-+	# Leave room for three more MDB entries.
-+	ip link set dev br0 type bridge \
-+		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
-+	check_err $? "Couldn't set mcast_hash_max"
-+
-+	# Port at its maximum: (*, G) entries are rejected.
-+	bridge_${context}_maxgroups_set "$locus" "$n"
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 121 124); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	# One more slot: (*, G) is accepted, (S, G) is rejected.
-+	bridge_${context}_maxgroups_set "$locus" $((n + 1))
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 125 128); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	[[ $(bridge_mcast_snooping_get) == 1 ]]
-+	check_err $? "Multicast snooping disabled by rejected MDB entries"
-+
-+	bridge mdb flush dev br0
-+	ip link set dev br0 type bridge mcast_snooping 1
-+	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
-+	bridge_${context}_maxgroups_set "$locus" 0
-+	check_err $? "$locus: Couldn't set maximum to 0"
-+
-+	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
-+}
-+
- test_maxgroups_too_many_cross_vlan()
- {
- 	local CFG=$1; shift
-@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
- 	test_8021d_maxgroups_zero_cfg4
- 	test_8021d_maxgroups_too_low_cfg4
- 	test_8021d_maxgroups_too_many_entries_cfg4
-+	test_8021d_maxgroups_hash_max_cfg4
- }
- 
- test_8021d_maxgroups_ctl4()
-@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
- 	test_8021d_maxgroups_zero_ctl4
- 	test_8021d_maxgroups_too_low_ctl4
- 	test_8021d_maxgroups_too_many_entries_ctl4
-+	test_8021d_maxgroups_hash_max_ctl4
- }
- 
- test_8021d_maxgroups_cfg6()
-@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
- 	test_8021d_maxgroups_zero_cfg6
- 	test_8021d_maxgroups_too_low_cfg6
- 	test_8021d_maxgroups_too_many_entries_cfg6
-+	test_8021d_maxgroups_hash_max_cfg6
- }
- 
- test_8021d_maxgroups_ctl6()
-@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
- 	test_8021d_maxgroups_zero_ctl6
- 	test_8021d_maxgroups_too_low_ctl6
- 	test_8021d_maxgroups_too_many_entries_ctl6
-+	test_8021d_maxgroups_hash_max_ctl6
- }
- 
- test_8021q_maxgroups_cfg4()
-@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
- 	test_8021q_maxgroups_zero_cfg4
- 	test_8021q_maxgroups_too_low_cfg4
- 	test_8021q_maxgroups_too_many_entries_cfg4
-+	test_8021q_maxgroups_hash_max_cfg4
- }
- 
- test_8021q_maxgroups_ctl4()
-@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
- 	test_8021q_maxgroups_zero_ctl4
- 	test_8021q_maxgroups_too_low_ctl4
- 	test_8021q_maxgroups_too_many_entries_ctl4
-+	test_8021q_maxgroups_hash_max_ctl4
- }
- 
- test_8021q_maxgroups_cfg6()
-@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
- 	test_8021q_maxgroups_zero_cfg6
- 	test_8021q_maxgroups_too_low_cfg6
- 	test_8021q_maxgroups_too_many_entries_cfg6
-+	test_8021q_maxgroups_hash_max_cfg6
- }
- 
- test_8021q_maxgroups_ctl6()
-@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
- 	test_8021q_maxgroups_zero_ctl6
- 	test_8021q_maxgroups_too_low_ctl6
- 	test_8021q_maxgroups_too_many_entries_ctl6
-+	test_8021q_maxgroups_hash_max_ctl6
- }
- 
- test_8021qvs_maxgroups_cfg4()
-@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
- 	test_8021qvs_maxgroups_too_low_cfg4
- 	test_8021qvs_maxgroups_too_many_entries_cfg4
-+	test_8021qvs_maxgroups_hash_max_cfg4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
- }
- 
-@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
- 	test_8021qvs_maxgroups_too_low_ctl4
- 	test_8021qvs_maxgroups_too_many_entries_ctl4
-+	test_8021qvs_maxgroups_hash_max_ctl4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
- }
- 
-@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
- 	test_8021qvs_maxgroups_too_low_cfg6
- 	test_8021qvs_maxgroups_too_many_entries_cfg6
-+	test_8021qvs_maxgroups_hash_max_cfg6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
- }
- 
-@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
- 	test_8021qvs_maxgroups_too_low_ctl6
- 	test_8021qvs_maxgroups_too_many_entries_ctl6
-+	test_8021qvs_maxgroups_hash_max_ctl6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
- }
- 
+ HOSTPKG_CONFIG := pkg-config
+ MNL_CFLAGS := $(shell $(HOSTPKG_CONFIG) --cflags libmnl 2>/dev/null)
+ MNL_LDLIBS := $(shell $(HOSTPKG_CONFIG) --libs libmnl 2>/dev/null || echo -lmnl)
 -- 
 2.53.0
 
