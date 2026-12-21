@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874224;
-	b=ss2uSRlwzTVJC/pNudvW5Lx+b4D+s919bFIdv01Ez83i7uFPkGnmQ1dZBe0h6+OZuf41
-	 N0TiL16bI3C3V8g1Kh17nPzMUKdG4L6nYgqHtZC/rZDKgkPBynSC9HTVTJ3U1GU5P/IgE
-	 JCQ9IGEJQrN+laHAK8oJXgUbrVBBjOj2EbdDR7KYsd8Gei7+RqffYqF8A2mJS7QrI1MHZ
-	 rZ1+tWG2k/3Omi6yZ7fvzCryly5XTZzdQDeReaf0bazWEFzzXX6loAHFWrfAn4vQRnylR
-	 VSA8/m9MEjA0MK5MsldMNXBCdZf9miEbb4ib+lTA5xNg72eaaEZmXo+35V4wxbbr0/A==
+	t=1797874242;
+	b=ah5QLQrdMqWTdDW7DCbdTTS6x3jQLBjAYr6TeQEqfWYhWgw4/Gy0BX3XS1/kFv33pYZv
+	 pSLN9qGj7Jwio2sn9akHANhVk1eFGNg1nUVAKLFzlBScA+7FcBJ2pX7sufJpZi/QGu6Q/
+	 8gnCmrJdCXd1cAuOStg6UDbbJq8oZQNa2v4PeP3eBOnFyuhqTw8ZM0DvyHX1L75VXphSu
+	 Y02oQWgF0PEk86QMAAqv8ZGdzSgI1aWLvNdfT/VUyOSP/Gn90DLf7rcSTZAtIWkrh8OSH
+	 3k2abpO5qqbhXytSDJ7TB6JEkEo/Wv+r5Y6+tKHrMfs9ntqefdN+JTt6pk/XWWTn7Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
-	b=Vh5G3Uo/7m9IsfDWto3M0Ktrroyt5ou96/Gl4c2y2Ni9OtGD0hRlBg9nxio44njncDo3
-	 NzUDseSNzzUpcWRHs6ReiS2MPw/ioBeBUGJdGxypNTyQ6SdAx7PYbYcfuAeiH1xM0Nxex
-	 67Vvz4GonRBOPTIhnxZETwAxVx0bs+cjK6aV2BNOVFtCSvnYbEQXR9HfjAIqivgT6TggX
-	 6hs5YuLnkPzY4uoPJf21QAW/AslAq0GK/JffNyMTr2VhTq/Hq6l8JR8nifxK3AsyWMalc
-	 V8OC+djrJmI1sAXwBb4snhuSFQqYiOVBdywP7hkhaK3AK3jkG0DzGMqo0ulJKGQjCIw==
+	bh=PyAgqUjDaC8bcz0NWx+3sKv/S1VsMW4E4skyKjCcnXc=;
+	b=Rk9L/9+eUjqoVnnWNMbsoIVX6sFtR4eCI0FfLrVkkhYkxs4pLhqTv29a/s5HhXLRyceX
+	 3ojB3D793aHC4suFgQBeItWtik4ofhau4HcgOTrOtgRD+onu/PHP4P/+rX4vCK38P/mI2
+	 lyBYqCEody/xj6F7G+RKHeecqtnPfRJsnLNEpY25o93GRYKODCYG6lOmmA5m0RsPLT9Yo
+	 I9oND00Ptv7y9w8zBaXFaA7U6Qp5E1d4SsW8NMgpC0RooFNZ4p++nCjgZ1xsy2ZumjkFF
+	 iutHcBVi6Nq0BBmEHfFYbAopRDuKFbBCfHg+EqAIrefBhXhINiIyQ+4IQQw1LPoXzGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSoELoZl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C09460F90D4;
-	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0F560FB6A2;
+	Mon, 21 Dec 2026 17:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F9A1F000DD;
-	Mon, 21 Dec 2026 17:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSoELoZl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B48F1F00AEF;
+	Mon, 21 Dec 2026 17:30:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874224;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
+	s=k20260515; t=1797874242;
+	bh=PyAgqUjDaC8bcz0NWx+3sKv/S1VsMW4E4skyKjCcnXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hT3VhMZxnYWGyN0AvpQHt49tmixntdGu2tqpRg/DFh9EM/Gi/kR+0K34QKSfCYrKR
-	 II6BsnzFFJCi/DaNF153u8roXlWqvS/gbuVt1ac2oc7yCuBHihixaZdAHa9apBHz+m
-	 RkpyOJ8PKZSC/T7mTgqerz6py95g1eTA4b8FXBGybMWAcrdql/lfYbI5w2uJ/r/heO
-	 qFqp0t2rdz8IpWTufe3tgII9q7wlj5GUbE7Cw0gx5Ap9rJIaFMyQL8s0OSyz78U03r
-	 Qv+4ZqrgQ54qIiXZ8VkjaC0x9GbhzlsLB/bE9ziaoq32LR3YrzJrACm9uLkZG8hEey
-	 7CFwIl6nLvDIA==
+	b=iSoELoZlQlpJUcLBt1GV7Ol77eT4ftP8HVzYEmNZJ73nRwAxdBi0R/l4p23pJlYI6
+	 NnWzP8Z09bPBI5tddr9QL2/9e/CtSODHvNgMKCUUUxjPM1A79ThRpT+DrT3IJP6hd7
+	 IB5k1z7y84GYMR5KS0j6mLYdyiezvJxbCRpCoKT6CmgyDL1SBVwxzhoKs+uY8Ez59F
+	 N2l0CYkAyp3HfkcuWXfB0QEz1clWy3ECBIc1+fyfzY/eUnZoEsQzwyfmLmIBaGip03
+	 ASLezcsMYVBEedpdpiktFd+5ksI3nSFR3OLpZvf3gbQLEpAble4WTRLmOBs5CJPbnN
+	 cvc+CSG8I3jHA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antonio Quartulli <antonio@openvpn.net>,
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	hirofumi@mail.parknet.co.jp,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: ovpn: wait for the TCP server key setup before traffic
-Date: Mon, 21 Dec 2026 11:57:43 -0500
-Message-ID: <20261221171316.1184659-548-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/filesystems: Fix run_fat_tests hang
+Date: Mon, 21 Dec 2026 11:57:53 -0500
+Message-ID: <20261221171316.1184659-558-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,420 +70,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antonio Quartulli <antonio@openvpn.net>
+From: Shuah Khan <skhan@linuxfoundation.org>
 
-[ Upstream commit 03b7050e67e2d5335cfcec428934d9728d968764 ]
+[ Upstream commit 27698b545cde67aaf947e20f8e6fe00af1b667df ]
 
-In TCP mode ovpn_add_peer() starts the server side from a background
-subshell that first listens for the incoming connections and then
-installs the data key of every peer. The subshell PID is discarded, so
-nothing synchronizes the test against the key installation.
+run_fat_tests script hangs waiting at sudo prompt preventing the
+kselftest default test to complete when a non-privileged user
+runs the test. This is incorrect test behavior. Fix it to test
+for root and skip the test.
 
-The sleep 5 that follows does not cover it: it elapses while "listen" is
-still waiting for connections, and the peers only connect in the
-subsequent ovpn_add_peer() iterations, so the key loop starts well after
-that sleep has expired. Until now the test happened to work because of
-the unrelated delays that ran in between.
-
-Record the PID of the background subshell and wait for it once all the
-peers have been registered, which is the earliest point at which
-"listen" can have returned. A peer that was not given a key yet would
-otherwise drop the server-to-client packets and make the first ping
-fail.
-
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+Link: https://lore.kernel.org/r/20261021215045.26522-1-skhan@linuxfoundation.org
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `03b7050e67e2` to the checked-out v7.3.6 tree.** Both OpenVPN
-TCP selftests can finish network setup while the server is still
-installing peer keys. That makes a ping failure ambiguous: the test can
-report a networking regression when it sent traffic too early. The patch
-applies cleanly, and isolated tests against both local setup functions
-confirmed that it waits for every key and reports which setup command
-failed. The benefit is reliable stable-kernel testing. The principal
-verified drawback is a temporary log left behind on timeout.
+**Backport `27698b545cde` to the checked-out v7.3.6 tree.** Its default
+kselftest run includes the affected FAT script. In a controlled run as
+UID 1000, the original script reached `sudo mount` and the runner
+recorded a timeout. The patched script made zero `sudo` calls, and the
+same runner recorded one skip and zero failures. The patch applies
+cleanly.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests: ovpn`. Action `wait`. The intent
-  is to finish TCP server key setup before generating test traffic.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Antonio Quartulli
-  <antonio@openvpn.net>`. The commit has no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The server runs `listen` and then the per-peer
-  `new_key` loop in a background shell. The five-second sleep expires
-  before the test starts connecting clients. It therefore cannot certify
-  completion of a key loop that needs those connections first. The
-  author identifies a possible first-ping failure and gives no affected
-  version, failure rate, or crash trace. [Original submission](https://l
-  ore.kernel.org/all/20260930222542.3839327-6-antonio@openvpn.net/)
-- **1.4 Record:** This is an explicit test-ordering fix. It also
-  corrects error reporting: an earlier peer’s key installation can fail
-  even when the final peer’s installation succeeds.
-
-## Phase 2 — Diff analysis
-
-- **2.1 Record:** `common.sh` changes by +59/−2. `test.sh` and `test-
-  close-socket.sh` each gain two lines. The total is **+63/−2 across
-  three selftest scripts**. The patch modifies `ovpn_add_peer()` and
-  both definitions of `ovpn_prepare_network()`. It adds
-  `ovpn_wait_tcp_keys()` and `ovpn_dump_tcp_keys_log()`.
-- **2.2 Record:** The first `common.sh` hunk saves the background PID
-  and output, attempts every key installation, and retains failure
-  status if any installation fails. The second hunk adds a wait with a
-  default 30-second deadline, collects the child’s status, and prints
-  its saved output on failure. Each test script adds the wait
-  immediately after its registration loop, before configuring peer
-  timeouts or sending traffic. [Final
-  patch](https://lists.openwall.net/netdev/2026/10/12/379)
-- **2.3 Record:** The bug is a race between two userspace test
-  processes. Registering the last client allows the server to finish
-  accepting connections. It does not establish that the server has
-  installed any particular peer’s key.
-- **2.4 Record:** The wait is correctly placed: waiting during server
-  registration would block the same test shell that still has to connect
-  the clients. The normal and key-failure paths remove the log. The
-  timeout path returns before `rm -f`, and killing the subshell targets
-  only that PID. The existing exit cleanup separately targets `ovpn-cli`
-  processes. I confirmed the log leak in the shell test. [Final
-  review](https://lists.openwall.net/netdev/2026/10/13/378)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame and the original diff identify `959bc330a439` as
-  introducing the background `listen`/`new_key` sequence and `sleep 5`.
-  It first appeared in the v6.16 development cycle and is an ancestor of
-  this checkout. `7c29665a3a3c` later renamed helpers and variables
-  while retaining that sequence.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introduction independently against the original file and release
-  ancestry.
-- **3.3 Record:** `1be93bb979ab` introduced the TAP command flow used
-  here. `6c9b1dc218fe` serialized notification-listener startup, and
-  `006208026819` added peer-address validation. Neither waits for server
-  keys. The candidate was posted in a series and is independently
-  applicable.
-- **3.4 Record:** The local `MAINTAINERS` entry names Antonio Quartulli
-  as OpenVPN data-channel-offload maintainer and covers this selftest
-  directory. He authored the original tests and earlier fixes to the
-  test CLI’s TCP socket creation and address handling. [Local maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:20522)
-- **3.5 Record:** The preceding series patch, `5a5c645415c2`, moved a
-  0.3-second capture delay out of the TCP path. That commit is absent
-  from v7.3.6. The local delay can mask the race in `test.sh`, but it
-  does not check key readiness. `test-close-socket.sh` has no such
-  capture delay. The candidate uses no facility introduced by
-  `5a5c645415c2`.
-
-## Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig` found the September 30 submission by author
-  and subject after its patch-ID query returned an error. Its revision
-  listing was incomplete. The cover letters establish that the fix first
-  appeared in batch v2. V3 added a deadline and propagated failures from
-  every peer after Sashiko review. V4 added the dedicated log. I
-  verified that the October 12 v4 patch and the commit have identical
-  patch IDs. The final review flagged log cleanup and possible PID
-  reuse. I found no patch-specific NAK or stable nomination in the
-  retrieved threads. [V2
-  submission](https://lists.openwall.net/netdev/2026/09/30/694) · [V3
-  cover letter](https://lists.openwall.net/netdev/2026/10/07/234) · [V4
-  cover letter](https://lists.openwall.net/netdev/2026/10/12/372) ·
-  [Final review](https://lists.openwall.net/netdev/2026/10/13/378)
-- **4.2 Record:** `b4 dig -w` listed netdev, Antonio Quartulli, Sabrina
-  Dubroca, Ralf Lici, Jakub Kicinski, Paolo Abeni, Andrew Lunn, David S.
-  Miller, and Eric Dumazet. The final posting confirms those recipients.
-  The recorded patch-specific feedback was automated review. [Final
-  posting](https://lists.openwall.net/netdev/2026/10/12/379)
-- **4.3 Record:** The commit links no separate bug report. I found no
-  independent failure log or affected-user count in the threads
-  examined. The author’s explanation and the local shell test establish
-  the ordering defect.
-- **4.4 Record:** The final posting was patch 5 of 6. Patch 4 changed
-  TCP socket and capture behavior. The key wait applied and passed the
-  focused checks without patch 4. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/10/12/372)
-- **4.5 Record:** I found no stable-specific discussion in the material
-  retrieved. Direct stable-archive searches returned HTTP errors, so the
-  broader mailing-list history remains unverified.
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** The affected functions are `ovpn_add_peer()`, both
-  scripts’ `ovpn_prepare_network()`, and the two new wait and log
-  helpers.
-- **5.2 Record:** `test-tcp.sh` and `test-symmetric-id-tcp.sh` use
-  `test.sh`. `test-close-socket-tcp.sh` uses `test-close-socket.sh`.
-  Both setup functions call `ovpn_add_peer()` through `ovpn_cmd_ok()`.
-  Its underlying wrapper calls the function in the current shell, so the
-  later wait can collect the saved child’s status. [Command
-  wrapper](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:51)
-- **5.3 Record:** The local CLI’s `CMD_LISTEN` accepts and registers
-  each peers-file entry, receives test data, then daemonizes. Once the
-  foreground CLI returns, the background shell can run `new_key` for
-  each server peer. The new wait polls that shell and retrieves its exit
-  status. [CLI listener](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/ovpn-cli.c:2012)
-- **5.4 Record:** Both scripts send pings from the server namespace. On
-  transmit, `ovpn_encrypt_one()` returns false if the primary key is
-  missing. Its caller `ovpn_send()` increments the transmit-drop counter
-  and frees the packet. This verifies the packet-loss mechanism
-  described in the commit. [Transmit path](/home/sasha/linux-
-  cve/drivers/net/ovpn/io.c:312)
-- **5.5 Record:** UDP installs server keys synchronously. The other
-  caller in `test-mark.sh` installs its own server keys before
-  registering clients. Neither path needs the TCP wait. [Peer
-  setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:224) · [Mark
-  selftest](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  mark.sh:40)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local TCP branch still backgrounds the key loop
-  and discards its PID. [Local TCP setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:264)
-- **6.2 Record:** `git apply --check --verbose` succeeded for all three
-  files. The two `common.sh` hunks applied with a six-line offset. No
-  edits or prerequisite backports were needed.
-- **6.3 Record:** The checked-out code and path-limited history show no
-  equivalent wait. The notification-startup and packet-capture sleeps
-  address different events. [Baseline traffic](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/test.sh:129) · [Close-socket
-  test](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  close-socket.sh:23)
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL in runtime scope.** The change is
-  confined to OpenVPN networking selftests. Its users are people and CI
-  systems validating the driver.
-- **7.2 Record:** The last 20 local commits touching the selftest
-  directory include timeout adjustments, ping-count reductions, listener
-  serialization, and address-validation coverage. The suite is actively
-  maintained.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population runs the OpenVPN TCP selftests
-  with the driver and network-namespace support available. The local
-  test configuration requests `CONFIG_OVPN=m` and `CONFIG_VETH=y`.
-  [Selftest configuration](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/config)
-- **8.2 Record:** The trigger is traffic reaching a peer before its
-  server key is installed. The harness creates namespaces and configures
-  interfaces, which requires the corresponding namespace privileges. The
-  defect is reachable through ordinary selftest execution. Its frequency
-  on unmodified v7.3.6 systems is unverified.
-- **8.3 Record:** **MEDIUM for test reliability.** The kernel can drop a
-  packet as designed, while the harness reports a failed networking
-  test. A genuine `new_key` failure can also be misreported later as a
-  ping failure.
-- **8.4 Record:** **Moderate benefit, low backport risk.** Reliable
-  pass/fail results and direct setup diagnostics justify the change for
-  stable validation. The timeout-log leak is verified. PID reuse was
-  raised in review, but I did not observe it. [Review
-  discussion](https://lists.openwall.net/netdev/2026/10/13/378)
-
-## Phase 9 — Synthesis
-
-- **9.1 Record:** In favor are a verified local ordering defect, a
-  confirmed packet-drop path, an independently applicable patch, and
-  focused tests of both callers. Against are the limited impact outside
-  testing and incomplete timeout cleanup. The real-network failure rate
-  and a full v7.3.6 integration run remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Correct and tested | PASS | Both setup functions waited for delayed
-  keys and surfaced an injected failure on the first of two peers.
-  Testing used stubbed networking. |
-  | Real user-affecting bug | PASS | Both original setup functions
-  returned while keys were still outstanding in the controlled test. |
-  | Important issue | PASS | A false regression result compromises the
-  TCP selftest’s purpose. Severity is medium and confined to validation.
-  |
-  | Small and contained | PASS | Three scripts, 65 changed lines, 95
-  lines counting standard diff context. |
-  | No new feature or API | PASS | The timeout setting is internal to
-  the selftest. The patch changes no kernel source or UAPI. |
-  | Applies to this tree | PASS | Clean apply check and successful
-  application to temporary copies of the local files. |
-
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** Backport this commit on its own. The test needs a key-
-  completion check with the TCP behavior already present in v7.3.6.
-
-## Verification
-
-| Phase | Verification action and result |
+| Step | Record: |
 |---|---|
-| 1 | Located the commit by exact subject in path-limited history. `git
-show` matched the supplied message, sole trailer, and six before/after
-blob IDs. |
-| 2 | Inspected all four hunks and counted changes with Git. Read the
-wrapper and exit cleanup. The focused timeout test confirmed failure
-status and the retained log. |
-| 3 | Blamed the TCP branch and both registration loops. Read
-`959bc330a439` and checked ancestry against `HEAD`, v6.15, and
-v6.16-rc1. Examined file history, author history, `MAINTAINERS`, and the
-preceding TCP_NODELAY diff. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the submission and review
-threads, then compared the final email diff with the commit using `git
-patch-id --stable`. Both yielded
-`0d2aa4424509f695420ffc739e66066a05598ca0`. Direct archive search errors
-limited the negative findings about separate bug reports and stable
-discussion. |
-| 5 | Semcode was unavailable. Traced script callers, the TAP wrapper,
-CLI accept/receive/key operations, and the driver transmit path in local
-source. Checked UDP, the mark test, and existing listener cleanup for
-analogous behavior. |
-| 6 | Verified the Git tag, HEAD, and Makefile version. Checked local
-file history and ran `git apply --check --verbose`. Confirmed the
-reviewed working-tree files were unchanged afterward. |
-| 7 | Read the selftest Makefile, configuration, maintainer entry, and
-last 20 directory commits to verify scope, entry points, and activity. |
-| 8 | Applied the patch to temporary copies and ran `bash -n` on all
-three scripts. With networking stubbed, both original setup functions
-returned before delayed keys. Both patched functions waited and
-propagated a first-peer error even when the second peer succeeded. The
-no-PID and timeout checks also passed. An initial harness suppressed
-Bash `errexit` while collecting status. The reported results are from
-the corrected harness using the scripts’ error behavior. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** end-to-end TCP traffic on v7.3.6, failure frequency, and
-PID reuse. The host was running a different kernel, the local `ovpn-cli`
-binary was absent, and the test process had no effective capabilities.
-Intermittent sandbox mount failures were retried for the local checks. |
+| 1.1 Subject | `selftests/filesystems`, verb `Fix`. The stated intent
+is to stop `run_fat_tests.sh` from hanging during an unprivileged run. |
+| 1.2 Tags | The complete trailers are `Signed-off-by: Shuah Khan
+<skhan@linuxfoundation.org>` and `Link:` pointing to the [original submi
+ssion](https://lore.kernel.org/r/20261021215045.26522-1-
+skhan@linuxfoundation.org). |
+| 1.3 Body | Khan reports that the default kselftest run waits at a
+`sudo` password prompt when started by a non-root user. The proposed
+remedy is to recognize the missing privilege and skip. The message gives
+no affected version, stack trace, or separate bug report. |
+| 1.4 Hidden fix | The bug is explicit. Both the subject and body
+identify the hang, and the diff changes the execution path that reaches
+the prompt. |
+
+### Phase 2 — Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One executable shell script,
+`tools/testing/selftests/filesystems/fat/run_fat_tests.sh`, gains 14
+lines with zero deletions. The patch adds one function,
+`check_prereqs()`, and changes the script’s top-level sequence. |
+| 2.2 Hunks | The first addition defines `ksft_skip=4`. The second
+defines a function that reads the effective UID with `id -u`, prints a
+diagnostic to stderr for a nonzero UID, and exits with 4. The third
+calls it after temporary-directory creation and cleanup-trap
+installation, but before image creation or mounting. |
+| 2.3 Mechanism | This is a missing prerequisite check. The original
+script formats an image and unconditionally enters `mount_image()`,
+whose first privileged operation is `sudo mount -o loop`. Both rename
+tests depend on that mount. [Local FAT script](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/fat/run_fat_tests.sh:35) |
+| 2.4 Quality and risk | Exit 4 matches the runner’s skip contract. I
+verified that the exit trap removes the temporary directory on this
+path. The coverage trade-off is that every non-root invocation now
+skips, including callers whose sudo policy would allow all the commands
+without prompting. UID 0 falls through to the existing test sequence.
+[Skip-code definition](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/ktap_helpers.sh:17) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `dd7c9be330d8` introduced both `sudo mount` and its
+unconditional caller in June 2022. The commit is an ancestor of local
+`HEAD`. It entered mainline in the v6.0 merge window, verified by its
+absence from v5.19 and presence in v6.0-rc1. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspecting the commit identified by blame independently confirmed it
+added the VFAT `RENAME_EXCHANGE` test and registered the FAT target. |
+| 3.3 File history | The two subsequent local changes made the script
+executable (`24b5308cf5ee`) and corrected the `mktemp` template
+(`1e9519b6fbe4`). Neither guards the mount. |
+| 3.4 Author | Local `MAINTAINERS` lists Shuah Khan as the kselftest
+framework maintainer. Her earlier selftest work includes `04786c0659db`,
+which corrected connector selftest error paths to skip. The date-limited
+author search found only this FAT fix in the relevant filesystem
+selftests. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14225) |
+| 3.5 Dependencies | The patch has no companion-commit dependency. The
+shell operations and skip convention are available here, and the
+candidate’s original file matches the checkout byte for byte. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the commit by patch
+ID. `-a` returned one revision, v1, dated October 21, 2026. The saved
+thread contained only the submission, with no reviewer objections,
+change requests, or stable nomination. [Original mailing-list
+message](https://lists.openwall.net/linux-kernel/2026/10/21/2715) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirmed that
+FAT maintainer OGAWA Hirofumi and kselftest maintainer Shuah Khan were
+addressed, with `linux-kselftest` and `linux-kernel` copied. The thread
+contains no independent review or testing endorsement. [FAT maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:28640) |
+| 4.3 Bug report | The commit link resolves to the author’s patch
+submission. It documents the password wait. The archive search did not
+establish an independent reporter or an affected-user count. |
+| 4.4 Series | The submission was a standalone `[PATCH]`. The
+maintainer’s later pull request lists it as a fix alongside unrelated
+tracing fixes. [Maintainer pull request](https://lore.kernel.org/r/65ee4
+aa7-b581-4b60-bdda-e91855499ee2@linuxfoundation.org) |
+| 4.5 Stable discussion | The stable archive returned no result for the
+exact subject. A broader script-name and `hang`/`sudo` search returned
+an older message whose FAT-script change was an executable-mode change.
+I found no stable-specific objection or nomination for this fix. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `check_prereqs()` is the sole new function. Its
+definition and one top-level call are the only references in the patched
+FAT directory. |
+| 5.2 Callers | The FAT Makefile lists `run_fat_tests.sh` in
+`TEST_PROGS`. The shared `run_tests` rule passes it to `run_many()`,
+which calls `run_one()` on the ordinary execution path. [FAT
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/fat/Makefile:3) · [Shared
+rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:129) |
+| 5.3 Callees | The guard invokes `id -u`, tests its result, and uses
+`echo` and `exit` on the skip path. The pre-existing exit trap checks
+the mountpoint and removes the temporary directory. |
+| 5.4 Reachability | `make kselftest` invokes the selftests `run_tests`
+target. `filesystems/fat` is in its default target list. An ordinary
+user can therefore reach the affected script through the normal test
+entry point or by invoking it directly. [Top-level
+target](/home/sasha/linux-cve/Makefile:1639) · [Default FAT
+target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:40) |
+| 5.5 Similar patterns | The efivarfs and firmware selftests already
+check for root and use exit 4 when it is missing. [efivarfs
+check](/home/sasha/linux-
+cve/tools/testing/selftests/efivarfs/efivarfs.sh:16) · [Firmware
+check](/home/sasha/linux-
+cve/tools/testing/selftests/firmware/fw_lib.sh:35) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `HEAD` is `1a0388846138`, tagged exactly
+`v7.3.6`. Its Makefile independently reports `7.3.6`. The original
+unconditional call to `mount_image` is present.
+[Version](/home/sasha/linux-cve/Makefile:2) · [Local call
+site](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/fat/run_fat_tests.sh:76) |
+| 6.2 Backport difficulty | Clean apply. The committed file and working
+copy both hash to the candidate’s preimage, `d61264d4795d`. `git apply
+--check --verbose` succeeded without adjustment. |
+| 6.3 Equivalent fixes | The script still reaches `sudo` as UID 1000,
+verified at runtime. Local file history and direct inspection found no
+equivalent privilege check. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The change affects the userspace FAT
+filesystem selftest. Its inclusion in the default suite gives the bug
+visibility beyond developers who select FAT tests explicitly. |
+| 7.2 Activity | The latest 20 filesystem-selftest commits show active
+development, including overlayfs and epoll fixes. The FAT script itself
+has only three commits in local history, including its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | The affected population is people and automation
+running the FAT selftest with a nonzero effective UID. |
+| 8.2 Trigger | Image setup must succeed and the script must reach a
+`sudo` invocation that waits for authentication. The author reported the
+prompt. I verified the waiting-command path using a controlled `sudo`
+stand-in. Trigger frequency across installations is unknown. |
+| 8.3 Severity | **MEDIUM.** A default validation run can stall or
+report a false failure. The local runner sets a 45-second default and
+reports `TIMEOUT` when its timeout utility expires. The observed impact
+is on test completion and results. [Timeout handling](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:39) · [Result
+handling](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:139) |
+| 8.4 Balance | **Moderate benefit, low risk.** An unattended run gets
+an immediate, machine-readable skip. The cost is lost FAT coverage for
+non-root callers with sufficient sudo permissions. The patch changes
+only this test script. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the maintainer’s report,
+the reachable default test path, the verified timeout-to-skip behavior,
+and exact applicability. The evidence against is the coverage loss for
+non-root callers who could previously complete the test. A live password
+exchange, a full privileged mount-and-rename run, and the number of
+affected installations remain unverified.
+
+**9.2 Record:** The local stable rules accept a real hang or other user-
+visible bug and require a small, tested fix. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Bash syntax check passed. UID
+1000 produced exit 4 directly and `# SKIP` through the local runner. |
+| Fixes a real user-visible bug | PASS | The author reported a password
+wait, and the original script demonstrably reaches the privileged
+command. |
+| Important issue | PASS | A password wait can stall default validation
+or turn a missing privilege into a test failure. Severity is medium. |
+| Small and contained | PASS | 14 added lines in one selftest script. |
+| No new feature or API | PASS | The patch uses the existing kselftest
+skip result. |
+| Applies to this tree | PASS | Exact preimage match and successful dry-
+run application on v7.3.6. |
+
+**9.3 Record:** No exception category is needed. The patch qualifies on
+its technical merits as a selftest correctness fix.
+
+**9.4 Record:** Backport the patch as written to this checkout. The
+controlled comparison demonstrates the intended improvement at the test
+runner’s reporting boundary.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and message against the commit in
+`origin/master`. Read the full body, author, and trailers. |
+| 2 | Compared preimage and postimage blobs, inspected the full commit
+diff and local script, and checked `--numstat`. Confirmed one file, 14
+additions, and the ordering of the trap, guard, and mount. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and
+intervening commits, checked ancestry against release boundaries and
+`HEAD`, and searched path-limited file, function, and author history.
+Cross-checked the author against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in its default, revision, recipient, and saved-thread
+modes. Read the mbox and searched the general and stable archives.
+Direct web and Atom fetches failed, but the lore mbox searches
+succeeded. The exact-subject stable query explicitly returned “No
+results found.” |
+| 5 | Semcode was unavailable. Used `git grep` and direct reads of the
+Makefiles, runner, skip helper, FAT script, and sibling selftests to
+verify registration, callers, callees, and skip semantics. |
+| 6 | Checked the exact tag, commit, Makefile version, Git tree entry,
+working-file hash, file history, and `git apply --check`. The working
+copy of the target file was clean after verification. |
+| 7 | Read the selftest and FAT maintainer entries and compared the
+latest 20 filesystem-selftest commits with the FAT script’s complete
+local history. |
+| 8 | Ran the original script through the local runner at UID 1000 with
+a waiting `sudo` stand-in and a one-second timeout. It reached `mount -o
+loop` and recorded one timeout failure. The patched script passed `bash
+-n`, exited 4 directly, cleaned its temporary directory, and recorded
+one skip with zero sudo calls through the runner. |
+| 9 | Compared those results with the checked-out stable rules. The
+assessment relies on the tested non-root path and clean application. The
+full privileged workload and a real sudo password exchange were not
+exercised. |
 
 **YES**
 
- tools/testing/selftests/net/ovpn/common.sh    | 61 ++++++++++++++++++-
- .../selftests/net/ovpn/test-close-socket.sh   |  2 +
- tools/testing/selftests/net/ovpn/test.sh      |  2 +
- 3 files changed, 63 insertions(+), 2 deletions(-)
+ .../selftests/filesystems/fat/run_fat_tests.sh     | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/tools/testing/selftests/net/ovpn/common.sh b/tools/testing/selftests/net/ovpn/common.sh
-index 5e9c81e885e66..e6977784a189e 100644
---- a/tools/testing/selftests/net/ovpn/common.sh
-+++ b/tools/testing/selftests/net/ovpn/common.sh
-@@ -262,14 +262,19 @@ ovpn_add_peer() {
- 		fi
- 	else
- 		if [ ${1} -eq 0 ]; then
-+			OVPN_TCP_KEYS_LOG=$(mktemp)
- 			(ip netns exec "${server_ns}" ${OVPN_CLI} listen tun0 \
- 				1 ${M_ID} ${OVPN_TCP_PEERS_FILE} && {
-+				rc=0
- 				for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 					ip netns exec "${server_ns}" \
- 						${OVPN_CLI} new_key tun0 ${p} \
--						1 0 ${OVPN_ALG} 0 data64.key
-+						1 0 ${OVPN_ALG} 0 data64.key \
-+						|| rc=1
- 				done
--			}) &
-+				exit ${rc}
-+			}) >"${OVPN_TCP_KEYS_LOG}" 2>&1 &
-+			OVPN_TCP_KEYS_PID=$!
- 			sleep 5
- 		else
- 			peer_ns="ovpn_peer${1}"
-@@ -287,6 +292,58 @@ ovpn_add_peer() {
- 	fi
+diff --git a/tools/testing/selftests/filesystems/fat/run_fat_tests.sh b/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
+index d61264d4795d7..0712c8d23fd7e 100755
+--- a/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
++++ b/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
+@@ -15,6 +15,8 @@ BASE_DIR="$(dirname $0)"
+ TMP_DIR="$(mktemp -d /tmp/fat_tests_tmp.XXXXXX)"
+ IMG_PATH="${TMP_DIR}/fat.img"
+ MNT_PATH="${TMP_DIR}/mnt"
++# Kselftest framework requirement - SKIP code is 4.
++ksft_skip=4
+ 
+ cleanup()
+ {
+@@ -23,6 +25,17 @@ cleanup()
+ }
+ trap cleanup SIGINT SIGTERM EXIT
+ 
++check_prereqs()
++{
++        local msg="skip all tests:"
++        local uid=$(id -u)
++
++        if [ $uid -ne 0 ]; then
++                echo $msg must be run as root >&2
++                exit $ksft_skip
++        fi
++}
++
+ create_loopback()
+ {
+     touch "${IMG_PATH}"
+@@ -73,6 +86,7 @@ unmount_image()
+     sudo umount "${MNT_PATH}" &> /dev/null
  }
  
-+# In TCP mode the server accepts the peers and installs their data keys from a
-+# background subshell. "listen" returns once a connection has been accepted for
-+# every entry of the peers file, so the key installation runs after the last
-+# ovpn_add_peer() call. Wait for that subshell before generating any traffic,
-+# otherwise the first packets may race the key installation and get dropped for
-+# lack of a key.
-+#
-+# The wait is bounded: both the accept loop and the subsequent receive in
-+# ovpn-cli are unbounded, so a peer that never connects (for instance when
-+# OVPN_NUM_PEERS is smaller than the number of entries in the peers file) would
-+# otherwise hang the whole test instead of failing.
-+OVPN_TCP_KEYS_TIMEOUT=${OVPN_TCP_KEYS_TIMEOUT:-30}
-+
-+ovpn_wait_tcp_keys() {
-+	local deadline rc
-+
-+	[ -n "${OVPN_TCP_KEYS_PID:-}" ] || return 0
-+
-+	deadline=$((SECONDS + OVPN_TCP_KEYS_TIMEOUT))
-+	while kill -0 "${OVPN_TCP_KEYS_PID}" 2>/dev/null; do
-+		if [ "${SECONDS}" -ge "${deadline}" ]; then
-+			printf '%s\n' \
-+				"server-side key setup still running after ${OVPN_TCP_KEYS_TIMEOUT}s"
-+			kill "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			wait "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			ovpn_dump_tcp_keys_log
-+			return 1
-+		fi
-+		sleep 0.2
-+	done
-+
-+	wait "${OVPN_TCP_KEYS_PID}"
-+	rc=$?
-+
-+	# ovpn_cmd_run() has already removed the temporary file this subshell
-+	# inherited, so without this its output would be lost and a failed
-+	# new_key would only show up later as a ping failure.
-+	if [ "${rc}" -ne 0 ]; then
-+		ovpn_dump_tcp_keys_log
-+	fi
-+	rm -f "${OVPN_TCP_KEYS_LOG}"
-+
-+	return "${rc}"
-+}
-+
-+ovpn_dump_tcp_keys_log() {
-+	[ -s "${OVPN_TCP_KEYS_LOG:-}" ] || return 0
-+
-+	printf '%s\n' "--- server-side key setup output ---"
-+	cat "${OVPN_TCP_KEYS_LOG}"
-+}
-+
- ovpn_compare_ntfs() {
- 	local diff_rc=0
- 	local diff_file
-diff --git a/tools/testing/selftests/net/ovpn/test-close-socket.sh b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-index ec9a51bbf3c92..142dc14e2606c 100755
---- a/tools/testing/selftests/net/ovpn/test-close-socket.sh
-+++ b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-@@ -37,6 +37,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
- 
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
-diff --git a/tools/testing/selftests/net/ovpn/test.sh b/tools/testing/selftests/net/ovpn/test.sh
-index 392109d5e14e2..fad182b98081a 100755
---- a/tools/testing/selftests/net/ovpn/test.sh
-+++ b/tools/testing/selftests/net/ovpn/test.sh
-@@ -45,6 +45,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
- 
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
++check_prereqs
+ create_loopback
+ mount_image
+ rename_exchange_test
 -- 
 2.53.0
 
