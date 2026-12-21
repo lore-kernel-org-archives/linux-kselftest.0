@@ -1,107 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895705;
-	b=TlWNIvRAAoLp5AXS4SXOh3AcrLWocOqstT7ZD8fxUExkzKtgknL3G/FAS0r1uXRgnfwj
-	 znzoZzLGdZdn7h9hnVDJ4Gq9bA6vqLTjBja9RBrDs1fVKwFNU/SWJP8Xvl20f6qwtcCtt
-	 ROuZJxEQAgOB3zXzyoVZtLE36DUlTobEe2JJL6TgodgqmM5i5A7ZPHxKg7+fDT21bI9ym
-	 yytCKDWElyKjr0LGWloI8pkUiqXfDwBh1hpxpOOoMM059mfb0vnhI16F+5Y5PV6YWakdH
-	 4W1XRZlnALPMWCynqsHJS+CPT1LA+jVMSMDkcXCgojDIU1VXweS1zFGtGoa4pUvgTQQ==
+	t=1797897105;
+	b=40ZFjxxUombo3iLgtXoTguvhvyNTtvaNAT9VEe7aKG1SQbXMHW0aYh822ewXUksSovFG
+	 BDKKdKdxh/e61jzZfCtDAPPAPm81IAThsqH/JmxRBsw/I44LCw193vICB/StBhv3ghadt
+	 2uLIf3RXmkTWX6R/wIVM7FLEJ+7zLhzneP/EJ18mgRuZ3ejY+lJG0pLw8BHSomsJmPZUV
+	 5lytH7KCD8SD7ZAqRdHMZuZnxJl82O0PPa/D+a420xFbNzq6UPooCHGbsGgr1KKM5I0SF
+	 S/gqbN3lKEv0qVxoIoULV5EQ3PX5mbMTd4O6mJYC1sArgWelsk/oFVO09yk/MslA4Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
-	b=u89JjWXqPTrIEnCQfIqUsGNGuvCHiYFkmFD/6l7aRH3FYLPdzeyWRA6tV+h8XVgrwP+s
-	 imz/WNN3ayLaXSB8EL0PHlMiDurINkMAKRshBmfnfOeKBL3EebRiL8zWnCNk3khHE4fmt
-	 gIQ2V8EGNzYP2C03wLhkvuXhGttteWXO1J+D19tsNJLvEWsDGz1IssR5e8wEEF1iKfnKx
-	 hH3hp5b93ST6LdTcyxbFksEiGe4lJOsl32kuo3moq2+5BZh+bqHXEPhhcN6I0KvfZ5r0G
-	 0CrQlL1rYK04LkfY2flULnE1bYnNt+O6oX1IVBy9RdPEgOZls1gGvIqrnZofP6ifuJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897105;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=86wVU54Mnv/hlgpuWiWDkjKtgGEGqklzQAZxr5E2U9w=;
+	b=wSlyqd0DEv5DGeTQ87xK8x5MKI8Ujk4qFEdiwFfDxBLL5sChv2tHOB2GWE6lXWSynlHv
+	 4pQAszRshGbpeyn5tbLp3811cjKwhowCtOwjsHRaHN+vTDjjZ81wo46WEWtAX767hbqY3
+	 he/oCQx3kG2nsJA1pNdK2wAbLVSln/V4GUFplXxjWBWFqVaS/j5bF/T48ULTq85PZb+/q
+	 h3XlBq1RLQ3pMMu53577o7i7jUQBuBF6RIjy76mqKPpkjf56o+Q/WEQktPi6B+V3LEhLj
+	 r/Y8n9RYbfIXITpvspfpUVCFF1stGaFDbNrGqiV8rMnwa+R3nnRM95VP9N+v3StwfFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVAOsy46;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCIS4owG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21420606A684
-	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 23:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21420606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E413606A334;
+	Mon, 21 Dec 2026 23:51:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVAOsy46
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f22973cad1so126202b3a.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 15:28:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797895703; x=1798500503; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
-        b=kVAOsy46jAQyxJNAs62Oh6gSBLWwTl0ou0IIA9k2Au//W4C6bioSfAwzOz+UtJ2I+E
-         RXVHxYbl3FagRHlt0XLnsSPf9aJDChbghDrfEe3V609gcjy+Fvf9mqhzfSKYeXFFEf2s
-         GbZFBmTR5iuvvh7aDm3X29hL8RYostN9bXX6QKacchE+6+hPkMSYkpGcm0O+eIKyivB5
-         in53cBjNt+Jtp8mjpevjBGT9L7Wra3hhCDO4aVjdn8nerT/2PjmLO8xWLjxEa0mJJgnT
-         RrbBcNxtatVEZyLA+5YIodK3xN2syPdcF4FkgyiYhx2XLzwWWjX3OuFi0wZj6Eqxlxcz
-         tUeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895703; x=1798500503;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
-        b=ulza/V52XhQbCSqLClQQQT5ATzBW5azOyE8LKai+k6o7Arkrzyrc1m750jF+zWrkv9
-         +mSNPax/PLkciNKnL/aFOqimROzsdNFfRUdH97km+NzAvzTCIkMMxNbNHc3M6rL48ZhY
-         Tntms08anmu1N2PTKaOWnvJ9WXZeWIM6Co2WTyzfMQM7td5edMSMQnPBIKecI4f23j/s
-         Rp3XudQt3OI8Pjfro5Ljxei1Ce2sOK8RNbQOLu6XUu8GqvOEEFDLpMuZnrPh0o7ANoUW
-         8ITv44+KApBR8pMMi8iZQo8A+mqGQsX8W/BkcDl/pyB9QMzKsWyimBCRPWqxSWdRbcr1
-         usYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJtowfw3mJyqlBLyLnvsYbIQrzznFfByg6imneBa9udAq2Ey973w8kUKfs+vXrtcI/iIvZ9w+GUhpWSfVVwmI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNrcL0LTaxO6LiGuufBn5lzAGyXQYpnBOXTwshgoS/EU0m9yng
-	Qf8VeiFzh8e3zkX7PKIYbu5hw6JRNwTKAKyXg9dM58mjJAQGq57SmRpa
-X-Gm-Gg: AZFdTZcrF64+8idG+VLGzIRL681VCy/aTiqkI1F+jpHyKFKWiK9kp+jg+saBsRCuffo
-	JVOKAkGUUcfZ9bPqvD44TInK6dHjFq1U97vek/olwzQVv5WeWPsuaJFPBkUutgCNErCNu+ZUJOf
-	h97+HmDkNr7QebtEMUe5dqVw65gR62hF8oNUA9wc8DDMUxoiHSwj/79WIoebAltEUQEVRYoFw0S
-	Jlt86iseS11AY0/dAlruiUAKlrMIAALHPo/C+l4RTMO4xjDcCgKYiB8WNMI160A2uilz9SX4K/q
-	yU41JmVREfdtbJNsRN32OlQ+MrqlVkYJALpS4Pl86ermP5YgE0e8aPlDCUIHrukRMtY30po3gEL
-	+hfJB/mNcwhOJIznkMbIXmw0qf4rjV+/Slm0OrtnnU73gE/TRevajuyaRoNBXjaTvRegnIAybgk
-	QkwmmorWg9rBqUFgBKkew+hW7bS6iFKhrMft3iSujMc6mhSwrayn2ncNT0brgqej1LbfDZfKDcr
-	1v4Oo9cESHuAdgW2chqLZpsbaUL/Mzt1oWe7tN9jzN6sEGnY3BT18DfJPqfDh2bzzyLIh5At4Rk
-	+vR5Fhxt4TveyBi/ELi2+8wwF3fOl8b2Rg+OLD24v7kHnhgbWurWNcwXuYov/cPm9655KH7e+A6
-	M0cfOb+E4LhRmA6ca7OUHwMkYkxoQXSQK4FVwrHisQRzW++cohqdmFmbEFQ==
-X-Received: by 2002:a05:6a00:1704:b0:8e9:3cca:a40e with SMTP id d2e1a72fcca58-8f274dfbad9mr156113b3a.48.1797895703437;
-        Mon, 21 Dec 2026 15:28:23 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm6657177b3a.38.2026.12.21.15.28.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:28:23 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test a bound that reaches a number through a compare
-Date: Mon, 21 Dec 2026 15:28:06 -0800
-Message-ID: <20261221232806.4149866-3-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221232806.4149866-1-priya13swarn@gmail.com>
-References: <20261221232806.4149866-1-priya13swarn@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCIS4owG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC4A1F000DA;
+	Mon, 21 Dec 2026 23:51:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797897105;
+	bh=86wVU54Mnv/hlgpuWiWDkjKtgGEGqklzQAZxr5E2U9w=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=XCIS4owGFrbrbIo/v7PHYS7ZRVri+djREV/LdNH5jxFsl6nZcS5+GYVt4hf3PGguS
+	 Ll//SBzA5N9DtIEDRASuuN0hfNxOmfQk3fgHrOT+k8YWTnbMta2BAy/GvdAFVUnZwL
+	 G+K2IluWDpK19kbNu/KeLSOVAl/Boeu1Dwm2f+g2UyIRLSeCcBWSshFMgIey96lssB
+	 fJzoAqZwmXImmG3ISLI4a4EiUBTkYD+G22Gu/882E9jzZS77uxdHXH7AlKKA4RwmJH
+	 tXK3lKiQArwL2MEebqI7RVNAt4K7+zBPF4gm9TcwZA6XJASIPJEa/hTFycf8vh4OxU
+	 zlk6zteF+KmQw==
+Content-Type: multipart/mixed; boundary="===============7551866461004793299=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,69 +49,88 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <98c540c37b89ecb7c9a73b6e4a7b56996788a90a3d0d7d0f3a5fe139be64d368@mail.kernel.org>
+In-Reply-To: <20261221231643.4148390-7-priya13swarn@gmail.com>
+References: <20261221231643.4148390-7-priya13swarn@gmail.com>
+Subject: Re: [PATCH bpf-next 6/6] selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
+From: bot+bpf-ci@kernel.org
+To: priya13swarn@gmail.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,sdf@fomichev.me,netdev@vger.kernel.org,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 21 Dec 2026 23:51:42 +0000 (UTC)
 
-Four tests where an index is compared with a second number, which is
-bounded only after the compare: an unsigned, a 32-bit, a signed and an
-equality compare. Each is accepted for a stack buffer of 8 bytes and
-rejected for 7. A fifth test compares only the low 32 bits of the index,
-whose high bits stay unknown, and is rejected.
+--===============7551866461004793299==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
+> selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
+
+TL;DR: Test issue: the new near-miss selftests only fail as expected if their
+tables are last in .bss. Other compiler layouts, such as GCC's, could make
+them load and fail. Dedicated sections are suggested.
+
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_const.c b/tools/testing/selftests/bpf/progs/verifier_const.c
+> --- a/tools/testing/selftests/bpf/progs/verifier_const.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_const.c
+
+[ ... ]
+
+> +__u8 table_64[64];
+> +
+
+[ ... ]
+
+> +SEC("tc/ingress")
+> +__description("rodata: read at a variable offset, one entry too large")
+> +__failure __msg("invalid access to map value")
+> +int rodata_var_off_large_entry(struct __sk_buff *skb)
+> +{
+> +	return table_64[entry_64[skb->len & 15]];
+> +}
+
+This isn't a bug, but the near-miss tests only get rejected if the table is
+the last object in its .bss map value.  Here table_64[64] is one past the
+table, and it is out of bounds only because nothing follows table_64 in
+.bss.
+
+The same file has "long bar;" in .bss.  If table_64 is placed before bar,
+table_64[64] lands inside bar, the program loads, and this __failure test
+fails.
+
+The same layout dependence exists in the other new tests:
+
+verifier_iterating_callbacks.c:
+    __u8 loop_table[64];
+
+loop_index_past_table (bpf_loop(65, ...)) and array_key_past_table read
+loop_table[64].  loop_table shares .bss with tmp_var, zero and arr[ARR_SZ].
+If loop_table comes before arr, that byte belongs to arr.
+
+verifier_ctx_rewritten.c:
+    __u8 ctx_table_8[8];
+    __u8 ctx_table_2[2];
+
+ctx_pkt_type_past_table reads ctx_table_2[0..7], which stays inside the
+10-byte value if ctx_table_2 is placed first.
+
+With clang the order is correct today.  Does GCC (which builds these progs
+in the test_progs-bpf_gcc job) emit file-scope variables in reverse order
+at -O2?  If so, these four subtests would fail there.
+
+Other tests in this file already use a dedicated section when a test reads
+out of bounds, for example:
+
+    char buf[10] SEC(".data.buf");
+
+Would giving loop_table, table_64 and ctx_table_2 their own sections make
+these tests independent of compiler layout?  It would also allow matching
+an exact message such as "value_size=64 off=64 size=1" instead of the bare
+"invalid access to map value".
+
+
 ---
- .../selftests/bpf/progs/verifier_equations.c  | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_equations.c b/tools/testing/selftests/bpf/progs/verifier_equations.c
-index 21a30e6c9b3..8384becd5a8 100644
---- a/tools/testing/selftests/bpf/progs/verifier_equations.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_equations.c
-@@ -1585,4 +1585,45 @@ __naked void rest_of_packet_bad(void)
- 	: __clobber_all);
- }
- 
-+/*
-+ * A jump that compares two numbers relates them, so that a bound found later for one of them
-+ * reaches the other: r7 < r6 and r6 <= 8, so r7 < 8. r7 is tested first.
-+ */
-+INDEX_TEST(compare_then_bound, 8, 7,
-+	"r6 >>= 1;"
-+	"call %[bpf_ktime_get_ns];"
-+	"r7 = r0; r7 >>= 1;"
-+	"if r7 >= r6 goto 9f;"
-+	"if r6 > 8 goto 9f;")
-+
-+INDEX_TEST(compare_then_bound_32, 8, 7,
-+	"w6 = w6;"
-+	"call %[bpf_ktime_get_ns];"
-+	"w7 = w0;"
-+	"if w7 >= w6 goto 9f;"
-+	"if w6 > 8 goto 9f;")
-+
-+INDEX_TEST(compare_then_bound_signed, 8, 7,
-+	"r6 s>>= 1;"
-+	"call %[bpf_ktime_get_ns];"
-+	"r7 = r0; r7 s>>= 1;"
-+	"if r7 s>= r6 goto 9f;"
-+	"if r6 s> 8 goto 9f;"
-+	"if r7 s< 0 goto 9f;")
-+
-+/* r7 == r6 and r6 <= 7, so r7 <= 7 */
-+INDEX_TEST(equal_then_bound, 8, 7,
-+	"call %[bpf_ktime_get_ns];"
-+	"r7 = r0;"
-+	"if r7 != r6 goto 9f;"
-+	"if r6 > 7 goto 9f;")
-+
-+/* The jump compares the low 32 bits only. The high bits of r7 are not known. */
-+ONE_TEST(compare_low_half_then_bound_bad,
-+	 __failure __msg("math between fp pointer"), 8,
-+	"call %[bpf_ktime_get_ns];"
-+	"r7 = r0;"
-+	"if w7 >= w6 goto 9f;"
-+	"if r6 > 8 goto 9f;")
-+
- char _license[] SEC("license") = "GPL";
--- 
-2.53.0
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50924760826
+--===============7551866461004793299==--
