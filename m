@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874951;
-	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
-	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
-	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
-	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
-	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
+	t=1797874990;
+	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
+	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
+	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
+	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
+	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
-	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
-	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
-	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
-	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
-	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
+	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
+	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
+	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
+	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
-	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
+	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
+	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874950;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
+	s=k20260515; t=1797874989;
+	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
-	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
-	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
-	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
-	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
-	 NJ2WzTY9+Cj+Q==
+	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
+	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
+	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
+	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
+	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
+	 XSQx0kxmFrIBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Nikolay Aleksandrov <nikolay@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
-Date: Mon, 21 Dec 2026 12:04:31 -0500
-Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
+Date: Mon, 21 Dec 2026 12:04:54 -0500
+Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,306 +76,486 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Ido Schimmel <idosch@nvidia.com>
 
-[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
+[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
 
-arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
-__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
-insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
-Each of the 100000 stores to arr[i] faults, and the fault handler of the
-arena skips it.
+Add a test that checks that MDB entries that are rejected because the
+port reached its maximum number of MDB entries (mcast_max_groups) do not
+count towards the maximum number of MDB entries in the bridge
+(mcast_hash_max).
 
-Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
-place of 950 ms on a kernel with lockdep.
+The test lowers mcast_hash_max so that only three more entries can be
+added. It then configures the port's maximum so that new (*, G) entries
+are rejected and tries to add four of them. Next, it raises the maximum
+by one so that a new (*, G) entry is accepted, but its (S, G) entry is
+rejected, and tries this with four groups. Finally, it checks that
+multicast snooping was not disabled because the bridge ran out of MDB
+entries.
 
-With one time slice for all may_goto of a prog, may_goto stops the loops of
-the old prog after 250 ms. The test does not see that, because it looks at
-the first keys only.
+Like the other tests, the test is run for entries added both by the
+control path (IGMP / MLD reports) and by the configuration path
+(RTM_NEWMDB), and for both the port and port-VLAN maximums.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
+Without "bridge: mcast: Delete empty MDB entry when port group creation
+fails", the new tests fail (other tests omitted):
+
+ # ./bridge_mdb_max.sh
+ INFO: 802.1d tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q tests
+ TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ INFO: 802.1q mcast_vlan_snooping 1 tests
+ TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+ TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
+         Multicast snooping disabled by rejected MDB entries
+
+Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
-assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
-array into an arena offset. The test can pass while its array writes go
-to the wrong address because the harness checks only four hash keys. I
-compiled both variants before and after the patch. The fixed assembly
-variant writes directly to `arr1[i]`, and the native LLVM variant has
-identical instructions and relocations. The fix has value independently
-of the later `may_goto` timing change. [Local test
-program](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
-assertions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
+## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
+rejected MDB entries (upstream 335ae22c2e9db)
 
-### Phase 1 · Commit message
+The local tree is **v7.3.6**. I recommend backporting. This test is
+patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
+already in this tree as 3842c22aaf34d. The test applies cleanly, changes
+no kernel code, and gives 7.3.y a regression check for that fix.
 
-| Record: | Finding |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
-intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
-| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
-31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
-tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
-| 1.3 Body | The author reports that the arena fault handler skipped the
-misdirected stores and that removing the cast reduced runtime from 950
-ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
-series’ shared time slice. The message names no affected release.
-[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
-3-alexei.starovoitov@gmail.com/) |
-| 1.4 Hidden fix | The speedup has a correctness explanation. The
-compiled assembly-mode program uses an arena address for a store whose
-destination is a `.bss` symbol. |
+### Phase 1: Commit message
+- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
+  adds a regression test for rejected MDB entries.
+- **1.2 Tags:**
+  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
+  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
+  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
+  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
+  - No Fixes:, Reported-by: or Cc: stable tags.
+- **1.3 Body:** The test checks that entries rejected because of the
+  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
+  It lowers `hash_max` to leave three free slots, then pushes rejected
+  (*,G) and (S,G) entries. Last, it checks that snooping is still
+  enabled. The commit shows all 12 variants failing without "bridge:
+  mcast: Delete empty MDB entry when port group creation fails".
+- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
+  kernel fix.
 
-### Phase 2 · Diff
+### Phase 2: Diff
+- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
+  - Three new helpers: `bridge_mcast_snooping_get`,
+    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
+  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
+    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
+  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
+    unchanged.
+- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
+  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
+- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
+  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
+  limit can disable snooping on the whole bridge.
+- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
 
-| Record: | Finding |
-|---|---|
-| 2.1 Inventory | One hunk in
-`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
-`arena_htab_llvm()`. Zero insertions and two deletions, comprising
-`cast_kern(arr);` and a blank line. |
-| 2.2 Control flow | Before the first insertion loop, the assembly
-variant converts `arr` to an arena pointer. After the patch, the store
-uses the `.bss` base plus `i`. The cast of the separately allocated
-`htab` remains in place. |
-| 2.3 Mechanism | Address-space error. In forced-assembly mode,
-`__arena` supplies a BTF type tag and `cast_kern()` emits an
-instruction. In native LLVM mode, `__arena` selects address space 1 and
-the explicit macro expands to nothing. [Macro
-definitions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
-|
-| 2.4 Quality | The deletion matches the storage class in both builds.
-Disassembly confirms the intended assembly store and byte-identical
-native `syscall` code. Regression risk is very low and confined to the
-selftest. |
+### Phase 3: Git history
+- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
+  selftest"). The latest local change is a8470953b4caf. The kernel bug
+  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
+  here.
+- **3.2 Fixes target:** None on the test itself. The companion fix
+  carries `Fixes: b57e8d870d52`, which is in this tree.
+- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
+  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
+  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
+  confirms it is in HEAD.
+- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
+  and the fix.
+- **3.5 Dependencies:**
+  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
+    arguments (file lines 186-312).
+  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
+    1335).
+  - It applies standalone.
 
-### Phase 3 · Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds one revision only (v1). The series is
+  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
+  entries". The 5-message thread has the cover letter, both patches,
+  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
+  notice. There are no objections and no explicit stable discussion.
+- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
+  applied it.
+- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
+  Closes:). The test has no report of its own.
+- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
+- **4.5** I found no stable-specific discussion in the thread. I did not
+  do a separate lore/stable search.
 
-| Record: | Finding |
-|---|---|
-| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
-the indexed store together. It first appeared in the v6.11 release cycle
-and is an ancestor of this checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
-blamed commit directly shows that it extended the existing arena hash-
-table test for verifier `add_const` coverage. |
-| 3.3 File history | The local file has four commits. `8df839ae23b8c`
-created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
-changed kfunc prototype handling, and `dedf56d775c0b` added the affected
-loop. The candidate was submitted as patch 2 of 9. |
-| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
-authored the original test and the change introducing the cast, and
-authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:4950) |
-| 3.5 Dependencies | The deletion needs no other series patch. The
-shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
-keeps the timed-loop count and timestamp in each subprogram’s stack
-frame. [Local loop implementation](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1879) |
+### Phase 5: Code semantics
+- **5.1-5.4** The test drives the paths the fix changed:
+  - The ctl tests send IGMP/MLD reports, which go through
+    `__br_multicast_add_group()` and then
+    `br_multicast_new_port_group()` failure followed by
+    `br_multicast_del_group()`.
+  - The cfg tests use RTM_NEWMDB, which goes through
+    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
+    are present in this tree with the fix.
+- **5.5** It follows the same pattern as the existing
+  `test_maxgroups_too_many_entries` tests.
 
-### Phase 4 · Mailing list
+### Phase 6: Local tree
+- **6.1** Both the test file and the fixed kernel code exist here.
+- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
+  so the local file matches upstream's pre-image byte for byte. `git
+  apply --check` passes.
+- **6.3** The companion fix is present. The test itself is not.
 
-| Record: | Finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
-the subject search found only this revision of the candidate. The
-retrieved 18-message thread had zero direct replies to patch 2. No
-objection or stable nomination for this hunk appeared in the thread. [Pa
-tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
-alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
-bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
-| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
-copied. Andrii and Eduard are listed as BPF selftest maintainers. The
-recipient list establishes delivery. Independent review of this hunk is
-unverified. [Selftest maintainers](/home/sasha/linux-
-cve/MAINTAINERS:5085) |
-| 4.3 Bug report | The commit link leads to the author’s submission and
-measurements. I found no separate user or fuzzer report. The number of
-affected users is unknown. |
-| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
-and identifies patch 7 as the shared-budget implementation. It reports
-x86-64 selftest runs with no new failures, including a KASAN run. The
-wrong `.bss` cast is independently visible in v7.3.6. [Series testing
-and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
-1-alexei.starovoitov@gmail.com/) |
-| 4.5 Stable archive | Two targeted lore searches returned “No results
-found” for the candidate subject and the combination `arena_htab_asm` /
-`cast_kern`. No stable-specific rationale surfaced in those searches. |
+### Phase 7: Subsystem
+- Selftests for net/bridge multicast snooping. The bridge is in the
+  IMPORTANT tier, and its tests are regularly maintained.
+- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
+  1c7e736601bf7 and 781f1375270ef.
 
-### Phase 5 · Code semantics
+### Phase 8: Impact and risk
+- **8.1** It affects only people who run kselftests: CI, distros and the
+  stable testing farms.
+- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
+  changes.
+- **8.4**
+  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
+    a host behind a limited port can trigger.
+  - **Risk:** essentially zero. The worst case is a test failure in
+    environments with an old iproute2, and the script already gates on
+    that (line 1423).
 
-| Record: | Finding |
-|---|---|
-| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
-assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
-`arena_htab_asm()`, and includes the same C file. [Assembly
-wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
-| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
-Each opens and loads its skeleton and invokes the corresponding BPF
-program through `bpf_prog_test_run_opts()`. [Test
-harness](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
-| 5.3 Callees | The program allocates and initializes the hash table,
-calls `htab_update_elem()` in both loops, and publishes the table
-pointer for userspace. The faulty byte store follows the first loop’s
-hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
-and the x86 BPF exception handler advances past a faulting access.
-[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
-exception handler](/home/sasha/linux-
-cve/arch/x86/net/bpf_jit_comp.c:1513) |
-| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
-which dispatches to `bpf_prog_test_run_syscall()` for this program type.
-The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
-checks the final iteration. [Kernel test runner](/home/sasha/linux-
-cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
-| 5.5 Similar patterns | A selftest-tree search found only this
-`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
-bucket pointers. Their operands have a different origin. [Arena
-allocator](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
-selection](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
+### Phase 9: Synthesis
+- **For:**
+  - It pairs with a fix already in this tree.
+  - Same author and series.
+  - Acked and tested.
+  - Applies cleanly.
+  - Zero runtime risk.
+  - It checks a security-relevant fix (snooping can be disabled from a
+    port that hit its limit).
+- **Against:** It is not itself a bug fix.
+- **Unresolved:** I did not run the test in a VM.
 
-### Phase 6 · Local applicability
+**Stable rules checklist:**
 
-| Record: | Finding |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The affected cast is present at line 37. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
-application checks passed. No adjustment is needed. |
-| 6.3 Equivalent fixes | The path history and current source show the
-original cast. The locally compiled assembly object still emits it
-immediately after loading the `arr1` address. |
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
+| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
+by 3842c22aaf34d |
+| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
+disable) |
+| 4 | Small and contained | PASS (+138, test-only) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS (`apply --check` clean) |
 
-### Phase 7 · Subsystem
-
-| Record: | Finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
-is a selftest program. The patch changes no installed kernel execution
-path or public interface. |
-| 7.2 Activity | The latest 20 local BPF selftest commits include arena
-instruction tests, assertion corrections, and test-runner fixes. This
-particular source file’s most recent local change is the 2024 commit
-that introduced the cast. |
-
-### Phase 8 · Impact and risk
-
-| Record: | Finding |
-|---|---|
-| 8.1 Population | Developers, CI systems, and stable-tree testers
-running the assembly arena hash-table subtest on an arena-capable
-kernel. |
-| 8.2 Trigger | Running that subtest reaches the affected store during
-its normal insertion loop. Loading this program and creating its arena
-require BPF-capable credentials or delegated authority. The trigger
-requires no race. [Program-load check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:1523) |
-| 8.3 Severity | **MEDIUM for test correctness.** The test can report
-success despite skipped stores. The author observed substantial fault-
-handling overhead. A production crash, data loss, or security impact
-from this candidate was not demonstrated. |
-| 8.4 Trade-off | The benefit is restoring the intended memory operation
-in a test shipped with this tree. The cost is one executable-line
-deletion, with no native LLVM instruction change. That favors
-backporting even without assuming a particular runtime or fault count. |
-
-### Phase 9 · Synthesis
-
-| Record: | Finding |
-|---|---|
-| 9.1 Evidence | **For:** confirmed local address-space error,
-incomplete assertions, author-tested correction, clean application, and
-direct bytecode confirmation. **Against:** impact is confined to test
-runs, and the series’ shared 250 ms deadline is absent here.
-**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
-|
-| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
-code, with upstream runtime testing reported. **2 PASS** — a shipped
-test performs the wrong store. **3 PASS** — silent loss of intended test
-coverage is a concrete correctness issue, medium severity. **4 PASS** —
-one file, two deleted lines. **5 PASS** — no feature or API addition.
-**6 PASS** — clean application to the exact local source. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
-documentation exception applies. The technical basis is the existing
-selftest bug. |
-| 9.4 Decision | Backport the candidate as a standalone change to
-v7.3.6. |
+- **9.3 Exception category:** A selftest that accompanies a fix
+  backported to the same tree. Stable routinely takes these.
+- **9.4 Decision:** YES.
 
 ### Verification
-
-- **Phase 1.** Located the candidate through path-limited history and
-  read its full Git message and trailers. The timings and fault count
-  above are attributed to the author.
-- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
-  both variants before and after with Clang 22 using checkout headers
-  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
-  assembly and `.addr_space.1` for native LLVM. Compared native
-  `syscall` section bytes, disassembly, and relocations. They matched.
-- **Phase 3.** Ran targeted blame, inspected the introducing diff,
-  searched file and author history, and checked ancestry.
-  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
-  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
-  and maintainer entries.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved thread, cover letter, recipients, and replies. Direct web
-  fetches failed, and one revision lookup returned HTTP 503. Lore’s
-  mailbox search succeeded for the candidate and returned explicit no-
-  result responses for both stable queries.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for both
-  function names, the cast, and sibling uses. Traced the harness, libbpf
-  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
-  x86 exception handling.
-- **Phase 6.** Verified the version with `git describe HEAD` and the
-  Makefile. Compared the local and parent blob IDs, searched for
-  equivalent fixes, and ran `git apply --check` and `git apply --check
-  --index`. Both passed.
-- **Phase 7.** Read the local BPF maintainer entries and inspected the
-  last 20 path-limited selftest commits.
-- **Phase 8.** Checked the map and program capability gates, the loop
-  bounds, and the exact userspace assertions. **Unverified locally:**
-  runtime fault count, elapsed time, and loop completion on v7.3.6. The
-  running host was `7.3.4+deb14-amd64` and the session had no effective
-  capabilities.
-- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
-  testing, and local applicability with the checkout’s stable rules. The
-  decision rests on the incorrect store and the compiled correction.
+- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
+  by: on the test.
+- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
+  and 12 wrappers wired into the existing suites.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
+  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
+  b57e8d870d52`.
+- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
+  335ae22c2e9db, both in next-20261021, so they are one series.
+- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
+  and calls it on failure in `br_mdb_add_group()`,
+  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
+- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
+  is a8470953b4caf.
+- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
+  the local copy is identical to the upstream pre-image.
+- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
+  succeeds.
+- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
+  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
+- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
+- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
+  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
+  stable discussion.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
+  commits, so selftest backports already happen in 7.3.y.
+- UNVERIFIED: I did not run the test in this tree.
 
 **YES**
 
- tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
- 1 file changed, 2 deletions(-)
+ .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
+ 1 file changed, 138 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
-index 81eaa94afeb01..80cc14bb1c0f9 100644
---- a/tools/testing/selftests/bpf/progs/arena_htab.c
-+++ b/tools/testing/selftests/bpf/progs/arena_htab.c
-@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
- 	cast_kern(htab);
- 	htab_init(htab);
+diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+index 625162fd7e8b4..4ebffe4588a20 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
+@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
+ 	bridge vlan set $locus mcast_max_groups $max
+ }
  
--	cast_kern(arr);
--
- 	/* first run. No old elems in the table */
- 	for (i = zero; i < 100000 && can_loop; i++) {
- 		htab_update_elem(htab, i, i);
++bridge_mcast_snooping_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_snooping'
++}
++
++bridge_mcast_hash_max_get()
++{
++	ip -j -d link show dev br0 |
++	    jq '.[].linkinfo.info_data.mcast_hash_max'
++}
++
++bridge_mdb_entries_count()
++{
++	bridge -j mdb show dev br0 |
++	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
++}
++
+ test_ngroups_reporting()
+ {
+ 	local CFG=$1; shift
+@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
+ 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
+ }
+ 
++test_maxgroups_hash_max()
++{
++	local CFG=$1; shift
++	local context=$1; shift
++	local locus=$1; shift
++
++	local hash_max n i
++
++	RET=0
++
++	hash_max=$(bridge_mcast_hash_max_get)
++
++	# Make sure the port has entries, so that max == n is not 0 (no limit).
++	${CFG}_entries_add "$locus" temp 2 120
++	check_err $? "$locus: Couldn't add MDB entries"
++	n=$(bridge_${context}_ngroups_get "$locus")
++
++	# Leave room for three more MDB entries.
++	ip link set dev br0 type bridge \
++		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
++	check_err $? "Couldn't set mcast_hash_max"
++
++	# Port at its maximum: (*, G) entries are rejected.
++	bridge_${context}_maxgroups_set "$locus" "$n"
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 121 124); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	# One more slot: (*, G) is accepted, (S, G) is rejected.
++	bridge_${context}_maxgroups_set "$locus" $((n + 1))
++	check_err $? "$locus: Couldn't set maximum"
++	for i in $(seq 125 128); do
++		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
++	done
++
++	[[ $(bridge_mcast_snooping_get) == 1 ]]
++	check_err $? "Multicast snooping disabled by rejected MDB entries"
++
++	bridge mdb flush dev br0
++	ip link set dev br0 type bridge mcast_snooping 1
++	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
++	bridge_${context}_maxgroups_set "$locus" 0
++	check_err $? "$locus: Couldn't set maximum to 0"
++
++	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
++}
++
++test_8021d_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1"
++}
++
++test_8021d_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1"
++}
++
++test_8021q_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
++}
++
++test_8021q_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg4()
++{
++	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl4()
++{
++	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_cfg6()
++{
++	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
++}
++
++test_8021qvs_maxgroups_hash_max_ctl6()
++{
++	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
++}
++
+ test_maxgroups_too_many_cross_vlan()
+ {
+ 	local CFG=$1; shift
+@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
+ 	test_8021d_maxgroups_zero_cfg4
+ 	test_8021d_maxgroups_too_low_cfg4
+ 	test_8021d_maxgroups_too_many_entries_cfg4
++	test_8021d_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021d_maxgroups_ctl4()
+@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
+ 	test_8021d_maxgroups_zero_ctl4
+ 	test_8021d_maxgroups_too_low_ctl4
+ 	test_8021d_maxgroups_too_many_entries_ctl4
++	test_8021d_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021d_maxgroups_cfg6()
+@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
+ 	test_8021d_maxgroups_zero_cfg6
+ 	test_8021d_maxgroups_too_low_cfg6
+ 	test_8021d_maxgroups_too_many_entries_cfg6
++	test_8021d_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021d_maxgroups_ctl6()
+@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
+ 	test_8021d_maxgroups_zero_ctl6
+ 	test_8021d_maxgroups_too_low_ctl6
+ 	test_8021d_maxgroups_too_many_entries_ctl6
++	test_8021d_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021q_maxgroups_cfg4()
+@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
+ 	test_8021q_maxgroups_zero_cfg4
+ 	test_8021q_maxgroups_too_low_cfg4
+ 	test_8021q_maxgroups_too_many_entries_cfg4
++	test_8021q_maxgroups_hash_max_cfg4
+ }
+ 
+ test_8021q_maxgroups_ctl4()
+@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
+ 	test_8021q_maxgroups_zero_ctl4
+ 	test_8021q_maxgroups_too_low_ctl4
+ 	test_8021q_maxgroups_too_many_entries_ctl4
++	test_8021q_maxgroups_hash_max_ctl4
+ }
+ 
+ test_8021q_maxgroups_cfg6()
+@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
+ 	test_8021q_maxgroups_zero_cfg6
+ 	test_8021q_maxgroups_too_low_cfg6
+ 	test_8021q_maxgroups_too_many_entries_cfg6
++	test_8021q_maxgroups_hash_max_cfg6
+ }
+ 
+ test_8021q_maxgroups_ctl6()
+@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
+ 	test_8021q_maxgroups_zero_ctl6
+ 	test_8021q_maxgroups_too_low_ctl6
+ 	test_8021q_maxgroups_too_many_entries_ctl6
++	test_8021q_maxgroups_hash_max_ctl6
+ }
+ 
+ test_8021qvs_maxgroups_cfg4()
+@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
+ 	test_8021qvs_maxgroups_too_low_cfg4
+ 	test_8021qvs_maxgroups_too_many_entries_cfg4
++	test_8021qvs_maxgroups_hash_max_cfg4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
+ }
+ 
+@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
+ 	test_8021qvs_maxgroups_too_low_ctl4
+ 	test_8021qvs_maxgroups_too_many_entries_ctl4
++	test_8021qvs_maxgroups_hash_max_ctl4
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
+ }
+ 
+@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
+ 	test_8021qvs_maxgroups_too_low_cfg6
+ 	test_8021qvs_maxgroups_too_many_entries_cfg6
++	test_8021qvs_maxgroups_hash_max_cfg6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
+ }
+ 
+@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
+ 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
+ 	test_8021qvs_maxgroups_too_low_ctl6
+ 	test_8021qvs_maxgroups_too_many_entries_ctl6
++	test_8021qvs_maxgroups_hash_max_ctl6
+ 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
+ }
+ 
 -- 
 2.53.0
 
