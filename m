@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858652;
-	b=FfT6KxVpx2za0dVpvsAR9YPWQwr2mQkYipujvtSnHODL65sYzkngtzDGAfx1dJ56SLdX
-	 AwphAA+ZqqOlAbj3rJnEgwrEPFM3wgq6T0Aik54YeZcFG1YDvthJWnGNEa/md4Cgbecwz
-	 UpvJd0oPMvuFuSBZLJYCHFNBUctMqye/urLu0lKzo1WQwSq6GnBwI8cpsCvXzZP3P8VZq
-	 CEXF+JLvQ7H0BziGC60kICtfXClVcbFAzzjDc+LIAA2wi2u1QED4Jy6W8qSU7iuhWIXBk
-	 kf8SbWDQg+nPjB5gNADYgDlP3sG6MpFnwfKpHkgv6oIrruEvUBs59Vs3YuaPXqW0kEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858652;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	b=3E2qt7D0p/2x+/IifmTDOP/E9IVAXPBm48/3ZwE/j5psBC+rKjv6tbydBcRjWsDx1UT/
-	 woy/OMuH5x84iWA4OOl/5rleCMbzfM4ZxrP4mpj28Gv/tAV3NgUhZg/Ythf7mWVyyTlb8
-	 r014hBdY2ojSpxcB8ngoRwViZynnEd3yfOvWbnQ9ZvxBaVTsEgQATRa5adbQos8JOdmh1
-	 S2zbQuvH0Az9o4/SAG9/87F0PF4Aasq9omQWRWARpQ1Q08LXZqLnWwja2WZmpeD5MEYpW
-	 O0IrbpH+2Q+7iQsZ+sREpXdnzXVreuberA5Xo8t0Wa30HdzxsOmU96EQU08T7LT30ug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797859743;
+	b=QYqD3YFmAQFrP67tk2OM0J2rk5yjzysSX2VfdXNs1OO5BTZfRN0A6nyvoN/UQsjaQz0g
+	 UUliy+fKEEDOzv0swVRys+wOiCSUpHJzvTvb9DF5U0KzBH8kVmpdICUMdVCYZENjQ/aYg
+	 sQ2e9jYUckZUcUX2+vKKLpQrs5caxMz/mY7zapL5gNuANpbTFx58YCiLOVFD6rJFlnDI+
+	 5S0iJXZcqmXtfr4fJomeNxPXOAHj3JK7ShZG1cPvuHWPty9nK4nNJSf3RyNg+wIY+aZ0B
+	 DuQKAFXRmSTkSmsO6po1zDRNlJ4D3PaQUE7a56gIfeEKxnu3Ca8eCoTBJBiGQ0QM40A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859743;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZBEP7zPH24fqtropB0m0B7w3bN19Tgof8jNp918mUPI=;
+	b=1Gec8CuYAG1RczLMm/UHVFxbgMG2hN7KZu2MYn8S9umQZF3ZwmVtBS93/47icUCY08sZ
+	 fRNFwPVutijhyYcwFYaTBDWFWg9RtKH3p6WwSWemnIn1E+A/jpE8vy8m7+66XaN4OhCgC
+	 JepuGSU+kzmCTQ79ndG8akcbhbSgBgTgYuj8fCQT381sPhztnohSow2BpEWu2Shp+nNtO
+	 4Ef1rw2e/XNlDBM1SR+LfWMOQdozTnIeNaovQMDMh1qmE0Kn+VQz7qQzy6kkJJGZoxWa3
+	 DI2fRRnRp/rFOqJ252L/1nzf4nOd8NpfWdsxPNIaJp1wXP1QJPqQxNuADXLLJOFQcfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy9YAztL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EDD606A333;
-	Mon, 21 Dec 2026 13:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122DC606A33A;
+	Mon, 21 Dec 2026 13:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261411F000D9;
-	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy9YAztL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797859742;
+	b=MMFdxfcxZgupUI7VSI8Edp5GjwlVU/ej1NjJrP/i+gHKNNtV+R8QR3ebJvyjrcZx3j7Y
+	 3XqmNM+euLaJ5FCfB6Utc+KGfl78hQME/8yardic1g8dft1zTa2bVReuQ36YvWjhM8ZdP
+	 eHt6BT4aIjlGXQEUpwJjWOVb+2TkVFICN40Uf75RJ/p89nfhONV2jMMU3Zk05YRZc9om3
+	 +Y7Yv+CalB4RY9RCqw2I333UB7UcmIs8jL10reZi8zhGZx8U92glfMG8hO31C3BY+naOG
+	 zSNukSVVZnEscet7l4W74TZKkNpKm6WAP+86nw7o46+fsqeDD7uitMaPpqzSbmN2pwg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797859742;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZBEP7zPH24fqtropB0m0B7w3bN19Tgof8jNp918mUPI=;
+	b=ZTnhwLTltWIpIJW1EIyTygUGsI73C0tTn3C7OSnjtmkMfbYI5dESEDBKySdECGthDzVQ
+	 Bw4EOppdOqzpXlkaKRVxPKJoMzsyq1XzYYS3lRS/ltv3hfSVJ/w1uyjj0iQ0jcmDpkB4U
+	 dJRCIvSc4KzmYIRR5+ynh2xTe7MDS1W6Fs4VZ0GsnHL1qOKazt9qJ8blAlmP6aUzKTPjg
+	 6vIEGD6m8ugugHUBNhAG/zaiux4oe8DjvB9CJQLDIfAU5kHa47g/3BsVQ6CJw6UwLeI4j
+	 kgne3ObPek0GqxTRmZbLC7Nks2HsrhSsNnYYLY1yuAi3sj5Awnsrdm3cyUnrFVAGVIw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FEF21F000DA;
+	Mon, 21 Dec 2026 13:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858652;
-	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=giDBRCuD6mFYjcyEmcxSsWh4sJjfPTMxsEYb4O8YPz4f7+xiajO+jk0KqrqZSX44n
-	 X+fgggvN3O/Yw4lg135CL6DgIC+YzHfHt0NJdhY3HTx3xqeGtW3FiGUxRFIyVEdgX5
-	 jZcGnlY6UqUvn19cwqVlyPVoB4+9KrbMQGHr37VNpoNxn2b6jNvETgB8bJoQkSSzhN
-	 u5geFCFx4GXKZ+a4XZ26TvIzd6Zu39Q2TTNbyeG7ECw/ItquMlahsHBKxjs3FTbFNj
-	 Sfx+aSzxhcUVCMUXiWmtCXku9+HpmxOZHp6QymtEsHWTAPPZ2ui0cIwTGrFcycW9zY
-	 hTPtkPY2xoH4Q==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>,  Mike Rapoport <rppt@kernel.org>,
-  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
-  Baoquan He <baoquan.he@linux.dev>,  Jonathan Corbet <corbet@lwn.net>,
-  Shuah Khan <skhan@linuxfoundation.org>,  liveupdate@lists.linux.dev,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,
-  linux-doc@vger.kernel.org,  linux-kselftest@vger.kernel.org,
-  kernel-team@meta.com,  Breno Leitao <leitao@debian.org>,
-  sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
- after kexec
-In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-	(Chris Down's message of "Sun, 20 Dec 2026 13:41:16 -0800")
-References: <cover.1797802756.git.chris@chrisdown.name>
-	<305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 13:10:47 +0000
-Message-ID: <2vxzbj6e6ap4.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1797859742;
+	bh=ZBEP7zPH24fqtropB0m0B7w3bN19Tgof8jNp918mUPI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Xy9YAztLTo6UkS+O58bXGiKGZmpXWRchyeNxdISDHhI8jxtaYnKxZur6brfF0QG8/
+	 hxBUpKvHSuG2JuXrJTEAooZak7kH4ptJYC+BAMIf6koXU1UEbGYy5D8Y9jAYvAdRQ2
+	 e/tAId5sgnAWOD5OzGtTLd53CLVynDbo2+kynbEiOm9pF8ZO+0WOty/QR/wjEVun3H
+	 z6Vhrt0zzmDiuv9cQFIoHT7YTx0puwYTTnmJaRrOqMifMig5+B8X4GLhXtU2EegDU+
+	 eRAhAsi/sjtWV3bWcXNznHE++waBaDGnca19D6hEzF9XMnSpbC57IHoRQtQUVK0biB
+	 UpLE7Aj95wvrQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B4B4D562AE;
+	Mon, 21 Dec 2026 13:29:01 +0000 (UTC)
+From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
+Date: Mon, 21 Dec 2026 10:29:01 -0300
+Subject: [PATCH bpf-next 1/2] libbpf: Do not resolve typed ksyms through
+ kallsyms
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,25 +83,96 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-libbpf-typed-ksyms-kallsyms-v1-1-4bbeb7f63aa4@condado.dev>
+References: <20261221-libbpf-typed-ksyms-kallsyms-v1-0-4bbeb7f63aa4@condado.dev>
+In-Reply-To: <20261221-libbpf-typed-ksyms-kallsyms-v1-0-4bbeb7f63aa4@condado.dev>
+To: bpf@vger.kernel.org
+Cc: Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, tweek@google.com, Hao Luo <haoluo@google.com>, 
+ =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859740; l=2115;
+ i=gg@condado.dev; s=20261205; h=from:subject:message-id;
+ bh=4fDGAv6uAye2vduRa3qQni+KnU5QC3M45mUFNgQhxBE=;
+ b=yi5CwSKrH5XoEOo0BRcrm4jByH13agw/yBNYPnKdEnP/gaP3Jpokse9RXy7S9bxrRm+aPDCwM
+ eh0Zc9K+IH4D5iqPAy7VB1P+Yp5OGmf0088QNL3IJ4fdj8uvX4TUFs0
+X-Developer-Key: i=gg@condado.dev; a=ed25519;
+ pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
+X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
+ auth_id=1757
+X-Original-From: =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+Reply-To: gg@condado.dev
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20 2026, Chris Down wrote:
+From: Geyslan Gregório <gg@condado.dev>
 
-> After a KHO kexec, the new kernel keeps the page holding the previous
-> kernel's kexec metadata reserved for as long as it runs. It only needs
-> the page once, since kho_in_kexec_metadata() copies the previous release
-> and the kexec count out of it at boot, and nothing reads it again.
->
-> Free it with kho_restore_free() once copying is complete.
->
-> Tested-by: Breno Leitao <leitao@debian.org>
-> Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+libbpf reads /proc/kallsyms when an object has a typeless ksym, and
+kallsyms_cb() marks every variable ksym it finds there as set, typed
+ones too. Typed ksyms are resolved through kernel BTF, and the
+relocation of a typed ksym that is set uses its BTF id only.
 
-Reviewed-by: Pratyush Yadav (Google) <pratyush@kernel.org>
+Kernel BTF describes only per-CPU variables: scripts/Makefile.btf does
+not ask pahole for global_var. A weak typed ksym of any other variable
+is left unresolved by bpf_object__resolve_ksym_var_btf_id(). If
+kallsyms has a symbol of that name, the extern is set all the same, and
+it is relocated as BPF_PSEUDO_BTF_ID with id 0. The verifier rejects
+the program:
 
-[...]
+  pseudo btf_id 0 in ldimm64 isn't KIND_VAR or KIND_FUNC
+
+For example:
+
+  extern const struct task_struct init_task __ksym __weak;
+  extern const void bpf_prog_active __ksym;
+
+Have kallsyms_cb() skip typed ksyms. A function ksym always has a type,
+so this replaces the check that skipped functions. A weak typed
+variable missing from kernel BTF now reads as absent, as it already
+does in an object with no typeless ksym.
+
+Fixes: 2211c825e7b6 ("libbpf: Support weak typed ksyms.")
+Signed-off-by: Geyslan Gregório <gg@condado.dev>
+---
+ tools/lib/bpf/libbpf.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 1efdd4bf1a9a..c5500656280b 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -9804,7 +9804,6 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
+ 		       const char *sym_name, void *ctx)
+ {
+ 	struct bpf_object *obj = ctx;
+-	const struct btf_type *t;
+ 	struct extern_desc *ext;
+ 	const char *res;
+ 
+@@ -9816,8 +9815,11 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
+ 	if (!ext || ext->type != EXT_KSYM)
+ 		return 0;
+ 
+-	t = btf__type_by_id(obj->btf, ext->btf_id);
+-	if (!btf_is_var(t))
++	/*
++	 * Typed ksyms, variables and functions, are resolved through kernel
++	 * BTF only.
++	 */
++	if (ext->ksym.type_id)
+ 		return 0;
+ 
+ 	if (ext->is_set && ext->ksym.addr != sym_addr) {
 
 -- 
-Regards,
-Pratyush Yadav
+2.56.1
+
+
