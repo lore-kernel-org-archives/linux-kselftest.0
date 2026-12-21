@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812421;
-	b=xytXT9r5PZlm3eLwtReu+GyQt9pl4f5itzZhHc8sAv/IVoEhn7fJh8AudtKXFCLLLrSi
-	 5Sf5SkCgkUs1dPLX4gD27eHyzAoXsXWvoT/mxXRcnvilJ9memrcVSv0dbN97f/SO2XuKg
-	 l1Ip5z4MtRIZMIHZEtNwZ3wTtKJYdNFvAK+hbejzPc76W/t/NancS9MtQOwdapBfE6ZcI
-	 vILitUiBsMqEQnIg4trk86zSiL8G5LvW1XBGYA2ug2AykCa1xEIuSY/kzeYFpN9ylg6R1
-	 PTO2qGa29UaFDt/FRS1J79F1wUfRM5IejAh/VWxku+R0krvFGSFBQFsy5us4vluXr5g==
+	t=1797813171;
+	b=4VRAcFxkrEnQiNrjHEu2fw+2yXTMOub2VIB/l9ryz5bTc0k7wPwHmvCWm8xD/t/zZvyt
+	 ndQF3oaDhkk6V0tV6XLh3VLoLcKfkx7Z5oCwa+HIHJQfmlM8Bb2ngL6VuKwp22bLsEZtz
+	 V3wsxbYPP1MIanMj7iICv6kpwMdg7EvLs0IpQeuYV8V24FobnM7TCT4aKLAgPr6yg3CJC
+	 eyhaQu4S8/mZyVG82dH88eex+8R0mgw3Ze1t1O8fAJ0RuDmWIHjsqeIemuMBPiQpG2mMt
+	 FLB+NevwieEvTD/44QyNf4qvDUGCKJI7etluZG7XFldExf7s0tVKPQvHG6uMIl7THuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812421;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RWyCzRsIU+Z9ieR+E8NBMZ8D2CMqI9Uoiv3LEerdk4g=;
-	b=CxrqAKMPbklzmM4CSIpc80CLPKb1H4V+BQ+w2BKkZrOifOFWmmHLFWjhN3NjkTBxacJv
-	 IQKkDxj9Lrr9J00TCLILXEEdS9rtfY3PPkCc327+9hLLzKmj12FJDy27VXK6JW30WjwCn
-	 y2FETQnqjUWcKRDd5keSOv7kr5ViN25KMU7EUBHut1YYiMFpePt3HQc6wNtWlRZJi1NfW
-	 cyxuMNcY/fybbPcEetXGbwqjITGwKgWEYXimaxWvcN4UO7Kv7eWudLjN1Fb0PEoH//mOW
-	 G1QSpX0Ryyl9FHoSMxsG5iu/WzfhatI3QwjWUpgEbENlNhPbZ/aAY6/b/GCQQF8Y1AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813171;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Envelope-From;
+	bh=4+RDz5pdWkGBboRmAHvR9MGiFyGQ5/RGAzTH5SYFE5U=;
+	b=DtRusfjGTq48yc6FH44jmVN6g+vwGKlyKq75u8vCb3kifhk0hhqdhCpNHLg32VdXwnTe
+	 ZGK++H5vrwhdPRVT+EM3lrkTwQuxNd4R8M8nukQSBIp+t7aT++nNYlliqE8Tc8lD3T23Z
+	 uRczWEbXPrksPPdDwH12Q8T74/w6KeP6p5bdGeDkFGreD7KdIMzLxc+BAdl5flgnKD9zp
+	 qvpSzNpwylucIbqJRqvlr0OJ6a0p/QZC37M7iUNN4nSNvGWOtVxxoLIIBc+zRI5/RN3ci
+	 ZA3bp+QHjJXDP6y2fO/OwchTwuBnEy3DkEZV7OR7173Zj+VN6acDxR3gcUvUH/R5Fcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lmcXIjZ3;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=CI1xWo1m;
+	arc=none smtp.remote-ip=198.54.127.165
+Received: from out-2z4y-a165.jellyfish.systems (out-2z4y-a165.jellyfish.systems [198.54.127.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAAA606A691;
-	Mon, 21 Dec 2026 00:20:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FAAA606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0422F606A32F
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 00:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0422F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lmcXIjZ3
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xfR8L-002V6K-44; Mon, 21 Dec 2026 01:20:09 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=RWyCzRsIU+Z9ieR+E8NBMZ8D2CMqI9Uoiv3LEerdk4g=; b=lmcXIjZ3AxuJigWlW+2zSYhp8I
-	ntO3QiF/NWmAIYKt4571gqWcBJad3I/wSitGFGiApw1Dfi4SJ2mPwdgOWICH1WUFTq0Hgp8/Be3kS
-	ciW/vHzYg9fiV2rFWHcdTJwPDLfcNwfw0ePbxwD8KI9Qgzf1IzzNCSOrVpfJJyZyewpqLndDQMOL5
-	doY+D3c9ri9pxGKEB8SmlUJ0kh4mtQ4AW63X7oOHOdnrRND5wzSMOd+wu6KYn/k29gE7VbmI1c/dL
-	uisLG+U5G2teLOKfzxlh1cYaIrn7HOnbdjQrs6ZNXM0KIEhUGsqnXokzre4XTQh6XBHkZvPFLCFRg
-	ba7NVH4A==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xfR8A-00076d-8Z; Mon, 21 Dec 2026 01:19:58 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xfR7u-003hBe-RV;
-	Mon, 21 Dec 2026 01:19:42 +0100
-Message-ID: <8876b2ff-29c8-4d92-aa84-50b3cbed3b3e@rbox.co>
-Date: Mon, 21 Dec 2026 01:19:41 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=CI1xWo1m
+Received: from [192.168.77.149] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jszjm3pv9z6tkM;
+	Mon, 21 Dec 2026 00:32:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797813151;
+	bh=4+RDz5pdWkGBboRmAHvR9MGiFyGQ5/RGAzTH5SYFE5U=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=CI1xWo1m4cUvnDi2VZlfSo0ksTtNX0bTaXTxIYl2MO68EVPZUjoAA897UeAsqlT3u
+	 IwxwPXEG+AZ+2O8oQNBTap0ifFeenKTbewNhtcdFPjszXp0WA6dXxnPeTZSwu2LgVQ
+	 x9yepDRxTesEigpKXmPsovvS9pPIXVMU2hI3GCRsGWNzm3KWkORdAsioyXmgxd/zJy
+	 IjKafPIObVH/O/h1eh6Ej6ciGNeO3Z4+mNExinWZpH0QzGqT1qs/zcPrUSDm7fM/Yr
+	 5Ixdvb3vhx2mN9dn0tJw0vk68btC5w4aBA7KaIP1MH7YH4hoaKg0UML5hGGs97gw1B
+	 pa9cQNscI5KMA==
+From: Tianyi Chen <hi@tychen.cc>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+    eddyz87@gmail.com, memxor@gmail.com, shuah@kernel.org,
+    linux-kselftest@vger.kernel.org, qmo@kernel.org,
+    ihor.solodrai@linux.dev, hi@tychen.cc
+Subject: Re: [PATCH bpf-next v10 0/2] bpftool: Use batch lookups for map dumps
+In-Reply-To: <cover.1794380384.git.hi@tychen.cc>
+References: <cover.1794380384.git.hi@tychen.cc>
+Date: Mon, 21 Dec 2026 09:32:26 +0900
+Message-ID: <179781314658.375865.8683680105133117276@tychen.cc>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,59 +71,18 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
- network namespace
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Envelope-From: hi@tychen.cc
 
-On 12/15/26 04:20, Bobby Eshleman wrote:
+Hi Alexei,
 
-> @@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
->  
->  	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
->  
-> -	child->sk_state = TCP_ESTABLISHED;
-> -
->  	vchild = vsock_sk(child);
->  	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
->  			le32_to_cpu(hdr->dst_port));
-> @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
->  	if (virtio_transport_space_update(child, skb))
->  		child->sk_write_space(child);
->  
-> -	vsock_insert_connected(vchild);
-> +	if (!vsock_maybe_set_connected(vchild)) {
-> +		release_sock(child);
-> +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
-> +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-> +		sock_put(child);
-> +		return -ENETUNREACH;
-> +	}
-> +
+> RHASH concurrent-delete correctness requires "bpf: Fix RHASH batch
+> cursor loss" v2 [1]. Please take that kernel fix first.
 
-This pretty much duplicates the error handling of 'if (ret ||
-vchild->transport != &t->transport)' above (outside of this diff). Maybe
-it's worth merging those somehow?
+Thanks for picking up the RHASH fix! :)
+
+I gave v10 another spin on bpf-next and all the batch dump tests
+passed. I also tried forcing -EAGAIN on the second batch of an
+RHASH dump, with no difference in the output.
+
+Thanks,
+Tianyi
