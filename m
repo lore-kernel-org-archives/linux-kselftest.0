@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873350;
-	b=WFBP2qedLAOmlxdnNUeJtC6j8ImTeKDFl63M7pAQ+rqooRexYW8LCi56Zvg9K08BKLfW
-	 /PvN5dV38kF1vh0SCwgKpmeJn1l08lE5OPkugd3liuf7WvoLpckKWNwue73Y2l9HQdr7V
-	 xclP4PWrKk7uHztDb1c68mQq6TqySj9SpLxXzHNvvySi9nXUATDQ9cawPYToCna5j6iB9
-	 vqiU6cwFY3qZoSngasWtBYwRR31krqda+BlZeCo+vs0caf8pfYsfQsw6aIUSzQODUXF5N
-	 mrfsHGOeXz5WksLzgPGlCitc4q4aW7coKqO69gZpPGVkFZ6wLtfQ0UEyJfGx9MgUqxA==
+	t=1797873367;
+	b=gOmWwRGIfm3ojT9NYWTwlc0pGXZu3bEvVrGJh772I3hRQ2Nu/60/uZWKDJckJHkR2KNy
+	 OvNlHJKA9GEcmFbM4GKKpErE/rPy17iCfDC0RvQK2NJE9JQx7FQ4VUTF1cM2rg3QiLYb+
+	 sWYeG71t+VS4dgzGKsY4iJdBPBaYaqgJjDAzRfN4rofJg20xsmKMDnh+lClQ7CyOJV9Ey
+	 zZUh6QT2QIzpMC5KrenUnL7d4MOlU6gfpb1DZNKXEmWI8J0fzDIWu7ms8rguRTrPJhGw3
+	 72L0Me4kOSwC5LGZTpvINjBCslHMtPjiSqCDhyXavKdJFSvSVSebR54KF8JY3VEV0/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
-	b=05MePmVyzQzBeSpCONIJld8cr6Puo2txlSgtVTgLcq/AUriKKSD6/5KWLJfdAm4pghdD
-	 rDbXjHrgiwjM/3LiNLVBcsYO91nJBRZc29WUbSNOaGn47Z159AexG+iEEHFwMnpPIiZbg
-	 f3cNu/tXQtE956VyPOUAaFeO54sv6c5HhAUmHE49kXcrhYMqDooeWbmh4NbNLayshqjH4
-	 xfTkwv2wrIQZvoXSpLw+tXaobFsb7vUgy+/0Pv3IhirTUoV3vUah+ASoHqDc+FDGd0LV4
-	 yfTnlf+BuH53FKJaDeLCgNYYoBVvcj1tY1P2PCEuY3HWai59orTZ0RlCDS+tPLk0oAg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=xvhGRZMozdxXi4rZbwLQnmqHmpQLt9ZkobLmbdCXWRI=;
+	b=1AJDXLPdKVyzn9av+INmTCorGQRTQVNl0rxIAiuuMF34vpD3wPomG5Z4PBT1gQTp7C3y
+	 bOQfkUxzxZL9K0x8mQR7t3S7Y8/aaxr6ua7lepktzQUrW/Wdv4XfkdSWIHAN9oCpJMgBV
+	 dupBgbvFkkAaUDWIc61Ug1LaDjI/M8ay1EhuuroFZ4a/pG0YHQfZrrIYQ8r8DJjKREW7I
+	 BYRleHMIJ4hECv/e/o81WtXcWCEyILaLgO5gv5xWbm5EW1x9CkbEed1P3YD0hr03MCQzG
+	 YaSAZkTEyC70XsnbU7KSrqgdtUA55MpanN0BRyoStvp1l2nzCYvTd0KDvUyioSCm+zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iORdxlz4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D87260A3831;
-	Mon, 21 Dec 2026 17:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29F360A2616;
+	Mon, 21 Dec 2026 17:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dksWBxm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3BD1F00AEE;
-	Mon, 21 Dec 2026 17:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iORdxlz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE7F1F00AE9;
+	Mon, 21 Dec 2026 17:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873350;
-	bh=bqJbyVWRA+tFg+CRKELHoNQAWaKfBz1ojkCRB9IK++Y=;
+	s=k20260515; t=1797873367;
+	bh=xvhGRZMozdxXi4rZbwLQnmqHmpQLt9ZkobLmbdCXWRI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dksWBxm4zzJT89YzmoYkos1Ov75mzbW82XtUJvYmC2PTGj6SsjHY/Y9AF32rmpHY+
-	 Nsqm+9v0PEEnc5oq7Gq4/x72fusmRwhCc1f3z1DPE0vvvqZO9dms88wsqMNxOpUE4k
-	 rNR8rnmGXrFbrVOl+QO580mpuMK/F3nAyHTgRcpRcJbuQ9mOXzcl6fi2W7jGL9k1jb
-	 Ys3BcTJyyPoJ7ciygNIlqSBcurHao2Ok8SMWodSX4QhxW4OE+EoOfkovdU1jXrqOuu
-	 JPNQVUzF2GveQ7NsWfoD7ji1vjOq/Bu26isWkmxkFgvvZnvnUaDRe87+xrFDTfczOU
-	 Zupcp5zriratw==
+	b=iORdxlz4ebfnk6DLzvxJlVlGBbQDN4HdG4SrULizciV4w+8VVh1hG/isFT/FdY/6M
+	 K/yFkwhroTqiIt+1uWj/NduzChkWZp/3p//bUGXh1fHTLjR3ce0K0ArcGDL9u7pDWm
+	 rEGxXc8s7vs804vc30CAfzDE141JZ6UQKHp7VTL5RgAfYTKgP2QIfg7/ert7EXsf50
+	 73K4x3wbsBCcBHuLs+xTrF1suMTPQ/giQeXaleVQZS9IQ6pIN8yf/aFTKieZv6a1gG
+	 8TsStAEimrOLI1wUXwo533boqRH2sl0XVsLcTVw3cWRVUbfLCkULXrknQ/JJp/k/e9
+	 g60Bi8nAnerkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Samuele Mariotti <smariotti@disroot.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: tc-testing: keep IPv6 autoconf out of exact-counter checks
-Date: Mon, 21 Dec 2026 11:49:59 -0500
-Message-ID: <20261221171316.1184659-84-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/sched_ext: Fix build error in dequeue_remote selftest
+Date: Mon, 21 Dec 2026 11:50:08 -0500
+Message-ID: <20261221171316.1184659-93-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,262 +65,246 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Victor Nogueira <victor@mojatatu.com>
+From: Samuele Mariotti <smariotti@disroot.org>
 
-[ Upstream commit eeb63e1e0bfc6203086dd496247e905b84704343 ]
+[ Upstream commit d1350c523f481769182604d758ecfcdf3597b402 ]
 
-Several tc-testing cases assert an exact bytes/packets value from a single
-injected frame, but count every frame that traverses an egress qdisc (or
-match with "protocol all"). Every case creates a fresh veth pair (and, for
-the gso_skb cases, a netdevsim device) and brings it up with IPv6 enabled;
-a device whose link-local autoconfiguration runs then emits neighbour
-solicitations, MLD reports and router solicitations for a few seconds.
-Those are ordinary Ethernet frames (0x86DD) and are counted too, so the
-exact assertions race with the autoconf burst and fail intermittently. The
-$DEV0 peer of the veth pair lives in the init netns, so its frames follow
-the init-netns IPv6 sysctls.
+Building the dequeue_remote selftest with newer compilers (e.g., gcc 16)
+triggers the following error:
 
-Conditions to recreate the bug:
-Run the affected cases with IPv6 enabled (the tdc default) on net-next
-(7.3.0-rc6+). 4e6b fails intermittently (4/6 here); the four netdevsim
-"gso_skb" cases fail intermittently too (fb6c 1/25, 0235 4/15, 476f 4/8).
-1922 did not trip in the sampled runs but shares the same setup and is
-fixed for uniformity. Each failure carries a stray autoconf frame, e.g.
-"bytes: 98 != 188".
+dequeue_remote.c:39:32: error: variable ‘sum’ set but not used
 
-The Fix:
-Fix the affected cases:
+The 'volatile' qualifier prevents the writes from being optimized away,
+but does not silence the warning, since 'sum' is indeed only written and
+never read.
 
- - actions/ife.json 4e6b injects only an 0xED3E frame but matches with
-   "protocol all"; scope the filter to that ethertype.
+Consume 'sum' via an empty asm() with a register input constraint, as
+already done for the dequeue selftest in commit 3788e3251653
+("selftests/sched_ext: Fix build error in dequeue selftest"). This forces
+the compiler to keep the accumulated value (preserving the CPU stress loop)
+and avoids the build error.
 
- - The four netdevsim "gso_skb" cases (fb6c, 1922, 476f, 0235) create $ETH
-   from within the case and bring it up immediately before installing the
-   qdiscs, so the autoconf burst overlaps the measurement. Set
-   "addrgenmode none" before the link is brought up, so the device
-   generates no link-local address and the counter holds only the injected
-   packet. IPv6 stays usable (a manually added address still works), so
-   cases that exercise IPv6 are unaffected. On a kernel without IPv6
-   (CONFIG_IPV6=n, or booted with ipv6.disable=1) the attribute is not
-   available, so the line is made non-fatal like every neighbouring setup
-   line.
-
-With this change the affected cases pass 20/20, and the whole ife.json
-(51/51) and infra/qdiscs.json (48/48) suites pass, as do the protocol-ipv6
-matchall cases (filters/matchall.json 0596, 41df, 8bd2, 2a4a).
-
-Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Victor Nogueira <victor@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-L9J8.v1.r0.20261014162217-1@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Samuele Mariotti <smariotti@disroot.org>
+Reviewed-by: Kuba Piecuch <jpiecuch@google.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending **YES** for 7.3.y. This is a test-only fix with no
-runtime risk: it stops five tc-testing cases that exist in this tree
-from failing at random, and it applies cleanly.
+# Backport analysis: d1350c523f48 "selftests/sched_ext: Fix build error
+in dequeue_remote selftest", for the v7.3.6 tree
+
+**Verdict: backport it.** On gcc 16, the whole sched_ext selftest suite
+in this tree fails to build without this one-line fix. I reproduced the
+failure locally, and the patch applies cleanly here.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** `selftests: tc-testing:`, verb "keep". It makes flaky
-  exact-counter test cases deterministic.
-- **1.2 Tags:** Reviewed-by Jamal Hadi Salim (tc maintainer), SoB Victor
-  Nogueira (the author), SoB Jakub Kicinski (net maintainer) and a
-  patch.msgid Link. There is no Fixes:, Reported-by: or Cc: stable.
-- **1.3 Body:** Five cases check an exact bytes/packets count after
-  injecting one frame. But they count every frame on the qdisc, or match
-  with "protocol all". New veth and netdevsim devices send IPv6 link-
-  local autoconf traffic (neighbour solicitations, MLD reports, router
-  solicitations) for a few seconds, and those frames get counted too.
-  The result is intermittent failures such as "bytes: 98 != 188". The
-  author measured failure rates of 4/6 (4e6b), 1/25 (fb6c), 4/15 (0235)
-  and 4/8 (476f).
-- **1.4 Hidden fix?** It is plainly a fix for flaky tests, not a kernel
-  bug.
+- **1.1 Subject:** The subsystem is `selftests/sched_ext`. The verb is
+  "Fix". The commit fixes a build error in the dequeue_remote selftest.
+- **1.2 Tags:**
+  - Signed-off-by: Samuele Mariotti (author).
+  - Reviewed-by: Kuba Piecuch.
+  - Signed-off-by: Tejun Heo (sched_ext maintainer).
+  - No Reported-by, Link, or Cc: stable tags.
+  - The posted patch carried `Fixes: cc07fae1de5d`. Tejun dropped that
+    tag when he applied it.
+- **1.3 Body:** With gcc 16, `-Wunused-but-set-variable` fires on the
+  `volatile unsigned long sum`, which is written but never read. The
+  selftest Makefile treats that as an error. The fix consumes `sum` with
+  an empty `asm volatile`, the same way commit 3788e3251653 fixed
+  `dequeue.c`.
+- **1.4 Hidden fix?** No. It openly says it is a build fix.
 
-## Phase 2: Diff
+## Phase 2: The diff
 
-- **2.1 Scope:** 2 files, +5/−1, all in JSON test definitions.
-- **2.2 Changes:**
-  - In `ife.json` case 4e6b, the filter changes from `protocol all` to
-    `protocol 0xED3E`. Only the injected IFE frame can now reach the
-    decode action.
-  - In `qdiscs.json`, cases fb6c, 1922, 476f and 0235 add `$IP link set
-    dev $ETH addrgenmode none || true` before the link is brought up, so
-    no link-local autoconf traffic is sent.
-- **2.3 Category:** Test reliability, a race between the measurement and
-  background traffic.
-- **2.4 Quality:** Obviously correct. The new setup line ends in `||
-  true`, so it is harmless on kernels built without IPv6. The expected
-  values are unchanged.
+- **2.1 Scope:** One file,
+  `tools/testing/selftests/sched_ext/dequeue_remote.c`, one line added
+  in `worker_fn()`. Test code only.
+- **2.2 Behaviour:**
+  - Before: the compiler flags `sum` as set but unused, and `-Werror`
+    turns that into a build failure.
+  - After: `asm volatile("" : : "r"(sum))` reads `sum`, so there is no
+    warning and the busy loop is still kept.
+- **2.3 Bug type:** A build failure on a newer compiler. This is in the
+  build-fix exception category.
+- **2.4 Quality and risk:** It is an exact copy of the pattern already
+  in `dequeue.c`. It emits no instructions and only affects userspace
+  selftest code, so the regression risk is essentially zero.
 
 ## Phase 3: Git history
 
-- **3.1 / 3.2:** There is no Fixes: tag. The affected cases came from
-  1704cc8640702 (the multiq/taprio gso_skb tests) and a4004aa0debf6 (the
-  IFE truncated-header test). `git merge-base --is-ancestor` confirms
-  both are in v7.3.
-- **3.3:** Upstream there are no later commits to these two files after
-  eeb63e1e0bfc6 and no revert. The commit stands alone.
-- **3.4:** Victor Nogueira (Mojatatu) wrote the tests being fixed and is
-  a regular tc-testing contributor.
-- **3.5:** No prerequisites. `git apply --check` passes on 7.3.6.
+- **3.1 Origin of the code:** `dequeue_remote.c` was added by
+  cc07fae1de5d ("selftests/sched_ext: Add a test for ops.dequeue() on
+  remote local DSQ moves"). `git describe --contains` places it at
+  `v7.3-rc7~35^2~1`, so it is in this tree.
+- **3.2 Fixes target:** There is no Fixes: tag in the final commit. The
+  posted target, cc07fae1de5d, is in v7.3.
+- **3.3 File history:** cc07fae1de5d is the only commit that touches
+  this file in the tree. The sibling fix 3788e3251653 for `dequeue.c` is
+  already here (v7.1-rc4), so `dequeue.c` builds but `dequeue_remote.c`
+  does not.
+- **3.4 Author:** Samuele Mariotti also has two sched_ext core fixes in
+  master. The patch went in through the maintainer, Tejun.
+- **3.5 Dependencies:** None. The commit is standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1:** `b4 dig` found a single v1, "[PATCH net-next] …", sent
-  2026-10-15. Patchwork-bot confirms it was applied to net-next.
-- **4.2:** Reviewed by Jamal Hadi Salim and merged by Jakub Kicinski.
-- **4.3:** No external bug report; the author measured the failure rates
-  themselves.
-- **4.4:** Not part of a series.
-- **4.5:** The thread has no stable nomination and no objections. I did
-  not search the stable list separately.
+- **4.1 Thread:** `b4 dig` found a single revision (v1): https://patch.m
+  sgid.link/20261012115928.1372317-1-smariotti@disroot.org
+  - Kuba Piecuch replied "LGTM" with his Reviewed-by.
+  - Tejun applied it to `sched_ext/for-7.4` "with the Fixes tag
+    dropped". He gave no reason, and nobody raised an objection or a
+    NAK.
+- **4.2 Recipients:** Tejun, David Vernet, Andrea Righi, Changwoo Min,
+  Shuah Khan, sched-ext, linux-kselftest and LKML were all on the
+  thread.
+- **4.3 Bug report:** None was filed. The author reported the gcc 16
+  error directly in the commit message.
+- **4.4 Series:** None. It is a single patch.
+- **4.5 Stable list:** A `lei` search of the stable list for
+  "dequeue_remote" found nothing.
 
 ## Phase 5: Code semantics
 
-- **5.1–5.4:** Not applicable; the change is JSON test data only, with
-  no kernel functions. tdc runs these setup commands as shell commands.
-- **5.5:** The same pattern (fresh device, exact counters) could exist
-  in other tdc cases. This commit fixes only the five that failed in the
-  author's runs.
+- **5.1 Function changed:** `worker_fn()` only.
+- **5.2 Callers:** It runs in forked worker processes inside the
+  selftest.
+- **5.3 Callees:** `now_ms`, `usleep`, `sched_yield`.
+- **5.4 Reach:** The Makefile links every test in `auto-test-targets`
+  (dequeue_remote among them) into one `runner` binary. If
+  `dequeue_remote.o` fails to compile, `runner` cannot be built, so the
+  entire sched_ext selftest suite is lost, not just this one test.
+- **5.5 Similar patterns:** `dequeue.c` uses the same pattern and was
+  already fixed by 3788e3251653. No other `volatile` accumulator in the
+  `.c` test files is set-but-unused.
 
 ## Phase 6: This tree (v7.3.6)
 
-- **6.1:** All five cases exist with the pre-fix lines. In this tree,
-  4e6b uses `protocol all` (`ife.json:1411`), and fb6c, 1922, 476f and
-  0235 bring `$ETH` up right after creating the netdevsim device
-  (`qdiscs.json:1558/1601/1643/1683`).
-- **6.2:** Applies cleanly.
-- **6.3:** No equivalent fix is already present.
+- **6.1 Code present?** Yes. The tree's blob for the file,
+  `f2c1901030de0`, is exactly the "before" version in the upstream diff.
+- **6.2 Applies cleanly?** Yes. `git apply --check` passes.
+- **6.3 Already fixed here?** No. The upstream fix d1350c523f48 is not
+  an ancestor of HEAD; it landed in v7.4-rc1.
 
 ## Phase 7: Subsystem
 
-- **7.1:** Selftests for net/sched. They run in CI (tdc), so they affect
-  kernel users only indirectly.
-- **7.2:** tc-testing is actively developed. 7.3.y has taken 86 selftest
-  commits since v7.3, including flake fixes such as `61281b6c9231b
-  selftests/bpf: Time tc_edt from its first packet with data`.
+- **7.1 Criticality:** It is sched_ext selftests, which matters for CI
+  and test infrastructure only. There is no runtime kernel impact.
+- **7.2 Activity:** The selftest directory is actively maintained. It
+  has had several recent fixes.
 
 ## Phase 8: Impact and risk
 
-- **8.1:** It affects people who run tdc against 7.3.y: CI systems and
-  stable validation.
-- **8.2:** It triggers often with IPv6 enabled, which is the tdc default
-  (4/6 runs for 4e6b).
-- **8.3:** The failures are false test failures with no kernel impact.
-  Severity is LOW for the kernel, but they create noise when validating
-  stable releases.
-- **8.4:** The benefit is reliable stable test runs for tests that exist
-  in this tree. The risk is essentially zero because no kernel code
-  changes.
+- **8.1 Who is affected:** Anyone building the sched_ext selftests for
+  this tree with gcc 16, including distro CI, kselftest runs and stable
+  test bots. Debian already ships gcc 16.2 (it is on this machine).
+- **8.2 Trigger:** Every build of the sched_ext selftests with gcc 16.
+  This is deterministic, not timing-dependent.
+- **8.3 Severity:** The build fails, and the whole sched_ext selftest
+  runner is lost. For test infrastructure that is medium severity.
+- **8.4 Benefit vs risk:** The benefit is moderate: the stable tree's
+  sched_ext selftests build again on current compilers. The risk is
+  close to nil: one asm line in test code that emits no instructions.
 
 ## Phase 9: Synthesis
 
 **For backporting:**
-- The flaky tests exist in 7.3.y.
-- The fix is tiny and obviously correct, and the tc maintainer reviewed
-  it.
-- It applies cleanly.
-- 7.3.y routinely takes selftest reliability fixes.
+- It is a build fix, which is an explicit stable exception.
+- I reproduced the gcc 16 failure, and the fix resolves it.
+- The buggy file is in v7.3.
+- The patch is one line and applies cleanly.
+- It was reviewed and applied by the maintainer.
+- It matches the sibling fix already in this tree.
 
-**Against:**
-- No kernel bug is fixed.
+**Against backporting:**
+- Tejun dropped the Fixes: tag, so the maintainer did not nominate it
+  for stable.
+- It changes only test code.
+
+**Unresolved:**
+- I don't know why the Fixes: tag was dropped. Nobody objected to the
+  patch itself, so this does not decide the verdict.
 
 **Stable rules checklist:**
-1. Correct and tested: PASS (20/20 runs, full suites pass, reviewed).
-2. Real bug: PASS (a real test flake hitting CI).
-3. Important: borderline in general, but PASS under the usual selftest-
-   fix practice.
-4. Small: PASS (+5/−1).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+1. Obviously correct and tested: PASS. Reviewed, and I reproduced both
+   the failure and the fix with gcc 16.2.
+2. Fixes a real bug: PASS. A real build failure.
+3. Important issue: PASS, under the build-fix exception.
+4. Small and contained: PASS. One line, one file.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Clean apply against an exact blob match.
 
-**Exception category:** Test fix, with no runtime risk.
+**Exception category:** Build fix.
+
+**Decision:** In v7.3.6, building the sched_ext selftests with gcc 16
+fails, and because all tests share one `runner` binary, the whole suite
+becomes unusable. The fix is a one-line copy of a pattern this tree
+already uses in `dequeue.c`. It applies cleanly and cannot affect the
+runtime kernel.
 
 ## Verification
 
-- [Phase 1] I read the commit message and tags: Reviewed-by Jamal, SoB
-  Kuba, no Fixes:/Reported-by.
-- [Phase 2] I reviewed the diff (+5/−1, JSON only) and `git diff --stat`
-  of eeb63e1e0bfc6.
-- [Phase 3] I confirmed with `git merge-base --is-ancestor` that
-  1704cc8640702 and a4004aa0debf6 are in v7.3.
-- [Phase 3] `git log eeb63e1e0bfc6..master` on both files found no
-  follow-ups or reverts.
-- [Phase 4] `b4 dig -a` found only v1. The saved mbox shows the
-  patchwork "applied to net-next" note, with no stable discussion or
-  objections.
-- [Phase 6] `git describe` reports v7.3.6. Grepping the files showed all
-  five cases with the pre-fix lines. `git apply --check` was clean.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/` showed 86
-  selftest commits in 7.3.y, including flake fixes.
-- UNVERIFIED: I did not run tdc locally to reproduce the flakiness. The
-  failure rates are the author's numbers.
+- [Phase 1] Read the commit message: no Fixes, Cc: stable or Reported-by
+  tags. Reviewed-by Kuba Piecuch, committed by Tejun Heo.
+- [Phase 2] Read the diff: one `asm volatile` line added in
+  `worker_fn()`.
+- [Phase 3] `git describe --contains cc07fae1de5db` gives
+  `v7.3-rc7~35^2~1`, so the file was added before v7.3 and is in this
+  tree.
+- [Phase 3] `git log -- dequeue_remote.c`: only cc07fae1de5db has
+  touched the file.
+- [Phase 3] `git show 3788e32516530`: same fix for `dequeue.c`, in
+  v7.1-rc4, and `merge-base --is-ancestor` confirms it is in this tree.
+- [Phase 3] The upstream commit is d1350c523f481, contained in
+  `v7.4-rc1~145^2~14`. `merge-base --is-ancestor` confirms it is not in
+  HEAD.
+- [Phase 4] `b4 dig -a`: a single v1 at the patch.msgid.link URL above.
+- [Phase 4] Saved the thread mbox: Kuba's "LGTM" and Reviewed-by; Tejun
+  applied it to for-7.4 "with the Fixes tag dropped"; the original Fixes
+  target was cc07fae1de5d; no NAKs.
+- [Phase 4] `lei q` on the stable list for "dequeue_remote": no hits.
+- [Phase 5] Makefile lines 56 and 164–219: `CFLAGS` includes `-Wall
+  -Werror`, and all test objects link into the single
+  `$(OUTPUT)/runner`.
+- [Phase 5] Grepped the `.c` test files for `volatile`: only `dequeue.c`
+  (already fixed) and `dequeue_remote.c` have this pattern.
+- [Phase 6] `git describe HEAD` gives v7.3.6, and the Makefile says
+  7.3.6.
+- [Phase 6] `git rev-parse HEAD:.../dequeue_remote.c` gives
+  f2c1901030de0…, which matches the upstream preimage. `git apply
+  --check` succeeds.
+- [Phase 8] Built a standalone copy of `worker_fn` with gcc 16.2.0 using
+  `-O2 -Wall -Werror`. Without the fix it fails with "variable 'sum' set
+  but not used [-Werror=unused-but-set-variable=]"; with the fix it
+  builds (rc=0).
+- I did not run the full sched_ext selftest build in-tree. The
+  standalone reproduction plus the Makefile flags cover the claim.
 
 **YES**
 
- tools/testing/selftests/tc-testing/tc-tests/actions/ife.json  | 2 +-
- tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ tools/testing/selftests/sched_ext/dequeue_remote.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-index ece7ec41bf997..135e9fdc6e026 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
-@@ -1408,7 +1408,7 @@
-                 "packet": "Ether(type=0xED3E) / Raw(b'\\x00\\x02\\xaa')"
-             }
-         ],
--        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol all matchall action ife decode pipe index 10",
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol 0xED3E matchall action ife decode pipe index 10",
-         "expExitCode": "0",
-         "verifyCmd": "$TC -s -j actions get action ife index 10",
-         "matchJSON": [
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-index 0cf12c50fb74b..556a1dda10472 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/infra/qdiscs.json
-@@ -1555,6 +1555,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1598,6 +1599,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1640,6 +1642,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
-@@ -1680,6 +1683,7 @@
-         },
-         "setup": [
-             "echo \"1 1 4\" > /sys/bus/netdevsim/new_device",
-+            "$IP link set dev $ETH addrgenmode none || true",
-             "$IP link set dev $ETH up || true",
-             "$IP l set addr 01:02:03:04:05:06 dev $ETH || true",
-             "$IP n add dev $ETH 10.10.11.1 lladdr 01:02:03:04:05:06 dev $ETH || true",
+diff --git a/tools/testing/selftests/sched_ext/dequeue_remote.c b/tools/testing/selftests/sched_ext/dequeue_remote.c
+index f2c1901030de0..af344581d5f19 100644
+--- a/tools/testing/selftests/sched_ext/dequeue_remote.c
++++ b/tools/testing/selftests/sched_ext/dequeue_remote.c
+@@ -43,6 +43,7 @@ static void worker_fn(int id)
+ 
+ 		for (j = 0; j < 20000 + id * 1000; j++)
+ 			sum += j;
++		asm volatile("" : : "r"(sum));
+ 		if (id & 1)
+ 			usleep(100);
+ 		else
 -- 
 2.53.0
 
