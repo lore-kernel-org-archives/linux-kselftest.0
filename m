@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875003;
-	b=Rzx9F4F6JO1y02Wlabr7kBEQfxbAxzwfT9r4qekah7T3hYydHKQcfLy4x+1g7msNoC8e
-	 n4bg8TiIIWfno6lfe5mtuoY6zUbLrO6IaU77Wb/XuI4Hmphi17Nt+jwuRaKNFEybqk4af
-	 RM3gc6UEh61RskxnXAL9aoGv8pbxbwpUdm3qkBalZToc4Qn4qGPu8gHkGheyxrfpJevnp
-	 41xIqQqmy9TofyVrB8WpdLbDHHSAbc3yJPvo4PemLLXOwpToyxzf3MVGU+4n0Ue01b7h4
-	 9PNGOTE/UiF81tS+FaUjRdEWYpCfDKpxHTcCFqjOUV1cv00G9/mo/CBl040vn0EPosg==
+	t=1797875019;
+	b=Pr2jnjRBvygKncafn0j2vP2Xz6DvPC/BBba09H4ppQXZ80vul7BD+q/OvK23joI9Jfd0
+	 uLdf3xuTIKiB4nwSAmmm3m+yIPZE08mF2Z9NO/KSVF9F6jFnZwFCBeqBewSmW79bhe6BS
+	 ELYj5r75Si820TsRMIkH8OrwVvJSi+vssRVLbgtDi17FvrpBRnkXHf1MZ+f2H4plmLnKl
+	 YiRlHn/cfDlj9Vf83Kpb2Y2aNslye7INRoTdqPruPHZaix6U2+640K0NxiXYVkAxU7sgW
+	 4fJjpuo7gPtv1mTptCm5fxVV8MB/1010JKvGJ3t+SvuIluzLYEUsY8UZeZfC2ZN1r1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
-	b=zy6KTkyBlfBVZunYctnl9gj4yUW/SnY3+PB8hpJgv1Dxe1HypkfXDfWJsdEvkj7Jzfzd
-	 P1h57YWYlM+RLFmRsDN1B3kWZvUnrVVJXGuGXY4OtOQW2r0jOrujVVE2EK6fOmjFpZ7W6
-	 n0MKmsOltIb0HEbVAlemidYSDbUoNwcfXETGardKvsLoHX/A7oHu81/mv0OMS8IeDfQJo
-	 GYv4/YqZbbSlbBIV796bUJAkQ1NPfiiKUgqdJHg60ULzWf8fnWFsNeEEC8AxXeXW9f8RG
-	 RuAbQfG/2qDa6ZmB1/+BebeeRoEWMOnV2mseriY0gMXKbkc3FTQwQO6GlUOYVUvhwWQ==
+	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
+	b=PC0pklx9exJXTXJTFyl+YUhGLklR8GS30FUpcVpYlTDsNNg6F+KPDThKF1GHmjBfcK8/
+	 FfTi02ZgoA4GFok6VPhRvnOj4GPn6XlPYajHm+dEAxOSkidSeAcBJ+HpVBLcX2O3QmgNC
+	 BQxdkg7w3Y5re1KhkxlTJiENTUyDKqFKhwSkAsZUsfAUqmmU3mLfIy8Fs+C7Hl0xQEJhA
+	 6pcW8S7cUDX1SKp5xkJiPLXsdiBgfSsORiWzKTO23MkaUm1j7BZDCKcRnEDyMBHqpEoU7
+	 R91mfzRyA0yhv21ELc5AR7T86r2+EHZ722j1Yq/iD3mB4W5UcgE6HHU6jJ/2gfWsxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129F260C70F6;
-	Mon, 21 Dec 2026 17:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5C060C7BAC;
+	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL50SFYX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A11E1F008B4;
-	Mon, 21 Dec 2026 17:43:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD37E1F000DC;
+	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875002;
-	bh=17rhRU4xNNfzMdE30kmyICNLpu1qlfzjHkcp02O70No=;
+	s=k20260515; t=1797875018;
+	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mL50SFYX9Oi27w6GOcbG9U40qJEzP0HzPu6VquAPkyGsFH6g3Fo81cmjpXvP3L+z9
-	 KuZ9eaEl0SrZwtFJO8D/IAgfcK/Ze3zH9nPWTx/OxpBol5rIPL+7t/PLQgjcdPi/zq
-	 VjH800vlaaz10+VHxQv14k1y/k5oRO1DgnD4mWWrEYCS0PbRgG/WCRjz03Fn6HiQ/n
-	 zGMP75b9vL4cx6PUpHQEphtHh5+PFDLpnLk2Lt3a7ENbLmgk3pWdRKjcRWLO2FBh/g
-	 mQV+5RDhLaqOhCScNnGUj1WBmJVmPZJMIRhaRBjokNPqP2pUlhql4Ph58sWW7UCnCm
-	 ixAiBlEMWRnUA==
+	b=gVA+wY+GPTBOBDZnH3YZDOGRsfip3JQO1muNl0XszAz5Se+gXpBk+xzEMQ71IZ5Sv
+	 G+b4N/0obzKe49NUEHvubTvqZV1kg4k55hf17khskC8es6ONqH6FcXR2GHgvj9W8Jk
+	 9FrGOtLXlbj/iAsfOzeuTtJQIdRGEXjzXskNzcJxCNQSlwJvFZmtS+EdugvoVMBfF7
+	 8RVt+Sy6qq0SfdmAazD6UYNFCZm8ieqvXizEQLxOTYpT3D6iudYo6BX4hNmTot3qCI
+	 yjpOESQfsSynJ6K9VPZzI+udi5N2Z8ZTTuUTVWS7mOqsk2VigTUcjohkEvfjBTt/x/
+	 GtEsAz0ncNkYw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Wake Liu <wakel@google.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
+	a.zummo@towertech.it,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: netfilter: use KHDR_INCLUDES in CFLAGS
-Date: Mon, 21 Dec 2026 12:05:01 -0500
-Message-ID: <20261221171316.1184659-986-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: rtc: fix flaky date_read_loop test
+Date: Mon, 21 Dec 2026 12:05:10 -0500
+Message-ID: <20261221171316.1184659-995-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,304 +72,279 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Wake Liu <wakel@google.com>
 
-[ Upstream commit 9a5d20a88afb5dbb27bbe9003216f06fbdfd1e38 ]
+[ Upstream commit 82e7babfb39fc5a4f58f2fe725876363810f35bb ]
 
-KHDR_INCLUDES is typically used to include headers from the kernel
-source directory instead of only relying on the ones from the host: they
-can be missing or outdated.
+The test case rtc.date_read_loop in rtctest.c fails intermittently because
+it checks that the RTC time does not advance by more than 1 second per loop
+iteration. However, the loop sleeps for 11ms via nanosleep(), and if the
+test thread is descheduled by the OS scheduler (e.g., under heavy system
+load in a VM), more than 1 second can elapse between consecutive RTC reads.
+This causes the next RTC time read to be 2 or more seconds ahead of the
+previous read, triggering a test assertion failure.
 
-The kselftest doc recommends assigning KHDR_INCLUDES to CFLAGS in a
-target Makefile. lib.mk will set KHDR_INCLUDES to "-isystem
-$(top_srcdir)/usr/include" if the user didn't set it, e.g. if the kernel
-was built in a different build directory.
+To make the test more resilient against OS scheduling delays, measure the
+real elapsed time between iterations using a monotonic clock
+(clock_gettime(CLOCK_MONOTONIC)), and compute the actual number of seconds
+elapsed (delta_s) between consecutive RTC reads. Then dynamically adjust
+the assertion to:
+ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
 
-Other net targets have KHDR_INCLUDES added to their CFLAGS.
-
-Link: https://docs.kernel.org/dev-tools/kselftest.html#contributing-new-tests-details
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
-Link: https://patch.msgid.link/20260904-net-sft-nf-khdr_includes-v1-1-92455af428e9@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Wake Liu <wakel@google.com>
+Link: https://patch.msgid.link/20260929152212.2092062-1-wakel@google.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9a5d20a88afb` to the checked-out Linux v7.3.6 tree.** I
-reproduced a build failure in this tree’s `conntrack_dump_flush`
-selftest helper. With older Debian UAPI headers on the compiler’s search
-path, the unpatched build failed on an undeclared `__NR_pidfd_open`,
-even though the exported v7.3.6 headers defined it. The candidate made
-the compiler use those headers, and all seven netfilter helpers built.
-The patch applies cleanly and changes one Makefile assignment.
+# Should this be backported to 7.3.y? `selftests: rtc: fix flaky
+date_read_loop test` (upstream 82e7babfb39fc)
+
+**Recommendation: yes.** The patch only changes a selftest, so it can't
+cause a kernel regression. It stops false failures that Android VTS sees
+in up to 15–18% of runs, the RTC maintainer acked it, and it applies
+cleanly to this tree.
+
+The local tree is **v7.3.6**. Upstream commit 82e7babfb39fc is in
+`origin/master` and next-20261020 but not in this tree.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Subsystem `selftests: rtc:`, verb "fix". It fixes a
+  test that fails intermittently on a false 1-second bound.
+- **1.2 Tags.**
+  - Author SoB: Wake Liu (Google).
+  - Maintainer SoB: Alexandre Belloni (RTC maintainer), with `Link:` to
+    `20260929152212.2092062-1-wakel@google.com`.
+  - There are no Fixes:, Reported-by: or Cc: stable tags.
+  - The posted RESEND carried `Acked-by: Alexandre Belloni`. The applied
+    commit doesn't show it, because Alexandre applied it himself and
+    only his SoB was added.
+- **1.3 Body.** `date_read_loop` asserts that the RTC moves forward by
+  at most 1 s per iteration. If the thread is descheduled for more than
+  1 s (for example a loaded VM), the RTC legitimately moves 2 s or more
+  and the assertion fails. The fix measures the real elapsed time with
+  CLOCK_MONOTONIC and allows `delta_s + 1`.
+  - Record: the symptom is a spurious kselftest failure. No kernel bug
+    is involved.
+- **1.4 Hidden fix?** No. It is an explicit test-correctness fix.
+
+## Phase 2: Diff
+
+- **2.1 Inventory.** One file, `tools/testing/selftests/rtc/rtctest.c`,
+  +9/−2, all inside `TEST_F_TIMEOUT(rtc, date_read_loop, …)`. Surgical.
+- **2.2 Flow change.** A monotonic timestamp is taken after each
+  `RTC_RD_TIME`. `delta_s` is the difference in whole seconds between
+  consecutive timestamps. The upper-bound assertion goes from `prev + 1`
+  to `prev + delta_s + 1`.
+- **2.3 Bug class.** A logic error in the test: the assertion assumes
+  the loop never stalls for more than 1 s.
+- **2.4 Fix quality.**
+  - CLOCK_MONOTONIC never goes backwards, so `delta_s >= 0`. The new
+    bound is therefore always at least as loose as the old one. It
+    cannot create a failure the old test didn't have.
+  - Sashiko raised two points during review:
+    - **Suspend:** CLOCK_MONOTONIC does not count time spent suspended.
+    - **Preemption window:** the thread can be preempted between the
+      ioctl and `clock_gettime`.
+  - Neither makes things worse than before. A suspend or preemption that
+    leaves a more-than-1 s gap failed the old test too. These cases are
+    only partly fixed.
+  - Record: obviously correct and only loosens the check. No kernel-side
+    risk.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** Every line in the loop comes from 2aaa36e95ea58
+  ("selftests/rtc: continuously read RTC in a loop for 30s"). That
+  commit landed in the 2022-05 kselftest pull (v5.19 cycle) and is in
+  this tree.
+- **3.2 Fixes: target.** There is no Fixes: tag. The buggy assertion
+  comes from 2aaa36e95ea58, which is present here.
+- **3.3 File history.** The later local changes (0cd73ab4df45e,
+  2a027d6bb6600, 1ad999870a86d, e6fbd1759c9ec) don't touch this test.
+  Upstream after this commit there are three rtctest changes
+  (ec55c6e9c5cfb, 7980352c78f5a, bd55831c0bfc0), all about skip
+  handling. They aren't follow-ups to this fix, and it doesn't need
+  them. Standalone.
+- **3.4 Author.** Wake Liu is a regular kselftest contributor (futex
+  harness migration, timers, mm and net selftest fixes), apparently
+  doing Android VTS hygiene.
+- **3.5 Dependencies.** None. `<time.h>` is already included, and
+  `clock_gettime` is in libc.
+
+## Phase 4: Mailing list
+
+- **4.1 Thread.** `b4 dig` found v1 on 2026-04-30
+  (`20260430120313.4078185-1-wakel@google.com`). It was pinged on 06-15,
+  08-13 and 08-28, and resent on 09-29. The code never changed between
+  postings.
+  - Alexandre Belloni acked it on 2026-06-15 and applied it on
+    2026-10-19 (`b4-ty`).
+  - There were no NAKs. The only critique was Sashiko's two "Medium"
+    notes. Nobody acted on them, and as shown in 2.4 they aren't
+    regressions.
+- **4.2 Reviewers.** The RTC maintainer (Alexandre) and the kselftest
+  maintainer (Shuah) were addressed. The maintainer acked and applied
+  it.
+- **4.3 Bug report.** The RESEND cover note says: "We are still seeing
+  this test fail intermittently in Android VTS (about 15-18% of runs on
+  some devices)."
+- **4.4 Series.** Single patch.
+- **4.5 Stable list.** A lei search of lore/stable for `date_read_loop`
+  returned 0 matches. No prior stable discussion.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions changed.** Only the `date_read_loop` test body.
+- **5.2 Callers.** Only the kselftest harness runs it. No kernel code is
+  involved.
+- **5.3 Callees.** `ioctl(RTC_RD_TIME)`, `clock_gettime`,
+  `nanosleep_with_retries`.
+- **5.4 Reachability.** It runs whenever someone runs `rtctest`: CI,
+  Android VTS, LKFT and KernelCI-style kselftest runs against stable
+  kernels.
+- **5.5 Similar patterns.** There is no other CLOCK_MONOTONIC or
+  `clock_gettime` use in `selftests/rtc`. No sibling instances.
+
+## Phase 6: This tree
+
+- **6.1 Code present?** Yes. Lines 114–153 of `rtctest.c` match the
+  patch's pre-image exactly.
+- **6.2 Apply.** `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3 Related fixes.** None present.
+
+## Phase 7: Subsystem
+
+- **7.1** kselftest for RTC. Peripheral, and test-only.
+- **7.2** Low churn. The file is mature.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Anyone running rtc kselftests on 7.3.y,
+  including Android VTS and LKFT-type CI.
+- **8.2 Trigger.** A scheduling stall of more than 1 s during a 30 s
+  loop. That is common on loaded VMs and devices (15–18% of runs on some
+  devices).
+- **8.3 Severity.** Low for the kernel itself, since no runtime
+  behaviour changes. Medium for testing, because false failures hide
+  real regressions and waste triage time.
+- **8.4 Risk/benefit.** Kernel risk is zero (userspace test only). Test
+  risk is negligible: the bound only loosens, by at most `delta_s`. The
+  benefit is real CI noise reduction.
+
+## Phase 9: Synthesis
+
+**For:**
+- Fixes a false failure that is documented and widespread.
+- Acked and applied by the maintainer.
+- 11 lines, applies cleanly, and the code exists here unchanged since
+  2022.
+- No kernel risk.
+- Stable trees routinely take selftest fixes like this, since kselftests
+  are run against stable.
+
+**Against:**
+- It doesn't fix a kernel bug.
+- It only partly fixes the flakiness (the suspend and preemption-window
+  cases remain), but it is never worse than the current code.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS: the assertion can only
+loosen; it runs in Android VTS |
+| 2 | Fixes a real bug | PASS: a real test bug causing false failures |
+| 3 | Important issue | FAIL in the strict sense (no crash or
+corruption); test-infrastructure category |
+| 4 | Small and contained | PASS: +9/−2 in one test function |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean apply verified |
+
+**Exception category:** effectively a test fix, comparable to a build or
+doc fix, with zero runtime risk.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git show` identified the subsystem as `selftests:
-netfilter`, the action as `use`, and the intent as passing
-`KHDR_INCLUDES` to the compiler through `CFLAGS`. |
-| 1.2 Tags | `Signed-off-by: Matthieu Baerts (NGI0)
-<matttbe@kernel.org>` · `Reviewed-by: Ilya Maximets
-<i.maximets@ovn.org>` · `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. The two `Link` trailers point to the [kselftest
-documentation](https://docs.kernel.org/dev-
-tools/kselftest.html#contributing-new-tests-details) and the [patch
-submission](https://patch.msgid.link/20260904-net-sft-nf-
-khdr_includes-v1-1-92455af428e9@kernel.org). No other trailers appear in
-the commit. |
-| 1.3 Body | The author describes reliance on potentially missing or
-outdated host headers. The body identifies the include-path mechanism
-and its default. It gives no compiler diagnostic, crash report, or
-affected release. |
-| 1.4 Hidden fix | The neutral verb understates a build bug. The
-original reporter confirmed that the netfilter build ignored his UAPI
-changes until he supplied `USERCFLAGS` manually. [Original report](https
-://lore.kernel.org/275ba183-49fd-45b1-881d-0f362b4c74c0@ovn.org/) |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat --patch` showed one file, one
-hunk, **+2/−0**. The additions are `CFLAGS += $(KHDR_INCLUDES)` and a
-blank line. No function changed. [Netfilter Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/Makefile:3) |
-| 2.2 Before and after | Before the patch, none of the seven compiler
-commands passed the selected UAPI directory. Afterward, all seven passed
-it with `-isystem`. The existing target-specific libmnl flags still
-appeared on the commands that needed them. |
-| 2.3 Mechanism | The parent selftest Makefile exports `KHDR_INCLUDES`
-for the source or output tree. For a direct build, `lib.mk` supplies a
-default. Netfilter omitted the assignment that connects either value to
-the C compiler. [Parent Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:209) · [Default in
-lib.mk](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:77) |
-| 2.4 Quality | The change follows the documented kselftest convention
-and preserves the other compiler flags. GCC dependency files confirmed
-that the selected headers were actually read. The diff touches only
-userspace selftest compilation. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `git blame -L 1,9` attributed the present
-Makefile opening to `3f189349e52a`, the move into `net/`, first released
-in v6.10. Inspecting the old path traced the underlying omission to
-`a64d558d8cf9`, which added the first compiled netfilter helper without
-a kernel-header include path. Ancestry checks placed that commit in v5.6
-and outside v5.5. |
-| 3.2 `Fixes` history | The committed message has no `Fixes` trailer.
-The posted v1 named the directory move. I checked that commit, its
-predecessor Makefile, and the reviewer’s proposed first-helper commit.
-Both historical commits are ancestors of local `HEAD`. The move carried
-the omission forward. |
-| 3.3 File history | The path-limited 20-entry log showed test additions
-and `f07f91a36090`, which reformatted the Makefile. The log from the
-directory move through `HEAD` showed no intervening correction to header
-selection. |
-| 3.4 Author | The author-filtered networking-selftests log showed
-Baerts contributing to MPTCP, OpenVPN and Open vSwitch selftests.
-`MAINTAINERS` lists him as an MPTCP maintainer and lists Pablo Neira
-Ayuso and Florian Westphal for Netfilter. |
-| 3.5 Prerequisites | `git show` and `git merge-base --is-ancestor`
-confirmed that `a52540522c95`, which made the `lib.mk` default available
-to direct builds, is in this checkout. The candidate uses that existing
-facility and builds independently of its series companion. |
-
-### Phase 4 — Mailing lists and external research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c 9a5d20a88afb` matched the
-submission by patch ID. `-a` found v1 only, and `-m` retrieved the
-discussion. Maximets confirmed the change solved his local build problem
-and supplied `Reviewed-by`. His objection concerned the historical
-`Fixes` target. Kicinski separately attributed a CI interruption to a
-Rust build mixing source trees. [Patch review](https://lore.kernel.org/5
-d871ca2-1db4-47b8-bd48-34b3fa42961e@ovn.org/) · [CI
-discussion](https://lore.kernel.org/20260904115127.1c316a33@kernel.org/)
-|
-| 4.2 Recipients | `b4 dig -w` confirmed that the original recipients
-included Neira Ayuso, Westphal, Phil Sutter, Kicinski, Shuah Khan and
-Maximets, plus `netfilter-devel`, `netdev` and `linux-kselftest`.
-Maximets is the reviewer credited on the commit. |
-| 4.3 Bug report | `b4 mbox` retrieved the cover letter’s linked report.
-Maximets specifically identified **netfilter** as the target that
-ignored his modified UAPI headers. That establishes one affected
-developer. My separate reproduction used unmodified v7.3.6 test sources.
-[Reporter’s account](https://lore.kernel.org/275ba183-49fd-45b1-881d-
-0f362b4c74c0@ovn.org/) |
-| 4.4 Series | This was patch 1/2. `git show f1f4394a8bb4` confirmed
-that patch 2 changes only `net/forwarding/Makefile`. The netfilter build
-passed with patch 1 alone. [Series cover
-letter](https://lore.kernel.org/20260904-net-sft-nf-
-khdr_includes-v1-0-92455af428e9@kernel.org/) |
-| 4.5 Stable discussion | The author explicitly discussed the benefit to
-CI using stable selftests. I found no reviewer request for stable and no
-technical objection to backporting in the retrieved thread. Direct
-archive web requests failed, but `b4` retrieved both threads. A stable-
-list exact-subject search returned no match, and a broader search
-returned unrelated release messages. [Author’s stable discussion](https:
-//lore.kernel.org/3ce5323e-18a5-41d0-860b-588b79074589@kernel.org/) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The hunk changes a Make variable. There are no
-modified C functions. I traced the build rules with `git grep` and
-direct source inspection. |
-| 5.2 Callers | The parent `all` target recurses into `net/netfilter`.
-Its local Makefile lists seven helpers in `TEST_GEN_FILES`, all of which
-use the common C build rule. [Parent recursion](/home/sasha/linux-
-cve/tools/testing/selftests/Makefile:227) · [Helper
-list](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/Makefile:48) |
-| 5.3 Callees | The common rule invokes `$(LINK.c)`. For the failing
-helper, `conntrack_dump_flush.c` includes `kselftest_harness.h`, which
-includes `<linux/unistd.h>` and uses `__NR_pidfd_open`. The compiler
-dependency file identified the actual `asm/unistd_64.h` selected.
-[Compile rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:223)
-· [Helper include](/home/sasha/linux-
-cve/tools/testing/selftests/net/netfilter/conntrack_dump_flush.c:13) ·
-[Failing use](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:987) |
-| 5.4 Reachability | An ordinary unprivileged `make -C
-tools/testing/selftests TARGETS=net/netfilter` build reached the
-affected rule. The compiler failure occurred before any selftest ran. |
-| 5.5 Similar patterns | `git grep` confirmed that the sibling `net`,
-`net/mptcp` and `net/openvswitch` Makefiles already consume
-`KHDR_INCLUDES` in `CFLAGS`. [Net Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:5) · [MPTCP
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/net/mptcp/Makefile:5) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The top-level Makefile independently reported 7.3.6. The
-local netfilter Makefile blob is `f88dd4ef8d264`, exactly the
-candidate’s preimage. |
-| 6.2 Application | `git apply --check --index` succeeded on the
-upstream diff. No context adjustment or prerequisite backport is needed.
-Verification builds used a temporary source copy, and the checkout’s
-Makefile remained unchanged. |
-| 6.3 Equivalent fixes | Path-limited history searches found no
-equivalent local fix. The baseline compiler commands and dependency
-files independently confirmed the omission on `HEAD`. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | **PERIPHERAL** in runtime impact. `MAINTAINERS`
-assigns this directory to Netfilter. The only changed file builds the
-userspace test helpers. [Netfilter ownership](/home/sasha/linux-
-cve/MAINTAINERS:18837) |
-| 7.2 Activity | The local 20-entry subsystem log showed active
-maintenance, including `736fb8632217` changing `conntrack_dump_flush`
-and `1c7e736601bf` fixing a zone subtest. |
-
-### Phase 8 — Impact and risk
-
-I exported fresh x86 UAPI headers from a temporary copy of `HEAD` and
-verified that its generated `linux/version.h` reported **7.3.6**. I
-supplied the missing libmnl development files from a Debian package
-whose SHA-256 matched the package index. For the older-header
-comparison, I used Debian’s `linux-libc-dev` **4.19.249-2** as the
-compiler’s fallback UAPI. Each comparison used the same sources,
-dependencies and build flags on both sides of the patch.
-
-| Build condition | Unpatched v7.3.6 | With candidate |
-|---|---|---|
-| Direct netfilter build, current host headers available | 7/7 built.
-`audit_logread` used `/usr/include/linux/audit.h`. | 7/7 built.
-`audit_logread` used the source tree’s exported `linux/audit.h`. |
-| Parent selftest build with `O=`, older fallback UAPI, v7.3.6 headers
-available in the output tree | 6/7 built. `conntrack_dump_flush` failed
-on undeclared `__NR_pidfd_open`. | 7/7 built. All seven compiler
-commands included the output tree’s UAPI directory. |
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers, packagers and CI systems building the
-netfilter selftests are affected. |
-| 8.2 Trigger | The omission occurs on ordinary builds. Its visible
-effect depends on how the host headers differ from the selected kernel
-headers. I verified it as an unprivileged user, without a timing or
-kernel configuration dependency. |
-| 8.3 Severity | **MEDIUM** for test infrastructure. The verified
-failure prevents a regression-test helper from being built. The reporter
-also demonstrated that a build can silently miss the UAPI change under
-test. |
-| 8.4 Risk and benefit | **Very low backport risk, demonstrated build
-benefit.** The change is confined to header selection for seven test
-helpers. Both tested build layouts passed with the patch, including the
-layout that failed before it. |
-
-### Phase 9 — Synthesis and stable rules
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproduced compiler failure, reporter-
-confirmed fix, correct header selection in dependency files, exact
-preimage match and successful builds. **Limits:** compatible host
-headers can mask the defect. Runtime selftests and non-x86 builds were
-not exercised, and the number of affected installations is unverified. |
-| 9.2 Rules | The six checks below use the local stable rules, which
-explicitly list build errors among qualifying problems. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exception | **Build fix.** The candidate restores an existing
-selftest build using the kernel’s documented header-selection mechanism.
-|
-| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
-The failed-before, passed-after build establishes its value
-independently of the series history. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Compiler dependencies show the
-intended headers. The reporter confirmed the fix, and both local patched
-builds passed. |
-| Fixes a real user problem | PASS | A developer reported ignored UAPI
-changes. The local build also reproduced a missing declaration. |
-| Important issue | PASS | The build-fix exception applies to a
-demonstrated failure that prevents building `conntrack_dump_flush`. |
-| Small and contained | PASS | One Makefile, one assignment and one
-blank line. |
-| No new feature or API | PASS | Reuses `KHDR_INCLUDES` and the existing
-compile rule. |
-| Applies to the local tree | PASS | Exact preimage, clean apply check,
-successful v7.3.6 builds. |
+- [Phase 1] Read the commit message and tags. Found the author SoB, the
+  maintainer SoB and `Link:`. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: +9/−2 in one test function. I checked that `delta_s >=
+  0` makes the new assertion no stricter than the old one.
+- [Phase 3] `git blame`: the loop lines come from 2aaa36e95ea58. `git
+  describe --contains` places it in the 2022-05 kselftest pull, and it
+  is in this tree.
+- [Phase 3] `git log 82e7babfb39fc..origin/master --
+  tools/testing/selftests/rtc/`: three later skip-handling commits, none
+  of them a follow-up.
+- [Phase 3] `git merge-base --is-ancestor 82e7babfb39fc HEAD`: not in
+  the tree. It is in `origin/master` (next-20261020).
+- [Phase 4] `b4 dig -c 82e7babfb39fc` and a lei fetch of all 8 thread
+  messages: v1 on 04-30, pings, the Alexandre ack on 06-15, the RESEND
+  on 09-29, Sashiko's two notes, and "Applied" on 10-19. The Android VTS
+  failure rate (15–18%) comes from the author's RESEND note.
+- [Phase 4] lei search of lore/stable for `date_read_loop`: 0 matches.
+- [Phase 5] `git grep` for `clock_gettime`/`CLOCK_MONOTONIC` in
+  `selftests/rtc`: none in this tree.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The local code matches the
+  pre-image, `git apply --check` succeeds, and `<time.h>` is already
+  included.
+- UNVERIFIED: I did not build or run the modified test on this tree.
 
 **YES**
 
- tools/testing/selftests/net/netfilter/Makefile | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/rtc/rtctest.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index f88dd4ef8d264..df3c20c90f5d8 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -2,6 +2,8 @@
+diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
+index edc97bbd6a1a7..3588dacf41ffd 100644
+--- a/tools/testing/selftests/rtc/rtctest.c
++++ b/tools/testing/selftests/rtc/rtctest.c
+@@ -116,6 +116,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
+ 	long iter_count = 0;
+ 	struct rtc_time rtc_tm;
+ 	time_t start_rtc_read, prev_rtc_read;
++	struct timespec prev_mono, cur_mono;
  
- top_srcdir = ../../../../..
+ 	if (self->fd == -1 && errno == ENOENT)
+ 		SKIP(return, "Skipping test since %s does not exist", rtc_file);
+@@ -126,25 +127,31 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
  
-+CFLAGS += $(KHDR_INCLUDES)
+ 	rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
+ 	ASSERT_NE(-1, rc);
++	clock_gettime(CLOCK_MONOTONIC, &prev_mono);
+ 	start_rtc_read = rtc_time_to_timestamp(&rtc_tm);
+ 	prev_rtc_read = start_rtc_read;
+ 
+ 	do  {
+ 		time_t rtc_read;
++		time_t delta_s = 0;
+ 
+ 		rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
+ 		ASSERT_NE(-1, rc);
++		clock_gettime(CLOCK_MONOTONIC, &cur_mono);
+ 
+ 		rtc_read = rtc_time_to_timestamp(&rtc_tm);
++		delta_s = cur_mono.tv_sec - prev_mono.tv_sec;
 +
- HOSTPKG_CONFIG := pkg-config
- MNL_CFLAGS := $(shell $(HOSTPKG_CONFIG) --cflags libmnl 2>/dev/null)
- MNL_LDLIBS := $(shell $(HOSTPKG_CONFIG) --libs libmnl 2>/dev/null || echo -lmnl)
+ 		/* Time should not go backwards */
+ 		ASSERT_LE(prev_rtc_read, rtc_read);
+-		/* Time should not increase more then 1s at a time */
+-		ASSERT_GE(prev_rtc_read + 1, rtc_read);
++		/* Time should not increase more then elapsed time + 1s */
++		ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+ 
+ 		/* Sleep 11ms to avoid killing / overheating the RTC */
+ 		nanosleep_with_retries(READ_LOOP_SLEEP_MS * 1000000);
+ 
+ 		prev_rtc_read = rtc_read;
++		prev_mono = cur_mono;
+ 		iter_count++;
+ 	} while (prev_rtc_read <= start_rtc_read + READ_LOOP_DURATION_SEC);
+ 
 -- 
 2.53.0
 
