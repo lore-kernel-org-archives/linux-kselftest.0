@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874031;
-	b=qLJg0EaiBZ5XSb1TO7YcLbZLWcWLqiqetgeSwL53nvgqR9evhJ4PC/V06+K8CTsVzvhZ
-	 RsLLiVJ1lYQIS0A/CpggPF2UTpawCz4vI5ZNguNkos2yBhJReDGj5sIg2TKFNd4WpO3bi
-	 TV24nJa9SOe75C8FS8AzBEuMb4EVJds0qXhkJ7Ofqg8Mn9fnR7XXVVN4W28yYbrWc6/zd
-	 UJKZE/O9oHwW1JyQrN1f2XzVMWUxueE/L4qKdmXhKQ2dO7oWK5fc5dHerTgeOYuJFuIU6
-	 c8NEGHliwatvRAtHevtbLP5Cua3mlHARscuMRbO1QbmRmksz/9T6hgFjevajmbK8QgQ==
+	t=1797874060;
+	b=fgkyKo1NOMB3Nh/8xhWv8k/oCqLVPAxkPewSH/zg7NvjTR3pStVcyUQd2HbYaJ7j+LD/
+	 /lnK6ZOjQvjNltLBzKZx4Aa7Iq5EEuqz36fTke0BvaFp3sB6JdMPQLcnkxJk++NC5UTX3
+	 xpgRuzdl+cFT4shQRP+0QO4lSTJ8XFPCs1RNQXNrv3LpQyxSfUSj5nkJYCZgvM2Vq011A
+	 Q5bZgkNpX29l1oNYPzQKtPS+ZfICd3SUbHAERfJi16He18ADE2QU/Jae3l/GFUUlZ3G6c
+	 Nm8F4as8zExvZ3RQDUGGJRfDYrqsB5iA7ooXM73ydIYXXDEARCB4p+dq/nAgXUgJffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uRFtlmh4a8PGNy8awqbBmbaBQpfuniVTBg6VD3l5wG4=;
-	b=pBl7JZxjKZ0qsDLN8TSNq1f6rSD6VbB3Cl0K38tuJ0vrbrQj9W9rYVFgg5w0xunBrwFb
-	 KbKW355BBQLJ9GSmoT8pidDrYLfXGMqmzCBHkGmKv8hBKynCtrMOBT3TUzaDPZySJEYhb
-	 Yy2ehL+y/E27U2KDNNkMNEUVBLFUSkltM3ujj4wc3vd1NFtpL4OsthtVNmm9NtYQabIXg
-	 6Kn4BRZ4ShEGXwMiGt/nAMBHO/5d27Hj/8njU8INrBNt2Y8zWM8q22ZGmFwzTggTpoP/n
-	 /8AoYzdpxnZf5Uci6ayizJWe38jeqBiINsOnmptYbAVKNSSUIy0B6d8YTjDaT0wdEbg==
+	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
+	b=cs39p/37I5CENtT8HCJMQzYc++9vthbfzguKgxX75APRv705Gg2g7lIYaUOpd5dXP4wq
+	 CUa76ccKsbXk7KB0Y2sjAsgQv/hVepskUwNkkGL5kFLq0o+hmR6BaAhOgeOi5fXAaxgbP
+	 hOfMw8Ey4kob+A3MuveWvgMjCEA1teQkls48gE19zjEtcAxACF7p0w41I9fIS7s60xKMC
+	 1dav9cVq5j2GcfOI9MbHtxmDr7cjS6Wd6xB7DNEVFEZSWPAuUy/29Q6l48a2oseswY8HQ
+	 IVffqSJ20FHvcYCKcFykM9BKTokX4Kygn6Del4quWZPx0lkZD1QuehKM8oylkuHmcyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhRhk3KR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D2D6075432;
-	Mon, 21 Dec 2026 17:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B434F607688E;
+	Mon, 21 Dec 2026 17:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhRhk3KR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57581F000D9;
-	Mon, 21 Dec 2026 17:27:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8124A1F000DD;
+	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874031;
-	bh=uRFtlmh4a8PGNy8awqbBmbaBQpfuniVTBg6VD3l5wG4=;
+	s=k20260515; t=1797874060;
+	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bhRhk3KRyQ6GLr1wZLQM+tTducPWccBgVGQZA4WthxttnLXh5a0xkhHeDZS9XBZJJ
-	 LlLwZxFbEB4MLNCwcSuhe/DcazcL4qIDIYiWxdx0j0WRUfjGdGgIf38d+5NhVmYW5f
-	 d+txgolocIMgTvtAGg62rm1eY0Oz5nNLTHEHjwANcM92oBFugEBMzQYh1jK17nzyGh
-	 g8f1luGByDhrO5Vd4YYaI57A4b2CdN7tsjYrjXX1mKjMwP5FVsvJTX50ZEJtmSDdlE
-	 6vSYhS7pFJuIytaUMGydgc7AgvUTTs9ULrnc1OO3VhYxMHNK7C2PEkyb48lfDqT8/3
-	 o2LYc/1uyvnfg==
+	b=TyipFzuhTf9lgsomqMmYj8abO4w6VnWY7PzleLFHWxwxex0FK6DWI+YgJnACO5c+5
+	 rdzTIaAsgd9SmBlWHRjnyfGh56dnuQoZ7P0FcJ1NhsAz7+eIQakvBndffIWozcnZaS
+	 5CGtZoJtD2zCUIsvl38+mMqUJGUH0mw3QvuX5nZWu++wU6rAj650ADR1RdoV/2aAhh
+	 w5syG8JhbCJpFVISpvb5tOGGAe6wLdxVL8/Run+U74nAFOMEMBzsFdMfJxvvGxabFW
+	 GbZ2R31kLVyqLbj2APtV1wd2KcggEv13qIoq8PtYDEyhKxA9ILKxxUilG9L5biggJ1
+	 7OVgTQzOaxgbw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mykola Lysenko <nickolay.lysenko@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
+	rostedt@goodmis.org,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Generate verifier/tests.h in a regular recipe
-Date: Mon, 21 Dec 2026 11:55:56 -0500
-Message-ID: <20261221171316.1184659-441-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/ftrace: skip gcov symbols when picking a function to probe
+Date: Mon, 21 Dec 2026 11:56:13 -0500
+Message-ID: <20261221171316.1184659-458-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,295 +72,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mykola Lysenko <nickolay.lysenko@gmail.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit 7292e0ad85d5ff25be81dcb1d2625a024f3a8542 ]
+[ Upstream commit 30af56a227e27b892d34bc44c23298b5274913e3 ]
 
-The verifier/tests.h recipe is a $(shell ...) expansion: the command
-runs while make expands the recipe line - including under make -n - its
-exit status is discarded, and the resulting (empty) expansion is what
-make actually executes.
+kprobe_eventname.tc takes the last kallsyms entry whose name ends in
+vfs_read and puts a probe on it. On a kernel built with
+CONFIG_GCOV_PROFILE_ALL=y the counter symbol gcc emits for the function
+sorts after it:
 
-Signed-off-by: Mykola Lysenko <nickolay.lysenko@gmail.com>
-Acked-by: Eduard Zingerman <eddyz87@gmail.com>
-Link: https://lore.kernel.org/bpf/20260921075855.2065871-6-nickolay.lysenko@gmail.com
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+  ffffffff819bd1e0 T vfs_read
+  ffffffff845013e0 t __gcov_.vfs_read
+
+so the test picks __gcov_.vfs_read, which is not a function entry, and
+the write fails:
+
+  kprobe_eventname.tc: line 10: echo: write error: Invalid argument
+
+Leave those symbols out of the choice. The test then picks vfs_read and
+passes; without a coverage build nothing changes, as no such symbol
+exists there.
+
+This is the same class of problem as commit 23a4b108accc
+("tracing/selftests: Fix kprobe event name test for .isra. functions"),
+where a compiler-generated symbol was picked instead of a real function.
+
+Link: https://lore.kernel.org/r/20260925133558.3636030-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7292e0ad85d5` to the checked-out Linux v7.3.6 tree.** I
-verified that `make -n verifier/tests.h` creates the header on this
-tree. I also reproduced a more consequential failure: when an existing
-header was stale and could not be rewritten, make returned success and
-left a verifier source out of the generated include list. With the
-patch, make reported the failure at the correct target. Successful
-builds produced byte-identical headers.
+Backport `30af56a227e2` to the checked-out **v7.3.6** tree. Its ftrace
+selftest still picks `__gcov_.vfs_read` from the reported symbol list
+and fails before checking any event name. I ran both versions of the
+selector against that input. The patched version picked `vfs_read`, and
+the patch passed `git apply --check --index` without adjustment. The
+full coverage-kernel test pass was reported by the author. My
+independent test covered symbol selection.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`, verb **Generate**. The commit
-moves verifier header generation into a regular make recipe. |
-| 1.2 Tags | `Signed-off-by: Mykola Lysenko
-<nickolay.lysenko@gmail.com>`, `Acked-by: Eduard Zingerman
-<eddyz87@gmail.com>`, `Signed-off-by: Kumar Kartikeya Dwivedi
-<memxor@gmail.com>`. The fourth trailer is the `Link` to the [original s
-ubmission](https://lore.kernel.org/bpf/20260921075855.2065871-6-
-nickolay.lysenko@gmail.com/). There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, or stable `Cc` trailers. |
-| 1.3 Body | GNU make runs `$(shell ...)` while expanding the recipe,
-including during a dry run. The shell redirects its output to the
-header, leaving an empty expansion for make to execute. The old rule
-never checks the shell’s exit status. The message specifies no affected
-release or runtime failure. |
-| 1.4 Hidden fix | The neutral subject describes a build-correctness
-fix. Both the unexpected write and the false success were reproducible
-on the checkout. |
+| 1.1 | **`selftests/ftrace` · `skip`**. Exclude gcov symbols when
+selecting a function for the kprobe event-naming test. |
+| 1.2 | The four trailers are `Link:` to the original submission,
+`Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>`, `Acked-
+by: Masami Hiramatsu (Google) <mhiramat@kernel.org>`, and `Signed-off-
+by: Shuah Khan <skhan@linuxfoundation.org>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. [Original s
+ubmission](https://lore.kernel.org/r/20260925133558.3636030-1-
+eva.kurchatova@virtuozzo.com) |
+| 1.3 | On the reported GCC build with `CONFIG_GCOV_PROFILE_ALL=y`, both
+`T vfs_read` and the later `t __gcov_.vfs_read` satisfy the test’s
+pattern. The latter is a coverage counter. Selecting it makes the first
+write to `kprobe_events` fail with `Invalid argument`. The author
+reports that the test passes with the filter. The report gives no
+affected kernel version. |
+| 1.4 | This is an explicit test correctness fix. The commit supplies
+the triggering input, failing line, error, and result after the change.
+|
 
-### Phase 2 — Diff and behavior
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, one hunk, two lines added and two removed.
-The only target changed is `verifier/tests.h` in the [BPF selftests
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/Makefile:927). |
-| 2.2 Before and after | The opening `$(shell (` becomes `$(Q)(` and the
-closing make-function parenthesis disappears. Make now prints the
-command during a dry run and executes it during a real build. |
-| 2.3 Mechanism | Build logic and error propagation. When the shell
-cannot open the output header, its nonzero status now reaches make. |
-| 2.4 Quality and limit | The generator body, inputs, and destination
-stay the same. The output comparison below confirms that successful
-generation is unchanged. An internal `ls` or `sed` failure can still be
-masked by the final `echo`. I verified that limitation for `sed` on both
-versions. |
+| 2.1 | One file, `kprobe_eventname.tc`, **+1/−1**. The only hunk
+changes the top-level `FUNC` assignment. It changes no function
+definition. [Local test, line 8](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:8)
+|
+| 2.2 | Previously, `tail -n 1` selected the last text-symbol match
+ending in `vfs_read`. The added `grep -v __gcov` removes coverage
+matches before `tail` runs. The selected name feeds the automatic,
+explicit, and grouped event-name checks. |
+| 2.3 | **Selection logic error.** The suffix and symbol type do not
+distinguish the intended function from the counter in the reported
+input. The filter removes the counter while retaining the existing
+ordering among the other candidates. |
+| 2.4 | The fix is surgical. The filter excludes any candidate line
+containing `__gcov`. With only a counter present, it yields an empty
+result and the existing `exit_unresolved` guard runs. With no `__gcov`
+match, selection is unchanged. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `2dfb40121ee8` introduced the verifier generator with
-`$(shell ...)`. It first reached mainline in the v5.1 cycle, verified by
-ancestry against v5.0 and v5.1-rc1. Blame attributes the current opening
-line to `e78e00bd478a` and the source-relative target to `74b5a5968fe8`.
-All three are ancestors of local `HEAD`. |
-| 3.2 Introducing commit | No `Fixes` trailer to follow. Inspection of
-the introducing diff independently confirmed the original wrapper. |
-| 3.3 File history | `2a1181540952` addressed removing the generated
-header on `make clean`. The local file history also contains other build
-fixes, including `a2b83a8c8430`. The expansion-time write survives in
-the checked-out rule. |
-| 3.4 Author | Mykola Lysenko is a repeat BPF selftests contributor.
-Path-limited history includes fixes to subtest numbering and two
-selftest memory leaks. Eduard Zingerman, who acknowledged this patch, is
-a listed [BPF selftests maintainer](/home/sasha/linux-
-cve/MAINTAINERS:5085). |
-| 3.5 Prerequisites | The commit belongs to a Makefile series. Its only
-make variable, `Q`, is already defined locally. The candidate applied
-and worked in isolation. |
+| 3.1 | Blame attributes the selector to `8cb0bc9e3f86`, which
+introduced the test in 2017. The file is absent from v4.12 and the exact
+selector is present in v4.13-rc1 and v4.13. This dates the selector. The
+first kernel build to exhibit the reported symbol layout is unverified.
+|
+| 3.2 | There is no `Fixes:` target. The body cites `23a4b108accc` as an
+analogy. Its diff handles duplicate `.isra.` names in `find_dot_func()`,
+a separate part of this test. That commit and its predecessor
+`604e3548236d` are both ancestors of local `HEAD`. |
+| 3.3 | Local file history contains six commits. The two earlier symbol-
+selection fixes changed the dotted-function subtest. The original
+`vfs_read` selector survived both. |
+| 3.4 | The path-limited author search found this candidate in its
+upstream history and no earlier Eva Kurchatova commit under
+`tools/testing/selftests/ftrace/` in local `HEAD`. Masami Hiramatsu, who
+authored the original test, is listed as a tracing and kprobes
+maintainer. Shuah Khan is listed as the kselftest maintainer. |
+| 3.5 | The fix stands alone. It adds one use of `grep`, which the same
+pipeline already invokes. It requires no kernel change or prerequisite
+patch. |
 
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v8 patch 5/9 by patch
-ID. The change became a separate patch in v5. The archived v5, v6, v7,
-and v8 diffs all have the same patch ID as the commit. V8 was the latest
-matching submission found. BPF CI review questioned whether inner
-command failures were still masked. The author confirmed that limitation
-and identified output-open failures as a case the patch fixes. [Review
-and author response](https://lore.kernel.org/bpf/CAMtxOX16wo4HifDbtsx_gn
-jM9rrxiptpWu3oO3GUdpzdsUpgRA@mail.gmail.com/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed delivery to
-`bpf@vger.kernel.org`, selftests maintainers Andrii Nakryiko and Eduard
-Zingerman, and BPF maintainer Kumar Kartikeya Dwivedi, among others.
-Zingerman explicitly acknowledged v5. [Maintainer acknowledgement](https
-://lore.kernel.org/bpf/4c9b44c253abe75d9fcbc8581e7a4071f2a5c4d6.camel@gm
-ail.com/) |
-| 4.3 Bug report | The commit links to the patch submission. The archive
-search found discussion in the series and review, with no separate user
-report identified. The number of affected users is unknown. |
-| 4.4 Series context | The author describes the first six patches as
-independently usable and reports successful BPF CI builds through the
-cumulative intermediate patches. The later build-system restructuring is
-unnecessary for this fix. [Series cover letter](https://lore.kernel.org/
-bpf/20260921075855.2065871-1-nickolay.lysenko@gmail.com/) |
-| 4.5 Stable discussion | Searches of the available stable-list archive
-by subject and symptom found no matches. The retrieved patch discussion
-contained no stable nomination or NAK. Direct public archive access was
-incomplete, so this is a bounded search result. |
-
-### Phase 5 — Code and reachability
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed functions | No C function changes. The unit of execution
-is the `verifier/tests.h` make target. |
-| 5.2 Callers | `$(OUTPUT)/test_verifier` depends directly on the
-header. `test_verifier` is in `TEST_GEN_PROGS`, which the selftests
-`all` target builds. [Binary prerequisite](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/Makefile:934) · [Selftests build
-target](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:100) |
-| 5.3 Callees and consumer | The recipe uses `cd`, `echo`, `ls`, and
-`sed` to generate includes from `verifier/*.c`. `test_verifier.c`
-includes the header inside its `tests[]` initializer, so the include
-list determines which source files contribute test cases. [Test
-array](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_verifier.c:515) |
-| 5.4 Reachability | The path is `run_tests` → `all` → `test_verifier` →
-`verifier/tests.h`. A builder can also request the header directly. It
-runs in userspace during the selftest build. |
-| 5.5 Similar patterns | The shared header rule for `prog_tests` and
-`map_tests` also uses a shell expansion. This patch fixes the separately
-defined verifier target. [Sibling rule](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/Makefile:722) |
+| 4.1 | `b4 dig` matched the original patch by patch ID. `-a` found one
+revision, v1. In the three-message thread, Hiramatsu acknowledged the
+fix and requested that Khan take it through kselftest. Khan confirmed
+taking it upstream. Neither reply raised an objection, requested a
+revision, or nominated it for stable. [Hiramatsu’s review](https://lore.
+kernel.org/r/20260926213112.9f92e7958c2d12c946799a0f@kernel.org) ·
+[Khan’s reply](https://lore.kernel.org/r/c6427104-c510-41d0-8144-
+174c002d1dc9@linuxfoundation.org) |
+| 4.2 | `b4 dig -w` listed Steven Rostedt, Masami Hiramatsu, Mathieu
+Desnoyers, Shuah Khan, and the `linux-kernel`, `linux-trace-kernel`, and
+`linux-kselftest` lists. Hiramatsu supplied the explicit technical
+acknowledgement. |
+| 4.3 | The original submission is the first-hand failure report. An
+archive search for the test and counter names returned the submission
+and its two replies. The number of affected users is unknown. |
+| 4.4 | The submission was a single `[PATCH]`. The revision search and
+author/subject search identified no companion patch. |
+| 4.5 | Stable-list searches for the subject and symptom returned no
+matching discussion. A control query retrieved the v7.3.6 announcement
+from that list. I found no independent stable nomination or objection. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree and bug | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The affected rule is present at line 927 and exhibited
-both reported behaviors. |
-| 6.2 Apply check | `git apply --check --verbose` succeeded with a
-15-line offset. The exact upstream diff was then applied to a temporary
-copy of the local Makefile for testing. No adjustment was needed. |
-| 6.3 Equivalent fix | The local code, path-limited history, and before-
-patch tests confirm that the checkout still has the defect. |
+| 5.1 | Only top-level shell code changes. `find_dot_func()` runs later
+and has its own selector. |
+| 5.2 | The kselftest wrapper invokes `ftracetest`. The runner discovers
+`.tc` files, calls `run_test` and `__run_test`, checks the case’s
+requirements, and sources it from tracefs with `set -e`.
+[Wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest-ktap:8) ·
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest:442) |
+| 5.3 | The changed pipeline reads `/proc/kallsyms` using `grep`,
+`tail`, and `cut`. The script then writes the selected name to
+`kprobe_events`. The local tracefs write handler dispatches that command
+to the kprobe event code. [Write handler](/home/sasha/linux-
+cve/kernel/trace/trace_kprobe.c:1370) |
+| 5.4 | A privileged userspace test run reaches the selector. The runner
+requires UID 0, and this case requires `kprobe_events`. Failure of the
+first write exits the case before its first naming assertion. [Privilege
+check](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/ftracetest:66) · [First
+assertion](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:10)
+|
+| 5.5 | The suffix selector occurs once in the local ftrace suite. A
+nearby kprobe test, `probepoint.tc`, likewise excludes compiler-
+generated `__pfx_` symbols when inspecting kallsyms. [Sibling
+test](/home/sasha/linux-
+cve/tools/testing/selftests/ftrace/test.d/kprobe/probepoint.tc:24) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+local script contains the original selector. The checkout defines both
+`GCOV_PROFILE_ALL` and `KPROBE_EVENTS`. [Coverage
+configuration](/home/sasha/linux-cve/kernel/gcov/Kconfig:40) · [Kprobe
+configuration](/home/sasha/linux-cve/kernel/trace/Kconfig:794) |
+| 6.2 | Local `HEAD`, the working copy, and the candidate’s parent have
+the identical file blob `ba19b81cef39`. `git apply --check --index`
+passed. No backport edit is needed. |
+| 6.3 | Inspection of line 8 and the path-limited history found no
+equivalent gcov fix. The earlier `.isra.` change leaves this lookup
+intact. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral to kernel runtime.** The change affects
-the build of the userspace BPF verifier selftest. |
-| 7.2 Activity | The latest 20 path-limited commits show active
-selftests maintenance, including verifier expectations, test
-reliability, and build fixes. The generator’s `$(shell ...)` wrapper
-dates to 2019. |
+| 7.1 | **Peripheral in runtime scope.** The affected component is the
+ftrace kprobe selftest. The patch changes neither the kernel tracing
+implementation nor `vfs_read()`. |
+| 7.2 | The local ftrace selftest history shows active maintenance.
+Examples include `d22c3e0088e8`, which corrected a sibling test’s
+unique-symbol check, and `441f25128ec9`, which fixed a first-run error.
+|
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Developers and test systems building BPF selftests
-from this stable tree. |
-| 8.2 Trigger | The header must be missing or out of date. A dry run
-then writes it if permitted. A real regeneration attempt falsely reports
-success if the output cannot be opened. Both were reproduced as an
-unprivileged user. Frequency in deployed build environments is
+| 8.1 | Affected users are people running this checkout’s ftrace
+selftest against a kernel exposing the reported coverage-symbol layout.
+|
+| 8.2 | The trigger is deterministic for the supplied ordering. The gcov
+counter is the last matching entry when the test runs. The normal
+harness requires root. The prevalence of that layout across builds is
 unverified. |
-| 8.3 Severity | **Medium for build and test integrity.** I reproduced
-make returning success with a stale header that omitted a verifier
-source. The demonstrated failure concerns which tests enter the build. |
-| 8.4 Trade-off | The benefit is reliable failure reporting and a dry
-run that leaves this target untouched. Regression risk is very low: the
-patch changes two recipe lines and produced exactly the same header on a
-successful build. |
+| 8.3 | **LOW runtime severity.** The observed failure is a false
+selftest failure. Its concrete validation impact is that none of the
+event-naming assertions run. |
+| 8.4 | **Targeted benefit, very low regression risk.** The affected
+configuration regains a meaningful test result. The patch changes one
+selection pipeline, preserves the result on ordinary input, and applies
+to the matching local file. |
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** The observed false success, reproducible dry-run write,
-identical successful output, maintainer acknowledgement, and clean
-standalone application favor backporting. The benefit is limited to
-selftest builders, and inner pipeline failures remain possible. The full
-selftest suite was not run locally. Neither real-world incidence nor
-archive completeness drives the verdict.
-
-**9.2 Record:** I applied the six requested criteria against the [local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8).
-
-| Criterion | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | **PASS** — targeted before-and-after
-tests verified the intended behavior and its limit. |
-| Fixes a real user-affecting bug | **PASS** — a builder can receive
-success after make fails to regenerate a required header. |
-| Important issue | **PASS** — accepting a demonstrably stale verifier
-test list is a build-integrity issue. |
-| Small and contained | **PASS** — one Makefile target, +2/−2 lines. |
-| No new feature or API | **PASS** — only recipe execution and status
-handling change. |
-| Applies to the local tree | **PASS** — the upstream diff applied
-unchanged and passed the focused tests. |
-
-**9.3 Record:** The build-fix category applies. The patch makes a failed
-generation step visible to the build.
-
-**9.4 Record:** The verified benefit to v7.3.6 selftest builders
-warrants the two-line change independently of the rest of the series.
+| 9.1 | **For:** first-hand failure and pass report, independently
+verified selector behavior, maintainer acknowledgement, identical local
+preimage, and clean application. **Against:** benefit is confined to
+selftest users with the affected symbol layout. **Unresolved:**
+prevalence and an independent end-to-end run on a coverage-built v7.3.6
+kernel. |
+| 9.2 | **1. Correct and tested — PASS.** Author-reported full pass and
+independent selector checks. **2. Real user-visible bug — PASS.** The
+submission records the failed write. **3. Importance — PASS for stable
+validation.** The false failure prevents the entire case from testing
+its stated purpose on the reported configuration. The local stable rules
+admit concrete problems that bother users. **4. Small and contained —
+PASS.** One line replaced in one script. **5. No new feature or API —
+PASS.** **6. Applies locally — PASS.** Verified against the index.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 | No listed exception applies. This qualifies on the merits of
+correcting an existing test. |
+| 9.4 | The local selector demonstrably makes the wrong choice on the
+reported input. Correcting it restores the naming checks for stable
+testers at very low cost. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history and read the
-full commit with `git show`. The message and all four trailers matched
-the supplied candidate. |
-| 2 | Inspected the diff and `--numstat`. In temporary copies, tested
-the full local Makefile with GNU make 4.4.1. Dry run, old → patched:
-header created → header absent. Successful generation: **36 includes
-from 36 sources, byte-identical**. Unwritable output directory: make
-exit **0 → 2**. |
-| 3 | Blamed the target on `HEAD` and the candidate’s parent, inspected
-the three historical diffs, checked release and `HEAD` ancestry with
-`git merge-base --is-ancestor`, and read path-limited file and author
-histories. These establish the origin, later edits, and contributor
-history above. |
-| 4 | `b4 dig -c`, `-w`, and `-m` returned the submission, recipients,
-and thread. `b4 dig -a` timed out, including a cached retry. A targeted
-archive query recovered v5–v8, and `git patch-id --stable` matched all
-four to `a0493ef396ba`. Read the cover letter, acknowledgement, CI
-objection, and author response. Direct web fetches failed, including an
-HTTP 403 on the raw submission. Stable-list mirror searches returned no
-matches, while a control query found mail from that list. |
-| 5 | Semcode was unavailable. `git grep` and direct source reads traced
-the make prerequisites, the `tests[]` initializer, its `ARRAY_SIZE` use,
-and the sibling generator. |
-| 6 | Checked `git describe HEAD`, the top-level version fields, the
-local recipe, relevant history, and patch application. The tested patch
-required no edits. The checkout’s Makefile and verifier sources remained
-clean. |
-| 7 | Read the selftests and general BPF `MAINTAINERS` entries and the
-latest 20 path-limited subsystem commits. |
-| 8 | Repeated the write-failure test with an existing read-only header
-missing one source. The old rule exited **0**, the patched rule exited
-**2**, and both left the stale file intact. Separately forced the
-generator’s `sed` to fail: both rules exited **0** with zero includes,
-confirming the review caveat. |
-| 9 | Compared those results with the checked-out stable rules and the
-six requested criteria. Validation covered header generation locally.
-Full-suite testing is supported only by the author’s series report. |
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  history. `git show` confirmed the author, committer, body, cited
+  commit, and four trailers.
+- **Phase 2.** Inspected the complete candidate diff, its unrestricted
+  `--numstat`, and the full local script. Confirmed one changed
+  assignment, three uses of its result for naming tests, and the
+  existing empty-result guard.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  related commits, compared release-tag file contents, searched local
+  file and author history, and checked ancestry with `git merge-base
+  --is-ancestor`. Cross-checked maintainer roles in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all
+  three messages. Direct web fetches failed and direct HTTP searches
+  returned 403. The b4 archive interface retrieved the thread. Its
+  stable-list subject and symptom queries returned 404, while the
+  control query returned two messages from the stable list.
+- **Phase 5.** With no semcode tool available, traced the wrapper,
+  runner, requirements check, shell case, and tracefs write handler in
+  source. Searched sibling tests for the same selector and related
+  filters.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version, local
+  source, blob identities, file history, and `git apply --check
+  --index`. Both script revisions passed `sh -n`.
+- **Phase 7.** Inspected the latest 20 commits scoped to
+  `tools/testing/selftests/ftrace/` and verified the sibling unique-
+  symbol fix touched a different test.
+- **Phase 8.** Executed the selectors extracted from both Git revisions
+  under `/bin/sh`. On the reported input, the result changed from
+  `__gcov_.vfs_read` to `vfs_read`. Both picked `vfs_read` on ordinary
+  input and on the host’s live kallsyms. Additional fixtures verified
+  dotted-symbol preservation, counter-only input, and no-match behavior.
+  **Unverified locally:** a full tracefs run on coverage-built v7.3.6.
+  The host ran `7.3.4+deb14-amd64` as UID 1000, without access to
+  `kprobe_events`.
+- **Phase 9.** Compared the observed failure, test results, patch scope,
+  and clean application with this checkout’s
+  `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- tools/testing/selftests/bpf/Makefile | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/Makefile b/tools/testing/selftests/bpf/Makefile
-index 81c5db5f57fb4..d538b50c42c1d 100644
---- a/tools/testing/selftests/bpf/Makefile
-+++ b/tools/testing/selftests/bpf/Makefile
-@@ -925,12 +925,12 @@ $(eval $(call DEFINE_TEST_RUNNER,test_maps))
- # them (e.g., test.h is using completely pattern), that it's worth just
- # explicitly defining all the rules explicitly.
- verifier/tests.h: verifier/*.c
--	$(shell ( cd verifier/; \
-+	$(Q)( cd verifier/; \
- 		  echo '/* Generated header, do not edit */'; \
- 		  echo '#ifdef FILL_ARRAY'; \
- 		  ls *.c 2> /dev/null | sed -e 's@\(.*\)@#include \"\1\"@'; \
- 		  echo '#endif' \
--		) > verifier/tests.h)
-+		) > verifier/tests.h
- $(OUTPUT)/test_verifier: test_verifier.c verifier/tests.h $(BPFOBJ) | $(OUTPUT)
- 	$(call msg,BINARY,,$@)
- 	$(Q)$(CC) $(CFLAGS) $(filter %.a %.o %.c,$^) $(LDLIBS) -o $@
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
+index ba19b81cef39a..0688a5c47d1ea 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
+@@ -5,7 +5,7 @@
+ 
+ :;: "Add an event on function without name" ;:
+ 
+-FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | tail -n 1 | cut -f 3 -d " "`
++FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | grep -v __gcov | tail -n 1 | cut -f 3 -d " "`
+ [ "x" != "x$FUNC" ] || exit_unresolved
+ echo "p $FUNC" > kprobe_events
+ PROBE_NAME=`echo $FUNC | tr ".:" "_"`
 -- 
 2.53.0
 
