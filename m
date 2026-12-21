@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873536;
-	b=1d8j10D+PLCIWXQ3T1G2ib0exvnXnpaswpHOR4+bnpCWTxUDhdaStot3KEu1EHicSwbs
-	 VO+DkO0IPi77wIsRaNJKQO/TvcGR3twPYMwINH+K2CollSLZnn2bHLCBds7jiq+GrVHU2
-	 MdNw/uNgpcl4bU8e/5YklHxT5tvPrEaVBpR23O2R964rnwSvYD8CIvSoBMizh8kzwJefN
-	 erDk1yHlQQXbx2Q9vVuovgFYIefhwz6CZSbLOR8bWuFTAzC9DFbdDCafjksqn/xgVd3Ie
-	 gUHliUowUghTQlsRmCNt+6D38ofpYEZEZBSk+LGOwqWqz8q7SQ9ZhLTfcygASDbLUHw==
+	t=1797873574;
+	b=ZrccCTVZeOnT9ZZ/8RpHtf+6JdchirA040U7/lB5kUJJB145J2wzsdCQICnzh+dMNHwd
+	 wj1AbB3swGUEfvNxNvWmD8LmRTWyHgRY/RID5F8FjYqumJCedObwXAO0/Kr+v0yihZ4W1
+	 /mUijvO83MWnkHol82F+zx/MZ0uvzCS/lanIru7t2nz2qvx+XcCiD2foE7CPrB/cLpBbT
+	 bAaoQOr0Fc9/NaAJ+weqZWYj7Qx2wOumrKJw2Zzm6g2tGi8xbd9RnvovYA53Z/8WMDOSw
+	 UY7lmiyxfIAYNCXj8LuTBb4Nbsdmjwa8QVPVnAeBG9+xZHKb5ROGOUwvKeDnvW+bzMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
-	b=DmTWAuIrjp0m9LJM0CiRDXmI5IvUIYtL3nIoWZMFBh9nt+KTVmQl/h6zbUuA4bs5VZxy
-	 ozhre9gIFk0l6fqrwEWYKytEHqO45hwdxgFscn14FRDYleZ8d1qGt6yQrP6o6m6P21Kw0
-	 Yx6TONV2vPYq5dLCiPDtRyPoz6JG4bswxiY7Eed8rVbff2kKdA0OfpIVNMfcnwwHcV5xv
-	 PCE8m63Ne5J0TNjF3QhS07TgahzqNBFOxEglwnZYAhSMJvnoopHH82dDvSqJxfNSwQoHK
-	 KLKw5Eq7xYOoN9ZuMdW600dT6Vdh6ZhRbkxJAmUpR+2fzdEc5ySoT62N6uoPSLtTgEw==
+	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
+	b=43sumA+Ii3TdkLZJIX+v5hsWTbQZf5ONdjqJaRTIEnmRkX9EOJvn31YVF8CFz1bqoGHN
+	 DxxbB/4WeMXhPuu3qxjgK1NlHND5CEZNElclcFn/49Qf8zWtUjg7GyjWih9kxlEE/S+xa
+	 9yPrNZ9dmCCf434LFJIvYvv9IYdgK0jj7awVfFBA3VYdSy/mml8GkFC/Xc8kQN5/W74oi
+	 UfOIQRa5sEYQq+WhU+nsry1MsHqenG8H9oH2284Xej2/+z9WdxJqhOioR/ZSokKwHO1Ca
+	 LNfpsN/OMFaB7xU/vaf+cDlLgquNj1hFRWaHzzEi8QI4lOQfTjWF5zeWweqxwv3X/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83597607541B;
-	Mon, 21 Dec 2026 17:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEF56077796;
+	Mon, 21 Dec 2026 17:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=js4vhjZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB8F1F008B5;
-	Mon, 21 Dec 2026 17:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C24C1F000E8;
+	Mon, 21 Dec 2026 17:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873536;
-	bh=j9aK5bf1p5svZkdMUb6oO7eqDZGmhJas8XrlVpJ7URE=;
+	s=k20260515; t=1797873574;
+	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=js4vhjZ5S+uVl/ko1OHiuESIq0F5SIzOeEz6x1+jKtH/VjWJ5+l//E18Zpgzel+HB
-	 GD3l3Atp7G5ONltGSBa1JrHmuCoSMPB4Z2Kd64hRELALnlaBvCmyYpwVU1spziBXdG
-	 MHwSvdALK+dpT278z0mzue/oljtc4EGdMcUWkIv+WXjKL8jdr5e7vHIGW//KdK55Nh
-	 WILQe4M7LLLPk/ZugBM+C7OM6zg9EYjaoIu/14oCYUWDBHOUCXeHelM95TsiKx4Jh1
-	 CRenHARr50dAz90BXr4bEuc5ltF9PNKFpalxkkIkTa8zq4mxOWoxoHr5Gg0RNRQMjO
-	 qluuD0Lm4FNZA==
+	b=VElwmYS+hIZlKeDKs7i6+I0j2Hh8g57jtpurKv0r8k6T1tYjE6KcIk0i6ccl/D8Uy
+	 lucUMpi7WRiiOhQTm8wjTrzJQBSYYVP3/Hzt6nRG7Ll2ZW8ZxqDAi6Z9JupiS6LtUS
+	 K6nzzjrH6mtjHz1YuJW4SgsywHycApgEefEgBSa7PQL1bnS8op0w7lWUt5xh66Yks9
+	 MLR3I9QPez7OtE9C49jvbzZ16ru96TxUFN+Hh9U9jxYEW0VWJNwk4Bkz+H7pZXUgwe
+	 FrGsszkwO8iTIU/GT88bVFXQBSo01HHM1eQYyo3L4wcaiJb69zCOn8syI3TdHxH+fY
+	 Vg2aZbGQESomA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jin Li <jinli@lanxincomputing.com>,
+Cc: Eric Dumazet <edumazet@google.com>,
 	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
-	edumazet@google.com,
 	pabeni@redhat.com,
 	shuah@kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: net: forwarding: bridge_vlan_mcast: Allow default startup query interval to vary by HZ
-Date: Mon, 21 Dec 2026 11:51:38 -0500
-Message-ID: <20261221171316.1184659-183-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: icmp_redirect: remove xfail support
+Date: Mon, 21 Dec 2026 11:51:57 -0500
+Message-ID: <20261221171316.1184659-202-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,204 +74,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jin Li <jinli@lanxincomputing.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 9e2ba4a17735de011acf3ba3f6af977d29da5ff4 ]
+[ Upstream commit b5a252adbe4a7c611c8a131383f278852a2773d2 ]
 
-The mcast_startup_query_interval default value is calculated as
-125 * HZ / 4. With CONFIG_HZ=250, this results in 3124 instead of
-3125 due to integer truncation. The test currently hardcodes 3125,
-which fails on kernels built with CONFIG_HZ=250.
+Commit 0a36a75c6818 ("selftests: icmp_redirect: support expected failures")
+added xfail support to icmp_redirect.sh because the test "IPv6: mtu
+exception plus redirect" was failing at the time due to a perceived
+kernel bug described in commit 99513cfa16c6 ("selftest: Fixes for
+icmp_redirect test").
 
-Allow a +/- 1 tolerance for the default value check to account for
-this rounding, while still catching genuine regressions in the
-default value.
+However, commit 0e02bf5de46a ("selftests: icmp_redirect: IPv6 PMTU info
+should be cleared after redirect") subsequently fixed the test logic:
+after redirecting to a new path, the old PMTU information should indeed
+be cleared, so the test was adjusted to verify the redirect without the
+old PMTU.
 
-Signed-off-by: Jin Li <jinli@lanxincomputing.com>
+Since that fix, the test has been passing and is no longer expected to
+fail.
+
+Leaving xfail=1 in log_test() for all IPv6 tests was not only obsolete,
+but had the undesirable side effect of masking any future IPv6 failure
+as XFAIL instead of FAIL. Furthermore, commit 3748939bce3f ("selftests:
+icmp_redirect: pass xfail=0 to log_test()") had to work around a bash
+syntax error caused by the empty xfail argument on IPv4 tests.
+
+Remove the obsolete xfail support from log_test() and restore standard
+pass/fail reporting across all tests.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261022103023.834927-1-jinli@lanxincomputing.com
+Link: https://patch.msgid.link/20260908091327.349091-1-edumazet@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It changes only the
-selftest, it fixes a test failure on every kernel built with
-`CONFIG_HZ=250`, and it applies cleanly.
+**Backport `b5a252adbe4a` to the checked-out v7.3.6 tree.** I verified
+that when an IPv6 route incorrectly retains its old path MTU after a
+redirect, the local selftest prints `[XFAIL]`, counts zero failures, and
+exits `0`. The kselftest runner records that as a pass. With the
+candidate, the same input produces `[FAIL]`, counts one failure, and
+exits `1`. The patch applies cleanly and changes only the selftest.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: [selftests: net: forwarding:
-  bridge_vlan_mcast] [Allow] the default `mcast_startup_query_interval`
-  check to vary with HZ, which fixes a false failure in the test.
-- **1.2 Tags.** Record: Signed-off-by Jin Li (the author); Reviewed-by
-  Ido Schimmel (bridge/forwarding selftest reviewer); Link to
-  patch.msgid.link 20261022103023.834927-1-jinli@lanxincomputing.com;
-  Signed-off-by Jakub Kicinski (netdev maintainer). There are no Fixes:,
-  Reported-by:, Tested-by: or Cc: stable tags.
-- **1.3 Body.** Record: the kernel's default is `125 * HZ / 4` jiffies,
-  and it is reported in USER_HZ clock ticks. With HZ=250 the value comes
-  out as 3124, but the test hardcodes 3125, so it fails on every HZ=250
-  kernel. The fix accepts 3124 to 3126.
-- **1.4 Hidden fix?** Record: it isn't hidden. It openly fixes a false
-  failure in the test. The kernel is correct; the test's expected value
-  is wrong.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `selftests: icmp_redirect` · `remove` · Restore ordinary
+pass/fail reporting by removing the obsolete expected-failure branch. |
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>`;
+`Reviewed-by: Ido Schimmel <idosch@nvidia.com>`; `Link:` to the v2
+submission; `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+[Linked submission](https://patch.msgid.link/20260908091327.349091-1-
+edumazet@google.com) |
+| 1.3 Body | The exception was intended for one IPv6 case, “mtu
+exception plus redirect.” Commit `0e02bf5de46a` corrected that case to
+require the old path MTU to disappear. The script continued accepting
+status `1` for every IPv6 route assertion. The message gives no affected
+release range or crash report. |
+| 1.4 Hidden fix | This is a test correctness fix. Removing the branch
+changes the process exit status on a genuine assertion failure, which
+changes the result seen by automated test runners. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Scope.** Record: one file,
-  `tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh`, +2/-1,
-  in `vlmc_startup_query_test()`. Test-only, surgical.
-- **2.2 Flow.** Record: the jq filter `== 3125` becomes `>= 3124 and <=
-  3126`. Nothing else changes. The later steps still set the interval to
-  100 and then restore 3125 explicitly (line 411).
-- **2.3 Mechanism.** Record: the expected test value ignored integer
-  truncation. I worked it through with the tree's
-  `jiffies_to_clock_t()`. With HZ=250, `TICK_NSEC %
-  (NSEC_PER_SEC/USER_HZ)` is not 0, so it uses `div_u64(7812 * 4000000,
-  10000000)`, which gives 3124. With HZ=100, 300 or 1000 the result is
-  3125.
-- **2.4 Quality.** Record: obviously correct, and the window is still
-  tight enough to catch real regressions. It has no effect on the kernel
-  at runtime.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/net/icmp_redirect.sh`, with 2 insertions and 8
+deletions. The edits touch `log_test()`, two calls in
+`check_exception()`, and top-level counter initialization and reporting.
+|
+| 2.2 Hunk behavior | `log_test()` drops its fourth argument and the
+XFAIL branch. The IPv4 call drops its redundant `0`; the IPv6 call drops
+its `1`. The final two hunks remove `nxfail=0` and the `Tests xfailed`
+summary. |
+| 2.3 Mechanism | A route-output `grep` returns `1` on a mismatch. The
+old IPv6 call classified that value as expected and bypassed `ret=1` and
+`nfail++`. The candidate sends the mismatch through the existing failure
+branch. |
+| 2.4 Quality | The patch leaves the route queries, match expressions,
+and network setup intact. Its observable effects are failure
+classification, the exit status, the failed-test count, and activation
+of the existing pause-on-failure option for these failures. Regression
+risk is low. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: lines 383–388 come from bdf1b2c05e09b2 (Nikolay
-  Aleksandrov, 2021-11, first released in v5.17). The `125 * HZ / 4`
-  default dates from eb1d16414339 (original bridge multicast code). So
-  the test has failed on HZ=250 since v5.17.
-- **3.2 Fixes: tag.** Record: none. The effective origin is
-  bdf1b2c05e09b2, and it is in this tree.
-- **3.3 File history.** Record: recent changes to the file
-  (ae743a8ca8dbd, 529dbe762de03, efaa71faf2123, and others) don't touch
-  these lines. The patch is standalone, not part of a series.
-- **3.4 Author.** Record: Jin Li is an occasional contributor. The patch
-  was reviewed by Ido Schimmel, who effectively maintains these tests.
-- **3.5 Dependencies.** Record: none. The patch only edits a jq
-  expression.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `0a36a75c6818` introduced both the XFAIL branch and the
+`1` at the common IPv6 call site. Ancestry checks place its first
+mainline release at v5.14 and confirm it is in local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes` trailer. I
+followed its four explicit references. `99513cfa16c6` documented the
+original failure, `0a36a75c6818` added XFAIL, `0e02bf5de46a` corrected
+the PMTU expectation, and `3748939bce3f` supplied the IPv4 fourth
+argument to avoid a shell diagnostic. All four are ancestors of `HEAD`.
+|
+| 3.3 File history | Subsequent changes converted the test to unique
+namespaces (`c1516b3563ac`) and removed redundant `rp_filter`
+configuration (`50ad88d57631`). The common IPv6 XFAIL call survived
+both. |
+| 3.4 Author | The local `MAINTAINERS` lists Eric Dumazet and Jakub
+Kicinski under networking and Ido Schimmel under IPv4/IPv6. Dumazet’s
+path-limited history includes other network selftests, including PMTU
+exception coverage in `e5c8e301b497`. |
+| 3.5 Dependencies | The relevant prerequisite is the corrected IPv6
+expectation in `0e02bf5de46a`, present in the checkout. The candidate
+needs no companion patch or kernel networking change. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Discussion.** Record: `b4 dig -a` found v1 (2026-10-09) and v2
-  (2026-10-22, net-next); the applied version is v2. On v1, Ido asked
-  for the `[PATCH net-next]` prefix "given that this never worked" and
-  for tab-folded indentation, and v2 made those changes. On v2, Ido gave
-  his Reviewed-by. The patchwork bot confirmed it was applied.
-- **4.2 Reviewers.** Record: the netdev maintainers, Shuah Khan, netdev
-  and linux-kselftest were all on Cc.
-- **4.3 Bug report.** Record: no separate report exists; the author hit
-  the failure directly.
-- **4.4 Related patches.** Record: none; this is a single patch.
-- **4.5 Stable discussion.** Record: none found. Ido routed it to net-
-  next because the test never passed on HZ=250, which is netdev's net vs
-  net-next policy. Nobody raised a stable objection.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4` located v1 and v2. Both have the
+same patch ID. V1 reports **40 passed, 0 failed**. Schimmel reviewed the
+change and questioned v1’s attribution to a later UDP/RAW socket fix.
+Dumazet corrected the changelog in v2. I found no objection to the code
+or stable nomination in either thread. [V1 and test results](https://lor
+e.kernel.org/netdev/20260907132423.3353361-1-edumazet@google.com/) · [Re
+view](https://lore.kernel.org/netdev/20260907153733.GA755346@shredder/)
+· [V2](https://lore.kernel.org/netdev/20260908091327.349091-1-
+edumazet@google.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that netdev, Schimmel, David
+Ahern, David Miller, Kicinski, Paolo Abeni, and Simon Horman were
+included. Schimmel supplied the review. |
+| 4.3 Bug report | Ahern’s original submission records failures in the
+plain and VRF variants of “mtu exception plus redirect.” The subsequent
+PMTU correction explains the intended result. I found no report
+identifying a particular deployed kernel regression missed by the stale
+XFAIL, and no affected-user count. [Original report](https://lore.kernel
+.org/netdev/20190524233707.19509-1-dsahern@kernel.org/) |
+| 4.4 Series | Both revisions were single patches. Hangbin Liu said he
+would rebase his own `log_test()` cleanup on this change, placing that
+work downstream of the candidate. [Follow-
+up](https://lore.kernel.org/netdev/ap91kK58_DL2P9DH@fedora/) |
+| 4.5 Stable history | Targeted stable-list searches found historical
+postings of the PMTU correction and the IPv4 argument workaround. I
+found no stable-specific nomination or objection for this candidate in
+those results. [PMTU correction](https://lore.kernel.org/stable/20210726
+153847.101750697@linuxfoundation.org/) · [IPv4 workaround](https://lore.
+kernel.org/stable/20211220143042.254284802@linuxfoundation.org/) |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1–5.4 Reachability.** Record: the default is set at
-  `net/bridge/br_multicast.c:4196` (`125 * HZ / 4`) and reported through
-  `jiffies_to_clock_t()` in `br_vlan_options.c:441`. The patch only
-  affects how the test reads that value; no kernel code path changes.
-- **5.5 Similar patterns.** Record: only line 386 checks a hardcoded HZ-
-  dependent default in this file.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `log_test()` and `check_exception()` are the only
+modified functions. |
+| 5.2 Callers | `check_exception()` contains both calls to `log_test()`.
+`do_test()` calls `check_exception()` at five checkpoints. Main runs
+legacy routing with and without VRF, then both nexthop-object variants
+when supported. |
+| 5.3 Callees | `check_exception()` queries routes with `ip` and matches
+the output with `grep`. `log_test()` consumes the match status, prints
+the result, and updates counters and `ret`. The script ends with `exit
+$ret`. |
+| 5.4 Reachability | The net selftests Makefile registers the script in
+`TEST_PROGS`. The kselftest runner uses the process exit status. An
+isolated IPv6 assertion failure can therefore produce a passing result
+for the entire script. [Test registration](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:50) ·
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:142) |
+| 5.5 Similar patterns | The neighboring `fib_tests.sh` logger already
+sets `ret=1` and increments `nfail` on an unexpected result. A search
+under the net selftests found `nxfail` only in `icmp_redirect.sh`.
+[Sibling logger](/home/sasha/linux-
+cve/tools/testing/selftests/net/fib_tests.sh:25) |
 
-## Phase 6: Local tree
+### Phase 6 — Local tree applicability
 
-- **6.1 Code present?** Record: the tree is v7.3.6 and contains the
-  hardcoded `== 3125` at line 386. 9e2ba4a17735d is not an ancestor of
-  HEAD.
-- **6.2 Apply.** Record: `git apply --check` of the upstream patch
-  succeeds, so it applies cleanly.
-- **6.3 Related fixes.** Record: none are already in the tree.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checkout contains both the corrected PMTU assertion
+and the fourth argument that masks its failure. [Local assertion and
+logger call](/home/sasha/linux-
+cve/tools/testing/selftests/net/icmp_redirect.sh:308) |
+| 6.2 Application | The working file, the `HEAD` blob, and the
+candidate’s parent blob all match `b13c89a99ecb`. `git apply --check
+--verbose` succeeded. No backport adjustment is needed. |
+| 6.3 Equivalent fixes | The file history and direct execution both
+confirm the false pass persists. The earlier IPv4 workaround and IPv6
+PMTU correction addressed different parts of the script. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Subsystem.** Record: net selftests (bridge VLAN multicast).
-  PERIPHERAL as far as runtime is concerned, but these tests are part of
-  stable validation.
-- **7.2 Activity.** Record: the file is actively maintained.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for networking regression testing. The
+changed file is a userspace kselftest for IPv4/IPv6 redirect and PMTU
+behavior. Its direct impact is on test results. |
+| 7.2 Activity | The local 20-entry net-selftest history shows active
+maintenance, including a November 2026 subtest return-value fix
+(`1c7e736601bf`). This script’s most recent local change was in May
+2025. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: anyone running net forwarding
-  selftests on a kernel built with `CONFIG_HZ=250`. That is the Kconfig
-  default HZ, so it covers many distro builds and the CI systems that
-  test stable.
-- **8.2 Trigger.** Record: deterministic. The test fails on every run on
-  an HZ=250 kernel.
-- **8.3 Severity.** Record: LOW to MEDIUM. It is a false test failure
-  with no kernel misbehavior, but it adds noise to stable test results
-  and can hide real regressions.
-- **8.4 Risk and benefit.** Record: the risk is essentially zero (a
-  2-line change to a test). The benefit is that a persistent false
-  failure disappears from stable validation. The trade-off clearly
-  favors backporting.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers, stable testers, and CI systems running
+`net/icmp_redirect.sh`. |
+| 8.2 Trigger | An IPv6 route assertion returns `1`. The reporting error
+is deterministic. The complete network test creates four namespaces and
+configures links and routes, requiring network setup privileges; the
+reporting path can be exercised unprivileged with controlled route
+output. |
+| 8.3 Severity | **MEDIUM**. A failed IPv6 routing assertion can yield a
+successful test-program exit. No production crash, corruption, or
+security impact was established. |
+| 8.4 Trade-off | The benefit is restoring failure detection at all five
+IPv6 checkpoints in each routing mode. The risk is low because only
+result handling changes. Both the passing control and the IPv4 failure
+control retained their exit statuses. |
 
-## Phase 9: Synthesis
+### Phase 9 — Stable decision
 
-- **For:** it fixes a deterministic false failure on a very common
-  configuration, it's tiny and obviously correct, the right reviewer
-  approved it, it applies cleanly, and it can't cause a runtime
-  regression. Stable trees regularly take selftest fixes like this.
-- **Against:** no runtime bug is fixed, and the maintainer called it
-  net-next material because the test "never worked" (a netdev policy
-  call, not a stable NAK).
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS.
-  2. Real bug: PASS. The selftest is wrong on HZ=250.
-  3. Important: PASS, under the test-fix category. It isn't a runtime
-     fix, but it keeps stable validation reliable.
-  4. Small: PASS (+2/-1).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** test-only fix, the same zero-risk kind as a
-  build or documentation fix.
+**9.1 Record:** The evidence for backporting is the demonstrated false
+pass, the presence of the PMTU prerequisite, the clean application, the
+reviewer’s endorsement, and the author’s successful full run. The
+limitation is scope: the benefit accrues to users of the selftest. I
+independently tested the reporting path with controlled route output. A
+live namespace run on this exact kernel remains unverified.
 
-## Verification
+**9.2 Record:** The six requested criteria, assessed against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9), are:
 
-- [Phase 1] Parsed the tags in `git show 9e2ba4a17735d`: Reviewed-by Ido
-  Schimmel, SoB Kuba, Link present, no Reported-by or Fixes.
-- [Phase 2] Checked `jiffies_to_clock_t()` in `kernel/time/time.c`: with
-  HZ=250 it takes the `div_u64` branch, and 7812 jiffies give 3124.
-- [Phase 2] `net/bridge/br_multicast.c:4196` contains `125 * HZ / 4`;
-  `br_vlan_options.c:441` reports the value with `jiffies_to_clock_t`.
-- [Phase 3] `git blame` puts lines 383–388 in bdf1b2c05e09b2 (2021-11,
-  first in a v5.17 merge).
-- [Phase 3] `git log -S` traces the `125 * HZ / 4` default to
-  eb1d16414339.
-- [Phase 4] `b4 dig -a` found v1 (10-09) and v2 (10-22); v2 was applied.
-- [Phase 4] Read the thread mbox: Ido's v1 review asked for net-next
-  ("never worked") and indentation fixes, and he gave Reviewed-by on v2.
-  No NAKs.
-- [Phase 6] `git describe` is v7.3.6. 9e2ba4a17735d is not an ancestor
-  of HEAD, and `git apply --check` succeeds.
-- UNVERIFIED: I didn't check whether a specific CI system (LKFT,
-  KernelCI) actually reports this failure on stable.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Identical v1/v2 patch IDs, 40
+passing tests reported by the author, and a locally verified failure
+case. |
+| Fixes a real user-visible bug | PASS | A failed IPv6 assertion
+produced exit `0` and zero failures. |
+| Important issue | PASS | A false success defeats the regression check.
+This meets the documented provision for consequential correctness
+issues, at medium severity. |
+| Small and contained | PASS | One shell script, 2 insertions and 8
+deletions. |
+| No new feature or API | PASS | Removes obsolete test-result handling.
+|
+| Applies to the local tree | PASS | Exact parent blob match and
+successful apply check. |
 
-This is a tiny, zero-risk selftest fix for a failure that happens every
-time on `CONFIG_HZ=250` kernels, and it applies cleanly to this tree.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** The false pass is reproducible in v7.3.6, and the
+candidate corrects it without changing the routing behavior under test.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with path-limited Git history. Read the
+upstream commit object, complete message, and trailers; the v2 message
+ID matches the supplied link. |
+| 2 | Inspected `git show --numstat --patch` and every hunk. Confirmed
+one file, two modified functions, and the two top-level counter edits. |
+| 3 | Ran line-limited `git blame`, inspected all four referenced
+commits, checked ancestry with `git merge-base --is-ancestor`, and
+searched file and author history. The XFAIL introduction is absent from
+v5.13, present at v5.14-rc1, and present in `HEAD`. Checked maintainer
+roles against the local `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with the commit, revision, recipient, and mbox
+options. Read both threads and compared their `git patch-id --stable`
+results. Queried the stable archive by subject terms and commit ID.
+Direct web fetches were inaccessible, and some historical queries
+returned HTTP 503; exact-message `lei` queries recovered the 2019 and
+2021 discussions. |
+| 5 | With semcode unavailable, used `git grep` and read both functions,
+their callers, the Makefile registration, the kselftest runner, its
+status constants, and the sibling logger. Confirmed the runner maps exit
+`0` to pass. |
+| 6 | Checked `git describe HEAD`, `git rev-parse HEAD`, the Makefile
+version fields, file history, blob identities, and `git apply --check
+--verbose`. All identify the expected v7.3.6 preimage. |
+| 7 | Read the latest 20 path-limited commits under
+`tools/testing/selftests/net` and compared them with the individual
+script history. |
+| 8 | Ran `bash -n` on both script versions. Exercised their actual
+`check_exception()`, `log_test()`, counters, and exit code with
+controlled `ip` output. A valid route exited `0` in both; an IPv4
+mismatch exited `1` in both; stale IPv6 PMTU changed from `[XFAIL]`/`0`
+to `[FAIL]`/`1`. The local process had no effective capabilities, so the
+full privileged topology run is **unverified locally**. |
+| 9 | Compared the observed behavior, diff size, test evidence, and
+application result against the checkout’s `Documentation/process/stable-
+kernel-rules.rst`. No claim about a missed production incident is needed
+for the decision. |
 
 **YES**
 
- tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/icmp_redirect.sh | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-index c4cd2078a8db7..c07c2af5df943 100755
---- a/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_vlan_mcast.sh
-@@ -383,7 +383,8 @@ vlmc_startup_query_test()
+diff --git a/tools/testing/selftests/net/icmp_redirect.sh b/tools/testing/selftests/net/icmp_redirect.sh
+index b13c89a99ecba..35357d02e823b 100755
+--- a/tools/testing/selftests/net/icmp_redirect.sh
++++ b/tools/testing/selftests/net/icmp_redirect.sh
+@@ -64,14 +64,10 @@ log_test()
+ 	local rc=$1
+ 	local expected=$2
+ 	local msg="$3"
+-	local xfail=$4
  
- 	echo -n $goutput |
- 		jq -e ".[].vlans[] | select(.vlan == 10 and \
--					    .mcast_startup_query_interval == 3125) " &>/dev/null
-+					    .mcast_startup_query_interval >= 3124 and \
-+					    .mcast_startup_query_interval <= 3126) " &>/dev/null
- 	check_err $? "Wrong default mcast_startup_query_interval global vlan option value"
- 	log_test "Vlan mcast_startup_query_interval global option default value"
+ 	if [ ${rc} -eq ${expected} ]; then
+ 		printf "TEST: %-60s  [ OK ]\n" "${msg}"
+ 		nsuccess=$((nsuccess+1))
+-	elif [ ${rc} -eq ${xfail} ]; then
+-		printf "TEST: %-60s  [XFAIL]\n" "${msg}"
+-		nxfail=$((nxfail+1))
+ 	else
+ 		ret=1
+ 		nfail=$((nfail+1))
+@@ -303,7 +299,7 @@ check_exception()
+ 		ip -netns $h1 ro get ${H1_VRF_ARG} ${H2_N2_IP} | \
+ 		grep -E -v 'mtu|redirected' | grep -q "cache"
+ 	fi
+-	log_test $? 0 "IPv4: ${desc}" 0
++	log_test $? 0 "IPv4: ${desc}"
  
+ 	# No PMTU info for test "redirect" and "mtu exception plus redirect"
+ 	if [ "$with_redirect" = "yes" ] && [ "$desc" != "redirect exception plus mtu" ]; then
+@@ -319,7 +315,7 @@ check_exception()
+ 		ip -netns $h1 -6 ro get ${H1_VRF_ARG} ${H2_N2_IP6} | \
+ 		grep -v "mtu" | grep -q "${R1_LLADDR}"
+ 	fi
+-	log_test $? 0 "IPv6: ${desc}" 1
++	log_test $? 0 "IPv6: ${desc}"
+ }
+ 
+ run_ping()
+@@ -485,7 +481,6 @@ which ping6 > /dev/null 2>&1 && ping6=$(which ping6) || ping6=$(which ping)
+ ret=0
+ nsuccess=0
+ nfail=0
+-nxfail=0
+ 
+ while getopts :pv o
+ do
+@@ -530,6 +525,5 @@ fi
+ 
+ printf "\nTests passed: %3d\n" ${nsuccess}
+ printf "Tests failed: %3d\n"   ${nfail}
+-printf "Tests xfailed: %3d\n"  ${nxfail}
+ 
+ exit $ret
 -- 
 2.53.0
 
