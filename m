@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874060;
-	b=fgkyKo1NOMB3Nh/8xhWv8k/oCqLVPAxkPewSH/zg7NvjTR3pStVcyUQd2HbYaJ7j+LD/
-	 /lnK6ZOjQvjNltLBzKZx4Aa7Iq5EEuqz36fTke0BvaFp3sB6JdMPQLcnkxJk++NC5UTX3
-	 xpgRuzdl+cFT4shQRP+0QO4lSTJ8XFPCs1RNQXNrv3LpQyxSfUSj5nkJYCZgvM2Vq011A
-	 Q5bZgkNpX29l1oNYPzQKtPS+ZfICd3SUbHAERfJi16He18ADE2QU/Jae3l/GFUUlZ3G6c
-	 Nm8F4as8zExvZ3RQDUGGJRfDYrqsB5iA7ooXM73ydIYXXDEARCB4p+dq/nAgXUgJffQ==
+	t=1797874064;
+	b=fDou5otJEJxXfwYF6701ZfYDBLYLdu2fdOVTSyJmK1+m2i4aA5XMDavGzmG/xhD2qF2L
+	 29MO2mq8H/tHH8TNgQxXtH1MJdOuQNTjWU62eRSkZXPffl6zdnNL16gaK91sd54t96jT2
+	 +L1U+tiBJokViMLHDpUN08kSkgX+pyk7QYDwEJehcg43FkFFG9uZjQ4n35RiQaP9uH+G7
+	 o1EN1nYTqOd1br1r0JqPsbWPldPyEsR2FySgANO437rcUVfZl320rMXBjrl0zvZE4ojw5
+	 01eGPM9MUXVwemPQgpvsgOgybfeKckjc/J65za+tipEJWRtEbYw2EPZIIjD7sKT9sXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
-	b=cs39p/37I5CENtT8HCJMQzYc++9vthbfzguKgxX75APRv705Gg2g7lIYaUOpd5dXP4wq
-	 CUa76ccKsbXk7KB0Y2sjAsgQv/hVepskUwNkkGL5kFLq0o+hmR6BaAhOgeOi5fXAaxgbP
-	 hOfMw8Ey4kob+A3MuveWvgMjCEA1teQkls48gE19zjEtcAxACF7p0w41I9fIS7s60xKMC
-	 1dav9cVq5j2GcfOI9MbHtxmDr7cjS6Wd6xB7DNEVFEZSWPAuUy/29Q6l48a2oseswY8HQ
-	 IVffqSJ20FHvcYCKcFykM9BKTokX4Kygn6Del4quWZPx0lkZD1QuehKM8oylkuHmcyA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=a3spmSHbZ/J1I2iEGLiYRX6dFi2CbnGj+aImBixECFk=;
+	b=CPEOpGvd9YearED7IkF0Xd7dlp/8ogKQpkLmjDCKlEARSshPDNJ333jmMu7FdXMNRzDe
+	 ZoR0icDhKzKCsacNO8NK+72wHlT8hp5FrzxAyBC14/tEDZIBWHf67AE1Rg+wOpwaz9Kn1
+	 AWzZeJ9Vk4PrzmQTeAz3pZ/D3sgOnNs289yZCjTKpkTTi/HBNO0gpb0Qhr1I9j46uylZb
+	 9W1Wo3ft7tRwcKnOekgaJCl7XNCEPot9PN6rLacRKtrZRnSck3OpldUWXtUlYC2n0KPZX
+	 eJ/qyhsAMnNdWXgN4mZzEXUSmnmsOKzVWeQBebcAoIi2y+l9HmaWB9jGdaLXH4rcqZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCbiFuub;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B434F607688E;
-	Mon, 21 Dec 2026 17:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9197D606C8A2;
+	Mon, 21 Dec 2026 17:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyipFzuh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8124A1F000DD;
-	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCbiFuub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161921F008B4;
+	Mon, 21 Dec 2026 17:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874060;
-	bh=K7GQpA7Vm96HWcodDdtHWFf3FSqICCSWMw9r0qiZQRA=;
+	s=k20260515; t=1797874064;
+	bh=a3spmSHbZ/J1I2iEGLiYRX6dFi2CbnGj+aImBixECFk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TyipFzuhTf9lgsomqMmYj8abO4w6VnWY7PzleLFHWxwxex0FK6DWI+YgJnACO5c+5
-	 rdzTIaAsgd9SmBlWHRjnyfGh56dnuQoZ7P0FcJ1NhsAz7+eIQakvBndffIWozcnZaS
-	 5CGtZoJtD2zCUIsvl38+mMqUJGUH0mw3QvuX5nZWu++wU6rAj650ADR1RdoV/2aAhh
-	 w5syG8JhbCJpFVISpvb5tOGGAe6wLdxVL8/Run+U74nAFOMEMBzsFdMfJxvvGxabFW
-	 GbZ2R31kLVyqLbj2APtV1wd2KcggEv13qIoq8PtYDEyhKxA9ILKxxUilG9L5biggJ1
-	 7OVgTQzOaxgbw==
+	b=iCbiFuub1yurdIHEUXSf8ax3QSS8sLHALkzbdNQnHUjIdgjsMvVzInH0noFhPuUav
+	 k8jFzJyg3/uD9TtQZpap8ROTLsMHYNpqe5UpgPhaSNrG5aEevRmhLjMWJs+nbR6TDq
+	 aGauN71/2hjLoyAbSauCTCKrS5lpFiMtjeqpXrombp0FsPR3rnKFU8wYYPmE35o/Bd
+	 06eSxsebhkfL9J+gyJpghhcY3FlMjdE7TKHV7hPGLRZvfMCZjXq9/tfjpRN7/Vg2d8
+	 wIhEzUaPjG0BfLliHTbGTVchyWCIO019zOOy8p8sO+CZwJtTzdbU93vUHqppjiGcid
+	 cBrsAm7D/VhJw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	rostedt@goodmis.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
 	shuah@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/ftrace: skip gcov symbols when picking a function to probe
-Date: Mon, 21 Dec 2026 11:56:13 -0500
-Message-ID: <20261221171316.1184659-458-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test tracing_multi link with BTF ids of the same address
+Date: Mon, 21 Dec 2026 11:56:15 -0500
+Message-ID: <20261221171316.1184659-460-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,309 +72,309 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 30af56a227e27b892d34bc44c23298b5274913e3 ]
+[ Upstream commit 5f8cf2e471769374ddcfcbe2eb8c977d652de156 ]
 
-kprobe_eventname.tc takes the last kallsyms entry whose name ends in
-vfs_read and puts a probe on it. On a kernel built with
-CONFIG_GCOV_PROFILE_ALL=y the counter symbol gcc emits for the function
-sorts after it:
+The stub of a syscall without arguments is an alias of its __do_sys_
+function. Find such pair where both have BTF ids. Which ones do depends
+on the compiler, so don't hard code the names. Check that each id can be
+attached and that the attach of both in one link fails with -EINVAL.
 
-  ffffffff819bd1e0 T vfs_read
-  ffffffff845013e0 t __gcov_.vfs_read
+With CONFIG_DEBUG_INFO_BTF_INLINE vmlinux BTF has 26 names with more
+than one BTF_KIND_FUNC:
 
-so the test picks __gcov_.vfs_read, which is not a function entry, and
-the write fails:
+  [117318] FUNC 'hash' type_id=76715 linkage=static
+  [117319] FUNC 'hash' type_id=76722 linkage=static
+  [117320] FUNC 'hash' type_id=76789 linkage=static
 
-  kprobe_eventname.tc: line 10: echo: write error: Invalid argument
+while there is one 'hash' in kallsyms. tracing_multi_bench_attach skips
+the names that are not unique in kallsyms only and passes all three ids
+to the kernel. Take the first id of the name.
 
-Leave those symbols out of the choice. The test then picks vfs_read and
-passes; without a coverage build nothing changes, as no such symbol
-exists there.
-
-This is the same class of problem as commit 23a4b108accc
-("tracing/selftests: Fix kprobe event name test for .isra. functions"),
-where a compiler-generated symbol was picked instead of a real function.
-
-Link: https://lore.kernel.org/r/20260925133558.3636030-1-eva.kurchatova@virtuozzo.com
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://lore.kernel.org/bpf/20261011164836.2233874-3-alexei.starovoitov@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `30af56a227e2` to the checked-out **v7.3.6** tree. Its ftrace
-selftest still picks `__gcov_.vfs_read` from the reported symbol list
-and fails before checking any event name. I ran both versions of the
-selector against that input. The patched version picked `vfs_read`, and
-the patch passed `git apply --check --index` without adjustment. The
-full coverage-kernel test pass was reported by the author. My
-independent test covered symbol selection.
+I'd backport this selftest to v7.3.6. It is the second half of a two-
+patch series, and the first half, the kernel fix, is already in this
+tree as 6573d2f1de8a7. The test has no effect on the running kernel, and
+`git apply --check` shows it applies cleanly here. With it, 7.3.y gets a
+regression test for a kernel panic fix it already carries.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
+  test showing that a tracing_multi link rejects two BTF ids that
+  resolve to the same address.
+- **1.2 Tags:** SoB Alexei Starovoitov (author, BPF maintainer); Acked-
+  by Leon Hwang and Jiri Olsa; Link to lore `20261011164836.2233874-3`;
+  committer SoB Kumar Kartikeya Dwivedi. No Reported-by, Tested-by,
+  Fixes: or Cc: stable.
+- **1.3 Body:** A syscall stub with no arguments is an alias of its
+  `__do_sys_` function. The test finds such a pair, checks that each id
+  attaches on its own, and checks that attaching both in one link fails
+  with -EINVAL. It also changes the bench test to keep only the first
+  BTF id of a name, because `CONFIG_DEBUG_INFO_BTF_INLINE` produces
+  several BTF_KIND_FUNC entries per name.
+- **1.4 Hidden fix?** Partly. The new subtest is coverage. The bench-
+  test hunk stops it from passing several same-address ids, which the
+  kernel fix now rejects. That only matters when BTF has duplicate FUNC
+  names, i.e. with `CONFIG_DEBUG_INFO_BTF_INLINE`.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`selftests/ftrace` · `skip`**. Exclude gcov symbols when
-selecting a function for the kprobe event-naming test. |
-| 1.2 | The four trailers are `Link:` to the original submission,
-`Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>`, `Acked-
-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>`, and `Signed-off-
-by: Shuah Khan <skhan@linuxfoundation.org>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. [Original s
-ubmission](https://lore.kernel.org/r/20260925133558.3636030-1-
-eva.kurchatova@virtuozzo.com) |
-| 1.3 | On the reported GCC build with `CONFIG_GCOV_PROFILE_ALL=y`, both
-`T vfs_read` and the later `t __gcov_.vfs_read` satisfy the test’s
-pattern. The latter is a coverage counter. Selecting it makes the first
-write to `kprobe_events` fail with `Invalid argument`. The author
-reports that the test passes with the filter. The report gives no
-affected kernel version. |
-| 1.4 | This is an explicit test correctness fix. The commit supplies
-the triggering input, failing line, error, and result after the change.
-|
+## Phase 2: Diff analysis
+- **2.1 Scope:** One file,
+  `tools/testing/selftests/bpf/prog_tests/tracing_multi.c`, about
+  +99/-0. It adds `get_same_addr_ids()` and `test_attach_same_addr()`,
+  changes `serial_test_tracing_multi_bench_attach()`, and registers the
+  subtest in `test_tracing_multi_test()`. Selftest only.
+- **2.2 Hunks:**
+  - New helper: walk vmlinux BTF for `__x64_sys_X` funcs that have a
+    matching `__do_sys_X` BTF func at the same kallsyms address.
+  - New subtest: attach each id singly (expect success), then both in
+    one link (expect -EINVAL). It skips if no pair exists, which is
+    always the case on non-x86.
+  - Bench test: `tdelete()` the name from the tree after its first use.
+- **2.3 Category:** Test coverage for a kernel panic fix, plus a test-
+  correctness tweak.
+- **2.4 Quality:** Small and self-contained. The only review comment was
+  a bpf-ci bot nit about skipping without printing a reason. It cannot
+  affect the running kernel.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1:** The tracing_multi tests came in with the June 2026 series
+  (1fd8328549979 and others), which is in v7.3. The most recent change
+  to the file in this tree is 539d3edf8e53f.
+- **3.2:** No Fixes: tag. The companion patch, 87bfa22937000 ("bpf:
+  Reject BTF ids with the same address in tracing_multi link"), has
+  Fixes: aef4dfa790b2. It is already in this tree as 6573d2f1de8a7, and
+  `merge-base --is-ancestor` confirms it.
+- **3.3:** This is patch 2/2. Patch 1/2 (the kernel fix) is present, so
+  nothing else is needed.
+- **3.4:** The author is the BPF maintainer.
+- **3.5:** The helpers it uses exist here: `load_kallsyms()` and
+  `ksym_get_addr()` in `trace_helpers.h`, the `tracing_multi_fail`
+  skeleton, and `<search.h>`. `git apply --check` passes (rc=0).
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `kprobe_eventname.tc`, **+1/−1**. The only hunk
-changes the top-level `FUNC` assignment. It changes no function
-definition. [Local test, line 8](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:8)
-|
-| 2.2 | Previously, `tail -n 1` selected the last text-symbol match
-ending in `vfs_read`. The added `grep -v __gcov` removes coverage
-matches before `tail` runs. The selected name feeds the automatic,
-explicit, and grouped event-name checks. |
-| 2.3 | **Selection logic error.** The suffix and symbol type do not
-distinguish the intended function from the counter in the reported
-input. The filter removes the counter while retaining the existing
-ordering among the other candidates. |
-| 2.4 | The fix is surgical. The filter excludes any candidate line
-containing `__gcov`. With only a counter present, it yields an empty
-result and the existing `exit_unresolved` guard runs. With no `__gcov`
-match, selection is unchanged. |
+## Phase 4: Mailing list
+- **4.1:** `b4 dig -a` found a single revision: `[PATCH bpf-next 0/2]`
+  (v1), applied to bpf-next by the patchwork bot.
+- **4.2:** Acks from Leon Hwang and Jiri Olsa (the tracing_multi
+  author). The bpf list and maintainers were on Cc.
+- **4.3:** No external bug report. The cover letter and patch 1 include
+  a WARN at detach followed by an int3 oops and a kernel panic.
+- **4.4:** The whole series is the kernel fix plus this test.
+- **4.5:** No stable discussion in the thread.
 
-### Phase 3 — Git history
+## Phase 5: Semantic analysis
+- The test exercises `register_fentry_multi()`, which in this tree has
+  the `ftrace_lookup_ip(data->reg, ip)` check at
+  `kernel/bpf/trampoline.c:1646`. So on 7.3.y the expected -EINVAL holds
+  and the test should pass on x86. I did not run it.
+- The kernel path it guards is reachable from `bpf()` link_create by a
+  privileged BPF user. Without the fix it ends in a panic.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the selector to `8cb0bc9e3f86`, which
-introduced the test in 2017. The file is absent from v4.12 and the exact
-selector is present in v4.13-rc1 and v4.13. This dates the selector. The
-first kernel build to exhibit the reported symbol layout is unverified.
-|
-| 3.2 | There is no `Fixes:` target. The body cites `23a4b108accc` as an
-analogy. Its diff handles duplicate `.isra.` names in `find_dot_func()`,
-a separate part of this test. That commit and its predecessor
-`604e3548236d` are both ancestors of local `HEAD`. |
-| 3.3 | Local file history contains six commits. The two earlier symbol-
-selection fixes changed the dotted-function subtest. The original
-`vfs_read` selector survived both. |
-| 3.4 | The path-limited author search found this candidate in its
-upstream history and no earlier Eva Kurchatova commit under
-`tools/testing/selftests/ftrace/` in local `HEAD`. Masami Hiramatsu, who
-authored the original test, is listed as a tracing and kprobes
-maintainer. Shuah Khan is listed as the kselftest maintainer. |
-| 3.5 | The fix stands alone. It adds one use of `grep`, which the same
-pipeline already invokes. It requires no kernel change or prerequisite
-patch. |
+## Phase 6: Local tree
+- **6.1:** The tree is v7.3.6. The test file, the tracing_multi feature
+  and the kernel fix all exist here.
+- **6.2:** Applies cleanly.
+- **6.3:** The kernel half is present. The test half is not, and the
+  file has no `attach_same_addr` or `tdelete`.
+- `CONFIG_DEBUG_INFO_BTF_INLINE` does not exist in this tree (no match
+  in `lib/` or `scripts/`), so the bench-test hunk does nothing here. It
+  is harmless and keeps the file in sync with mainline.
 
-### Phase 4 — Mailing-list evidence
+## Phase 7: Subsystem
+- BPF selftests, testing the BPF trampoline and ftrace-direct code. The
+  subsystem is very active.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original patch by patch ID. `-a` found one
-revision, v1. In the three-message thread, Hiramatsu acknowledged the
-fix and requested that Khan take it through kselftest. Khan confirmed
-taking it upstream. Neither reply raised an objection, requested a
-revision, or nominated it for stable. [Hiramatsu’s review](https://lore.
-kernel.org/r/20260926213112.9f92e7958c2d12c946799a0f@kernel.org) ·
-[Khan’s reply](https://lore.kernel.org/r/c6427104-c510-41d0-8144-
-174c002d1dc9@linuxfoundation.org) |
-| 4.2 | `b4 dig -w` listed Steven Rostedt, Masami Hiramatsu, Mathieu
-Desnoyers, Shuah Khan, and the `linux-kernel`, `linux-trace-kernel`, and
-`linux-kselftest` lists. Hiramatsu supplied the explicit technical
-acknowledgement. |
-| 4.3 | The original submission is the first-hand failure report. An
-archive search for the test and counter names returned the submission
-and its two replies. The number of affected users is unknown. |
-| 4.4 | The submission was a single `[PATCH]`. The revision search and
-author/subject search identified no companion patch. |
-| 4.5 | Stable-list searches for the subject and symptom returned no
-matching discussion. A control query retrieved the v7.3.6 announcement
-from that list. I found no independent stable nomination or objection. |
+## Phase 8: Impact and risk
+- **Who is affected:** Anyone running the BPF selftests on 7.3.y,
+  including CI and distro kernel validation.
+- **Benefit:** A regression test for a kernel panic fix already shipped
+  in 7.3.y, and the 2-patch series stays together.
+- **Risk:** None to the running kernel, since only `tools/testing`
+  changes. The worst case is a test skip on some compilers.
 
-### Phase 5 — Code semantics and reachability
+## Phase 9: Synthesis
+- **For:** The companion kernel fix is already in 7.3.y. It applies
+  cleanly with all dependencies present. It is maintainer-authored,
+  acked by two reviewers, and touches only selftests.
+- **Against:** It does not fix a kernel bug by itself. The bench hunk
+  does nothing on 7.3, which lacks `CONFIG_DEBUG_INFO_BTF_INLINE`.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS. It verifies the fix for a real panic.
+  3. Importance: PASS, through the fix it tests.
+  4. Small: PASS.
+  5. No new features: PASS (test only).
+  6. Applies: PASS.
+- **Exception category:** A selftest that accompanies a backported fix.
 
-| Step | Record: |
-|---|---|
-| 5.1 | Only top-level shell code changes. `find_dot_func()` runs later
-and has its own selector. |
-| 5.2 | The kselftest wrapper invokes `ftracetest`. The runner discovers
-`.tc` files, calls `run_test` and `__run_test`, checks the case’s
-requirements, and sources it from tracefs with `set -e`.
-[Wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/ftracetest-ktap:8) ·
-[Runner](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/ftracetest:442) |
-| 5.3 | The changed pipeline reads `/proc/kallsyms` using `grep`,
-`tail`, and `cut`. The script then writes the selected name to
-`kprobe_events`. The local tracefs write handler dispatches that command
-to the kprobe event code. [Write handler](/home/sasha/linux-
-cve/kernel/trace/trace_kprobe.c:1370) |
-| 5.4 | A privileged userspace test run reaches the selector. The runner
-requires UID 0, and this case requires `kprobe_events`. Failure of the
-first write exits the case before its first naming assertion. [Privilege
-check](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/ftracetest:66) · [First
-assertion](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc:10)
-|
-| 5.5 | The suffix selector occurs once in the local ftrace suite. A
-nearby kprobe test, `probepoint.tc`, likewise excludes compiler-
-generated `__pfx_` symbols when inspecting kallsyms. [Sibling
-test](/home/sasha/linux-
-cve/tools/testing/selftests/ftrace/test.d/kprobe/probepoint.tc:24) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-local script contains the original selector. The checkout defines both
-`GCOV_PROFILE_ALL` and `KPROBE_EVENTS`. [Coverage
-configuration](/home/sasha/linux-cve/kernel/gcov/Kconfig:40) · [Kprobe
-configuration](/home/sasha/linux-cve/kernel/trace/Kconfig:794) |
-| 6.2 | Local `HEAD`, the working copy, and the candidate’s parent have
-the identical file blob `ba19b81cef39`. `git apply --check --index`
-passed. No backport edit is needed. |
-| 6.3 | Inspection of line 8 and the path-limited history found no
-equivalent gcov fix. The earlier `.isra.` change leaves this lookup
-intact. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral in runtime scope.** The affected component is the
-ftrace kprobe selftest. The patch changes neither the kernel tracing
-implementation nor `vfs_read()`. |
-| 7.2 | The local ftrace selftest history shows active maintenance.
-Examples include `d22c3e0088e8`, which corrected a sibling test’s
-unique-symbol check, and `441f25128ec9`, which fixed a first-run error.
-|
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are people running this checkout’s ftrace
-selftest against a kernel exposing the reported coverage-symbol layout.
-|
-| 8.2 | The trigger is deterministic for the supplied ordering. The gcov
-counter is the last matching entry when the test runs. The normal
-harness requires root. The prevalence of that layout across builds is
-unverified. |
-| 8.3 | **LOW runtime severity.** The observed failure is a false
-selftest failure. Its concrete validation impact is that none of the
-event-naming assertions run. |
-| 8.4 | **Targeted benefit, very low regression risk.** The affected
-configuration regains a meaningful test result. The patch changes one
-selection pipeline, preserves the result on ordinary input, and applies
-to the matching local file. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** first-hand failure and pass report, independently
-verified selector behavior, maintainer acknowledgement, identical local
-preimage, and clean application. **Against:** benefit is confined to
-selftest users with the affected symbol layout. **Unresolved:**
-prevalence and an independent end-to-end run on a coverage-built v7.3.6
-kernel. |
-| 9.2 | **1. Correct and tested — PASS.** Author-reported full pass and
-independent selector checks. **2. Real user-visible bug — PASS.** The
-submission records the failed write. **3. Importance — PASS for stable
-validation.** The false failure prevents the entire case from testing
-its stated purpose on the reported configuration. The local stable rules
-admit concrete problems that bother users. **4. Small and contained —
-PASS.** One line replaced in one script. **5. No new feature or API —
-PASS.** **6. Applies locally — PASS.** Verified against the index.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 | No listed exception applies. This qualifies on the merits of
-correcting an existing test. |
-| 9.4 | The local selector demonstrably makes the wrong choice on the
-reported input. Correcting it restores the naming checks for stable
-testers at very low cost. |
-
-### Verification
-
-- **Phase 1.** Located the candidate by exact subject in path-limited
-  history. `git show` confirmed the author, committer, body, cited
-  commit, and four trailers.
-- **Phase 2.** Inspected the complete candidate diff, its unrestricted
-  `--numstat`, and the full local script. Confirmed one changed
-  assignment, three uses of its result for naming tests, and the
-  existing empty-result guard.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  related commits, compared release-tag file contents, searched local
-  file and author history, and checked ancestry with `git merge-base
-  --is-ancestor`. Cross-checked maintainer roles in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all
-  three messages. Direct web fetches failed and direct HTTP searches
-  returned 403. The b4 archive interface retrieved the thread. Its
-  stable-list subject and symptom queries returned 404, while the
-  control query returned two messages from the stable list.
-- **Phase 5.** With no semcode tool available, traced the wrapper,
-  runner, requirements check, shell case, and tracefs write handler in
-  source. Searched sibling tests for the same selector and related
-  filters.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile version, local
-  source, blob identities, file history, and `git apply --check
-  --index`. Both script revisions passed `sh -n`.
-- **Phase 7.** Inspected the latest 20 commits scoped to
-  `tools/testing/selftests/ftrace/` and verified the sibling unique-
-  symbol fix touched a different test.
-- **Phase 8.** Executed the selectors extracted from both Git revisions
-  under `/bin/sh`. On the reported input, the result changed from
-  `__gcov_.vfs_read` to `vfs_read`. Both picked `vfs_read` on ordinary
-  input and on the host’s live kallsyms. Additional fixtures verified
-  dotted-symbol preservation, counter-only input, and no-match behavior.
-  **Unverified locally:** a full tracefs run on coverage-built v7.3.6.
-  The host ran `7.3.4+deb14-amd64` as UID 1000, without access to
-  `kprobe_events`.
-- **Phase 9.** Compared the observed failure, test results, patch scope,
-  and clean application with this checkout’s
-  `Documentation/process/stable-kernel-rules.rst`.
+## Verification
+- [Phase 1] Read the commit message and tags: two Acked-by, Link to the
+  lore 2/2 posting, no Fixes:.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git log` on the test file
+  shows the tracing_multi tests present, newest 539d3edf8e53f.
+- [Phase 3] Upstream commit is 5f8cf2e471769 on origin/master. The
+  companion is 87bfa22937000, whose message has the Fixes: tag and the
+  panic trace.
+- [Phase 3] `git merge-base --is-ancestor 6573d2f1de8a7 HEAD` succeeded;
+  it is the backport of 87bfa22937000.
+- [Phase 3] `git show 5f8cf2e471769 | git apply --check` returned rc=0
+  (clean apply).
+- [Phase 3] `trace_helpers.h` declares `load_kallsyms` and
+  `ksym_get_addr`, and `tracing_multi.c` already includes `search.h` and
+  the `tracing_multi_fail` skeleton.
+- [Phase 4] `b4 dig -a` found one revision (v1, bpf-next 0/2). The mbox
+  shows acks from Leon Hwang and Jiri Olsa, a bpf-ci bot nit about the
+  silent skip, and the series applied to bpf-next. No stable discussion.
+- [Phase 5] `grep` found `ftrace_lookup_ip(data->reg, ip)` at
+  `kernel/bpf/trampoline.c:1646`, so the kernel returns the -EINVAL the
+  test expects.
+- [Phase 6] `git grep BTF_INLINE` finds nothing in this tree but finds
+  it in origin/master's `lib/Kconfig.debug`, so the bench hunk is a no-
+  op here.
+- UNVERIFIED: I did not run the selftest on a 7.3.6 kernel. I did not
+  check whether some 7.3 toolchain produces duplicate BTF FUNC names
+  without `CONFIG_DEBUG_INFO_BTF_INLINE`.
 
 **YES**
 
- .../testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../selftests/bpf/prog_tests/tracing_multi.c  | 99 +++++++++++++++++++
+ 1 file changed, 99 insertions(+)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
-index ba19b81cef39a..0688a5c47d1ea 100644
---- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
-+++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_eventname.tc
-@@ -5,7 +5,7 @@
+diff --git a/tools/testing/selftests/bpf/prog_tests/tracing_multi.c b/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
+index 0aa9532a05cfe..cc727011f3a2a 100644
+--- a/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
++++ b/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
+@@ -662,6 +662,97 @@ static void test_attach_api_fails(void)
+ 	free(ids2);
+ }
  
- :;: "Add an event on function without name" ;:
++/*
++ * Find two BTF ids that resolve to the same address. The stub of a syscall
++ * without arguments is an alias of its __do_sys_ function.
++ */
++static bool get_same_addr_ids(__u32 *ids)
++{
++	const char *prefix = "__x64_sys_";
++	__u32 nr, type_id;
++	bool found = false;
++	struct btf *btf;
++	char alias[128];
++
++	btf = btf__load_vmlinux_btf();
++	if (!ASSERT_OK_PTR(btf, "btf__load_vmlinux_btf"))
++		return false;
++
++	nr = btf__type_cnt(btf);
++	for (type_id = 1; type_id < nr && !found; type_id++) {
++		const struct btf_type *type = btf__type_by_id(btf, type_id);
++		const char *str;
++		long addr;
++		__s32 id;
++
++		if (!btf_is_func(type))
++			continue;
++
++		str = btf__name_by_offset(btf, type->name_off);
++		if (!str || strncmp(str, prefix, strlen(prefix)))
++			continue;
++
++		snprintf(alias, sizeof(alias), "__do_sys_%s", str + strlen(prefix));
++		id = btf__find_by_name_kind(btf, alias, BTF_KIND_FUNC);
++		if (id <= 0)
++			continue;
++
++		addr = ksym_get_addr(str);
++		if (!addr || addr != ksym_get_addr(alias))
++			continue;
++
++		ids[0] = type_id;
++		ids[1] = id;
++		found = true;
++	}
++
++	btf__free(btf);
++	return found;
++}
++
++static void test_attach_same_addr(void)
++{
++	LIBBPF_OPTS(bpf_tracing_multi_opts, opts);
++	struct tracing_multi_fail *skel;
++	struct bpf_link *link;
++	__u32 ids[2];
++	int i;
++
++	if (!ASSERT_OK(load_kallsyms(), "load_kallsyms"))
++		return;
++
++	if (!get_same_addr_ids(ids)) {
++		test__skip();
++		return;
++	}
++
++	skel = tracing_multi_fail__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "tracing_multi_fail__open_and_load"))
++		return;
++
++	/* Each id attaches fine on its own.. */
++	for (i = 0; i < 2; i++) {
++		opts.ids = &ids[i];
++		opts.cnt = 1;
++
++		link = bpf_program__attach_tracing_multi(skel->progs.test_fentry, NULL, &opts);
++		if (!ASSERT_OK_PTR(link, "attach_single"))
++			goto cleanup;
++		bpf_link__destroy(link);
++	}
++
++	/* ..but there's only one call site, so not both of them. */
++	opts.ids = ids;
++	opts.cnt = 2;
++
++	link = bpf_program__attach_tracing_multi(skel->progs.test_fentry, NULL, &opts);
++	if (!ASSERT_EQ(libbpf_get_error(link), -EINVAL, "attach_same_addr"))
++		bpf_link__destroy(link);
++
++cleanup:
++	tracing_multi_fail__destroy(skel);
++}
++
+ void serial_test_tracing_multi_bench_attach(void)
+ {
+ 	LIBBPF_OPTS(bpf_tracing_multi_opts, opts);
+@@ -748,6 +839,12 @@ void serial_test_tracing_multi_bench_attach(void)
+ 		if (!btf_type_is_traceable_func(btf, type))
+ 			continue;
  
--FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | tail -n 1 | cut -f 3 -d " "`
-+FUNC=`grep " [tT] .*vfs_read$" /proc/kallsyms | grep -v __gcov | tail -n 1 | cut -f 3 -d " "`
- [ "x" != "x$FUNC" ] || exit_unresolved
- echo "p $FUNC" > kprobe_events
- PROBE_NAME=`echo $FUNC | tr ".:" "_"`
++		/*
++		 * BTF can have more functions of the same name and they all
++		 * resolve to the same address, take just the first one.
++		 */
++		tdelete(&str, &root, compare);
++
+ 		err = libbpf_ensure_mem((void **) &ids, &cap, sizeof(*ids), cnt + 1);
+ 		if (err)
+ 			goto cleanup;
+@@ -1023,6 +1120,8 @@ void test_tracing_multi_test(void)
+ 		test_session();
+ 	if (test__start_subtest("attach_api_fails"))
+ 		test_attach_api_fails();
++	if (test__start_subtest("attach_same_addr"))
++		test_attach_same_addr();
+ 	RUN_TESTS(tracing_multi_verifier);
+ 	if (test__start_subtest("fentry_after_multi"))
+ 		test_fentry_after_multi();
 -- 
 2.53.0
 
