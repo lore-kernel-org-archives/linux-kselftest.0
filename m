@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873589;
-	b=qWpnozLT3IjHbdilEmGAn80KvcFTCwRIxfL9IuwvmW6oxFFvNfuhK9UALvKGbGlO784a
-	 KLOy7NtW7IzMk1idvreeeT6DViTYZns53Ch9NU3/UuiwnlGSQW6K9AZzu+El05REB12yx
-	 3NfeUl9TZYaPNilIzbeo1nYncuB8tGTR2DxI45Wj3j8FJZDf8pCMlKD4GYzBQUslZvnBm
-	 8WuunyrB90Glet7N4SbYQEiuU5V4jvJ8PWxWjFi2Yp2b/FRokkFv+0CFNYrSOgKK9nuA7
-	 KBSRkIUMjD2tVxJgXByl9FJrjmbFToRXdH/objGtQVpwPCGJRIJzs+k1mxMoZnsSCrg==
+	t=1797873595;
+	b=vfvez4HZ1aG7A+nL2f3QeAxMsaZxgckGfoZfMs7UH48u0fE12dHwbH6wDpBccsru6xRT
+	 mXJJnit25xQFSQkasmrlq0BerMXwTSKJQiicBNAajqeHBhPP5t+hofTT+2ZrV57m1XKuC
+	 tmJskcn1oAsJeu0j7cvc7YwoycO6b6EcEQdMEi4qhRHHc1bHGB2nkWuETDTg7Rh5+zwFg
+	 gCtZ2L3gaDu9gH4uV71vqPamgWMpb9VoOq0re1BbqusnXYIT4OXDXWgMSqpKI1m8zMIUv
+	 TKkHQQrkmnmBgYan7bA7DmOwWqJ735NAqDVu/OE+CPyzn0ZEk2kr8XxHz3BLrrb9nZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
-	b=QglIAevWr/bNzQi5vMt1AeA3yjIkmPTWBvLQbdR6mF2n2nGgBbMymTfjASoq3sQ3yOoP
-	 YXvqk194xO0jbtSXWfsYLTIyIG217BlmsGP72QmGD1rsyFnJDRv5t+hOsyYnTshd6OOqg
-	 WcQN4l3wkU7428s9s2PQ7ezCk+zHPmBH0I045hKSYw9mDre2T96qZgVFauYz0q4tzTlMt
-	 WKcBOtu/tZ2BpYA0YCmV9NgyQcNgxkRoDiMhgruu6+s5njOtK/FxsOG6uINKZhN7kLO5v
-	 ODNhB+lREz3lBPLJtkMJuTcjz3l5MdEY7cnyWXPce6R/OjVKN3YyNyKrX+JSnh/7syQ==
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
+	b=r7xi+WzNkifAu8nRmSgZjxOTmcTKy/hcLBJIvq7z2bCFacRhPEeAM4HCga+a+S7RT8ZD
+	 FOf8y2q0R6ksoWO/d1uMoLv1HBOe+J5iDw0cJ6+ypz1vScyceK8kSQerQZBSSPjbO6bJJ
+	 AaCu3lORRhzPV5EFc6bofHft3HK6OD4aMBchPn4MpE1/tdOoG0T4oXAa/w5UWsD6im5QE
+	 H7tH+dQK7n4VfKwir8EwM0db570ST4yPj+MheiGP/PSnO0md7yt5V29nE9nhHARFDVmxL
+	 fGJXHug2XJ+yd61vzxzGYKSAV3WiE+Kd4N3M5hiWnpzVamyZRGD7cPT5cfXF9inLOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faJG/dmy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B67609317B;
-	Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606DA7C;
+	Mon, 21 Dec 2026 17:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2363C1F000E8;
-	Mon, 21 Dec 2026 17:19:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faJG/dmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD871F000D9;
+	Mon, 21 Dec 2026 17:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873588;
-	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
+	s=k20260515; t=1797873595;
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RFI4o7k9+uSNEkXmFuO03B5+g75bVknus6QaYpK8SUHfvuEIO9vhlMeAtu9D5Gvp4
-	 586JqetGWYe7qnJYaDFC24t9pyloIgHu37/msoxJRN79sC+Hxm6nUv7HEqX6ktWAm8
-	 e6UIXsT7ZtK0xQ2hbKpOSA2sV7smM9PGdyYRalCNFXNISdLyr/0OVD9TuzP27LoSFw
-	 KvRhlqx4aXKLCvOjCWzHoqIb6KMN8G5wa1fYoNUnSt/vzZhL3D0gjzaRK5Gak18s81
-	 d+0heXj1FV+iTFnQ4rsl4vqAILWSYABKeJix+TQhDcDlUY5J46MYgvvl9ot58kPfUP
-	 O/9tuX1YtiI4A==
+	b=faJG/dmy0InwlK1klpFa5ZUaJCEfluCIHn0EC2yFBM5Jhnas2iQk4cQA3ifBfsj2k
+	 sHyoSFjB0b/I8wloUPbEvONMvOT0atAttry1Bugal5yQTtuIKZbA9+7llxLel/8TAO
+	 KRY0JMsBCuxH3i7ps6oQ1/S2xXD25SnaFRJbvM3P7FdSbU8BT9O5rusV1BMY+UjVZc
+	 MwVB8MH7fuYq/+ESTnGtbKEFwLW/VPEsNfnsTt3TV3iAjA2thg8320xkmhsLI++8N/
+	 mcX/2Py4sw1oV9sGJKR+d/6ZqnSUzEpzLlTGUktvlazhQ0OiogQSfQAd07TaZfFHL2
+	 VERtaKJO/2bcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
-	Narcisa Vasile <narcisav.kernel@gmail.com>,
+Cc: Dimitri Daskalakis <daskald@meta.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: net: big_tcp_tunnels: Fix the IPv6 route change
-Date: Mon, 21 Dec 2026 11:52:05 -0500
-Message-ID: <20261221171316.1184659-210-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: drv-net: remove duplicate functions in hds.py
+Date: Mon, 21 Dec 2026 11:52:09 -0500
+Message-ID: <20261221171316.1184659-214-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,312 +70,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 4077df74d71697ddb59ee2fc4c78d89bf8374702 ]
+[ Upstream commit 3661253d2253b92d30e3734aa46e5ad41df7043d ]
 
-On slow machines, do_test() raises initcwnd on the route into the tunnel
-with "ip route change". For IPv6 traffic this fails with:
+There were duplicate definitions of the enabled_set_xdp and set_xdp
+test methods. The two enabled_set_xdp copies were identical apart from
+a comment and whitespace.
 
-  RTNETLINK answers: No such file or directory
+The set_xdp copies differed by a reset of the hds configuration.
+commit ee3ae27721fb ("selftests: drv-net: hds: restore hds settings")
+introduced the config reset, but this was shadowed by the copy.
 
-The IPv6 prefix route of the tunnel address has metric 256, while
-"ip -6 route change" without a metric looks for a route with the default
-metric 1024, so nothing is changed. The test still passes, but without
-the larger initcwnd it is meant to use.
-
-Pass the metric of the prefix route.
-
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
-Link: https://patch.msgid.link/20261007014731.1277055-1-yanhaishuang@cmss.chinamobile.com
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Link: https://patch.msgid.link/20260911224255.3675903-1-dimitri.daskalakis1@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `4077df74d716` to the checked-out **v7.3.6** tree. Its BIG TCP
-tunnel selftest can report a pass after failing to set the IPv6 initial
-congestion window. I reproduced the route failure on both VXLAN and
-Geneve. In both cases, adding `metric 256` installed `initcwnd 100` on
-the intended route. The patch applies cleanly and changes one selftest
-command.
+**Backport `3661253d2253` to the checked-out v7.3.6 tree.** The active
+`set_xdp()` can change a NIC’s TCP header/data split (HDS) setting and
+finish without restoring it. The candidate removes the duplicate
+definition that bypasses cleanup. It applies without adjustment. In a
+model using the local `ice` driver’s HDS semantics, the current test
+left HDS disabled after starting with it enabled. The patched test
+restored it after both XDP success and simulated failure. [Local
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:213) · [Driver
+semantics](/home/sasha/linux-
+cve/drivers/net/ethernet/intel/ice/ice_ethtool.c:3224)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `selftests: net: big_tcp_tunnels`. Action `Fix`. The
-stated intent is to make the IPv6 route change succeed during slow-
-machine test setup. |
-| 1.2 | The committed trailers are `Signed-off-by: Haishuang Yan
-<yanhaishuang@cmss.chinamobile.com>`, `Reviewed-by: Narcisa Vasile
-<narcisav.kernel@gmail.com>`, `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`, and the `Link` to the submission. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-The mailing-list submission and replies provide additional evidence
-below. [Commit’s Link trailer](https://patch.msgid.link/20261007014731.1
-277055-1-yanhaishuang@cmss.chinamobile.com) |
-| 1.3 | The author reports `RTNETLINK answers: No such file or
-directory`. The tunnel’s connected IPv6 prefix has metric 256. With the
-metric omitted, the change requests metric 1024 and misses that route.
-The script can still pass its packet-count checks. The message names no
-affected release. |
-| 1.4 | This is an explicit correctness fix. The observable defect is
-that the test proceeds without a setting it announced and attempted to
-install. |
+| 1.1 Subject | Subsystem `selftests: drv-net`. Action `remove`. The
+stated intent is to remove duplicate definitions of two HDS/XDP tests. |
+| 1.2 Tags | `Signed-off-by: Dimitri Daskalakis <daskald@meta.com>`,
+`Link: https://patch.msgid.link/20260911224255.3675903-1-
+dimitri.daskalakis1@gmail.com`, `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are the only trailers. |
+| 1.3 Body | The author identifies `ee3ae27721fb` as the change that
+added restoration to the first `set_xdp()`. Python binds the name to the
+later definition, so that restoration never runs. The message gives no
+affected version, crash trace, or hardware test result. |
+| 1.4 Hidden fix | Removing the duplicate `set_xdp()` changes the NIC
+state that the test leaves behind. Removing the duplicate
+`enabled_set_xdp()` preserves its behavior. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file and one hunk in `do_test()`, with two lines added and
-one removed. [Affected command]( /home/sasha/linux-
-cve/tools/testing/selftests/net/big_tcp_tunnels.sh:148) |
-| 2.2 | Before the patch, the IPv6 branch requested `initcwnd 100` on
-`2001:db8::2:0/112 dev tun0` with an implicit metric. The patch supplies
-`metric 256` to the same command. This is test setup before traffic
-generation. |
-| 2.3 | The bug is a route-selection error. Local address configuration
-assigns the prefix metric 256. The IPv6 netlink route handler defaults
-an unspecified metric to 1024. The routing table compares metrics when
-replacing a route and returns `ENOENT` when it finds no match for a
-change-only request. [Metric definitions](/home/sasha/linux-
-cve/include/uapi/linux/ipv6_route.h:61) · [Prefix
-creation](/home/sasha/linux-cve/net/ipv6/addrconf.c:2498) · [Netlink
-default](/home/sasha/linux-cve/net/ipv6/route.c:5710) · [Failed
-replacement](/home/sasha/linux-cve/net/ipv6/ip6_fib.c:1299) |
-| 2.4 | The explicit metric matches the route that this script creates
-in its client namespace. The change is confined to that route, and the
-before-and-after runtime check confirmed the intended result on both
-tunnel types. |
+| 2.1 Inventory | One file,
+`tools/testing/selftests/drivers/net/hds.py`. One deletion hunk, **0
+additions and 29 deletions**. It removes the later definitions of
+`set_xdp()` and `enabled_set_xdp()`. |
+| 2.2 Before and after | When the device reports `enabled`, both
+versions of `set_xdp()` request `unknown` before exercising XDP. The
+surviving version first calls `_defer_reset_hds()` to snapshot the
+reported settings and queue restoration. Both copies of
+`enabled_set_xdp()` have identical executable Python syntax. |
+| 2.3 Mechanism | This is a test-isolation bug. The runner invokes the
+later definition, which discards the opportunity to save the pre-test
+state. A subsequent test can therefore start with HDS in a different
+state. |
+| 2.4 Quality | The deletion restores the existing cleanup path without
+changing test registration, the XDP operations, or kernel code. The
+helper works from driver-reported state, which can differ from the
+configured policy. Its restoration is therefore best-effort. [Reset
+helper](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:64) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame on both `HEAD` and the candidate’s parent attributes the
-faulty command to Alice Mikityanska’s `1d62b83fb751`, “selftests: net:
-Fix slow configurations in big_tcp_tunnels.sh.” Ancestry places its
-introduction in the v7.3 development cycle, by v7.3-rc1. It is an
-ancestor of this checkout. |
-| 3.2 | The original email explicitly identifies `1d62b83fb751` in a
-`Fixes` trailer. Its diff introduced the slow-machine branch and both
-route commands. Its message explains that slow configurations could
-produce zero BIG TCP packets, motivating the larger window. The file
-history from that commit through local `HEAD` contains no intervening
-change. [Introducing patch](https://patch.msgid.link/20260822120308.1165
-200-5-alice.kernel@fastmail.im) |
-| 3.3 | Earlier file history includes test creation (`5cb53743e1ff`),
-waiting for `netserver` (`dc170da3347e`), and two threshold adjustments
-(`bb42c16f489f`, `f7d0400bd345`). The candidate directly follows the
-slow-machine change in the file history. |
-| 3.4 | Haishuang Yan has prior IPv6 tunnel contributions, including
-`01f5bffad555` in `ip6_tunnel`. The local `MAINTAINERS` entry identifies
-Jakub Kicinski as a networking maintainer. Narcisa Vasile supplied the
-recorded review. |
-| 3.5 | The slow-machine setup is present. The candidate needs no
-companion patch, new helper, or interface change. The local script and
-the candidate’s parent have identical Git blobs. |
+| 3.1 Blame | `29b036be1b0b` introduced both pairs of definitions. It
+first appears in v6.14-rc5. `ee3ae27721fb` later added the reset call to
+the first copy only. Both commits are ancestors of the checked-out
+`HEAD`. |
+| 3.2 Referenced fix | There is no `Fixes:` trailer. I followed the
+commit named in the body. `ee3ae27721fb` explicitly explains that
+residual HDS settings could cause later tests to pass or fail
+incorrectly. It is present by v6.18-rc1. [Original restoration patch](ht
+tps://patch.msgid.link/20250825175939.2249165-1-kuba@kernel.org) |
+| 3.3 File history | The only local change to `hds.py` after
+`ee3ae27721fb` was `b615879dbfea`, which changed the `random` import.
+The duplicate definitions survived it. |
+| 3.4 Author | Dimitri Daskalakis is a recurring driver-selftest
+contributor. The scoped history includes fixes for RSS test flakiness
+(`690043b95c18`) and error calculation (`f85db97bc5d4`). Jakub Kicinski,
+the final signatory, is a listed maintainer for this directory.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Dependencies | The functional prerequisite is the earlier
+definition containing `_defer_reset_hds()`, together with its helper.
+Both exist locally. The deletion stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the exact patch ID and found one revision, v1,
-posted October 7, 2026. Narcisa Vasile reviewed it. Alice Mikityanska
-subsequently supplied `Tested-by: Alice Mikityanska
-<alice.kernel@fastmail.im>`. The four-message thread contains no
-objection, requested revision, or stable nomination. [Original thread](h
-ttps://lore.kernel.org/netdev/20261007014731.1277055-1-
-yanhaishuang@cmss.chinamobile.com/) · [Tested-by reply](https://lore.ker
-nel.org/netdev/a300a06d-89d0-4977-95aa-a0b3d375a8b4@app.fastmail.com/) |
-| 4.2 | Original recipients included networking maintainers David
-Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni, selftest
-maintainer Shuah Khan, Alice Mikityanska, Matthieu Baerts, Simon Horman,
-and the `netdev`, `linux-kselftest`, and `linux-kernel` lists. |
-| 4.3 | The submission itself reports the IPv6 error and the passing
-test. The earlier slow-machine series also links a CI run that recorded
-zero BIG TCP RX and TX packets with inner IPv6 and checksum offload
-disabled. That log documents why the setup matters. It predates the
-faulty route command. The number of affected users is unverified. [CI
-log](https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-
-dbg/results/751124/21-big-tcp-tunnels-sh/stdout) |
-| 4.4 | This was a standalone `[PATCH net]`. The author’s nearby bareudp
-coverage work was a separate series. |
-| 4.5 | A targeted stable-list archive search returned no matches. On
-the *earlier* slow-machine series, Paolo Abeni preferred `net-next` for
-selftest stability improvements. Matthieu Baerts cited the CI benefit
-and considered stable backporting optional. Those comments establish the
-limited urgency of this class of change. [Predecessor discussion](https:
-//lore.kernel.org/netdev/90a3231f-663b-4d24-b08a-
-28ea87a2c148@kernel.org/) |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, a standalone `[PATCH net-next]` posted September 11, 2026. The
+thread contains the submission and a Patchwork bot reply. It records no
+objection, requested revision, test result, or reviewer nomination for
+stable. [Original
+submission](https://lists.openwall.net/netdev/2026/09/11/444) |
+| 4.2 Recipients | `b4 dig -w` identified David S. Miller, Andrew Lunn,
+Eric Dumazet, Jakub Kicinski, Paolo Abeni, Shuah Khan, `netdev`, and
+`linux-kselftest`. The thread supplies no individual `Reviewed-by` or
+`Tested-by` endorsement. |
+| 4.3 Bug report | The commit link leads to the patch. A netdev search
+for `shadowed` and `set_xdp` returned the same two messages. I found no
+independent incident report or affected-user count. |
+| 4.4 Related work | A later series addresses a limitation of
+`_hds_reset()` on drivers that report effective state and a separate
+missing reset in `ioctl_set_xdp()`. Its first patch starts from this
+candidate’s resulting file blob. Those are follow-ups, and this
+candidate has independent value for `set_xdp()`. [Later series](https://
+lore.kernel.org/netdev/20261106031208.465456-1-
+dimitri.daskalakis1@gmail.com/) |
+| 4.5 Stable discussion | A direct stable-archive subject search found
+the earlier HDS restoration patch. Searches for this candidate’s subject
+and for `hds.py` with `shadowed` returned no messages. I found no
+stable-specific technical objection or nomination for this candidate. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | `do_test()` is the sole modified function. |
-| 5.2 | Its sole caller in this script is the top-level test loop,
-immediately after `setup_tunnel()`. The networking selftests Makefile
-registers the script in `TEST_PROGS`. [Caller](/home/sasha/linux-
-cve/tools/testing/selftests/net/big_tcp_tunnels.sh:213) ·
-[Registration](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:16) |
-| 5.3 | `setup_tunnel()` assigns `2001:db8::2:2/112` to `tun0` without
-an explicit metric. `do_test()` sets the TSO sysctl, changes the route,
-runs `netperf`, then evaluates BIG TCP and SACK packet counts. Those
-assertions do not inspect `initcwnd`. [Address setup](/home/sasha/linux-
-cve/tools/testing/selftests/net/big_tcp_tunnels.sh:76) ·
-[Assertions](/home/sasha/linux-
-cve/tools/testing/selftests/net/big_tcp_tunnels.sh:180) |
-| 5.4 | The path is reachable by invoking the userspace selftest with
-its namespace and networking prerequisites. Route modification requires
-`CAP_NET_ADMIN` in the target network namespace. [Permission
-check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
-| 5.5 | A scoped search of `tools/testing/selftests/net` found only the
-paired IPv4 and IPv6 `route change … initcwnd` commands in this script.
-|
+| 5.1 Functions | The two affected names are `set_xdp()` and
+`enabled_set_xdp()`. Both remain registered after the deletion. |
+| 5.2 Callers | `hds.py` is listed in the driver-selftest Makefile. Its
+`main()` passes each function once to `ksft_run()`. The runner calls
+them as userspace test cases. [Registration](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:310) |
+| 5.3 Callees | `set_xdp()` reads HDS through ethtool netlink,
+conditionally changes it, and calls `_xdp_onoff()` to attach and detach
+the dummy XDP program. The surviving copy queues `_hds_reset()` before
+the change. `enabled_set_xdp()` sets HDS to enabled, queues a reset to
+`unknown`, and expects XDP installation to fail. |
+| 5.4 Reachability | Running the selftest on a device reporting HDS
+`enabled` reaches the affected branch. `ksft_run()` flushes deferred
+callbacks after each case, including after a caught exception. The ring-
+setting operation requires `CAP_NET_ADMIN` in the relevant namespace.
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/net/lib/py/ksft.py:418) · [Ethtool
+permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1287) |
+| 5.5 Similar patterns | Other HDS tests already call
+`_defer_reset_hds()`. The local `ioctl_set_xdp()` also requests
+`unknown` without saving state. It is a distinct test and is the subject
+of the later follow-up. [Sibling test](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:280) |
 
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
-local script still omits the metric at line 148. |
-| 6.2 | `git apply --check --verbose` accepted the upstream diff. The
-local file and upstream preimage both have blob ID
-`cc0875e52fb967e624018a370cd83ad5caa434a0`. No backport adjustment is
-needed. |
-| 6.3 | Local file history and direct source inspection found no
-equivalent correction. The current command retains the failure verified
-in the focused runtime check. |
-
-### Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** to production runtime. The affected component is
-the userspace networking regression suite. Its results matter to
-developers and CI operators validating stable kernels. |
-| 7.2 | The latest 20 commits touching `tools/testing/selftests/net`
-show active maintenance, including corrections to packet filtering, test
-return values, and packet-count validation. |
+| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local file has `set_xdp()` definitions at lines 213
+and 243. The first contains the reset at line 220. The active second
+definition omits it. [Active definition](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:243) |
+| 6.2 Application | The working file and `HEAD` both hash to
+`c4fe049e9baaa…`, the candidate’s exact preimage. `git apply --check
+--verbose` succeeded. |
+| 6.3 Equivalent fix | The path-limited history and the active function
+body show that the earlier restoration is present but still shadowed.
+The before-and-after execution confirmed the difference. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in runtime scope. This is a
+networking driver selftest. Its practical significance is that it writes
+settings on the interface under test. |
+| 7.2 Activity | The latest 20 local commits under
+`tools/testing/selftests/drivers/net` include work on PSP, netdevsim,
+ethtool statistics, and traffic scheduling. The affected file itself has
+only seven commits in the local path history. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The affected population is operators running this BIG TCP tunnel
-selftest in slow-machine mode. |
-| 8.2 | The exact conditions are `KSFT_MACHINE_SLOW=yes`, inner IPv6
-traffic, and transmit checksum offload disabled. Four of the script’s 16
-tunnel combinations meet them. The metric mismatch reproduced
-deterministically in the focused VXLAN and Geneve checks. |
-| 8.3 | **MEDIUM for test validity, LOW for production impact.** The
-route update fails, yet packet counters can satisfy the pass criteria. A
-passing result therefore cannot establish that the requested initial
-window was used. |
-| 8.4 | The benefit is reliable setup for a known slow-machine test
-condition. Regression risk is very low because the patch supplies one
-verified route attribute inside the test namespace. |
+| 8.1 Affected population | Operators and CI systems running this driver
+selftest on an HDS-capable interface. |
+| 8.2 Trigger | The device reports `enabled`, and the test successfully
+requests `unknown`. The omission is deterministic and requires no race.
+Whether the effective setting changes depends on the driver. |
+| 8.3 Severity | **MEDIUM for test reliability and device
+configuration.** The local `ice` driver treats `unknown` as header
+splitting off. In a model of that behavior, the unpatched test left an
+initially enabled interface disabled on both success and failure. The
+candidate restored the enabled state in both cases. No physical-NIC run
+was performed. |
+| 8.4 Trade-off | **Moderate, targeted benefit and low regression
+risk.** A test can otherwise pass while leaving a NIC setting changed.
+The patch corrects that side effect using an existing helper and removes
+only duplicate code. |
 
 ### Phase 9 — Synthesis
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** the defect exists locally, the failure and correction
-reproduced on both tunnel types, the original setup author tested the
-patch, and the diff applies unchanged. **Against:** the benefit is
-confined to selftest runs under specific conditions. **Unverified:** the
-affected-user count and a full traffic run on the checked-out kernel. |
-| 9.2 | The six stable-rule checks are recorded below. [Local stable-
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies. |
-| 9.4 | Backporting is warranted on technical merit. It restores a test
-condition this tree already intends to enforce, with a verified and
-tightly scoped correction. |
-
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — local source establishes
-the metric, both tunnel checks confirmed the result, and the thread
-records independent testing. |
-| 2. Fixes a real user-affecting bug | **PASS** — the selftest emits a
-route error and can report success with incomplete setup. |
-| 3. Important issue | **PASS for regression-test validity** — a passing
-result can conceal failure to install a setting specifically introduced
-for slow machines. Production severity is low. |
-| 4. Small and contained | **PASS** — one command, one hunk, one script,
-`+2/−1`. |
-| 5. No new features or APIs | **PASS** — the change supplies an
-existing `ip route` argument. |
-| 6. Applies to this tree | **PASS** — exact preimage match and
-successful dry run. |
+| 9.1 Evidence balance | In favor are a verified state change, a working
+cleanup path, exact local applicability, and deletion-only scope. The
+limits are the narrow test population, driver-dependent readback, and
+the absence of physical-NIC validation or an independent incident count.
+|
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Executed both
+versions with the real deferred-cleanup framework and modeled NIC
+operations. **2. Real bug — PASS.** The active test can leave HDS
+changed. **3. Important issue — PASS.** Persistent device state can
+invalidate subsequent test results. **4. Contained — PASS.** One file,
+29 deletions. **5. No new feature or API — PASS.** Existing test names
+and operations are retained. **6. Applies locally — PASS.** Exact
+preimage and successful dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+selftest fix. |
+| 9.4 Decision basis | The checked-out tree has both the bug and its
+prerequisite. Removing the shadowing definition restores the intended
+per-test cleanup without a backport adjustment. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile version, and `git describe
-HEAD`. Located the upstream object by path-limited subject search. Read
-the commit and parsed its four trailers with `git interpret-trailers`. |
-| 2 | Inspected the patch, numstat, and parent script. Confirmed one
-changed command in the inner-IPv6 slow-machine branch. |
-| 3 | Blamed lines 140–149 in the checkout and upstream parent. An
-initial blame range was malformed, then the numeric range succeeded.
-Read the introducing diff, checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`, and searched path-limited file, function, and
-author history. |
-| 4 | Ran `b4 dig` by commit with the default, `-a`, `-w`, and `-m`
-modes. Read the candidate and predecessor mailboxes. Direct web views
-were unavailable and archive GET searches returned HTTP 403. The mailbox
-POST searches succeeded for the general and netdev archives and returned
-“No results found” for the targeted stable query. Read the raw
-predecessor CI log. |
-| 5 | With no semcode tool available, inspected the Makefile, script,
-and sibling tests using scoped searches. Read the IPv6 prefix creation,
-route default, FIB replacement, networking permission check, and TCP
-initial-window lookup. |
-| 6 | Compared the Git blobs, checked the working file against `HEAD`,
-searched local history for related fixes, ran `git apply --check`, and
-ran `bash -n` on the patched script. All applicability and syntax checks
-passed. |
-| 7 | Checked the networking and kselftest `MAINTAINERS` entries and the
-last 20 commits under the networking selftests directory. |
-| 8 | On the running `7.3.4+deb14-amd64` host, tested the route in
-disposable namespaces on loopback, VXLAN, and Geneve. Each original
-command returned `ENOENT`. Each corrected route showed `metric 256
-initcwnd 100`. The tunnel and archive checks completed on retry after a
-sandbox startup space error. The full selftest returned kselftest skip
-code 4 because `netperf` was unavailable. |
-| 9 | Compared the documented stable rules with the observed failure,
-independent testing, local applicability, and test-only scope. The
-verdict does not depend on a full traffic run or an estimate of affected
-users. |
+| 1 | Checked the repository root, `git describe HEAD`, and Makefile
+version fields. A path-limited subject search located `3661253d2253`.
+`git show` confirmed its message and trailers. The matching project
+directory had no memory index. |
+| 2 | Read the complete Git diff, `--numstat`, and both local function
+bodies. Python syntax-tree comparison confirmed the two
+`enabled_set_xdp()` definitions are equivalent and that the candidate
+retains the first copy of each function. |
+| 3 | Ran line-limited `git blame`, inspected `29b036be1b0b`,
+`ee3ae27721fb`, and `b615879dbfea`, and checked release boundaries with
+`git merge-base --is-ancestor`. File-, function-, and author-scoped logs
+established the history and prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read both thread messages,
+queried netdev and stable with `lei`, and read the later series. Direct
+web fetches of lore failed, and initial sandbox and mailbox operations
+hit `/tmp` inode exhaustion. The Git reads, thread retrieval, and
+archive searches subsequently completed. |
+| 5 | Semcode was unavailable. Used `git grep`, the selftest Makefile,
+`hds.py`, the Python runner and `defer` implementation, and the ethtool
+and generic-netlink permission checks to verify registration, call
+paths, teardown, and privileges. |
+| 6 | Compared the working-file and `HEAD` blob IDs with the candidate
+preimage, checked scoped history for another fix, and ran `git apply
+--check --verbose`. The target file matched `HEAD` after verification. |
+| 7 | Checked `MAINTAINERS`, the latest 20 driver-selftest commits, and
+the complete local `hds.py` history for ownership, activity, and scope.
+|
+| 8 | Ran 12 combinations across both blobs, three modeled starting
+modes, and XDP success or failure. Then ran four cases using `ice`-style
+readback. With HDS initially enabled, the latter ended **disabled
+before** and **enabled after** on both paths. Physical-hardware behavior
+and incident frequency remain unverified. |
+| 9 | Compared the measured scope, functional results, upstream
+ancestry, and local apply check with the checked-out stable rules. |
 
 **YES**
 
- tools/testing/selftests/net/big_tcp_tunnels.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/drivers/net/hds.py | 29 ----------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/tools/testing/selftests/net/big_tcp_tunnels.sh b/tools/testing/selftests/net/big_tcp_tunnels.sh
-index cc0875e52fb96..fb43fed824e31 100755
---- a/tools/testing/selftests/net/big_tcp_tunnels.sh
-+++ b/tools/testing/selftests/net/big_tcp_tunnels.sh
-@@ -145,7 +145,8 @@ do_test() {
- 			    route change 192.168.2.0/24 dev tun0 initcwnd 100
- 		else
- 			ip -netns "$CLIENT_NS" -6 \
--			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100
-+			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100 \
-+			    metric 256
- 		fi
- 	else
- 		ip netns exec "$CLIENT_NS" \
+diff --git a/tools/testing/selftests/drivers/net/hds.py b/tools/testing/selftests/drivers/net/hds.py
+index c4fe049e9baaa..606e26d75951f 100755
+--- a/tools/testing/selftests/drivers/net/hds.py
++++ b/tools/testing/selftests/drivers/net/hds.py
+@@ -240,35 +240,6 @@ def enabled_set_xdp(cfg, netnl) -> None:
+         _xdp_onoff(cfg)
+ 
+ 
+-def set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "auto" / UNKNOWN mode, XDP installation should work.
+-    """
+-    mode = _get_hds_mode(cfg, netnl)
+-    if mode == 'enabled':
+-        netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                         'tcp-data-split': 'unknown'})
+-
+-    _xdp_onoff(cfg)
+-
+-
+-def enabled_set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "enabled" mode, XDP installation should not work.
+-    """
+-    _get_hds_mode(cfg, netnl)  # Trigger skip if not supported
+-
+-    netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                     'tcp-data-split': 'enabled'})
+-    defer(netnl.rings_set, {'header': {'dev-index': cfg.ifindex},
+-                            'tcp-data-split': 'unknown'})
+-
+-    with ksft_raises(CmdExitFailure) as e:
+-        _xdp_onoff(cfg)
+-
+-
+ def ioctl(cfg, netnl) -> None:
+     mode1 = _get_hds_mode(cfg, netnl)
+     _ioctl_ringparam_modify(cfg, netnl)
 -- 
 2.53.0
 
