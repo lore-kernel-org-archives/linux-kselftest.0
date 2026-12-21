@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875179;
-	b=XCbNcUl5flLBmjmiE5cfu/xvfysJAIVHzWqVG1cA4TzzWLk/GB4rOTlROJXZWBNjhZov
-	 uWMfqv+0xNaJkRqrNFs2TzxbZi7CTujwsauepHag7wkHTumtLDIUUKxw2Yift4vq3Vjt5
-	 pAnrsbXRJ2wr60Mw4yMEcRz6meZiKycB1iDgEYGiDtcoWR0HkyjoE094oqMKqjCG8iWvU
-	 gzNbDDzadLDalR0Nonn586V3JOSuLMy79UmicxCafLMTP8RTz1JYtKaTUIdoAVdyZPTr+
-	 J5ENR93XcXyYv7I6Mrct55SXJqfJOG0LvVVcy2QvkJg3xOVPXA7BGQekdf09NER/LWw==
+	t=1797875234;
+	b=IDfTA+q/vGZoc53iHA5Zoide4zqUA1WvT+z+4WUBHYLtbBkXOQRI75movKGaFgAeHTgn
+	 /884kBRt6jgOTcdoxngVonC73n0MqpRSNFDI9MPt4NN7pJGbVMVvd8apUKUp+nCLn4GRo
+	 bZSE5/Gj14iFNMQ2TMek05CeGidLAV7M8WIYmI6xSXyD5NHOJvstWDWzcv4P+vtiUa0Ng
+	 qRIEPMlS0c+FAAIW4rk4O0oeFyQtWknYPDOeD+Fgh8yXm7eVpSrqvnAF17UqszXzfZeBM
+	 il1u3GP8nIyAFO0FDEvR4Rg0CrjyFRk79rjDZ28Qx0yVCStq5Z0WeQHhC5Y6KcgIhQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
-	b=B9o9Aen4s0ETFA+9DUf8+1c8lyvOy9WK72rzYnSl+0PML7YUyYAFpst+A4ASYc3n52yp
-	 3THm4hXlaY8f007Z29uuNFzWa+T+ftE1zRp1Hrf/Z2VQdSHk3RZifRZyNtxK7RWkl+q7+
-	 T3uq6MPiyS/ZeQ1tetut7aN36Ngc5XEKckogjA5KCXRjjKg5w7xUCFQRwSGElnRlRC/mp
-	 7sN5sWmSbQjqINCDzsqW6Zdbfs84Wdw1NLaXT8rDdfCn1GPAGUwqLU33L7+5kOwPXgL0k
-	 bYIRTM74FouTpFPue8VraZEYD2TcBN1VjEQhqyuG3N57tyCx0Sotbb+6nJu0oKi4i7Q==
+	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
+	b=x2UqQtP9RZVsDWdu3xRRSHA/smkqXuu4cGUXfQCiOqRwm9X/8U7oMXjoUjSEhJQimzDG
+	 s6qGrJkk3ERDBRYqKfwkUlyjJJN9w1mxasikTgbeIB3Jcr3+TAgDi8vlvbiZkZZnTXmZG
+	 SM3ddxLq63G/4Jvk7IIc8ytYH4rFqbgjjYYRjrZ7mQ9RMzkPuNZTDnqjCH5OQBr1Ohxxn
+	 Yu5M4gqJXiNpgyhuaKeWT3dkccijy+Y4QCBx3qyHLch5Qheqbes6E4KfXforaNcDsWMkd
+	 kDDRJIMumzikJVVLcY6R6oUVE4EzdFs8y63Er9drmiMSPTC+osbyIyb9LBs1PfO956w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89057606AB1B;
-	Mon, 21 Dec 2026 17:46:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B025160D2371;
+	Mon, 21 Dec 2026 17:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682B31F000DA;
-	Mon, 21 Dec 2026 17:46:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giCPqT+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22691F000D9;
+	Mon, 21 Dec 2026 17:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875179;
-	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
+	s=k20260515; t=1797875234;
+	bh=3B8ZF9CCupwYfP/1cOUSxiuNnAcFEMwQdYnoJjn5ZyY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Su+b7EYMqBHITpN37+TjsUAMU1CNONjGpntVN45wHn/F71YlysTMp3AYHMSGjusQ9
-	 +T+VTUGo4/hxobVKPtfy6uw92FoU1DQlGWlFgVMMs1M/bhYa4Zp2SBSeQPx8Ee6kVQ
-	 ccWXQo2/QP7uVGRlcc0AJ7zULWpI8RoG1faDMuD0zDs/YSCd0Fpos5zeB5VueNkV5d
-	 tUf8jUuJz2R/33jqB9cDPCxPODA8YyFlfTXlOiPv5hxxS6WnpMSESMLAdVRhvYlg7g
-	 JTiz+k3cm+1pvoUOWomEc/iv0/03fSER+xSSrttVhWt7BYDK1IzeO1mfB53mPw97fd
-	 v1c3DtXwQc0zQ==
+	b=giCPqT+qa2J/S54yhaGAbbyzJrUQho8vobQr+2TwuDdVInTh9UZSHwZbsEKoPWdfG
+	 t2SJkP8hmbbLVRLLErPvoZlTrLBT/GYpK6hSLxMWxh6Ifzk4meU7rE0HzeFM0EuUcd
+	 LP7DTQ/LoeeA0rXpQg7iJz5wUpf6QC/5tM1PG7zwQb6ThhicITnB0BX6W9BsYJBLhV
+	 kElZMACXJ0WhxsNYYKzhFCfrwgG1pUgjfjJtIfR5dXilRuf+wfsCCpiz0J5sxrklBJ
+	 o0VbTxBd4LcFbir2d0W9F8XOWMq2MOXbmUVodPHHbNyWOI7O1P4mmhu6kf44GUgAzq
+	 /hZ1M7URjNnYg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ming Lei <tom.leiming@gmail.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Brad Fitzpatrick <bradfitz@tailscale.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: ublk: stop a batch thread when PREP_IO_CMDS fails
-Date: Mon, 21 Dec 2026 12:06:40 -0500
-Message-ID: <20261221171316.1184659-1085-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: net: add a test for GRO of GRE over FOU and GUE
+Date: Mon, 21 Dec 2026 12:07:07 -0500
+Message-ID: <20261221171316.1184659-1112-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,301 +74,383 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ming Lei <tom.leiming@gmail.com>
+From: Brad Fitzpatrick <bradfitz@tailscale.com>
 
-[ Upstream commit 9703575564aa7c74d6746e4ed2d3f8a99af7590c ]
+[ Upstream commit d0eb9632fd987bf3029fc0c845b65ba6b661a41f ]
 
-Since STOP_DEV turns the server away until it closes /dev/ublkcN,
-UBLK_U_IO_PREP_IO_CMDS can complete with UBLK_IO_RES_ABORT when it
-races STOP_DEV. kublk asserts that PREP succeeds, so the daemon aborts
-before it reports to `kublk add`, which then waits for the start event
-forever.
+Send bulk TCP through GRE tunnels carried over UDP by FOU and by GUE,
+each over IPv4 and IPv6, with GRO on at the receiving veth and
+segmentation off at the sender so the receiver gets wire-sized packets
+to merge. Check that the receiver counts no UDP errors.
 
-Stop the thread like a failed FETCH_IO_CMDS does. The daemon's
-START_DEV then fails, and `kublk add` gets the error.
+Verified under virtme-ng: without the previous patch, all four cases
+fail, with the encapsulation socket counting every merged packet in
+UdpInErrors or Udp6InErrors. With it, they pass in a few seconds.
 
-Reported-by: Josef Bacik <josef@toxicpanda.com>
-Closes: https://lore.kernel.org/linux-block/63d8149c093169706e7478e779116b61.josef@toxicpanda.com/
-Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20261011063555.1142277-11-tom.leiming@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
+Link: https://patch.msgid.link/20261011-bradfitz-gre-fou-gro-b4-v1-2-df713aad1531@tailscale.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The commit should go to 7.3.y. It keeps the `kublk` batch server in the
-selftests working with a kernel change that 7.3.6 already has, and the
-patch applies cleanly here.
-
-The kernel change is upstream c8b349f9daf6d ("ublk: let STOP_DEV cancel
-the server's commands before its release"), carried in this tree as
-301e34ccf9a63. With it, a `UBLK_U_IO_PREP_IO_CMDS` that races STOP_DEV
-completes with `UBLK_IO_RES_ABORT`. The batch server in this tree still
-asserts that PREP succeeds, so the daemon aborts and `kublk add -b`
-waits forever.
+My recommendation is YES for this tree (v7.3.6). The commit adds only a
+test, but the kernel fix it checks is already in 7.3.6, the test applies
+cleanly, and 7.3.y already carries other tests added alongside their
+fixes.
 
 ## Phase 1: Commit message
 
-**Step 1.1.** Subsystem: `selftests: ublk:`. Verb: "stop". It makes a
-batch I/O thread stop cleanly when PREP_IO_CMDS fails, instead of
-asserting.
-Record: [selftests/ublk] [stop] [handle a PREP_IO_CMDS abort without
-killing the daemon]
-
-**Step 1.2.** Tags:
-- Reported-by: Josef Bacik
-- Closes: lore link to Josef's test report on v1 of the series
-- Signed-off-by: Ming Lei (author, listed as a ublk maintainer at
-  `MAINTAINERS:27950`) and Jens Axboe (block maintainer)
-- Link: patch.msgid.link/20261011063555.1142277-11, which is patch 10/12
-  of v3
-- No Fixes:, no Cc: stable, no Tested-by on this patch
-
-Record: one real reporter; maintainer author; merged through the block
-tree.
-
-**Step 1.3.** STOP_DEV now turns the server away until it closes
-`/dev/ublkcN`. A PREP that races it gets ABORT. kublk asserts PREP
-success, so the daemon dies before signalling `kublk add`, which then
-blocks forever. The fix stops the thread the way a failed FETCH_IO_CMDS
-already does. START_DEV then fails and `kublk add` reports the error.
-Record: [the test server can't handle new kernel behaviour] [the `kublk
-add` parent hangs forever] [no versions named] [cause: an assert on
-`cqe->res == 0`]
-
-**Step 1.4.** Not a hidden fix. The message says plainly what it fixes.
-Record: an explicit fix for a hang in the test tool.
+- **1.1 Subject.** Record: subsystem is `selftests: net:`; the verb is
+  "add"; it adds a test for GRO of GRE over FOU and GUE.
+- **1.2 Tags.** Record: author SoB is Brad Fitzpatrick. Committer SoB is
+  Jakub Kicinski, the netdev maintainer. The Link: points to
+  `20261011-bradfitz-gre-fou-gro-b4-v1-2-…`, which is patch 2/2 of a
+  `net` series. There are no Reported-by:, Tested-by:, Fixes: or Cc:
+  stable tags.
+- **1.3 Body.** Record: the test sends bulk TCP over GRE carried by FOU
+  or GUE, over IPv4 and IPv6. GRO is on at the receiver and segmentation
+  is off at the sender. It passes if the receiver counts zero
+  UdpInErrors/Udp6InErrors. Without "the previous patch" all four cases
+  fail; with it they pass.
+- **1.4 Hidden fix?** Record: no. Only test code is touched. It is the
+  regression test for patch 1/2.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** One file, `tools/testing/selftests/ublk/batch.c`, +10/−3,
-one function: `ublk_batch_compl_commit_cmd()`.
-Record: a small fix in one file, selftests only.
-
-**Step 2.2.**
-- Before: a PREP CQE ran `ublk_assert(cqe->res == 0)`. Any negative
-  result called `assert()`, which aborts the daemon.
-- After: a negative result logs a debug line and sets
-  `UBLKS_T_STOPPING`. Otherwise the same assert runs.
-- The COMMIT branch and the `else` branch are unchanged.
-  `ublk_free_commit_buf()` still runs on every path.
-
-Record: an assert-abort becomes a graceful thread stop on the error
-path.
-
-**Step 2.3.** Category (g), logic/error handling: the test server didn't
-handle an error result that the kernel can now return.
-
-**Step 2.4.** The fix is obviously correct. It copies the existing FETCH
-failure handling (`t->state |= UBLKS_T_STOPPING` in
-`ublk_batch_compl_cmd()`). `ublk_thread_is_done()` (`kublk.c:889`) then
-ends the loop once nothing is in flight. It changes no kernel code, so
-stable kernel users carry no regression risk.
+- **2.1 Inventory.** Record: one line in
+  `tools/testing/selftests/net/Makefile` (TEST_PROGS) and a new 164-line
+  `fou_gre_gro.sh`. No kernel code changes.
+- **2.2 Flow.** Record: the script builds two namespaces joined by a
+  veth, adds FOU/GUE ports and a gre/ip6gre tunnel, and moves 4 MiB with
+  socat. It checks the nstat UDP error counters and the transfer's
+  return code. If GRO did not merge packets, the case is reported as a
+  skip rather than a pass.
+- **2.3 Bug category.** Record: none; this is test coverage for the
+  `gre_gro_complete()` gso_type fix.
+- **2.4 Quality.** Record: no kernel runtime risk. Missing tools or
+  kernel support lead to a skip: `require_command` covers socat, ethtool
+  and nstat, and setup failures return `$ksft_skip`.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Blame: the assert came with d468930a019df ("selftests:
-ublk: handle UBLK_U_IO_PREP_IO_CMDS"), merged for v7.0, so it is in this
-tree. The assert was harmless until the kernel started returning ABORT
-for PREP.
-
-**Step 3.2.** No Fixes: tag. The real trigger is c8b349f9daf6d (patch
-7/12, Cc: stable). It is in this tree as 301e34ccf9a63 and adds
-`UB_STATE_STOPPING`:
-- `__ublk_fetch()` returns `UBLK_IO_RES_ABORT` while it is set
-  (`ublk_drv.c:3356`).
-- Batch PREP goes through `__ublk_fetch()` via `ublk_batch_prep_io()`
-  (`ublk_drv.c:3813`).
-- START_DEV returns -EBUSY while it is set (`ublk_drv.c:4657`).
-
-**Step 3.3.** Of the 12-patch series, 7.3.y already has patches 1–7 and
-12. Patches 8 (refuse to go live), 9 (move control helpers to ctrl.c),
-10 (this one) and 11 (the new race test) are missing. Patch 10 does not
-depend on patch 9: `git apply --check` succeeds on this tree.
-
-**Step 3.4.** Ming Lei maintains ublk and wrote both this fix and the
-kernel change.
-
-**Step 3.5.** It needs no other commit. Everything it uses exists here:
-`UBLKS_T_STOPPING` (`kublk.h:250`), `ublk_dbg`, `UBLK_DBG_IO_CMD`
-(`utils.h:87`). It can be applied on its own.
+- **3.1 Blame.** Record: not applicable to a new file. The code it tests
+  is `gre_gro_complete()`, buggy since FOU gained GRO (afe93325bc02).
+  That commit is in this tree.
+- **3.2 Fixes: tag.** Record: none on this commit. The companion fix is
+  upstream 718f364a20ec. In this tree it is 0553db6c101bf, "gre: keep
+  the UDP tunnel GSO type when completing GRO", which changes `gso_type
+  =` to `|= SKB_GSO_GRE`. 3d010c8031e3, the commit that turned the
+  forwarding bug into a local-receive bug too, is also in this tree.
+- **3.3 Related commits.** Record: this is 2/2 of a two-patch series;
+  1/2 is already in 7.3.6.
+- **3.4 Author.** Record: Brad Fitzpatrick (Tailscale) wrote both
+  patches.
+- **3.5 Dependencies.** Record: the test needs these `lib.sh` helpers:
+  `setup_ns`, `cleanup_all_ns`, `log_test`, `log_test_skip`,
+  `check_err`, `ret_set_ksft_status`, `wait_local_port_listen` (ns,
+  port, proto) and `require_command`. All of them exist in this tree
+  with matching signatures.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.**
-- `b4 dig` found v1 (Josef's 4-patch set), v2 (11 patches) and v3 (12
-  patches). The applied version is v3 10/12.
-- Jens applied all 12 on 2026-10-15.
-- Changelog for v2: "kublk: stop a batch thread when PREP_IO_CMDS is
-  aborted, instead of asserting and leaving `kublk add` waiting forever
-  (Josef)".
-- No NAKs. No stable nomination for this patch specifically.
-
-**Step 4.2.** Posted to linux-block and handled by Jens. Reviewed in
-practice by Josef.
-
-**Step 4.3.** Josef's report (2026-10-05, the Closes: link) ran the
-series with KASAN and lockdep. His point 1: with the STOPPING check, a
-batch PREP racing STOP_DEV completes with -ENODEV. kublk asserts, the
-daemon aborts before writing the start eventfd, and the parent of `kublk
-add` hangs in `eventfd_read()` forever. His ADD vs STOP_DEV/DEL_DEV race
-script "hangs on the first or second iteration with -b". He gave his
-Tested-by "with kublk fixed for 1". So the reporter made the kublk fix a
-condition of testing the kernel change.
-
-**Step 4.4.** This is one patch of the series. The parts of the series
-it depends on (patch 7) are already in this tree.
-
-**Step 4.5.** A lore search found only v2, v3 and the 7.4 pull. Nothing
-on the stable list.
+- **4.1 Submission.** Record: `b4 dig -c d0eb9632fd987 -a` matched by
+  patch-id to v1 `[PATCH net 0/2] gre: merged GRE-over-FOU/GUE packets
+  are dropped`. There was only one revision.
+- **4.2 Reviewers.** Record: davem, kuba, pabeni, horms, Shuah Khan,
+  Willem de Bruijn, Antoine Tenart, netdev and linux-kselftest were on
+  Cc. Eric Dumazet gave Reviewed-by on 1/2 ("Nice catch, thanks").
+  Patchwork-bot shows the series applied to net on 2026-10-17.
+- **4.3 Bug report.** Record: none linked. The fix's changelog has the
+  author's own measurements: about 26 s with ~9.7k UDP errors before,
+  and 0.2–0.4 s after.
+- **4.4 Series.** Record: two patches; the fix is already backported
+  here.
+- **4.5 Stable discussion.** Record: grepping the saved thread for
+  "stable" found nothing, and no objections were raised.
 
 ## Phase 5: Code semantics
 
-**Steps 5.1–5.3.**
-- Call chain: `ublk_batch_compl_commit_cmd()` ← `ublk_batch_compl_cmd()`
-  ← CQE reaping in each kublk I/O thread, during batch-mode setup and
-  I/O.
-- The thread posts `ready` before PREP (`kublk.c:1081`). The main thread
-  then calls START_DEV.
-- With the fix, START_DEV gets -EBUSY, the code goes to `fail_start`,
-  and the parent receives the error.
+- **5.1–5.4 Functions and reachability.** Record: not applicable; no
+  kernel functions change. The fix it covers is reachable by anyone
+  using FOU/GUE GRE tunnels (for example Tailscale-style setups) with
+  GRO on the receiving device.
+- **5.5 Similar tests.** Record: `gre_gso.sh` and `fou_mcast_encap.sh`
+  already exist, but neither covers GRO of GRE inside FOU/GUE.
 
-**Step 5.4.** You reach it by running `kublk add -b` while a
-STOP_DEV/`kublk del` is issued at the same moment. The test suite itself
-is the only user.
+## Phase 6: Local tree
 
-**Step 5.5.** It matches the existing FETCH failure handling in the same
-file.
-
-## Phase 6: This tree (v7.3.6)
-
-**Step 6.1.**
-- `git describe` gives v7.3.6.
-- The buggy assert is present.
-- The kernel behaviour that triggers it is present via 301e34ccf9a63.
-- So this tree has the mismatch.
-
-**Step 6.2.** It applies cleanly (`git apply --check` passes).
-
-**Step 6.3.** No other fix for this is in the tree.
+- **6.1 Tree and code.** Record: `git describe` gives v7.3.6. The code
+  under test, and its fix, are present.
+- **6.2 Apply.** Record: `git apply --check` of the upstream commit
+  d0eb9632fd987 exits 0, so it applies cleanly, including the Makefile
+  hunk between `fin_ack_lat.sh` and `fou_mcast_encap.sh`.
+- **6.3 Already present?** Record: `fou_gre_gro.sh` is not in this tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Selftests for ublk (block). This is peripheral; it only
-matters to people running the ublk selftests or kublk.
-
-**Step 7.2.** Very active: 13 ublk commits in 7.3.y since v7.3.
+- **7.1 Subsystem.** Record: networking selftests. The code under test
+  is in net/ipv4 and net/ipv6 GRO (IMPORTANT).
+- **7.2 Activity.** Record: the `selftests/net` area is active, and
+  several selftest commits have already landed in 7.3.y.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Affects people running the ublk selftests or kublk in
-batch mode on 7.3.y.
+- **8.1 Who is affected.** Record: only people running kselftests. The
+  kernel is unchanged.
+- **8.2 Triggers.** Record: it runs when the kselftest net suite runs
+  (LKFT, KernelCI and similar).
+- **8.3 Severity.** Record: none for the kernel. The value is a
+  regression guard for a fix that is already backported. That fix stops
+  merged packets from being dropped, which slowed TCP over FOU/GUE GRE
+  tunnels to about one segment per round trip.
+- **8.4 Risk vs. benefit.** Record: low but real benefit (stable CI can
+  confirm 0553db6c101bf works and catch it regressing). Risk is
+  essentially zero (test only, skips when tools are missing).
 
-**Step 8.2.** Trigger: STOP_DEV racing a batch-mode `kublk add`. It is
-timing-dependent, but Josef hit it in one or two iterations. No test in
-7.3.y does this race explicitly (patch 11, which adds that test mode,
-isn't here). It needs privileges for ublk control.
+## Phase 9: Synthesis
 
-**Step 8.3.**
-- Failure: the test daemon aborts and the controlling `kublk add` hangs
-  forever, which also leaves the test harness stuck.
-- Severity: MEDIUM. It is a test-infrastructure hang, not a kernel
-  crash.
+**9.1 Evidence for:**
+- It is the companion test, patch 2/2, for a fix already in 7.3.6.
+- It applies cleanly and every helper it needs is present.
+- There is no kernel code change.
+- 7.3.y already took tests added alongside fixes: 3acb86bdf4d70 (bpftool
+  btf dump tests) and 5bcdf3c18c347 (ftrace event-filter-incomplete.tc).
 
-**Step 8.4.** The benefit is small but real: it keeps the selftest tool
-in this tree matching the kernel behaviour this tree ships. The risk is
-essentially zero, because no kernel code changes and the patch is 10
-lines in a selftest. The ratio is favourable.
+**Evidence against:** by itself it fixes no bug.
 
-## Phase 9: Decision
+**9.2 Stable rules:**
 
-**Step 9.1.**
-- For:
-  - It fixes a hang in kublk that only exists because a Cc: stable
-    kernel fix (c8b349f9daf6d) was backported to this tree.
-  - The reporter required it alongside that kernel fix.
-  - It is tiny, copies an existing pattern, applies cleanly and needs
-    nothing else.
-  - It touches no kernel code.
-- Against:
-  - Test-only.
-  - Needs a deliberate STOP_DEV-vs-add race; no in-tree 7.3.y test does
-    that race.
-- Unresolved: I did not run the selftests on 7.3.6.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Correct and tested | PASS (author ran it under virtme-ng) |
+| 2 | Fixes a bug | FAIL on its own; it is test coverage for a
+backported fix |
+| 3 | Important issue | Not applicable (the fix it tests addresses
+dropped packets) |
+| 4 | Small and contained | PASS (165 lines, test only) |
+| 5 | No new feature or API | PASS |
+| 6 | Applies to this tree | PASS |
 
-**Step 9.2.**
-1. Obviously correct: PASS. It is the same pattern as the FETCH failure
-   path.
-2. Real bug: PASS. Josef reproduced the hang.
-3. Important: PASS as a selftest fix. It is a permanent hang of the test
-   tool after a stable kernel change; it is not a kernel crash.
-4. Small: PASS (+10/−3, one file).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+**9.3 Exception category.** Record: none formally. It belongs to the
+regular practice of taking a fix's selftest along with the fix.
 
-**Step 9.3.** It is in the selftest-fix category: it keeps the in-tree
-selftests in step with kernel behaviour backported to this tree.
-
-**Step 9.4.** YES.
+**9.4 Decision.** Record: YES. The fix is already in 7.3.6, so this test
+is how stable CI checks that it works and stays fixed. It applies
+cleanly, every helper exists, it cannot affect the running kernel, and
+this tree already took similar tests.
 
 ## Verification
-- [Phase 1] Read the full commit (9703575564aa7 in origin/master,
-  v7.4-rc5) and its tags.
-- [Phase 2] Diff touches only `ublk_batch_compl_commit_cmd()`. Confirmed
-  `ublk_assert` calls `assert()` (`utils.h:125`), and FETCH failures
-  already set `UBLKS_T_STOPPING`.
-- [Phase 3] Blame on the assert gives d468930a019df (for-7.0 merge).
-  `git log v7.3..HEAD` shows 301e34ccf9a63 = upstream c8b349f9daf6d is
-  in 7.3.y. Commits 7bf71ecab1c22, cdf6e5de86a91 and bcab0b98566b8 are
-  not in it.
-- [Phase 3] Kernel side in this tree: `__ublk_fetch()` returns ABORT on
-  STOPPING (`ublk_drv.c:3356`), batch PREP calls it (`ublk_drv.c:3813`),
-  START_DEV returns -EBUSY on STOPPING (`ublk_drv.c:4657`).
-- [Phase 4] `b4 dig -a`: v1/v2/v3 found. Saved and read the v3 thread:
-  cover letter, patch 10, and Jens's "Applied" mail listing all 12 SHAs.
-- [Phase 4] `lei q` fetched Josef's Closes: message, describing the
-  assert, the abort and `kublk add` stuck in `eventfd_read()`. His
-  Tested-by was conditional on the kublk fix.
-- [Phase 4] `lei q` on the subject found only v2, v3 and the 7.4 pull.
-  No stable-list discussion.
-- [Phase 5] Read `__ublk_io_handler_fn()`, `ublk_thread_is_done()` and
-  the START_DEV failure path in `kublk.c` to confirm the clean-stop
-  flow.
-- [Phase 6] `git apply --check` of the upstream diff on v7.3.6 succeeds.
-- [Phase 6] grep of the 7.3.y test scripts: no test races STOP_DEV
-  against `add -b`.
-- UNVERIFIED: did not build or run the ublk selftests on this tree.
+- [Phase 1] Read the upstream commit d0eb9632fd987: SoBs from Brad
+  Fitzpatrick and Jakub Kicinski, a Link: tag, no Fixes:.
+- [Phase 2] Diffstat: Makefile +1, new `fou_gre_gro.sh` +164, no kernel
+  code.
+- [Phase 3] `git show 0553db6c101bf`: the companion fix (upstream
+  718f364a20ec) is in 7.3.6.
+- [Phase 3] `git merge-base --is-ancestor`: afe93325bc02 and
+  3d010c8031e3 are both in HEAD.
+- [Phase 3] `lib.sh`: all eight helpers the script uses exist, and
+  `wait_local_port_listen` takes (ns, port, proto).
+- [Phase 4] `b4 dig -a`: only v1, a two-patch net series. The saved
+  thread has Eric Dumazet's Reviewed-by on 1/2, the patchwork-bot notice
+  that it was applied, and no stable discussion or objections.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` exits
+  0. The test file is absent in this tree.
+- [Phase 7] `git log --diff-filter=A v7.3..HEAD --
+  tools/testing/selftests/` lists new test files from 3acb86bdf4d70 and
+  5bcdf3c18c347.
+- UNVERIFIED: I did not run the test on a 7.3.6 kernel.
 
 **YES**
 
- tools/testing/selftests/ublk/batch.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ tools/testing/selftests/net/Makefile       |   1 +
+ tools/testing/selftests/net/fou_gre_gro.sh | 164 +++++++++++++++++++++
+ 2 files changed, 165 insertions(+)
+ create mode 100755 tools/testing/selftests/net/fou_gre_gro.sh
 
-diff --git a/tools/testing/selftests/ublk/batch.c b/tools/testing/selftests/ublk/batch.c
-index 00957d55c4494..625a9c32a80b1 100644
---- a/tools/testing/selftests/ublk/batch.c
-+++ b/tools/testing/selftests/ublk/batch.c
-@@ -410,9 +410,16 @@ static void ublk_batch_compl_commit_cmd(struct ublk_thread *t,
- {
- 	unsigned short buf_idx = user_data_to_tag(cqe->user_data);
- 
--	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS))
--		ublk_assert(cqe->res == 0);
--	else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
-+	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS)) {
-+		/* e.g. UBLK_IO_RES_ABORT after STOP_DEV: stop like a FETCH */
-+		if (cqe->res < 0) {
-+			ublk_dbg(UBLK_DBG_IO_CMD, "%s: prep failed %d\n",
-+				 __func__, cqe->res);
-+			t->state |= UBLKS_T_STOPPING;
-+		} else {
-+			ublk_assert(cqe->res == 0);
-+		}
-+	} else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
- 		int nr_elem = user_data_to_tgt_data(cqe->user_data);
- 
- 		ublk_assert(cqe->res == t->commit_buf_elem_size * nr_elem);
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 590b33e16d9fb..55101ed41c524 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -42,6 +42,7 @@ TEST_PROGS := \
+ 	fib_rule_tests.sh \
+ 	fib_tests.sh \
+ 	fin_ack_lat.sh \
++	fou_gre_gro.sh \
+ 	fou_mcast_encap.sh \
+ 	fq_band_pktlimit.sh \
+ 	gre_gso.sh \
+diff --git a/tools/testing/selftests/net/fou_gre_gro.sh b/tools/testing/selftests/net/fou_gre_gro.sh
+new file mode 100755
+index 0000000000000..21ed50f647ae5
+--- /dev/null
++++ b/tools/testing/selftests/net/fou_gre_gro.sh
+@@ -0,0 +1,164 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Test that GRE packets carried over UDP (FOU or GUE) get through when the
++# receiver merges them with GRO.
++#
++# Send bulk TCP through such tunnels with GRO on at the receiver, and
++# segmentation off at the sender so the receiver gets wire-sized packets
++# to merge, and check that the receiver counts no UDP errors (UdpInErrors
++# or Udp6InErrors). Also check that GRO really merged packets, by comparing
++# the UDP datagrams the receiver delivered with the packets its veth
++# received, so that a setup where GRO doesn't engage skips rather than
++# passes.
++
++source lib.sh
++
++NSEND=""
++NRECV=""
++
++FOU_PORT=5555
++TCP_PORT=9000
++SIZE_MB=4
++
++TUN_S=192.168.99.1
++TUN_R=192.168.99.2
++
++cleanup() {
++	cleanup_all_ns
++}
++
++trap cleanup EXIT
++
++# setup_tunnel creates the namespaces, the veth between them and a GRE
++# tunnel over UDP encapsulation $1 (fou or gue) over IPv$2. It returns
++# $ksft_skip if the kernel or iproute2 can't set it up.
++setup_tunnel() {
++	local encap=$1
++	local family=$2
++	local type=gre
++	local addr_s=10.0.0.1
++	local addr_r=10.0.0.2
++	local fou_args="ipproto 47"
++
++	if [ "$encap" = gue ]; then
++		fou_args=gue
++	fi
++	if [ "$family" = 6 ]; then
++		type=ip6gre
++		addr_s=2001:db8::1
++		addr_r=2001:db8::2
++		fou_args="$fou_args -6"
++	fi
++
++	setup_ns NSEND NRECV || return "$ksft_skip"
++
++	ip link add veth_s netns "$NSEND" type veth \
++		peer name veth_r netns "$NRECV" || return "$ksft_skip"
++	ip -n "$NSEND" addr add 10.0.0.1/24 dev veth_s
++	ip -n "$NRECV" addr add 10.0.0.2/24 dev veth_r
++	ip -n "$NSEND" addr add 2001:db8::1/64 dev veth_s nodad
++	ip -n "$NRECV" addr add 2001:db8::2/64 dev veth_r nodad
++	ip -n "$NSEND" link set veth_s up
++	ip -n "$NRECV" link set veth_r up
++
++	ip netns exec "$NRECV" ethtool -K veth_r gro on || return "$ksft_skip"
++	ip netns exec "$NSEND" ethtool -K veth_s tso off gso off \
++		tx-gre-segmentation off tx-gre-csum-segmentation off \
++		tx-udp_tnl-segmentation off tx-udp_tnl-csum-segmentation off ||
++		return "$ksft_skip"
++
++	# shellcheck disable=SC2086 # $fou_args is several arguments
++	ip netns exec "$NSEND" ip fou add port "$FOU_PORT" $fou_args ||
++		return "$ksft_skip"
++	# shellcheck disable=SC2086
++	ip netns exec "$NRECV" ip fou add port "$FOU_PORT" $fou_args ||
++		return "$ksft_skip"
++	ip -n "$NSEND" link add gre_t type "$type" \
++		local "$addr_s" remote "$addr_r" \
++		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
++		return "$ksft_skip"
++	ip -n "$NRECV" link add gre_t type "$type" \
++		local "$addr_r" remote "$addr_s" \
++		encap "$encap" encap-sport auto encap-dport "$FOU_PORT" ||
++		return "$ksft_skip"
++
++	ip -n "$NSEND" addr add "$TUN_S/30" dev gre_t
++	ip -n "$NRECV" addr add "$TUN_R/30" dev gre_t
++	ip -n "$NSEND" link set gre_t up
++	ip -n "$NRECV" link set gre_t up
++}
++
++# recv_counter prints the sum of the receiver's nstat counters "$@".
++recv_counter() {
++	ip netns exec "$NRECV" nstat -az "$@" |
++		awk '!/^#/ { n += $2 } END { print n + 0 }'
++}
++
++run_test() {
++	local encap=$1
++	local family=$2
++	local name="GRO of GRE in ${encap^^} over IPv$family"
++	local datagrams
++	local packets
++	local errors
++	local pid
++	local rc
++
++	RET=0
++
++	if ! setup_tunnel "$encap" "$family"; then
++		log_test_skip "$name"
++		cleanup_all_ns
++		return
++	fi
++
++	ip netns exec "$NRECV" socat -u \
++		TCP4-LISTEN:"$TCP_PORT",bind="$TUN_R",reuseaddr OPEN:/dev/null &
++	pid=$!
++	wait_local_port_listen "$NRECV" "$TCP_PORT" tcp
++
++	# The timeout only bounds failing runs; passing ones take under a second.
++	dd if=/dev/zero bs=1M count="$SIZE_MB" 2>/dev/null |
++		ip netns exec "$NSEND" timeout 20 \
++			socat -u STDIN TCP4:"$TUN_R":"$TCP_PORT"
++	rc=$?
++
++	# Check the UDP error count rather than the duration, which depends
++	# on the machine.
++	errors=$(recv_counter UdpInErrors Udp6InErrors)
++	check_err "$errors" "$errors UDP errors at the receiver"
++	check_err "$rc" "transfer failed"
++
++	# Without errors, a pass only means something if GRO merged packets:
++	# then the encapsulation socket sees far fewer datagrams than the
++	# veth received packets.
++	datagrams=$(recv_counter UdpInDatagrams Udp6InDatagrams)
++	packets=$(ip netns exec "$NRECV" \
++		cat /sys/class/net/veth_r/statistics/rx_packets)
++	if [ "$RET" -eq 0 ] && [ $((datagrams * 2)) -gt "$packets" ]; then
++		ret_set_ksft_status "$ksft_skip" \
++			"GRO didn't merge: $datagrams UDP datagrams from $packets packets"
++	fi
++
++	log_test "$name"
++	kill "$pid" 2>/dev/null
++	wait "$pid" 2>/dev/null
++	cleanup_all_ns
++}
++
++require_command socat
++require_command ethtool
++require_command nstat
++
++modprobe -q fou
++modprobe -q ip_gre
++modprobe -q fou6
++modprobe -q ip6_gre
++
++run_test fou 4
++run_test gue 4
++run_test fou 6
++run_test gue 6
++
++exit "$EXIT_STATUS"
 -- 
 2.53.0
 
