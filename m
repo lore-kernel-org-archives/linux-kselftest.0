@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873668;
-	b=hIXC+r3+CWtLyK7pYRsKVPvDOkwPOU+nnW1j8yJJut9SRCEaBtPavjiBUkBdpNclkU4z
-	 z+85yfN5h4w8UzpJczT34pyandepH17DGfMO80lNOqwdn1QINe1YiJ4lm+ZoCHaHsLIaG
-	 RihNVmHC/+3SxaRkDGr9nS/BdYH1KoKbUDrbG2m753DnqaOGDUWtMFS+eTu/mASqn4lF1
-	 1AZXBkuWVBYmKflg31zjQZ1h5hLkaLCmQq8P8QFKSuqQ2XXGQ+Svv9bVeE3gmqYGBaxAd
-	 unN7ezzLpqQh9V+bSVBsDvF3F8Eq/A2IAhukw+d5kFdjv7mEkqInaWc9QO7Z87MBIHA==
+	t=1797873732;
+	b=1ur0i9ZHyVOXX/0WsVtVrnv0t+Eo+U/X9S3q6okRhlXDZ1r7/69Y/Q95ya8SgxEC20sX
+	 gGPaoMo3j2ohy8YK7KrcRLG+Y3C+kR4IINBV264x/euOPxAkeCkR1bxi5wWEUU5meCfWS
+	 M2D8h7D+BizYASDW20YLlaY57ayQ+yW3kpCv84JUKTH5kz5B4q7ywpIjRKFXgJ7eDDZky
+	 c322V4vGA6n7OGFSlGTMrvBhuwpluhOUKeHke8IsCrlsQWumtxXy8jY6VLtknoUhYeR6O
+	 1Fpy/cFQS1E3gxGl0i+1z6Au6g/AzLpBLek9aFYjH+VHdjsTVkW26hkT1zDpHlpT5aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
-	b=SVAyLJ3nGazFCEARTe4C833piT91vSc8jWBSLN594aAcE0UKl6uTfYbrBEfOBjcAJmKk
-	 uzv3qu2QVXmORjRQUtyuu90ZwLJk8KuEAJyQEPth4OlgJLErc4K0bxbqnluCmOS9aFPcB
-	 1o3kJDRFHYldE4/6Arb5lPdWV+OEaLWkUof5raW8KA3Smta8Id9opZkAg3LxtDWzodxiX
-	 L14z8UyEcWwGw8a223dB9fGGOr7ov9Yb4uXVJCwoRtjYvLedYWDbvQOdiNI1Qjv6oH7q1
-	 ILk/2/UQeAkvONH0UP74M2Sm3wSjRoFeXYYgCF1sL3RGP78938Ua/xc2mBH5hmd3WNg==
+	bh=Ui8nRM7YfKF6LqW874zgm4UY5SPhQlXIVK7GBfS8hZE=;
+	b=mxrfhi0Ey9pa5A0NzX5bt9BBulzuPgrK2UeJ595QFo0OzXgSGrdJ+1bI7pKnM9f3sJIu
+	 x1Qh7G9PvEN0b+FjRGdLcJUwCCuOpTIaBi9OdYCu9Thb4vfoe74WEJRvIyHb9eGhatA66
+	 V0KjsuAV6kUJbKo/VaC9nDnFT3uyUHr4Yt9zXX9Ax8uo5UChwgTzxkkQvGmvdJshSzHb/
+	 CsUk6RNiu+N+LRTxPUCwKFA51FU+IogUzyHz18OTsXVkIkHqDHPRGGyrThWATtxJYN7mD
+	 e26ps4xydHjgtxpx0TK1VoTLIOQ8gBU1DjLAMqnqlFo4eMetddb4bz4uGUCIdmr895Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPTR7YId;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE22560A0333;
-	Mon, 21 Dec 2026 17:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962E9606F9C1;
+	Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpPffOnh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E211F000DC;
-	Mon, 21 Dec 2026 17:21:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPTR7YId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1201F00AC4;
+	Mon, 21 Dec 2026 17:22:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873668;
-	bh=mSXEbPn7Jy/olr6lRc62FCcM7/U53TR201iw1hORKjc=;
+	s=k20260515; t=1797873732;
+	bh=Ui8nRM7YfKF6LqW874zgm4UY5SPhQlXIVK7GBfS8hZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jpPffOnh2nXg7g0EvtxpXfDDmYgqutPOUkVGnQjkc4cK5FqjKmwq97oOeF0QQHhLd
-	 nhMx1ZhosQTEr0+qZKV7j/A20uMoqjw0A81mnpCa+koGzFySrScjhluKl3ItqjQNSs
-	 FdtDkuGM3vlYhym6BM5g8s2Brj9zmRxoQqiawLy33SKSIKRJIt+5/WyALxJkmVN2+D
-	 cRU6umIsH5UwNGLsoynpkMIihzrbOKpMHfiqsGHeeWP8V6pvd77Y+tXlhMk5Jdbfon
-	 XzjMWMpm99MYPuNrCdIqhbwWq9BSjDN2SVO/H2wtI60pEO+EuecYSvKPmfoQpYrVsV
-	 Oo0TB/23QgVuA==
+	b=DPTR7YId09KeVZG7YKI9bpi3M4NqiMkpCBViYfPQ+okWx3P+zHWabmsdNN24NUEnI
+	 Wqna1d5FBopxF8QnrBNHK9jpI2VJu/d8nBjSJmhIKv7+wsELpDUqbqFXYMqePb/Kqo
+	 Ez0EYgwIz1Mwx8MCR5mmmiEoB1rkasoylxMTd7E8Uk3oKnfIJc0x6sKXFU+jSN1GYq
+	 XgwvYDiY+3bIvMHySZdOZc8Ut93yysguvvdhtCqDBbHDAB3My/ojbTjjwDTiUseuRI
+	 tOoh4a6BBnHIu1Luc191wKcdtTA59wBrVK/2Lp8/WcGmQJRTo95leWZ1V4VpWYtZmg
+	 rU2wbb3TWjPIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alessio Faina <alessio.faina@canonical.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Disha Goel <disgoel@linux.ibm.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	shuah@kernel.org,
-	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/net: skip srv6_end_dt[4/6]_l3vpn_test.sh if vrftable not available
-Date: Mon, 21 Dec 2026 11:52:51 -0500
-Message-ID: <20261221171316.1184659-256-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/filesystems/openat2: fix O_LARGEFILE definitions for non-arm64 architectures
+Date: Mon, 21 Dec 2026 11:53:27 -0500
+Message-ID: <20261221171316.1184659-292-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,378 +70,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alessio Faina <alessio.faina@canonical.com>
+From: Disha Goel <disgoel@linux.ibm.com>
 
-[ Upstream commit 6a64e9d76a794aacbe06f5a3fbf4e5d4542392f7 ]
+[ Upstream commit caddcdb829b212595114ce21d2bc48edcb90a260 ]
 
-In case iproute2 is older than version 5.11.0, released ~Feb 23, 2021,
-the vrftable support is not available and the tests
-contained in the following 2 test files
- - srv6_end_dt4_l3vpn_test.sh
- - srv6_end_dt6_l3vpn_test.sh
-are failing in some kernel backports.
-This is the result of one of those tests in an unsupported environment:
+The openat2_test.c code previously hardcoded O_LARGEFILE to 0x8000 on
+all architectures other than arm64 (aarch64).
 
- ##########################################################################
- TEST SECTION: SRv6 VPN connectivity test among hosts in the same tenant
- ##########################################################################
+However, on several architectures this value is different. For example,
+on PowerPC (including ppc64le), O_LARGEFILE is defined as 0x10000,
+whereas 0x8000 is actually O_NOFOLLOW.
 
-    TEST: Hosts connectivity: hs-t100-1 -> hs-t100-2 (tenant 100)    [FAIL]
+This mismatch caused the flag_validation test case to pass
+O_PATH | O_NOFOLLOW instead of O_PATH | O_LARGEFILE. Since
+O_PATH | O_NOFOLLOW is a valid and compatible flag combination, the
+kernel successfully opened the file instead of failing with -EINVAL,
+causing a false test failure on PowerPC.
 
-    TEST: Hosts connectivity: hs-t100-2 -> hs-t100-1 (tenant 100)    [FAIL]
+Fix this by introducing proper architecture-specific definitions for
+O_LARGEFILE matching their respective UAPI asm/fcntl.h values.
 
-    TEST: Hosts connectivity: hs-t200-3 -> hs-t200-4 (tenant 200)    [FAIL]
-
-    TEST: Hosts connectivity: hs-t200-4 -> hs-t200-3 (tenant 200)    [FAIL]
-
-The test installs a route with the vrftable feature; if this feature is
-not available, the approach taken is to skip the test rather than
-failing it.
-
-Signed-off-by: Alessio Faina <alessio.faina@canonical.com>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20260907100631.1923148-1-alessio.faina@canonical.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Disha Goel <disgoel@linux.ibm.com>
+Link: https://patch.msgid.link/20260917095707.16986-1-disgoel@linux.ibm.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a64e9d76a79` to the checked-out Linux v7.3.6 tree.** With
-iproute2 5.5.0, I reproduced four false connectivity failures in each
-selftest. The patch made both scripts return kselftest’s skip code `4`.
-With iproute2 7.3.0, both scripts passed all 18 checks before and after
-the change in the validation runs described below. The patch applies
-cleanly.
+**Backport `caddcdb829b2` to the checked-out v7.3.6 tree.** I ran the
+original and patched `openat2.flag_validation` binaries as UID 65534 in
+the same ppc64le guest running Debian’s 7.3.6 kernel. The original
+expected `-EINVAL` (`-22`) and received file descriptor `3`, failing the
+test. The patched binary passed with no skips. The change applies
+cleanly and touches only the selftest.
 
-### Phase 1 — Commit message
+The patch has a coverage gap worth recording. PA-RISC GCC defines
+`__hppa__`, so it misses the new `__parisc__` branch. ARM32 and m68k
+also retain an incorrect fallback. All three mismatches predate the
+candidate.
 
-- **1.1 Record:** Subsystem `selftests/net`, action `skip`. Check
-  whether the environment can install the required SRv6 route before
-  running the End.DT4 or End.DT6 VPN test.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alessio
-  Faina <alessio.faina@canonical.com>`, `Reviewed-by: Andrea Mayer
-  <andrea.mayer@uniroma2.it>`, the `Link` below, and `Signed-off-by:
-  Jakub Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260907100631.1923148-1-
-  alessio.faina@canonical.com)
-- **1.3 Record:** Before iproute2 5.11.0, the route parser rejects
-  `vrftable`. Setup continues without the decapsulation routes, and the
-  same-tenant pings fail in both directions for tenants 100 and 200. The
-  original report identifies `5.15.0-139-generic` as the kernel on which
-  the author observed this. The relevant version boundary is in the
-  userspace tool. [Original report and maintainer
-  diagnosis](https://lkml.rescloud.iu.edu/2608.3/06508.html)
-- **1.4 Record:** This is an explicit test-result correctness fix. The
-  existing failure tells the operator that VPN connectivity failed even
-  though setup could never establish the VPN being tested.
+## Phase 1 — Commit message
 
-### Phase 2 — Diff
+- **1.1 Record:** Subsystem `selftests/filesystems/openat2`. Action
+  `fix`. The stated intent is to supply the kernel ABI value of
+  `O_LARGEFILE` to the existing flag-validation test.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Disha Goel
+  <disgoel@linux.ibm.com>`, `Link: https://patch.msgid.link/202609170957
+  07.16986-1-disgoel@linux.ibm.com`, and `Signed-off-by: Christian
+  Brauner (Amutable) <brauner@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+  trailers. [Original submission](https://patch.msgid.link/2026091709570
+  7.16986-1-disgoel@linux.ibm.com)
+- **1.3 Record:** On PowerPC, `0x8000` means `O_NOFOLLOW`. The test
+  therefore asks the kernel to perform a valid `O_PATH | O_NOFOLLOW`
+  open while expecting `-EINVAL`. The author reports a false failure on
+  PowerPC, including ppc64le. The message gives no affected release or
+  crash trace. [PowerPC flag definitions](/home/sasha/linux-
+  cve/arch/powerpc/include/uapi/asm/fcntl.h:5)
+- **1.4 Record:** This is an explicit correctness fix. The diff also
+  corrects the bit the test masks when comparing successful `F_GETFL`
+  results, a second use the message does not mention. [Flag
+  comparison](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:281)
 
-- **2.1 Record:** `srv6_end_dt4_l3vpn_test.sh` and
-  `srv6_end_dt6_l3vpn_test.sh` each gain 21 lines, for **42 additions
-  and zero deletions**. Each gains one shell function and one top-level
-  call.
-- **2.2 Record:** Previously, passing the root, `ip`, and VRF sysctl
-  checks led straight to topology setup. Each new hunk inserts a probe
-  at that point. It creates a temporary network namespace, enables VRF
-  strict mode, brings up a VRF bound to table 100, and tries to install
-  an IPv6 route using the script’s own `End.DT4` or `End.DT6` action.
-  Both branches call `cleanup_ns`. A rejected route exits `4`; a
-  successful probe proceeds to the existing tests.
-- **2.3 Record:** The bug is a missing prerequisite check. An executable
-  `ip` and an available VRF sysctl do not establish that the installed
-  `ip` understands the route syntax. Trying the route also handles
-  versions that parse the feature before advertising it in help.
-  [Maintainer’s explanation](https://lore.kernel.org/netdev/202608280423
-  57.1d6e802448752a8fdff5a485@uniroma2.it/)
-- **2.4 Record:** The fix is contained and checks the operation both
-  tests need. Its principal weakness is diagnostic precision. **Any**
-  error from the probe’s route addition becomes a skip, including a
-  genuine kernel route-installation regression. The command suppresses
-  its error output. Packet-forwarding failures after a successful probe
-  still reach the existing assertions.
+## Phase 2 — Diff
 
-### Phase 3 — Git history
+- **2.1 Record:** One file,
+  `tools/testing/selftests/filesystems/openat2/openat2_test.c`, with 9
+  insertions and 1 deletion in one preprocessor hunk. No function body
+  changes.
+- **2.2 Record:** Previously only AArch64 received `0x20000`. The
+  candidate extends that branch to Alpha and adds branches for PowerPC
+  (`0x10000`), SPARC (`0x40000`), MIPS (`0x2000`), and PA-RISC
+  (`0x800`). The fallback remains `0x8000`. These definitions feed both
+  the negative test input and the successful-open flag comparison.
+- **2.3 Record:** The bug is an architecture-specific ABI constant
+  error. The local VFS permits `O_NOFOLLOW` alongside `O_PATH` and
+  rejects `O_LARGEFILE` alongside `O_PATH`. Selecting the correct bit
+  makes the negative case test the intended rule. [Allowed
+  flags](/home/sasha/linux-cve/fs/open.c:1184) · [Rejection
+  check](/home/sasha/linux-cve/fs/open.c:1278)
+- **2.4 Record:** The five newly specified numeric values match their
+  local UAPI headers. Compiler checks confirmed the intended selection
+  on PowerPC, Alpha, SPARC, and MIPS. PA-RISC GCC still selects
+  `0x8000`. ARM32 and m68k also select `0x8000` although their headers
+  specify `0x20000`. The stale `XXX` comment remains. These limitations
+  do not undo the verified PowerPC correction.
 
-- **3.1 Record:** Blame attributes both the unguarded route commands and
-  the original prerequisite checks to Andrea Mayer’s `2195444e09b4` for
-  DT4 and `2bc035538e16` for DT6. Both first appeared in the v5.11
-  development cycle and are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The two introduction
-  commits were verified independently through blame, their diffs, and
-  ancestry.
-- **3.3 Record:** Relevant local changes include `7844ec21a915` for
-  kselftest skip codes, `7b2d941c81bc` and `792cd1dbc8a2` for unique
-  namespaces, and `3f68f59e9593` for using `setup_ns` in SRv6 tests. The
-  candidate is a standalone patch.
-- **3.4 Record:** Faina previously fixed the sibling End.DT46 selftest’s
-  iproute2 prerequisite in `6217246bc5bf`. Mayer authored both tests
-  under review and is their listed SRv6 maintainer. [Local MAINTAINERS
-  entry](/home/sasha/linux-cve/MAINTAINERS:19230)
-- **3.5 Record:** Both scripts already source `lib.sh`, which supplies
-  `setup_ns`, `cleanup_ns`, and `ksft_skip=4`. No prerequisite backport
-  is needed. [Namespace helpers](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib.sh:189)
+## Phase 3 — Git history
 
-### Phase 4 — Mailing-list review
+- **3.1 Record:** `git blame` attributes both the `0x8000` fallback and
+  the negative test case to `b28a10aedcd4d`, “selftests: add openat2(2)
+  selftests.” Ancestry checks place it after v5.5 and in v5.6-rc1,
+  establishing v5.6 as its first mainline release. It is an ancestor of
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The blame-
+  identified origin and its local ancestry were verified independently.
+- **3.3 Record:** `d538ddb97e066` corrected AArch64 in 2021. Later
+  changes moved the test (`fe087927046cd`), migrated it to the harness
+  (`215be76e025d1`), and added `OPENAT2_REGULAR` coverage
+  (`6045a75399b45`). The PowerPC fallback survived each change.
+- **3.4 Record:** Disha Goel has other filesystem selftest
+  contributions, including `f8f42dbbb9c60` and `5550456dad376`. The same
+  submission included `26915b4664906`, a separate mount-namespace test
+  fix. `MAINTAINERS` identifies Christian Brauner as a VFS maintainer
+  and Shuah Khan as the selftest framework maintainer. [VFS
+  entry](/home/sasha/linux-cve/MAINTAINERS:10061) · [Selftest
+  entry](/home/sasha/linux-cve/MAINTAINERS:14225)
+- **3.5 Record:** No prerequisite was identified. The candidate edits
+  existing definitions, its parent’s file is byte-identical to the local
+  file, and its companion edits `resolve_test.c`.
 
-- **4.1 Record:** `b4 dig` matched v3 by patch ID. The threads establish
-  three revisions. V1 checked help text and included DX4/DX6. Mayer
-  identified the parser-versus-help distinction and explained why the DX
-  tests were outside scope. V2 probed a real route in the two DT tests.
-  V3 corrected the subject and commit message. Mayer reviewed v3. I
-  found no outstanding objection or reviewer stable nomination in those
-  threads. [V1 discussion](https://lore.kernel.org/netdev/20260824091537
-  .2305107-1-alessio.faina@canonical.com/) · [V2 review](https://lore.ke
-  rnel.org/netdev/20260904202546.a888aad9efbbf113aa1db900@uniroma2.it/)
-  · [V3 review](https://lore.kernel.org/netdev/20260909152418.b94e314757
-  b1a88dd5400b17@uniroma2.it/)
-- **4.2 Record:** Original recipients included Mayer, Kicinski, David
-  Miller, Eric Dumazet, Paolo Abeni, Shuah Khan, Simon Horman, and the
-  netdev, linux-kselftest, and linux-kernel lists. Mayer supplied the
-  recorded review.
-- **4.3 Record:** Faina supplied the route-parser error and packet-loss
-  output, then reported testing the proposed route probe with multiple
-  iproute2 versions. The discussion documents one reporter. [Bug
-  report](https://lore.kernel.org/netdev/ao7S04LkWVXAQpgq@cicciput/) ·
-  [Author’s probe
-  results](https://lore.kernel.org/netdev/apbe0PAvaes977l-@cicciput/)
-- **4.4 Record:** V3 contains one patch. The earlier End.DT46 change is
-  related precedent and supplies no code dependency.
-- **4.5 Record:** Searches of the stable archive by subject and by
-  script name plus `vrftable` found no matching stable-specific
-  discussion. That search result carries no weight in the technical
-  verdict.
+## Phase 4 — Mailing list
 
-### Phase 5 — Code paths
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
+  dig -a` found one revision, v1, patch 1/2. Brauner reported applying
+  the series to his VFS tree. The retrieved thread contains no
+  objection, requested revision, or stable nomination for patch 1. [Subm
+  ission](https://patch.msgid.link/20260917095707.16986-1-
+  disgoel@linux.ibm.com) · [Maintainer
+  reply](https://lore.kernel.org/all/20260925-entwurf-zierde-
+  ohrfeigen-551cda0dfa2b@brauner/)
+- **4.2 Record:** `b4 dig -w` listed Disha Goel, Shuah Khan, Aleksa
+  Sarai, Christian Brauner, `linux-kselftest`, and `linux-kernel`. The
+  independent testing reply explicitly covers only patch 2. [Testing rep
+  ly](https://lore.kernel.org/all/20260924063947.1824408-1-
+  andy23320@yahoo.com/)
+- **4.3 Record:** The linked submission is the author’s PowerPC failure
+  report. The targeted archive search found the same four-message
+  thread. A separate reporter and affected-user count remain unverified.
+- **4.4 Record:** Patch 2 makes `/tmp` a mountpoint for `resolve_test`.
+  The PowerPC before-and-after test passed with patch 1 alone.
+  [Companion patch](https://lore.kernel.org/all/20260917095707.16986-2-
+  disgoel@linux.ibm.com/)
+- **4.5 Record:** Date- and subject-limited stable-list searches found
+  no matching discussion. A broader keyword query returned nonspecific
+  results. I found no stable-specific technical objection or
+  endorsement.
 
-- **5.1 Record:** The only new function is
-  `test_vrftable_supp_or_ksft_skip()`, defined separately in each
-  script.
-- **5.2 Record:** Each definition has one caller, at script startup
-  after the VRF sysctl check. Both scripts are registered in the network
-  selftest `TEST_PROGS` list. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/net/Makefile:94)
-- **5.3 Record:** The probe calls the existing namespace helpers and
-  `ip`. On the original path, `setup()` calls `setup_vpn_config()` four
-  times. Each installation of the decapsulation route is unchecked, and
-  execution continues to the routing-rule setup. [DT4
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh:295) · [DT6
-  route](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh:305)
-- **5.4 Record:** The observed failure path is `host_vpn_tests()` →
-  `check_and_log_hs_connectivity()` → `check_hs_connectivity()` →
-  `ping`. `log_test()` records the unexpected ping status and sets the
-  script result to `1`. This path runs when an operator or test runner
-  invokes the selftest.
-- **5.5 Record:** `srv6_encap_lookup_l3vpn_test.sh` already probes route
-  installation in a temporary namespace. The DT46 sibling checks `ip`
-  help for its particular action. The maintainer explained why that help
-  check would incorrectly skip supported DT4/DT6 environments. [Existing
-  route probe](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_encap_lookup_l3vpn_test.sh:966) ·
-  [DT46 check](/home/sasha/linux-
-  cve/tools/testing/selftests/net/srv6_end_dt46_l3vpn_test.sh:539)
+## Phase 5 — Code semantics
 
-### Phase 6 — Applicability to this checkout
+- **5.1 Record:** No function is added or edited. The affected consumer
+  is `TEST_F(openat2, flag_validation)`. [Test body](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:161)
+- **5.2 Record:** The kselftest harness registers the fixture test and
+  invokes it from the test executable. The selftests Makefile lists
+  `filesystems/openat2` as a target. [Harness](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest_harness.h:406) ·
+  [Target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:41)
+- **5.3 Record:** The test calls `sys_openat2()`, which calls
+  `raw_openat2()` and converts a syscall failure to negative `errno`.
+  The successful-open path calls `fcntl(F_GETFL)` and compares returned
+  flags. [Syscall wrapper](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/helpers.h:33) · [Flag
+  readback](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:264)
+- **5.4 Record:** The relevant path is the userspace fixture →
+  `openat2(2)` → `do_sys_openat2()` → `build_open_flags()`. The guest
+  run confirmed reachability without privilege. [Syscall
+  entry](/home/sasha/linux-cve/fs/open.c:1443) · [Validation
+  call](/home/sasha/linux-cve/fs/open.c:1409)
+- **5.5 Record:** A search of `tools/testing/selftests` found this file
+  as the only local selftest defining `O_LARGEFILE`. The same test table
+  already has a positive `O_PATH | O_NOFOLLOW` case, so the old PowerPC
+  negative case duplicates that input with the opposite expectation.
+  [Adjacent cases](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:170)
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. Both unguarded route commands are present.
-- **6.2 Record:** The local script blob IDs match both patch preimages
-  exactly. `git apply --check --index` succeeded. No adjustment is
-  required.
-- **6.3 Record:** Inspection of the scripts and their path-limited
-  history found no equivalent guard. The related DT46 fix covers a
-  separate script.
+## Phase 6 — Local applicability
 
-### Phase 7 — Subsystem context
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The checkout contains both the incorrect fallback and
+  the affected assertion. [Local definition](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:25) ·
+  [Negative case](/home/sasha/linux-
+  cve/tools/testing/selftests/filesystems/openat2/openat2_test.c:188)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The local
+  file and upstream preimage both have blob ID
+  `6f5afbe2d8d3101e2e4ede33e9c09ba4a64759d0`. No backport adjustment is
+  needed.
+- **6.3 Record:** Local path history and the current source confirm that
+  the earlier AArch64 correction is present. The PowerPC definition
+  still falls through to `0x8000`.
 
-- **7.1 Record:** Network kselftests, SRv6/VRF. I rate this **IMPORTANT
-  for network validation**, with the direct impact confined to the two
-  test programs.
-- **7.2 Record:** The last 20 commits under
-  `tools/testing/selftests/net/` show active test development and fixes.
-  The narrower history of these two files shows their last local change
-  was the May 2025 namespace-helper conversion.
+## Phase 7 — Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1 Record:** **IMPORTANT** for filesystem regression testing. The
+  changed file is a userspace test of VFS syscall behavior. The patch
+  changes no production kernel object or interface.
+- **7.2 Record:** The last 20 local commits under
+  `tools/testing/selftests/filesystems` show active maintenance,
+  including overlayfs expectation fixes and mount-namespace tests. Blame
+  establishes that this particular bug is longstanding.
 
-- **8.1 Record:** The affected users are people and CI systems running
-  these two selftests with an `ip` binary that cannot install the
-  required route.
-- **8.2 Record:** The failure is deterministic in the reproduced
-  environment. The scripts require effective UID 0. I exercised them
-  from an unprivileged host account mapped to root inside isolated user,
-  mount, and network namespaces.
-- **8.3 Record:** **MEDIUM for validation.** With Ubuntu iproute2 5.5.0,
-  each original script’s setup rejected all four decapsulation routes,
-  and all four same-tenant checks failed. Both patched scripts returned
-  `4` and left no named namespaces. With iproute2 7.3.0, both suites
-  passed **18/18** before and after the patch using the timing
-  adjustment recorded below.
-- **8.4 Record:** The benefit is reliable interpretation of a
-  demonstrated stable-test failure. Regression risk is low and confined
-  to test coverage. The main trade-off is that an unexpected route-
-  installation error can also produce a skip.
+## Phase 8 — Impact and risk
 
-### Phase 9 — Stable rules and decision
+- **8.1 Record:** The affected population is architecture-specific
+  selftest users. Direct runtime evidence covers ppc64le.
+- **8.2 Record:** Running `openat2.flag_validation` on the PowerPC guest
+  was sufficient. UID 65534 reproduced the original failure and passed
+  the patched test on the same kernel. The trigger is the compiled flag
+  value and requires no race.
+- **8.3 Record:** **MEDIUM for test reliability.** The harness marks the
+  entire `flag_validation` test failed when the kernel correctly opens
+  `.`. The observed consequence is a false regression report. No
+  production crash, corruption, or security failure was observed or
+  claimed.
+- **8.4 Record:** The benefit is a reliable regression test on PowerPC
+  and correct flag selection on additional verified compiler targets.
+  Regression risk is low because the change is confined to one test
+  constant and the generic path is unchanged. The remaining architecture
+  gaps limit coverage.
 
-- **9.1 Record:** Evidence for inclusion is the reproduced false
-  failure, correct skip result, successful supported-tool runs,
-  maintainer review, and exact applicability. The evidence against is
-  the probe’s broad treatment of route errors. Runtime verification used
-  the host kernel `7.3.4+deb14-amd64`; the source and applicability
-  checks used the requested v7.3.6 checkout.
-- **9.2 Record:** The six requested criteria are assessed against the
-  checkout’s [stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+## Phase 9 — Stable decision
 
-| Criterion | Result | Evidence |
+**9.1 Record:** Evidence for backporting includes the unprivileged
+before-and-after reproduction, the exact local preimage, correct PowerPC
+UAPI value, and independence from patch 2. The limitations are test-only
+impact, incomplete architecture coverage, and runtime validation on only
+two architectures. The number of affected users is unknown.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exercised both skip and proceed
-paths with real `ip` binaries. |
-| Fixes a real bug affecting users | PASS | Reproduced the reported
-parser errors and eight false connectivity failures. |
-| Important issue | PASS | Repeated false failures invalidate the
-affected stable validation results. Severity is medium. |
-| Small and contained | PASS | 42 added lines in two shell tests. |
-| No new feature or API | PASS | The only additions are test
-prerequisites. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful indexed apply check. |
+| Obviously correct and tested | PASS for the demonstrated fix | ppc64le
+changed from failure to pass on the same kernel. Patched x86-64 also
+passed. The PA-RISC guard remains ineffective with GCC. |
+| Fixes a real bug affecting users | PASS | An unprivileged run
+reproduced the false failure. |
+| Important issue | PASS for regression testing | The wrong bit
+invalidates an existing syscall validation test on PowerPC. Runtime-
+kernel severity is low. |
+| Small and contained | PASS | One preprocessor hunk, +9/−1, in one
+selftest. |
+| No new features or APIs | PASS | Only the values supplied to existing
+test logic change. |
+| Applies to this tree | PASS | Exact preimage and successful dry-run
+application. |
 
-- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** The demonstrated improvement in test accuracy
-  outweighs the limited risk of a false skip.
+**9.3 Record:** No device-ID, hardware-quirk, DT, build, or
+documentation exception applies. The relevant stable rule is the
+ordinary real-bug criterion. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
-### Verification
+**9.4 Record:** The reproducible PowerPC fix has standalone value for
+v7.3.6. The remaining architecture mismatches are pre-existing and do
+not require delaying it.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit object and trailers. Compared the tagged iproute2
-parser sources. The `vrftable` parsing branch appears in v5.11.0 and is
-absent in v5.10.0. [v5.10.0 parser](https://kernel.googlesource.com/pub/
-scm/network/iproute2/iproute2/+/refs/tags/v5.10.0/ip/iproute_lwtunnel.c)
-· [v5.11.0 parser](https://kernel.googlesource.com/pub/scm/network/iprou
-te2/iproute2/+/refs/tags/v5.11.0/ip/iproute_lwtunnel.c) |
-| 2 | Read both complete diffs, checked `--numstat`, and ran `bash -n`
-on both patched files. Both passed. |
-| 3 | Blamed both route commands and startup checks. Inspected the
-introduction commits, file and author histories, sibling patch, and
-maintainer entry. Ancestry checks placed both introductions in v5.11-rc1
-and local `HEAD`. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. `-a` listed only v3; the
-changelog and separately retrieved mboxes verified v1 through v3. A
-combined `-w -m` invocation was rejected, and both operations succeeded
-separately. Direct archive fetches returned HTTP 403; `b4` recovered the
-review threads, and targeted archive queries returned no stable match. |
-| 5 | Used Git searches and direct shell-source inspection to verify
-callers, callees, startup order, sibling probes, failure logging, and
-the runner’s handling of status `4`. |
-| 6 | Checked the tag, Makefile version, `HEAD` blobs, path history,
-worktree diff, and `git apply --check --index`. The reviewed local files
-matched `HEAD`. |
-| 7 | Read the SRv6 and general networking maintainer entries and
-compared the last 20 network-selftest commits with the history of the
-two scripts. |
-| 8 | Ran both scripts in isolated namespaces. Corrected an initial test
-`PATH` that omitted `sysctl`. An abbreviated one-second DT6 connectivity
-run missed two pings. Runs in normal suite order retained the scripts’
-original connectivity deadlines, shortened only the isolation-ping
-deadline to one second, and passed all 18 checks in both scripts before
-and after the patch. The old-tool skip tests used the complete patched
-scripts. The cause of the two abbreviated-run ping losses is unverified.
-|
-| 9 | Compared the measured outcomes, patch size, applicability, and
-remaining diagnostic risk against the local stable rules. All
-verification commands finished. |
+## Verification
+
+- **Phase 1:** Located `caddcdb829b2` on `origin/master`, verified
+  upstream ancestry, and read its full message and trailers.
+- **Phase 2:** Inspected the diff, numstat, test consumers, and
+  architecture UAPI headers. Preprocessed the candidate block for
+  PowerPC, ppc64le, AArch64, SPARC, MIPS, ARM32, m68k, and x86-64 with
+  Clang. Checked Alpha and PA-RISC with GCC 15 cross-preprocessors. PA-
+  RISC selected `0x8000`; ARM32 and m68k did likewise.
+- **Phase 3:** Ran line-limited blame, rename-following file history,
+  path-limited author and subject searches, original-commit inspection,
+  and release ancestry tests. These identified the v5.6 origin, the
+  AArch64 correction, and the independent companion patch.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four
+  archived messages. Direct web and Atom access failed. The b4/liblore
+  mbox interface recovered the thread and supported the targeted report
+  and stable-list searches.
+- **Phase 5:** Semcode was unavailable. Read the harness, fixture,
+  helpers, VFS validation, and Makefiles directly, and searched sibling
+  selftests for the same definition.
+- **Phase 6:** Checked the release, `HEAD`, local code, blob identity,
+  file history, and patch applicability. The review left the tracked
+  selftest unchanged.
+- **Phase 7:** Checked `MAINTAINERS` and the 20 most recent path-limited
+  filesystem selftest commits.
+- **Phase 8:** The patched native x86-64 test passed 1/1. A PowerPC
+  **user-mode** emulator returned success for both flag combinations and
+  was inconclusive. A **full-system** ppc64le guest running
+  `7.3.6+deb14-powerpc64le` resolved that discrepancy: original 0/1,
+  patched 1/1, zero skips, both as UID 65534. The guest used a Debian
+  kernel build, and the test sources matched the local file and
+  candidate. Runtime behavior on the remaining architectures is
+  unverified.
+- **Phase 9:** Checked the local stable rules against the observed
+  failure, diff scope, test results, and clean application. The guest
+  powered down, all verification commands finished, and the temporary
+  review directory was removed.
 
 **YES**
 
- .../selftests/net/srv6_end_dt4_l3vpn_test.sh  | 21 +++++++++++++++++++
- .../selftests/net/srv6_end_dt6_l3vpn_test.sh  | 21 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
+ .../selftests/filesystems/openat2/openat2_test.c       | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-index a649dba3cb771..037e5fe1da2a6 100755
---- a/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt4_l3vpn_test.sh
-@@ -469,12 +469,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT4 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT4 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
- 
- setup
-diff --git a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-index e408406d84898..9a29e0d6c9125 100755
---- a/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_dt6_l3vpn_test.sh
-@@ -479,12 +479,33 @@ if [ ! -x "$(command -v ip)" ]; then
- 	exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip()
-+{
-+	local nsname
-+
-+	setup_ns nsname
-+	ip netns exec "${nsname}" sh -c "echo 1 > /proc/sys/net/vrf/strict_mode"
-+	ip -netns "${nsname}" link add vrf-100 type vrf table 100
-+	ip -netns "${nsname}" link set vrf-100 up
-+
-+	if ! ip -netns "${nsname}" -6 route add fc00::1/128 \
-+			encap seg6local action End.DT6 vrftable 100 dev vrf-100 2>/dev/null; then
-+		cleanup_ns "${nsname}"
-+		echo "SKIP: SRv6 End.DT6 vrftable not supported"
-+		exit "${ksft_skip}"
-+	fi
-+
-+	cleanup_ns "${nsname}"
-+}
-+
- modprobe vrf &>/dev/null
- if [ ! -e /proc/sys/net/vrf/strict_mode ]; then
-         echo "SKIP: vrf sysctl does not exist"
-         exit $ksft_skip
- fi
- 
-+test_vrftable_supp_or_ksft_skip
-+
- cleanup &>/dev/null
- 
- setup
+diff --git a/tools/testing/selftests/filesystems/openat2/openat2_test.c b/tools/testing/selftests/filesystems/openat2/openat2_test.c
+index 6f5afbe2d8d31..e08c94ce05305 100644
+--- a/tools/testing/selftests/filesystems/openat2/openat2_test.c
++++ b/tools/testing/selftests/filesystems/openat2/openat2_test.c
+@@ -23,8 +23,16 @@
+  * XXX: This is wrong on {mips, parisc, powerpc, sparc}.
+  */
+ #undef	O_LARGEFILE
+-#ifdef __aarch64__
++#if defined(__aarch64__) || defined(__alpha__)
+ #define	O_LARGEFILE 0x20000
++#elif defined(__powerpc__) || defined(__ppc__)
++#define	O_LARGEFILE 0x10000
++#elif defined(__sparc__)
++#define O_LARGEFILE 0x40000
++#elif defined(__mips__)
++#define O_LARGEFILE 0x2000
++#elif defined(__parisc__)
++#define O_LARGEFILE 0x800
+ #else
+ #define	O_LARGEFILE 0x8000
+ #endif
 -- 
 2.53.0
 
