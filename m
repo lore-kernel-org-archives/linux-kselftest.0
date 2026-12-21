@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875271;
-	b=GC9oUwGg7NNKtCgUyGXl1fWO7D3fI8+o4cJ1fpJkVq9tO+HxwnsZMAQOS1ZKjEe4i7mI
-	 EneHZHeEF4gCisgzD90dJKTBu6V4yWnNlBUGoSct5sBLHQoucI8weMlPNzOm7t5xeuIZ9
-	 yO+YYNI4C2veXk99wWUpNNwvoRvzmVeEPud5XQWmGnpYDw6bzP8tUOCLtCbpOfh+cPpps
-	 6DnTEuK+Kr5DV7buZnSaYVUBiC3cUl4XFotXcSourx4V0tvtkxfg5wMZUiK9zAqLoFf6d
-	 CMlWa+Oqa7cP7PseObdVgiCsrOz43gNGVeEdPtpMDPEdI9JMYJBUqm7cWcqH8dgTXFw==
+	t=1797875292;
+	b=KzlsdHpTYJk5MEjtBkZuD2Gv1UybYRciCvh1bgLWEDFOEnMm7i6I5dQ887hsJRRsCgTU
+	 qxpLyqM21qceEUikTQhmKeIGHl7yQYQooBAz/GaOjbq1138gnHa2Wtq3b5GS1eZuG/zjd
+	 CDUAf1Rp7kWNx92VVXMkk+4Z8117XoqK1fPMaayUsrl8KJNdEbt8q/D3OvkceQr0unbly
+	 N2InCCEQMrhR+Gzxw9kFsq6UXATwxXmTTImKnAWV7lLsIrqIb+8mQW96k7g5zDrLut56C
+	 QAz8jciLpfPww0g7lY2ULTPbdBmIX8Y5jwUtHNu1aYxNcco9+P6OMXey6wDTf493eag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
-	b=ek+OoPM+uIS72oAenjnfmhgxMBS0PJNzvZbvjB7v2sHqEPxeGe2LGcgPMnLHW3AaoCm4
-	 IVoqvEQMMwFj2NHKGq6eYCBuGPQqPdH8S8C+SDGifY0HZpgaHczE7gxHzdHWP5xlIf0vT
-	 kqhBUj+k4/oXAdPgKJIgol3JK0BTk09qLYPBNnHtVZ20RnBjI/hA5nIPXDFo0bD0w0sfB
-	 LUKGZSqef5YjP9+h/FXkF6KS3vDPRoeJBzij6f6ChceQM7NWno0JpKG8Lhx+V07U/qT85
-	 Rj8JhQU/TK4KGxm7GuZfwz6LGncd0cp63IIQnMw/nRrXuV4IqiBh2S7EA3zG5jrCnKw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
+	b=l+VIC4xFu+Meb3wSZeNxHUhatyrEwfoD/e5Wbl8Yh3aJUoVWlGedQxuAoU3jMvp0Xtyq
+	 icqCSqqT5i+y47noldpkjsmWxg3F+VSn3jSZZa5qO1L0bNOiRYWPVwwcBuQxAYO4+Vy+8
+	 SttRrc/bRjIb64tPlazZ0ae8xXj7x3kmJHbJJxBUbqHGONcTYm3sisN0r8UvzAHX/ApQu
+	 ++YyuhT89cUKSJRHT2M0CWvZ4Sm6NbwnXygknlZjYEHivf4KRoqelIjAdFJmhqkZEs13P
+	 Wbnxw/Z2tYo7nWpG7Mt3RGWlC+X0M4wPy0+v9YIto7EPYyG8Mz2bLlb4lh+Y6ZCMilw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQ/HT+vq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFB560D31F5;
-	Mon, 21 Dec 2026 17:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70196074F9E;
+	Mon, 21 Dec 2026 17:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6F01F008B4;
-	Mon, 21 Dec 2026 17:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ/HT+vq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC6B1F000D9;
+	Mon, 21 Dec 2026 17:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875271;
-	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
+	s=k20260515; t=1797875292;
+	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nhhm6qowM2HZo0mbkhRgL3ssTiwdOhkbiohWD72qr/aURJmR7YV/sjosimwVG9cFj
-	 2kL2GFph1rVYAmyL8RosjVD/3ZhgWlkk1TQHZ0tccMqbGZXjqZok9dmiN8FEm4h/Ii
-	 RJ/k4XoIiHZ49l4GG4pbLsVdADn5DeQQW7seYuX7rHb2sPh2h9LPHpy3o0pmMj5v7K
-	 8IE454QldBj/BYY78PB1nx63j51FnvRBhQ5I3AfbLcGDiMrRvZJxlurg1FZmR30h+m
-	 tqY2AAt+yfP7jWoMlYqF+CyAZqgpEfBS6PgDoEEbpJQ7YLAsM2+AZ5RPMEDo0vGCII
-	 Sb6rzqMCu4RXw==
+	b=lQ/HT+vqXq1tJ5GapgkpZQpR1qc5DplSEEIG7Y7GxboCOOhgfgnZ1T87WSIuwDK0n
+	 xo5jwQLgBEZsES3uFxUkJVwVIzCygWkRY5OE06NU9HxZIL/7FfhPN4Qnmlark/x9SZ
+	 K418pLugyTTH89nc4pPu3i7Jo3SBTJTh+6OLuKiIl0zGvJkuaaPx6+bWab8sEGmpnx
+	 tABuacn8hAoR2RmBCfqlZ/jBMe033GZIwKaW39FJe4QRlReSsxzFmdRMF/zr+LPNYT
+	 zXdJgBlBlquU8FF3g5aYA1lzk4xGJKFXcGzCulxCgoiJHotNcOaKurJTdxtLDPuXSR
+	 gmih2oTo/E61w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Hannes Laimer <h.laimer@proxmox.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Petr Machata <petrm@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests/bpf: Test narrow read of bpf_tcp_sock u64 fields
-Date: Mon, 21 Dec 2026 12:07:25 -0500
-Message-ID: <20261221171316.1184659-1130-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: vxlan_reserved: add gbp changelink test
+Date: Mon, 21 Dec 2026 12:07:34 -0500
+Message-ID: <20261221171316.1184659-1139-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,237 +75,179 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Hannes Laimer <h.laimer@proxmox.com>
 
-[ Upstream commit 5256161e3573e0e35ac5e12f8ca904cf51e77f5b ]
+[ Upstream commit e7cb2f638f7e4f5f95ca7956566de70e5e915ba3 ]
 
-Add a test that reads the two u64 fields bytes_received and bytes_acked
-at offset + 4 with a u32 load, to make sure such a narrower access is
-rejected with "invalid tcp_sock access".
+On a device created with gbp, run the reserved bit probes before and
+after an unrelated changelink. Check that what the device accepts has
+not changed.
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261017143819.209510-2-jiayuan.chen@linux.dev
+Signed-off-by: Hannes Laimer <h.laimer@proxmox.com>
+Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
+Reviewed-by: Petr Machata <petrm@nvidia.com>
+Link: https://patch.msgid.link/20261023-b4-vxlan-changelink-gbp-v1-2-f0d13951c09b@proxmox.com
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES. This commit only adds a test, and it goes with a fix
-that is already in this tree. In v7.3.6 the test applies cleanly, should
-pass, and changes nothing outside the selftests.
+Applying the analysis checklist to this tree:
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem `selftests/bpf`; verb "Test"; adds verifier tests
-  that a u32 load at offset +4 into the u64 fields `bytes_received` and
-  `bytes_acked` of `bpf_tcp_sock` is rejected.
-  Record: [selftests/bpf] [test] [regression test for narrow-load
-  rejection on bpf_tcp_sock u64 fields]
-- **1.2** Tags: SoB Jiayuan Chen (author), SoB Alexei Starovoitov (BPF
-  maintainer, applied it), Link to patch.msgid.link `...209510-2-...`,
-  which is patch 2/2. There is no Fixes:, Reported-by: or Cc: stable on
-  this patch. Its companion, 1/2 (upstream `af873495cbcb0`), has `Fixes:
-  655a51e536c0` and three Reported-by tags from HUST.
-- **1.3** The body says the test makes sure the narrow access is
-  rejected with "invalid tcp_sock access". It describes no bug of its
-  own; it covers the bug fixed in 1/2. That bug: the verifier accepted
-  the 4-byte read, `bpf_tcp_sock_convert_ctx_access()` emitted no
-  instruction, and the fixup pass hit `verifier_bug()` ("error during
-  ctx access conversion (0)").
-- **1.4** Not a hidden fix. It is a regression test.
+**Phase 1: Commit message**
+- Subject: `selftests: forwarding: vxlan_reserved:`, verb "add". It adds
+  a regression test for a GBP changelink case.
+- Tags: three Reviewed-by on the original posting (Nikolay Aleksandrov,
+  Petr Machata, who wrote `vxlan_reserved.sh`), and Gabriel Goller and
+  Hangbin Liu added Tested-by/Reviewed-by later. Signed off by Paolo
+  Abeni (net maintainer). Link: is patch 2/2 of series `b4-vxlan-
+  changelink-gbp-v1`. No Fixes:, Reported-by or Cc: stable, which is
+  expected for a test.
+- Body: the test creates a vxlan device with `gbp` and runs the
+  reserved-bit probes before and after an unrelated `ip link set ...
+  ageing 300`. It checks that the set of accepted bits does not change.
+- Hidden bug fix? No. This is test-only. The bug fix is patch 1/2.
 
-## Phase 2: Diff analysis
-- **2.1** One file, `tools/testing/selftests/bpf/progs/verifier_sock.c`,
-  +48/−0. It adds two `__naked` programs,
-  `skb_sk_tp_bytes_received_narrow` and `skb_sk_tp_bytes_acked_narrow`,
-  right after `skb_sk_beyond_last_field_2`. Scope: test only.
-- **2.2** Each program gets `skb->sk`, calls `bpf_tcp_sock`, and does
-  `*(u32*)(r0 + offsetof(field)+4)`. Both expect `__failure
-  __msg("invalid tcp_sock access")` and `__failure_unpriv`.
-- **2.3** Category: test coverage, not a code fix.
-- **2.4** It follows the existing `skb_sk_beyond_last_field_2` pattern
-  exactly and has zero kernel runtime risk.
+**Phase 2: Diff**
+- One file, +15/-0: one new entry in `ALL_TESTS`, plus new
+  `gbp_changelink_test_do()` and `gbp_changelink_test()`.
+- No kernel code changes, so runtime risk is zero. It reuses the
+  existing helpers `vxlan_device_add`, `__default_test_do` and
+  `in_defer_scope`.
+- The test expects 25 unreserved bits for GBP. That matches this tree's
+  `VXLAN_GBP_USED_BITS = VXLAN_HF_GBP | 0xFFFFFF` (1 + 24 bits) in
+  `include/net/vxlan.h:114`.
 
-## Phase 3: Git history
-- **3.1** `git log -L` on `bpf_tcp_sock_is_valid_access()` in this tree:
-  the switch came from `655a51e536c09` ("bpf: Add struct bpf_tcp_sock
-  and BPF_FUNC_tcp_sock", v5.1-era). It was then changed by
-  `e6171dcef8a8f`, the 7.3.y backport of `af873495cbcb0` (`[ Upstream
-  commit af873495cbcb0... ]`).
-- **3.2** No Fixes: on this commit. The companion's Fixes: target
-  `655a51e536c0` is in this tree, and so is the companion fix itself.
-- **3.3** Upstream in linus-next the commits are `af873495cbcb0` (fix)
-  followed by `5256161e3573e` (this test), a two-patch series. The fix
-  is in the tree and the test is not (`merge-base --is-ancestor` fails).
-- **3.4** The author has other recent BPF fixes. The maintainer, Alexei,
-  applied the series.
-- **3.5** The test needs only things already here: `__failure_unpriv`,
-  `__msg`, `__imm_const` (bpf_misc.h lines 135–146), the `bpf_tcp_sock`
-  uapi fields, and the verifier message format at
-  `kernel/bpf/verifier.c` ("%s invalid %s access off=%d size=%d"). `git
+**Phase 3: Git history**
+- Companion fix: e3a629477d52a, "vxlan: keep reserved_bits across
+  changelink". It has `Fixes: e4f8647767cf ("vxlan: Track reserved bits
+  explicitly as part of the configuration")`, and e4f8647767cf is in
+  this tree.
+- That fix is **already in v7.3.6** as 4ce635a28e1ea (`[ Upstream commit
+  e3a629477d52a ]`). The `} else if (!changelink) {` change is present
+  at `drivers/net/vxlan/vxlan_core.c:4361`.
+- The local `vxlan_reserved.sh` history goes back to d84b5dccf3ebd,
+  which added the reserved_bits selftest, and includes the later adf_*
+  renames. Comparing this file between HEAD and mainline, the only
+  difference is this 15-line commit.
+- The author (Proxmox) is not the subsystem maintainer. The test was
+  reviewed by the original test author (Petr Machata).
+
+**Phase 4: Mailing list**
+- `b4 dig` found `[PATCH net 2/2]` in the thread "[PATCH net 0/2] vxlan:
+  keep reserved_bits on changelink" (10 messages). It was sent to the
+  `net` fixes tree, not net-next, as a regression test for the fix. The
+  thread has review tags and no objections. Nobody in it nominated it
+  for stable.
+
+**Phase 5: Code semantics**
+- Not applicable beyond the helper check: no kernel functions are
+  touched. Everything the test calls exists locally: `in_defer_scope`
+  (`net/lib/sh/defer.sh:119`), `adf_ip_link_add` (`net/lib.sh:582`),
+  `tc_rule_stats_get` (`net/lib.sh:309`) and `link_stats_get`
+  (`forwarding/lib.sh:947`). The `lib.sh` differences from mainline
+  (`log_test_expected` and others) are not used by this test.
+
+**Phase 6: Local tree**
+- This tree is v7.3.6. Both the buggy code and its fix are present.
+- `git apply --check` passes, so the patch applies cleanly.
+
+**Phase 7: Subsystem**
+- kselftest for net/forwarding (vxlan). It has no runtime effect on
+  users. It matters to CI and to anyone validating stable kernels.
+
+**Phase 8: Impact and risk**
+- Benefit: this tree already carries the vxlan fix, and nothing here
+  tests it. Without this test, a later stable change could bring the
+  regression back unnoticed: GBP packets silently dropped after any
+  changelink. This was a real user-hit bug (ifupdown2).
+- Risk: none for the kernel. The only possible downside is a test
+  failure, and the bit count matches this tree's code.
+
+**Phase 9: Synthesis**
+- For: it is the selftest half of a 2-patch `net` fix series whose fix
+  is already in this tree; it applies cleanly; it changes only test
+  code; it was reviewed by the test's author.
+- Against: it does not fix a kernel bug by itself.
+- Stable rules: (1) correct and tested: PASS (Tested-by, multiple
+  reviews). (2) Real bug: PASS indirectly, since it covers a real user-
+  hit bug whose fix is in this tree. (3) Important: PASS for the bug it
+  covers (silent packet drops). The test itself is not a fix. (4) Small:
+  PASS (+15 lines). (5) No new features or APIs: PASS. (6) Applies:
+  PASS.
+- Exception category: none formally. Stable trees routinely take a
+  selftest that goes with a backported fix.
+
+**Verification**
+- [Phase 1] Read the commit tags and body for e7cb2f638f7e4 on
+  origin/master (v7.4-rc5).
+- [Phase 2] Diff is +15 in one shell script. Confirmed
+  `VXLAN_GBP_USED_BITS` in `include/net/vxlan.h:114` gives 25 bits,
+  matching the test's expected count.
+- [Phase 3] `git merge-base --is-ancestor e4f8647767cf HEAD` succeeded,
+  so the Fixes target is in the tree. 4ce635a28e1ea is the 7.3.y
+  backport of e3a629477d52a, and the `else if (!changelink)` change is
+  at `vxlan_core.c:4361`.
+- [Phase 3] Comparing `vxlan_reserved.sh` between HEAD and origin/master
+  shows only this commit's +15 lines.
+- [Phase 4] `b4 dig -c e7cb2f638f7e4` found the series `[PATCH net 0/2]
+  vxlan: keep reserved_bits on changelink`. The saved mbox has 10
+  messages and none mention stable.
+- [Phase 5] Grepped for each helper the test calls; all exist in the
+  local `lib.sh`, `forwarding/lib.sh` and `lib/sh/defer.sh`.
+- [Phase 6] `git describe HEAD` returns v7.3.6. `git format-patch | git
   apply --check` succeeds.
+- UNVERIFIED: I did not run the selftest on a 7.3.6 kernel.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig`: posted as "[PATCH bpf v2 2/2]". Revisions: v1 was
-  the fix alone (2026-10-16); v2 (2026-10-17) added this test as 2/2 and
-  is the version that was applied.
-- **4.2** The thread mbox has three messages: patch 1/2, patch 2/2 and
-  the patchwork-bot "applied" notice. There were no objections, NAKs or
-  stable discussion.
-- **4.3** The bug report (Closes: in the companion) is the HUST report
-  of the `verifier_bug` WARN.
-- **4.4** This is half of a two-patch series. The fix half is already in
-  this tree, so the test completes the pair.
-- **4.5** I found no stable-list discussion. I did not do a broader
-  search.
-
-## Phase 5: Semantic analysis
-- **5.1–5.4** No kernel functions change. The test exercises
-  `bpf_tcp_sock_is_valid_access()` through
-  `check_mem_access()`/`check_sock_access()` in the verifier. In this
-  tree, `off = offsetof(bytes_received)+4` with size 4 passes the `off %
-  size` check, falls inside `bpf_ctx_range(...bytes_received)`, and
-  fails `size == sizeof(__u64)`. That produces "invalid tcp_sock access
-  off=.. size=4", so the test should pass here. I did not run it.
-- **5.5** The test mirrors the neighbouring `skb_sk_beyond_last_field_*`
-  tests.
-
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The fixed code (`bpf_ctx_range` cases) is
-  present at `net/core/filter.c:7643-7644`.
-- **6.2** Clean apply (verified).
-- **6.3** The companion fix `e6171dcef8a8f` is already here. Without
-  this test, the 7.3.y selftests have no regression coverage for that
-  backported fix.
-
-## Phase 7: Subsystem
-- **7.1** BPF verifier selftests. They don't run in the kernel, but they
-  are the regression coverage for an important subsystem.
-- **7.2** Very active subsystem.
-
-## Phase 8: Impact and risk
-- **8.1–8.3** No effect on users at runtime. The benefit is that people
-  who run BPF selftests on 7.3.y (CI, distros, KernelCI) get coverage
-  for a fix that was backported.
-- **8.4** Benefit: modest, as regression coverage. Risk: essentially
-  none, since this is test-only, 48 lines and applies cleanly.
-
-## Phase 9: Synthesis
-- **For:** It is the companion test for a verifier fix already
-  backported to this tree, so it validates that backport. It applies
-  cleanly, needs no extra prerequisites, and carries no runtime risk.
-  Stable regularly takes selftests that go with backported fixes.
-- **Against:** It doesn't fix a bug itself.
-- **Unresolved:** I did not run the test in this tree. That it passes is
-  inferred from reading `bpf_tcp_sock_is_valid_access()` and the
-  verifier message format.
-
-Stable rules checklist:
-1. Obviously correct and tested: **PASS** (follows the existing test
-   pattern; applied by the maintainer).
-2. Real bug: **PASS**, indirectly: it covers a real verifier_bug WARN
-   that has been fixed in this tree.
-3. Important issue: **PASS**, by association: the companion fixes a
-   verifier WARN reachable when loading a BPF program.
-4. Small and contained: **PASS** (+48 lines, one test file).
-5. No new features or APIs: **PASS**.
-6. Applies to this tree: **PASS** (`git apply --check` is clean).
-
-Step 9.3: this falls under the usual practice of taking the selftest
-together with a backported fix, not under one of the listed exception
-categories.
-
-## Verification
-- [Phase 1] Read the commit and its companion `af873495cbcb0` in linus-
-  next: confirmed 2/2 of a series, the companion's Fixes: `655a51e536c0`
-  and its Reported-by tags.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git log -L` on `net/core/filter.c`: `e6171dcef8a8f` is the
-  7.3.y backport of `af873495cbcb0`, and the code now uses
-  `bpf_ctx_range`.
-- [Phase 3] `git merge-base --is-ancestor 5256161e3573e HEAD`: the test
-  is not in this tree.
-- [Phase 3/6] `git apply --check` of the format-patch: applies cleanly.
-- [Phase 3] grep of `bpf_misc.h`: `__failure_unpriv` and `__msg` are
-  present.
-- [Phase 3] grep of `include/uapi/linux/bpf.h`: both u64 fields are
-  present.
-- [Phase 4] `b4 dig -c`: found "[PATCH bpf v2 2/2]".
-- [Phase 4] `b4 dig -a`: v1 had the fix only; v2 added this test.
-- [Phase 4] Thread mbox: only the patches and the patchwork-bot
-  "applied" notice. No objections.
-- [Phase 5] Read `bpf_tcp_sock_is_valid_access()`
-  (`net/core/filter.c:7632-7649`) and the verifier error format: the
-  narrow load is rejected with the expected message.
-- UNVERIFIED: I did not run the BPF selftest in this tree.
+This test-only commit is the regression test for a vxlan fix that is
+already in this 7.3.6 tree. It applies cleanly, uses only helpers that
+exist here, its expected bit count matches this tree's code, and it
+cannot affect the running kernel.
 
 **YES**
 
- .../selftests/bpf/progs/verifier_sock.c       | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ .../selftests/net/forwarding/vxlan_reserved.sh    | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_sock.c b/tools/testing/selftests/bpf/progs/verifier_sock.c
-index bf9f6fb6582ca..d96463f57e414 100644
---- a/tools/testing/selftests/bpf/progs/verifier_sock.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_sock.c
-@@ -611,6 +611,54 @@ l1_%=:	r0 = *(u64*)(r0 + %[bpf_tcp_sock_bytes_acked__end]);\
- 	: __clobber_all);
+diff --git a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
+index 7098451237271..0ce264cc57f82 100755
+--- a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
++++ b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
+@@ -40,6 +40,7 @@
+ 	reserved_31_test
+ 	reserved_56_test
+ 	reserved_63_test
++	gbp_changelink_test
+     "}
+ 
+ NUM_NETIFS=4
+@@ -338,6 +339,20 @@ reserved_63_test()
+ 	    reserved_test 63
  }
  
-+SEC("cgroup/skb")
-+__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_received")
-+__failure __msg("invalid tcp_sock access")
-+__failure_unpriv
-+__naked void skb_sk_tp_bytes_received_narrow(void)
++gbp_changelink_test_do()
 +{
-+	asm volatile ("					\
-+	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
-+	if r1 != 0 goto l0_%=;				\
-+	r0 = 0;						\
-+	exit;						\
-+l0_%=:	call %[bpf_tcp_sock];				\
-+	if r0 != 0 goto l1_%=;				\
-+	exit;						\
-+l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
-+	r0 = 0;						\
-+	exit;						\
-+"	:
-+	: __imm(bpf_tcp_sock),
-+	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
-+	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_received) + 4)
-+	: __clobber_all);
++	vxlan_device_add gbp
++	__default_test_do 25 "gbp"
++	ip link set dev vx1 type vxlan ageing 300
++	__default_test_do 25 "gbp after changelink"
 +}
 +
-+SEC("cgroup/skb")
-+__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_acked")
-+__failure __msg("invalid tcp_sock access")
-+__failure_unpriv
-+__naked void skb_sk_tp_bytes_acked_narrow(void)
++gbp_changelink_test()
 +{
-+	asm volatile ("					\
-+	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
-+	if r1 != 0 goto l0_%=;				\
-+	r0 = 0;						\
-+	exit;						\
-+l0_%=:	call %[bpf_tcp_sock];				\
-+	if r0 != 0 goto l1_%=;				\
-+	exit;						\
-+l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
-+	r0 = 0;						\
-+	exit;						\
-+"	:
-+	: __imm(bpf_tcp_sock),
-+	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
-+	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_acked) + 4)
-+	: __clobber_all);
++	in_defer_scope \
++	    gbp_changelink_test_do
 +}
 +
- SEC("cgroup/skb")
- __description("bpf_tcp_sock(bpf_sk_fullsock(skb->sk)): tp->snd_cwnd")
- __success __success_unpriv __retval(0)
+ trap cleanup EXIT
+ 
+ setup_prepare
 -- 
 2.53.0
 
