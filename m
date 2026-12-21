@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874504;
-	b=VzhDVqS7uxozgOpzmezDZdBaETYOjIEoQx9fp5L/3dH/IV+q66sTO8V7UFxynWHNz8Yg
-	 ULEKZqC2xwAplNSXnonwZz86M/RSnSYFCm4dNRaxs2wwA14H2wFjmiEB92MBYfrHf6Aw2
-	 YA/3T1cc0YB5QYzsqIiEaBw56b5EmIgIMmL7do4mUfZeY/OvlFgDnfDH69ZfAd6HMlth5
-	 UHGyXBS+YMLmdy+5BQV601vfUQeaQaVehVEiG8rTiPkyhWs9sH58DKF6oI4DdFNgcl9On
-	 Ihnsu8eeWv0HLddJAOf7L18CaBNRepbfznzKSg1J80pA2ncqj6kft100jUCA01X93Eg==
+	t=1797874561;
+	b=m+uYNkNWZOswxVgh1j4w3hCbwYwNiEIIlTNquUzVqNyVsR1QzCNJCbGEfUz5cmwQAfH+
+	 askBu2K+w0mXroBaVUtaVgrkN1QtDYtO5SmFsOrb8h6NJjjJw06ONuNhZ95ZL1uGQoprB
+	 VyJ8Z9H6/LXGSSKqxi0g2BfFr5iCEtO8T3JR+BkyhG8aYsM0sJMhlH7oPyDg7J/ySQWbK
+	 cOx73QHpjnkxWScvHB1PZYOOykUclsuxC80Yuwdwz+1BEzcYdU8TQtr1Tmia6TBkEzElt
+	 UMle73pJ2O9DJrGfpkcyfQj9Ofx4qLeie8pZ8F33wH7PgyPJH0xmiKGqEtfuX9b1UZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
-	b=CNa7hcG4q8LsgfFWB1nUBz3PcmSXQ4ZWz6xsVGNFV8CRpwch+bB9WtuB15zM8TaPW8zU
-	 2OJpejCiwSfo/RBeBP0DUpVRtL1JUki1Qli5N8FVHKXvtJHq3KlRpX0INTV8mQczvwBpx
-	 i2LKkWS/dnrDy4NvS+PYOszYh5uAksgeajoyzUowcWcmLJLtMKwgoPAZD1WQB5isL+pPJ
-	 OXZYpC8+n3xtIT9qXSc2EQGFTalgF9bwBCLSb+YA7Ba8IKkXrZsqMt2pEvaDEaTYPjlV1
-	 TonBhOWQeF+FCyOcGwrp6vyRoP5T/NyyUdvhSLrk4gsCt1aJ0Ff4H1vawSGVG4zFnUA==
+	bh=h2PJD9qpmU3tWudwNYhibAW0DmRA51cso/VPn+6MUl0=;
+	b=Gu5slHcBz5bdiPY9yrHhbWhVv7mJybPtFDNYOhHeAwuP4X0ul6XwcloH7CjTGMB5D4EO
+	 xbyqurL2LSgxluxvD5rTIY20dpgvDfKwpCLRBuiYIodGlUOuTN8ktOqxznBNQ5MNSiiyi
+	 DURM2M619HYwrkG2CVo+qotLxNZSgLERXKbpgRbSWzjKGXpLKCAtCvkLICkq9GpcjDp46
+	 2AqXuhSdW/H4ArN0S37dOhkLtSRpr3NXwVFSy6qO/ecexMD9NqOpuls7AbXvrhoAuO+Zy
+	 oPzBfvQnCnHrWY2vGquqj9A5xiSqVVAnHGcbFsQIxMAiRWgbCnNwq/k3NR9b6fbsAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jS8Iy/cT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC1060A92F7;
-	Mon, 21 Dec 2026 17:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C08612A716;
+	Mon, 21 Dec 2026 17:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DDF1F000E8;
-	Mon, 21 Dec 2026 17:35:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jS8Iy/cT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C558E1F00AE8;
+	Mon, 21 Dec 2026 17:35:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874504;
-	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
+	s=k20260515; t=1797874561;
+	bh=h2PJD9qpmU3tWudwNYhibAW0DmRA51cso/VPn+6MUl0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hxxJQ8qnXPP5wTjQZ8izXJoD0w3Uz3s2K2N2SMaO59TxVwV4oqDRVDu9EefZb5NK+
-	 rMpkz2fGk+tfWLTAXDyRgz0Y8p/nREn30aJrXhasJhbOehLhphXJMZrcN0rBuauvmB
-	 UcZT66FvlhK8sAM6IkyNGFEYg6d5iJIxl44yFW9fuY+b4gdcJYA6tsxS9t72ffSKcT
-	 2w/qAc+l1krkXKb0F/tufNvxCgLKFOeLDl0K42OKELkUVM0Mrv+ss6WLogqt0ym8hh
-	 H+M6rdmpxWLBkPuIulwKW1eahf/8xKkMtTSiSeczrow/SxiCv2ViFZAhK9VXt7VldY
-	 /SMx2J3O1rzig==
+	b=jS8Iy/cTxYHmJmyXIPZJeXXh9837e5dcziZ0ATW3SAktQbRpZEU9Y9QSIbiJ5+mUU
+	 +6eeGV3rHBfK0KPRQ4dnbs4dxBteZ6+eGW94zh5QnoFPvi7hMpZU3qYrcD4UtyJOCz
+	 3I4mbNPjUoBswonh5TLXwqsVLy2KVdMkmC3OBFIjFt4iYAsapyO9aNafeu+Bl1xmh1
+	 0pldYqREnA3/4ZlVAEm6CH3W+QdvmSbsLZVuzNzxSj7nSoxnRIKgScx4E3PN3iX038
+	 qF4leu8X/SIUNA5j21oSTx5YnnDw1VGnvYSx2kj6AFxpCG2//IADDDmOqbWa6ts/Qj
+	 G4gtMnoy62o1A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Disha Goel <disgoel@linux.ibm.com>,
-	Yeswanth Krishna <yeswanth@linux.ibm.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
 	shuah@kernel.org,
+	cgroups@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/filesystems: skip listxattr kernfs test if xattrs are present
-Date: Mon, 21 Dec 2026 12:00:20 -0500
-Message-ID: <20261221171316.1184659-705-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/cgroup: read the entire file in read_text()
+Date: Mon, 21 Dec 2026 12:00:51 -0500
+Message-ID: <20261221171316.1184659-736-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,338 +73,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Disha Goel <disgoel@linux.ibm.com>
+From: Shaojie Sun <sunshaojie@kylinos.cn>
 
-[ Upstream commit f8f42dbbb9c6056a8ce50942ceb242c46cf91815 ]
+[ Upstream commit 47f4cdbc14247502479bdde4511022c16d91eed4 ]
 
-kernfs_test assumes that flistxattr() on /sys/kernel/warn_count always
-returns an empty list. However, systems with SELinux enabled may expose
-security.selinux xattr via listxattr() during policy load, which makes
-the test fail even though kernfs is behaving correctly.
+read_text() issues a single read(2) and returns whatever it got, so a
+caller that asks for a whole file silently gets a prefix of it instead.
+For a seq_file larger than one page it never gets more than that prefix:
+seq_read_iter() copies out at most one internal PAGE_SIZE buffer per call
+and leaves the rest for the next read(2), no matter how much room the
+caller's buffer has.
 
-Skip the xattr content check if any xattrs are present, while still
-verifying that flistxattr() succeeds (returns >= 0) on a kernfs file.
-The existing user.foo getxattr check remains unchanged.
+/proc/self/mounts is one of those files, so cg_find_root() only ever sees
+the first 4K of the mount table.  On a machine with ~80 mounts the cgroup2
+entry already sits past that limit: the file is 7177 bytes, the single
+read(2) into the 40K buffer in cg_find_root() returns 4035 bytes, and the
+cgroup2 line starts at offset 4953.  cg_find_root() then fails, and every
+test that calls cg_find_unified_root() -- test_core, test_cpu, test_cpuset,
+test_freezer, test_hugetlb_memcg, test_kill, test_kmem, test_memcontrol,
+test_pids and test_zswap -- exits with SKIP "cgroup v2 isn't mounted"
+without running a single test.
 
-This avoids false failures on SELinux-enabled systems while preserving
-the original purpose of the test.
+proc_mount_contains() searches only that same prefix, so a mount option
+listed later in /proc/mounts is reported as absent, which is what the
+probes in test_memcontrol and test_hugetlb_memcg are based on.
 
-Tested-by: Yeswanth Krishna <yeswanth@linux.ibm.com>
-Signed-off-by: Disha Goel <disgoel@linux.ibm.com>
-Link: https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Read until the buffer is full or EOF instead.  A partial read is still
+possible when max_len is too small, so callers that deliberately read a
+prefix, such as cg_read_strcmp(), keep working.
+
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The `kernfs_listxattr` selftest in this tree treats any `listxattr()`
-result on `/sys/kernel/warn_count` as a failure. On a system with
-SELinux loaded, that call correctly returns `security.selinux`, so the
-test fails even though kernfs is behaving as designed. The change only
-adjusts the test.
+**Backport `47f4cdbc14247` to the checked-out v7.3.6 tree.** I
+reproduced the false mount lookup with the local selftest code. Given a
+5,580-byte mount table with cgroup2 at offset 5,510, the original helper
+missed both the mount and its `memory_recursiveprot` option. The
+candidate found both. It applies cleanly, and all ten local cgroup test
+binaries built against it.
 
-## Phase 1: Commit message forensics
+I also recommend taking companion commit `94e32742e8199` immediately
+afterward. The reader fix works independently, but it can now reach the
+caller’s 40 KiB limit and stop partway through a mount entry. The
+companion makes the local parser handle that case and applies cleanly
+after this candidate.
 
-**Step 1.1:** Record: [selftests/filesystems] [skip] [do not require an
-empty `listxattr()` result on a kernfs file when any xattr is present].
+### Phase 1 — Commit message
 
-**Step 1.2:** Record: Tested-by: Yeswanth Krishna
-<yeswanth@linux.ibm.com>. Signed-off-by: Disha Goel
-<disgoel@linux.ibm.com>. Link:
-https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com.
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>. No
-Fixes:, Reported-by:, Cc: stable, or Reviewed-by in the committed text.
-The original submission subject was `[PATCH v3 2/2]`.
+- **1.1 Record:** Subsystem `selftests/cgroup`. The action is “read.”
+  The intent is to keep reading after a successful short read until EOF
+  or the caller’s buffer limit.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
+  <sunshaojie@kylinos.cn>` and `Signed-off-by: Tejun Heo
+  <tj@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
+- **1.3 Record:** The author measured 4,035 bytes on the first read of a
+  7,177-byte mount table, with cgroup2 at offset 4,953. The reported
+  symptoms were false cgroup-v2 skips and missed mount options. The
+  message gives no affected kernel version. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/21/1749)
+- **1.4 Record:** This is an explicit correctness fix. The short read
+  succeeds, so callers receive a valid-looking string and have no
+  indication that more records were available.
 
-**Step 1.3:** Record: `kernfs_test` assumes
-`flistxattr("/sys/kernel/warn_count")` is always 0. With SELinux loaded,
-`security.selinux` shows up in `listxattr()` and the assertion fails
-while kernfs is correct. Symptom is a false kselftest failure, not a
-kernel oops or data error. The fix still requires `flistxattr()` to
-return `>= 0`, skips the empty-list check when the length is positive,
-and leaves the `user.foo` / `ENODATA` getxattr test alone.
+### Phase 2 — Diff
 
-**Step 1.4:** Record: This is a real test bug, not a disguised kernel
-fix. The kernel path is behaving as written.
+- **2.1 Record:** One hunk in one function, `read_text()`, in
+  `tools/testing/selftests/cgroup/lib/cgroup_util.c`. The diff adds 29
+  lines and removes six.
+- **2.2 Record:** Previously, the helper opened the file, read once,
+  terminated the returned prefix, and closed the descriptor. The new
+  loop appends each successful read, retries `EINTR`, stops at EOF or
+  `max_len - 1`, and NUL-terminates on success. A hard read error is
+  saved before `close()` and returned as negative errno.
+- **2.3 Record:** The bug is treating a short read as EOF. The local
+  proc mounts implementation uses `seq_read_iter()`. One qualification
+  to the commit message matters: its internal buffer starts at
+  `PAGE_SIZE` and can grow for a large record. The fix relies only on
+  the verified fact that a read can return before EOF. [Proc mounts
+  operations](/home/sasha/linux-cve/fs/proc_namespace.c:313) · [Sequence
+  reader](/home/sasha/linux-cve/fs/seq_file.c:209)
+- **2.4 Record:** The loop preserves bounded prefix reads, including the
+  one-character zswap reads. Focused tests passed for EOF, small
+  buffers, interruption, and hard errors. The remaining regression risk
+  is in the mount parser when the destination fills mid-entry.
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1:** Record: One file,
-`tools/testing/selftests/filesystems/kernfs_test.c`, about +14/−2 in
-`TEST(kernfs_listxattr)`. `TEST(kernfs_getxattr)` is untouched. Single-
-file test change.
+- **3.1 Record:** Blame attributes the single `read()` to Roman
+  Gushchin’s `84092dbcf9017`, which also used the helper to locate the
+  unified root. Ancestry checks place it in v4.18-rc1 and v4.18, after
+  v4.17. It is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  introducing commit identified by blame directly.
+- **3.3 Record:** Relevant local history includes `6c26df84e1f2f` for
+  negative errno returns, `2c754a84ff16a` for the library move, and
+  `e32e6f02168f2` for empty-string comparison. The single-read
+  implementation survived those changes. The candidate was submitted as
+  patch 1 of 2.
+- **3.4 Record:** Shaojie Sun previously contributed local selftest
+  changes `2d19207f3fc8e`, `44f57a2b1b9fa`, and `77bc7e952f660`.
+  `MAINTAINERS` lists the committer, Tejun Heo, as a cgroup maintainer.
+  [Cgroup maintainers](/home/sasha/linux-cve/MAINTAINERS:6646)
+- **3.5 Record:** The reader needs no earlier prerequisite. Its upstream
+  parent and local `HEAD` have the identical file blob, `2596c12cd8645`.
+  The parser fix is a subsequent commit whose parent is this candidate.
 
-**Step 2.2:** Record: Before, `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`
-fails whenever the size query is non-zero. After, a negative return
-still fails, a zero return still means “no names,” and a positive return
-closes the fd and `SKIP()`s. The empty-list check remains for the no-
-xattr case.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.3:** Record: [test logic] The size query is wrong for LSM-
-synthesized names. `kernfs_iop_listxattr()` calls `simple_xattr_list()`,
-which calls `security_inode_listsecurity()`.
-`selinux_inode_listsecurity()` adds `XATTR_NAME_SELINUX` once
-`selinux_initialized()` is true. With a NULL buffer, `xattr_list_one()`
-does not return `-ERANGE`; it subtracts `strlen("security.selinux")+1`
-from the remaining size, and `simple_xattr_list()` returns that positive
-length (17). The old assertion then fails. Smack’s
-`smack_inode_listsecurity()` lists `XATTR_NAME_SMACK` the same way.
+- **4.1 Record:** `b4 dig` matched patch 1/2 by exact patch ID. `b4 dig
+  -a` found v1, dated September 21, 2026. The retrieved four-message
+  thread contains the cover letter, both patches, and Tejun Heo’s
+  acceptance of both. It contains no objection, requested revision, or
+  stable nomination. [Original thread](https://lore.kernel.org/all/20260
+  921131556.444661-2-sunshaojie@kylinos.cn/) · [Maintainer reply](https:
+  //lore.kernel.org/all/150a0e69f95d9271881d840ad309f944@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Tejun Heo, Johannes Weiner,
+  Michal Koutný, Shuah Khan, and the cgroups, linux-kselftest, and
+  linux-kernel lists were included. Tejun’s reply establishes maintainer
+  acceptance. The thread supplies no independent `Tested-by`.
+- **4.3 Record:** The author’s cover letter provides the machine
+  measurements and reports that `test_kill` went from skipping to
+  announcing a four-test plan. That establishes restored test execution
+  on the reported setup. The number of other affected users is unknown.
+  [Author’s test report](https://lists.openwall.net/linux-
+  kernel/2026/09/21/1837)
+- **4.4 Record:** Patch 2/2, `94e32742e8199`, checks for missing mount
+  fields before the parser uses them. This covers a table that exceeds
+  the destination even after short reads are handled. [Companion
+  patch](https://lists.openwall.net/linux-kernel/2026/09/21/1810)
+- **4.5 Record:** I found no stable-specific discussion in the retrieved
+  thread or indexed search results. Direct stable-archive queries
+  returned HTTP 403/404, so the wider stable-list history remains
+  unverified and carries no weight in the decision.
 
-**Step 2.4:** Record: The change is obvious and limited to the test. On
-the skip path the fd is closed before `SKIP()`. Non-LSM hosts still
-require a zero-length list. The skip is broader than “only
-`security.selinux`”: any positive length skips the name check, so an
-unexpected kernfs xattr would also be skipped. That is the v3 behavior
-Ojaswin Mujoo asked for, replacing a v2 allowlist. No kernel API or
-locking change, so no runtime regression.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+- **5.1 Record:** `read_text()` is the only modified function.
+- **5.2 Record:** Its direct local callers are `cg_read()`,
+  `cg_find_root()`, `proc_mount_contains()`, `cgroup_feature()`,
+  `proc_read_text()`, `is_swap_enabled()`, `zswap_shrinker_enabled()`,
+  and `check_zswap_enabled()`. These run in userspace test processes.
+  [Shared helper](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:25)
+- **5.3 Record:** The helper calls `open()`, `read()`, and `close()`.
+  The change adds no allocation, locking, or kernel interface.
+- **5.4 Record:** Ten cgroup binaries call `cg_find_unified_root()`,
+  which calls `cg_find_root()`, which reads `/proc/self/mounts`. Nine
+  have a direct skip at that check. **`test_core` is the local
+  exception**: it first attempts a named v1 hierarchy, so loss of v2
+  coverage need not skip the whole binary. `test_memcontrol` and
+  `test_hugetlb_memcg` also inspect mount options. KVM’s access-tracking
+  test reaches the same parser through `cg_find_controller_root()` on
+  its LRU-generation path. [Core fallback](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/test_core.c:922) · [Memory option
+  probes](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/test_memcontrol.c:1815) · [KVM
+  caller](/home/sasha/linux-
+  cve/tools/testing/selftests/kvm/access_tracking_perf_test.c:573)
+- **5.5 Record:** `test_core` already loops over short reads in
+  `touch_anon()`. The sched_ext selftests have a separate single-read
+  helper used by `file_read_long()` with a 128-byte buffer. I found no
+  corresponding mount-table lookup in that helper. [Cgroup read
+  loop](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/test_core.c:28) · [sched_ext
+  helper](/home/sasha/linux-
+  cve/tools/testing/selftests/sched_ext/util.c:14)
 
-**Step 3.1:** Record: `git blame` shows the assertion comes from
-`70619d40e8307` (“selftests/kernfs: test xattr retrieval”, Christian
-Brauner, 2025-07-02). `git merge-base --is-ancestor 70619d40e8307 HEAD`
-is true. It is in v7.3 (2026-10-18) and still present at v7.3.6. A later
-commit, `e6fbd1759c9ec`, only centralized kselftest includes and did not
-change this assertion.
+### Phase 6 — Local applicability
 
-**Step 3.2:** Record: No Fixes: tag. The introducing commit is
-`70619d40e8307`, and it is in this tree. No later commit in this tree
-changes the assertion.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
+  reports `7.3.6`, and `HEAD` is `1a0388846138e`. The checkout still
+  contains the single read at line 34. [Local
+  implementation](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:34)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. No path or content adjustment is required. The companion
+  also passed a zero-fuzz dry run after the candidate.
+- **6.3 Record:** Path-limited history and direct source inspection
+  found no equivalent reader fix. The local parser also lacks the
+  companion’s field checks. Neither upstream commit is an ancestor of
+  this `HEAD`.
 
-**Step 3.3:** Record: Recent `tools/testing/selftests/filesystems/`
-history is unrelated mount and idmap tests. The lore series is two
-patches. Patch 1/2 only moves `file_stressor` into its own directory.
-This tree has no `filesystems/file_stressor/` directory, and this diff
-does not need that move.
+### Phase 7 — Subsystem context
 
-**Step 3.4:** Record: Author is Disha Goel (IBM), not the VFS
-maintainer. Christian Brauner wrote the original test and applied this
-fix. Ojaswin Mujoo reviewed v3.
+- **7.1 Record:** **IMPORTANT for cgroup validation.** The changed
+  source builds into userspace selftests. Its shared use gives one
+  failed discovery check a broad effect across the suite.
+- **7.2 Record:** The latest 20 local commits touching the cgroup
+  selftest directory include cpuset and zswap fixes. The subsystem is
+  active, while blame dates this particular defect to 2018.
 
-**Step 3.5:** Record: No kernel prerequisite. `SKIP()` already exists in
-`tools/testing/selftests/kselftest_harness.h`. `/sys/kernel/warn_count`
-is the read-only `warn_count` attribute in `kernel/panic.c`. The patch
-context matches the current file.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+- **8.1 Record:** Affected users are people and CI systems running these
+  selftests, particularly on mount namespaces where the relevant record
+  appears late.
+- **8.2 Record:** The trigger is a successful short read ending before
+  the needed mount or option. It depends on mount-table layout. I
+  exercised the lookup as UID 1000. On the host’s real
+  `/proc/self/mounts`, the original helper read 4,044 of 4,974 bytes.
+  The host’s cgroup2 entry was inside that first chunk, so I used a
+  controlled late-entry table to verify the false lookup separately.
+- **8.3 Record:** **MEDIUM severity.** A mounted hierarchy can be
+  reported absent, entire test binaries can skip, and memory tests can
+  use incorrect option information. The demonstrated impact is lost or
+  misleading validation coverage.
+- **8.4 Record:** **High benefit for affected test runs, low
+  implementation risk.** The candidate recovered both the root and the
+  option in the controlled test. The root and option buffers still hold
+  at most 40,959 and 16,383 data bytes respectively. The companion
+  addresses incomplete fields at the root buffer boundary. [Root buffer
+  and parser](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) · [Option
+  buffer](/home/sasha/linux-
+  cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:553)
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` cannot be aimed at it. The Link message-id is https://lore.kernel
-.org/all/20260803150837.91604-1-disgoel@linux.ibm.com/ (v3, 2026-08-03).
-v2 (2026-05-21, `20260521101758.14639-2-disgoel@linux.ibm.com`)
-allowlisted `security.selinux`. v3 skips whenever any xattr is present,
-as Ojaswin requested. On 2026-09-20 Ojaswin replied “looks good now” and
-offered Reviewed-by. No NAK. No Cc: stable in the thread. On 2026-08-31
-Brauner had applied the v2 series to `vfs-7.4.misc` (`cc87d0a97bc0`);
-Disha pointed out that v3 had superseded patch 2/2. The commit under
-review is the v3 diff plus Brauner’s sign-off. The mainline SHA is not
-in this tree.
+### Phase 9 — Stable decision
 
-**Step 4.2:** Record: To: shuah@kernel.org. Cc: brauner, cyphar,
-amir73il, jack, ojaswin, yeswanth, linux-kselftest, linux-kernel.
-Kselftest maintainer and the VFS maintainer were on the mail. The
-explicit review reply is from Ojaswin Mujoo.
+- **9.1 Record:** Evidence for backporting includes a measured failure,
+  independent before-and-after verification, ten successful binary
+  builds, an exact preimage match, and maintainer acceptance. The main
+  concern is the fixed-capacity parser boundary. Wider deployment
+  frequency and independent full-suite runtime results remain unknown.
+- **9.2 Record:** The local rules admit a demonstrated user-bothering
+  bug, including failures outside the named crash and corruption
+  examples. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.3:** Record: No bugzilla or syzbot report. The failure is
-described by the author and confirmed by Tested-by on an IBM system. The
-mechanism matches `selinux_inode_listsecurity()` in this tree.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The bounded loop passed live-
+file and controlled short-read tests. The author also tested
+`test_kill`. |
+| Fixes a real bug affecting users | PASS | The same root and option
+queries failed before the patch and succeeded afterward. |
+| Important issue | PASS | Medium-severity loss of cgroup validation,
+including whole-binary false skips. |
+| Small and contained | PASS | One function, one file, 29 additions and
+six deletions. |
+| No new features or APIs | PASS | The existing helper signature and
+caller-supplied bounds are preserved. |
+| Applies to the local tree | PASS | Identical preimage, successful
+apply check, and successful selftest builds. |
 
-**Step 4.4:** Record: Patch 1/2 is an unrelated timeout/layout change
-for `file_stressor`. This patch stands alone.
+- **9.3 Record:** No device-ID, quirk, DT, build, or documentation
+  exception is needed. This is a functional selftest fix.
+- **9.4 Record:** Include the candidate in v7.3.6’s stable series. Its
+  independent benefit is demonstrated, and the follow-up for the
+  remaining parser boundary is available and directly applicable.
 
-**Step 4.5:** Record: No stable-list thread for this subject (lore
-stable search returned nothing useful). Absence of a stable nomination
-is expected for this review.
+### Verification
 
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: Only userspace `TEST(kernfs_listxattr)` in
-`kernfs_test.c`. No kernel function is modified.
-
-**Step 5.2:** Record: The test is run by the kselftest harness
-(`TEST_HARNESS_MAIN`), not by a syscall or interrupt path. It opens
-`/sys/kernel/warn_count` and calls `flistxattr()`.
-
-**Step 5.3:** Record: Kernel side, unchanged: `vfs_listxattr()` →
-`kernfs_iop_listxattr()` → `simple_xattr_list()` →
-`security_inode_listsecurity()` → `selinux_inode_listsecurity()` /
-`smack_inode_listsecurity()`.
-
-**Step 5.4:** Record: A user hits this only by running `kernfs_test`. It
-is not reachable from normal workloads. The false failure happens on
-ordinary SELinux policy load, which is the common enterprise
-configuration, and also under Smack.
-
-**Step 5.5:** Record: `kernfs_getxattr` still expects `fgetxattr(...,
-"user.foo")` to return `ENODATA`. That check is still valid, because the
-LSM name is not `user.foo`. No sibling test in this file has the same
-empty-list assumption.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6). The buggy assertion is at
-`tools/testing/selftests/filesystems/kernfs_test.c:20`. The bug has been
-in the tree since the test was added in July 2025.
-
-**Step 6.2:** Record: Clean apply. The pre-image matches this file,
-including the harness and `wrappers.h` includes. `SKIP()` is already
-defined.
-
-**Step 6.3:** Record: `git log --oneline --
-tools/testing/selftests/filesystems/kernfs_test.c` shows only the
-original test and the include centralization. Nothing in this tree
-already skips or allowlists the LSM xattr.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [kselftest / VFS test] [PERIPHERAL]. It does not
-run in the kernel. It matters to anyone using kselftests to validate
-this tree, including SELinux distro CI.
-
-**Step 7.2:** Record: `tools/testing/selftests/filesystems/` is active.
-This 7.3.y series already carries selftest expectation fixes (for
-example `b808e1141a5b2`, a false failure in an overlay selftest, also
-reported by Disha Goel).
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Test-suite only. Production kernels do not execute
-this file. Affected users are people and CI jobs that run `kernfs_test`
-with an LSM that lists a security xattr. SELinux after policy load is
-the reported case.
-
-**Step 8.2:** Record: Trigger is deterministic, not a race: run the test
-on a host where `selinux_initialized()` is true. Unprivileged users
-cannot crash the kernel through this. They can only see a failed
-selftest.
-
-**Step 8.3:** Record: Failure mode is a false kselftest failure.
-Severity for a running system is LOW. Severity for validating this
-stable tree on SELinux is real: the test cannot pass on the
-configuration enterprise kernels actually use.
-
-**Step 8.4:** Record: Benefit is confined to kselftest results; it
-removes a false failure and keeps the success and `user.foo` checks.
-Risk is very low: one test function, no kernel code, and the no-xattr
-path is unchanged. Benefit outweighs risk for a tree that already ships
-this test.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: the false failure is explained by code in this tree;
-the test and the bug are present in v7.3.6; the fix is small, tested,
-and reviewed; it applies cleanly; patch 1/2 is not required; runtime
-risk is none. Against: it does not fix a crash, leak, corruption, or
-security bug in the kernel, and on LSM systems it no longer checks the
-xattr names, only that `listxattr()` succeeds. Unresolved: the mainline
-commit SHA is not in this checkout. The v3 diff and Brauner sign-off
-were verified against lore and the provided commit text.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Tested-by plus a positive review;
-   the size-query path was checked against `simple_xattr_list()` and
-   `xattr_list_one()`.
-2. Fixes a real bug that affects users? PASS for kselftest users on
-   SELinux/Smack. The kernel behavior is not the bug.
-3. Important issue? PASS as a false failure of a test this tree ships.
-   It is not a crash, deadlock, or corruption bug.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. The pre-image matches v7.3.6.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT update, build fix, or
-documentation fix. It is a selftest false-failure fix for code that
-already exists here.
-
-**Step 9.4:** Backport it. v7.3.6 contains the test that fails on a
-normal SELinux boot, the cause is the LSM `listsecurity` hook, and the
-repair does not touch the kernel. Leaving the assertion in place makes
-`kernfs_listxattr` fail on the systems most likely to run this stable
-tree’s selftests.
-
-Verification:
-- [Phase 1] Parsed the provided tags: Tested-by Yeswanth Krishna, SOB
-  Disha Goel, Link message-id
-  `20260803150837.91604-1-disgoel@linux.ibm.com`, SOB Christian Brauner.
-  No Fixes:, Reported-by:, or Cc: stable.
-- [Phase 2] Diff is only `TEST(kernfs_listxattr)` in `kernfs_test.c`:
-  `ASSERT_EQ(..., 0)` becomes `ASSERT_GE(len, 0)` plus `SKIP()` when
-  `len > 0`.
-- [Phase 2] `fs/kernfs/inode.c` `kernfs_iop_listxattr()` calls
-  `simple_xattr_list()`. `fs/xattr.c` `simple_xattr_list()` calls
-  `security_inode_listsecurity()`. `security/selinux/hooks.c`
-  `selinux_inode_listsecurity()` lists `XATTR_NAME_SELINUX` when
-  `selinux_initialized()` is true. `xattr_list_one()` with a NULL buffer
-  subtracts the name length and returns 0, so the size query becomes
-  positive. `smack_inode_listsecurity()` lists `XATTR_NAME_SMACK`
-  unconditionally.
-- [Phase 3] `git blame` and `git show 70619d40e8307`: assertion added
-  2025-07-02. `git merge-base --is-ancestor 70619d40e8307 HEAD`
-  succeeded. `git describe --contains` names `vfs-6.17-rc1.bpf^0`. No
-  Fixes: target to show.
-- [Phase 3] `git log --oneline -20 --
-  tools/testing/selftests/filesystems/kernfs_test.c`: only
-  `e6fbd1759c9ec` and `70619d40e8307`. `file_stressor/` is absent.
-- [Phase 4] Fetched lore raw for
-  `20260803150837.91604-1-disgoel@linux.ibm.com` (v3 skip) and the v2
-  allowlist `20260521101758.14639-2-disgoel@linux.ibm.com`. Ojaswin’s
-  2026-09-20 reply offers Reviewed-by. Brauner’s 2026-08-31 mail applied
-  v2 to `vfs-7.4.misc`; Disha noted v3 should replace it. No stable
-  nomination and no NAK.
-- [Phase 4] `b4 dig` was run on `70619d40e8307` only; it did not match
-  that parent commit. The candidate itself is not in this git tree, so
-  it was traced by message-id.
-- [Phase 5] Callers are the kselftest harness only.
-  `/sys/kernel/warn_count` is `__ATTR_RO(warn_count)` in
-  `kernel/panic.c`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Current `kernfs_test.c`
-  still has `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`. `SKIP()` is defined
-  in `kselftest_harness.h` and sets `KSFT_SKIP`.
-- [Phase 7] `git log v7.3..HEAD` includes selftest fixes such as
-  `b808e1141a5b2` (false overlay mountinfo expectations).
-- [Phase 8] Failure mode verified as a wrong test assertion, not a
-  kernel fault.
-- UNVERIFIED: the final mainline SHA. This checkout stops at v7.3.6 and
-  does not contain the applied v3 commit.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject on a named upstream ref. Read the full commit
+body, author, committer, and both trailers with `git show`. |
+| 2 | Inspected the patch, `--numstat`, `git diff --check`, the local
+proc mounts operations, and `seq_read_iter()` allocation and fill paths.
+Confirmed the single hunk and the short-read mechanism. |
+| 3 | Ran line-limited blame, inspected the original file, checked
+release ancestry, and searched path-limited file and author history.
+Compared blob IDs and checked the companion’s parent. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read all
+four archived messages and cross-checked the original submission and
+cover letter against a second archive. An additional newer-revision
+lookup returned HTTP 503. The stable-archive failures are recorded in
+4.5. |
+| 5 | Searched call sites and read the helper bodies, ten test startup
+paths, KVM caller, option probes, and sibling read patterns. Confirmed
+the `test_core` fallback. |
+| 6 | Checked the tag, Makefile, `HEAD`, local file history, ancestry,
+and apply results. The companion dry run passed after correcting the
+path-strip level for the temporary source layout. |
+| 7 | Checked `MAINTAINERS`, the selftest Makefiles, and the latest 20
+path-limited subsystem commits. |
+| 8 | Compiled both helper versions. Compared their live procfs output
+with a read-to-EOF reference, then tested a controlled late mount and
+option. Verified prefix reads, NUL termination, empty input, open
+failure, `EINTR` retry, and a hard error after partial progress. All
+focused checks passed. |
+| 9 | Built all ten local cgroup test binaries with the candidate and
+checked the local stable rules. Full runtime execution of all ten
+binaries was **unverified**. The focused tests used userspace code from
+this checkout on the host kernel. |
 
 **YES**
 
- .../testing/selftests/filesystems/kernfs_test.c  | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../selftests/cgroup/lib/cgroup_util.c        | 35 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/kernfs_test.c b/tools/testing/selftests/filesystems/kernfs_test.c
-index 84c2b910a60db..ca13646c93281 100644
---- a/tools/testing/selftests/filesystems/kernfs_test.c
-+++ b/tools/testing/selftests/filesystems/kernfs_test.c
-@@ -12,12 +12,24 @@
- 
- TEST(kernfs_listxattr)
+diff --git a/tools/testing/selftests/cgroup/lib/cgroup_util.c b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+index 2596c12cd8645..65cd85c467bb5 100644
+--- a/tools/testing/selftests/cgroup/lib/cgroup_util.c
++++ b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+@@ -24,20 +24,43 @@ bool cg_test_v1_named;
+ /* Returns read len on success, or -errno on failure. */
+ ssize_t read_text(const char *path, char *buf, size_t max_len)
  {
-+	ssize_t len;
+-	ssize_t len;
++	size_t total = 0;
++	ssize_t len, ret;
  	int fd;
  
--	/* Read-only file that can never have any extended attributes set. */
-+	/* Read-only file that can never have any extended attributes set.
-+	 * However, on systems with SELinux enabled, security.selinux xattr
-+	 * may be present. Skip the content check if any xattrs are found.
+ 	fd = open(path, O_RDONLY);
+ 	if (fd < 0)
+ 		return -errno;
+ 
+-	len = read(fd, buf, max_len - 1);
+-
+-	if (len >= 0)
+-		buf[len] = 0;
++	/*
++	 * A single read() is not enough.  procfs and sysfs are backed by
++	 * seq_file, and seq_read_iter() copies out at most one internal
++	 * buffer (PAGE_SIZE) per call, leaving the rest for the next read().
++	 * Reading only once therefore silently drops everything past the
++	 * first page, no matter how big the caller's buffer is.
++	 *
++	 * Loop until the buffer is full or EOF.  A full buffer still means
++	 * the file may be longer than max_len, but that is now limited by
++	 * the caller's buffer rather than by a page of seq_file output.
 +	 */
- 	fd = open("/sys/kernel/warn_count", O_RDONLY | O_CLOEXEC);
- 	ASSERT_GE(fd, 0);
--	ASSERT_EQ(flistxattr(fd, NULL, 0), 0);
-+
-+	len = flistxattr(fd, NULL, 0);
-+	ASSERT_GE(len, 0);
-+
-+	if (len > 0) {
-+		close(fd);
-+		SKIP(return, "xattrs present on /sys/kernel/warn_count, skipping xattr content check");
++	while (total < max_len - 1) {
++		len = read(fd, buf + total, max_len - 1 - total);
++		if (len < 0) {
++			if (errno == EINTR)
++				continue;
++			ret = -errno;
++			goto out;
++		}
++		if (!len)
++			break;
++		total += len;
 +	}
-+
- 	EXPECT_EQ(close(fd), 0);
+ 
++	buf[total] = 0;
++	ret = total;
++out:
+ 	close(fd);
+-	return len < 0 ? -errno : len;
++	return ret;
  }
  
+ /* Returns written len on success, or -errno on failure. */
 -- 
 2.53.0
 
