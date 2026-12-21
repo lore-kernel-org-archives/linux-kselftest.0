@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818851;
-	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
-	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
-	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
-	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
-	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
+	t=1797821934;
+	b=fhRSDXFqQf+exJ+ijOF/LMxc6Jc2FfvRTOzkBMnxJoMNupV0Fl6RQlNEemU0uhoseO0T
+	 dD6e1gQM5jRKcFexLig0+nnr7hePkKuPcDgCkl9X2vqbYYBOmm/+Cuo6LOHUo+xLWfyQs
+	 urjhBZzRUNlTFwPa6zGWjF55bWc4aTwng9SihONtmFYZs/Z/fuuAXqQ/lGFon1UyN8zKi
+	 jlveW4Eh661L+/mVzNKorh+H8Mxs/lk6xrIvRNbVJ4U1UqEbFUgsNBC6OoW2ZFzpGlGCR
+	 Ov48mmrCoqBpM2EWIbwZQMO6LpaB1kCsf96zPOzD+t2Tm3KfgXl5yRlFX4JLUp28Hvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
-	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
-	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
-	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
-	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
-	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821934;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mHUeffyTJXHaBsXgIB8Bh+sT0/LFnRMUq5pI0lBy+5Y=;
+	b=3l/ooCfFsrDDv+Rogkhfg/Bilrk/8GbjK4FpaX/N9EFdrf75lgV3oJ2zPziC9/r3LY77
+	 hhsCMNtGERmq+FmXO+hPSZp8dBGeTV+H7/hINw8CQy7i7x4m4Pz5ZdYelXP7gqUd7YyTC
+	 T4QpZvBydrvri7w5k/XibWwkOyr+OUjcTVxlim1u+69iIK6LaFc936FBT7NLsBlyu5Hwm
+	 cMy/PlTiAkI29QMZAzxR8gIVtXj0cvAoKQPxzaUC53atFEa5xlKe3aUmx4ofTKdMYb59V
+	 6H5/XYBhDBAoygywhaZsGi7N/PNuAh19Vx3wkT+vZsMjuxpCBViZYXea38qF63PHNhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eceE3d5T;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
-	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A936606A332
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 02:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A936606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
-	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
-	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
-	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
-	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
-	 fhRIsM188QZyQ==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
-Date: Sun, 20 Dec 2026 20:07:21 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eceE3d5T
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso2980126eec.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 20 Dec 2026 18:58:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797821933; x=1798426733; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mHUeffyTJXHaBsXgIB8Bh+sT0/LFnRMUq5pI0lBy+5Y=;
+        b=eceE3d5TcdDaTUZydYQTszWv91t8JbvwiybfBl8qBhrogmeOjTyWLHFR2NdN9QY3Lk
+         gOhFtW+qjUhe8jmvcTUqgIMrR3pvoLgbgAQGpGLK+aWXFoU/6U3rRdj81zEjqNmiOEfe
+         WixhEMpYgZDnEu5OZGH6NJ2/emAcj0xkTuFj/zNVE3RFFZeJeghGnsiI2JlFUqXaTIsA
+         gkq7g1JFa7pPR9CaQ2WOI+vi26v4V5ppj60kJEI/vLKtVhZYYNSoO/O5frH0dM+ruZB2
+         kPu9jv+ycpC9/3C1dCf1By8nlFb37Ofm1qSN0SUWEeAa+obOhmOpzs9TYVBKYd3sU3pK
+         4GvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797821933; x=1798426733;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mHUeffyTJXHaBsXgIB8Bh+sT0/LFnRMUq5pI0lBy+5Y=;
+        b=DN3EBtBBmB4reQvAgbCuuBa7k+90HJLaeDtixaWVUi/ZQerngdNbGbDLFS7z/ruTXu
+         ZT1z9AHLTXJ6IyUHYmWRdfbVd8mExDNczkbzSzIcdn/tNSaFKBUTte8T6fMfFh0nBFL/
+         D2sDwR0tqTEoXaJddk4U0at1B2KmOgKi8BoJch3zGZ3zwqhT7weX+gwjMjqz5Ww+hF4a
+         QgS7w0400mXSbETKSXBciN6DRiUr6qrfLF4DWBXF3tSgVPqmRQz/ZyDwee6hyUmdpc+c
+         1ymqS4pAuCt53tWzBE5qyyLXfMrjR3T35NE658xmrvfpy10LxdUdsnz7AajV2WY5Sny5
+         oq5w==
+X-Gm-Message-State: AB4q+uE8/vP3a7TxqqwQ5HQq07EsXcdaAWeryGnjaiQPPgmCUl8iP3Gf
+	jLuRo9emXHBjWHvwfuhKiXu/MhRSKgUoPcSSBxL+M6LtyB4wZgQYM1ovJBHgfgYhJhwReSNN
+X-Gm-Gg: AZFdTZdLIcXsiLtTz/rFq23/Xo5E6Ug0dmfRb4hAAgAHeYaCUh8y+MSRC1hum9r3mrQ
+	zgCbgSKksMU/432jXR6nAVzOtpj/PCtE1SKEyxI/8127tSKSnKjUap7EC9byuqKHIV1dt92oG7w
+	0+w4xB6TiKpoUFqXjwokNe/QO3iRNuPzggxFRJT6NzflGvn4l0BueNKlKUUS12mPvfJd5AnslE8
+	4A3KuO11iRTKhBE43a/3jy5/csVp3vxS5Ed95426zhMlEMorlh0oV4xpyBKxbqN9gaiPevqr9df
+	OlRZV7FklGXuY+4V0HfAkTyW7mqOZyb4mee1rA8uTaS4jD3PnttOg0dhTlCckF+DFeCC1mddPj8
+	B+pmFx3qaOb23euOrL0DQMao01J1/1rDGyZ2ZWcPFbuEG2RYtYyU5ccO4Qau0OPLx05DH3xw9JF
+	UJVAHGQ6nER0XcCRI7VmLo3s0jhW0WNU79F5X7coDe8LCdtYmjmNql3BzZqyWGE6aR72NMEv3li
+	2MLeDgH8giRJ9EoAe8d7yXcP4zVvwrtP8htNu27aX7rNHq9SlCwEhUo53hwuGwO7MXBWJ8jn0t8
+	BgQ2GNFoRdeBo8GkHVsRvIAJv6aW9E5ZQHbZTPdB6xHFO5hCwN2Cyutq
+X-Received: by 2002:a05:7300:6c9f:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38a9a07c7bbmr10052702eec.4.1797821933282;
+        Sun, 20 Dec 2026 18:58:53 -0800 (PST)
+Received: from [192.168.1.6] ([108.210.242.214])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3927a5sm19470277eec.22.2026.12.20.18.58.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 18:58:52 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: David Gow <david@davidgow.net>
+Cc: linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: [PATCH] list: test: cover hlist_splice_init() with empty and
+ non-empty targets
+Date: Mon, 21 Dec 2026 10:58:34 +0800
+Message-ID: <179782191481.31936.14619234361399565526@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,56 +92,86 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 
-On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
-> >
-> > I think you're right about the hooks. NNP needs them because an LSM policy
-> > may rely on it, but nobody can rely on a new flag that's documented to
-> > go away with the next user namespace.
-> >
-> > I'd want two things from it:
-> >
-> > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> >   would keep reporting only NNP.
-> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-> >   and io_uring.
-> 
-> I think this latter one may almost completely defeat the purpose.
-> 
-> I thought about all this yesterday and overnight, and here's a sort of
-> philosophical answer in the form of a counterfactual scenario:
-> 
-> Suppose we we back in time (or had enormous staffing or, um, enormous
-> LLM resources) and we designed a spiritually Linux-like system from
-> scratch.  And we wanted to get the security model right, remembering
-> all the lessons from the last few decades.  I bet we would settle on
-> something where exec (or spawn) just starts a process and does nothing
-> that that a process couldn't do itself.  The evolution of a task's
+A forward walk after hlist_splice_init() can show the right order even
+if the old first node of the destination still points back to the list
+head. Deleting that node would then unlink the newly spliced entries.
 
-I haven't read this thread in enough detail, but felt I should point out
-that this idea flies in the face of "type enforcement" in systems like
-selinux, a well thought out and studied system where the new execution
-domain very much is dependant on what is being executed.  Exec is in
-fact the main place where auto transitions happen.
+Splice two nodes onto a non-empty list and check that the old first
+node's pprev points to the last spliced node's next field. Also cover
+a single node spliced into an empty list. Check that both operations
+leave the source empty and the new first node linked to its new head.
 
-Can you be a bit more precise about what you do propose as the
-credential or privilege switching mechanism?  It sounds like you are
-suggesting that new privilege only comes in a VM or a container?  So
-once init launches something, it can never change privilege again?
+Omitting the update of the old first node's pprev in a test build
+left all 18 existing hlist cases passing. The new non-empty case
+caught the stale link. All 20 cases pass on UML and x86_64 QEMU with
+the original implementation.
 
-There's a strong push right now to use large centralized network
-services to hand out credentials and resources (like user namespace
-ranges) and ban setuid (or filecap) executables entirely.  I've also
-previously submitted p9auth patches, but centralized services have
-their downsides (for instance challenge in providing separation that
-TE provides) and completely lose their advantage when they become
-large, complicated, consolidated, and frequently updated.  So I'm
-curious what you're envisioning.
+Codex assisted with identifying the coverage gap, writing the tests
+and commit message, and running the checks.
 
--serge
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+---
+ lib/tests/list-test.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/lib/tests/list-test.c b/lib/tests/list-test.c
+index 6d9227a2b..c8ff9aaf4 100644
+--- a/lib/tests/list-test.c
++++ b/lib/tests/list-test.c
+@@ -1011,6 +1011,44 @@ static void hlist_test_move_list(struct kunit *test)
+ 
+ }
+ 
++static void hlist_test_splice_init(struct kunit *test)
++{
++	struct hlist_node a, b, c;
++	HLIST_HEAD(from);
++	HLIST_HEAD(to);
++
++	hlist_add_head(&a, &from);
++	hlist_add_behind(&b, &a);
++	hlist_add_head(&c, &to);
++
++	hlist_splice_init(&from, &b, &to);
++
++	/* [to] -> a -> b -> c */
++	KUNIT_EXPECT_TRUE(test, hlist_empty(&from));
++	KUNIT_EXPECT_PTR_EQ(test, to.first, &a);
++	KUNIT_EXPECT_PTR_EQ(test, a.pprev, &to.first);
++	KUNIT_EXPECT_PTR_EQ(test, a.next, &b);
++	KUNIT_EXPECT_PTR_EQ(test, b.pprev, &a.next);
++	KUNIT_EXPECT_PTR_EQ(test, b.next, &c);
++	KUNIT_EXPECT_PTR_EQ(test, c.pprev, &b.next);
++	KUNIT_EXPECT_PTR_EQ(test, c.next, NULL);
++}
++
++static void hlist_test_splice_init_empty_target(struct kunit *test)
++{
++	struct hlist_node a;
++	HLIST_HEAD(from);
++	HLIST_HEAD(to);
++
++	hlist_add_head(&a, &from);
++	hlist_splice_init(&from, &a, &to);
++
++	KUNIT_EXPECT_TRUE(test, hlist_empty(&from));
++	KUNIT_EXPECT_PTR_EQ(test, to.first, &a);
++	KUNIT_EXPECT_PTR_EQ(test, a.pprev, &to.first);
++	KUNIT_EXPECT_PTR_EQ(test, a.next, NULL);
++}
++
+ static void hlist_test_entry(struct kunit *test)
+ {
+ 	struct hlist_test_struct test_struct;
+@@ -1192,6 +1230,8 @@ static struct kunit_case hlist_test_cases[] = {
+ 	KUNIT_CASE(hlist_test_is_singular_node),
+ 	KUNIT_CASE(hlist_test_empty),
+ 	KUNIT_CASE(hlist_test_move_list),
++	KUNIT_CASE(hlist_test_splice_init),
++	KUNIT_CASE(hlist_test_splice_init_empty_target),
+ 	KUNIT_CASE(hlist_test_entry),
+ 	KUNIT_CASE(hlist_test_entry_safe),
+ 	KUNIT_CASE(hlist_test_for_each),
