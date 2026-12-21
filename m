@@ -1,99 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854402;
-	b=quY/PrznSZJleI0I2QAzUpUh6N6kDxVP27olDLmKCylr3BypLokuS9c5Ew/0HMZHUWqb
-	 tKiMB25dscFIcB1CYqm0eMjoemg8IUGix0HGvNvHcJ/jeO129GL/e6mqfjA31R5BcXoNM
-	 vE1N/rd89wKvEWwA+uiHj7BwvynzwBTxu0NcpXx/wQUaqBKCaNHl92w2Vi/fC7f2l4h3D
-	 Xi1o77s+DwxZYdXxK+5NS87c6w4msMPjjF+xCAod8k7ipw6rBIs/OvlwT4DHdqrvkpt0l
-	 w161Y0fmFhRkhIf0OldJa3y428GOb4ZUwA+olaz2Qpyg6kwLLw5GKhrrAr+EzMlEHKQ==
+	t=1797856756;
+	b=F81jbcD+GEN2F64zi4N4ueOx5Ip+NGr6KW7gQErIvLXMotM1Os0J6R7D2npSOInsI9cU
+	 DZewYsIyR1sVj8rCCWgh/SYv5U+lgtgGbeqXk5nfP3V9S17p4bUs4piGRcQQwertEdnHF
+	 1HerWeS95JMxWWy+d0BSFRu0b9CIbXpMILhTnIuhKKQfASwkaLZE6EKcAzAt0sxZRzxy8
+	 jW7gqMxSQd7EpAUnAG39kpPOGYhM2o/7UG1ugX4DwUuXwijwNX4pRj5I0PFXEZobKm8L4
+	 ke/S69nEggv9gMJ1IwI55CSV8w5XIpKPk3+d3OeDfUnfgmquvTerf6oeCUdDAHeHhMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854402;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-	b=4igpeNYl9b2ctJJLv+zSOqoHGCFfEkrIsRfW5bwQwKKP6sdybPhro/lDJnaqf4SC0SXU
-	 uq4N9MMh1tJIxcvK4RJfM292UvR7Fla+ou2Ui2WaPyH3u1VeZSLR+abzjEH+JoVzot7Rb
-	 ndikx8w281mokX7/E1b5/2b6GvULGI0NacXWJps99x5TXpqsalXT30Y+pd9BNkwAet9+n
-	 7x2NrQtnl81+Xeqbb8SBjS6tL0GkXX4rgo7uCJUlAffjpeOdfdoDHLmkPxZhlac+Y8Nna
-	 Kc1hhbldlrJpyJ/bAf1Vq6UYzdaeT1/kJGtpG1tAc7/lMhLLhVW0QRMZhAEGQwVtxTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856756;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jlKiW4oVrKzVIjFu5Idi13GkaXKSI0CrSLVZk1xATtI=;
+	b=jngQZTGCXMTg1UD0KgI/qKMqdzeaKc+E5dVjsAe9rnADiwmrBA+u5LBv1bf+Zdc7ZmAJ
+	 Xu/C3BTeHpVYx2Lx77GPzEdCye8Op/4MEdtAhW+ZGD4NttLiYr0OxZrY5LCYZo/ydI9PA
+	 YsL0qXwwm5iMVxX2oW3qyzNMMUSsFI0kJ2K7+oWvRZ67x+j2dAbUFvAtX3mTx+pGLyF5v
+	 9LfJvHhGeNkHAPbnBcjsa724AUu4I49IPZ1b8v0VsvQiVVor55RR8JEMM25KbW2EyL7c1
+	 Jy+keHYs0e48LjlaJQY7xktGkHaqDOcfeBPHPl/JgoGJBsPPkckVPm1oGDESUNQJwfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku7Bk1ie;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BB9606A680
-	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 12:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BB9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC443606A31A;
+	Mon, 21 Dec 2026 12:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4zsEpO4
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso725195e9.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 04:00:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854401; x=1798459201; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-        b=v4zsEpO4iK4wBAlFCVFmpiMp4/qyDHXGiw7pGkzs38DqFJ//iZFS3US6TNqIfVdcOm
-         rKIiBG12mZSoRRO2rXwy0AEKXcUGH+UaoQ0Ti9yGeAWxm/hckfQb+jN43/nvHb6Qw0id
-         KDDIwqM/9CCCcqfF+G9MZuPY9EGM4PkXtq+bhH95M/AE3zDaimjoO9FtnGBjvB4L4ZqI
-         s12CZrP3t9r9QiLQLJ+bJI+/ddh3no3HKjsQbpVWr8EVY5yLJl4kk4rpuPFnaBlC9pAt
-         W7DeAUjelDslWp0AwyFPFDcC/LbXDrz4+tLBHfZGx6i+9ShT8/00GrYBUlDbFxoehRUm
-         kbKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854401; x=1798459201;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ldqJQfTaWYplhmTNckHGSK18++67BNZGpU0EEkUz5yI=;
-        b=YBKpkTdvddmuwYeM2h44O+E2IAQj36KqArBX1ENqJcC9poTTPUk3sxrIEJDg2zz5UU
-         wfvjGpwT2G6GU4C2eB954lHX1EqobK+jw6Qqz4zgaA/7i/swu3CJ5foTThoEODN5SAyJ
-         5CdLUrU2IFaQBeyKUenI8ucmdeWJD0e41o2OkmBJzqguQ4tJ5pKhE1KCP/1YcpyKJb34
-         E3fMTLB4G1RM3ut6xUdVEA1kM90F0ssC6i1PlxusBemnOUhfR2tzBsD9hhO3JvAK++91
-         t5ixk2M/8ZffA2WjzdWAkl8CFhBc5tgeu+9Jq6QvhoSWoUXC03mwRSMsWrLVKeWNKi75
-         AtXA==
-X-Forwarded-Encrypted: i=1; AL+hErFNyfjnYYpiQW/Aj5cgf1ywGGh7kWxlT1cz7ylRvZLE/Ba8LLx0NoqZJvSM9SndHBUutRf4AOkGuwn4HbNNSQg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG29IJqpspaNj8CUlRjzNnQ33LV1M/i2DBXMz4NHmtyKrj+STUq
-	+ZWtZpzFTkaI52P2Bu4g/CP3IuPLtGY5vDS9j6pWcRaZjU+WB2jBMNIC
-X-Gm-Gg: AZFdTZdGax06EuyqBpE5v2AYhzgcM1JddquRRVxT5HjcFHip4+tGQxKfvEFVq+ij2nq
-	yq6LGtfW1lo9wAKE+mwnBq72L3gEIhXReKCBk32rIphO3Ghemy9wn3v+lY5xDHmPM1cGX+V4ma+
-	ByNXEKP50J0gTQ/Jqu82jdmf1cxuPEaOnFVSf8nvv5Pwo1XmQ05rmROhfkFEy8/se0yIE6dbyyv
-	Df3czjsf3BIXxkP66MmV9PFQmK8OkmT8eiVtmMzclXsLKbcFiEcmbCLGk/a+j8WTDM8bV8VBr4A
-	QvJSvDx4C2yPDqOT1Sfz33jJqlJZl8IaE/+V3tTa/Kop7Pd/5lJ112a7sQsck9pFxNyO6MJSkDC
-	HFImwcPTew06lwjTnBgQcixSvVcNhQox3gZZo5erJqU2fWJ7HsB6M2mZ9F0rzTOTDYRLluQfo5Z
-	oUf1cTQGoB//qqZmpyg+K6PQCZNxNmwOo8wsHMx9Bcqgbw5MA7/6+ua0gD+/xTrDJcicPJJ3FRU
-	uBpH9k6Od3w8l/vg/hgHyjiVs1oN2o1CqR8CXUrp4ATZ5v6FPzLzi3ozbNZxxWRGq6spEQO/jtc
-	JVo8bHTtwjJt36Ek40+j3xw8Kti+X7sIxC+cxA70JrZgNjM+5CNKPWFVjx/2yoX3JVSytBOVD+U
-	=
-X-Received: by 2002:a05:600c:678c:b0:4bd:c62f:a9be with SMTP id 5b1f17b1804b1-4bdc62faaa7mr35347005e9.9.1797854400608;
-        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm16087885f8f.39.2026.12.21.03.59.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:00:00 -0800 (PST)
-Date: Mon, 21 Dec 2026 12:59:54 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/27] selftests/landlock: Assert helper results that
- are used afterwards
-Message-ID: <20261221.e385d3cb27d8@gnoack.org>
-References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-11-c52f23f7ce33@gmail.com>
- <20261204.IeToh1phai9E@digikod.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku7Bk1ie
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EED1F000D9;
+	Mon, 21 Dec 2026 12:39:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797856756;
+	bh=jlKiW4oVrKzVIjFu5Idi13GkaXKSI0CrSLVZk1xATtI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ku7Bk1ieeOdv0zp9paX2gf/lr6Z4+fQR/E4tg3WVc3lEQDcDCOK90K3wvwb4ObLTU
+	 w3Bh18XJYB/J5YePOIFIZEAexwuEczlTjBxYizH4XeLM5Q/aWN61l4IEgOaHJL+HfR
+	 Qb81Te5QDC3euAMgtflndPsHE8BvpeMk9z63wqfcTXnnm1anjNb1jE23l5zXQ/IJf1
+	 bde/cLTvRLJ68XaUmMCUFOc0KFdwqU+/DBEwvYJrhV4+D9+OUg2CtyPQxr2q+o30sL
+	 lO7ulUoFel0ee0roUPtpfdLKXNpoBQOuw8VcqN2aIeTjCTNVl05vw00qiyjoiDRyTt
+	 b9kd4Q4ynIeyQ==
+Subject: Re: [PATCH net-next v6 1/7] net/sched: act_skbedit: check the control
+ action of RX queue offload
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Mon, 21 Dec 2026 12:39:14 +0000
+Message-ID: <179785675463.3147.9833071761639395127@kernel.org>
+In-Reply-To: <20261217100953.1155893-2-acassen@corp.free.fr>
+References: <20261217100953.1155893-2-acassen@corp.free.fr>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,65 +68,118 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.IeToh1phai9E@digikod.net>
 
-On Fri, Dec 04, 2026 at 06:07:35PM +0100, Mickaël Salaün wrote:
-> On Wed, Nov 04, 2026 at 10:08:57PM +0100, Günther Noack wrote:
-> > Some helpers check a result with EXPECT_*() and then use it:
-> > cap_get_proc() in _init_caps() and _change_cap(), and
-> > landlock_create_ruleset() in drop_access_rights(), create_domain() and
-> > create_fs_domain().  On failure they pass NULL or -1 to the next calls,
-> > which then fail with misleading messages.
-> > 
-> > Use ASSERT_*() for these checks, as create_scoped_domain() already does.
-> > 
-> > Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-> > ---
-> >  tools/testing/selftests/landlock/common.h                    | 6 +++---
-> >  tools/testing/selftests/landlock/ptrace_test.c               | 2 +-
-> >  tools/testing/selftests/landlock/scoped_abstract_unix_test.c | 2 +-
-> >  3 files changed, 5 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/tools/testing/selftests/landlock/common.h b/tools/testing/selftests/landlock/common.h
-> > index 6c2aa913ff11..a662a68bee7b 100644
-> > --- a/tools/testing/selftests/landlock/common.h
-> > +++ b/tools/testing/selftests/landlock/common.h
-> > @@ -55,7 +55,7 @@ static void _init_caps(struct __test_metadata *const _metadata, bool drop_all)
-> >  		EXPECT_EQ(0, cap_set_secbits(noroot));
-> >  
-> >  	cap_p = cap_get_proc();
-> > -	EXPECT_NE(NULL, cap_p);
-> > +	ASSERT_NE(NULL, cap_p);
-> >  	EXPECT_NE(-1, cap_clear(cap_p));
-> >  	if (!drop_all) {
-> >  		EXPECT_NE(-1, cap_set_flag(cap_p, CAP_PERMITTED,
-> > @@ -91,7 +91,7 @@ static void _change_cap(struct __test_metadata *const _metadata,
-> >  	cap_t cap_p;
-> >  
-> >  	cap_p = cap_get_proc();
-> > -	EXPECT_NE(NULL, cap_p);
-> > +	ASSERT_NE(NULL, cap_p);
-> 
-> If _change_cap() aborts during cleanup_layout(), we never reach
-> audit_cleanup(). Could it return an error when cap_get_proc() fails,
-> so teardown can still try to clean up audit state?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The intent here was that we don't accidentally continue using an
-invalid cap_p pointer going forward, but in this specific case, the
-functions below are dealing with that possibility gracefully and
-return -1 with errno EINVAL rather than dereferencing a null pointer.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-IMHO this might not be worth the hassle; the condition here is anyway
-only reachable if malloc() fails (I read the libcap code). -- I'll
-revert that to use EXPECT_NE().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Also, cap_stacking.two_layers can pass a negative FD to add_cap_rule()
-> before checking it. Could you check the FD before adding the rule and
-> keep the check for the FS-only branch?
+- [High] The new check in tcf_skbedit_init() (net/sched/act_skbedit.c)
+  lets TC_ACT_OK ("pass") through as safe for ingress queue_mapping.
+- [Low] The commit fixes a user-visible bug but has no Fixes: tag.
 
-Done.  I'll make it part of the same commit.
+--
 
-–Günther
+net/sched: act_skbedit: check the control action of RX queue offload
+
+With this patch, tcf_skbedit_init() refuses an ingress skbedit
+queue_mapping action unless its control action is pipe or pass. Drivers
+that offload FLOW_ACTION_RX_QUEUE_MAPPING never see the control action.
+The check runs in init so that "tc actions change" cannot store a
+control action the driver does not support.
+
+> Suggested-by: Jianbo Liu <jianbol@nvidia.com>
+> Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+
+[Severity: Low]
+Should this have a Fixes: tag? Two pieces of code look like they come from
+the same commit:
+
+  - the ingress hardware-only queue_mapping handling in tcf_skbedit_init()
+  - the FLOW_ACTION_RX_QUEUE_MAPPING branch in
+    tcf_skbedit_offload_act_setup()
+
+That commit is:
+
+Fixes: 4a6a676f8c16 ("act_skbedit: skbedit queue mapping for receive queue")
+
+Without the tag, stable and distro backporters can't tell which kernels
+have the in_hw rule that ignores the control action.
+
+This fix is also part of a feature series (mlx5 offload, GTP-U TEID).
+Would it be better to send it to net on its own?
+
+> diff --git a/net/sched/act_skbedit.c b/net/sched/act_skbedit.c
+> index 52e999b142849..5d24de6680133 100644
+> --- a/net/sched/act_skbedit.c
+> +++ b/net/sched/act_skbedit.c
+> @@ -237,6 +237,16 @@ static int tcf_skbedit_init(struct net *net, struct nlattr *nla,
+>  			return -EEXIST;
+>  		}
+>  	}
+> +
+> +	/* Drivers never see the control action */
+> +	if (queue_mapping && is_tcf_skbedit_ingress((*a)->tcfa_flags) &&
+> +	    parm->action != TC_ACT_PIPE && parm->action != TC_ACT_OK) {
+
+[Severity: High]
+Is it safe to allow TC_ACT_OK here? "pass" only behaves like "pipe" when
+the skbedit action is the last action in the list.
+
+tc_setup_action() in net/sched/cls_api.c offloads every action and never
+looks at the control action of the action before it:
+
+	tcf_act_for_each_action(i, act, actions) {
+		...
+		err = tc_setup_offload_act(act, entry, &index, extack);
+
+Take a rule like this:
+
+  tc filter add dev X ingress protocol ip flower skip_sw ... \
+      action skbedit queue_mapping 1 pass action drop
+
+tcf_skbedit_init() accepts it, and it is offloaded as
+[FLOW_ACTION_RX_QUEUE_MAPPING(1), FLOW_ACTION_DROP]. In software,
+tcf_action_exec() stops at the first result that is not TC_ACT_PIPE, so
+the packet should be accepted on RX queue 1.
+
+In ice, ice_tc_forward_to_queue() sets fltr_act = ICE_FWD_TO_Q. The next
+entry then overwrites it in ice_tc_parse_action():
+
+	case FLOW_ACTION_DROP:
+		fltr->action.fltr_act = ICE_DROP_PACKET;
+		return 0;
+
+octeontx2 does the same thing to req->op in otx2_tc_parse_actions(). The
+FLOW_ACTION_RX_QUEUE_MAPPING case sets NIX_RX_ACTIONOP_UCAST, and the
+later entry then replaces it:
+
+		case FLOW_ACTION_DROP:
+			req->op = NIX_RX_ACTIONOP_DROP;
+			return 0;
+
+Wouldn't the NIC then drop traffic that tc says should go to queue 1,
+while the rule still reports in_hw? A second skbedit queue_mapping after
+"pass" would also change the hardware queue silently.
+
+This looks like the same control action mismatch the commit message
+describes, reached with "pass" instead of "drop". Could "pass" be refused
+entirely, or allowed only when skbedit is the last action? Another option
+is to do the check in a place that can see the whole action list.
+
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "\"queue_mapping\" option on receive side only supports \"pipe\" and \"pass\" control actions");
+> +		err = -EOPNOTSUPP;
+> +		goto release_idr;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217100953.1155893-1-acassen%40corp.free.fr
