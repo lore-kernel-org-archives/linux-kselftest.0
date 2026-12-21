@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874064;
-	b=fDou5otJEJxXfwYF6701ZfYDBLYLdu2fdOVTSyJmK1+m2i4aA5XMDavGzmG/xhD2qF2L
-	 29MO2mq8H/tHH8TNgQxXtH1MJdOuQNTjWU62eRSkZXPffl6zdnNL16gaK91sd54t96jT2
-	 +L1U+tiBJokViMLHDpUN08kSkgX+pyk7QYDwEJehcg43FkFFG9uZjQ4n35RiQaP9uH+G7
-	 o1EN1nYTqOd1br1r0JqPsbWPldPyEsR2FySgANO437rcUVfZl320rMXBjrl0zvZE4ojw5
-	 01eGPM9MUXVwemPQgpvsgOgybfeKckjc/J65za+tipEJWRtEbYw2EPZIIjD7sKT9sXA==
+	t=1797874091;
+	b=i7VtFEC8xADfVGZnLlDk1yJQxf7TufNEAP5RhhcQ55js0+nP6r/kd3Hyxto8MOJ9q69s
+	 ngaSqpq9jcBr2RmbjmHyhul3D3pfT4S/kfMxq4llr0EmiARi6pjy+/nrm2jbyOHfMYWVN
+	 cR54efOStwgSIuDP/oxmsHxg5sKF6h7ilI1U8EHCE3X/2xYyOMeFfsz0PwjAcSDg9lUNm
+	 uSPd+8ACV668G1c2Hp6Jhz4E56ZJabCGtOoik6Dnn/Y4V5UDAvF9YVSiLW7WxGsqPvJSJ
+	 exAeZ+rDU2yg8tXTRwuHY9F55l6Y9gAf8AmtkXvzgixAFMLG1+35TPkLf62FcE6cUiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=a3spmSHbZ/J1I2iEGLiYRX6dFi2CbnGj+aImBixECFk=;
-	b=CPEOpGvd9YearED7IkF0Xd7dlp/8ogKQpkLmjDCKlEARSshPDNJ333jmMu7FdXMNRzDe
-	 ZoR0icDhKzKCsacNO8NK+72wHlT8hp5FrzxAyBC14/tEDZIBWHf67AE1Rg+wOpwaz9Kn1
-	 AWzZeJ9Vk4PrzmQTeAz3pZ/D3sgOnNs289yZCjTKpkTTi/HBNO0gpb0Qhr1I9j46uylZb
-	 9W1Wo3ft7tRwcKnOekgaJCl7XNCEPot9PN6rLacRKtrZRnSck3OpldUWXtUlYC2n0KPZX
-	 eJ/qyhsAMnNdWXgN4mZzEXUSmnmsOKzVWeQBebcAoIi2y+l9HmaWB9jGdaLXH4rcqZg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
+	b=pbusDo0PK0A3+xtedXP4S9R5b/vZKcKmJ7FHtPS431DUJWMOy+01vSFIbbytiNX4YVlU
+	 LN/vsQlu+BmExJMzgOAZ+CaS+oAW2tjC6qvqYfc+7mvJEiwCkvkqJw1n7kIN8IXJsgkcw
+	 aKeJWXsz1SkeHQqZx7992AhakXFCdaWLkCBg4S7G26Y1kbFLWuzpqFeOSSbGx9udNRb2t
+	 LR/bz1P1m+WR3nkuclP8VKyqXrm61W3Gx2jo9FFAGkNndM0DReqa5CkUSKf29mONscZxg
+	 OPcu5VtQT8/CggYA+weHoQv+/jCr7dzYem3RfKRnFgeLDhRqgR1Z+ndsoM3b8YQO+vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCbiFuub;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9197D606C8A2;
-	Mon, 21 Dec 2026 17:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E971606C89E;
+	Mon, 21 Dec 2026 17:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCbiFuub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161921F008B4;
-	Mon, 21 Dec 2026 17:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2ABF1F000DD;
+	Mon, 21 Dec 2026 17:28:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874064;
-	bh=a3spmSHbZ/J1I2iEGLiYRX6dFi2CbnGj+aImBixECFk=;
+	s=k20260515; t=1797874091;
+	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iCbiFuub1yurdIHEUXSf8ax3QSS8sLHALkzbdNQnHUjIdgjsMvVzInH0noFhPuUav
-	 k8jFzJyg3/uD9TtQZpap8ROTLsMHYNpqe5UpgPhaSNrG5aEevRmhLjMWJs+nbR6TDq
-	 aGauN71/2hjLoyAbSauCTCKrS5lpFiMtjeqpXrombp0FsPR3rnKFU8wYYPmE35o/Bd
-	 06eSxsebhkfL9J+gyJpghhcY3FlMjdE7TKHV7hPGLRZvfMCZjXq9/tfjpRN7/Vg2d8
-	 wIhEzUaPjG0BfLliHTbGTVchyWCIO019zOOy8p8sO+CZwJtTzdbU93vUHqppjiGcid
-	 cBrsAm7D/VhJw==
+	b=oIr2iONrup0JKrCsVx7nVL2xmm0b0ve7vAXf80pzzDplu7OVqrfJFC8ZBGmG9QxnL
+	 8NOvNl6ODVuEKQoDx5C2v1ZmyNtdN3zNZ057FJ0IcD01MMh1s/GcsH/vEx3+7UaRaU
+	 G2kNmRLFGY0MgISJu35ySmtQ02t8e8736kJ1wnqEWNGap6Cf5zxHj92bmAvou+fAnc
+	 r2vGP5onwrmA35AM8ZeRzHL9l7N/dsdXCpjAsp9ZRvfGGEXgW5KeNo7MJuBPzqKoBe
+	 mGA49fPzWSn6GjnNyF5FOAvx8Z4oUzchppu0vmsgl96SG7ZnH7k4+lL+1quEE5PmJV
+	 KadIeizRGm6gg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test tracing_multi link with BTF ids of the same address
-Date: Mon, 21 Dec 2026 11:56:15 -0500
-Message-ID: <20261221171316.1184659-460-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: fib_tests: use per-test return value in subtests
+Date: Mon, 21 Dec 2026 11:56:30 -0500
+Message-ID: <20261221171316.1184659-475-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,309 +72,381 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-[ Upstream commit 5f8cf2e471769374ddcfcbe2eb8c977d652de156 ]
+[ Upstream commit 4841fb8f557d090b37900f9179d3ff668f678b16 ]
 
-The stub of a syscall without arguments is an alias of its __do_sys_
-function. Find such pair where both have BTF ids. Which ones do depends
-on the compiler, so don't hard code the names. Check that each id can be
-attached and that the attach of both in one link fails with -EINVAL.
+fib_tests mixes use of $ret for both per-test return value and global exit
+code. If an earlier subtest fails and a later function sets ret=0, the
+script will exit with status 0 even though [FAIL] lines were printed.
 
-With CONFIG_DEBUG_INFO_BTF_INLINE vmlinux BTF has 26 names with more
-than one BTF_KIND_FUNC:
+Use RET as the per-test return value, as already defined in lib.sh. The
+exit code ret will only be set in log_test().
 
-  [117318] FUNC 'hash' type_id=76715 linkage=static
-  [117319] FUNC 'hash' type_id=76722 linkage=static
-  [117320] FUNC 'hash' type_id=76789 linkage=static
-
-while there is one 'hash' in kallsyms. tracing_multi_bench_attach skips
-the names that are not unique in kallsyms only and passes all three ids
-to the kernel. Take the first id of the name.
-
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://lore.kernel.org/bpf/20261011164836.2233874-3-alexei.starovoitov@gmail.com
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260930-self_fib_tests-v2-1-3053e649d341@kylinos.cn
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'd backport this selftest to v7.3.6. It is the second half of a two-
-patch series, and the first half, the kernel fix, is already in this
-tree as 6573d2f1de8a7. The test has no effect on the running kernel, and
-`git apply --check` shows it applies cleanly here. With it, 7.3.y gets a
-regression test for a kernel panic fix it already carries.
+# fib_tests return-value fix (mainline 4841fb8f557d) for v7.3.6:
+backport analysis
 
-## Phase 1: Commit message forensics
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
-  test showing that a tracing_multi link rejects two BTF ids that
-  resolve to the same address.
-- **1.2 Tags:** SoB Alexei Starovoitov (author, BPF maintainer); Acked-
-  by Leon Hwang and Jiri Olsa; Link to lore `20261011164836.2233874-3`;
-  committer SoB Kumar Kartikeya Dwivedi. No Reported-by, Tested-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** A syscall stub with no arguments is an alias of its
-  `__do_sys_` function. The test finds such a pair, checks that each id
-  attaches on its own, and checks that attaching both in one link fails
-  with -EINVAL. It also changes the bench test to keep only the first
-  BTF id of a name, because `CONFIG_DEBUG_INFO_BTF_INLINE` produces
-  several BTF_KIND_FUNC entries per name.
-- **1.4 Hidden fix?** Partly. The new subtest is coverage. The bench-
-  test hunk stops it from passing several same-address ids, which the
-  kernel fix now rejects. That only matters when BTF has duplicate FUNC
-  names, i.e. with `CONFIG_DEBUG_INFO_BTF_INLINE`.
+**Recommendation: backport, but it's borderline.** The change only
+touches a selftest script, so it carries no risk to the kernel itself,
+and it applies cleanly to v7.3.6. It fixes a real false-pass:
+`fib_tests.sh` can exit 0 even after printing `[FAIL]`. That matters for
+stable CI, which reads that exit code. Two points weigh against it. The
+reviewer, Ido Schimmel, moved it from net to net-next and had the Fixes:
+tag dropped. And it leaves one masking case in place.
 
-## Phase 2: Diff analysis
-- **2.1 Scope:** One file,
-  `tools/testing/selftests/bpf/prog_tests/tracing_multi.c`, about
-  +99/-0. It adds `get_same_addr_ids()` and `test_attach_same_addr()`,
-  changes `serial_test_tracing_multi_bench_attach()`, and registers the
-  subtest in `test_tracing_multi_test()`. Selftest only.
-- **2.2 Hunks:**
-  - New helper: walk vmlinux BTF for `__x64_sys_X` funcs that have a
-    matching `__do_sys_X` BTF func at the same kallsyms address.
-  - New subtest: attach each id singly (expect success), then both in
-    one link (expect -EINVAL). It skips if no pair exists, which is
-    always the case on non-x86.
-  - Bench test: `tdelete()` the name from the tree after its first use.
-- **2.3 Category:** Test coverage for a kernel panic fix, plus a test-
-  correctness tweak.
-- **2.4 Quality:** Small and self-contained. The only review comment was
-  a bpf-ci bot nit about skipping without printing a reason. It cannot
-  affect the running kernel.
+## Phase 1: Commit message
+
+- **1.1 Record:** prefix `selftests: fib_tests:`, verb "use". The commit
+  stops the script's global exit code from being cleared by later
+  subtests.
+- **1.2 Record:** tags are SoB Hangbin Liu, Reviewed-by Ido Schimmel
+  (NVIDIA, author of much of this test), Link to the v2 msgid, and SoB
+  Jakub Kicinski. There is no Fixes:, Reported-by: or Cc: stable in the
+  applied version. v1 had `Fixes: 607bd2e502f5`, `Reported-by: Sashiko`
+  and a `Closes:`; all three were dropped at Ido's request.
+- **1.3 Record:** the script uses `$ret` both as the per-test value and
+  as the global exit code. If an early subtest fails and a later
+  function sets `ret=0`, the script exits 0 after printing `[FAIL]`
+  lines.
+- **1.4 Record:** this is a real fix to how the test reports results. It
+  is not a kernel bug fix.
+
+## Phase 2: Diff
+
+- **2.1 Record:** one file, `tools/testing/selftests/net/fib_tests.sh`,
+  +19/−21. Functions touched: `fib_carrier_unicast_test`,
+  `fib6_notify_test`, `fib_notify_test`, `check_rt_num`, `fib6_gc_test`
+  (5 `log_test` calls), `fib6_ra_to_static` (2 `log_test` calls) and
+  `fib6_temp_addr_renewal`. It is a surgical, test-only change.
+- **2.2 Record:**
+  - `fib_carrier_unicast_test`: the unconditional `ret=0` is removed. It
+    used to wipe out any failure from earlier subtests.
+  - The other helpers now set `RET` instead of `ret` and pass `"$RET"`
+    to `log_test`.
+  - Only `log_test()` writes `ret`, by setting it to 1 on failure.
+- **2.3 Record:** this is a logic fix, a variable-scoping mix-up that
+  hides failures in the exit status.
+- **2.4 Record:** the change is obviously correct. I applied it to a
+  copy of the v7.3.6 file and `bash -n` passed. Afterwards only `ret=0`
+  (line 7) and `ret=1` (inside `log_test`) remain, and every `log_test
+  "$RET"` comes after an assignment to `RET`.
+  - **It does not fix everything.** Sashiko found that `check_rt_num`
+    still resets `RET=0` when a check passes, so within one subtest a
+    later passing check can hide an earlier failed one. Ido called that
+    a separate, older issue and asked for a follow-up. There is none in
+    mainline yet.
 
 ## Phase 3: Git history
-- **3.1:** The tracing_multi tests came in with the June 2026 series
-  (1fd8328549979 and others), which is in v7.3. The most recent change
-  to the file in this tree is 539d3edf8e53f.
-- **3.2:** No Fixes: tag. The companion patch, 87bfa22937000 ("bpf:
-  Reject BTF ids with the same address in tracing_multi link"), has
-  Fixes: aef4dfa790b2. It is already in this tree as 6573d2f1de8a7, and
-  `merge-base --is-ancestor` confirms it.
-- **3.3:** This is patch 2/2. Patch 1/2 (the kernel fix) is present, so
-  nothing else is needed.
-- **3.4:** The author is the BPF maintainer.
-- **3.5:** The helpers it uses exist here: `load_kallsyms()` and
-  `ksym_get_addr()` in `trace_helpers.h`, the `tracing_multi_fail`
-  skeleton, and `<search.h>`. `git apply --check` passes (rc=0).
+
+- **3.1 Record:** the `ret` resets come from 82e45b6fd292 (Ido, 2018),
+  44bd0394fe10 (2023), 3407df8dc2de (2024) and 2b9cceb061d6 (2026). All
+  of them are in v7.3.6.
+- **3.2 Record:** no Fixes: tag in the applied version. v1 named
+  607bd2e502f5, the original fib_tests commit.
+- **3.3 Record:** mainline order is ffa16b43078a ("move log_test to lib
+  file") → **4841fb8f557d** → d1b6b27005b4 ("Add carrier gateway test",
+  a new test that isn't needed). ffa16b43078a is **not** in this tree.
+  It only swaps the body of `log_test()` for a call into lib.sh and
+  doesn't touch any line this candidate changes.
+- **3.4 Record:** Hangbin Liu has written many net selftest patches,
+  including the prerequisite cleanup.
+- **3.5 Record:** no functional dependency. The candidate uses `RET`,
+  which v7.3.6's `lib.sh:29` already defines (`RET=0`), and v7.3.6's
+  local `log_test` already sets `ret=1` on failure. It applies on its
+  own, with a 24-line offset.
 
 ## Phase 4: Mailing list
-- **4.1:** `b4 dig -a` found a single revision: `[PATCH bpf-next 0/2]`
-  (v1), applied to bpf-next by the patchwork bot.
-- **4.2:** Acks from Leon Hwang and Jiri Olsa (the tracing_multi
-  author). The bpf list and maintainers were on Cc.
-- **4.3:** No external bug report. The cover letter and patch 1 include
-  a WARN at detach followed by an int3 oops and a kernel panic.
-- **4.4:** The whole series is the kernel fix plus this test.
-- **4.5:** No stable discussion in the thread.
 
-## Phase 5: Semantic analysis
-- The test exercises `register_fentry_multi()`, which in this tree has
-  the `ftrace_lookup_ip(data->reg, ip)` check at
-  `kernel/bpf/trampoline.c:1646`. So on 7.3.y the expected -EINVAL holds
-  and the test should pass on x86. I did not run it.
-- The kernel path it guards is reachable from `bpf()` link_create by a
-  privileged BPF user. Without the fix it ends in a panic.
+- **4.1 Record:** b4 dig found v1 `[PATCH net]` (2026-09-29) and v2
+  `[PATCH net-next v2]` (2026-09-30). v2 is what was applied. On v1, Ido
+  wrote: *"Please target the patch at net-next and drop the Fixes tag.
+  The patch doesn't fix a regression, nothing is failing (or passing
+  when it shouldn't) because of it and it cannot be backported cleanly
+  to old kernels anyway."*
+- **4.2 Record:** recipients were Ido, David Ahern, the netdev
+  maintainers, Shuah Khan, netdev and linux-kselftest. Ido reviewed both
+  versions.
+- **4.3 Record:** the bug was reported by Sashiko, an AI review bot;
+  v1's Closes: link pointed at its report.
+- **4.4 Record:** a single patch, not part of a series. The follow-up
+  for `check_rt_num` was requested but hasn't appeared.
+- **4.5 Record:** no stable discussion. A comparable fix, 1c7e736601bf
+  ("selftests: netfilter: fix return value in zone subtest", where
+  kselftest reported success despite a FAIL), is already in 7.3.y.
 
-## Phase 6: Local tree
-- **6.1:** The tree is v7.3.6. The test file, the tracing_multi feature
-  and the kernel fix all exist here.
-- **6.2:** Applies cleanly.
-- **6.3:** The kernel half is present. The test half is not, and the
-  file has no `attach_same_addr` or `tdelete`.
-- `CONFIG_DEBUG_INFO_BTF_INLINE` does not exist in this tree (no match
-  in `lib/` or `scripts/`), so the bench-test hunk does nothing here. It
-  is harmless and keeps the file in sync with mainline.
+## Phase 5: Semantics
+
+- **5.1–5.4 Record:** the script runs the default `TESTS` order in this
+  tree: unregister, down, carrier, …, ipv6_notify, ipv4_notify, …,
+  fib6_gc_test, …. Two concrete masking paths:
+  - Any failure in "unregister" or "down" is wiped out by
+    `fib_carrier_unicast_test`'s `ret=0`.
+  - Any failure before `fib6_gc_test` is wiped out by the first passing
+    `check_rt_num`.
+
+  CI systems that run the kselftest net target read the exit code.
+- **5.5 Record:** the same intra-subtest pattern is still in
+  `check_rt_num`, as noted in 2.4.
+
+## Phase 6: This tree (v7.3.6)
+
+- **6.1 Record:** all the code being changed is present.
+- **6.2 Record:** applies cleanly; `git apply --check` succeeds on all
+  13 hunks.
+- **6.3 Record:** no earlier fix for this in the tree.
 
 ## Phase 7: Subsystem
-- BPF selftests, testing the BPF trampoline and ftrace-direct code. The
-  subsystem is very active.
+
+- **7.1 Record:** net selftests (IPv4/IPv6 FIB). This is not kernel
+  code.
+- **7.2 Record:** actively developed; 12+ recent commits.
 
 ## Phase 8: Impact and risk
-- **Who is affected:** Anyone running the BPF selftests on 7.3.y,
-  including CI and distro kernel validation.
-- **Benefit:** A regression test for a kernel panic fix already shipped
-  in 7.3.y, and the 2-patch series stays together.
-- **Risk:** None to the running kernel, since only `tools/testing`
-  changes. The worst case is a test skip on some compilers.
+
+- **8.1 Record:** affects anyone running net selftests against 7.3.y,
+  which mainly means stable CI.
+- **8.2 Record:** triggers whenever a subtest fails before a later
+  subtest passes.
+- **8.3 Record:** a real failure gets reported as overall success.
+  Severity is MEDIUM for test infrastructure; there is no runtime impact
+  on the kernel.
+- **8.4 Record:** low-to-medium benefit (stable regressions in FIB can't
+  hide behind a 0 exit) against essentially zero risk (a shell script,
+  19/21 lines, clean apply).
 
 ## Phase 9: Synthesis
-- **For:** The companion kernel fix is already in 7.3.y. It applies
-  cleanly with all dependencies present. It is maintainer-authored,
-  acked by two reviewers, and touches only selftests.
-- **Against:** It does not fix a kernel bug by itself. The bench hunk
-  does nothing on 7.3, which lacks `CONFIG_DEBUG_INFO_BTF_INLINE`.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS. It verifies the fix for a real panic.
-  3. Importance: PASS, through the fix it tests.
-  4. Small: PASS.
-  5. No new features: PASS (test only).
-  6. Applies: PASS.
-- **Exception category:** A selftest that accompanies a backported fix.
+
+**For:**
+- A real false-pass in the kselftest exit status, which stable
+  validation relies on.
+- Zero runtime risk, clean apply, self-consistent on v7.3.6.
+- The same kind of fix is already in 7.3.y (1c7e736601bf).
+
+**Against:**
+- The reviewer had the Fixes: tag dropped and routed it to net-next as
+  "not a regression".
+- No kernel bug is fixed.
+- One masking case remains (`check_rt_num` within a single subtest).
+
+Ido's "cannot be backported cleanly" concern was about older kernels; it
+doesn't apply to 7.3.
+
+**Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (reviewed; syntax-checked on
+the v7.3.6 file) |
+| 2. Fixes a real bug | PASS (exit status is wrong; test-only) |
+| 3. Important issue | FAIL in the strict sense, since it isn't a crash
+or corruption. Selftest reporting fixes are routinely accepted. |
+| 4. Small and contained | PASS (+19/−21, one script) |
+| 5. No new features | PASS |
+| 6. Applies to this tree | PASS |
+
+**Exception category:** none formally. It falls under the usual practice
+of taking selftest correctness fixes.
 
 ## Verification
-- [Phase 1] Read the commit message and tags: two Acked-by, Link to the
-  lore 2/2 posting, no Fixes:.
-- [Phase 3] `git describe HEAD` gives v7.3.6. `git log` on the test file
-  shows the tracing_multi tests present, newest 539d3edf8e53f.
-- [Phase 3] Upstream commit is 5f8cf2e471769 on origin/master. The
-  companion is 87bfa22937000, whose message has the Fixes: tag and the
-  panic trace.
-- [Phase 3] `git merge-base --is-ancestor 6573d2f1de8a7 HEAD` succeeded;
-  it is the backport of 87bfa22937000.
-- [Phase 3] `git show 5f8cf2e471769 | git apply --check` returned rc=0
-  (clean apply).
-- [Phase 3] `trace_helpers.h` declares `load_kallsyms` and
-  `ksym_get_addr`, and `tracing_multi.c` already includes `search.h` and
-  the `tracing_multi_fail` skeleton.
-- [Phase 4] `b4 dig -a` found one revision (v1, bpf-next 0/2). The mbox
-  shows acks from Leon Hwang and Jiri Olsa, a bpf-ci bot nit about the
-  silent skip, and the series applied to bpf-next. No stable discussion.
-- [Phase 5] `grep` found `ftrace_lookup_ip(data->reg, ip)` at
-  `kernel/bpf/trampoline.c:1646`, so the kernel returns the -EINVAL the
-  test expects.
-- [Phase 6] `git grep BTF_INLINE` finds nothing in this tree but finds
-  it in origin/master's `lib/Kconfig.debug`, so the bench hunk is a no-
-  op here.
-- UNVERIFIED: I did not run the selftest on a 7.3.6 kernel. I did not
-  check whether some 7.3 toolchain produces duplicate BTF FUNC names
-  without `CONFIG_DEBUG_INFO_BTF_INLINE`.
+
+- [Phase 1] Read the full commit message of 4841fb8f557d from
+  `origin/master`. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] `git format-patch -1 4841fb8f557d` applied to a copy of the
+  HEAD file: 13/13 hunks, offset 24, `bash -n` OK. The remaining `ret=`
+  lines are only line 7 and inside `log_test`; there are 11 `"$RET"`
+  uses.
+- [Phase 3] `git merge-base --is-ancestor ffa16b43078a HEAD` says
+  absent. Its fib_tests.sh diff only replaces the `log_test()` body, so
+  there's no overlap. `git blame` dates the reset lines to 2018–2026,
+  all in this tree.
+- [Phase 3] `grep RET lib.sh` shows `RET=0` at lib.sh:29, and this
+  tree's fib_tests.sh sources lib.sh at line 6.
+- [Phase 4] `b4 dig -c 4841fb8f557d -a` shows v1 for net and v2 for net-
+  next. I fetched both threads with `lei`: Ido's "target net-next, drop
+  Fixes" request, Sashiko's `check_rt_num` finding, and Ido's "pre-
+  existing, separate patch" reply.
+- [Phase 4] `git log 4841fb8f557d..origin/master` on fib_tests.sh and
+  lib.sh shows only d1b6b27005b4 (new test). No `check_rt_num` follow-up
+  yet.
+- [Phase 5] Read the `TESTS=` order and `fib_carrier_test()`, which
+  calls `fib_carrier_unicast_test` third, confirming the masking paths.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git log v7.3..HEAD --
+  tools/testing/selftests/net/` shows 1c7e736601bf, the similar
+  netfilter fix.
+- UNVERIFIED: whether any 7.3.y CI run actually hit a masked failure.
+- Not cleaned up: `/tmp/fibtests-chk` holds a patched copy of
+  `fib_tests.sh` I made for the syntax check. A safety check blocked
+  removing it because it's the current working directory, so you'll need
+  to delete it yourself. The other scratch files are removed.
 
 **YES**
 
- .../selftests/bpf/prog_tests/tracing_multi.c  | 99 +++++++++++++++++++
- 1 file changed, 99 insertions(+)
+ tools/testing/selftests/net/fib_tests.sh | 40 +++++++++++-------------
+ 1 file changed, 19 insertions(+), 21 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/tracing_multi.c b/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
-index 0aa9532a05cfe..cc727011f3a2a 100644
---- a/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tracing_multi.c
-@@ -662,6 +662,97 @@ static void test_attach_api_fails(void)
- 	free(ids2);
+diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+index b338bfb196a27..47184d201d330 100755
+--- a/tools/testing/selftests/net/fib_tests.sh
++++ b/tools/testing/selftests/net/fib_tests.sh
+@@ -369,8 +369,6 @@ fib_carrier_local_test()
+ 
+ fib_carrier_unicast_test()
+ {
+-	ret=0
+-
+ 	echo
+ 	echo "Single path route carrier test"
+ 
+@@ -685,12 +683,12 @@ fib6_notify_test()
+ 
+ 	err=`cat errors.txt |grep "Message too long"`
+ 	if [ -z "$err" ];then
+-		ret=0
++		RET=0
+ 	else
+-		ret=1
++		RET=1
+ 	fi
+ 
+-	log_test $ret 0 "ipv6 route add notify"
++	log_test "$RET" 0 "ipv6 route add notify"
+ 
+ 	kill_process %%
+ 
+@@ -732,12 +730,12 @@ fib_notify_test()
+ 
+ 	err=`cat errors.txt |grep "Message too long"`
+ 	if [ -z "$err" ];then
+-		ret=0
++		RET=0
+ 	else
+-		ret=1
++		RET=1
+ 	fi
+ 
+-	log_test $ret 0 "ipv4 route add notify"
++	log_test "$RET" 0 "ipv4 route add notify"
+ 
+ 	kill_process %%
+ 
+@@ -763,9 +761,9 @@ check_rt_num()
+ 
+     if [ $num -ne $expected ]; then
+ 	echo "FAIL: Expected $expected routes, got $num"
+-	ret=1
++	RET=1
+     else
+-	ret=0
++	RET=0
+     fi
  }
  
-+/*
-+ * Find two BTF ids that resolve to the same address. The stub of a syscall
-+ * without arguments is an alias of its __do_sys_ function.
-+ */
-+static bool get_same_addr_ids(__u32 *ids)
-+{
-+	const char *prefix = "__x64_sys_";
-+	__u32 nr, type_id;
-+	bool found = false;
-+	struct btf *btf;
-+	char alias[128];
-+
-+	btf = btf__load_vmlinux_btf();
-+	if (!ASSERT_OK_PTR(btf, "btf__load_vmlinux_btf"))
-+		return false;
-+
-+	nr = btf__type_cnt(btf);
-+	for (type_id = 1; type_id < nr && !found; type_id++) {
-+		const struct btf_type *type = btf__type_by_id(btf, type_id);
-+		const char *str;
-+		long addr;
-+		__s32 id;
-+
-+		if (!btf_is_func(type))
-+			continue;
-+
-+		str = btf__name_by_offset(btf, type->name_off);
-+		if (!str || strncmp(str, prefix, strlen(prefix)))
-+			continue;
-+
-+		snprintf(alias, sizeof(alias), "__do_sys_%s", str + strlen(prefix));
-+		id = btf__find_by_name_kind(btf, alias, BTF_KIND_FUNC);
-+		if (id <= 0)
-+			continue;
-+
-+		addr = ksym_get_addr(str);
-+		if (!addr || addr != ksym_get_addr(alias))
-+			continue;
-+
-+		ids[0] = type_id;
-+		ids[1] = id;
-+		found = true;
-+	}
-+
-+	btf__free(btf);
-+	return found;
-+}
-+
-+static void test_attach_same_addr(void)
-+{
-+	LIBBPF_OPTS(bpf_tracing_multi_opts, opts);
-+	struct tracing_multi_fail *skel;
-+	struct bpf_link *link;
-+	__u32 ids[2];
-+	int i;
-+
-+	if (!ASSERT_OK(load_kallsyms(), "load_kallsyms"))
-+		return;
-+
-+	if (!get_same_addr_ids(ids)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = tracing_multi_fail__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "tracing_multi_fail__open_and_load"))
-+		return;
-+
-+	/* Each id attaches fine on its own.. */
-+	for (i = 0; i < 2; i++) {
-+		opts.ids = &ids[i];
-+		opts.cnt = 1;
-+
-+		link = bpf_program__attach_tracing_multi(skel->progs.test_fentry, NULL, &opts);
-+		if (!ASSERT_OK_PTR(link, "attach_single"))
-+			goto cleanup;
-+		bpf_link__destroy(link);
-+	}
-+
-+	/* ..but there's only one call site, so not both of them. */
-+	opts.ids = ids;
-+	opts.cnt = 2;
-+
-+	link = bpf_program__attach_tracing_multi(skel->progs.test_fentry, NULL, &opts);
-+	if (!ASSERT_EQ(libbpf_get_error(link), -EINVAL, "attach_same_addr"))
-+		bpf_link__destroy(link);
-+
-+cleanup:
-+	tracing_multi_fail__destroy(skel);
-+}
-+
- void serial_test_tracing_multi_bench_attach(void)
- {
- 	LIBBPF_OPTS(bpf_tracing_multi_opts, opts);
-@@ -748,6 +839,12 @@ void serial_test_tracing_multi_bench_attach(void)
- 		if (!btf_type_is_traceable_func(btf, type))
- 			continue;
+@@ -812,7 +810,7 @@ fib6_gc_test()
+ 	sleep $GC_WAIT_TIME
+ 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
+ 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection"
++	log_test "$RET" 0 "ipv6 route garbage collection"
  
-+		/*
-+		 * BTF can have more functions of the same name and they all
-+		 * resolve to the same address, take just the first one.
-+		 */
-+		tdelete(&str, &root, compare);
-+
- 		err = libbpf_ensure_mem((void **) &ids, &cap, sizeof(*ids), cnt + 1);
- 		if (err)
- 			goto cleanup;
-@@ -1023,6 +1120,8 @@ void test_tracing_multi_test(void)
- 		test_session();
- 	if (test__start_subtest("attach_api_fails"))
- 		test_attach_api_fails();
-+	if (test__start_subtest("attach_same_addr"))
-+		test_attach_same_addr();
- 	RUN_TESTS(tracing_multi_verifier);
- 	if (test__start_subtest("fentry_after_multi"))
- 		test_fentry_after_multi();
+ 	reset_dummy_10
+ 
+@@ -830,7 +828,7 @@ fib6_gc_test()
+ 	# Wait for GC
+ 	sleep $GC_WAIT_TIME
+ 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection (with permanent routes)"
++	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
+ 
+ 	reset_dummy_10
+ 
+@@ -848,7 +846,7 @@ fib6_gc_test()
+ 	# Wait for GC
+ 	sleep $GC_WAIT_TIME
+ 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection (replace with expires)"
++	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
+ 
+ 	reset_dummy_10
+ 
+@@ -868,7 +866,7 @@ fib6_gc_test()
+ 	# Wait for GC
+ 	sleep $GC_WAIT_TIME
+ 	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection (replace with permanent)"
++	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
+ 
+ 	# Delete dummy_10 and remove all routes
+ 	$IP link del dev dummy_10
+@@ -923,7 +921,7 @@ fib6_gc_test()
+ 	# rt6_nh_dump_exceptions() just skips expired exceptions.
+ 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
+ 	check_rt_num 0 $($IP -6 route list cache | grep 2001:10:: | wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection (promote to permanent routes)"
++	log_test "$RET" 0 "ipv6 route garbage collection (promote to permanent routes)"
+ 
+ 	$IP neigh del fe80:dead::3 lladdr 00:11:22:33:44:55 dev veth1 router
+ 	$IP link del veth1
+@@ -960,7 +958,7 @@ fib6_gc_test()
+ 	# Wait for GC
+ 	sleep $GC_WAIT_TIME
+ 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
+-	log_test $ret 0 "ipv6 route garbage collection (RA message)"
++	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
+ 
+ 	set +e
+ 
+@@ -1589,7 +1587,7 @@ fib6_ra_to_static()
+ 	# Expire is back, on-link route is now owned by RA again
+ 	check_rt_num 2 $($IP -6 route list |grep expires|wc -l)
+ 
+-	log_test $ret 0 "ipv6 promote RA route to static"
++	log_test "$RET" 0 "ipv6 promote RA route to static"
+ 
+ 	# Prepare for RA route with gateway
+ 	$NS_EXEC sysctl -wq net.ipv6.conf.veth1.accept_ra_rt_info_max_plen=64
+@@ -1606,7 +1604,7 @@ fib6_ra_to_static()
+ 
+ 	check_rt_num 2 "$($IP -6 route list | grep -c "nexthop via")"
+ 
+-	log_test "$ret" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
++	log_test "$RET" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
+ 
+ 	set +e
+ 
+@@ -1651,18 +1649,18 @@ fib6_temp_addr_renewal() {
+ 	# Restore it
+ 	$NS_EXEC ra6 -i veth2 -s fe80::1 -d ff02::1 -P 2001:12::/64\#LA\#3600\#3600 -e
+ 
+-	ret=1
++	RET=1
+ 	for i in $(seq 1 25); do
+ 		sleep 1
+ 		num_dep="$($IP -6 addr | grep -c "temporary deprecated" || true)"
+ 		num_tot="$($IP -6 addr | grep -c "temporary" || true)"
+ 
+ 		if [ "$num_dep" -eq 1 ] && [ "$num_tot" -ge 2 ]; then
+-			ret=0
++			RET=0
+ 			break
+ 		fi
+ 	done
+-	log_test "$ret" 0 "IPv6 temporary address cleanly deprecated and regenerated"
++	log_test "$RET" 0 "IPv6 temporary address cleanly deprecated and regenerated"
+ 
+ 	set +e
+ 
 -- 
 2.53.0
 
