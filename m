@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874312;
-	b=azfPdvgV78+SfE5T8BJ2rCvNNKgvu9GTGkqf9TbciPo/hi2p7e6s8CBYZJ+9jmVcnt13
-	 oXt8RCRTM3gvPyKpKoJCmiX1jHmnOn8ggfNmDYgNxSV6Ovvcovy0HF791ZhCVvPg2UVmY
-	 g9JAtBjzAovH8p0VIFtVXRPQLg2OyuwnQXw78gWBKxFbuMg/091smHsmGaFWXdR+Y9ndP
-	 eLHrsQ3P/woRPIUjg4LpJr4e6HlyCW/kpw4VwhC8yq5xGuhjczRa5c//+43b+Ls/0Ax2Z
-	 hDSCr861OCWprG6i8iDAYQYue23GhMMJy1FOMRcVjnKuU36Z0WxQHN6ODC8JIQMr9nQ==
+	t=1797874356;
+	b=1XINe96cHbt0tnPXHL24wm6Li7tN4g5ZdbScfI2l2mtJep7sN7wbldbhpXnejiw24Z5H
+	 JbV4ISvBqGijcW5McJ/yXn2lE+OYGMDZPyrO9PFUiZyjeSQqzH3WUVXS66/tF8Q434e8M
+	 AljyUR5iloiqV8FM6LnX94wmr14RF9ZcfHxn1OLVOg628OrJ1+WvzVDpe4CVK0/5Tor1P
+	 IW6ea1O2NtbnrR2bUtbkIXfPuJhUcgCbZ8JodsX3jL0GAsR1hQMR8BXUhdM760AV0RiE1
+	 X0TLtyuhpGKZLlvtT9Yk8I1whtlg9ZNOqHxn9prvYtiAC2Wvi5hFsFmh3IDVZfr+iVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
-	b=aHwlbdEqBpEzHLHiy655bp/P9UCME7fio3fCo9Ys/+CkWl9CehbRxGyXhEKogvU1J8ys
-	 NSZLA9Muar6Kfg/PBaebT3F4hYMQRWD6l1RIDKXneuRNzKEBc6rdLXtrdX4VhwK+ty+Ds
-	 wxGrWQJ/XriUou8i2WBON7ntMeEYtYyhipVr5GbIZUwdjnLVoaDJf8xmDZfZzJHJFuM2o
-	 BQBu28u2k4FQ/jDC9diM0fxAwPWINMBAb7dl3Jn/+wulLh3iGp0O1KcO8okSnt43cOBBx
-	 2Ne0b6Co74b838nWD3i7WkDOnkC2qrERGfvAlxaBta+6/gqHwaRSaBOndxloQi5VRtQ==
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
+	b=Jq8++dh22aTgezUu89YleMxDJvP/Q+2W6GQKQOcoXf/oL6a90WhQBJVEE1l8K6pZgAHo
+	 pG7JtOpxG2EY0CzwdOhALplI1qZSsHZrD6+UmOC1TmLSvyXa850bxXRQAeox16fER7bO+
+	 RETgZiAL43Wlj2Dkayn+pjAKlbM7qPLcvH/niVRHWu7lwfzSo3+vWzhC3k7GQSXt7tr43
+	 pFlDgawg9GWv/jgFi82/XgPeOGjBifshU7UMn+gfgWGVkXHaksfqMtPZSA9p0vmaI3xpF
+	 nmZlcpj+559y3qHFJJtmLzKBsrURmK5KPvfq/KBa0vjaSiEPdDLLHV409uArYmv0RVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHPgjpK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43286106ECE;
-	Mon, 21 Dec 2026 17:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B624610CD4D;
+	Mon, 21 Dec 2026 17:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHPgjpK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2C1F008B3;
-	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A531F000D9;
+	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874312;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
+	s=k20260515; t=1797874356;
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHPgjpK/yscoyd0weQX3hBhtW+nMzvyZmyX3wCBzMVlwtgrkcFBT0TJWAsP369ybM
-	 hbytmdZ+AyrmsXtqzZ0tNt5wkv6O0EuS+ognA/a3+R9uL0Nt5rpl2k5WshPLNEuR2M
-	 r4Q42FNmPflpmUzitJnhSH3hj9CLfIsDz2bC7LTfw3gCLRf3WpRKfcJM/d5jFucXWO
-	 esqwM58ep7xupWqJtG1Z7An0y9HkR6+g/dtFouRQTnpSEv4Kue/CdnjT7ydiTPU9ZQ
-	 nEx3Rjm6Ces+5uiak1/SbpyN7LGf4Z2/hq9olHltZG6TPos+m12eHdLjlojzFkoLgJ
-	 MyTW9LOGdsJQg==
+	b=c1C992djfJkduSOkUzOOMwNn+XInlPcomnEUABvKQpNPEw035QYM4mHZiu7MbThTc
+	 FK1CbTCRlK2TOwYye8oGYR4Cu6XHD32eFD4McJZeGsFdegyR1WxSfqANYD69mNePWf
+	 ZhEyn23BW5OwvLfdZLi4FSKkorxbwVNqSaEjIZqE3URCtTuNI034+jkANo1z0RrJsD
+	 SJJ84i/3ILAWFV93rdsHGbx8R8v2QfS5CAw04SPW3Fo3ZblyJ8hbeUn6st6BlIUEK0
+	 0y0468fLK1KhFLXLg/855r07NbwR/pRXynRam4+GuxnTFZQGKy4Tx9uhQdaRv9spiA
+	 PZv0E7LK/OFSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
+Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
 	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: timers: Count what tick is worth in the drift estimate
-Date: Mon, 21 Dec 2026 11:58:30 -0500
-Message-ID: <20261221171316.1184659-595-sashal@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/sched_ext: Drop -rdynamic and stop clobbering LDFLAGS
+Date: Mon, 21 Dec 2026 11:58:52 -0500
+Message-ID: <20261221171316.1184659-617-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,230 +70,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
 
-[ Upstream commit a252cb93e1568d9f0754b9b2ac4829d896daa14e ]
+[ Upstream commit 60204f773b3851ab8320c83c84b0bd1f67189f76 ]
 
-raw_skew measures the drift between CLOCK_MONOTONIC and
-CLOCK_MONOTONIC_RAW and compares it against the adjustment adjtimex()
-reports, but for the latter it reads only tx.freq. The kernel takes
-the tick value into the adjustment as well, worth a microsecond of the
-tick length per unit, a hundred ppm each, and a time synchronisation
-daemon does put the coarse part of its correction there.  Where it
-does, the two numbers cannot meet:
+CFLAGS passes the link-time flag -rdynamic to compile steps ($(CC) -c),
+where it is unused. Under -Werror, Clang fails the build:
 
-  # Estimating clock drift: -51.724(est) 48.277(act)	[FAILED]
+    $ make CC=clang-21
+    clang-21: error: argument unused during compilation: '-rdynamic'
+                     [-Werror,-Wunused-command-line-argument]
 
-On the machine measured, chronyd held freq at 48.278 ppm with tick at
-9999, so the correction really applied is -51.722 ppm, which is what
-the clocks show. The skip for an externally adjusted clock does not
-catch this: the clock is steady, the offset is zero, and neither freq
-nor tick moves during the run.
+Nothing needs the exported symbols. Separately, LDFLAGS uses '=' rather than
+'+=', discarding USERLDFLAGS from lib.mk.
 
-Count what tick is worth alongside freq. On the same machine:
+Drop -rdynamic and append LDFLAGS with '+='. This fixes builds with
+CC=clang-N while preserving USERLDFLAGS.
 
-  # Estimating clock drift: -51.724(est) -51.723(act)	[OK]
+v2: Drop -rdynamic instead of moving it to LDFLAGS (Tejun Heo).
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20260917015237.2462954-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This one is a **YES** for 7.3.6. It only changes a test program, not the
-kernel. It stops the default `raw_skew` timers selftest from reporting a
-false FAILED when chronyd has adjusted the kernel's `tick` value. The
-patch applies cleanly here and carries no runtime risk to the kernel.
+I recommend backporting `60204f773b385` to the checked-out **v7.3.6**
+tree. Its original Makefile fails to compile `util.o` with Clang 21.1.8.
+With the candidate applied, the full `sched_ext` selftest runner built
+successfully, honored a user-supplied linker flag, and listed the same
+33 tests as a control runner linked with `-rdynamic`.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** the prefix is `selftests: timers:`. The verb "count"
-  means account for something that was being left out. The claimed
-  intent is to include the `tick` adjustment in the expected drift.
-- **1.2 Tags:**
-  - SoB from Eva Kurchatova (author) and Thomas Gleixner (tip
-    maintainer, who applied it).
-  - Acked-by John Stultz, who wrote the original test.
-  - `Link:` to patch.msgid.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** `raw_skew` compares the measured MONOTONIC-vs-RAW drift
-  with the adjustment it reads from `adjtimex()`, but it reads only
-  `tx.freq`. When chronyd puts the coarse part of its correction into
-  `tick`, the test fails:
-  - Before: `-51.724(est) 48.277(act) [FAILED]`
-  - After: `-51.724(est) -51.723(act) [OK]`
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/sched_ext`. The verbs are “Drop”
+and “stop clobbering.” The intent is to remove a link-only option from
+compilation and preserve caller-supplied linker flags. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Cheng-Yang
+Chou <yphbchou0911@gmail.com>` and `Signed-off-by: Tejun Heo
+<tj@kernel.org>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 Body | The author reports that `make CC=clang-21` fails because
+`-Werror` makes the unused `-rdynamic` argument fatal during
+compilation. The second defect is silent: the local `LDFLAGS =`
+assignment discards `USERLDFLAGS` accumulated by `lib.mk`. The body
+identifies the compiler version and gives no affected kernel version. |
+| 1.4 Hidden fix | Both defects are explicit. The build failure and the
+lost linker flag were independently observable in this checkout. |
 
-  The SKIP path for an externally adjusted clock does not catch this
-case, because freq and tick stay constant during the run.
-- **1.4 Hidden fix?** It is openly a fix, but for a false test failure,
-  not a kernel bug.
+### Phase 2 — Diff analysis
 
-## Phase 2: The diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/sched_ext/Makefile`, with two additions and two
+deletions. Two variable assignments change. No function or recipe
+changes. |
+| 2.2 Before and after | At line 56, removing `-rdynamic` from `CFLAGS`
+removes it from both compile-only commands and the final runner link.
+`-Werror` stays enabled. At line 65, changing `LDFLAGS =` to `LDFLAGS
++=` retains the incoming flags and appends the same four libraries in
+the same order. [Local Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:56) |
+| 2.3 Mechanism | These are build-system correctness bugs. The compile
+recipe passes a linker option to `clang-21 -c`. Separately, the Makefile
+includes `lib.mk` before overwriting the linker flags it supplies.
+[Compile recipe](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:214) · [Shared linker
+flags](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 2.4 Quality and risk | The material risk is losing exported symbols
+that the runner needs. Testcases register through ELF constructors that
+directly call `scx_test_register()`. Relinking the same objects with and
+without `-rdynamic` reduced `.dynsym` from 573 to 164 entries locally
+while preserving the identical list of 33 tests. [Registration
+macro](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/scx_test.h:75) |
 
-- **2.1:** one file, `tools/testing/selftests/timers/raw_skew.c`,
-  +12/−0, all in `main()`.
-- **2.2:** after averaging `freq`, the patch adds `(tx1.tick + tx2.tick
-  − 2·tick_nom) · (USEC_PER_SEC/tick_nom) · 1000 / 2`, where `tick_nom =
-  USEC_PER_SEC / sysconf(_SC_CLK_TCK)`.
-- **2.3 Category:** a logic fix in the test's expected-value
-  calculation. The kernel counts `tick_usec` in the length of a second:
-  `second_length = tick_usec * NSEC_PER_USEC * USER_HZ <<
-  NTP_SCALE_SHIFT` (`kernel/time/ntp.c:267` in this tree). With
-  USER_HZ=100, one unit of tick is worth 100 ppm. The test ignored that.
-- **2.4 Quality:** I checked the arithmetic by hand. tick=9999 gives
-  (−2)·100·1000/2 = −100000, i.e. −100.000 ppm in the test's
-  thousandths-of-a-ppm units, so 48.277 − 100 = −51.723. That matches
-  the commit message. Only a userspace test changes, so there is no
-  kernel regression risk. The worst case is a wrong test verdict.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both assignments date to David Vernet’s `a5db7817af780`,
+“sched_ext: Add selftests.” Ancestry places their first mainline release
+in v6.12: the commit is absent from v6.11 and present in v6.12-rc1. It
+is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspecting the blame-identified commit confirmed that it introduced both
+assignments along with the compile and link recipes. Shared
+`USERLDFLAGS` support already existed in `de3ee3f63400a`. |
+| 3.3 File history | Recent changes added test targets, including
+`cc07fae1de5db`. Earlier changes included a `runner.o` build-order fix,
+`9b3c11a867a82`, and a BPF compiler flag change, `01a867c2e090c`.
+Neither corrected the assignments under review. |
+| 3.4 Author | Cheng-Yang Chou is a recurring contributor to these
+selftests. Path-limited history includes the `rt_stall` runner fix
+`6b8d2bc44fbb6` and the `select_cpu_dfl` link-leak fix `e18002d2c7914`.
+Tejun Heo is listed as a sched_ext reviewer and committed this change
+upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24530) |
+| 3.5 Prerequisites | The companion commit `f6365b34c5777` changes the
+separate `tools/sched_ext/Makefile` for demo schedulers. Applying only
+the candidate and building the local selftests succeeded. |
 
-- **3.1 Blame:** the freq-only calculation dates to 51f91cbdf5450b (John
-  Stultz, 2015). The average was later fixed in e8b03aef194c3 (2023). So
-  the gap is old and present in this tree.
-- **3.2 Fixes: tag:** there isn't one; the gap has existed since the
-  test was written.
-- **3.3 Related commits:** this is patch 1/2. Patch 2/2 (b03638013add0)
-  only touches `posix_timers.c`, so this patch stands alone. The latest
-  change to `raw_skew.c` in this tree is 54200b87489b3.
-- **3.4 Author:** an occasional selftests contributor; Thomas Gleixner
-  applied the patch.
-- **3.5 Dependencies:** `USEC_PER_SEC` comes from
-  `tools/testing/selftests/clock-helpers.h` (1000000LL), which this tree
-  already includes. No other prerequisites.
+### Phase 4 — Mailing-list research
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v2 by patch ID. Its
+revision search returned v2 alone, but a separate lore search recovered
+v1. Tejun challenged v1’s claim that test registration needed dynamic
+symbol export and asked the author to drop the flag entirely. The author
+tested that change. Tejun acknowledged applying v2 upstream. No later
+revision, outstanding objection, or stable nomination appeared in the
+threads inspected. [v1 review](/) · [Author’s test result](https://lore.
+kernel.org/all/20260909224341.G8973@cchengyang.duckdns.org/) · [v2 threa
+d](https://lore.kernel.org/all/20260909151741.24742-1-
+yphbchou0911@gmail.com/) |
+| 4.2 Recipients | The submission went to `sched-ext@lists.linux.dev`
+and all four listed sched_ext reviewers: Tejun Heo, David Vernet, Andrea
+Righi, and Changwoo Min. Tejun gave substantive feedback. [Review reply]
+(https://lore.kernel.org/all/69b6f95a0a592588389a45c36f47c4c2@kernel.org
+/) |
+| 4.3 Bug report | The submission itself contains the compiler failure.
+No separate reporter or bug tracker is cited. The author also reported
+that all testcases registered and ran after removing the flag. The
+number of affected users is unknown. [Original submission](https://lore.
+kernel.org/all/20260908134722.8671-3-yphbchou0911@gmail.com/) ·
+[Author’s follow-up](https://lore.kernel.org/all/20260909224341.G8973@cc
+hengyang.duckdns.org/) |
+| 4.4 Series | V1 was patch 2/2. Patch 1 addressed the demo schedulers.
+V2 resubmitted the selftest change separately, consistent with the
+independently successful local build. [Series cover letter](https://lore
+.kernel.org/all/20260908134722.8671-1-yphbchou0911@gmail.com/) |
+| 4.5 Stable discussion | Searches of the stable archive for `sched_ext`
+and `rdynamic`, and for `rdynamic` from submission through November 27,
+returned no matches. This records the search result only. |
 
-- **4.1:** `b4 dig -a` finds a single version, picked up by tip-bot2
-  into timers/core on 2026-09-29.
-- **4.2:** I pulled the thread with lei (6 messages). John Stultz acked
-  it: "I've not closely reviewed the math, but it looks roughly ok to
-  me… Thanks for fixing this!" The CC list covered the timekeeping
-  maintainers, Miroslav Lichvar (chrony) and linux-kselftest.
-- **4.3–4.5:** there is no bug report beyond the author's own
-  measurement. Nobody objected, and nobody discussed stable in the
-  thread.
+### Phase 5 — Code semantics
 
-## Phase 5: Code reach
+| Step | Record: |
+|---|---|
+| 5.1 Affected functions | No C function changes. The consumers of the
+changed variables are the host object recipes and the runner link
+recipe. |
+| 5.2 Callers | The top-level selftest Makefile includes `sched_ext`.
+Its default `all` target reaches the runner through `TEST_GEN_PROGS`.
+The runner depends on `runner.o`, `util.o`, libbpf, and the testcase
+objects. [Selftest target](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:119) · [Runner
+dependencies](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:217) |
+| 5.3 Callees | Host objects use `$(CC) $(CFLAGS) -c`. The final link
+uses `$(CC) $(CFLAGS) ... $(LDFLAGS)`. BPF objects have a separate
+`$(CLANG) $(BPF_CFLAGS)` recipe. [BPF compile rule](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:136) · [Host
+rules](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:201) |
+| 5.4 Reachability | An ordinary user building the selftests with
+`CC=clang-21` and `LLVM` unset reaches the failing compile command. I
+reproduced it as UID 1000. The failure occurs before running a scheduler
+test. |
+| 5.5 Similar patterns | The demo scheduler Makefile also carries
+`-rdynamic` locally. The BPF selftests provide a useful distinction:
+their `test_progs` crash handler calls `backtrace_symbols_fd()`. A
+source search found no corresponding backtrace or dynamic-symbol lookup
+call in the sched_ext tests, their shared sched_ext headers, or libbpf.
+[BPF crash handler](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_progs.c:1328) |
 
-The only function touched is `main()` of a userspace test. `raw_skew` is
-in the timers `TEST_GEN_PROGS` list, the non-destructive set that runs
-by default under `make run_tests`. CI systems that run kselftests on
-stable kernels will run it. No kernel code is reachable from this
-change.
+### Phase 6 — Applicability to the local tree
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The top-level Makefile agrees. Both faulty assignments
+are present in this checkout. [Kernel version](/home/sasha/linux-
+cve/Makefile:2) |
+| 6.2 Backport difficulty | The exact upstream diff passed `git apply
+--check`. I applied it to a temporary copy of the local Makefile and
+built against the checkout’s sources. No adjustment was required. |
+| 6.3 Equivalent fixes | Local file history and direct inspection found
+no equivalent correction. The existing `LLVM` conditional suppresses the
+diagnostic only when `LLVM` is nonempty. The original Makefile still
+failed the tested `CC=clang-21` build and discarded the supplied map
+flag. |
 
-- **6.1:** the tree is v7.3.6. The context in the file is identical to
-  the patch's preimage. The commit is not in the tree; it first appears
-  in v7.4-rc1.
-- **6.2:** `git apply --check` of the upstream patch succeeds.
-- **6.3:** no other fix for this is already present.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral for runtime impact.** The affected
+component builds userspace selftests for the extensible scheduler. The
+diff touches no kernel scheduler source. |
+| 7.2 Activity | The latest 20 local commits touching the selftest
+directory include new dequeue and CPU-mask tests, runner fixes, and
+fixes for flaky tests. The runner remains an actively maintained test
+target. |
 
-This is the timers selftests: peripheral test code, but used to validate
-core timekeeping on stable kernels.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Builders of the sched_ext selftests who select Clang
+directly, and builders who supply `USERLDFLAGS`. |
+| 8.2 Trigger | The compile failure reproduced with Clang 21.1.8, `LLVM`
+unset, and the Makefile’s normal `-Werror`. Supplying a linker-map
+option independently demonstrated flag loss. Both triggers are build
+settings and require no special privilege or timing. Their prevalence is
+unverified. |
+| 8.3 Severity | **Medium.** The compiler error blocks production of the
+test runner. The linker defect silently omits a requested option. The
+observed impact is confined to building the selftests. |
+| 8.4 Trade-off | **High benefit for affected builders, low regression
+risk.** The patch restores the build and honors the requested link
+option. The full patched runner linked, produced the requested map, and
+retained every test registration seen in the control. |
 
-- **8.1–8.2 Who hits it:** anyone running the timers selftests while
-  chronyd (or similar) disciplines the clock through `tick`. Chrony on
-  Linux uses `tick` once the correction passes roughly 50 ppm, as in the
-  example. I did not check chrony's source for the exact threshold.
-- **8.3 Severity:** a false FAILED from a default selftest. That is low
-  severity for the kernel, but it is noise in stable validation.
-- **8.4 Risk vs benefit:** the benefit is small but real, and the risk
-  to the kernel is effectively zero.
+### Phase 9 — Stable decision
 
-## Phase 9: Synthesis
+**9.1 Record:** The evidence for backporting is a reproduced compiler
+failure, independently verified flag loss, a clean application, a
+successful full build, and unchanged test registration. The limitations
+are the selftest-only scope and reduced dynamic symbol exports. The full
+scheduler test suite was not executed locally. The author reported
+running it during review.
 
-**For:**
-- It fixes a real, reproducible false failure in a default kselftest.
-- The change is small and obviously correct; the math checks out against
-  `ntp.c`.
-- The test's original author acked it.
-- It applies cleanly and needs nothing else.
-- It cannot affect the running kernel.
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Against:**
-- It does not fix a kernel bug.
-- It only shows up on systems where a time daemon has moved `tick`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before/after compilation, full
+runner build, linker map, registration comparison, and author testing. |
+| Fixes a real user-visible bug | PASS | Clang rejected `util.o`, and
+the original link dropped the requested map option. |
+| Important issue | PASS | A supported selftest build is blocked. Build
+errors qualify under the local rules. |
+| Small and contained | PASS | Two flag assignments in one Makefile,
+`+2/−2`. |
+| No new feature or API | PASS | Restores the existing `USERLDFLAGS`
+mechanism and corrects compiler flag usage. |
+| Applies to this tree | PASS | Exact patch passed the applicability
+check and built on v7.3.6. |
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (the commit shows before and after
-   results; the arithmetic is verified).
-2. Fixes a real bug: PASS (a false test failure).
-3. Important issue: FAIL as written. Selftest fixes are routinely
-   accepted anyway because they keep stable test results clean.
-4. Small and contained: PASS (+12 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (checked with `git apply --check`).
+**9.3 Record:** The **build-fix** exception applies.
 
-No exception category applies directly. The closest is a test or build-
-style fix with no runtime impact.
+**9.4 Record:** Backport the candidate as written to the checked-out
+tree.
 
-## Verification
-- [Phase 1] Read the upstream commit message with `git show
-  a252cb93e1568`. Tags: two SoBs, Acked-by John Stultz, Link.
-- [Phase 2] Read the diff: +12 lines in `main()` of `raw_skew.c`.
-  Checked the formula against `kernel/time/ntp.c:267` in this tree.
-- [Phase 3] `git blame`: the freq-only average comes from 51f91cbdf5450b
-  (2015) and e8b03aef194c3 (2023).
-- [Phase 3] Confirmed `USEC_PER_SEC` is defined in
-  `tools/testing/selftests/clock-helpers.h`, which the test includes.
-- [Phase 3] Patch 2/2 (b03638013add0) only touches `posix_timers.c`, so
-  it is not needed here.
-- [Phase 4] `b4 dig -a`: single version, applied through tip
-  timers/core.
-- [Phase 4] Read the thread fetched with lei: John Stultz acked it, no
-  objections.
-- [Phase 5] Timers Makefile: `raw_skew` is in `TEST_GEN_PROGS` (the
-  default run).
-- [Phase 6] `git describe HEAD` gives v7.3.6. The preimage matches. The
-  commit is not an ancestor of HEAD (exit code 1) and first appears in
-  pm-7.4-rc1. `git apply --check` succeeds.
-- UNVERIFIED: chrony's exact threshold for moving `tick`, and how often
-  stable CI hits this failure.
+### Verification
+
+- **Phase 1.** Located `60204f773b3851ab8320c83c84b0bd1f67189f76` by a
+  path-limited subject search. `git show` verified the author,
+  committer, complete message, and trailers.
+- **Phase 2.** Compared the supplied blob IDs, inspected the commit diff
+  and `--numstat`, and read both Makefiles. Confirmed two replacements
+  and the compile/link flag flow.
+- **Phase 3.** Used line-limited blame, inspected the introducing and
+  companion commits, checked ancestry with `git merge-base --is-
+  ancestor`, and searched file- and author-specific history. Checked
+  reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Direct web fetches of lore failed. `b4` and read-only `lei`
+  queries retrieved the original messages, review, author test report,
+  and upstream application reply. Separate stable-archive queries
+  returned zero matches.
+- **Phase 5.** No semcode tools were available. Traced Make
+  prerequisites and recipes directly, inspected the registration
+  constructor and runner list mode, and searched for dynamic lookup and
+  backtrace consumers.
+- **Phase 6.** Verified the tag, `HEAD`, Makefile version, original
+  lines, recent file history, and clean patch application. The first
+  build invocation stopped because its temporary output directory did
+  not exist. After creating it, the original `util.o` target failed on
+  `-rdynamic` and the patched target succeeded. The checkout’s Makefile
+  remained unchanged.
+- **Phase 7.** Inspected the subsystem entry and the latest 20 local
+  commits under `tools/testing/selftests/sched_ext`.
+- **Phase 8.** Built the complete patched target with `CC=clang-21` and
+  default build tools. A second build with `USERLDFLAGS=-Wl,-Map,…`
+  produced the map. The original link rule, tested against the same
+  objects, omitted the option and produced no map. `readelf --dyn-syms`
+  verified the export change, and `runner -l` returned identical lists
+  of 33 unique tests.
+- **Phase 9.** Read the checked-out stable rules and checked each
+  criterion against those results. Local runtime execution of the
+  scheduler tests and the number of affected users remain unverified.
+  Neither is needed to establish the build failure.
 
 **YES**
 
- tools/testing/selftests/timers/raw_skew.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ tools/testing/selftests/sched_ext/Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/timers/raw_skew.c b/tools/testing/selftests/timers/raw_skew.c
-index 0c87a8fb0d7f9..dfca3e2d50d2e 100644
---- a/tools/testing/selftests/timers/raw_skew.c
-+++ b/tools/testing/selftests/timers/raw_skew.c
-@@ -91,6 +91,7 @@ int main(int argc, char **argv)
- {
- 	struct timespec mon, raw, start, end;
- 	long long delta1, delta2, interval, eppm, ppm;
-+	long tick_nom;
- 	struct timex tx1, tx2;
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index af919a56a4f4f..11f7d2b616905 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -53,7 +53,7 @@ ifneq ($(wildcard $(GENHDR)),)
+   GENFLAGS := -DHAVE_GENHDR
+ endif
  
- 	setbuf(stdout, NULL);
-@@ -129,6 +130,17 @@ int main(int argc, char **argv)
- 	/* Avg the two actual freq samples adjtimex gave us */
- 	ppm = (long long)(tx1.freq + tx2.freq) * 1000 / 2;
- 	ppm = shift_right(ppm, 16);
-+
-+	/*
-+	 * The tick value holds the coarse part of the adjustment, a
-+	 * microsecond of the tick length per unit, and time sync daemons
-+	 * do put part of their correction there. What it is worth has to
-+	 * be counted in as well, or a clock disciplined through it looks
-+	 * off by a hundred ppm a unit against what the two clocks show.
-+	 */
-+	tick_nom = USEC_PER_SEC / sysconf(_SC_CLK_TCK);
-+	ppm += (long long)(tx1.tick + tx2.tick - 2 * tick_nom) *
-+	       (USEC_PER_SEC / tick_nom) * 1000 / 2;
- 	printf(" %lld.%i(act)", ppm/1000, abs((int)(ppm%1000)));
+-CFLAGS += -g -O2 -rdynamic -pthread -Wall -Werror $(GENFLAGS)			\
++CFLAGS += -g -O2 -pthread -Wall -Werror $(GENFLAGS)				\
+ 	  -I$(INCLUDE_DIR) -I$(GENDIR) -I$(LIBDIR)				\
+ 	  -I$(TOOLSINCDIR) -I$(APIDIR) -I$(CURDIR)/include -I$(SCXTOOLSINCDIR)
  
- 	if (llabs(eppm - ppm) > 1000) {
+@@ -62,7 +62,7 @@ ifneq ($(LLVM),)
+ CFLAGS += -Wno-unused-command-line-argument
+ endif
+ 
+-LDFLAGS = -lelf -lz -lpthread -lzstd
++LDFLAGS += -lelf -lz -lpthread -lzstd
+ 
+ IS_LITTLE_ENDIAN = $(shell $(CC) -dM -E - </dev/null |				\
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
 -- 
 2.53.0
 
