@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875434;
-	b=OT8gV4n34LHfZ5Jt5hrRlCsLEGIoWW9BCoJdt1acxrGR+jpv3DvMI7IhFBETTO1++20N
-	 d1XOJ+UBzAiQpjRqv9pi+ZsOBFN4rkfrGISBISF/dITSNVg8UZAOkiAxBDqN817XMTEOx
-	 WZdALStxmL6d3/Vk3M3tHbba7AE3vUMJkb7HbmvhNkGg5304oItTvwA/Oct8xw5ghVwhB
-	 R7581/5hLBM+gHfK83OV3FZAiVpy+ZR4KhBR1hnYkWMuQqzSE+yw1BAcyybONKOVdU668
-	 qDw92qeb/h1Ov5jpfrUncEfVZI3/fr0f8wqZeyQtYOfhfI67mAEjhmQYfF/xug5lB4A==
+	t=1797875407;
+	b=fkqkyUmmz0i4UV9Z8OjsuNTlm0ovMcASt/DO9KTBH/g3/lyjFGXeDahjmGPgniXjIO0f
+	 wPlEPwXzx7iB/WAxolV66clcHDOZAj5+Ih5os2ABDxeTw+tcI8uziyyEYooGEwECkJfbt
+	 vIiUQPmLzEblRbAlOzLRAtL8SKywkMyjBU1/OYWbDN4lcK8wCObzbTzurFCw55RPWA7fp
+	 eFvS8ZMFup3o4JJH8BnHAzzaUjUJr/IF27S/KafQ2/ySrRwpiVvFQL/Y49jB/Y0Tm3cgn
+	 Ob7Wbk+yUPWs/jxLCtQQLALjLgi5XZ7Xn3OaVODijqgJyLoLR5mKFjawv2/8RRJQ+EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
-	b=UxybUDE1VstbbSFM7b/DOgsvykrgHXUjMuNuSlLjHdstcNhIfynJhjOVu2M3YtiKaHw5
-	 lPLxI1dHELeFgpzu2n/h1deFyGzOiOj/nFksW/bIjmfnC6Pph7EMtmCf9Q13cpEOtYR+J
-	 CTCXlDcR2o12uolVFLM7vydO/60ogwsoMKzwZkACecQxnm8lR1OnnOULtXb0eg+KPggzb
-	 aps8VcybglKoGx3P+ruHGHYjava75keBeTL0QqiNbfoyp3qlqJRt+DMbIRDnNjVXxAiQj
-	 2OMc5Nb+7ki2EZkKpPgLSOTPUdJL57vjm5g3QiS//dte2oxqLI59CWn743NkDAtQdTw==
+	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
+	b=M6R2nuTwYhAWnctOW4rFZjv9aHqvFbqs6AYa78P8gQZNx8nb3q1HB9Js31e3JJ8Rutdu
+	 gC3Q1Mf+AWJfPH1339RKdw6lAX3CiCQFx8S0XE5F1KfmI2Gd6oGmwGWEH2hsAWB4PhsAc
+	 pT2oCGEjfA7pbxVifpCHi2UjPAlOn6OEel4YLN2QtknOVsl5siT/Y1lq4j5GwQaIo8SUG
+	 4GLpSPh/sMK/XdGMobxJ8Styt8dzFqfnX4BRZoO9mf4/OLdGlKyzG46yZjIETmLRuTab/
+	 NHEMIQgX4k2goZNpkMN0WTOXyl4/UOigzISs5j+U8IffLUCMS84Y+RNUixBAt+ji6eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC4161AC6AC;
-	Mon, 21 Dec 2026 17:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AB5606BA6F;
+	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE601F000E4;
-	Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3721F000D9;
+	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875433;
-	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
+	s=k20260515; t=1797875407;
+	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RjuV8MmM1d1jkGoaxtYGBGGO+lT2ROtTPFwUJrpQBfF9AJnKdXx2nV7A3n6sAgk9d
-	 0Ts1iqXxR/EM/ExtdiisLUEeApQhNI0K/B9kqm6udNe3VhshE8fCdNkl75pmIblNTk
-	 N4oagtFR5tJFTMaBN4ithmgSLPzTw5bdDPxxDP5LhJhvcrlEmwgMsQib3Kn6+kI2En
-	 Uto0o2k8hGzltCE5MMtPvKaciF3+ocr3VJAiHPY5GOOMzWx3HV41n7gPRnrg6k0t0P
-	 99wcyz8OLAz/0by70jdWCLny1ScjSlqMVHdwG4cUuOExRVlX85kADZI6yyGrH+Qqm6
-	 AJYPOp3XP9LBA==
+	b=IjctI1r7eVmj74NrVLH0DMNSVjDG6B3gMOfbV+KLeIBGDg4W2raXk+PPs6qD6v4Rr
+	 njMoQ380q0bQSCSARCSYBtwgjFGBMtwhwknZO76QZA17Tv6Pmw93VlLTF6lXB24yNr
+	 fv6/ypps9zN9e+Ga0hump9iDlfmCggT7rbtNIwvJNRfVLEtEx/EeMDVkH42m+nBA2D
+	 XfQSchYxHFLp3cCMEPzOrn5K/s9UPsmQmcDlq1eqIo1TeLLoaenmUazIktQvc/NlS/
+	 IdTqZxzDOB2Z8bKt9ahyrKDKdejw/MRd+NA9k6C4sqmAIDlvirMl5hziPgP/QOSG0R
+	 LSjTwSkTY14EA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Hung-Jui Lin <alex.lin.programmer@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
+	jstultz@google.com,
+	tglx@linutronix.de,
 	shuah@kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: ALSA: Skip timer tests when device is unavailable
-Date: Mon, 21 Dec 2026 12:08:53 -0500
-Message-ID: <20261221171316.1184659-1218-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: timers: Add a test for disarmed SIGEV_NONE timers
+Date: Mon, 21 Dec 2026 12:08:38 -0500
+Message-ID: <20261221171316.1184659-1203-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,224 +72,258 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
+From: Hung-Jui Lin <alex.lin.programmer@gmail.com>
 
-[ Upstream commit 3e9c6464dadd52334abc22bc089cc5307d46314a ]
+[ Upstream commit 45aeb7b3039355cfaf01ee1f7e104a55a8d61d0b ]
 
-When CONFIG_SND is disabled, opening /dev/snd/timer fails and the
-userspace timer tests report failures even though the test environment
-does not support ALSA timers.
+timer_gettime() must report a zero it_value for a disarmed timer. For
+SIGEV_NONE timers, common_timer_get() reported the remaining time of the
+previous arming instead.
 
-Skip the affected tests when opening the timer device fails because the
-device is unavailable. Continue to report unexpected open failures as
-test failures.
+Add check_sigev_none_disarm(). It arms a SIGEV_NONE oneshot timer, checks
+that a remaining time is reported, disarms the timer and checks that
+it_value is zero. Run it for CLOCK_MONOTONIC and CLOCK_PROCESS_CPUTIME_ID,
+as CPU timers use a separate implementation.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=218479
-Signed-off-by: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
-Reviewed-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260927064430.2112688-1-arfa79lg@gmail.com
+Without the preceding fix, the CLOCK_MONOTONIC case fails.
+
+Signed-off-by: Hung-Jui Lin <alex.lin.programmer@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261023151411.28685-2-alex.lin.programmer@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests: ALSA: Skip timer tests when device is unavailable"
-go to 7.3.y?
+# Should "selftests: timers: Add a test for disarmed SIGEV_NONE timers"
+go into 7.3.y?
 
-This tree is v7.3.6. The candidate is upstream commit 3e9c6464dadd5,
-which is in mainline v7.4-rc4. I recommend YES: it only touches a test
-program, applies cleanly here, and stops a false test failure on stable
-kernels built without ALSA.
+Yes. This is a test-only patch. It is the regression test for a kernel
+fix that 7.3.y already carries. It applies cleanly here, builds without
+warnings, and all 21 tests pass on a 7.3.4 host kernel that has the fix.
 
 ## Phase 1: Commit message
-- **1.1 Subject:** `selftests: ALSA:`, verb "Skip". It stops the
-  userspace timer test from reporting failure when `/dev/snd/timer` is
-  missing.
-- **1.2 Tags:** `Closes:` bugzilla 218479; `Reviewed-by: Mark Brown`;
-  SoB from the author (Alireza Feyzabadi Farahani) and from Takashi
-  Iwai, the ALSA maintainer; `Link:` to the v2 posting. There is no
-  Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Body:** With `CONFIG_SND=n`, opening `/dev/snd/timer` fails, and
-  `timer_f.utimer` and `wrong_timers_test` report FAIL. After the fix, a
-  "device unavailable" errno means SKIP; any other open error still
-  fails.
-- **1.4 Hidden fix:** No. The fix is stated openly, and it is a fix to
-  the test, not to the kernel.
+- **1.1** Subsystem is `selftests: timers`; the verb is "Add". The
+  intent is a regression test for `timer_gettime()` returning a non-zero
+  `it_value` on a disarmed SIGEV_NONE timer.
+- **1.2** Tags are the author's SoB (Hung-Jui Lin), Thomas Gleixner's
+  SoB as the timers maintainer, and a Link to
+  `20261023151411.28685-2-...`. There is no Reported-by, Tested-by,
+  Reviewed-by or Cc: stable.
+- **1.3** The message says `timer_gettime()` must report zero for a
+  disarmed timer, but `common_timer_get()` reported the remaining time
+  of the previous arming. The test arms and then disarms a oneshot
+  SIGEV_NONE timer and checks for zero. It runs on CLOCK_MONOTONIC and
+  on CLOCK_PROCESS_CPUTIME_ID (the separate CPU-timer code). "Without
+  the preceding fix, the CLOCK_MONOTONIC case fails."
+- **1.4** This is not a hidden fix. It is the test half of a two-patch
+  series whose patch 1 is the kernel fix.
 
 ## Phase 2: Diff
-- **2.1 Scope:** One file, `tools/testing/selftests/alsa/utimer-test.c`,
-  +6/−0. It touches `FIXTURE_SETUP(timer_f)` and
-  `TEST(wrong_timers_test)`.
-- **2.2 Before and after:** Before, `open()` fails and `ASSERT_GE(fd,
-  0)` makes the test FAIL. After, if errno is ENOENT, ENODEV or ENXIO
-  the test SKIPs; any other errno still hits the same assertion and
-  fails.
-- **2.3 Category:** Logic fix in the test (wrong result reported). The
-  errno set matches the kernel:
-  - ENOENT when there is no `/dev/snd` node (`CONFIG_SND=n`).
-  - ENODEV from `snd_open()` in `sound/core/sound.c` when the minor is
-    not registered.
-  - ENXIO when a char major has no driver.
-- **2.4 Quality:** Obviously correct and minimal. It follows the
-  existing SKIP pattern from 4b097a7b25a01 a few lines below. No kernel
-  code changes, so there is no runtime regression risk.
+- **2.1** One file, `tools/testing/selftests/timers/posix_timers.c`,
+  with 42 lines added and 1 removed. It adds
+  `check_sigev_none_disarm()`, calls it twice from `main()`, and changes
+  `ksft_set_plan(19)` to `ksft_set_plan(21)`.
+- **2.2** The new test calls `timer_create(SIGEV_NONE)`, arms the timer
+  for 100s, records whether a remaining time is reported, disarms it
+  with an all-zero itimerspec, and checks that `it_value` is 0. The plan
+  count matches the two new results.
+- **2.3** It fixes no kernel bug. It covers the bug fixed by "posix-
+  timers: Report zero remaining time for disarmed SIGEV_NONE timers".
+- **2.4** Kernel runtime risk is zero because only a userspace test
+  changes. The new calls sit inside the existing `run_sig_ign_tests`
+  (kernel ≥ 6.13) branch.
 
 ## Phase 3: Git history
-- **3.1 Blame:** Both `open()`/`ASSERT_GE` pairs come from
-  1026392d10af7, "Cover userspace-driven timers with test". That commit
-  is in the v6.12 merge window (hid-for-linus-2024092601), so it is in
-  this tree.
-- **3.2 Fixes: tag:** None to follow. The behaviour dates back to
-  1026392d10af7.
-- **3.3 File history here:** 1026392d10af7, then 6260da046819b (leak
-  fix), e6fbd1759c9ec, 1deecf7805f16, and 4b097a7b25a01 (skip when
-  `CONFIG_SND_UTIMER` is off). 4b097a7b25a01 is in v7.3 and is the
-  context this patch sits on. The patch is standalone and not part of a
-  series.
-- **3.4 Author:** An occasional contributor. It went through the ALSA
-  maintainer's tree and was reviewed by Mark Brown, who is active in
-  ALSA kselftests.
-- **3.5 Dependencies:** None beyond 4b097a7b25a01, which is already
-  present. `git apply --check` of the upstream patch on v7.3.6 succeeds.
+- **3.1** In this tree the test file is identical to the upstream
+  parent: blob `a92d4b957747e` matches the patch's `index
+  a92d4b957747e..` line.
+- **3.2** There is no Fixes: tag. The companion fix's Fixes: target is
+  becf8b5d00f4 ("[PATCH] hrtimer: convert posix timers completely"),
+  which is very old code. That fix was tagged Cc: stable and is in this
+  tree as fbfee2e29499d. It was first released in v7.3.4 (`git describe
+  --contains` gives v7.3.4~151).
+- **3.3** Upstream, b03638013add0 ("Measure the CPU timers on the clock
+  they count") also touches this file but is not in this tree. Both
+  commits start from the same parent blob, so neither depends on the
+  other. The upstream file history is 54200b87489b3 (in tree), then
+  b03638013add0, then 45aeb7b303935 (this commit).
+- **3.4** The author also wrote the kernel fix. Thomas Gleixner
+  committed both through tip `timers/urgent`.
+- **3.5** The only dependency is the kernel fix, which is already in
+  this tree, so the patch stands alone.
 
 ## Phase 4: Mailing list
-- **4.1 Thread:** `b4 dig` matched v2, msgid
-  `20260927064430.2112688-1-arfa79lg@gmail.com`.
-  - Mark Brown gave Reviewed-by. Takashi replied "Applied to for-next
-    branch."
-  - v1 (`20260926095756.2051290-1-arfa79lg@gmail.com`) also changed the
-    mixer and PCM tests. Mark replied: "The timer tests are clearly a
-    good fix here", but asked that mixer/PCM be left alone. v2 is the
-    narrowed version that was applied.
-- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, Shuah Khan, linux-
-  sound, linux-kselftest and LKML were on Cc, so the right maintainers
-  saw it.
-- **4.3 Bug report:** bugzilla 218479 returned HTTP 403, so I could not
-  read it. The v1 text says the trigger is a kernel built without
-  `CONFIG_SND`.
-- **4.4 Related patches:** Only the dropped v1 mixer/PCM part. Nothing
-  else is needed.
-- **4.5 Stable discussion:** A lore search of the stable list found
-  nothing.
+- **4.1** `b4 dig -a` finds a single v1 series: [PATCH 1/2] is the
+  kernel fix and [PATCH 2/2] is this test, both posted 2026-10-23. tip-
+  bot2 picked both into `timers/urgent` on 2026-10-25. There was no v2.
+- **4.2** Patch 1/2 was Cc'd to stable@vger.kernel.org. Patch 2/2 was
+  not tagged for stable.
+- **4.3** There is no bug report link; the bug was found by the author.
+- **4.4** The test exists only to verify patch 1/2.
+- **4.5** The thread has no NAKs or objections; the only replies are the
+  tip-bot notices.
 
-## Phase 5: Code reach
-- **5.1–5.3:** Only `FIXTURE_SETUP(timer_f)` and `wrong_timers_test`
-  change. They run from `TEST_HARNESS_MAIN` in the `utimer-test` binary,
-  which is in `TEST_GEN_PROGS` of the ALSA kselftest Makefile.
-- **5.4 Who hits it:** Anyone running the ALSA kselftests on a kernel
-  without sound, such as CI on VMs or servers. No kernel path is
-  involved.
-- **5.5 Similar code:** These two calls are the only `/dev/snd` opens in
-  the ALSA selftests.
+## Phase 5: Code
+- **5.1–5.4** The only function added is `check_sigev_none_disarm()`,
+  called from the test's `main()`. Nothing in the kernel changes, so
+  there is no kernel call chain to trace. The test exercises the
+  `timer_settime`/`timer_gettime` syscalls →
+  `common_timer_set()`/`common_timer_get()`, plus the posix-cpu-timers
+  path.
+- **5.5** The test is modelled on the existing `check_sigev_none()` in
+  the same file.
 
-## Phase 6: This tree
-- **6.1** The buggy code is present in v7.3.6, unchanged since v6.12.
-- **6.2** The patch applies cleanly.
-- **6.3** No equivalent fix is already here. 4b097a7b25a01 only covers
-  the ioctl failure, not the `open()` failure.
+## Phase 6: This tree (v7.3.6)
+- **6.1** The kernel fix is present: `sig_none || timr->it_status !=
+  POSIX_TIMER_ARMED` appears in the local `kernel/time/posix-timers.c`.
+  The test file exists with the same `check_sigev_none()` context.
+- **6.2** `git apply --check` succeeds cleanly.
+- **6.3** The test is not in this tree. The only other change to timers
+  selftests since v7.3 is 02ea3f7341502 (clocksource-switch), which is
+  unrelated.
 
 ## Phase 7: Subsystem
-- **7.1** kselftests for ALSA. This is test code, so it affects people
-  who test kernels, not people who run them.
-- **7.2** 7.3.y already takes selftest fixes regularly: 86 selftest
-  commits since v7.3, including several ALSA ones (c8c199e1b1b3b,
-  c338e77291d6b, 317f2ddb6662f, c9b0768669976).
+- **7.1** Selftests for the core POSIX timers code, which is a
+  peripheral area as far as runtime risk goes.
+- **7.2** The posix_timers selftest is actively maintained and gets
+  regular updates.
 
 ## Phase 8: Impact and risk
-- **8.1 Affected:** People running kselftests on stable kernels without
-  ALSA, which is typical for CI farms validating stable releases.
-- **8.2 Trigger:** Deterministic. It happens on every run with
-  `CONFIG_SND=n` or no timer device.
-- **8.3 Severity:** LOW–MEDIUM. A false FAIL marks the whole ALSA suite
-  failed and hides real results, but there is no kernel bug.
-- **8.4 Benefit vs risk:** Moderate benefit for stable validation, and
-  essentially zero risk: a 6-line userspace test change that only turns
-  a known non-bug into a SKIP.
+- **8.1** This affects people who run kselftests against 7.3.y kernels:
+  CI systems, distros and KernelCI.
+- **8.2–8.3** There is no kernel failure mode. The benefit is that 7.3.y
+  gets a regression test for a fix it already ships, and the test file
+  stays in sync with upstream.
+- **8.4** The benefit is modest and the risk is essentially zero. The
+  test is guarded by the existing ≥ 6.13 kernel version check, and the
+  plan count is updated consistently.
 
 ## Phase 9: Synthesis
-**For backporting:**
-- It fixes a real, deterministic false failure in a test that exists in
-  this tree.
-- It is tiny, applies cleanly, was reviewed by Mark Brown and applied by
-  the subsystem maintainer.
-- It matches the earlier skip fix (4b097a7b25a01).
-- This tree routinely takes selftest fixes.
-
-**Against:** It does not fix a kernel crash, corruption or security
-issue; the benefit is to testers only.
-
-**Unresolved:** I could not read the bugzilla contents.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Simple errno check, reviewed, in
-   v7.4-rc4.
-2. Fixes a real bug: PASS. The test wrongly reports FAIL.
-3. Important issue: FAIL in the strict sense. There is no crash,
-   corruption or security issue; it falls under the test-fix category
-   that stable accepts.
-4. Small and contained: PASS. +6 lines in one file.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Clean apply.
-
-**Exception category:** This is a test-only fix with zero runtime risk,
-the same kind of selftest fix this tree has already taken many of. It
-keeps CI results on 7.3.y accurate.
+- **For:**
+  - It is the companion test of a Cc: stable fix that is already in
+    7.3.y.
+  - It applies cleanly against an identical blob.
+  - It compiles without warnings.
+  - It passes 21/21 on a kernel that has the fix.
+  - It touches userspace test code only.
+  - It was committed by the subsystem maintainer.
+- **Against:** It is not a kernel bug fix in itself.
+- **Stable rules check:**
+  1. Correct and tested: PASS (built and run here).
+  2. Real bug: PASS, as the regression test for a real POSIX-compliance
+     bug that is fixed in this tree.
+  3. Importance: MEDIUM for the underlying bug; the test itself has no
+     runtime impact.
+  4. Small: PASS (42 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies here: PASS.
+- **Exception category:** Not formally listed. Selftests that accompany
+  a backported fix are routinely taken into stable.
 
 ## Verification
-- [Phase 1] Read the candidate in linux-next/master as 3e9c6464dadd5;
-  the tags match the given message. It is an ancestor of v7.4-rc4.
-- [Phase 2] Read the diff: +3 lines at each of two `open()` sites.
-  Confirmed `snd_open()` returns `-ENODEV` (sound/core/sound.c around
-  lines 151–162).
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git blame`: the `open`/`ASSERT_GE` lines come from
-  1026392d10af7, which `git describe --contains` places in hid-for-
-  linus-2024092601 (the v6.12 merge window).
-- [Phase 3] 4b097a7b25a01 is an ancestor of v7.3.
-- [Phase 3] `git format-patch | git apply --check` on HEAD: clean.
-- [Phase 4] `b4 dig -a`: only v2 matched by patch-id.
-- [Phase 4] Read the thread mbox: Mark Brown gave Reviewed-by, Takashi
-  wrote "Applied to for-next branch."
-- [Phase 4] lei found v1 and Mark's review of it: timer part "clearly a
-  good fix", mixer/PCM parts disputed and dropped in v2.
-- [Phase 4] lei search of the stable list for the subject: no results.
-- [Phase 5] Read the Makefile: `utimer-test` is in `TEST_GEN_PROGS`.
-  grep shows the only `/dev/snd` opens in the ALSA selftests are the two
-  being patched.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/`: 86
-  commits, including the four ALSA selftest backports listed above.
-- UNVERIFIED: bugzilla 218479 contents (HTTP 403).
+- [Phase 1] `git show 45aeb7b303935`: tags as listed; no Cc: stable on
+  the test.
+- [Phase 3] `git describe HEAD` gives v7.3.6, and the Makefile says
+  7.3.6.
+- [Phase 3] `git rev-parse
+  HEAD:tools/testing/selftests/timers/posix_timers.c` gives
+  `a92d4b957747e…`, the same as the patch's preimage.
+- [Phase 3] `git show fbfee2e29499d`: the companion fix is in this tree
+  (upstream 141a27750ec3, Cc: stable, Fixes: becf8b5d00f4). `git merge-
+  base --is-ancestor` puts it in v7.3.4, v7.3.5 and v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor b03638013add0 HEAD`: not in
+  the tree. Its diff shows the same preimage blob, so this commit does
+  not depend on it.
+- [Phase 4] `b4 dig -a`: two-patch v1 series, both patches picked into
+  tip `timers/urgent`.
+- [Phase 4] `lei q` on the thread: four messages (two patches, two tip-
+  bot notices). Only the fix patch had stable on Cc, and there were no
+  review replies or objections.
+- [Phase 6] `git apply --check` of the format-patch against HEAD: clean.
+- [Phase 6] `grep` of local `kernel/time/posix-timers.c` confirms the
+  fix's `sig_none ||` condition is present.
+- [Phase 8] I compiled the patched test from a scratch copy with `gcc
+  -O3 -Wall` and got no warnings. I ran it on the host kernel,
+  7.3.4+deb14, which by version would carry the fix since it shipped in
+  v7.3.4. The output was `1..21`, both `check_sigev_none_disarm` cases
+  passed, and the total was pass:21 fail:0.
+- UNVERIFIED: I did not run it on a kernel without the fix to see the
+  CLOCK_MONOTONIC case fail, as the commit message says it does.
 
 **YES**
 
- tools/testing/selftests/alsa/utimer-test.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ tools/testing/selftests/timers/posix_timers.c | 43 ++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/alsa/utimer-test.c b/tools/testing/selftests/alsa/utimer-test.c
-index 1a9ff010cb11f..07aeaa777649a 100644
---- a/tools/testing/selftests/alsa/utimer-test.c
-+++ b/tools/testing/selftests/alsa/utimer-test.c
-@@ -51,6 +51,9 @@ FIXTURE_SETUP(timer_f) {
- 	self->utimer_info->resolution = (NANO / FRAME_RATE * PERIOD_SIZE);
+diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
+index 52b7289e1450c..464609b8ccdd7 100644
+--- a/tools/testing/selftests/timers/posix_timers.c
++++ b/tools/testing/selftests/timers/posix_timers.c
+@@ -496,6 +496,45 @@ static void check_sigev_none(int which)
+ 			 "check_sigev_none %s\n", name);
+ }
  
- 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
-+	if (timer_dev_fd < 0 &&
-+	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
-+		SKIP(return, "ALSA timer device unavailable");
- 	ASSERT_GE(timer_dev_fd, 0);
++static void check_sigev_none_disarm(int which)
++{
++	const char *name = clock_name(which);
++	struct itimerspec its;
++	struct sigevent sev;
++	timer_t timerid;
++	bool armed;
++
++	memset(&sev, 0, sizeof(sev));
++	sev.sigev_notify = SIGEV_NONE;
++
++	if (timer_create(which, &sev, &timerid))
++		fatal_error(name, "timer_create()");
++
++	/* Start a oneshot timer which does not expire during the test */
++	memset(&its, 0, sizeof(its));
++	its.it_value.tv_sec = 100;
++	if (timer_settime(timerid, 0, &its, NULL))
++		fatal_error(name, "timer_settime()");
++
++	if (timer_gettime(timerid, &its))
++		fatal_error(name, "timer_gettime()");
++	armed = its.it_value.tv_sec || its.it_value.tv_nsec;
++
++	/* Disarm it. The remaining time must be reported as 0 */
++	memset(&its, 0, sizeof(its));
++	if (timer_settime(timerid, 0, &its, NULL))
++		fatal_error(name, "timer_settime()");
++
++	if (timer_gettime(timerid, &its))
++		fatal_error(name, "timer_gettime()");
++
++	if (timer_delete(timerid))
++		fatal_error(name, "timer_delete()");
++
++	ksft_test_result(armed && !its.it_value.tv_sec && !its.it_value.tv_nsec,
++			 "%s %s\n", __func__, name);
++}
++
+ static void check_gettime(int which)
+ {
+ 	const char *name = clock_name(which);
+@@ -681,7 +720,7 @@ int main(int argc, char **argv)
  
- 	if (ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, self->utimer_info) < 0) {
-@@ -156,6 +159,9 @@ TEST(wrong_timers_test) {
- 	};
- 
- 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
-+	if (timer_dev_fd < 0 &&
-+	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
-+		SKIP(return, "ALSA timer device unavailable");
- 	ASSERT_GE(timer_dev_fd, 0);
- 
- 	utimer_fd = ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, &wrong_timer);
+ 	ksft_print_header();
+ 	if (run_sig_ign_tests) {
+-		ksft_set_plan(19);
++		ksft_set_plan(21);
+ 	} else {
+ 		ksft_set_plan(10);
+ 	}
+@@ -715,6 +754,8 @@ int main(int argc, char **argv)
+ 		check_delete();
+ 		check_sigev_none(CLOCK_MONOTONIC);
+ 		check_sigev_none(CLOCK_PROCESS_CPUTIME_ID);
++		check_sigev_none_disarm(CLOCK_MONOTONIC);
++		check_sigev_none_disarm(CLOCK_PROCESS_CPUTIME_ID);
+ 		check_gettime(CLOCK_MONOTONIC);
+ 		check_gettime(CLOCK_PROCESS_CPUTIME_ID);
+ 		check_gettime(CLOCK_THREAD_CPUTIME_ID);
 -- 
 2.53.0
 
