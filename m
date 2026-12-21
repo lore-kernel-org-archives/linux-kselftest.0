@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862715;
-	b=t8ecPz05Lfw4Cw68Mb54HaXRNkpFb08I5Qw15al0hdYSRrkddT9ICt77iH5wHiDEynYI
-	 4EZyvyF7M1fBWWCbUwrsXV9HAyUETvGQ39Yj6eLlJmMyz4Foeaa3lW+GTYAg8xEXbsLic
-	 I1bX9xJXY1OOYlrK4PxDlauMIViTzXtUXqhi/UUWAyIPz6ShYvjdq95TCosLkk2f0Kn31
-	 y6bZrFuwowja006pLLZpr4AQfhaP9O7w77K75Cj2zyP58DlagE/MRgKG9fAjoWxB8widH
-	 EfIk1z6dV0oGyZcRF+n44ByqiwFTHT+5ZqlyQ5RB/ajS0D0s1+mNo2iifdPFs5MKAOg==
+	t=1797863536;
+	b=WGYlEXP1x8V4qzkGxh7f8GFj5dsVQ8MJ/omprVLOCzGjMenyrAIYLSBXXVnHP8FsE/2G
+	 Le+jtT+dCj0k1WIEGd6yTw1kdBUPsYi5VS4znWg8ez0yckehX9+8kRifbv3dGel6Ar29W
+	 JQzmlte1unr1BpVDEiOhLQSknsIEzZbXzG1K8K1YarbCQfWqWzwpINInf4NIFpjQbLveS
+	 teeYnhmain8SCF/vMX2OPviD1zCFve8DMXAk1J7fxZgAyOLm/uJfF2ek3n52b1t9YqUq4
+	 PtrmdMfnj5IrsHp/ndL+CJF8yIZI8a/ZT+y560yM6Cp5KSJlUAvdcqRiwejBaaLa6bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862715;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IqkteteYAxPra4aTKG3kg0rrTV/SmDbRJNXeOJqfgP4=;
-	b=ohCc05XtCoCMT5UH3OvETXYwFZvF4PUNapNlFsAZa1dSdD5g00XfCB4miOdIPtwVEajV
-	 n56JR3Lb9YRT8ti/00PZ2PtvW6rBDRfebJ8BUJRSetzsEUH8ZQJULQSFhpz3IIR28eyo+
-	 +DtBpue6xRTwkfjpTlcw9FxDnNPHgjjixVXwAVbCR5nTMw7Z0F7yvqARvkzHz3okjBChT
-	 RJRU6cIa0GcZju6MlQhs8Ex7yYAaO38wZbrPCNYZfcEA7DlbzH/K1JfJc8cReyYwA9gjL
-	 nirCtWIGJosACZwKp39S6MfOB948uY2OfAuLES4i9En0WpbRiwp/IUP1GxWYkTJ7t8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863536;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=frm+I7hiTOdUNcRSwZGzaWxR99V92XIYBIh2Bw6o+ZQ=;
+	b=rjORPCryj77Xbs242Lt1aggD/1AhnOEsq+vsOy/tqvYp9ZVvMBxwpUQu+u/6mC3DJE9J
+	 vGO6FC7c4eoZXUmmy1PEgjV1o8rL5r4gKpEGj910MFfjGDsNs6RtRK9/CrBMhFkFZWLjC
+	 D0yypCl+CkHj2CbWG7u6W3qy5cMl2IQ2Ad/rsKgG/V98Hs3pH3DJBfnmjozowJh6PvQDZ
+	 fLTlU2yl4BId+2b8zRANQ5vJj5gZvLqqFLGhFCTgTZxrL7+d6tL+XjVwC8v2Swo97+Toc
+	 z4/FY2almjBB7tWZ4xj+UmMmEzmj8mkSvnTiK+TXc3aKQd+HI3Ad/RLc7Bi1P0pFcJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tj2MNG/i";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ca7qDQ1+;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E047A606A337;
-	Mon, 21 Dec 2026 14:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD63606A31A;
+	Mon, 21 Dec 2026 14:32:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tj2MNG/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489BD1F000DD;
-	Mon, 21 Dec 2026 14:18:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862714;
-	bh=IqkteteYAxPra4aTKG3kg0rrTV/SmDbRJNXeOJqfgP4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tj2MNG/i3aCBGtYY9TFXke/PRsh2qLUM1Lf1zNve+1vpXiIDSzcfz/BSr7tjddIG6
-	 j2Nc/z00Qc6YwIINhAEvbPCCZVDTCce8RubELU7lf7WGwz74dP86iWCIfJIr03LodO
-	 mAfEJOOVULNacLqzxjqdI0CuLmAqGunluqGn+XlgzhS5V79y2Iz8cEMdiRdWp0JwR/
-	 PE+HfvQxXd8Y18uhwVg6XMHXzR5bsyj6gr/iTwvRM0czdk3Rnwbfr0KmJqvrBqoCh6
-	 f58wXtD1WZvdk8q/B7qUZfQd7IF11GdT7M3SCJtsVuSoBqdB2RlkFurB3H4yye38jh
-	 V2SPZ5VLhbucA==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2] selftests/damon: skip drgn-dependent tests when drgn dump fails
-Date: Mon, 21 Dec 2026 06:18:26 -0800
-Message-ID: <20261221141827.98150-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221083400.629876-1-lienze@kylinos.cn>
-References: 
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ca7qDQ1+
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUHUU1561421;
+	Mon, 21 Dec 2026 14:31:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=frm+I7hiTOdUNcRSw
+	ZGzaWxR99V92XIYBIh2Bw6o+ZQ=; b=Ca7qDQ1+NsTx9bESvHvyJrA1gNKSUOWij
+	MCTBoBQ9L4g2Qb5DOMJdm3KcjzrD3XWT0MAMX0gMLVYId/XhdPiVNcIr010fp7oA
+	0N/mm9P+nXlXaX/wr4fdUpOVFr9Pg6BrhqpSIDj6sQqJ8Ad5o2otQ3T2sEWQ9BZZ
+	8acmW1oJSCcRfEubvQwmuN79+sgZikI/YCpOXphKmtYBRVH8/yHq8XDfuak/+OW8
+	CGf7VwS4VTrOT0eIIM189/kabGaHJv3xTStjFYKfUF6tI0PkhBDLMNAL1642m89b
+	RL344C5yymEfYoicKSMRCCtw1A2RB4JGnmhasEkLC+AOnSDrl6FkA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5150k-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:31:58 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYNLu3214373;
+	Mon, 21 Dec 2026 14:31:57 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pw9st-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:31:57 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEVugJ23397056
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:31:56 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B862E58063;
+	Mon, 21 Dec 2026 14:31:56 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 325A958066;
+	Mon, 21 Dec 2026 14:31:48 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:31:47 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Vipin Sharma <vipinsh@google.com>,
+        Raghavendra Rao Ananta <rananta@google.com>,
+        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
+        Josh Hilke <jrhilke@google.com>,
+        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
+        linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH 01/15] vfio: selftests: Fix 64-bit assertion format specifiers
+Date: Mon, 21 Dec 2026 20:00:55 +0530
+Message-ID: <20261221143109.90438-2-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,35 +107,61 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXzp4fn79Sybgc
+ vIgCUnvH2jO92WVftAW0zCgFEJUJWmU9wY2A/8WqiMKA6t2osfXlfPCwsObDAt8yM28JNRK4AiZ
+ g4jX3mXZS5QaaTsJb6eJJ8f3hZoCBmc=
+X-Proofpoint-GUID: SpZMSr7cLGDqmRXn3VKPiZItxtUBr8jL
+X-Proofpoint-ORIG-GUID: -eOXCwpeEmUZG-6rEJEqw2--jpov0uTB
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b29385f cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=pwe5wRbZjYsKWlS6fhEA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX92RX1aHaRCg6
+ R8Tk7AHMI5Sb73bI/nRHcJdXTcwtuTBKMEtPib7aBxLb/5nnUaL8oDtwQMKKS0Ah7AJWayg+3P9
+ QY6Ihps10GNUF/2lhLUKOCrJzNek/xca9bRwgkU4Rj704Z9b3/FsayXcr8iJAGOGX6fsED+K4sk
+ YTZzB4cH7qJId0ummom3CIMCzs/k4Ft4j/6BW/sPLuZBJs/3NjNniITW2SJuR8bAtDbdKb/9Wed
+ 6P9h9VCDPKW6QgK5sR5iwTM4IKND9w3/xPXH4RxxRtyG0tSRN2y/uZ73nLic1KbZzNTCi30nGJ0
+ +opHAlqdIGgI64CMg5LhQSxmkW+iMX+zNI2EvKRLE7AjHmaYRYNX7asVEMe6jlcVLxjvwaW8xE5
+ kpok/yjj9GmNnpYNhygE/pOnxHGAg/zDkhvzwOeJvw+TF6SE37GyoEm3HciMZWAkuOCkiiUaS91
+ jqw8LleJuCQWqAfLalQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1011 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
 
-On Mon, 21 Dec 2026 16:34:00 +0800 Enze Li <lienze@kylinos.cn> wrote:
+The VFIO_ASSERT_*() macros print their operands with %#lx after casting
+them to u64. u64 is unsigned long long on some architectures, which
+makes the compiler warn about the mismatch.
 
-> Both sysfs.py and sysfs_no_op_commit_break.py dump DAMON status via
-> drgn.  They exit with 1 when drgn is not installed or cannot be
-> executed, which the selftest suite reports as a failure.
-> 
-> An unready test environment does not mean DAMON is broken, so these
-> tests should skip rather than fail.  Change the dump failure exits to
-> ksft_skip in both tests.
+Cast the operands to unsigned long long and print them with %#llx.
 
-Looks good to me.
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+---
+ tools/testing/selftests/vfio/lib/include/libvfio/assert.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-> 
-> Suggested-by: SJ Park <sj@kernel.org>
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/assert.h b/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
+index 9fff88f6e4e1..9c3b14ba0f78 100644
+--- a/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
++++ b/tools/testing/selftests/vfio/lib/include/libvfio/assert.h
+@@ -24,8 +24,9 @@
+ 										\
+ 	fprintf(stderr, "%s:%u: Assertion Failure\n\n", __FILE__, __LINE__);	\
+ 	fprintf(stderr, "  Expression: " #_lhs " " #_op " " #_rhs "\n");	\
+-	fprintf(stderr, "  Observed: %#lx %s %#lx\n",				\
+-			(u64)__lhs, #_op, (u64)__rhs);				\
++	fprintf(stderr, "  Observed: %#llx %s %#llx\n",				\
++			(unsigned long long)(u64)__lhs, #_op,			\
++			(unsigned long long)(u64)__rhs);			\
+ 	fprintf(stderr, "  [errno: %d - %s]\n", errno, strerror(errno));	\
+ 	VFIO_LOG_AND_EXIT(__VA_ARGS__);						\
+ } while (0)
+-- 
+2.54.0
 
-Reviewed-by: SJ Park <sj@kernel.org>
-
-I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release,
-with the Fixes: tags that Sashiko suggested [2].  I might make a few minor
-commit messges if it looks needed.  So, no action from your side is needed for
-now.
-
-[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
-[2] https://lore.kernel.org/sashiko-outbox-281258@kernel.org
-
-
-Thanks,
-SJ
-
-[...]
