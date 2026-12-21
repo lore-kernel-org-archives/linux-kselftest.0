@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873395;
-	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
-	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
-	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
-	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
-	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
+	t=1797873529;
+	b=1Srrd8zNWSuSjQoooPLdfKq8wKSP1RLpOwoEO8krUSl5WeDNQVk3HDRBRK/ZNkZZYI2t
+	 Ncao/AoA+tL7+PfSfZ5FlnZLzwGgVbue79077wp/ahsJLWGUrkS3a7QG7auWVb0kLtpAO
+	 WI1u+SaCXKOxpJfIIxn6/GuKnO4QaKRTDBWjyFdU2wTle4oeE9FRJ/CmLxuYC8Lhix6Tn
+	 3zPdkxrHEzK7RSN+t54voKf2pyiTksUFc0W6QkVujf72F9skIyVG14W7pkaAWt3H+VSY/
+	 hV42AAxzLnQCL8EjGNcppxENHzoUPJO/uSzLTi0+EG+gNuhhCFt8BalB4wqhkecYzhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
-	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
-	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
-	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
-	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
-	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ansKNDu5vYTiujuIv+f8g0nhgtdQi9CeLPJlKsMAw5E=;
+	b=4Y22X5hDqyjYVlevfC+0bGv8iKXrtaQtIzm4+DO4W3UWM0jDH/L7fyvpSWUmyOqztttC
+	 R9gfTvzO1uOvak16oTmfG7mf7Ktc/nVET2vvKIGjG/p221l1HoVVA+XGJMyZxNXfkePmq
+	 SmXL/Ci1S+Y6xvuSB0uDbtbqW764rV10PuOLA0VLSt3qFLIUKLg517eNvD7Om1zLawkU0
+	 mUpB0S1s6ovOkxiMT2oiJ5wxNCQkGUXmujCjp14hkATc2teGvVSU8WAV1APHCLT6rw+4R
+	 dyPL/JJuxBx31ALMI8XqEQN28YDTFgeNMc1LEAVnM8++5n6BEZGb0XYk2lxqdtOYsTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqS86w7G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
-	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6336074F8A;
+	Mon, 21 Dec 2026 17:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqS86w7G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81231F000DC;
+	Mon, 21 Dec 2026 17:18:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873394;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	s=k20260515; t=1797873528;
+	bh=ansKNDu5vYTiujuIv+f8g0nhgtdQi9CeLPJlKsMAw5E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
-	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
-	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
-	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
-	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
-	 FA1Jg1OMM0HMA==
+	b=AqS86w7G/DU+CUHFl7rR73k35dYKOmp0baG1TgN0KJWa85dEvjuBcWj6oyWo6FMRc
+	 3mgxpnk6oDU69DXiQDS6E6OWhul7BmJuFev7L0YWQRi88CD7PYJY7TRJQNfsoIaEX+
+	 h0/PDiSWz6H975KVSafU/BguodZuX6bFFLREgDcyxvrYm0/rLR7iKbh1Y6a7Hjhz3K
+	 05ZVSigwF9ZHxAs7pfleDTEmVe0N0bzaxJS+fbtYyc1pk+aB3UoyAlucql8Ec8r10f
+	 ADQq6MlfGmu/K6ldvV7oSVcBwiD99y94sVbp/eLsY3UHrvkTp6oi3PNkoDhysEKbBq
+	 MPbiro1Dmhxeg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Alex Williamson <alex.williamson@nvidia.com>,
+	David Matlack <dmatlack@google.com>,
+	Alex Williamson <alex@shazbot.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	andrii@kernel.org,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
-Date: Mon, 21 Dec 2026 11:50:22 -0500
-Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] vfio: selftests: Extend mix_and_match timeout to 90s
+Date: Mon, 21 Dec 2026 11:51:34 -0500
+Message-ID: <20261221171316.1184659-179-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,248 +68,331 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Alex Williamson <alex.williamson@nvidia.com>
 
-[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
+[ Upstream commit 24acae9894b96624a69f07b708d58e591d11df98 ]
 
-A sleepable kfunc call can be rejected because the program itself is
-not sleepable or because a sleepable program is inside an active
-critical section.
+Systems with firmware first error handling can see heavy SMM load
+as a result of the mix_and_match induced IOMMU errors.  For devices
+like igb that get wedged on these errors, the resulting FLR is delayed
+waiting for the transaction pending register to clear, which never
+occurs.  However, due to the background SMM, the backoff delays in
+PCI code wildly exceed their timeouts.  As a result, the whole test
+can report failure.
 
-Exercise the two causes separately. Call a sleepable kfunc directly
-from a non-sleepable tracing program, then call it from a sleepable
-tracing program inside an RCU read-side critical section. Assert both
-the legacy verifier messages and the structured reasons.
+Extend the mix_and_match timeout to a value shown to complete reliably
+on such systems, with ~2x margin.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
-Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
-Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
+Assisted-by: LLM
+Reviewed-by: David Matlack <dmatlack@google.com>
+Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
+Link: https://lore.kernel.org/r/20260911170429.1642480-4-alex.williamson@nvidia.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
-8295510622f3) be backported to 7.3.y?
+For the checked-out **Linux v7.3.6** tree (`1a0388846138`), the
+30-second deadline can kill a passing `mix_and_match` selftest. Alex
+Williamson observed the test take about **45 seconds** on physical Intel
+82576 hardware and reported that killing it caused subsequent tests to
+fail while device release was still pending. Commit `24acae9894b9` gives
+that test 90 seconds. The patch applies cleanly, and I built the patched
+binary against this checkout. [Hardware report](https://lore.kernel.org/
+r/20260911170429.1642480-1-alex.williamson@nvidia.com) · [Local
+test](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:193)
 
-**Recommendation: yes.** This commit fixes no bug on its own; it is a
-test. But it is the test for a verifier change that 7.3.6 already
-carries, it applies cleanly, and it touches no kernel code. The only way
-it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
-matches mainline, so it should pass here too. I did not build or run the
-BPF selftests.
-
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
-  failure tests for calling a sleepable kfunc where sleeping isn't
-  allowed.
-- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
-  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
-  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
-  Cc: stable.
-- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
-  Either the program is not sleepable, or a sleepable program is inside
-  a critical section. The commit tests each reason on its own and checks
-  both the old verifier message and the new structured diagnostic text.
-- **1.4 Hidden fix?** No. It is purely a test.
-
-## Phase 2: Diff
-- **2.1 Scope:** one file,
-  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
-  two `extern` kfunc declarations and two programs,
-  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
-- **2.2 What changes:** both programs are expected to fail loading.
-  - `non_sleepable_kfunc` (plain fentry) must log "program must be
-    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
-    "cannot be used in non-sleepable program".
-  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
-    rcu_read_lock region" and "cannot be used in RCU read lock region".
-- **2.3 Category:** test coverage. No bug mechanism.
-- **2.4 Quality and risk:** both programs are marked "?" (not auto-
-  loaded). Nothing outside the selftest changes, so there is no kernel
-  runtime risk.
-
-## Phase 3: Git history
-- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
-  "bpf: Report non-sleepable kfunc programs accurately". That is v3
-  patch 5/7 of the same series, and this test was 6/7.
-- **3.2 Fixes: tag:** none. The relevant link is the companion fix
-  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
-  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
-  hash map for_each callbacks").
-- **3.3 File history:** the test file in 7.3.6 already has the
-  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
-  contexts). The commit applies standalone.
-- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
-  and a long-time BPF verifier contributor.
-- **3.5 Dependencies:** the only dependency is the companion fix, which
-  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
-  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
-
-## Phase 4: Mailing list
-- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
-  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
-  applied.
-- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
-  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
-  not needed here) and the patchwork-bot "applied" reply.
-- **4.3 Bug report:** none, since this is a test.
-- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
-  present.
-- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
-
-## Phase 5: Code semantics
-- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
-  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
-- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
-  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
-- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
-  only by an unrelated new `bpf_diag_arg_type_plain()` and a
-  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
-  `diag_context_name()` and the line-wrapping code are the same. So the
-  structured text comes out the same as upstream, including "non-
-  sleepable program" and "RCU read lock region".
-- **5.4 Context description:** 7.3.6 has one extra fallback string,
-  "callback running under rcu_read_lock". Neither test reaches it: the
-  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
-  `in_sleepable()`, which returns "non-sleepable prog".
-- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
-  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
-  up automatically.
-
-## Phase 6: Local tree
-- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
-  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
-  present.
-- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Already here?** No other test checks these strings. Neither new
-  test function exists in the tree yet.
-
-## Phase 7: Subsystem
-- **7.1** BPF selftests: only built and run by people who run BPF
-  selftests (peripheral).
-- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
-  so regression coverage is useful.
-
-## Phase 8: Impact and risk
-- **8.1 Who benefits:** stable testers and CI running BPF selftests.
-- **8.2 Trigger:** only by running the selftests.
-- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
-  is a test failure, and that is unlikely since the exercised code
-  matches upstream.
-- **8.4 Risk vs benefit:**
-
-| | Level | Why |
-|---|---|---|
-| Benefit | low to medium | Regression coverage for a verifier change
-already shipped in 7.3.6, which the tree currently doesn't test. |
-| Risk | essentially zero | Selftest-only change. |
-
-## Phase 9: Synthesis
-- **9.1 For:** the companion verifier change is already in 7.3.6, from
-  the same series. The test applies cleanly, touches no kernel code, and
-  the exercised verifier and diagnostics code matches upstream, so it
-  should pass.
-- **9.1 Against:** it fixes no bug, and the verifier change it covers is
-  about diagnostic accuracy rather than a crash or security issue.
-- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
-  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
-  from reading the code only.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct: PASS (merged upstream; strings checked against
-     this tree).
-  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
-     backported here.
-  3. Important issue: FAIL (test only).
-  4. Small and contained: PASS (+26 lines, one test file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category:** a selftest that goes with a fix already in
-  this tree, which stable usually accepts.
-- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
-  ships, at no runtime risk.
+There are **two independent deadlines**. This commit fixes the deadline
+inside the binary and has standalone value when the binary runs
+directly. The default kselftest runner also limits the *whole binary* to
+45 seconds. For affected systems to complete the suite through that
+runner, the companion fix `e281aa76bc228` or an equivalent runner
+timeout override is also needed. [Local runner](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:21) · [Companion patch](
+https://lore.kernel.org/r/20260911170429.1642480-5-
+alex.williamson@nvidia.com)
 
 ## Verification
-- [Phase 1] Read the commit message and tags: author SoB, Daniel
-  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
-  kfunc externs.
-- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
-  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
-  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
-- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
-  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
-- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
-  gave a five-message thread with no stable mentions and no objections.
-- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
-  (lines 14119 and 14123).
-- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
-  "non-sleepable program".
-- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
-  upstream. The diagnostics.c differences are unrelated.
-  `non_sleepable_context_description()` has one extra fallback that
-  these tests don't reach.
-- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
-  KF_PERFMON, and `bpf_rcu_read_lock` is present.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
-  The expected pass is inferred from the code comparison only.
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | A path-limited search of `origin/master` located
+`24acae9894b96624a69f07b708d58e591d11df98`. Subsystem `vfio:
+selftests:`. Action `Extend`. The claimed intent is to give
+`mix_and_match` 90 seconds to complete. |
+| 1.2 Tags | `git show` reported `Assisted-by: LLM`, `Reviewed-by: David
+Matlack <dmatlack@google.com>`, `Signed-off-by: Alex Williamson
+<alex.williamson@nvidia.com>`, the `Link:` below, and `Signed-off-by:
+Alex Williamson <alex@shazbot.org>`. There are no `Fixes:`, `Reported-
+by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:` trailers. [Commit’s
+Link trailer](https://lore.kernel.org/r/20260911170429.1642480-4-
+alex.williamson@nvidia.com) |
+| 1.3 Body | The author reports that intentional IOMMU faults on a
+firmware-first system produce heavy System Management Mode activity. On
+`igb`, a wedged device keeps the transaction-pending bit asserted, and
+the waits before function-level reset take much longer than their
+nominal delays. The symptom is a false test failure. The author reports
+reliable completion at 90 seconds with about twofold margin. The message
+gives no affected kernel version. |
+| 1.4 Hidden fix | The subject describes a timeout adjustment. The
+concrete bug is that the harness terminates an otherwise passing test.
+The cover letter documents both the observed duration and the subsequent
+failures. [Series cover letter](https://lore.kernel.org/r/20260911170429
+.1642480-1-alex.williamson@nvidia.com) |
+
+### Phase 2 — Diff and behavior
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the full diff show one hunk,
+**+1/−1**, in `tools/testing/selftests/vfio/vfio_pci_driver_test.c`. It
+changes the declaration of `mix_and_match`. The `send_msi` name in the
+hunk header is surrounding context. |
+| 2.2 Before and after | `TEST_F` passes `TEST_TIMEOUT_DEFAULT`, defined
+as 30. `TEST_F_TIMEOUT(..., 90)` passes 90 to the same implementation.
+The harness polls for child completion using that value in seconds. On
+expiry it kills the test process group and records `KSFT_FAIL`. [Fixture
+macros](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:397) · [Timeout
+handling](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:974) |
+| 2.3 Mechanism | This is a selftest correctness bug. Ten iterations
+each exercise an unmapped DMA source. On the reported hardware, repeated
+recovery can consume the old deadline before the test finishes its
+checks. [Test loop](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:198) · [Hardware
+report](https://lore.kernel.org/r/20260911170429.1642480-1-
+alex.williamson@nvidia.com) |
+| 2.4 Quality and risk | The diff preserves every assertion and changes
+only this case’s deadline. A genuinely stuck invocation can take 60
+additional seconds to report failure at the inner deadline. A passing
+invocation returns as soon as its child finishes. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame -L 190,201` attributes the declaration to David
+Matlack’s `fded8da4bc38d`, which introduced the test. Ancestry checks
+place it after v6.17 and in v6.18-rc1, v6.18, and local `HEAD`. The
+specifically reported Intel 82576 selftest driver arrived separately in
+`1583ef1175ba5`, after v7.2 and by v7.3-rc1. It is an ancestor of this
+checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target to follow. I
+inspected the blame-identified commit and the local file history.
+`159f1b216447f` made MSI checks conditional, and `df34ecc525264` added
+DMA copy chunking. The local declaration still uses the default timeout.
+|
+| 3.3 File history | Path-limited logs at `HEAD` and at the candidate
+show that the upstream parent and local `HEAD` have the **same complete
+test-file blob**, `761bf117d624f8b5de6ca6d9f4662b68955e649f`. No
+intervening test-file change needs to be ported. |
+| 3.4 Author and reviewer | `MAINTAINERS` names Alex Williamson as VFIO
+maintainer and David Matlack as VFIO selftests maintainer. Author-
+filtered history also shows Williamson’s earlier interrupt re-enable
+helpers, `aabaf84560e07`. Matlack both introduced the test and reviewed
+this change. [VFIO entry](/home/sasha/linux-cve/MAINTAINERS:28654) ·
+[Selftests entry](/home/sasha/linux-cve/MAINTAINERS:28739) |
+| 3.5 Dependencies | A path-limited `mix_and_match` history search and
+inspection of the local harness found no missing code prerequisite.
+Patch 4 addresses a separate, enclosing timeout. It is a companion for
+default-runner coverage. |
+
+### Phase 4 — Mailing lists and external reports
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c 24acae9894b9` matched patch
+3/4 by patch ID. `b4 dig -a` found v1 on September 1 and v2 on September
+11, 2026. I retrieved both threads and verified that v1, v2, and the
+commit have identical patch IDs. Matlack requested the conventional
+subject prefix and supplied his review. V2 incorporated it. No technical
+objection to this timeout appeared in the retrieved discussion. [V1
+review](https://lore.kernel.org/r/aqHSuljynlgmVxmN@google.com) · [V2 sub
+mission](https://lore.kernel.org/r/20260911170429.1642480-4-
+alex.williamson@nvidia.com) |
+| 4.2 Recipients | `b4 dig -w` identified Williamson, Matlack, Jason
+Gunthorpe, Kevin Tian, Yi Liu, `kvm@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. Matlack is the reviewer recorded for this
+patch. |
+| 4.3 Bug report | The first-hand report is Williamson’s cover letter.
+It describes about 45 seconds for the slowest observed `mix_and_match`
+and cascading failures after forced termination. There is no separate
+bug tracker or sanitizer report in the commit. The number of other
+affected users is unverified. [Original report](https://lore.kernel.org/
+r/20260911170429.1642480-1-alex.williamson@nvidia.com) |
+| 4.4 Series | V2 patches 1 and 2 concern VFIO cdev second-open handling
+and its test. Patch 3 changes the inner deadline. Patch 4 sets the VFIO
+runner deadline to 600 seconds after an observed worst case of about 450
+seconds for the **whole binary**. The 450-second figure is distinct from
+the 45-second measurement for this case. [Runner patch and measurements]
+(https://lore.kernel.org/r/20260911170429.1642480-5-
+alex.williamson@nvidia.com) |
+| 4.5 Stable discussion | Direct web access to lore failed. `b4`
+recovered the original discussions, and archive searches for the subject
+and for `mix_and_match` with `SMM` returned no stable-list match. I
+found no stable nomination or objection in the retrieved messages. This
+does not establish that no discussion exists elsewhere. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | Semcode was unavailable. The diff and fixture
+macro definitions identify the generated
+`vfio_pci_driver_test_mix_and_match` test. Only its registration timeout
+changes. |
+| 5.2 Callers | Source inspection traced `main()` → `test_harness_run()`
+→ `__run_test()` → registered fixture wrapper → `mix_and_match`. This
+executes in a userspace selftest child, once for each enabled fixture
+variant. [Test entry point](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:268) · [Harness
+dispatch](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:1198) |
+| 5.3 Callees | The loop checks a valid DMA copy and its contents,
+attempts a copy from an unmapped IOVA, and checks MSI delivery when
+supported. The copy helper dispatches to the device driver. In the `igb`
+implementation, failure to complete leads to
+`igb_error_reset_and_reinit()` and a VFIO device reset. [DMA
+helper](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/lib/vfio_pci_driver.c:110) · [`igb`
+recovery](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/lib/drivers/igb/igb.c:504) |
+| 5.4 Reachability | The test accepts a PCI device address and checks
+for a supported selftest driver. I traced the reset ioctl to
+`pci_try_reset_function()`. In the PCIe FLR path, the kernel checks the
+transaction-pending bit before reset. The local backoff requests sleeps
+of 100, 200, and 400 ms. The additional wall-clock delay under firmware
+load is the author’s hardware observation. [VFIO
+reset](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
+[PCI backoff](/home/sasha/linux-cve/drivers/pci/pci.c:874) ·
+[FLR](/home/sasha/linux-cve/drivers/pci/pci.c:4441) |
+| 5.5 Similar patterns | A VFIO-scoped `git grep` found an existing use
+of the same macro in the adjacent `memcpy_storm` test, which specifies
+60 seconds. [Sibling test](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:223) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree and bug | `git describe HEAD` returned `v7.3.6`, the
+Makefile reports `7.3.6`, and `HEAD` is `1a0388846138`. The local file
+contains the 30-second declaration, the ten-iteration loop, and the
+relevant `igb` recovery implementation. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed without
+adjustment. I compiled and linked the patched x86-64 selftest with the
+local VFIO library. The first link-target build exposed a stale exported
+`vfio.h`; exporting this checkout’s UAPI header to a temporary directory
+resolved it. Disassembly confirmed the built test registers `0x5a` (90).
+There is no VFIO device node here. Running without a device returned
+`KSFT_SKIP` (4), so the hardware timing was not independently
+reproduced. |
+| 6.3 Related fixes | File history, a path-limited timeout search, and
+the local declaration show no equivalent inner-timeout fix. `git ls-
+tree` found no VFIO `settings` file at `HEAD`, and the companion
+`e281aa76bc228` is not an ancestor. The local runner therefore defaults
+to 45 seconds unless overridden. [Runner settings and
+override](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:84) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL in runtime scope.** The only changed
+file builds into a userspace VFIO hardware selftest. Its result matters
+to people validating device assignment and DMA recovery. [VFIO selftest
+build target](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/Makefile:14) |
+| 7.2 Activity | The last 20 local commits under
+`tools/testing/selftests/vfio` show active development, including the
+82576 driver, reset retries, DMA chunking, and build fixes. The reported
+hardware path is present in this tree. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hardware- and test-specific. The documented case
+affects people running VFIO PCI driver selftests on a physical `igb`
+device with firmware-first error handling. |
+| 8.2 Trigger | The test must run against an accessible VFIO device, and
+recovery must take long enough to exceed the inner deadline. VFIO
+supports delegated device access for unprivileged users. Frequency
+across systems is unverified. [VFIO access
+documentation](/home/sasha/linux-cve/Documentation/driver-
+api/vfio.rst:159) |
+| 8.3 Severity | **MEDIUM for validation.** The harness reports a false
+failure, and the author observed later tests fail while device release
+was delayed. The evidence establishes a test-suite failure. [Hardware re
+port](https://lore.kernel.org/r/20260911170429.1642480-1-
+alex.williamson@nvidia.com) |
+| 8.4 Trade-off | **Meaningful benefit on affected systems, very low
+regression risk.** The longer deadline lets the existing assertions
+decide the result in the observed 45-second case. The cost is slower
+detection of a genuinely stuck test. The outer runner limitation is
+independently verified. |
+
+### Phase 9 — Stable rules and decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** measured false failure and cascade, affected
+code and hardware support in this checkout, maintainer review, identical
+source preimage, clean application, and successful build. **Against:**
+narrow test-only impact, up to 60 seconds longer to detect a stall, and
+incomplete default-runner coverage on its own. **Unverified:**
+independent hardware timing and prevalence. |
+| 9.2.1 Obviously correct and tested | **PASS.** Both macros use the
+same implementation. The author reports reliable hardware completion
+with the new value. The local build confirms the intended value reaches
+the binary. |
+| 9.2.2 Real bug affecting users | **PASS.** The hardware report
+identifies a passing validation workload that the harness kills
+prematurely. |
+| 9.2.3 Important issue | **PASS.** A false failure that also
+invalidates subsequent test results is significant for stable-kernel
+validation and meets the local rule covering a real problem that bothers
+users. Severity is medium. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.2.4 Small and contained | **PASS.** One declaration replaced in one
+selftest, +1/−1. |
+| 9.2.5 No new feature or API | **PASS.** The patch uses an existing
+per-test timeout facility. |
+| 9.2.6 Applies to the local tree | **PASS.** Exact preimage, clean
+application check, successful patched build. |
+| 9.3 Exception | None required. This qualifies on the documented
+selftest failure and the scope of the fix. |
+| 9.4 Decision | Backport `24acae9894b9` to this checkout. Its inner
+deadline is necessary for the measured case even when the runner is
+given sufficient time. |
 
 **YES**
 
- .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ tools/testing/selftests/vfio/vfio_pci_driver_test.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
-index 81c459435680d..955391da326ab 100644
---- a/tools/testing/selftests/bpf/progs/preempt_lock.c
-+++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
-@@ -6,6 +6,8 @@
- #include "bpf_experimental.h"
- 
- extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
-+extern void bpf_rcu_read_lock(void) __ksym;
-+extern void bpf_rcu_read_unlock(void) __ksym;
- 
- SEC("?tc")
- __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
-@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
- 	return 0;
+diff --git a/tools/testing/selftests/vfio/vfio_pci_driver_test.c b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+index 761bf117d624f..1d532f944cee9 100644
+--- a/tools/testing/selftests/vfio/vfio_pci_driver_test.c
++++ b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+@@ -190,7 +190,7 @@ TEST_F(vfio_pci_driver_test, send_msi)
+ 	ASSERT_EQ(1, value);
  }
  
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
-+__msg("cannot be used in non-sleepable program")
-+int non_sleepable_kfunc(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
-+__msg("cannot be used in RCU read lock region")
-+int sleepable_kfunc_in_rcu(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_rcu_read_lock();
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
- int __noinline preempt_global_subprog(void)
+-TEST_F(vfio_pci_driver_test, mix_and_match)
++TEST_F_TIMEOUT(vfio_pci_driver_test, mix_and_match, 90)
  {
- 	preempt_balance_subprog();
+ 	u64 value;
+ 	int i;
 -- 
 2.53.0
 
