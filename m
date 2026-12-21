@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871047;
-	b=cbXS9wKIGGeF7h9xcGHNvh2LLAtUQbsc18Dr3ab1nBglSSl7dUGCJftal67j+YTvcMwj
-	 sd86Gwynzl/oLAjkh34O8VZHhaRwWR5GMeR8tU8frfbmImuVqLFnA5Voi7+CS6yLhwm2j
-	 NFfKvB+V0dz68+OPXwMZobhDzExgoaEfqc0ea49M/0cYdjYax64xJeivEaMJXflsLWgnV
-	 8tAp+sMjnO/IIRf87pMB9QSXkCk7k9VR2YgqJdPxfSkKVGoP/joOSr7oEgYZPemKlU3h2
-	 LHKyy3va5+WNENMaeP05/E9z/q3m68nZOafdh4jwXi3xyjHFxMVNRrScavY6dKt0/FA==
+	t=1797873222;
+	b=phVK5EsELaea7cv28zJBmAfV8WW2smsIGEt9X8ss8FzCe3gDZNBRt1uSbW7kIaJtVYov
+	 VQGsgXV5PE4UilLZ4mUIMUNkxZ54GnHOeqYgljueXgFg0peAQN0ugtCXNI4BmUxtQy1g5
+	 GvwJLIJQOcwPMWZOKOcF+bw5fxAsX0OM6wbjSlM3leufVCinqtNyDPblBmlKDwY7W5lfx
+	 fjwdtkmxMbELWmv+nYeExilKx7JeBP2NTGAPyJj6wkH+PZsKUfK4nR6NMp3SKRZKSFMMR
+	 gI/bGyBQ3gkqz+6Kbyl1r1KGK4NAp01/TIlpnTRY9x4+TNEWCDJAemhaafJwpXMQMQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ql8dIxnr6pASaq9x4n/eWB9DywZJpkEscdEuW+75HZY=;
-	b=QDi+gParCbo+V6V5SQRhtgLyDTw67WifvB6Ebyhn6vKBiZRFrMTqZS3e0zr4baFuc91x
-	 BB0bls0xUIC70fyIrDTfVsSERfjH2fdZ3MYjZbitt+a2MYTCprAo7qsJF1O0+ZGmfqrT5
-	 HDc66BM6zw8wym3LRUkjw+4BV/JepLEt2Ss6xwMSr/3gc3okop7IQ8fJi0EiMDmHgNE6r
-	 WSQJfhuh2BajlIPh+brdNn9tOUUWVbtXQFJh7vJZI9YAiPk/8c6CNBcglDu4Md0WmSp8x
-	 AO+lRcJ4J8ueazhajIyfNOBdbfwIMx/2lP5D1ulxIoDCud2VGwmsTqOOLzwlrHVoj+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873222;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	b=Iem0OoCxZm9Iv9oHaI+ndZPD7rZ1lXvsTkeOZyl1fJ8gktvdr6swbR/DGP1nNapQNpJw
+	 mpzlyTkPBYYDnISb/BGOyOpROYlH832lkENd4XpeQZQZ+U3tKiuR7gZHw1PzPEJz83UtM
+	 8GE4Pj0cgmbWlV9Q0gYi/iFV0uKDY6sTTP0OOGwWijRIupq5jKKkpLq5D05ncCbAzSezv
+	 bjRu9QoDrNq9WwiTF/23Z49UUbnScSUJ/4gCT16nzc0zuWqK6QjYuBSMM1qDS6rV+IpqM
+	 RfRZK+M77fRMROp1FSlZ/inp2Mga45/FR9l/ssldXXMEhHGs4JLgPgV+lIW2jZfUA7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jbC/ckLN";
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdR/qdr6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991A0606A330
-	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 16:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991A0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F658606A68A;
+	Mon, 21 Dec 2026 17:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbC/ckLN
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94b098d8ce5so318570485a.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 08:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871046; x=1798475846; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ql8dIxnr6pASaq9x4n/eWB9DywZJpkEscdEuW+75HZY=;
-        b=jbC/ckLNoSxccYA4NkSd+zooJoPn9nr5RGM7aN1EbW4LAjqgetivVxnBihC8kplEZz
-         jIqxgZn8kQEVDaneF6sqWsGO1vx/NU95EdS0L9Kp3RHWL8aarcrKzV5Ao6STxRcVqaJQ
-         dIwcEuzHRa7P4+0HOEfrIJtb57tKEY35LQ/ujYqoK2CE5c1ra7uMi87mi7Yg+NTwCZZ4
-         jbCBAh+udppAfCWuPm6UwZjV28w+177/sFIgkP7xbaYi66FSsdYn3yHaAkAohzuAteSw
-         KxhwJuw/ymQH5dd7mZRVE37M/IVb88cQ7OgWdxck+H+JWIR5EaIsOEL1xwxnKc+f8SS+
-         HZzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871046; x=1798475846;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ql8dIxnr6pASaq9x4n/eWB9DywZJpkEscdEuW+75HZY=;
-        b=m2dYxEFxtS28DkGHFm6c15ZZ5qrXmbtj+HL7vEEQFdBPp3NrwI2QRrqo59ZZAfzIGe
-         VLjsDWqdBLP5yEEXJ/W/qlKcSee/IDHmHcyBz2BFWT5hmPumFW3QmxRfxDa0sMJC22Yc
-         4k47JUNs3Od3SkQndN8sbNSgcOUjnnsDJbrYjw07g9oNPF/2utA5SclTc3xTuVTGU5Fl
-         zHPzZ3vZwfPHUBWQWfKCGxoXt8554aHmhoSKq0+z5RwUgrB4w7ZbgEOZoMNzbpSa1gkN
-         pL5hTvamLItJd+3jVy9bKqtlcWhTbkZmywq4jtgFRahdO0QGv0jtZi6xzOm9wKPFZ9QB
-         G1QA==
-X-Forwarded-Encrypted: i=1; AL+hErG8zarcEtTDEPbRLLU8u5QWAGWsNEoiZh9Yt9U2wzTXRe16yBJy+41UA/ITs+L8lceHStM4HKS1AFC0nEHVWLM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPdyzLAWdmu7Typj6CnEqBIKYfW29aHbxeslllj3/gR/SLTQTc
-	QSrpOB1m+zLAquFyLxWJW4ZF7QoQyjCVYP4aNI1RwXUqCeAKyLu0NJAs
-X-Gm-Gg: AZFdTZeokargFWEYoVv5/eR54X7OHAcFpyql9hv4LLcnU+4My7QbKis+xBSDRazMRHG
-	SYD8fkDRHTkoqEcTikCrXkSGRHb+ZVN3NtPoOjndkjYTrF0Z9mwLyh64UzZqtifyQtZvzRbInLi
-	hO/+KRZiAZfRGuB36Vd/ZVwO1BnZ82aGg3zwWHbMSNe1Ieeh7u2gJSKvi6gi1zDqGHLsX4XCVNJ
-	zznjfpTpRwmyn9V98IRdnGIVFg1efzEYF0bzG4tKKfSjIL32CGwqLB/4T27sUb8yQEG3gFO/Fnc
-	EkasT6EU0gp5M8SyPjeFNXw0mA0kXJYvaKRbTU8oVwpu+QegulBI3H7tElqRse7nqZSiabN9IfQ
-	bmBC54Jrn+vv8+k8b8ERrXkgVnLSTRHvI4VbKhB2L2i9qeWdxIFMxxZaL1M1N294TaLMNonlRIQ
-	NbZiFawx7BC2+j5bwOpdNIfa2ON/OLiG7bA54BASiNWBXvn3XESRjnXEfRaJ3/OEIr50/AsY5PF
-	+VLlvkhw3wqOjoFkuuBqpEndfPkSuaipHnjLN/gAQ4lSIJns5cw4SZRjQy+IE2FerHwfMFW9Lim
-	qImbv6xgPprZ4VCE3rgeqbP4lyvrdseN3mQxUwt+ioEVsIu9z2A0Eg4VMrLXXl+kKRw9HmCwW4P
-	nju3SXQog/VgnHF8nIeoRNpnJXbCB6GBOHXRBpiT48mitaNm9
-X-Received: by 2002:a05:620a:1a0a:b0:953:72f6:2be1 with SMTP id af79cd13be357-95372f62ecemr900706085a.42.1797871045364;
-        Mon, 21 Dec 2026 08:37:25 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-954c98c3c34sm166569185a.0.2026.12.21.08.37.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 08:37:24 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>
-Cc: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	iommu@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 2/2] iommufd/selftest: Test dirty tracking for DMABUF areas
-Date: Tue, 22 Dec 2026 00:37:02 +0800
-Message-Id: <20261221163702.61407-3-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
-In-Reply-To: <20261221163702.61407-1-fanjingbo1@gmail.com>
-References: <20261221163702.61407-1-fanjingbo1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdR/qdr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749491F000DC;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873222;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kdR/qdr67cNfyrQdV2UIDekzmUnnLJO9LkHZJlKgEYbIUrw4+EccsOvqBBOSfAUOH
+	 ezWxjjnZm9QMKCTvUFDKI+YzsNuseh3QYcMMF7b+sfVnme0C4lVu+V5ycTMHNK9Nz6
+	 EMSbo6bSuBAEacULVkfLuYY5ntAwdjXglJ/ndYMdpK+bgFibhxhouFiBVZbadqN/hy
+	 WILuotTrIoBnE0lVVBdwbYlm4HBMDV6dAY2vGCsf6AzTCRryKRmZKvMqGKqZ2jOyu4
+	 EtJUcroV+/Me2vpWpd8X/e/3VOenDo6dtOigFvfIITXZljaUUpcmToeFQiV8WSenuA
+	 WhaFfdkjqT+KA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: breakpoints: Skip step_after_suspend_test on systems without a wakeup capable RTC
+Date: Mon, 21 Dec 2026 11:48:50 -0500
+Message-ID: <20261221171316.1184659-15-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,205 +64,235 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-Add a selftest exercising IOMMU_HWPT_SET_DIRTY_TRACKING and
-IOMMU_HWPT_GET_DIRTY_BITMAP with a DMABUF mapped between two RAM
-areas. Before and after revocation, verify that NO_CLEAR and clearing
-reads report the dirty RAM pages and omit the DMABUF pages, reading
-the DMABUF alone returns an empty bitmap, and re-enabling dirty
-tracking clears RAM dirty bits.
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-After revocation, also verify that queries extending past the last
-RAM area or into an unmapped hole immediately after the DMABUF still
-fail with EINVAL.
+[ Upstream commit 368e5d4d12a802ee3708800319cd13904721286f ]
 
-I used AI tools including Codex to draft and review this test and
-commit message, and verified it with the IOMMUFD mock driver under
-QEMU/KVM.
+This test puts a system into suspend state and uses CLOCK_BOOTTIME_ALARM
+to wake the system up. This alarm can only wake up systems that have a
+wakeup capable RTC source. On systems without such an RTC (for example,
+most RISC-V boards), this test puts the system into suspend and just
+hangs, requiring power cycling.
 
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+clock_getres(CLOCK_BOOTTIME_ALARM) fails with EINVAL on such systems,
+so add a check based on that to skip this test on systems without a
+wakeup capable RTC source.
+
+Link: https://lore.kernel.org/r/20261002-breakpoints_rtc-v1-1-a3b6542a0fdf@oss.tenstorrent.com
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/iommu/iommufd.c | 166 ++++++++++++++++++++++++
- 1 file changed, 166 insertions(+)
 
-diff --git a/tools/testing/selftests/iommu/iommufd.c b/tools/testing/selftests/iommu/iommufd.c
-index 964df8f73..a1d33c9e1 100644
---- a/tools/testing/selftests/iommu/iommufd.c
-+++ b/tools/testing/selftests/iommu/iommufd.c
-@@ -1627,6 +1627,172 @@ TEST_F(iommufd_ioas, dmabuf_revoke)
- 	close(dfd);
- }
+LLM Generated explanations, may be completely bogus:
+
+## Analysis: selftests: breakpoints: Skip step_after_suspend_test on
+systems without a wakeup capable RTC
+
+The local tree is **v7.3.6**. Upstream this is commit `368e5d4d12a80`,
+merged for 7.4 (`next-20261021~27^2`), and it is not in this tree.
+
+### Phase 1: Commit message
+- **1.1** Subsystem is `selftests: breakpoints:`. The verb is "Skip".
+  The intent is to stop the test from hanging machines that have no
+  wakeup-capable RTC.
+- **1.2** Tags: a Link to the v1 posting, a Signed-off-by from the
+  author (Anirudh Srinivasan, Tenstorrent) and one from Shuah Khan, the
+  kselftest maintainer, who applied it. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
+- **1.3** The bug: the test arms a `CLOCK_BOOTTIME_ALARM` timerfd and
+  then writes `mem` to `/sys/power/state`. If no RTC can wake the
+  system, nothing ever resumes it. The machine stays suspended and needs
+  a power cycle. The author names most RISC-V boards as affected.
+- **1.4** This is an openly described fix for a test-induced hang, not a
+  hidden fix.
+
+Record: a selftest hang fix that is clearly labelled.
+
+### Phase 2: Diff
+- **2.1** One file, +11/-0. It adds `#include <time.h>`, a `struct
+  timespec res`, and a `clock_getres()` check in `suspend()`. Surgical.
+- **2.2** Before: `suspend()` always armed the alarm and suspended.
+  After: if `clock_getres(CLOCK_BOOTTIME_ALARM)` fails, the test exits
+  with `ksft_exit_skip`. This happens before any timer is created and
+  before `ksft_set_plan()`, so the skip/plan ordering problem fixed
+  earlier by `f000a39c27cc5` does not come back.
+- **2.3** Category: logic fix, a missing precondition check. I verified
+  the mechanism in this tree:
+  - `alarm_clock_getres()` returns `-EINVAL` when
+    `!alarmtimer_get_rtcdev()` (`kernel/time/alarmtimer.c:600-603`).
+  - `timerfd_create()` checks only the clockid and `CAP_WAKE_ALARM`,
+    never the RTC (`fs/timerfd.c:433-444`). So the old code's
+    `timerfd_create` succeeded even with no RTC.
+  - `alarmtimer_suspend()` returns 0 without programming anything when
+    there is no rtcdev (`alarmtimer.c:232-235`). Suspend therefore
+    proceeds with no wake source, which is the hang.
+- **2.4** Obviously correct. When an RTC is present, `getres` returns 0
+  and behaviour is unchanged. It touches only test code, so kernel
+  regression risk is zero.
+
+### Phase 3: Git history
+- **3.1** `suspend()` dates from `bfd092b8c2728` (2016, v4.6 era). The
+  success check comes from `07b7c2b4eca3f` (2025). The hang has existed
+  as long as the test has.
+- **3.2** No Fixes: tag. The underlying assumption goes back to the
+  original 2016 test.
+- **3.3** The file's index in the patch is `ca2aaab9e4caa`, the same
+  blob as
+  `HEAD:tools/testing/selftests/breakpoints/step_after_suspend_test.c`.
+  The patch is standalone, not part of a series.
+- **3.4** The author is an occasional contributor (a RISC-V platform
+  vendor). The maintainer applied it.
+- **3.5** No dependencies.
+
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (2026-10-02). The thread has one
+  other message, the author's "Gentle ping" (2026-10-16). There is no
+  other review, no NAK and no stable discussion.
+- **4.2** It went to Shuah Khan, linux-kselftest and LKML. The
+  maintainer applied it.
+- **4.3** No external bug report. The symptom is described by the
+  author, a platform vendor.
+- **4.4** Single patch.
+- **4.5** A `lei` search finds no stable-list discussion. There is
+  precedent: two earlier fixes to this same test went to stable.
+  `c66be905cda24` shipped in 6.1.113, 6.6.55, 6.10.14 and 6.11.3.
+  `07b7c2b4eca3f` shipped in 6.12.42, 6.15.10 and 6.16.1.
+
+### Phase 5: Code semantics
+- **5.1-5.3** Only `suspend()` changes. It is called from `main()` only
+  when `-n` is not given.
+- **5.4** `step_after_suspend_test` is in `TEST_GEN_PROGS` for every
+  architecture (breakpoints Makefile line 6). So a full kselftest run on
+  a RISC-V board, or any other platform without a wakeup RTC, hits it.
+- **5.5** No other kselftest has the same pattern that needs fixing
+  here.
+
+### Phase 6: Local tree
+- **6.1** The buggy code is present in v7.3.6.
+- **6.2** `git apply --check` of the upstream patch succeeds, and the
+  pre-image blob is identical. Clean apply.
+- **6.3** This tree has no other fix for the same hang.
+
+### Phase 7: Subsystem
+- **7.1** kselftest, test code only. It is peripheral to the kernel, but
+  it matters to stable validation: CI labs run kselftests against stable
+  RCs.
+- **7.2** The file changes rarely, about once a year.
+
+### Phase 8: Impact and risk
+- **8.1** Affected: anyone running kselftests as root on hardware
+  without a wakeup-capable RTC, which includes many RISC-V and some
+  embedded boards.
+- **8.2** Triggered deterministically on every run on such hardware. It
+  needs root.
+- **8.3** The test machine hangs in suspend until someone power-cycles
+  it. For CI labs that means a lost board and a stalled test run.
+  Severity is MEDIUM-HIGH for test infrastructure and none for
+  production kernels.
+- **8.4** Benefit is moderate. Stable-kernel CI on these boards stops
+  hanging. Risk is close to zero: 11 lines, userspace test only, and
+  unchanged behaviour where an RTC exists.
+
+### Phase 9: Synthesis
+**For:**
+- It fixes a deterministic test-induced hang that needs a power cycle.
+- The kernel mechanism is verified in this tree.
+- It is tiny, test-only, and applies cleanly.
+- The maintainer applied it.
+- Earlier fixes to this exact test went to stable.
+
+**Against:**
+- No kernel runtime bug is fixed.
+- No external reports or reviews beyond the maintainer applying it.
+
+**Unresolved:** none that affect the decision.
+
+**Stable rules:**
+1. Obviously correct: PASS. The kernel `-EINVAL` path is verified.
+2. Real bug: PASS. The test hangs the system.
+3. Important: PASS for test infrastructure; it is a hang.
+4. Small: PASS, +11 lines in one file.
+5. No new features: PASS.
+6. Applies to this tree: PASS, verified.
+
+**Exception category:** a selftest fix. These are routinely taken, and
+this file has precedent.
+
+### Verification
+- [Phase 1] Read the full commit (`368e5d4d12a80`). Tags are Link plus
+  two Signed-off-by (author, Shuah Khan). No Reported-by or Tested-by.
+- [Phase 2] `alarmtimer.c:600-603`: `alarm_clock_getres` returns
+  `-EINVAL` without rtcdev. `timerfd.c:433-444`: no RTC check in
+  `timerfd_create`. `alarmtimer.c:232-235`: suspend returns 0 and
+  programs nothing without rtcdev. That is the hang mechanism.
+- [Phase 3] `git blame`: `suspend()` comes from `bfd092b8c2728` (2016),
+  with check lines from `07b7c2b4eca3f`/`c66be905cda24`. `git log` on
+  the file shows no dependent changes.
+- [Phase 3] `git merge-base --is-ancestor 368e5d4d12a80 HEAD`: not in
+  this tree. `git describe --contains` gives `next-20261021~27^2`.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread has 2
+  messages (patch plus the author's ping). No review, NAK or stable
+  discussion.
+- [Phase 4] `lei q` on lore: no other discussion since 2026-10-01.
+- [Phase 4] stable-queue releases: `c66be905cda24` and `07b7c2b4eca3f`
+  (same test) shipped in 6.1/6.6/6.10/6.11 and 6.12/6.15/6.16 stable.
+- [Phase 5] Breakpoints Makefile: `step_after_suspend_test` is built for
+  every ARCH.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The `HEAD` blob
+  `ca2aaab9e4caa` matches the patch's pre-image, and `git apply --check`
+  succeeds.
+- UNVERIFIED: how many specific RISC-V boards lack a wakeup RTC (taken
+  from the author's statement; it does not drive the decision).
+
+This small, verified-correct, test-only fix stops a selftest from
+hanging machines without a wakeup-capable RTC. It applies cleanly to
+v7.3.6 and matches earlier stable backports of fixes to this same test.
+
+**YES**
+
+ .../selftests/breakpoints/step_after_suspend_test.c   | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/tools/testing/selftests/breakpoints/step_after_suspend_test.c b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+index ca2aaab9e4caa..727790259429a 100644
+--- a/tools/testing/selftests/breakpoints/step_after_suspend_test.c
++++ b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+@@ -18,6 +18,7 @@
+ #include <sys/timerfd.h>
+ #include <sys/types.h>
+ #include <sys/wait.h>
++#include <time.h>
  
-+TEST_F(iommufd_ioas, dmabuf_dirty_tracking)
-+{
-+	size_t buf_size = PAGE_SIZE * 2;
-+	size_t total_size = buf_size * 3;
-+	__u64 iova = self->base_iova;
-+	__u64 out_dirty = 0;
-+	__u32 hwpt_id;
-+	union {
-+		__u64 u64;
-+		unsigned long ul[sizeof(__u64) / sizeof(unsigned long)];
-+	} bitmap;
+ #include "kselftest.h"
+ 
+@@ -158,11 +159,21 @@ void suspend(void)
+ 	int err;
+ 	int count_before;
+ 	int count_after;
++	struct timespec res;
+ 	struct itimerspec spec = {};
+ 
+ 	if (getuid() != 0)
+ 		ksft_exit_skip("Please run the test as root - Exiting.\n");
+ 
 +	/*
-+	 * IOMMU_TEST_OP_DIRTY copies DIV_ROUND_UP(length / page_size, 8) bytes
-+	 * into a kernel unsigned long bitmap and skips zero bits. Pass a full
-+	 * word-sized range so big-endian hosts copy the full bitmap.ul words.
++	 * CLOCK_BOOTTIME_ALARM cannot wake up systems that don't have a
++	 * wakeup capable RTC from suspend. Check if we have a wakeup-capable
++	 * RTC to prevent this test from causing the system to hang after
++	 * it suspends.
 +	 */
-+	size_t set_dirty_size = sizeof(bitmap.ul) * BITS_PER_BYTE * PAGE_SIZE;
-+	unsigned int i;
-+	int dfd;
++	if (clock_getres(CLOCK_BOOTTIME_ALARM, &res) != 0)
++		ksft_exit_skip("No wakeup-capable RTC for CLOCK_BOOTTIME_ALARM\n");
 +
-+	if (!variant->mock_domains)
-+		SKIP(return, "Skipping test without mock domains");
-+
-+	test_cmd_get_dmabuf(buf_size, &dfd);
-+
-+	/* Map [RAM, DMABUF, RAM] contiguously to test mixed ranges */
-+	test_ioctl_ioas_map_fixed(buffer, buf_size, iova);
-+	test_ioctl_ioas_map_fixed_file(dfd, 0, buf_size, iova + buf_size);
-+	test_ioctl_ioas_map_fixed(buffer + buf_size, buf_size,
-+				  iova + buf_size * 2);
-+
-+	test_cmd_hwpt_alloc(self->device_id, self->ioas_id,
-+			    IOMMU_HWPT_ALLOC_DIRTY_TRACKING, &hwpt_id);
-+	test_cmd_set_dirty_tracking(hwpt_id, true);
-+
-+	/* Mark every page dirty, including the active DMABUF area */
-+	bitmap.u64 = 0;
-+	for (i = 0; i < 6; i++)
-+		set_bit(i, bitmap.ul);
-+	test_cmd_mock_domain_set_dirty(self->fd, hwpt_id, set_dirty_size, iova,
-+				       PAGE_SIZE, &bitmap.u64, &out_dirty);
-+	ASSERT_EQ(6, out_dirty);
-+
-+	/* NO_CLEAR reports surrounding RAM and skips the active DMABUF */
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64,
-+				  IOMMU_HWPT_GET_DIRTY_BITMAP_NO_CLEAR);
-+	/* Beware ASSERT_EQ() is two statements -- braces are not redundant! */
-+	for (i = 0; i < 6; i++) {
-+		ASSERT_EQ(i < 2 || i >= 4,
-+			  test_bit(i, bitmap.ul));
-+	}
-+
-+	/* Clearing read still sees RAM dirty, skips DMABUF, then clears RAM */
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	for (i = 0; i < 6; i++) {
-+		ASSERT_EQ(i < 2 || i >= 4,
-+			  test_bit(i, bitmap.ul));
-+	}
-+
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_EQ(0, bitmap.u64);
-+
-+	/* Querying the active DMABUF area alone succeeds with zero bitmap */
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, buf_size, iova + buf_size,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_EQ(0, bitmap.u64);
-+
-+	/* Re-enabling dirty tracking with active DMABUF clears RAM bits */
-+	bitmap.u64 = 0;
-+	set_bit(0, bitmap.ul);
-+	set_bit(4, bitmap.ul);
-+	test_cmd_mock_domain_set_dirty(self->fd, hwpt_id, set_dirty_size, iova,
-+				       PAGE_SIZE, &bitmap.u64, &out_dirty);
-+	ASSERT_EQ(2, out_dirty);
-+
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64,
-+				  IOMMU_HWPT_GET_DIRTY_BITMAP_NO_CLEAR);
-+	ASSERT_TRUE(test_bit(0, bitmap.ul));
-+	ASSERT_FALSE(test_bit(2, bitmap.ul));
-+	ASSERT_FALSE(test_bit(3, bitmap.ul));
-+	ASSERT_TRUE(test_bit(4, bitmap.ul));
-+
-+	test_cmd_set_dirty_tracking(hwpt_id, false);
-+	test_cmd_set_dirty_tracking(hwpt_id, true);
-+
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_EQ(0, bitmap.u64);
-+
-+	/* Revoking the DMABUF must not break dirty clear or bitmap queries */
-+	test_cmd_revoke_dmabuf(dfd, true);
-+
-+	/* Querying the revoked DMABUF area alone also succeeds cleanly */
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, buf_size, iova + buf_size,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_EQ(0, bitmap.u64);
-+
-+	bitmap.u64 = 0;
-+	set_bit(0, bitmap.ul);
-+	set_bit(4, bitmap.ul);
-+	test_cmd_mock_domain_set_dirty(self->fd, hwpt_id, set_dirty_size, iova,
-+				       PAGE_SIZE, &bitmap.u64, &out_dirty);
-+	ASSERT_EQ(2, out_dirty);
-+
-+	/* Positive control before re-enable clear with revoked DMABUF */
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64,
-+				  IOMMU_HWPT_GET_DIRTY_BITMAP_NO_CLEAR);
-+	ASSERT_TRUE(test_bit(0, bitmap.ul));
-+	ASSERT_FALSE(test_bit(2, bitmap.ul));
-+	ASSERT_FALSE(test_bit(3, bitmap.ul));
-+	ASSERT_TRUE(test_bit(4, bitmap.ul));
-+
-+	/* Re-enabling dirty tracking clears RAM dirty bits and skips DMABUF */
-+	test_cmd_set_dirty_tracking(hwpt_id, false);
-+	test_cmd_set_dirty_tracking(hwpt_id, true);
-+
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_EQ(0, bitmap.u64);
-+
-+	/* RAM dirty tracking across the revoked DMABUF still works */
-+	bitmap.u64 = 0;
-+	set_bit(0, bitmap.ul);
-+	set_bit(4, bitmap.ul);
-+	test_cmd_mock_domain_set_dirty(self->fd, hwpt_id, set_dirty_size, iova,
-+				       PAGE_SIZE, &bitmap.u64, &out_dirty);
-+	ASSERT_EQ(2, out_dirty);
-+
-+	bitmap.u64 = 0;
-+	test_cmd_get_dirty_bitmap(self->fd, hwpt_id, total_size, iova,
-+				  PAGE_SIZE, &bitmap.u64, 0);
-+	ASSERT_TRUE(test_bit(0, bitmap.ul));
-+	ASSERT_FALSE(test_bit(2, bitmap.ul));
-+	ASSERT_FALSE(test_bit(3, bitmap.ul));
-+	ASSERT_TRUE(test_bit(4, bitmap.ul));
-+
-+	/* Holes past mapped range or after a DMABUF must fail with EINVAL */
-+	EXPECT_ERRNO(EINVAL,
-+		     _test_cmd_get_dirty_bitmap(self->fd, hwpt_id,
-+						total_size + PAGE_SIZE, iova,
-+						PAGE_SIZE, &bitmap.u64, 0));
-+	test_ioctl_ioas_unmap(iova + buf_size * 2, buf_size);
-+	EXPECT_ERRNO(EINVAL,
-+		     _test_cmd_get_dirty_bitmap(self->fd, hwpt_id,
-+						buf_size + PAGE_SIZE,
-+						iova + buf_size, PAGE_SIZE,
-+						&bitmap.u64, 0));
-+
-+	test_ioctl_destroy(hwpt_id);
-+	close(dfd);
-+}
-+
- FIXTURE(iommufd_mock_domain)
- {
- 	int fd;
+ 	timerfd = timerfd_create(CLOCK_BOOTTIME_ALARM, 0);
+ 	if (timerfd < 0)
+ 		ksft_exit_fail_msg("timerfd_create() failed\n");
 -- 
 2.53.0
 
