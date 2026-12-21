@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873758;
-	b=N5sUsiFydsXnhOUkyyCBLAjKAPxVrZXjzyYJtYC/RQ/JhTC/fMamNAVEa9ROdn/mMV4m
-	 hp1h/9jv80qA1nH1X/yO6HvWU55dyQMlOYIJ5Ih+rr2Djyzoefcm/rXrWcK4x/t7xFsU2
-	 DKpMzC+E7xwfxOnGNk4EISe28X/yKK5X4fRXMtdLgcQ3Ep3ym4vzVNZnlvNTIYU4KlPG8
-	 9ekksq7agoWRO40Crcfu8xWpdUaLxs7jFRnNsMeRli+NL596SuKMKUQLyFWbVbtFsDbOP
-	 n1PaJ76SJNvWHx2EKsFivPCetQHqATZyPa/updQNnSPeAw9JcprfqooUaOL5SI/2JHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873758;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
-	b=kxOoSMsE+AWIpC8KEe0XKryYGqHP7JqmKw6TCBszpdZ9f7hdKyvBDR0d0NKc6mtCqUT3
-	 thEBLXM/48GLdbD+UW+TiJJ2aTd8MrRUK+xjUpfWIcZHOrtXL5syTlkfJtfETzdL5mnbs
-	 tHKrzQ2JQhJxaGdrth+7z7phoMou8spFFmGNFLoH30biWIdS96WIZJl/UK+dvRCQZa6jC
-	 vaT/RHvRU19di3oQDvBBeHSX3P9a3aUTRAL96UwJDDfGL68tybx+SslMuaj5vLnpZG7ot
-	 jCQBBu08xaDxs1bG7h+BytbCUW6JQHTz2NtpfC3YYroHBpLZVPy06rYc12jKP5/NrbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AUbRd/pz";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873817;
+	b=txCOxC76Qb+n4SaZpZ3kNhUiDy9NWjt6FLirKRbRhYEWfRvqv9V8BtExITEZai6oaywL
+	 Wo43Pf3cSXUUoESBpbXL1uDSXNRT/6Cen2ar9G4psXU/UmCH7X5M1Uyf6H4nibAG8CW5d
+	 CJeeqJ7tyHqjcGsUGmb/1AatN86XlqfBMpTMOsvoaAVmcKlg4HnBEnQ1+l/5Nmib6alyi
+	 UTeUGo3/hF3LETzbyYH2ubKrFY8X5DNQELDjNVnYJiCsjgF79rTUPKsr8K3IEGHzBeCQQ
+	 Ph8CjCRXjGQLIJSJOlFy/wOTB9HOq3SVLiydX41ecn6p4zA4hOci+GLsn7wCeQk0QhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+	b=0SQqzdSCs93it39x6wdQN+fT7b8F7EQtEj34Gi4G2jGrLXc2OZWq2cDbZo+y+uFud0XA
+	 nVOwqxsx7jh7GRspYCfkLif7lz4bvQjENc+7cFFpXy9/bcyEKJYvxWPTafiZXBQBskTsk
+	 qXsrRsIJAM/EuKkga0MMQnGnw0+zbJg8WuM6RlAdsUOKlIlz5eHahNT1mNo+DrtY+MFKA
+	 U3/1qAwTN8/MCGF1ZDse33qD0wzVQI4wcLO7vPBb+H8RwmPtedWLwWum31i7Iw90jVpw/
+	 RcN6YAJA/hgU9kjpHWL1Zudq6L3ZK3qrJdtmZuypZaGnDI17+J2Nz0eH5XvjQ3bLivQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B847960B27F9;
-	Mon, 21 Dec 2026 17:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2665660BBC18
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2665660BBC18
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUbRd/pz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CC21F000DC;
-	Mon, 21 Dec 2026 17:22:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873758;
-	bh=IuNXI4e2N+54pCmXP5G8J6+mnQgwESIcGmukEaFljFs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AUbRd/pzefJyWPWX3x4BzKtk0OjbZQsgMme/YxRGR003AIf7UKhwl5t/xYBrZGKsJ
-	 SqmYyQNP1ekbC58JfWcChCm/hEhy954owvf6cgm7xOlQD98/7Bja1XudniOlJRjVT1
-	 hkagjSSsNmDu7Pd7l+8Nqet1I8mTQK8T7qHFpSGhIrtkEEctbJ+EHA01897G1kuhh7
-	 tGfKp+eiTj142VXaj8B6ssNUkE6/t+fmlfeGxtYgdK9UO+Pxiodyyd3oBhGJCKCHB8
-	 u3Cpez7A/ykG2zi9e1K5mJZ+J328aAaB+X68Xa9neunpVaD9rfX2xEpLXVDlRIK/1C
-	 tpx5XTLu485ww==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] iommufd/selftest: Skip when the mock device is not there
-Date: Mon, 21 Dec 2026 11:53:41 -0500
-Message-ID: <20261221171316.1184659-306-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so12791fa.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mxMu3Hu4qYGIzU0P/xP/fuOZmWocS8v6S4b7lcq3WWCT+Ky+hmESUhXf7dm26MSKSL
+         5z1PUZCEEYD73jwwFYcDscGL4Vfln5ItXKMFpbjCmNKaq1brOeQTyuclGT5lNRV4ylNB
+         5vk2JIdsLDH903M6+1HKBOOneQkHYBAMnRl4Wj3ld+Jp0FD+Y3S6SmTEeQV0eBVKmC+X
+         wfaPL56h/lFi+6Hcii3zVlnvUQ3cY8RttfGFWbTqlSqZsLZUk1IGtOXsdK/OEE4hSuWv
+         4ypjEdz1YKW1k/P8zgw+cJvvvYYjhirpowDadXVASzWDvvnEg2I00jX3Y6RP9lHwVSz5
+         Qmeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        fh=PPPwZOuc7/jBGMwd3uxB3yTRaVfd5uDIojFXtO1CslE=;
+        b=iAk0r1HlfJ592kiUER+Vm7mvwWsHrm9swlcjPC0NVgFozxToiLNXIaYgXnVBqyN0R6
+         71AviGwWflCMeWS66Jzq1JdrOgbpsqyF2zK4Y/OT7YXTQ2g+zEwrPmQM0fsU7DxNr3xW
+         u/jUTmx8Xi6vkQNeuH9H8BbBb2CszUSzUQ8XeEBWTgrmnNirB8nleyxOOy/as8lzE0eg
+         zAa3pV512/RhTAY2IB27C67NamclTkn7PCiEokSksOxPSzsd8UsP1ZbH0vs63Hap7SpL
+         ePRj4CSypX34XXbnUYjDeSrgs6kOxJYWsivFWiC2R5lXVQv0/dpuNUjsSLI15lGCr/fK
+         rbQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
+         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
+         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
+         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
+         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
+         EBEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=VMRa5Lxs54FVKfDCffW/AhpJPf8p5Ba43COzkIGUb5JmCZOjtg/uF4j8CU44Fa8H+X
+         HmVCkx+zjz57R63CFYXl4MOsFh4FrZ0da0C9Qjxx4VrSRUO+pfOiejivW8CNSzeGB8TW
+         Bbflb3WlQhsRm3O+ntL+/jXzqlztkaGoULMrAK1+DWF7Of+QxWeVsaXe8YCv9bVqVszl
+         g/T5xVgbBxKHLoUhXEdl0xPGPg97uf5F3+1et3fK3Z8NP54AMV66e1OBo49Tpyuz2tPs
+         D5nsxKCKqVU+wz/dR0PzBaeZ5WCrlzmXCzCFFpEWH2LRN/QR1J/FbBZje9z+AoEHZiH/
+         YC3w==
+X-Forwarded-Encrypted: i=1; AL+hErGhL7skFo3EMaO89FyZHEPElIHzaDh8ngbOyekIW7DrDbGGGvA9WorC2cGuRhI8i5QE4zGdQPBSfCgsMoJ3n2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDAeS4Zf7GGwI4NvzvXPAdHExlPLf43NY9H6qXfGemj1TZc8XZ
+	cjMqoLLnnx+oQ5qzZQR2mII0Gc2yIkW1vuD9+3HIylghx0ztuenPcetsi/TKD7JJ6kbpH3s90sZ
+	1FPanffpQA+/JBZ+2RgwtZ+80M/zdPjxkMibdto2p
+X-Gm-Gg: AZFdTZdU3bQmrZEZ5wgTcCwwfuVF2vCwrvr4Q1aiD4DK9ygZlAG2+ejYtHUTFwxlVne
+	fd/bTQIlbTKD6QcshcOvajiUB+8dPEcJsQ1Gx3AWYBBUxxMEgr+zgFtZegSgjA6QdRmgPCRdOOu
+	C/Qrq0lENnOafFlYuxX8LjS3YETdq6yEH2Vg8Ne+Mvi6vPDCoVFTN/22SzE31GtGfCEoJwRZI8W
+	knx9rkxCdzm/J6SwSCOQcusoeZ5l3kn0PzBxut50c5ogmV5nFqeYY9WvAUbsRYzU9hEz+voEyWp
+	JMkNRE+fLCkzLX/55Z5Y520V03PuY3dcaAWt7fkvM7SZsYJq6o/TAOcp1F4luYGDYKS/5cA3ONh
+	0C1Xyuf4diy+1XrvZyQlFZXKSytz6FnIXydg8/gu0rlBQtidI+BHK8fA=
+X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
+ 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
+ 09:23:34 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,382 +104,185 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+ <ayiJ2TSMqSwcV6EK@hallyn.com>
+In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Mon, 21 Dec 2026 09:23:22 -0800
+X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
+Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
+wrote:
+>
+> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
+ote:
+> > >
+> > > I think you're right about the hooks. NNP needs them because an LSM p=
+olicy
+> > > may rely on it, but nobody can rely on a new flag that's documented t=
+o
+> > > go away with the next user namespace.
+> > >
+> > > I'd want two things from it:
+> > >
+> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> > >   would keep reporting only NNP.
+> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
+k,
+> > >   and io_uring.
+> >
+> > I think this latter one may almost completely defeat the purpose.
+> >
+> > I thought about all this yesterday and overnight, and here's a sort of
+> > philosophical answer in the form of a counterfactual scenario:
+> >
+> > Suppose we we back in time (or had enormous staffing or, um, enormous
+> > LLM resources) and we designed a spiritually Linux-like system from
+> > scratch.  And we wanted to get the security model right, remembering
+> > all the lessons from the last few decades.  I bet we would settle on
+> > something where exec (or spawn) just starts a process and does nothing
+> > that that a process couldn't do itself.  The evolution of a task's
+>
+> I haven't read this thread in enough detail, but felt I should point out
+> that this idea flies in the face of "type enforcement" in systems like
+> selinux, a well thought out and studied system where the new execution
+> domain very much is dependant on what is being executed.  Exec is in
+> fact the main place where auto transitions happen.
+>
+> Can you be a bit more precise about what you do propose as the
+> credential or privilege switching mechanism?  It sounds like you are
+> suggesting that new privilege only comes in a VM or a container?  So
+> once init launches something, it can never change privilege again?
 
-[ Upstream commit b1cf7f04c28ff3389559965dc95addbbd02f9138 ]
+No, that's not what I'm trying to say.
 
-Both iommufd tests need the mock device the iommufd module registers
-under CONFIG_IOMMUFD_TEST, and they open /dev/iommu in every fixture
-without checking, so on a kernel that does not provide it every case
-fails on the open.
+In my idealized model, processes/tasks would have a tree (just like in
+most OSes including Linux).  But there would be two rules that Linux
+does not have:
 
-Checking the open is not enough on its own. /dev/iommu appears as soon
-as the iommufd module is loaded, which says nothing about the mock
-device: the release config here is CONFIG_IOMMUFD=m with
-CONFIG_IOMMUFD_TEST unset, so the open succeeds and the tests fail later
-in the ioctls that drive the mock device instead. Only the debug config
-sets CONFIG_IOMMUFD_TEST.
+1. The ordinary spawn API never grants privilege: if task A directly
+spawns task B, then task B cannot do anything that task A could not
+have done.
 
-/sys/bus/iommufd_mock covers both, it exists only once the module is
-loaded and the kernel was built with CONFIG_IOMMUFD_TEST. Check for it
-once before handing over to the harness, rather than in each of the
-fixtures, and report a skip. test_harness_run() is what TEST_HARNESS_MAIN
-calls anyway, so the tests still run exactly as they did.
+2. The ordinary spawn API grants complete control over the child: if
+task A directly spawns task B, then task A may fully control task B.
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Link: https://patch.msgid.link/20260908214825.2682078-2-eva.kurchatova@virtuozzo.com
-Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+and there would be a couple features that Linux makes somewhat
+awkward.  First, there would be real capability passing.  Second, the
+process tree would be less entangled with terminals and such -- it
+should be completely non-awkward for task C to ask task I to spawn D
+where D lives in C's terminal.  And third, I'm fine with having tasks
+have types, labels, etc, and even a way to attest to their labels (but
+labels need to have an appropriately transitive definition here: a
+task should not be able to arbitrarily label its children).
 
-LLM Generated explanations, may be completely bogus:
+In this model, no_new_privs is basically implicit.
 
-Backport `b1cf7f04c28f` to the checked-out **v7.3.6** tree. I reproduced
-a false failure in `iommufd.simple_close` with the mock bus absent. The
-patch applied cleanly, both binaries built, and the kselftest runner
-reported both as `SKIP`. This corrects a result that stable-kernel
-testers see, with changes confined to two userspace test entry points.
+But I think that TE works even better than it does in Linux.  It just
+feels a little different.  Let's suppose that we want to use TE to
+make some rules: let's make it so that /home/user/.ssh can only be
+accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+tricky.
 
-### Phase 1 — Commit message
+In Linux, if I'm in bash and I do:
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `iommufd/selftest`, action `Skip`. The stated intent is
-to skip the two test programs when their mock bus is unavailable. |
-| 1.2 Tags | `Signed-off-by: Eva Kurchatova
-<eva.kurchatova@virtuozzo.com>`; `Link: https://patch.msgid.link/2026090
-8214825.2682078-2-eva.kurchatova@virtuozzo.com`; `Signed-off-by: Jason
-Gunthorpe <jgg@nvidia.com>`. These are the complete trailers. |
-| 1.3 Body | The author describes two configurations. An absent
-`/dev/iommu` causes an open failure. A loaded iommufd module with
-`CONFIG_IOMMUFD_TEST` unset provides `/dev/iommu`, but omits the mock
-ioctl used by the tests. The author observed the latter configuration in
-a release kernel. The message gives no affected kernel version or crash
-trace. [Original submission](https://lists.openwall.net/linux-
-kernel/2026/09/08/2946) |
-| 1.4 Hidden fix | The fix is explicit. One detail in the message needs
-qualification. The basic fixture **does** check `open()` with
-`ASSERT_NE(-1, self->fd)`. The bug is that it classifies a missing
-prerequisite as a failed test. [Fixture setup](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:63) |
+$ ssh host
 
-### Phase 2 — Diff
+then, with SELinux running, a transition rule gets evaluated
+implicitly as part of the execve() call and, if no_new_privs is not
+set, then ssh gets labeled ssh_t:user. [0]
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `tools/testing/selftests/iommu/iommufd.c` and
-`iommufd_fail_nth.c` each change by **+13/−1**, for **+26/−2** total.
-Both hunks replace `TEST_HARNESS_MAIN`. The PASID tests named in the
-hunk headers are context. |
-| 2.2 Flow | Both old entry points called `test_harness_run(argc, argv)`
-unconditionally. Each new `main()` first calls
-`iommufd_mock_available()`. A failed `access("/sys/bus/iommufd_mock",
-F_OK)` exits through `ksft_exit_skip()`. A successful check reaches the
-original harness call with the original arguments. |
-| 2.3 Mechanism | This is test-result correctness. The kernel registers
-the `iommu` misc device independently of the test option.
-`CONFIG_IOMMUFD_TEST` controls both the test ioctl and the code that
-registers the bus named `iommufd_mock`. That makes the bus a more
-specific prerequisite check than opening `/dev/iommu`. [Driver
-initialization](/home/sasha/linux-cve/drivers/iommu/iommufd/main.c:785)
-· [Ioctl registration](/home/sasha/linux-
-cve/drivers/iommu/iommufd/main.c:519) · [Mock bus
-registration](/home/sasha/linux-
-cve/drivers/iommu/iommufd/selftest.c:2207) |
-| 2.4 Quality and risk | The check is small and uses existing
-interfaces. Its main limitation is that any failed lookup, including a
-hidden sysfs path, produces a skip. It also precedes argument parsing. I
-verified that `iommufd -l` loses its test listing when the bus is
-absent. |
+In my hypothetical system, that doesn't work at all.  If bash is
+labeled user:user/bash, then at best ssh can get labeled
+user:user/bash/ssh, and user:user/bash/ssh can only do things that
+user:user/bash can do, which had better not include accessing
+/home/user/.ssh.
 
-### Phase 3 — Git history
+So instead bash doesn't directly spawn ssh.  Bash observes that the
+user wants to run ssh and calls out to the user's service manager,
+which is part of the user's TCB.  So bash says:
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` traced both unconditional entry points and the
-basic fixture’s open assertion to `57f0988706fe` (`iommufd: Add a
-selftest`). That commit created both files. Ancestry checks place it in
-v6.2-rc1, outside v6.1, and in local `HEAD`. |
-| 3.2 Fixes target | The message has no `Fixes:` trailer. The
-introduction above was established independently by blame, file creation
-history, and ancestry. |
-| 3.3 Related history | `c4e496d41368` added explicit skips for
-inapplicable vIOMMU variants inside individual tests. It leaves the
-binary entry points unconditional. Recent boundary, PASID, and dirty-
-tracking changes also leave those entry points intact. |
-| 3.4 Author | The path-limited author search through the candidate
-found this contribution by Eva Kurchatova. The local `MAINTAINERS` entry
-lists Jason Gunthorpe and Kevin Tian for IOMMUFD. Jason signed and
-committed the change. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:13713) |
-| 3.5 Dependencies | The local tree supplies `ksft_exit_skip()`,
-`test_harness_run()`, and the named mock bus. Both binaries built with
-this patch alone. The other patch in the mail series is independent. |
+"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+terminal.  Here's the capability to launch into my terminal."
 
-### Phase 4 — Mailing-list investigation
+the service manager runs its AAA code and decides that this is okay.
+It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+MAC policy grants the appopriate access.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` recovered the original `[PATCH
-2/2]` submission by message ID. `b4 dig -a` identified v1. The submitted
-and committed hunks use the same check and branch, with different
-wrapping of the diagnostic. Jason replied “Applied thanks.” The
-recovered thread contains neither an objection to patch 2 nor a stable
-nomination. Archive search errors limit claims about other revisions. [S
-ubmission](https://patch.msgid.link/20260908214825.2682078-2-
-eva.kurchatova@virtuozzo.com) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/09/2308) |
-| 4.2 Recipients | `b4 dig -w` confirmed Jason Gunthorpe, Kevin Tian,
-Shuah Khan, and the IOMMU, kselftest, and Linux kernel lists. The thread
-verifies Jason’s response. Recipient status alone establishes no review
-or testing by the others. |
-| 4.3 Bug report | The linked submission is the author’s report of the
-release/debug configuration difference. It contains no separate bug
-tracker, sanitizer report, or count of affected users. [Author’s
-report](https://lists.openwall.net/linux-kernel/2026/09/08/2946) |
-| 4.4 Series | Patch 1 proposed suppressing a GCC warning in
-`_test_cmd_get_hw_info()`. Jason questioned that change in a separate
-reply. Patch 2 uses none of its changes, as the standalone build
-confirms. [Patch 1](https://lists.openwall.net/linux-
-kernel/2026/09/08/2890) · [Patch 1
-review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/05082.html) |
-| 4.5 Stable discussion | The direct stable archive query returned HTTP
-403, including on retry. A targeted indexed search found no stable-
-specific discussion. Whether another request exists remains unverified
-and carries no weight in the verdict. |
+sshd, in contrast, can probably get its label directly as
+systemd/service:sshd or something.
 
-### Phase 5 — Code semantics
+Notably, bash is free to set seccomp and io_uring task restrictions,
+but those restrictions are not inherited by ssh, because ssh is not
+actually bash's direct child.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Each binary gains a private `iommufd_mock_available()`
-and an explicit `main()` in place of the macro-generated `main()`. |
-| 5.2 Callers | Each `main()` is the userspace executable entry point
-and the sole caller of its own helper. The selftest Makefile lists both
-executables in `TEST_GEN_PROGS`. [Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/Makefile:6) |
-| 5.3 Callees | The helper calls `access()`. The skip branch prints a
-zero-test skip plan and exits with `KSFT_SKIP` (4). The harness branch
-parses arguments, selects fixtures, and runs them. [Skip
-implementation](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest.h:438) ·
-[Harness](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:1265) |
-| 5.4 Reachability | Ordinary test execution reaches the bug. Even
-`iommufd.simple_close`, whose body is empty, opens `/dev/iommu` in setup
-and calls `teardown_iommufd()` afterward. With a valid fd, teardown
-reopens the device and expects the mock-only
-`IOMMU_TEST_OP_MD_CHECK_REFS` ioctl to succeed. This verifies why
-checking the open alone misses the second configuration.
-[Fixture](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:63) · [Shared
-teardown](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_utils.h:795) |
-| 5.5 Similar patterns | The s390 UV-device selftest likewise checks a
-device prerequisite in `main()`, calls `ksft_exit_skip()` on failure,
-and otherwise enters the harness. The local fail-nth suite separately
-checks fault-injection availability inside each test. [UV-device
-precedent](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/s390x/uvdevice/test_uvdevice.c:260)
-· [Fail-nth guard](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:176) |
 
-### Phase 6 — Local applicability
+Now we run a Linux container.  Per #2 above, it's completely fine for
+a task (whatever unprivileged program decided to run the container) to
+start the container tasks under completely different rules, so long as
+the container itself can't do anything that the parent can't do.  If
+that means that no_new_privs=3D0 inside the container, that's fine --
+nothing in the container will ever gain a privilege that the parent
+didn't have unless the container convinces an outside service to grant
+a privilege.  (And the container can't even *talk to* outside services
+without permission from the manager.)
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both target files still end in unconditional
-`TEST_HARNESS_MAIN`. [Functional test](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd.c:3616) · [Fail-nth
-test](/home/sasha/linux-
-cve/tools/testing/selftests/iommu/iommufd_fail_nth.c:748) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. Compared with the candidate’s parent,
-local `iommufd.c` differs only in dirty-bitmap test code. The fail-nth
-file matches the preimage. An isolated copy of `HEAD` built with the
-exact patch. |
-| 6.3 Equivalent fixes | The local source and path-limited history show
-no equivalent startup check. The existing variant and fault-injection
-skips address different prerequisites. |
 
-### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
-the userspace IOMMUFD validation suite. The diff touches neither the
-IOMMU driver nor a production kernel execution path. |
-| 7.2 Activity | The latest 20 path-limited commits show active
-development in IOMMUFD and its tests, including dirty logging, event
-queues, and test coverage. Blame establishes that the unconditional
-startup behavior predates those changes. |
+[0] I'm pretending that ssh_t:user is the label for this particular
+user's ssh client.  I imagine that selinux can do this, possibly with
+extreme awkwardness.  I try to never write selinux policies.
 
-### Phase 8 — Impact and risk
+>
+> There's a strong push right now to use large centralized network
+> services to hand out credentials and resources (like user namespace
+> ranges) and ban setuid (or filecap) executables entirely.  I've also
+> previously submitted p9auth patches, but centralized services have
+> their downsides (for instance challenge in providing separation that
+> TE provides) and completely lose their advantage when they become
+> large, complicated, consolidated, and frequently updated.  So I'm
+> curious what you're envisioning.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Affected users are people and CI systems running
-these selftests against a kernel or environment without the visible mock
-bus. The supplied selftest config requests `CONFIG_IOMMUFD_TEST=y`,
-while kernel Kconfig defaults that option off. [Selftest
-config](/home/sasha/linux-cve/tools/testing/selftests/iommu/config) ·
-[Kconfig](/home/sasha/linux-cve/drivers/iommu/iommufd/Kconfig:51) |
-| 8.2 Trigger | Running the test with its prerequisite absent is
-sufficient. I reproduced the functional-test failure as an unprivileged
-user. The fail-nth binary has an additional guard. On this host its
-baseline `basic` case already skipped because fault injection was
-unavailable to the process. |
-| 8.3 Severity | **MEDIUM for test reporting.** The original
-`simple_close` returned 1 and emitted `not ok` before its test body
-could exercise anything. Both patched programs returned 4, and the
-runner classified both as skipped. The demonstrated consequence is a
-false failure in kernel validation. |
-| 8.4 Risk–benefit | The benefit is a reliable distinction between a
-failed test and an unavailable prerequisite. Regression risk is low and
-confined to the test tools. The concrete costs are loss of the offline
-listing and the possibility of skipping when the sysfs view hides a
-usable bus. The documented kselftest rules explicitly require tests to
-handle an unconfigured feature without failing the top-level run.
-[Kselftest rules](/home/sasha/linux-cve/Documentation/dev-
-tools/kselftest.rst:243) |
+Did the above answer the question?
 
-### Phase 9 — Synthesis
+(FWIW, I really really dislike selinux, primarily because it does not
+work the way
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproduced false failure, correct runner-level
-skip, matching kernel configuration guard, clean apply, successful
-standalone build, and maintainer acceptance. **Against:** an
-inaccessible sysfs path also causes a skip, including for `-l`.
-**Unverified:** execution with a live mock bus, a live run with
-`/dev/iommu` present and test support disabled, and exhaustive stable-
-list or revision history. |
-| 9.2 Stable rules | The six requested criteria are recorded below
-against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9). |
-| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
-documentation exceptions applies. This qualifies on the demonstrated
-selftest bug. |
-| 9.4 Decision | Backport the commit as written to v7.3.6. The verified
-correction to automated test results outweighs the limited test-
-interface cost. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Both patched binaries built
-and produced the intended skip. Source inspection verified the bus-
-present branch delegates to the original harness. |
-| 2. Real bug affecting users | PASS | Reproduced an ordinary selftest
-reporting failure solely because its prerequisite was absent. |
-| 3. Important issue | PASS | A valid kernel configuration produces a
-false regression signal, contrary to the documented kselftest
-requirement. Severity is medium for validation. |
-| 4. Small and contained | PASS | Two userspace entry points, +26/−2. |
-| 5. No new feature or API | PASS | Uses existing sysfs, libc, and
-kselftest interfaces. |
-| 6. Applies to this tree | PASS | Exact patch passed `git apply
---check`, applied to an isolated copy of local `HEAD`, and built. |
+In any case, I'm not actually advocating that Linux fully implement my
+dream, although I think it would be nice.  But I am trying to argue
+that no_new_privs=3D1 is a bit like my dream, and this sort of
+interpretation of no_new_privs=3D1 is fully compatible with running a
+container that has no_new_privs=3D0 inside.  And Linux could spell that
+CLONE_CLEAR_NNP | CLONE_NEWUSER.
 
-### Verification
-
-- **Phase 1.** Checked repository identity, Makefile version, and
-  candidate metadata. A path-limited subject lookup located
-  `b1cf7f04c28f` on `origin/master`. `git show` confirmed the message,
-  trailers, author, and committer.
-- **Phase 2.** Inspected both diff hunks, their preimage blobs, the
-  harness macro expansion, test exit implementation, driver Makefile,
-  Kconfig, and ioctl registration. These establish the scope and the
-  distinction between the device node and mock support.
-- **Phase 3.** Ran line-limited blame, creation and recent-history
-  queries, author and subject searches scoped to the affected paths,
-  `git show` on the introducing and variant-skip commits, and `merge-
-  base --is-ancestor` checks. These establish the introduction, release
-  boundary, maintainer role, and absence of an equivalent local startup
-  guard.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
-  four-message thread and checked the original submission, companion
-  patch, and maintainer replies against public list mirrors. Direct lore
-  searches returned errors. The message-ID lookup recovered the thread,
-  but exhaustive archive coverage remains unverified.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  traced both entry points, fixture setup and teardown, ioctl dispatch,
-  bus registration, runner exit handling, and the sibling UV-device
-  pattern.
-- **Phase 6.** Compared local source with the candidate parent, checked
-  both hunks with `git apply --check --verbose`, and applied the patch
-  under `/tmp`. Initial builds exposed stale exported UAPI headers.
-  After exporting the checkout’s `iommufd.h` and `vfio.h`, both baseline
-  binaries and both patched binaries built successfully. The reviewed
-  working-tree paths remained clean.
-- **Phase 7.** Read the IOMMUFD and selftest `MAINTAINERS` entries and
-  the latest 20 commits scoped to the driver and tests.
-- **Phase 8.** Ran the v7.3.6-built binaries on the available
-  `7.3.4+deb14-amd64` host, where `/dev/iommu` and
-  `/sys/bus/iommufd_mock` were absent. Baseline `simple_close` failed
-  with exit 1. Baseline fail-nth `basic` reported its own per-case skip.
-  Both patched binaries exited 4. `make run_tests` printed two `# SKIP`
-  results. A separate `-l` comparison verified the listing regression.
-- **Phase 9.** Checked the conclusions against the local stable rules
-  and kselftest requirements. The positive path and the loaded-without-
-  test-support case were verified by source inspection only.
-
-**YES**
-
- tools/testing/selftests/iommu/iommufd.c          | 14 +++++++++++++-
- tools/testing/selftests/iommu/iommufd_fail_nth.c | 14 +++++++++++++-
- 2 files changed, 26 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/iommu/iommufd.c b/tools/testing/selftests/iommu/iommufd.c
-index 22af28aef13b4..ca2b35e9d443a 100644
---- a/tools/testing/selftests/iommu/iommufd.c
-+++ b/tools/testing/selftests/iommu/iommufd.c
-@@ -3613,4 +3613,16 @@ TEST_F(iommufd_device_pasid, pasid_attach)
- 	test_cmd_mock_domain_replace(self->stdev_id, self->ioas_id);
- }
- 
--TEST_HARNESS_MAIN
-+static bool iommufd_mock_available(void)
-+{
-+	return access("/sys/bus/iommufd_mock", F_OK) == 0;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (!iommufd_mock_available())
-+		ksft_exit_skip(
-+			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
-+
-+	return test_harness_run(argc, argv);
-+}
-diff --git a/tools/testing/selftests/iommu/iommufd_fail_nth.c b/tools/testing/selftests/iommu/iommufd_fail_nth.c
-index 25495d8dceb3d..1a31fff3f56cb 100644
---- a/tools/testing/selftests/iommu/iommufd_fail_nth.c
-+++ b/tools/testing/selftests/iommu/iommufd_fail_nth.c
-@@ -745,4 +745,16 @@ TEST_FAIL_NTH(basic_fail_nth, device)
- 	return 0;
- }
- 
--TEST_HARNESS_MAIN
-+static bool iommufd_mock_available(void)
-+{
-+	return access("/sys/bus/iommufd_mock", F_OK) == 0;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	if (!iommufd_mock_available())
-+		ksft_exit_skip(
-+			"no iommufd mock device, the tests need CONFIG_IOMMUFD_TEST=y and the iommufd module loaded\n");
-+
-+	return test_harness_run(argc, argv);
-+}
--- 
-2.53.0
-
+--Andy
