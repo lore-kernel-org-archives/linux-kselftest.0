@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874805;
-	b=OF4ZvDz5Ns4rIBtHeoc1/wvJAnoOhAPfAgADYnXRe1rkb1+uVzekV+4ITR5IOeWSTBzj
-	 wJQkT5QSYVHghQzOWE7DTSOZq8Fx6Wvi7rKzNOswQ/984vQi/P7vZtrj5ieVVjwDTOf1R
-	 W+PALip5YDsHZ8sYMeXn5vCzzZCjmOdMmFGFN0THV/Ukuqr+IsJeUVDRIFDI9ih+fHlat
-	 LDeqBr7tjtJd3EgHZT60DoSICiRXs7E4/pKfwIWDBsWTs4C7RrRP0NOQZUfV865G6Bt9u
-	 Cr82xfevB6yzBvS0txcqGjTMycoajr19shPeqPfvVHO0JM3pf9cuoRCK5Fp3ZKv/GLw==
+	t=1797874905;
+	b=5OXFXk7hRDhidHpuNxxpLvuYc7BNN7oMINd4O1sRHglyG9HNp37RE/counRyr8HZizPO
+	 b2SDNrjhen8LyYlse2kaFekK4cRX2jVFHo04A8T/jt1aqL+nYEphZC7iRxYtV50aiPljb
+	 OUNnpbellhZuInv7nYFe4qv+U3kLf+a7jTOdM028hsf+PXtJMFMC/05glEHEavrki/3nE
+	 aaY/UQFaroY+e9ITBwaIp3tSceSqFsGZiIb0zSXP/fTuBfEsNo49blSFD8UXGgYqIPjVb
+	 mKCjg8lAYgHt+J7D0w13/K3USDraaKaanTRc2vfhtO+ZIb5Hjb9CDycJyKxVC4NBOtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874905;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=4Kezc317jpNvMsQVUamou4wqtJ4G7qf8/jh1Pv17WBo=;
-	b=mGLOhffayouySAdJa7Xa3uhq8VbYCVWWK30DgXovaKram9urQ60RAy7DdFlqapPNGP1k
-	 OX6ym6SKbIVoz73as6vu/C4vdJBGBvMY+25N9f0MbIA5mePa1RRhOIumPMsB82TeVbKig
-	 5XAcDLkHvCVYSU40UoaCr8VYQ3sb9kXXch3r+9Ft+wd6lmR9ahf68DvTjrYzPyNEcbPsL
-	 MYVvy+D0/nwG9zNvtefmUmAwS8+HRdrb+lSzSbbcamwT4ur243DyvN5mxWKDrx5IEeIyx
-	 lavITId9nbGlGBSbCzwSkXNp7LXLRxYuJs5oZWXCRuggqZDx9TEucz4wSpc3M8Zh0YQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
+	b=S9wf+bJa4pAoOqbGV9fxMRIYV7p0mJJT+rMDRmQn+GX0hEva3ji5AfcPZePkWcruff/w
+	 XUmA7QrreecJE9l4wtqLBY6kpm68nBcGUTREyZzTzbRB5a9pYXEvEitradirzBCUz/Cu5
+	 xSt6Gbs4FNArlhZZ0fdLwaV9H0SV6q5JJ+C7yenkxHjJkLayP5w04kFPG3uJDBkORcv/W
+	 Z+L5zHmiculMDNWC0vaXr8DmzTk85vC2yEZrVvSlyzDlVDF8CRlVGh7X0asZjKoWdMxxC
+	 1aN1h8wz5//zcepHjhvjjxE38pbzH9tRlNTylaFaxFUpEy8PEDtGtpcTTAVZ8hm5z8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUGRosG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEF6607256A;
-	Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A069615E56A;
+	Mon, 21 Dec 2026 17:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUGRosG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C931F000E8;
-	Mon, 21 Dec 2026 17:40:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiMiYBQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B8D1F000DA;
+	Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874805;
-	bh=4Kezc317jpNvMsQVUamou4wqtJ4G7qf8/jh1Pv17WBo=;
+	s=k20260515; t=1797874905;
+	bh=31FP25+yL2u8yDWBbadEAM7vVSniNaGJCd0HLAOdCIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gkUGRosG/2XMWFK85Xv40ECZ17TqpEzVJPOYe7gk3RXZhtGuCGMUe7zi7+ZS5ZenG
-	 taSvupQPSY5pxWtRDQ68QNIa+cTmlxtcoqkBieXSgm9UP+h++SdrPuxKixV9JfT35J
-	 esbFl9H4S+o251mNsHJegiXqxMo5E62MFaUhkS0pAjMVk6TAAr9Nrp09574qppYeci
-	 sZyQWg/gIu8kAlISOACtzW1R+jVrepNpJ6O5njA4ykTKBE31NoGUsdV4jXvYwMXt38
-	 PG9LT8ZXPkMDBxHCsg8f/AXMg5OAOzBZEO+GGYjDlpmr3j6wf5IjmmA9fw5Iq1XM13
-	 jGK910RmHuA3g==
+	b=UiMiYBQy+K/eklBubkDXQzYoYVDlCwVO9fEQgkKKJXIQRGgAtrv96ZIKR8sYMowNr
+	 xdA2oWRM0xxTKv/2B79R1998wdn4U7mAJJka7EMybaw/NcDkp8DSEnErdzyMUNdkJ1
+	 LKsz9jUu4WthOw+15hn6YTkML4YJGpeb5ZKSCXdk/rkKZVfLUft6mztC8V903VHSZd
+	 0akgOpVZsDO4pGW8xC8Fm6Hdms8vKKdHr7KbZjoMJp+0PWKmxzoKEm44QJ0wTqQzT8
+	 hxfkTjSwlh2ezx1i0Wu+vBQh6UDGmK4KlZfK6twYAU+ynMDWJOY/WdoaPBNmXDNeQP
+	 IxtQ2eDhAcNOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Masoud Aghasi <maghasi@disroot.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
+Cc: Kuba Pawlak <kuba.pawlak@canonical.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Add tests for percpu map flags combination
-Date: Mon, 21 Dec 2026 12:03:05 -0500
-Message-ID: <20261221171316.1184659-870-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests: net: Skip so_incoming_cpu on single-CPU systems
+Date: Mon, 21 Dec 2026 12:04:04 -0500
+Message-ID: <20261221171316.1184659-929-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,562 +71,321 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Masoud Aghasi <maghasi@disroot.org>
+From: Kuba Pawlak <kuba.pawlak@canonical.com>
 
-[ Upstream commit 22392799e251d8ddfbc766faf5c5fb0a5c69cf7d ]
+[ Upstream commit 5bb36cd12006500fe6b96c17c2fbe870ae89eb96 ]
 
-All possible combinations of (BPF_EXIST, BPF_NOEXIST) and
-(BPF_F_ALL_CPUS, BPF_F_CPU) flags are covered for all percpu map types.
+The test requires at least two CPUs to exercise the distribution of
+connections between per-CPU listeners.  It currently enforces this
+prerequisite with an assertion, causing all test cases to fail on
+single-vCPU systems even though no kernel functionality was tested.
 
-As BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE does not support BPF_NOEXIST and
-also in order to reduce the amount of code duplicates, I added its
-new test scenarios to the existing cpu_flag_percpu_cgroup_storage test.
+Report the unsupported environment as a skip instead.  Check the
+prerequisite before setting up the network namespace so skipped tests do
+not make unnecessary system changes.
 
-But for other percpu map types, I added new tests to be able to
-exercise all flag combinations and the edge cases such as percpu LRU
-unnecessary deletion issue.
+Link: https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546
 
-Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Link: https://patch.msgid.link/20261008120734.1565972-4-maghasi@disroot.org
+Signed-off-by: Kuba Pawlak <kuba.pawlak@canonical.com>
+Link: https://patch.msgid.link/20260904140334.562593-1-kuba.pawlak@canonical.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a test-only commit. It should go into 7.3.y because the two
-kernel fixes it checks are already in v7.3.6, and it applies cleanly.
+**Backport `5bb36cd12006` to the checked-out v7.3.6 tree.** On one vCPU,
+I reproduced all 12 false failures with the local selftest. With the
+patch, all 12 reported `SKIP` and the binary exited successfully. On two
+vCPUs, all 12 tests exercised the socket behavior and passed both before
+and after the change. The patch applies cleanly.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1** Record: [selftests/bpf] [add] Tests for every combination
-of the BPF_EXIST/BPF_NOEXIST flags with the BPF_F_CPU/BPF_F_ALL_CPUS
-flags, on all percpu map types. That includes the "percpu LRU
-unnecessary deletion" edge case.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `selftests: net` is the subsystem. `Skip` is the action.
+The intent is to report that a single-CPU system cannot exercise
+distribution between per-CPU listeners. |
+| 1.2 Tags | The commit has two `Link:` entries and two `Signed-off-by:`
+entries. The signers are Kuba Pawlak `<kuba.pawlak@canonical.com>` and
+Jakub Kicinski `<kuba@kernel.org>`. There are no `Fixes:`, `Reported-
+by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
+trailers. The links point to the [Ubuntu bug
+report](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) and
+the [original submission](https://patch.msgid.link/20260904140334.562593
+-1-kuba.pawlak@canonical.com). |
+| 1.3 Body | The author describes a fixture assertion that fails every
+case when only one CPU is online. Execution stops before any listener
+distribution is tested. The proposed fix checks the prerequisite before
+network namespace setup. The message names no affected release. |
+| 1.4 Hidden fix | The reporting bug is explicit. The additional
+practical benefit is that a skipped case avoids creating a namespace,
+bringing up loopback, and writing two sysctls. |
 
-**Step 1.2** Record:
-- Signed-off-by: Masoud Aghasi (author) and Alexei Starovoitov (BPF
-  maintainer).
-- Acked-by: Leon Hwang, who wrote the BPF_F_CPU/BPF_F_ALL_CPUS feature.
-- Link: `20261008120734.1565972-4-maghasi@disroot.org`, which is patch
-  3/3 of v6.
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
+### Phase 2 — Diff
 
-**Step 1.3** Record: The commit fixes no bug itself. It covers the flag
-handling that patches 1/3 and 2/3 of the same series fix. Before those
-fixes, BPF_EXIST and BPF_NOEXIST lost their effect when combined with
-the CPU flags. BPF_F_CPU|BPF_EXIST could insert a new element,
-BPF_F_CPU|BPF_NOEXIST could overwrite an existing one, and
-BPF_F_ALL_CPUS|BPF_EXIST was wrongly rejected with -EINVAL.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, four lines added and three
+removed. Only `FIXTURE_SETUP(so_incoming_cpu)` changes. [Local fixture
+source](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:82) |
+| 2.2 Before and after | The old setup creates the network namespace,
+calls `get_nprocs()`, then asserts `2 <= nr_server`. The patch reads the
+same count first and returns through `SKIP` if it is below two. Counts
+of two or more proceed to namespace setup, listener allocation, and the
+original tests. |
+| 2.3 Mechanism | This is a selftest result-classification bug. A valid
+machine configuration produces a failing TAP result before the test
+reaches its socket checks. The patch records `KSFT_SKIP` with a reason.
+|
+| 2.4 Quality and risk | The early return is safe even though
+`self->servers` has not been allocated. The local harness checks the
+setup exit code before it enables teardown or enters the test body. The
+fixture’s close loop therefore cannot run on the skipped path. [Skip
+macro](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:133) · [Fixture
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:435) |
 
-**Step 1.4** Record: This is not a hidden bug fix. It is a pure test
-addition that goes with a fix series.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame attributes the current assertion to
+`97de5a15edf2d`, which changed the variable to `nr_server` and placed
+namespace setup first. Inspecting the original test shows that
+`6df96146b2025` already had `ASSERT_LE(2, self->nproc)`. The behavior
+first shipped in v6.2. |
+| 3.2 `Fixes:` target | No target was supplied. I checked both history-
+derived commits with `git merge-base --is-ancestor`. Both are ancestors
+of this checkout. |
+| 3.3 Related changes | The local file history contains the original
+test, `3ff1617450ece` correcting the affinity return-value assertion,
+`97de5a15edf2d` addressing port reuse, and `e6fbd1759c9ec` centralizing
+the harness include. None corrects the single-CPU result. |
+| 3.4 Author | The author-filtered networking-selftest history returned
+only this patch at the candidate revision and no entries at local
+`HEAD`. The listed networking maintainer who signed and committed the
+patch is Jakub Kicinski. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:19014) |
+| 3.5 Dependencies | The CPU-count call, namespace helper, and harness
+skip support are all present locally. The candidate introduces no helper
+or prerequisite commit. |
 
-**Step 2.1** Record: One file,
-`tools/testing/selftests/bpf/prog_tests/percpu_alloc.c`, about +254/-0.
-It adds these functions:
-- `verify_map_value_all_cpus()` and `verify_map_value_first_cpu()`
-- `test_percpu_cgroup_storage_flags_combination()`
-- `test_percpu_map_flags_combination()` and `pin_current_cpu()`
-- three subtest wrappers
+### Phase 4 — Mailing list and bug report
 
-It also adds one call in `test_percpu_cgroup_storage_cpu_flag()` and
-three subtests. Scope: a single selftest file.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, posted September 4, 2026. The retrieved thread
+contains the submission, an automated Sashiko review, and a Patchwork
+notification. The review raised a CPU-affinity limitation and two
+trailer questions. I found no NAK or explicit stable nomination in the
+thread. [Submission](https://patch.msgid.link/20260904140334.562593-1-
+kuba.pawlak@canonical.com) · [Review](https://lore.kernel.org/netdev/178
+897343132.219967.15956418454562518941@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+netdev, linux-kselftest, linux-kernel, the networking maintainers,
+kselftest maintainer Shuah Khan, and original test author Kuniyuki
+Iwashima. The thread contains no human review or testing trailer. |
+| 4.3 Bug report | Andrei Gherzan supplied a 12-failure log from
+Ubuntu’s AWS `a1.medium` and reported a pass on `c3.xlarge`. Po-Hsu Lin
+subsequently reported the issue on Azure `Standard_B1ms`, including the
+current `nr_server (1)` assertion. Launchpad lists one affected-person
+vote, zero duplicates, and undecided importance. The total affected
+population is unknown. [Ubuntu bug
+2023546](https://bugs.launchpad.net/ubuntu-kernel-tests/+bug/2023546) |
+| 4.4 Series | `b4 dig -a` identified a standalone `[PATCH net-next]`.
+The author-and-file archive search returned the same thread. |
+| 4.5 Stable discussion | Direct lore web searches returned HTTP 403.
+The indexed `b4` searches worked. I found older stable discussions of
+the affinity return-value and port-reuse fixes, and no stable-specific
+request or objection for this candidate. That finding is limited to the
+retrieved results. |
 
-**Step 2.2** Record: Before, the file had no coverage of these flag
-combinations. After, it checks the following:
-- EXIST|NOEXIST returns -EINVAL.
-- On hash maps, NOEXIST inserts and then returns -EEXIST, and EXIST on a
-  missing key returns -ENOENT.
-- On arrays, NOEXIST returns -EEXIST and EXIST succeeds.
-- For cgroup storage, NOEXIST returns -EINVAL.
-- For LRU, updating key 2 with ALL_CPUS|EXIST in a full 3-entry map must
-  not evict key 0.
+### Phase 5 — Code semantics
 
-**Step 2.3** Record: No kernel code changes, so this is not a bug fix.
-It is test coverage for logic and correctness fixes (category g) made
-elsewhere.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | The fixture setup is the sole modified
+function. |
+| 5.2 Callers | The harness-generated wrappers call setup once for each
+test and variant. Three `TEST_F` bodies and four fixture variants give
+12 executions. This runs in a userspace test process.
+[Variants](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:31) · [Test
+bodies](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:235) |
+| 5.3 Callees | Setup reads `get_nprocs()`. On the supported path,
+`setup_netns()` calls `unshare(CLONE_NEWNET)`, brings up loopback, and
+writes `ip_local_port_range` and `tcp_tw_reuse`. Setup then allocates
+the server array. [Namespace helper](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:69) |
+| 5.4 Reachability | The net selftest Makefile registers the binary. Its
+harness runs fixture setup before `create_servers()`,
+`create_clients()`, and `verify_incoming_cpu()`. Those functions create
+per-CPU listeners, pin clients, and verify accepted sockets with
+`getsockopt(SO_INCOMING_CPU)`. The old one-CPU assertion precedes all
+three. [Build entry](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:198) · [Socket
+verification](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:209) |
+| 5.5 Similar patterns | Other local networking fixtures already use
+`SKIP(return, ...)` for unmet prerequisites. One example checks
+privileges at the beginning of fixture setup. [Sibling
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/net/af_unix/scm_rights_denial_lsm.c:62) |
 
-**Step 2.4** Record: Kernel runtime risk is zero. The only possible risk
-is a failing selftest, and I checked in Phase 6 that the local kernel
-behaves the way the test expects.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. The working file contains
+the failing assertion at line 87. [Local assertion](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:87) |
+| 6.2 Backport difficulty | **Clean apply.** The working file, `HEAD`
+blob, and candidate parent blob all hash to
+`4740701f1a9ac840001c9044d7011bf25be7497d`. `git apply --check
+--verbose` succeeded with the upstream diff. |
+| 6.3 Equivalent fix | Direct source inspection, path-limited history,
+and the reproduced 12 failures establish that the checkout still has the
+bug. No adjustment is needed. |
 
-**Step 3.1** Record: The test context comes from `07bf7aa58e5e7`
-(BPF_F_CPU tests, v7.0 cycle), `78980b4c7fcb5` and `3422808f4e959`
-(v7.3-rc5). All of them are in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.2** Record: There is no Fixes: tag on this commit. The fixes it
-tests carry these Fixes: tags:
-- `4a9b25fe8d138` has `Fixes: c6936161fd55`.
-- `a898ff0f3e996` has `Fixes: 8eb76cb03f0f`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | Networking kselftests. **Peripheral to kernel
+runtime**, with direct impact on distribution test results. The entire
+diff is under `tools/testing/selftests/net/`. |
+| 7.2 Activity | The directory is actively maintained. Its latest 20
+local history entries include November 2026 fixes to checksum handling,
+test return values, and other selftests. This individual file has only
+four commits in local history. |
 
-Both targets landed in the next-20260205 cycle, so the bug is present in
-7.3.
+### Phase 8 — Impact and risk
 
-**Step 3.3** Record: The series is three patches: `a898ff0f3e996` (1/3,
-arraymap), `4a9b25fe8d138` (2/3, hashtab) and `22392799e251d` (3/3, this
-commit). The local tree already has backports of 1/3 and 2/3:
-- `3f6796683f043` is the backport of `a898ff0f3e996` (`v7.3.6~512`).
-- `f067d4893d125` is the backport of `4a9b25fe8d138` (`v7.3.6~511`).
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | People and CI systems running this selftest on
+single-CPU machines or VMs. Ubuntu documented the failure in both AWS
+and Azure validation. |
+| 8.2 Trigger | A run with `get_nprocs() == 1` deterministically hits
+the old assertion once namespace setup succeeds. That setup requires
+`CAP_SYS_ADMIN` in the relevant user namespace. The patched one-CPU skip
+happens before that privilege check. [Namespace permission
+check](/home/sasha/linux-cve/kernel/nsproxy.c:211) |
+| 8.3 Severity | **Medium for validation.** A single invocation reports
+12 failures and exits 1, even though it exercised none of the socket
+behavior. The observed failure is confined to test reporting. |
+| 8.4 Benefit and risk | **High benefit for affected test runners, very
+low regression risk.** One-vCPU runs gain an accurate result, and two-
+vCPU runs retained all 12 passing checks. The review correctly
+identifies a scope limit. The test still counts online CPUs and iterates
+numeric CPU IDs, so the patch does not address sparse CPU IDs or cpuset
+restrictions. Those configurations were not runtime-tested here. [CPU
+iteration](/home/sasha/linux-
+cve/tools/testing/selftests/net/so_incoming_cpu.c:184) |
 
-**Step 3.4** Record: The author's other commits in this area are
-`953824e508b27`, which is in this tree, and the two series fixes. The
-author is a regular contributor, not the maintainer. Alexei Starovoitov,
-the maintainer, applied the series.
+### Phase 9 — Synthesis
 
-**Step 3.5** Record: The test depends only on 1/3 and 2/3, and both are
-in this tree. It uses the helpers `roundup`, `ASSERT_NEQ`,
-`sched_getcpu` and `<sched.h>`, all of which already exist locally. It
-is standalone for this tree.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backporting:** a distribution-reported bug
+reproduced with the local source, a verified safe skip, passing two-CPU
+coverage, and an exact preimage match. **Against:** the impact is
+limited to selftest users. **Unresolved:** prevalence beyond the reports
+and behavior under restricted CPU masks. Neither is needed to establish
+the single-vCPU failure. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Both sides of
+the CPU-count check were exercised. **2. Real user bug — PASS.** Ubuntu
+supplied failing logs. **3. Important issue — PASS for validation
+impact.** Every case falsely fails on an affected runner. The local
+rules include real problems that bother users. **4. Small and contained
+— PASS.** One hunk, +4/−3. **5. No new feature or API — PASS.** The
+fixture uses existing skip semantics. **6. Local applicability — PASS.**
+Exact preimage and successful apply check. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | None of the listed device-ID, quirk, DT, build, or
+documentation exceptions applies. This qualifies as a directly verified
+selftest correctness fix. |
+| 9.4 Decision | Backport the upstream commit as written to the local
+v7.3.6 tree. |
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1** Record: `b4 dig -a` found revisions v1/v2 (2026-09-30)
-through v6 (2026-10-08). The committed version is v6, the latest. The
-series was posted against the `bpf` (fixes) tree, and patchwork-bot says
-it was applied to bpf/bpf-next.git.
-
-**Step 4.2** Record: Leon Hwang, who wrote the CPU-flags feature, acked
-all three patches. Alexei applied them.
-
-**Step 4.3** Record: No bug report applies. This is a selftest.
-
-**Step 4.4** Record: The series context is as described above, and the
-test is the companion to the two fixes.
-
-**Step 4.5** Record: The `lei` subject search found no review discussion
-or objections in the stable context. Its hits were stable release
-announcements, which the evaluation rules say to ignore. There were no
-NAKs.
-
-## Phase 5: Code semantics
-
-**Step 5.1** Record: The functions are the new test functions listed in
-Step 2.1.
-
-**Step 5.2** Record: Only `test_percpu_alloc()` in the `test_progs`
-runner calls them.
-
-**Step 5.3** Record: They call `bpf_map_create`, `bpf_map_update_elem`,
-`bpf_map_lookup_elem`, `bpf_map__update_elem` and `sched_setaffinity`.
-In the kernel these reach:
-- `bpf_percpu_array_update()`
-- `htab_map_check_update_flags()`, `check_flags()` and
-  `__htab_lru_percpu_map_update_elem()`
-- `bpf_percpu_cgroup_storage_update()`
-
-**Step 5.4** Record: These kernel paths are reachable from userspace
-through `bpf(BPF_MAP_UPDATE_ELEM)`, and the test exercises exactly those
-paths.
-
-**Step 5.5** Record: There are no similar patterns to look for. The
-checks cover the same kinds of cases as the existing `cpu_flag_*`
-subtests.
-
-## Phase 6: Local tree
-
-**Step 6.1** Record: The tree is v7.3.6. The kernel code under test is
-present and already has the fixed semantics. I checked each case against
-the code:
-- `arraymap.c:441-451` returns -EINVAL for EXIST|NOEXIST and -EEXIST for
-  NOEXIST.
-- In `hashtab.c`, `check_flags()` uses bit tests,
-  `htab_map_check_update_flags()` rejects EXIST|NOEXIST, and the LRU
-  path uses `!(map_flags & BPF_EXIST)`, which fixes the unnecessary LRU
-  eviction.
-- `local_storage.c:225` rejects BPF_NOEXIST with -EINVAL.
-
-Upstream has no follow-up changes to `bpf_lru_list.c`, `arraymap.c` or
-`local_storage.c`.
-
-**Step 6.2** Record: `git apply --check` of the upstream diff against
-HEAD succeeds, so it applies cleanly.
-
-**Step 6.3** Record: The fixes are present and the test is not. Mainline
-has no follow-up fixes or reverts to this test as of v7.4-rc5.
-
-## Phase 7: Subsystem
-
-**Step 7.1** Record: BPF selftests (tools/). For runtime purposes this
-is PERIPHERAL, but it validates core BPF map semantics.
-
-**Step 7.2** Record: The file is actively developed.
-
-## Phase 8: Impact and risk
-
-**Step 8.1** Record: The change affects stable testers and CI that run
-BPF selftests on 7.3.y (BPF CI, LKFT, distributions).
-
-**Step 8.2** Record: Nothing triggers at runtime. The new subtests only
-run when someone runs `test_progs`.
-
-**Step 8.3** Record: The commit fixes no failure mode. Its value is
-regression coverage for two fixes already in 7.3.y, including a case
-that could silently evict LRU entries.
-
-**Step 8.4** Record: The benefit is low to medium, since it lets testers
-validate the backported fixes. The risk is close to zero because it is
-test-only and applies cleanly. The ratio is favourable.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-- **For:**
-  - It is the 3/3 companion of a fix series whose patches 1/3 and 2/3
-    are already in v7.3.6.
-  - It applies cleanly and needs no new helpers.
-  - The local kernel matches what the test expects.
-  - It was acked by the author of the feature.
-  - It touches no kernel code.
-- **Against:** It fixes no bug by itself.
-- **Unresolved:** I did not run the test on a 7.3.6 kernel.
-
-**Step 9.2**
-1. Obviously correct and tested: PASS. It is v6, acked, and in mainline
-   with no follow-ups.
-2. Fixes a real bug: FAIL as a standalone change. It covers real bugs
-   whose fixes are already backported.
-3. Important issue: FAIL by itself. As coverage it supports the fixes,
-   which correct broken BPF_EXIST/BPF_NOEXIST handling.
-4. Small and contained: PASS. About 254 lines, all in one test file.
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
-
-**Step 9.3** Record: Test-only companion to backported fixes. Such tests
-are routinely taken into stable together with their fixes.
-
-**Step 9.4** Decision: Take it. The kernel half of the series is already
-in this tree, so leaving out its test would leave 7.3.y unable to catch
-regressions in those fixes. It carries no runtime risk.
-
-## Verification
-- [Phase 1] Read the commit tags: Acked-by from Leon Hwang, Link to v6
-  patch 4 of the thread (3/3 of the series).
-- [Phase 2] Diff: one selftest file, new functions only, plus one added
-  call and three subtests.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Upstream commit is
-  `22392799e251d` (next-20261019) and is not an ancestor of HEAD.
-- [Phase 3] `git log --grep`: `f067d4893d125` (backport of
-  `4a9b25fe8d138`) and `3f6796683f043` (backport of `a898ff0f3e996`) are
-  in HEAD at `v7.3.6~511/~512`.
-- [Phase 3] `git show f067d4893d125`: confirmed the `check_flags`,
-  `htab_map_check_update_flags` and LRU `!(map_flags & BPF_EXIST)`
-  changes.
-- [Phase 4] `b4 dig -a`: v1 through v6, and the committed version is v6.
-- [Phase 4] `b4 dig -m`: Leon Hwang acked all three patches, the
-  patchwork-bot says it was applied to bpf-next, and there were no
-  objections.
-- [Phase 4] `lei` subject search: no stable discussion beyond release
-  announcements, which I ignored.
-- [Phase 6] `git apply --check` of the upstream diff succeeds.
-- [Phase 6] Grepped the local helpers: `roundup` in
-  `tools/include/linux/math.h`, `ASSERT_NEQ` in `test_progs.h`, and
-  `sched_getcpu`/`<sched.h>` already used in the file.
-- [Phase 6] Read the local `arraymap.c:431-451`, `hashtab.c:1452-1510`
-  and `local_storage.c:216-226`. They match the test's expected error
-  codes.
-- [Phase 6] `git diff HEAD 22392799e251d`: no changes to
-  `bpf_lru_list.c`, `arraymap.c` or `local_storage.c`.
-- [Phase 6] `git log 22392799e251d..origin/master` on the file: no
-  follow-ups.
-- UNVERIFIED: I did not build or run `test_progs` on a 7.3.6 kernel.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject to
+`5bb36cd12006500fe6b96c17c2fbe870ae89eb96` with a path-limited upstream
+search. Read the full commit message and checked the tags against the
+supplied text. |
+| 2 | Inspected `git show --numstat --patch`, the entire fixture, and
+the local `SKIP`, wrapper, and teardown implementations. Confirmed one
+changed setup hunk and a safe early exit. |
+| 3 | Blamed the changed lines at `HEAD` and the candidate parent. Read
+the originating and intervening commits. Ancestry checks placed the
+original test after v6.1 and in v6.2-rc1, v6.2, and local `HEAD`. Ran
+file-, function-, and author-limited history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read all three
+archived messages. Retrieved the Launchpad page, bug record, comments,
+and task importance. Direct web access to lore failed, so I used the
+indexed archive. A broad stable search returned 904 messages, which I
+filtered for the candidate subject, hash, and bug number. No candidate-
+specific discussion was found. |
+| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
+registration, wrappers, setup, test bodies, teardown, and sibling skip
+usage. |
+| 6 | Checked `git describe`, Makefile version fields, blob hashes,
+path-limited local history, working-file status, and `git apply
+--check`. The source matches the upstream preimage and the check passed.
+|
+| 7 | Read the networking and kselftest maintainer entries and the 20
+most recent commits under `tools/testing/selftests/net/`. |
+| 8 | Built the before-and-after binaries with the **v7.3.6 checkout’s
+harness** and ran them in one- and two-vCPU QEMU guests. The guest
+kernel was Debian `7.3.4+deb14-amd64`. On one vCPU, the baseline
+recorded 12 CPU-count assertions and exit 1. The patched binary recorded
+12 TAP skips with the stated reason and exit 0. On two vCPUs, both
+binaries recorded 12 socket verifications, 12 passes, and exit 0. [One-
+vCPU log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-1.log) · [Two-vCPU
+log](/tmp/so-incoming-cpu-review.MpN5FMUk/guest-2.log) |
+| 9 | Checked the verdict against the local stable rules, the observed
+test results, and upstream ancestry. The recommendation relies on the
+verified single-vCPU behavior and clean local applicability. |
 
 **YES**
 
- .../selftests/bpf/prog_tests/percpu_alloc.c   | 254 ++++++++++++++++++
- 1 file changed, 254 insertions(+)
+ tools/testing/selftests/net/so_incoming_cpu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c b/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
-index 7b4a1e24363b5..67124dd4d8a78 100644
---- a/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
-@@ -449,6 +449,95 @@ static void test_lru_percpu_hash_cpu_flag_create(void)
- 	test_percpu_map_cpu_flag_create(BPF_MAP_TYPE_LRU_PERCPU_HASH, 0);
- }
+diff --git a/tools/testing/selftests/net/so_incoming_cpu.c b/tools/testing/selftests/net/so_incoming_cpu.c
+index 4740701f1a9ac..1b73442386aef 100644
+--- a/tools/testing/selftests/net/so_incoming_cpu.c
++++ b/tools/testing/selftests/net/so_incoming_cpu.c
+@@ -81,10 +81,11 @@ static int nr_client_per_server, nr_server, nr_client;
  
-+static bool verify_map_value_all_cpus(int map_fd, void *key, void *values, size_t elem_sz,
-+				      u32 expected_value, int nr_cpus)
-+{
-+	int i, err;
-+
-+	err = bpf_map_lookup_elem(map_fd, key, values);
-+	if (!ASSERT_OK(err, "bpf_map_lookup_elem all_cpus"))
-+		return false;
-+
-+	for (i = 0 ; i < nr_cpus ; i++) {
-+		if (!ASSERT_EQ(*(u32 *)(values + elem_sz * i), expected_value,
-+			       "bpf_map_lookup_elem value all_cpus"))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static bool verify_map_value_first_cpu(int map_fd, void *key, void *values, size_t elem_sz,
-+				       u32 expected_value, int nr_cpus)
-+{
-+	int i, err;
-+
-+	err = bpf_map_lookup_elem(map_fd, key, values);
-+	if (!ASSERT_OK(err, "bpf_map_lookup_elem cpu"))
-+		return false;
-+
-+	if (!ASSERT_EQ(*(u32 *)values, expected_value, "bpf_map_lookup_elem value cpu"))
-+		return false;
-+
-+	for (i = 1 ; i < nr_cpus ; i++) {
-+		if (!ASSERT_NEQ(*(u32 *)(values + elem_sz * i), expected_value,
-+				"bpf_map_lookup_elem value cpu"))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void test_percpu_cgroup_storage_flags_combination(struct bpf_map *map, int nr_cpus,
-+							 struct bpf_cgroup_storage_key *key)
-+{
-+	size_t value_sz = sizeof(u32), key_sz, elem_sz;
-+	u32 *values, test_value = 0xAABBCCDD;
-+	int err, map_fd;
-+	u64 flags;
-+
-+	key_sz = sizeof(*key);
-+	elem_sz = roundup(value_sz, 8);
-+	map_fd = bpf_map__fd(map);
-+	values = calloc(nr_cpus, elem_sz);
-+	if (!ASSERT_OK_PTR(values, "calloc values"))
-+		return;
-+
-+	flags = BPF_NOEXIST | BPF_EXIST;
-+	err = bpf_map__update_elem(map, key, key_sz, values, elem_sz * nr_cpus, flags);
-+	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem noexist|exist"))
-+		goto out;
-+
-+	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
-+	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
-+	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem all_cpus|noexist"))
-+		goto out;
-+
-+	flags = BPF_F_CPU | BPF_NOEXIST;
-+	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
-+	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem cpu|noexist"))
-+		goto out;
-+
-+	flags = BPF_F_ALL_CPUS | BPF_EXIST;
-+	values[0] = test_value;
-+	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
-+	if (!ASSERT_OK(err, "bpf_map__update_elem all_cpus|exist"))
-+		goto out;
-+
-+	if (!verify_map_value_all_cpus(map_fd, key, values, elem_sz, test_value, nr_cpus))
-+		goto out;
-+
-+	flags = BPF_F_CPU | BPF_EXIST;
-+	values[0] = --test_value;
-+	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
-+	if (!ASSERT_OK(err, "bpf_map__update_elem cpu|exist"))
-+		goto out;
-+
-+	verify_map_value_first_cpu(map_fd, key, values, elem_sz, test_value, nr_cpus);
-+out:
-+	free(values);
-+}
-+
- static void test_percpu_cgroup_storage_cpu_flag(void)
+ FIXTURE_SETUP(so_incoming_cpu)
  {
- 	struct percpu_alloc_array *skel = NULL;
-@@ -489,6 +578,7 @@ static void test_percpu_cgroup_storage_cpu_flag(void)
- 		goto out;
+-	setup_netns(_metadata);
+-
+ 	nr_server = get_nprocs();
+-	ASSERT_LE(2, nr_server);
++	if (nr_server < 2)
++		SKIP(return, "requires at least two CPUs");
++
++	setup_netns(_metadata);
  
- 	test_percpu_map_op_cpu_flag(map, &key, sizeof(key), 1, nr_cpus, false);
-+	test_percpu_cgroup_storage_flags_combination(map, nr_cpus, &key);
- out:
- 	bpf_prog_detach2(-1, cgroup, BPF_CGROUP_INET_EGRESS);
- 	close(cgroup);
-@@ -537,6 +627,164 @@ static void test_hash_cpu_flag(void)
- 	test_map_op_cpu_flag(BPF_MAP_TYPE_HASH);
- }
- 
-+static void test_percpu_map_flags_combination(enum bpf_map_type map_type)
-+{
-+	u32 max_entries = 3, key = 0, first_value = 0xAABBCCDD, test_value = first_value;
-+	size_t value_sz = sizeof(u32), elem_sz;
-+	int err, map_fd, nr_cpus;
-+	bool is_hash_map;
-+	u32 *values;
-+	u64 flags;
-+
-+	is_hash_map = (map_type == BPF_MAP_TYPE_PERCPU_HASH ||
-+		       map_type == BPF_MAP_TYPE_LRU_PERCPU_HASH);
-+	nr_cpus = libbpf_num_possible_cpus();
-+	if (!ASSERT_GT(nr_cpus, 0, "libbpf_num_possible_cpus"))
-+		return;
-+
-+	elem_sz = roundup(value_sz, 8);
-+	values = calloc(nr_cpus, elem_sz);
-+	if (!ASSERT_OK_PTR(values, "calloc values"))
-+		return;
-+
-+	map_fd = bpf_map_create(map_type, "test_flags_combination_map",
-+				sizeof(u32), value_sz, max_entries, NULL);
-+	if (!ASSERT_GE(map_fd, 0, "bpf_map_create")) {
-+		free(values);
-+		return;
-+	}
-+
-+	flags = BPF_NOEXIST | BPF_EXIST;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (!ASSERT_EQ(err, -EINVAL, "bpf_map_update_elem noexist|exist"))
-+		goto out;
-+
-+	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
-+	values[0] = test_value;
-+	key = 0;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (is_hash_map) {
-+		if (!ASSERT_OK(err, "bpf_map_update_elem all_cpus|noexist"))
-+			goto out;
-+
-+		if (!verify_map_value_all_cpus(map_fd, &key, values, elem_sz, test_value, nr_cpus))
-+			goto out;
-+
-+		err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	}
-+	if (!ASSERT_EQ(err, -EEXIST, "bpf_map_update_elem all_cpus|noexist"))
-+		goto out;
-+
-+	flags = BPF_F_CPU | BPF_NOEXIST;
-+	values[0] = --test_value;
-+	key = 1;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (is_hash_map) {
-+		if (!ASSERT_OK(err, "bpf_map_update_elem cpu|noexist"))
-+			goto out;
-+
-+		if (!verify_map_value_first_cpu(map_fd, &key, values, elem_sz, test_value, nr_cpus))
-+			goto out;
-+
-+		err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	}
-+	if (!ASSERT_EQ(err, -EEXIST, "bpf_map_update_elem cpu|noexist"))
-+		goto out;
-+
-+	flags = BPF_F_ALL_CPUS | BPF_EXIST;
-+	values[0] = --test_value;
-+	key = 2;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (is_hash_map) {
-+		if (!ASSERT_EQ(err, -ENOENT, "bpf_map_update_elem all_cpus|exist"))
-+			goto out;
-+	} else {
-+		if (!ASSERT_OK(err, "bpf_map_update_elem all_cpus|exist"))
-+			goto out;
-+
-+		if (!verify_map_value_all_cpus(map_fd, &key, values, elem_sz, test_value, nr_cpus))
-+			goto out;
-+	}
-+
-+	flags = BPF_F_CPU | BPF_EXIST;
-+	values[0] = --test_value;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (is_hash_map) {
-+		if (!ASSERT_EQ(err, -ENOENT, "bpf_map_update_elem cpu|exist"))
-+			goto out;
-+	} else {
-+		if (!ASSERT_OK(err, "bpf_map_update_elem cpu|exist"))
-+			goto out;
-+
-+		if (!verify_map_value_first_cpu(map_fd, &key, values, elem_sz, test_value, nr_cpus))
-+			goto out;
-+	}
-+
-+	if (map_type != BPF_MAP_TYPE_LRU_PERCPU_HASH)
-+		goto out;
-+
-+	/* Percpu LRU hash map should not delete old entries unnecessarily */
-+	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
-+	key = 2;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem lru_percpu_hash all_cpus|noexist"))
-+		goto out;
-+
-+	flags = BPF_F_ALL_CPUS | BPF_EXIST;
-+	err = bpf_map_update_elem(map_fd, &key, values, flags);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem lru_percpu_hash all_cpus|exist"))
-+		goto out;
-+
-+	key = 0;
-+	verify_map_value_all_cpus(map_fd, &key, values, elem_sz, first_value, nr_cpus);
-+
-+out:
-+	close(map_fd);
-+	free(values);
-+}
-+
-+static bool pin_current_cpu(cpu_set_t *old_mask)
-+{
-+	cpu_set_t new_mask;
-+	int err, cpu;
-+
-+	err = sched_getaffinity(0, sizeof(*old_mask), old_mask);
-+	if (!ASSERT_OK(err, "sched_getaffinity"))
-+		return false;
-+
-+	cpu = sched_getcpu();
-+	if (!ASSERT_GE(cpu, 0, "sched_getcpu"))
-+		return false;
-+
-+	CPU_ZERO(&new_mask);
-+	CPU_SET(cpu, &new_mask);
-+
-+	err = sched_setaffinity(0, sizeof(new_mask), &new_mask);
-+	return ASSERT_OK(err, "sched_setaffinity");
-+}
-+
-+static void test_percpu_hash_flags_combination(void)
-+{
-+	test_percpu_map_flags_combination(BPF_MAP_TYPE_PERCPU_HASH);
-+}
-+
-+static void test_lru_percpu_hash_flags_combination(void)
-+{
-+	cpu_set_t old_mask;
-+
-+	if (!pin_current_cpu(&old_mask))
-+		return;
-+
-+	test_percpu_map_flags_combination(BPF_MAP_TYPE_LRU_PERCPU_HASH);
-+
-+	sched_setaffinity(0, sizeof(old_mask), &old_mask);
-+}
-+
-+static void test_percpu_array_flags_combination(void)
-+{
-+	test_percpu_map_flags_combination(BPF_MAP_TYPE_PERCPU_ARRAY);
-+}
-+
- void test_percpu_alloc(void)
- {
- 	if (test__start_subtest("array"))
-@@ -565,4 +813,10 @@ void test_percpu_alloc(void)
- 		test_array_cpu_flag();
- 	if (test__start_subtest("cpu_flag_hash"))
- 		test_hash_cpu_flag();
-+	if (test__start_subtest("cpu_flag_combination_percpu_hash"))
-+		test_percpu_hash_flags_combination();
-+	if (test__start_subtest("cpu_flag_combination_lru_percpu_hash"))
-+		test_lru_percpu_hash_flags_combination();
-+	if (test__start_subtest("cpu_flag_combination_percpu_array"))
-+		test_percpu_array_flags_combination();
- }
+ 	if (NR_CLIENT_PER_SERVER_DEFAULT * nr_server < NR_PORT)
+ 		nr_client_per_server = NR_CLIENT_PER_SERVER_DEFAULT;
 -- 
 2.53.0
 
