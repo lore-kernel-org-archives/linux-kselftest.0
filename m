@@ -1,80 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859742;
-	b=PB6OTsxGdPNyBdaLXRSM27LJbB23zyi+Bs8S6UZVHoQ90eW/6K+kXh9wxbatWjDeaiX7
-	 Pl+THOf5ssLnsdiLSrNymQdA3leJS2rE9JIVGY9UxPw3wG+5LmOwZwSiRXL4QgTjQiiqH
-	 ZvzaGjYWwib11IjLSnOscHQnY1XazOAwdUdeL+G0PUxU0mxitxoiUI0JKcW1C/3iyt/9Q
-	 udu5x6Q5gWuiDyA3ijttLqLQTG6a3GO1tJRnC7hbh5zj4VQPaJASmSU7cveuc3UKVkwEr
-	 431o5kyANHilsZiUDAN9MNyGwayef2dLdj1EICPN6MaZRiIT6Z0zbdVIupbXudaxkmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859742;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2Q0JnVhJOsoE+Vs0+oaCpKDTA8sTG4cT4N3bsKoEIXI=;
-	b=VCY+QaDKN0w2cuu207reFHq2H7i49ffyCGrIjuEMLvbCxaw1JRQ6utQciS0pZBshhQ41
-	 r+IsofsuOPTcp/3Fr3zZH8U6Qnp9VXw8yAWwsp3kgITHqE7Om9NxZpumJ+uSyDP+9AYnZ
-	 6jNuCScneRwHK8xXGd5kg5uXJpKbvjGTsX454JJct5X/qzS2a0KOFfP1qLTsWG7ZpdA4R
-	 krDOkJBJbkGUIhD2f0kvazCsfdFfstYuFXTdTCDVIl5R1G0Mf5+p+w5NTr70NCzHnBEwL
-	 1Q7+a6cg6Zmv+sjiqUg1R88yqFUG4Xy5HvFNWFhDELAozxGp91IrIAHDXZ6RLMHN21w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T87/+3nM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BAF606A333;
-	Mon, 21 Dec 2026 13:29:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T87/+3nM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859742;
-	b=B6aZ1CzePTUr222J5+9k/RTvhnymtmFXRZGwrCp3WTIfMYpuTJh8XJ+r8zzs8wnbtfVT
-	 /1iP6YsJC9iEIuoXyvxLF8DksGNQk/LgWQ9pvwVMl3a3EtzDBs9hRQDH+6ESF37EBu6Fz
-	 UAWS5sDGZ5d+j+Jc3vumUpot5GaZD6kbnlSE18vhXl1YKfTb0LcSBHo5G1p8A3DP/7AXm
-	 nRad797uXnQWbHerG46UpRQJOyEXxaJwIkSzhjTDQ5zWSrbq/61FMt/fO4yWl7irnPajR
-	 9VUL4DBUNsA6q3p20LARzbjhOq72jdr0m/+j/G1ceMMqMapi3JfM23vRSMJvYGCfeZg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859742;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2Q0JnVhJOsoE+Vs0+oaCpKDTA8sTG4cT4N3bsKoEIXI=;
-	b=wlkg8yMr01VvU4BqLbO4y4QiP0xK8yWIiLY1ior2uSMLUSFVRLxuyEYVrfkNnVvJI3FN
-	 oY9OoLqPcs0RlxPlsXsP2FO6cU/mqdMVrbK6aiawlLyz+TMko4ohzYdLORYruJWFJe6Vb
-	 3GDArOa/HhYfpk7ukltyLdCFxYpxVmOI35vFG9UEfiBi6x9CIW5qjAPEwJ2OiY065mofv
-	 rG3Y60G8qL2OUd+ZIkkdPQFN2xy3Qbv5GACPCIR2uW3iH2KWZ6AMowrwSobczPdSLuIS2
-	 G9PCyKoV5PpQKH5XmCKnhGJ1JTALiJY6RZ4TjhwlL1EKUq3B1fESIOQwmlC0SICtYwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797861074;
+	b=zHyHMjxmgvIdAlxdmJMOg3oMms6LJ6hnxx6nGRCkJ+9wHDJs1VpI4EZ065EX8axbPnGg
+	 7coDdV+xHer9s0AioMyail5pGFPiCv0BjvP6iAFYsarx+uvhSmkvrLcWFffj39asLSUcz
+	 hGB6dOgodXQz4y3Ah6Z7qaUd7W/JXk/LkFt8dl4sFi8gJkeyNkKU6j/drlKuxD+gj+4kL
+	 useJQ8LkHJgV6ymcWfLXj4UQydc7Rv0g2Mxp/mv+QrQvphG9zYLv2FVZGQhUonroAUtVl
+	 CeKJenKugSQxF6Ec1HddSAA/A/5d469p1sAkw7rhh9+4brnH0rtiZsV1mse7kkUOB4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+	b=FE9usIAiBkQzmDKUH3V4cpwndHn4BsE8VTOutlCwmW7UJkmqJ+uL775PI0vgTN63V8Gu
+	 uDb7snqqUsZBSi60umzIXIEovZ+1owsNwDSgS/K36jgwLexKrjoKEu2GSI6SYwGej0/f8
+	 W4HqmAXL9Kyt+iHtzgtmetaB5rUvjgRbKiyoRQd48OiPnzw740DFTT/jnojFtMvLWfrYK
+	 wljosIBRHAFYF6Mh3WQc7WDu/RdOmukOgX2iD82waBllNqVRQjTxS0VTnQIxhnl4auNp1
+	 R6k2JGUk3uzu51/hooxblXQTedY6I9TJ6QXwF7GygOIj9pj7IDIL3oKKUO2P2h/6XvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xp06NSQk;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E76171F000D9;
-	Mon, 21 Dec 2026 13:29:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859742;
-	bh=2Q0JnVhJOsoE+Vs0+oaCpKDTA8sTG4cT4N3bsKoEIXI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T87/+3nMbkQ45jxaa0xYQ2nxmBWy+Wwr+JTEbVQh8iGO0fVNLfHlbB29MWlcCf2yH
-	 Yz5yDbYxPmS4lH7IkJoZcvGcD5uUGNFkvwzbczRNXGj/kl8TVHkehFChvgvrn0q8Hr
-	 4EQeGtN3mOkk8n2RAE3KA5WGB40aePMgjW1wDB03Aeg4XRJoFwMBWmNWYko4q786CM
-	 pmyn5s0AmJ475urBg9z6zOdYI5kuujRwLU86FOaFufDKurL6osWPz6ASRsWaJXhXNS
-	 PSWJXm4S5uadNefflUt+haSlxFqAfuwdwkwwR33Eh/2OH50tcSELQthuHBN+bJB2sy
-	 ZXO57ta+wc0Kw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 75A22562A2;
-	Mon, 21 Dec 2026 13:29:01 +0000 (UTC)
-From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
-Subject: [PATCH bpf-next 0/2] libbpf: Fix weak typed ksyms found only in
- kallsyms
-Date: Mon, 21 Dec 2026 10:29:00 -0300
-Message-Id: <20261221-libbpf-typed-ksyms-kallsyms-v1-0-4bbeb7f63aa4@condado.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB952606A335
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 13:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB952606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xp06NSQk
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f596345d15so8811905ad.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 05:51:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797861073; x=1798465873; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+        b=xp06NSQkODmKczYWue9+54ceSPIRCUa+Dd89V+HQqr/2ljlANPDjYBDYKYQ0q7vUUc
+         klKOzRGUuqjA7Cs0ngtW1I8VFoWw9mJxsRXHHD4xZ40KvSe7sgjicWQ/PQZYjwn0Vd0f
+         iyusk2afvxkgcu4dZsBcGzUlVGjwPO3j8OFazLf51UWzjauJBIXA/ACJU+JMucVya8d8
+         iHJ3dcABPupdWWfj1RG8pLMkOh+UMWgTvqsmXclbQcn/LV735zfgHgZEkqmHN5dkjlW+
+         njkwr0NZ5C5N/AIkqa99K2jR6kQ+6se09YE4nfGWzk9vs9cqwEhwWDLa+GsT/yx7fzIK
+         UGqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797861073; x=1798465873;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+        b=tUYDoZvJGwsGyM3BMcAAnBwUp34jN29JELMeBK5OTRT/N4jpaWHME9NtzwsG2PzvXr
+         adiOxSSxxI/QUMDVVA3t9a09HLITd1zCDiaqt2ndAF+3LUP7qNUD27AiK1gHYrribN8j
+         06MP8MbDsaPlJKz4fqwSuBGf/+Ik4q6tEDlUtDYjLyTCeUAnYm/ufbj4EZN8/jIqeNqW
+         mvRXL9t4D2V4UbJmkfDsDFjD8wy1IkRwFPLzgNUtebO9o2ki5fDf8Rr7fkPglSltl8+0
+         8oifz5jJzP8WybO94IcNUKIhbX3hbBOAwpMeNwsL1How1km/9Jk3+X69n/tX9gHDi9Wu
+         1lIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbfkuMB7e419WzNJKJK/4alZ/he44+0N9rbHA+WreysbZyriznzrOhI7kOnwk0xJM1ks9jgiN56ynJREkgh5U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLWYbfxOpEGoo1WSdThYANw0np/ffmNwFdzraO9YUOKpCVNhLZ
+	Ix2LTnL2IqGZ9dNGQ1vm1f32TXOzy2T/CphwZHifHLd2HwtqUf/9J2e5
+X-Gm-Gg: AZFdTZfTKLOaFpLUo1GEqQ/Jmh+H4QhezuYji0MxKjSCZpTSh1O9dT6JvWK4+Dc3Ij+
+	eCTSEKMV2NgdYG37iNmUJQEdxX2sfMyYzSZVS6awNq4uS7dCTIaYwlRNmXQqormuEwBAk0BZFDu
+	K3ntzgCI544lj4wKkwp9CJO0ARAyqcUnfQXPQDSzBOOFDeagHjJG78MPhEp7reuH+4dHaGQ7LVU
+	a4ENVc/TvIswXCzK+JnJrEsy0UKVv1hXAzI/2rQHzfoxEn34Or1VffzbG7TAyxTavAR2vlTQPsx
+	+5JoLMHV5enDBO4xiB5b4JqHO5X9y/w1EQnaUUM4rIyxts54XziPADaD958UgSSTJ1+NDxx+1P+
+	P/z30W8Z8mabeAQm4QI0Qrl5aoISlKEBIJZmpXoMMnJdZpg2U6QhIT0NZs0MBJwljfplDfT9Wme
+	WpTSNOuhB3qptAdkLponz+qpuL3ZpC7TDO4iNJxAzQ2AswklRdVmufo0WAnYG5hEamepZsN+hPc
+	TdLy6unVuRSGvEyUw4V6Fjx6/o/6oCTeEld2Icihwb6FROd1Gr/F4GBV01SmhMOsWvvX9HoZ1Jb
+	YEhpD9vnvfD5Uv6h7UYGnmtkqr5rVGLhnyNjVYqcxhxb4FpoMim2fKtom0IC5Wo/lnQlA3n+9r/
+	YVaeRSreu3/2N5ufsO5Jqh+UfWHt3MQ1PEkwOyqFVuoayDIY4kFBKuBg+5b2QjjzhJykC0UvF+g
+	aEpJSManAkfPHITh+M2rwY4gvhqy9wFglB5g==
+X-Received: by 2002:a17:903:3888:b0:2ed:e35b:7ef with SMTP id d9443c01a7336-2f58ccae237mr57647955ad.29.1797861073153;
+        Mon, 21 Dec 2026 05:51:13 -0800 (PST)
+Received: from MSI ([182.253.151.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm46403945ad.25.2026.12.21.05.51.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:51:12 -0800 (PST)
+From: Elvand Lie <elvandlie@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Paul Moore <paul@paul-moore.com>
+Cc: Jann Horn <jannh@google.com>,
+	Marco Elver <elver@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Elvand Lie <elvandlie@gmail.com>
+Subject: [RFC PATCH 0/2] perf/core: Require PTRACE_MODE_ATTACH for stack/regs sampling
+Date: Mon, 21 Dec 2026 20:50:59 +0700
+Message-ID: <20261221135102.1770-1-elvandlie@gmail.com>
+X-Mailer: git-send-email 2.50.0.windows.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,82 +118,38 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/zWMQQqDMBQFrxLe2k81Uiu5Suki0W8NxlTyQ1HEu
- xeF7gaGmR3CybPAqB2Jv178J8KoqlDoRhvfTL6HUdClbiqtKwreuWWgvC3c0yTbLDTZEC5o2gf
- fdV3WbdmjUFgSD3697k+cVeQ141UoOCtMLtnYjef9726zlcwJx/ED49o/AZkAAAA=
-X-Change-ID: 20261221-libbpf-typed-ksyms-kallsyms-687e5230380d
-To: bpf@vger.kernel.org
-Cc: Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, tweek@google.com, Hao Luo <haoluo@google.com>, 
- =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859740; l=2114;
- i=gg@condado.dev; s=20261205; h=from:subject:message-id;
- bh=tMfPZ+K7g7Q4ZnPJ5f5b3JQ94pv74yeXcYtxqy0k9y0=;
- b=kLKJSQxyT8xvHnBue3yE+fgBLNcjc9cPdimI1iiA21lBD+L3KCSIvrcQOm/Lx4s1lZZDJdna2
- /RsQU92YP4TCWnNP7sGC/J8hAH9hrduDaCw9OsCKOttYpAtgegrPv8E
-X-Developer-Key: i=gg@condado.dev; a=ed25519;
- pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
-X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
- auth_id=1757
-X-Original-From: =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
-Reply-To: gg@condado.dev
 
-An object with a typeless ksym and a weak typed ksym of a global
-variable fails to load on a kernel with BTF:
+Hello,
 
-  pseudo btf_id 0 in ldimm64 isn't KIND_VAR or KIND_FUNC
+While auditing perf_event_open() against Yama, I found that under default kernel.perf_event_paranoid=2 and kernel.yama.ptrace_scope=1, an unprivileged same-UID process blocked from ptrace, /proc/<pid>/mem, and process_vm_readv() can still dump up to ~64 KiB of a sibling process's live user stack and its CPU/SIMD registers via PERF_SAMPLE_STACK_USER, PERF_SAMPLE_REGS_USER, or PERF_SAMPLE_REGS_INTR. This happens because perf_check_permission() only checks PTRACE_MODE_READ_REALCREDS unless attr->sigtrap is set (commit 9d7a6c95f62b), and Yama only restricts PTRACE_MODE_ATTACH.
 
-Kernel BTF has only per-CPU variables, so the typed ksym stays
-unresolved. But libbpf reads /proc/kallsyms for the typeless one,
-kallsyms_cb() sets the typed one from it too, and it is relocated with
-BTF id 0. Patch 1 has kallsyms_cb() skip typed ksyms. Patch 2 adds such
-a ksym to test_ksyms_weak.
+I noticed this gap was already raised in KSPP/linux#117 and mentioned by Jann Horn on-list in January 2025 without a patch proposed yet, so I put together a small RFC fix and kselftest. Patch 1 upgrades perf_check_permission() to PTRACE_MODE_ATTACH_REALCREDS for those three sample types (and updates perf-security.rst), while leaving self-profiling, descendants, PR_SET_PTRACER, basic/callchain profiling, and CAP_PERFMON unchanged; patch 2 adds a kselftest covering Yama scopes 0-2 and CAP_PERFMON.
 
-Patch 1 was the first patch of "libbpf: Load objects with weak typed
-ksyms on kernels without BTF" [1]. That series is dropped, but this bug
-needs no kernel without BTF, so I'm sending it on its own.
+I am sending this as an RFC without a Fixes: tag because unprivileged DWARF unwinding (such as perf record --call-graph dwarf -p <pid>) and register sampling on non-descendants under yama.ptrace_scope >= 1 will now return -EACCES, and confined SELinux/AppArmor/Smack domains without CAP_PERFMON will need attach permission. Happy to rework it based on your feedback, for instance adding a tools/perf error hint for yama.ptrace_scope or gating it differently if you prefer.
 
-How this series was made: I wrote it with Claude Code, an LLM coding
-agent. From my instructions it wrote the patches and this letter, and
-built and ran the tests below. I reviewed the code, the tests and the
-results, and I answer for all of it.
+Tested on x86_64 (commit 64d0b2eb8742) in QEMU/KVM with GCC 12.2 (W=1 clean, checkpatch --strict clean): in a local reproducer, unpatched leaks the sibling stack canary, and the new kselftest fails 2/6 across 3/3 runs; patched returns -EACCES and passes 6/6 across 3/3 runs (non-x86, Clang, runtime MAC policies, and the full userspace perf suite were not tested). Per Documentation/process/generated-content.rst, AI coding assistants (Antigravity, with Claude Opus review) assisted with auditing perf_check_permission(), drafting the patches and test, and running the QEMU tests.
 
-Tested on x86_64 in QEMU with the BPF CI root filesystem, on bpf-next
-6eb627effe3d built with the selftests config. ksyms_btf/weak_ksyms
-fails with libbpf of bpf-next, with the error above, and passes with
-the series. The full test_progs differs only there: 897/9325 passed,
-169 skipped, 4/8 failed with the series, 896/9324, 169 and 5/9
-without. The other failing tests (attach_probe, file_reader,
-uprobe_autoattach, verifier_passes) fail without the series too.
+Link: https://github.com/KSPP/linux/issues/117
 
-[1] https://lore.kernel.org/bpf/20261209-libbpf-weak-typed-ksyms-no-vmlinux-btf-v3-0-a2edc9dd0560@condado.dev/
+Thanks,
+Elvand Lie
 
----
-Geyslan Gregório (2):
-      libbpf: Do not resolve typed ksyms through kallsyms
-      selftests/bpf: Test a weak typed ksym that only kallsyms has
+Elvand Lie (2):
+  perf/core: Require PTRACE_MODE_ATTACH for user stack and register
+    sampling
+  selftests/perf_events: Add ptrace access test for stack/regs sampling
 
- tools/lib/bpf/libbpf.c                              |  8 +++++---
- tools/testing/selftests/bpf/prog_tests/ksyms_btf.c  |  2 ++
- tools/testing/selftests/bpf/progs/test_ksyms_weak.c | 10 ++++++++++
- 3 files changed, 17 insertions(+), 3 deletions(-)
----
-base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
-change-id: 20261221-libbpf-typed-ksyms-kallsyms-687e5230380d
+ Documentation/admin-guide/perf-security.rst   |   8 +
+ kernel/events/core.c                          |  12 +
+ .../testing/selftests/perf_events/.gitignore  |   1 +
+ tools/testing/selftests/perf_events/Makefile  |   2 +-
+ .../selftests/perf_events/ptrace_access.c     | 509 ++++++++++++++++++
+ 5 files changed, 531 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/perf_events/ptrace_access.c
 
-Best regards,
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
-Geyslan Gregório <gg@condado.dev>
-
+2.43.0
 
