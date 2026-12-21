@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874242;
-	b=ah5QLQrdMqWTdDW7DCbdTTS6x3jQLBjAYr6TeQEqfWYhWgw4/Gy0BX3XS1/kFv33pYZv
-	 pSLN9qGj7Jwio2sn9akHANhVk1eFGNg1nUVAKLFzlBScA+7FcBJ2pX7sufJpZi/QGu6Q/
-	 8gnCmrJdCXd1cAuOStg6UDbbJq8oZQNa2v4PeP3eBOnFyuhqTw8ZM0DvyHX1L75VXphSu
-	 Y02oQWgF0PEk86QMAAqv8ZGdzSgI1aWLvNdfT/VUyOSP/Gn90DLf7rcSTZAtIWkrh8OSH
-	 3k2abpO5qqbhXytSDJ7TB6JEkEo/Wv+r5Y6+tKHrMfs9ntqefdN+JTt6pk/XWWTn7Sw==
+	t=1797874246;
+	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
+	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
+	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
+	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
+	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PyAgqUjDaC8bcz0NWx+3sKv/S1VsMW4E4skyKjCcnXc=;
-	b=Rk9L/9+eUjqoVnnWNMbsoIVX6sFtR4eCI0FfLrVkkhYkxs4pLhqTv29a/s5HhXLRyceX
-	 3ojB3D793aHC4suFgQBeItWtik4ofhau4HcgOTrOtgRD+onu/PHP4P/+rX4vCK38P/mI2
-	 lyBYqCEody/xj6F7G+RKHeecqtnPfRJsnLNEpY25o93GRYKODCYG6lOmmA5m0RsPLT9Yo
-	 I9oND00Ptv7y9w8zBaXFaA7U6Qp5E1d4SsW8NMgpC0RooFNZ4p++nCjgZ1xsy2ZumjkFF
-	 iutHcBVi6Nq0BBmEHfFYbAopRDuKFbBCfHg+EqAIrefBhXhINiIyQ+4IQQw1LPoXzGw==
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
+	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
+	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
+	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
+	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSoELoZl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0F560FB6A2;
-	Mon, 21 Dec 2026 17:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
+	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSoELoZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B48F1F00AEF;
-	Mon, 21 Dec 2026 17:30:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
+	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874242;
-	bh=PyAgqUjDaC8bcz0NWx+3sKv/S1VsMW4E4skyKjCcnXc=;
+	s=k20260515; t=1797874246;
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iSoELoZlQlpJUcLBt1GV7Ol77eT4ftP8HVzYEmNZJ73nRwAxdBi0R/l4p23pJlYI6
-	 NnWzP8Z09bPBI5tddr9QL2/9e/CtSODHvNgMKCUUUxjPM1A79ThRpT+DrT3IJP6hd7
-	 IB5k1z7y84GYMR5KS0j6mLYdyiezvJxbCRpCoKT6CmgyDL1SBVwxzhoKs+uY8Ez59F
-	 N2l0CYkAyp3HfkcuWXfB0QEz1clWy3ECBIc1+fyfzY/eUnZoEsQzwyfmLmIBaGip03
-	 ASLezcsMYVBEedpdpiktFd+5ksI3nSFR3OLpZvf3gbQLEpAble4WTRLmOBs5CJPbnN
-	 cvc+CSG8I3jHA==
+	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
+	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
+	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
+	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
+	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
+	 DFMc5QA43oBJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	hirofumi@mail.parknet.co.jp,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	sforshee@kernel.org,
 	shuah@kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/filesystems: Fix run_fat_tests hang
-Date: Mon, 21 Dec 2026 11:57:53 -0500
-Message-ID: <20261221171316.1184659-558-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
+Date: Mon, 21 Dec 2026 11:57:55 -0500
+Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,318 +71,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shuah Khan <skhan@linuxfoundation.org>
+[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
 
-[ Upstream commit 27698b545cde67aaf947e20f8e6fe00af1b667df ]
+With glibc on 32-bit architectures, off_t is 32 bits unless
+_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
+image gets a negative length and the test fails:
 
-run_fat_tests script hangs waiting at sudo prompt preventing the
-kselftest default test to complete when a non-privileged user
-runs the test. This is incorrect test behavior. Fix it to test
-for root and skip the test.
+  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
 
-Link: https://lore.kernel.org/r/20261021215045.26522-1-skhan@linuxfoundation.org
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Build the test with -D_FILE_OFFSET_BITS=64.
+
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `27698b545cde` to the checked-out v7.3.6 tree.** Its default
-kselftest run includes the affected FAT script. In a controlled run as
-UID 1000, the original script reached `sudo mount` and the runner
-recorded a timeout. The patched script made zero `sudo` calls, and the
-same runner recorded one skip and zero failures. The patch applies
-cleanly.
+Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
+start of this review. I built its `mount_setattr_test` as a 32-bit glibc
+executable and ran all ten idmapped-mount tests. **Before the patch, all
+ten failed at the same `ftruncate()` assertion. With the one-line
+Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
+review.EkpVThBY/fixture.log)
+
+The shared checkout moved during verification. I pinned the assessment
+to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
+the test source, Makefile, and harness used for the builds matched that
+snapshot. The runtime tests used a disposable VM with a Debian
+`7.3.4+deb14-amd64` guest kernel.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `selftests/filesystems`, verb `Fix`. The stated intent
-is to stop `run_fat_tests.sh` from hanging during an unprivileged run. |
-| 1.2 Tags | The complete trailers are `Signed-off-by: Shuah Khan
-<skhan@linuxfoundation.org>` and `Link:` pointing to the [original submi
-ssion](https://lore.kernel.org/r/20261021215045.26522-1-
-skhan@linuxfoundation.org). |
-| 1.3 Body | Khan reports that the default kselftest run waits at a
-`sudo` password prompt when started by a non-root user. The proposed
-remedy is to recognize the missing privilege and skip. The message gives
-no affected version, stack trace, or separate bug report. |
-| 1.4 Hidden fix | The bug is explicit. Both the subject and body
-identify the hang, and the diff changes the execution path that reaches
-the prompt. |
+- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
+  The intent is to compile the mount selftest with a file-offset type
+  wide enough for its ext4 image.
+- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
+  <sashal@kernel.org>`, `Link:
+  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
+  and `Signed-off-by: Christian Brauner (Amutable)
+  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
+  rests on the code and test results.
+- **1.3 Record:** The message gives the compiler diagnostic and the
+  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
+  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
+  expects `ftruncate()` to return zero. The message names no affected
+  kernel release.
+- **1.4 Record:** The build-oriented subject describes a functional fix.
+  The narrowing makes fixture setup fail before the idmapped-mount test
+  body runs. [Original submission](https://patch.msgid.link/202611031639
+  24.641377-1-sashal@kernel.org)
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One executable shell script,
-`tools/testing/selftests/filesystems/fat/run_fat_tests.sh`, gains 14
-lines with zero deletions. The patch adds one function,
-`check_prereqs()`, and changes the script’s top-level sequence. |
-| 2.2 Hunks | The first addition defines `ksft_skip=4`. The second
-defines a function that reads the effective UID with `id -u`, prints a
-diagnostic to stderr for a nonzero UID, and exits with 4. The third
-calls it after temporary-directory creation and cleanup-trap
-installation, but before image creation or mounting. |
-| 2.3 Mechanism | This is a missing prerequisite check. The original
-script formats an image and unconditionally enters `mount_image()`,
-whose first privileged operation is `sudo mount -o loop`. Both rename
-tests depend on that mount. [Local FAT script](/home/sasha/linux-
-cve/tools/testing/selftests/filesystems/fat/run_fat_tests.sh:35) |
-| 2.4 Quality and risk | Exit 4 matches the runner’s skip contract. I
-verified that the exit trap removes the temporary directory on this
-path. The coverage trade-off is that every non-root invocation now
-skips, including callers whose sudo policy would allow all the commands
-without prompting. UID 0 falls through to the existing test sequence.
-[Skip-code definition](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/ktap_helpers.sh:17) |
+- **2.1 Record:** One file, one hunk, `+1/−1` in
+  `tools/testing/selftests/mount_setattr/Makefile`. No C function
+  changes.
+- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
+  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
+  during normal fixture setup, when the test opens the image and sets
+  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
+  [Fixture](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
+- **2.3 Record:** This is a userspace type-width bug. On i386, the
+  original executable imports `ftruncate`; the patched executable
+  imports `ftruncate64`. A focused runtime check measured `off_t`
+  growing from four bytes to eight and the resulting file size growing
+  from zero to exactly 2 GiB.
+- **2.4 Record:** The fix preserves the intended image size and corrects
+  the interface used to request it. The flag applies to the whole test
+  executable, so it can also select large-file variants for other libc
+  calls there. Both x86-64 builds succeeded, and the file-size check
+  succeeded before and after on x86-64.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `dd7c9be330d8` introduced both `sudo mount` and its
-unconditional caller in June 2022. The commit is an ancestor of local
-`HEAD`. It entered mainline in the v6.0 merge window, verified by its
-absence from v5.19 and presence in v6.0-rc1. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspecting the commit identified by blame independently confirmed it
-added the VFAT `RENAME_EXCHANGE` test and registered the FAT target. |
-| 3.3 File history | The two subsequent local changes made the script
-executable (`24b5308cf5ee`) and corrected the `mktemp` template
-(`1e9519b6fbe4`). Neither guards the mount. |
-| 3.4 Author | Local `MAINTAINERS` lists Shuah Khan as the kselftest
-framework maintainer. Her earlier selftest work includes `04786c0659db`,
-which corrected connector selftest error paths to skip. The date-limited
-author search found only this FAT fix in the relevant filesystem
-selftests. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14225) |
-| 3.5 Dependencies | The patch has no companion-commit dependency. The
-shell operations and skip convention are available here, and the
-candidate’s original file matches the checkout byte for byte. |
+- **3.1 Record:** `git blame` traced the 2 GiB argument to
+  `d37d4720c3e79`, which increased the image from 2 MiB because the
+  smaller image could fail ext4 setup. The old size is present in
+  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
+  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
+  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
+  introduction independently from the blamed commit’s diff and release
+  ancestry.
+- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
+  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
+  wrapper header. Neither changes the width of the `ftruncate()`
+  argument.
+- **3.4 Record:** Sasha Levin’s path-limited history shows other
+  selftest work, including the same-day 32-bit `statmount` warning fix
+  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
+  Forshee for the idmapped-mount tests. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
+- **3.5 Record:** The candidate references no prerequisite commit or new
+  helper. The exact patch applies and the patched test builds against
+  the local source.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the commit by patch
-ID. `-a` returned one revision, v1, dated October 21, 2026. The saved
-thread contained only the submission, with no reviewer objections,
-change requests, or stable nomination. [Original mailing-list
-message](https://lists.openwall.net/linux-kernel/2026/10/21/2715) |
-| 4.2 Recipients | `b4 dig -w` and the message headers confirmed that
-FAT maintainer OGAWA Hirofumi and kselftest maintainer Shuah Khan were
-addressed, with `linux-kselftest` and `linux-kernel` copied. The thread
-contains no independent review or testing endorsement. [FAT maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:28640) |
-| 4.3 Bug report | The commit link resolves to the author’s patch
-submission. It documents the password wait. The archive search did not
-establish an independent reporter or an affected-user count. |
-| 4.4 Series | The submission was a standalone `[PATCH]`. The
-maintainer’s later pull request lists it as a fix alongside unrelated
-tracing fixes. [Maintainer pull request](https://lore.kernel.org/r/65ee4
-aa7-b581-4b60-bdda-e91855499ee2@linuxfoundation.org) |
-| 4.5 Stable discussion | The stable archive returned no result for the
-exact subject. A broader script-name and `hang`/`sudo` search returned
-an older message whose FAT-script change was an executable-mode change.
-I found no stable-specific objection or nomination for this fix. |
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one v1. The two-message thread contains the
+  submission and Brauner’s reply confirming application to `vfs.fixes`.
+  Neither message raises an objection or requests a stable backport. [Su
+  bmission](https://patch.msgid.link/20261103163924.641377-1-
+  sashal@kernel.org) · [Maintainer
+  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
+  auszog-9c0e0ea59233@brauner/)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that
+  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
+  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
+  thread has no individual review or testing trailers.
+- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
+  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
+  builds. The linked message is the patch submission. I found no
+  separate bug report or affected-user count. I independently reproduced
+  the x86 failure.
+- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
+  The revision and author searches found no companion patch required for
+  this fix.
+- **4.5 Record:** The exact-subject stable-list search returned no
+  match. A broader search found older fixture-size and page-size
+  patches. I found no stable-specific nomination or objection for this
+  change in those results.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `check_prereqs()` is the sole new function. Its
-definition and one top-level call are the only references in the patched
-FAT directory. |
-| 5.2 Callers | The FAT Makefile lists `run_fat_tests.sh` in
-`TEST_PROGS`. The shared `run_tests` rule passes it to `run_many()`,
-which calls `run_one()` on the ordinary execution path. [FAT
-Makefile](/home/sasha/linux-
-cve/tools/testing/selftests/filesystems/fat/Makefile:3) · [Shared
-rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:129) |
-| 5.3 Callees | The guard invokes `id -u`, tests its result, and uses
-`echo` and `exit` on the skip path. The pre-existing exit trap checks
-the mountpoint and removes the temporary directory. |
-| 5.4 Reachability | `make kselftest` invokes the selftests `run_tests`
-target. `filesystems/fat` is in its default target list. An ordinary
-user can therefore reach the affected script through the normal test
-entry point or by invoking it directly. [Top-level
-target](/home/sasha/linux-cve/Makefile:1639) · [Default FAT
-target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:40) |
-| 5.5 Similar patterns | The efivarfs and firmware selftests already
-check for root and use exit 4 when it is missing. [efivarfs
-check](/home/sasha/linux-
-cve/tools/testing/selftests/efivarfs/efivarfs.sh:16) · [Firmware
-check](/home/sasha/linux-
-cve/tools/testing/selftests/firmware/fw_lib.sh:35) |
+- **5.1 Record:** No function is edited. The affected code is
+  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
+  definition](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
+- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
+  this setup. The kselftest harness calls the fixture setup in the test
+  child and stops before the individual test body on setup failure.
+  [Harness call site](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest_harness.h:437)
+- **5.3 Record:** The relevant setup sequence is `openat()` →
+  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
+  return from `ftruncate()` immediately. The local kernel’s
+  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
+  sequence](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
+  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
+- **5.4 Record:** Running the userspace selftest reaches this path
+  through the harness. The full fixture first creates a mount namespace
+  and performs mounts. The file-size failure itself was reproducible
+  with an unprivileged process and an ordinary temporary file.
+- **5.5 Record:** The local `memfd` and futex selftests also use
+  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
+  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
+  Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/futex/functional/Makefile:6)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `HEAD` is `1a0388846138`, tagged exactly
-`v7.3.6`. Its Makefile independently reports `7.3.6`. The original
-unconditional call to `mount_image` is present.
-[Version](/home/sasha/linux-cve/Makefile:2) · [Local call
-site](/home/sasha/linux-
-cve/tools/testing/selftests/filesystems/fat/run_fat_tests.sh:76) |
-| 6.2 Backport difficulty | Clean apply. The committed file and working
-copy both hash to the candidate’s preimage, `d61264d4795d`. `git apply
---check --verbose` succeeded without adjustment. |
-| 6.3 Equivalent fixes | The script still reaches `sudo` as UID 1000,
-verified at runtime. Local file history and direct inspection found no
-equivalent privilege check. |
+- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
+  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
+  stable source contains both conditions needed for the bug.
+- **6.2 Record:** `git apply --check --verbose` passed. The target
+  Makefile and test source are each byte-for-byte identical to their
+  counterparts in the candidate’s parent. No adjustment is needed.
+- **6.3 Record:** The scoped history and source checks found no
+  equivalent local fix. Building and running the unpatched snapshot
+  confirmed the bug remains observable.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The change affects the userspace FAT
-filesystem selftest. Its inclusion in the default suite gives the bug
-visibility beyond developers who select FAT tests explicitly. |
-| 7.2 Activity | The latest 20 filesystem-selftest commits show active
-development, including overlayfs and epoll fixes. The FAT script itself
-has only three commits in local history, including its introduction. |
+- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
+  selftest coverage. The affected executable tests VFS idmapped mounts.
+  The patch changes only its build flags. [Selftest
+  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
+- **7.2 Record:** The directory’s recent history shows ongoing
+  maintenance, including fixture sizing, new mount test cases, and
+  harness integration. The history identifies the 2 GiB size change
+  specifically as the origin of this failure.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The affected population is people and automation
-running the FAT selftest with a nonzero effective UID. |
-| 8.2 Trigger | Image setup must succeed and the script must reach a
-`sudo` invocation that waits for authentication. The author reported the
-prompt. I verified the waiting-command path using a controlled `sudo`
-stand-in. Trigger frequency across installations is unknown. |
-| 8.3 Severity | **MEDIUM.** A default validation run can stall or
-report a false failure. The local runner sets a 45-second default and
-reports `TIMEOUT` when its timeout utility expires. The observed impact
-is on test completion and results. [Timeout handling](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:39) · [Result
-handling](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:139) |
-| 8.4 Balance | **Moderate benefit, low risk.** An unattended run gets
-an immediate, machine-readable skip. The cost is lost FAT coverage for
-non-root callers with sufficient sudo permissions. The patch changes
-only this test script. |
+- **8.1 Record:** Affected users are developers and CI systems building
+  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
+  failure removes coverage of all ten tests sharing the fixture.
+- **8.2 Record:** The trigger is deterministic whenever such a build
+  reaches image creation. It requires neither memory pressure nor a
+  race. Building the test also fails if the conversion diagnostic is
+  promoted to an error.
+- **8.3 Record:** **MEDIUM** severity for kernel validation. The
+  original executable failed all ten tests at line 1048, obscuring
+  whether the kernel’s idmapped-mount operations worked. The observed
+  failure was in the test process.
+- **8.4 Record:** **High benefit for affected test runs, low regression
+  risk.** The same guest ran both binaries: `0/10` passed before and
+  `10/10` after, with zero skips. The patch changes one compiler flag
+  for one executable. [Before-and-after test log](/tmp/mount-setattr-
+  review.EkpVThBY/fixture.log:56)
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the maintainer’s report,
-the reachable default test path, the verified timeout-to-skip behavior,
-and exact applicability. The evidence against is the coverage loss for
-non-root callers who could previously complete the test. A live password
-exchange, a full privileged mount-and-rename run, and the number of
-affected installations remain unverified.
+- **9.1 Record:** Evidence for backporting includes a reproduced runtime
+  failure, successful before-and-after testing, a maintainer-confirmed
+  standalone patch, and clean applicability. The limiting factor is the
+  narrow population affected. ARM execution and the total number of
+  affected users remain unverified.
+- **9.2 Record:** Applying the requested criteria to the local tree
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-**9.2 Record:** The local stable rules accept a real hang or other user-
-visible bug and require a small, tested fix. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Correct 2 GiB file size and
+  ten passing fixture tests |
+  | Fixes a real user-visible bug | PASS | Ten reproducible false
+  failures in the 32-bit selftest |
+  | Important issue | PASS | An entire fixture loses coverage; strict
+  builds also fail |
+  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
+  | No new feature or API | PASS | Uses an existing libc build flag |
+  | Applies to the local tree | PASS | Matching source blobs, clean
+  apply check, successful build |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Bash syntax check passed. UID
-1000 produced exit 4 directly and `# SKIP` through the local runner. |
-| Fixes a real user-visible bug | PASS | The author reported a password
-wait, and the original script demonstrably reaches the privileged
-command. |
-| Important issue | PASS | A password wait can stall default validation
-or turn a missing privilege into a test failure. Severity is medium. |
-| Small and contained | PASS | 14 added lines in one selftest script. |
-| No new feature or API | PASS | The patch uses the existing kselftest
-skip result. |
-| Applies to this tree | PASS | Exact preimage match and successful dry-
-run application on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. The patch qualifies on
-its technical merits as a selftest correctness fix.
-
-**9.4 Record:** Backport the patch as written to this checkout. The
-controlled comparison demonstrates the intended improvement at the test
-runner’s reporting boundary.
+- **9.3 Record:** The **build-fix** exception applies. Correcting the
+  build also restores runtime test coverage.
+- **9.4 Record:** The direct backport is warranted for the starting
+  `v7.3.6` snapshot.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject and message against the commit in
-`origin/master`. Read the full body, author, and trailers. |
-| 2 | Compared preimage and postimage blobs, inspected the full commit
-diff and local script, and checked `--numstat`. Confirmed one file, 14
-additions, and the ordering of the trap, guard, and mount. |
-| 3 | Ran line-limited `git blame`, inspected the introducing and
-intervening commits, checked ancestry against release boundaries and
-`HEAD`, and searched path-limited file, function, and author history.
-Cross-checked the author against `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in its default, revision, recipient, and saved-thread
-modes. Read the mbox and searched the general and stable archives.
-Direct web and Atom fetches failed, but the lore mbox searches
-succeeded. The exact-subject stable query explicitly returned “No
-results found.” |
-| 5 | Semcode was unavailable. Used `git grep` and direct reads of the
-Makefiles, runner, skip helper, FAT script, and sibling selftests to
-verify registration, callers, callees, and skip semantics. |
-| 6 | Checked the exact tag, commit, Makefile version, Git tree entry,
-working-file hash, file history, and `git apply --check`. The working
-copy of the target file was clean after verification. |
-| 7 | Read the selftest and FAT maintainer entries and compared the
-latest 20 filesystem-selftest commits with the FAT script’s complete
-local history. |
-| 8 | Ran the original script through the local runner at UID 1000 with
-a waiting `sudo` stand-in and a one-second timeout. It reached `mount -o
-loop` and recorded one timeout failure. The patched script passed `bash
--n`, exited 4 directly, cleaned its temporary directory, and recorded
-one skip with zero sudo calls through the runner. |
-| 9 | Compared those results with the checked-out stable rules. The
-assessment relies on the tested non-root path and clean application. The
-full privileged workload and a real sudo password exchange were not
-exercised. |
+| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
+kernelversion`. Found the exact candidate by path-limited subject search
+on `origin/master`; the local `master` search returned no match. Read
+its full message and trailers. |
+| 2 | Inspected the patch, line counts, local Makefile, fixture, and
+glibc declarations. Built the actual target before and after with Clang
+21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
+development headers; after extracting matching glibc development files
+under `/tmp`, both built and only the original emitted the narrowing
+warning. `nm` confirmed the i386 symbol change. |
+| 3 | Blamed the flag and size lines, inspected the introducing diff,
+checked release-tag contents and ancestry, and searched file, subsystem,
+and author history with path limits. These checks distinguished the
+image-size regression from nearby fixture fixes. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
+messages. Direct web requests failed, including HTTP 403 from the HTML
+endpoint. Public-inbox mailbox queries succeeded for the bug
+description, author, and stable-list searches. |
+| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
+registrations, libc prototypes, syscall length check, and analogous
+selftest Makefiles. The built executable’s test listing confirmed the
+ten cases. |
+| 6 | Compared Git blob IDs and ran the exact diff through `git apply
+--check`. After detecting the concurrent checkout change in the reflog,
+rechecked the source and harness against the original commit. |
+| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
+level selftest target list, and the latest 20 path-limited subsystem
+commits. |
+| 8 | Verified that `-Werror=constant-conversion` fails before and
+passes after. The sandbox blocked native i386 execution and mount
+namespace creation. A separate unprivileged i386 run returned `EINVAL`
+before and produced a 2 GiB file after. Both x86-64 probes produced 2
+GiB. The disposable VM then ran all ten actual i386 fixture cases with
+each binary and shut down successfully. |
+| 9 | Checked the local stable rules against the verified diff, build,
+and runtime results. The ARM observation is attributed to the submitter;
+the independent runtime evidence is from x86. |
 
 **YES**
 
- .../selftests/filesystems/fat/run_fat_tests.sh     | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ tools/testing/selftests/mount_setattr/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/filesystems/fat/run_fat_tests.sh b/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
-index d61264d4795d7..0712c8d23fd7e 100755
---- a/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
-+++ b/tools/testing/selftests/filesystems/fat/run_fat_tests.sh
-@@ -15,6 +15,8 @@ BASE_DIR="$(dirname $0)"
- TMP_DIR="$(mktemp -d /tmp/fat_tests_tmp.XXXXXX)"
- IMG_PATH="${TMP_DIR}/fat.img"
- MNT_PATH="${TMP_DIR}/mnt"
-+# Kselftest framework requirement - SKIP code is 4.
-+ksft_skip=4
+diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
+index 4d4f810cdf2c1..2e5b16fcdf10c 100644
+--- a/tools/testing/selftests/mount_setattr/Makefile
++++ b/tools/testing/selftests/mount_setattr/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
++CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
  
- cleanup()
- {
-@@ -23,6 +25,17 @@ cleanup()
- }
- trap cleanup SIGINT SIGTERM EXIT
+ LOCAL_HDRS += ../filesystems/wrappers.h
  
-+check_prereqs()
-+{
-+        local msg="skip all tests:"
-+        local uid=$(id -u)
-+
-+        if [ $uid -ne 0 ]; then
-+                echo $msg must be run as root >&2
-+                exit $ksft_skip
-+        fi
-+}
-+
- create_loopback()
- {
-     touch "${IMG_PATH}"
-@@ -73,6 +86,7 @@ unmount_image()
-     sudo umount "${MNT_PATH}" &> /dev/null
- }
- 
-+check_prereqs
- create_loopback
- mount_image
- rename_exchange_test
 -- 
 2.53.0
 
