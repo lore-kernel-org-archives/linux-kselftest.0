@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873595;
-	b=vfvez4HZ1aG7A+nL2f3QeAxMsaZxgckGfoZfMs7UH48u0fE12dHwbH6wDpBccsru6xRT
-	 mXJJnit25xQFSQkasmrlq0BerMXwTSKJQiicBNAajqeHBhPP5t+hofTT+2ZrV57m1XKuC
-	 tmJskcn1oAsJeu0j7cvc7YwoycO6b6EcEQdMEi4qhRHHc1bHGB2nkWuETDTg7Rh5+zwFg
-	 gCtZ2L3gaDu9gH4uV71vqPamgWMpb9VoOq0re1BbqusnXYIT4OXDXWgMSqpKI1m8zMIUv
-	 TKkHQQrkmnmBgYan7bA7DmOwWqJ735NAqDVu/OE+CPyzn0ZEk2kr8XxHz3BLrrb9nZA==
+	t=1797873608;
+	b=c7p4MJhW1gBxmOqFMD2ZH001u+YT7UMtQi0vaENXD0id+TU7IM5O2c5bQCCaqITBgr1E
+	 XStEzOQqVTjGibBblLNN7irQP+X4gn4hd4hnP8EnxxVhIokzo3dMsLBWv76Y8CtUVVSXt
+	 5CWBcYQlIDNEkedZsBE1CtS8YGPE/6biCmmbekJpzJy/AeqkzveZaMMfbXoNarE2jWW51
+	 97IFXv2Pszw3AmK4Iv08K8iRSTl5Qjs3rVWRXHpKptmF9QySQaPIJRQuKq22w/H6ieIIE
+	 tcP3DrJ3+Cs6v9n0Ujf1yrYSjIVHimHk6vAhcm7an8DuX+tTPCQTpRC4YDn99a77Rrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873608;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
-	b=r7xi+WzNkifAu8nRmSgZjxOTmcTKy/hcLBJIvq7z2bCFacRhPEeAM4HCga+a+S7RT8ZD
-	 FOf8y2q0R6ksoWO/d1uMoLv1HBOe+J5iDw0cJ6+ypz1vScyceK8kSQerQZBSSPjbO6bJJ
-	 AaCu3lORRhzPV5EFc6bofHft3HK6OD4aMBchPn4MpE1/tdOoG0T4oXAa/w5UWsD6im5QE
-	 H7tH+dQK7n4VfKwir8EwM0db570ST4yPj+MheiGP/PSnO0md7yt5V29nE9nhHARFDVmxL
-	 fGJXHug2XJ+yd61vzxzGYKSAV3WiE+Kd4N3M5hiWnpzVamyZRGD7cPT5cfXF9inLOaw==
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
+	b=hYIDLbRFfwiWj6undh+8ESbdN9nCCAI97OxYHKW2GuVF2AN/ODhItOVTuFe/OG7aeLC+
+	 XScELlVNae9x75pU131gkMsi24NVmct9bFBz8ptOkROYH7vFI6+JQtEtD92u5LfE/oVvH
+	 rGpQwZisvL07i4lg/ZmplmaMe1CQu36Bh9rFFaGva1m+R9viv9W9smLZVRYyHPmCrFze3
+	 sILqK2fPibbGdArKjFoFGC26ggH4mKhF7gzvqb0hJr1uHiFDMYSYizBxO6HEZbWjkI9MZ
+	 f7H27SfOA5SK4iyvdiB4pDRKayKCUFWKDBMrSLNZbEKXXqMzp2xfYNb/TmkSir82f9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faJG/dmy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606DA7C;
-	Mon, 21 Dec 2026 17:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6136097328;
+	Mon, 21 Dec 2026 17:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faJG/dmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD871F000D9;
-	Mon, 21 Dec 2026 17:19:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDF51F000DD;
+	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873595;
-	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
+	s=k20260515; t=1797873607;
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faJG/dmy0InwlK1klpFa5ZUaJCEfluCIHn0EC2yFBM5Jhnas2iQk4cQA3ifBfsj2k
-	 sHyoSFjB0b/I8wloUPbEvONMvOT0atAttry1Bugal5yQTtuIKZbA9+7llxLel/8TAO
-	 KRY0JMsBCuxH3i7ps6oQ1/S2xXD25SnaFRJbvM3P7FdSbU8BT9O5rusV1BMY+UjVZc
-	 MwVB8MH7fuYq/+ESTnGtbKEFwLW/VPEsNfnsTt3TV3iAjA2thg8320xkmhsLI++8N/
-	 mcX/2Py4sw1oV9sGJKR+d/6ZqnSUzEpzLlTGUktvlazhQ0OiogQSfQAd07TaZfFHL2
-	 VERtaKJO/2bcw==
+	b=j5N1ur5DGhLxBAOuSveR7ZwI/BmSXGCuZc4SUsZpv/7HMWk/mxJoM0WOSEi2FsdF0
+	 JtcnRBeGfvly3SW/77ppOYdXf8ImkqcZU3/7QB1xUTs6LMr/3gJv6EaChIxlrgNQY2
+	 6zBPvPCqj5s0KRSPqYLD69szMJ1wvoEH0VFWxcxvthIvzVUICIfTTl9wATZdjJpBpE
+	 4PkKOWLBuH1j8uBkHPSjzWF4LtUHySt2EpBKYXAimsxmtSDDvGKMMaKDfYISUt5l+K
+	 u3qtLDbbPJVQYwwtIhRd9TydnUTrsUGxkyMS5+HKY/kyNBxfVUhMWQTqAFPQ5/TTQg
+	 jCm6YSrS2d02A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dimitri Daskalakis <daskald@meta.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: drv-net: remove duplicate functions in hds.py
-Date: Mon, 21 Dec 2026 11:52:09 -0500
-Message-ID: <20261221171316.1184659-214-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: probe for sanitizer support in fchmodat2 and openat2
+Date: Mon, 21 Dec 2026 11:52:17 -0500
+Message-ID: <20261221171316.1184659-222-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,318 +69,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dimitri Daskalakis <daskald@meta.com>
+[ Upstream commit e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02 ]
 
-[ Upstream commit 3661253d2253b92d30e3734aa46e5ad41df7043d ]
+The fchmodat2 and openat2 tests are always built with -fsanitize=address
+and -fsanitize=undefined. Toolchains without the sanitizer runtimes,
+such as clang without the compiler-rt package, cannot link them and the
+tests fail to build:
 
-There were duplicate definitions of the enabled_set_xdp and set_xdp
-test methods. The two enabled_set_xdp copies were identical apart from
-a comment and whitespace.
+  ld: cannot find /usr/lib/llvm-21/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.asan_static.a: No such file or directory
 
-The set_xdp copies differed by a reset of the hds configuration.
-commit ee3ae27721fb ("selftests: drv-net: hds: restore hds settings")
-introduced the config reset, but this was shadowed by the copy.
+The same happens with USERLDFLAGS=-static, which AddressSanitizer does
+not support. KernelCI's clang builds fail this way on every
+architecture.
 
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
-Link: https://patch.msgid.link/20260911224255.3675903-1-dimitri.daskalakis1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link an empty program with the sanitizer flags first, and only add them
+when that works. With the runtimes available the tests are built as
+before.
+
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103142756.132111-1-sashal@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3661253d2253` to the checked-out v7.3.6 tree.** The active
-`set_xdp()` can change a NIC’s TCP header/data split (HDS) setting and
-finish without restoring it. The candidate removes the duplicate
-definition that bypasses cleanup. It applies without adjustment. In a
-model using the local `ice` driver’s HDS semantics, the current test
-left HDS disabled after starting with it enabled. The patched test
-restored it after both XDP success and simulated failure. [Local
-selftest](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/hds.py:213) · [Driver
-semantics](/home/sasha/linux-
-cve/drivers/net/ethernet/intel/ice/ice_ethtool.c:3224)
+Backport `e00d0eb8e3e7` to the checked-out **v7.3.6** tree. I reproduced
+both reported build failures. With either static GCC linking or Clang
+missing its sanitizer runtimes, the original Makefiles produced **zero
+of five** selftest binaries. The patch produced **all five** in both
+configurations. Ordinary GCC and Clang builds retained both sanitizers.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `selftests: drv-net`. Action `remove`. The
-stated intent is to remove duplicate definitions of two HDS/XDP tests. |
-| 1.2 Tags | `Signed-off-by: Dimitri Daskalakis <daskald@meta.com>`,
-`Link: https://patch.msgid.link/20260911224255.3675903-1-
-dimitri.daskalakis1@gmail.com`, `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. These are the only trailers. |
-| 1.3 Body | The author identifies `ee3ae27721fb` as the change that
-added restoration to the first `set_xdp()`. Python binds the name to the
-later definition, so that restoration never runs. The message gives no
-affected version, crash trace, or hardware test result. |
-| 1.4 Hidden fix | Removing the duplicate `set_xdp()` changes the NIC
-state that the test leaves behind. Removing the duplicate
-`enabled_set_xdp()` preserves its behavior. |
+| 1.1 Subject | Subsystem `selftests`, verb `probe`. The patch checks
+whether the toolchain can link with sanitizers before enabling them for
+`fchmodat2` and `openat2`. |
+| 1.2 Tags | `Signed-off-by: Sasha Levin <sashal@kernel.org>` · `Link:`
+[original submission](https://patch.msgid.link/20261103142756.132111-1-
+sashal@kernel.org) · `Signed-off-by: Christian Brauner (Amutable)
+<brauner@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author reports a missing Clang ASan archive and a
+second failure with `USERLDFLAGS=-static`. The symptom is a link error
+while building the tests. The message identifies Clang 21 and reports
+failures across KernelCI architectures. It gives no affected kernel-
+version range. [Commit](https://linux.googlesource.com/linux/kernel/git/
+torvalds/linux.git/+/e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02) |
+| 1.4 Hidden fix | The build failure is explicit. The subject describes
+the remedy, and the body supplies the linker diagnostic. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/drivers/net/hds.py`. One deletion hunk, **0
-additions and 29 deletions**. It removes the later definitions of
-`set_xdp()` and `enabled_set_xdp()`. |
-| 2.2 Before and after | When the device reports `enabled`, both
-versions of `set_xdp()` request `unknown` before exercising XDP. The
-surviving version first calls `_defer_reset_hds()` to snapshot the
-reported settings and queue restoration. Both copies of
-`enabled_set_xdp()` have identical executable Python syntax. |
-| 2.3 Mechanism | This is a test-isolation bug. The runner invokes the
-later definition, which discards the opportunity to save the pre-test
-state. A subsequent test can therefore start with HDS in a different
-state. |
-| 2.4 Quality | The deletion restores the existing cleanup path without
-changing test registration, the XDP operations, or kernel code. The
-helper works from driver-reported state, which can differ from the
-configured policy. Its restoration is therefore best-effort. [Reset
-helper](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/hds.py:64) |
+| 2.1 Inventory | Two Makefiles, one hunk each, each **+13/−5**. Total
+**+26/−10**. No C functions change. [fchmodat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/fchmodat2/Makefile:3) · [openat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/openat2/Makefile:3) |
+| 2.2 Before and after | Both hunks remove the unconditional sanitizer
+flags and include `lib.mk` before probing, so the probe sees the
+selected `CC` and `USERLDFLAGS`. `fchmodat2` retains its one program.
+`openat2` retains its four programs and its `helpers.h` dependency. |
+| 2.3 Mechanism | During Makefile evaluation, the compiler links a
+trivial `main` with ASan, UBSan and, on the non-LLVM path, `-static-
+libasan`. A successful link enables the flag set. A failed link leaves
+it out. The probe does not execute the resulting program. |
+| 2.4 Quality and risk | The probe tests the operation that failed,
+including the link step. I verified two limits on `fchmodat2`. First,
+the new flag order overrides an explicit `USERCFLAGS=-fno-sanitize=all`
+on a capable GCC build. Second, putting Clang’s runtime-directory
+override solely in `CPPFLAGS` makes the probe miss it and the real link
+still fail. The first is a behavior change. The second is a
+configuration the patch leaves unfixed. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `29b036be1b0b` introduced both pairs of definitions. It
-first appears in v6.14-rc5. `ee3ae27721fb` later added the reset call to
-the first copy only. Both commits are ancestors of the checked-out
-`HEAD`. |
-| 3.2 Referenced fix | There is no `Fixes:` trailer. I followed the
-commit named in the body. `ee3ae27721fb` explicitly explains that
-residual HDS settings could cause later tests to pass or fail
-incorrectly. It is present by v6.18-rc1. [Original restoration patch](ht
-tps://patch.msgid.link/20250825175939.2249165-1-kuba@kernel.org) |
-| 3.3 File history | The only local change to `hds.py` after
-`ee3ae27721fb` was `b615879dbfea`, which changed the `random` import.
-The duplicate definitions survived it. |
-| 3.4 Author | Dimitri Daskalakis is a recurring driver-selftest
-contributor. The scoped history includes fixes for RSS test flakiness
-(`690043b95c18`) and error calculation (`f85db97bc5d4`). Jakub Kicinski,
-the final signatory, is a listed maintainer for this directory.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896) |
-| 3.5 Dependencies | The functional prerequisite is the earlier
-definition containing `_defer_reset_hds()`, together with its helper.
-Both exist locally. The deletion stands alone. |
+| 3.1 Blame and origin | `openat2` required both sanitizers from its
+introduction in `b28a10aedcd4d`, first released in v5.6. `fchmodat2` did
+so from `4859c257d2959`, first released in v6.6. Both commits are
+ancestors of local `HEAD`. Blame identifies later edits to the current
+lines, but the original Makefiles establish when the requirement began.
+|
+| 3.2 Fixes target | There is no `Fixes:` trailer. The two introducing
+commits were verified directly. |
+| 3.3 Related changes | `c652df8a4a9d7` added static libasan linkage.
+`ed3994ac847e0` and `442b15a2d7a3f` later made `-static-libasan`
+conditional for Clang compatibility. Both Makefiles continued to require
+ASan and UBSan. The subsequent `openat2` directory move and
+`O_EMPTYPATH` addition are present locally. |
+| 3.4 Author | Sasha Levin also authored the nearby `mount_setattr`
+build fix `8fa19db00bf36` and `statmount` format fix `de48f2a93e4f2`.
+`MAINTAINERS` lists Shuah Khan for kselftest and Christian Brauner as a
+VFS maintainer. |
+| 3.5 Dependencies | The patch needs only the compiler selection, user
+flags, and link rules already in local `lib.mk`. Neither neighboring fix
+is required. The build succeeded with this patch alone. |
 
-### Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, a standalone `[PATCH net-next]` posted September 11, 2026. The
-thread contains the submission and a Patchwork bot reply. It records no
-objection, requested revision, test result, or reviewer nomination for
-stable. [Original
-submission](https://lists.openwall.net/netdev/2026/09/11/444) |
-| 4.2 Recipients | `b4 dig -w` identified David S. Miller, Andrew Lunn,
-Eric Dumazet, Jakub Kicinski, Paolo Abeni, Shuah Khan, `netdev`, and
-`linux-kselftest`. The thread supplies no individual `Reviewed-by` or
-`Tested-by` endorsement. |
-| 4.3 Bug report | The commit link leads to the patch. A netdev search
-for `shadowed` and `set_xdp` returned the same two messages. I found no
-independent incident report or affected-user count. |
-| 4.4 Related work | A later series addresses a limitation of
-`_hds_reset()` on drivers that report effective state and a separate
-missing reset in `ioctl_set_xdp()`. Its first patch starts from this
-candidate’s resulting file blob. Those are follow-ups, and this
-candidate has independent value for `set_xdp()`. [Later series](https://
-lore.kernel.org/netdev/20261106031208.465456-1-
-dimitri.daskalakis1@gmail.com/) |
-| 4.5 Stable discussion | A direct stable-archive subject search found
-the earlier HDS restoration patch. Searches for this candidate’s subject
-and for `hds.py` with `shadowed` returned no messages. I found no
-stable-specific technical objection or nomination for this candidate. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The two affected names are `set_xdp()` and
-`enabled_set_xdp()`. Both remain registered after the deletion. |
-| 5.2 Callers | `hds.py` is listed in the driver-selftest Makefile. Its
-`main()` passes each function once to `ksft_run()`. The runner calls
-them as userspace test cases. [Registration](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/hds.py:310) |
-| 5.3 Callees | `set_xdp()` reads HDS through ethtool netlink,
-conditionally changes it, and calls `_xdp_onoff()` to attach and detach
-the dummy XDP program. The surviving copy queues `_hds_reset()` before
-the change. `enabled_set_xdp()` sets HDS to enabled, queues a reset to
-`unknown`, and expects XDP installation to fail. |
-| 5.4 Reachability | Running the selftest on a device reporting HDS
-`enabled` reaches the affected branch. `ksft_run()` flushes deferred
-callbacks after each case, including after a caught exception. The ring-
-setting operation requires `CAP_NET_ADMIN` in the relevant namespace.
-[Runner](/home/sasha/linux-
-cve/tools/testing/selftests/net/lib/py/ksft.py:418) · [Ethtool
-permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1287) |
-| 5.5 Similar patterns | Other HDS tests already call
-`_defer_reset_hds()`. The local `ioctl_set_xdp()` also requests
-`unknown` without saving state. It is a distinct test and is the subject
-of the later follow-up. [Sibling test](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/hds.py:280) |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted November 3, 2026. The thread contains
+the submission and Brauner’s November 5 reply accepting it into
+`vfs.fixes`. It contains no objection, requested revision, or stable
+nomination. [Submission](https://patch.msgid.link/20261103142756.132111-
+1-sashal@kernel.org) · [Maintainer
+reply](https://lore.kernel.org/all/20261105-erlauben-zureden-
+fanartikel-4e2f6df8cb89@brauner/) |
+| 4.2 Recipients | Shuah Khan, Christian Brauner, Aleksa Sarai, John
+Hubbard, Nathan Chancellor, and the kselftest, fsdevel, LLVM, and kernel
+lists were included. Brauner replied. The commit carries no formal
+`Reviewed-by:` or `Tested-by:` trailer. [Original
+recipients](https://lists.openwall.net/linux-kernel/2026/11/03/2517) |
+| 4.3 Report and testing | The submission records x86-64 testing with
+GCC 16 and Clang 21, including successful fallback builds and matching
+test results. The archive search found the patch thread. Independent
+KernelCI job logs, the architecture count, and the number of affected
+users remain unverified. [Author’s test report](https://www.mail-
+archive.com/linux-kselftest%40vger.kernel.org/msg31423.html) |
+| 4.4 Series | Standalone patch. `b4 dig -a` found a single patch, and
+Brauner identified it as `[1/1]`. |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for both the exact subject and a query combining `fchmodat2`, `openat2`,
+and `compiler-rt`. |
+
+### Phase 5 — Build-path analysis
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The affected entry points are the two
+suite Makefiles. |
+| 5.2 Callers | The selftests Makefile lists both suites in `TARGETS`.
+Its `all` recipe invokes each suite’s Makefile. Direct per-suite builds
+use the same rules. [Target list](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:34) · [Recursive
+build](/home/sasha/linux-cve/tools/testing/selftests/Makefile:227) |
+| 5.3 Callees | `lib.mk` selects GCC or Clang, incorporates `USERCFLAGS`
+and `USERLDFLAGS`, and invokes `$(LINK.c)` for generated C programs.
+[Compiler selection](/home/sasha/linux-
+cve/tools/testing/selftests/lib.mk:3) · [Flags and link
+recipe](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 5.4 Reachability | A user building either suite reaches the affected
+link step. I reproduced it as UID 1000. The failure occurs before any
+selftest syscall runs. |
+| 5.5 Siblings | A selftest Makefile search found the unconditional
+ASan/UBSan pair in these two suites. BPF gates ASan on `ASAN`, and
+nolibc probes a UBSan trap-mode compiler option. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The local file has `set_xdp()` definitions at lines 213
-and 243. The first contains the reset at line 220. The active second
-definition omits it. [Active definition](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/hds.py:243) |
-| 6.2 Application | The working file and `HEAD` both hash to
-`c4fe049e9baaa…`, the candidate’s exact preimage. `git apply --check
---verbose` succeeded. |
-| 6.3 Equivalent fix | The path-limited history and the active function
-body show that the earlier restoration is present but still shadowed.
-The before-and-after execution confirmed the difference. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both local Makefiles contain the unconditional sanitizer
+flags. Both failures reproduced here. |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile blobs
+exactly match the candidate’s parent in both paths. `git apply --check
+--verbose` succeeded. No path or context adjustment is needed. |
+| 6.3 Equivalent fix | The local file histories and current recipes show
+the earlier Clang flag fix but no equivalent link probe. The pre-patch
+build results confirm the bug persists. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in runtime scope. This is a
-networking driver selftest. Its practical significance is that it writes
-settings on the interface under test. |
-| 7.2 Activity | The latest 20 local commits under
-`tools/testing/selftests/drivers/net` include work on PSP, netdevsim,
-ethtool statistics, and traffic scheduling. The affected file itself has
-only seven commits in the local path history. |
+| 7.1 Criticality | **PERIPHERAL** for kernel runtime impact. The
+changed files build userspace filesystem selftests. Their availability
+matters to people and CI systems validating the kernel. |
+| 7.2 Activity | The latest 20 local selftest changes show active
+maintenance across multiple suites. The narrower histories show four
+commits touching the `fchmodat2` Makefile and three touching the current
+`openat2` Makefile path. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Operators and CI systems running this driver
-selftest on an HDS-capable interface. |
-| 8.2 Trigger | The device reports `enabled`, and the test successfully
-requests `unknown`. The omission is deterministic and requires no race.
-Whether the effective setting changes depends on the driver. |
-| 8.3 Severity | **MEDIUM for test reliability and device
-configuration.** The local `ice` driver treats `unknown` as header
-splitting off. In a model of that behavior, the unpatched test left an
-initially enabled interface disabled on both success and failure. The
-candidate restored the enabled state in both cases. No physical-NIC run
-was performed. |
-| 8.4 Trade-off | **Moderate, targeted benefit and low regression
-risk.** A test can otherwise pass while leaving a NIC setting changed.
-The patch corrects that side effect using an existing helper and removes
-only duplicate code. |
+| 8.1 Population | Toolchain-specific. Affected users build either suite
+with unavailable sanitizer runtimes or an incompatible static-link
+configuration. |
+| 8.2 Trigger | An ordinary unprivileged build suffices. Both
+configurations failed on every attempted pre-patch binary in the local
+x86-64 check. |
+| 8.3 Severity | **MEDIUM.** The failure prevents five validation
+programs from building. Its demonstrated impact is lost test coverage. |
+| 8.4 Risk versus benefit | **High benefit for affected builders, low
+overall backport risk.** Both suites become buildable, and default
+sanitizer-capable builds retain instrumentation. The explicit opt-out
+regression is the principal downside. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor are a verified state change, a working
-cleanup path, exact local applicability, and deletion-only scope. The
-limits are the narrow test population, driver-dependent readback, and
-the absence of physical-NIC validation or an independent incident count.
-|
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Executed both
-versions with the real deferred-cleanup framework and modeled NIC
-operations. **2. Real bug — PASS.** The active test can leave HDS
-changed. **3. Important issue — PASS.** Persistent device state can
-invalidate subsequent test results. **4. Contained — PASS.** One file,
-29 deletions. **5. No new feature or API — PASS.** Existing test names
-and operations are retained. **6. Applies locally — PASS.** Exact
-preimage and successful dry run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a functional
-selftest fix. |
-| 9.4 Decision basis | The checked-out tree has both the bug and its
-prerequisite. Removing the shadowing definition restores the intended
-per-test cleanup without a backport adjustment. |
+**9.1 Record:** The strongest evidence for backporting is the local
+before-and-after result across five binaries, the exact preimage match,
+and the preservation of instrumentation on ordinary builds. The evidence
+against is the changed precedence of `USERCFLAGS` and the incomplete
+probe for configurations that supply link-relevant options through
+`CPPFLAGS`. The decision does not depend on the unverified breadth of
+the KernelCI failures.
+
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Correct and tested for the reported failures | PASS | Both failures
+reproduced and cleared locally. Both sanitizer-capable controls retained
+instrumentation. The flag-handling limits are recorded in 2.4. |
+| 2. Fixes a real user-facing bug | PASS | Both suites failed to link
+with the original Makefiles. |
+| 3. Important issue | PASS | Reproducible build failure eliminates five
+selftest binaries. Build errors qualify under the local rules. |
+| 4. Small and contained | PASS | Two Makefiles, +26/−10, 68 diff lines
+including context and headers. |
+| 5. No new feature or API | PASS | Only build-time selection of
+existing compiler flags changes. |
+| 6. Applies to this tree | PASS | Exact preimages, successful apply
+check, successful local builds. |
+
+**9.3 Record:** Build-fix exception.
+
+**9.4 Record:** The reproducible recovery of both suites justifies the
+backport to v7.3.6. The observed flag-precedence issue narrows the claim
+that every previously working configuration behaves identically.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `git describe HEAD`, and Makefile
-version fields. A path-limited subject search located `3661253d2253`.
-`git show` confirmed its message and trailers. The matching project
-directory had no memory index. |
-| 2 | Read the complete Git diff, `--numstat`, and both local function
-bodies. Python syntax-tree comparison confirmed the two
-`enabled_set_xdp()` definitions are equivalent and that the candidate
-retains the first copy of each function. |
-| 3 | Ran line-limited `git blame`, inspected `29b036be1b0b`,
-`ee3ae27721fb`, and `b615879dbfea`, and checked release boundaries with
-`git merge-base --is-ancestor`. File-, function-, and author-scoped logs
-established the history and prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read both thread messages,
-queried netdev and stable with `lei`, and read the later series. Direct
-web fetches of lore failed, and initial sandbox and mailbox operations
-hit `/tmp` inode exhaustion. The Git reads, thread retrieval, and
-archive searches subsequently completed. |
-| 5 | Semcode was unavailable. Used `git grep`, the selftest Makefile,
-`hds.py`, the Python runner and `defer` implementation, and the ethtool
-and generic-netlink permission checks to verify registration, call
-paths, teardown, and privileges. |
-| 6 | Compared the working-file and `HEAD` blob IDs with the candidate
-preimage, checked scoped history for another fix, and ran `git apply
---check --verbose`. The target file matched `HEAD` after verification. |
-| 7 | Checked `MAINTAINERS`, the latest 20 driver-selftest commits, and
-the complete local `hds.py` history for ownership, activity, and scope.
-|
-| 8 | Ran 12 combinations across both blobs, three modeled starting
-modes, and XDP success or failure. Then ran four cases using `ice`-style
-readback. With HDS initially enabled, the latter ended **disabled
-before** and **enabled after** on both paths. Physical-hardware behavior
-and incident frequency remain unverified. |
-| 9 | Compared the measured scope, functional results, upstream
-ancestry, and local apply check with the checked-out stable rules. |
+- **Phase 1.** Located the upstream commit with a path-limited subject
+  search and read its complete message and trailers with `git show`.
+- **Phase 2.** Inspected both hunks, `--numstat`, the common link
+  recipe, and the 68-line diff. Built `fchmodat2` before and after with
+  an explicit sanitizer opt-out and with a runtime-directory override in
+  `CPPFLAGS`. The verbose commands and binary symbols confirmed both
+  limitations.
+- **Phase 3.** Used line-limited blame, path-limited logs including the
+  former `openat2` path, original Makefile contents, author history, and
+  `MAINTAINERS`. `git merge-base --is-ancestor` against adjacent release
+  tags and `HEAD` confirmed both introduction versions and local
+  ancestry.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both
+  messages in the resulting thread. Direct browser and generic HTTP
+  archive requests failed. The b4 archive interface retrieved the
+  discussion and returned explicit no-match responses for both stable
+  queries.
+- **Phase 5.** Traced the top-level kselftest target, suite recursion,
+  compiler selection, user flags, and final link command directly in the
+  Makefiles. Searched sibling Makefiles for sanitizer flags.
+- **Phase 6.** Checked `HEAD`, the version Makefile, preimage blob IDs,
+  candidate ancestry, and clean patch application. Used temporary
+  patched Makefiles with the checkout’s real sources and `lib.mk`. A
+  final targeted `git diff` confirmed the reviewed files stayed
+  unmodified.
+- **Phase 7.** Read the most recent 20 selftest changes and the
+  histories of both affected Makefiles.
+- **Phase 8.** Built as UID 1000 on x86-64 using GCC 16.2 and Clang
+  21.1.8. `nm` checked ASan and UBSan symbols in each binary. `file`
+  confirmed all five GCC static outputs were statically linked.
+
+  | Local configuration | Original v7.3.6 | With patch |
+  |---|---:|---:|
+  | GCC, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | Clang, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | GCC, `USERLDFLAGS=-static` | 0/5, incompatible ASan flag | 5/5
+  static, without sanitizers |
+  | Clang, resource directory containing headers but no runtimes | 0/5,
+  missing ASan archives | 5/5 without sanitizers |
+
+- **Phase 9.** Compared the measured results and diff against the
+  checked-out stable rules. Local verification covered building and
+  linking. Runtime equivalence comes from the author’s test report.
+  Independent cross-architecture KernelCI results remain unverified.
 
 **YES**
 
- tools/testing/selftests/drivers/net/hds.py | 29 ----------------------
- 1 file changed, 29 deletions(-)
+ tools/testing/selftests/fchmodat2/Makefile     | 18 +++++++++++++-----
+ .../selftests/filesystems/openat2/Makefile     | 18 +++++++++++++-----
+ 2 files changed, 26 insertions(+), 10 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/hds.py b/tools/testing/selftests/drivers/net/hds.py
-index c4fe049e9baaa..606e26d75951f 100755
---- a/tools/testing/selftests/drivers/net/hds.py
-+++ b/tools/testing/selftests/drivers/net/hds.py
-@@ -240,35 +240,6 @@ def enabled_set_xdp(cfg, netnl) -> None:
-         _xdp_onoff(cfg)
+diff --git a/tools/testing/selftests/fchmodat2/Makefile b/tools/testing/selftests/fchmodat2/Makefile
+index 4373cea79b794..21f6b0b0cdc8f 100644
+--- a/tools/testing/selftests/fchmodat2/Makefile
++++ b/tools/testing/selftests/fchmodat2/Makefile
+@@ -1,15 +1,23 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
  
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(KHDR_INCLUDES)
++CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
++
++TEST_GEN_PROGS := fchmodat2_test
++
++include ../lib.mk
  
--def set_xdp(cfg, netnl) -> None:
--    """
--    Enable single-buffer XDP on the device.
--    When HDS is in "auto" / UNKNOWN mode, XDP installation should work.
--    """
--    mode = _get_hds_mode(cfg, netnl)
--    if mode == 'enabled':
--        netnl.rings_set({'header': {'dev-index': cfg.ifindex},
--                         'tcp-data-split': 'unknown'})
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-TEST_GEN_PROGS := fchmodat2_test
 -
--    _xdp_onoff(cfg)
+-include ../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
+diff --git a/tools/testing/selftests/filesystems/openat2/Makefile b/tools/testing/selftests/filesystems/openat2/Makefile
+index d848aac96bded..2f712dfcbf75c 100644
+--- a/tools/testing/selftests/filesystems/openat2/Makefile
++++ b/tools/testing/selftests/filesystems/openat2/Makefile
+@@ -1,17 +1,25 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(TOOLS_INCLUDES)
++CFLAGS += -Wall -O2 -g $(TOOLS_INCLUDES)
+ TEST_GEN_PROGS := openat2_test resolve_test rename_attack_test emptypath_test
+ 
++LOCAL_HDRS += helpers.h
++
++include ../../lib.mk
++
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-LOCAL_HDRS += helpers.h
 -
--
--def enabled_set_xdp(cfg, netnl) -> None:
--    """
--    Enable single-buffer XDP on the device.
--    When HDS is in "enabled" mode, XDP installation should not work.
--    """
--    _get_hds_mode(cfg, netnl)  # Trigger skip if not supported
--
--    netnl.rings_set({'header': {'dev-index': cfg.ifindex},
--                     'tcp-data-split': 'enabled'})
--    defer(netnl.rings_set, {'header': {'dev-index': cfg.ifindex},
--                            'tcp-data-split': 'unknown'})
--
--    with ksft_raises(CmdExitFailure) as e:
--        _xdp_onoff(cfg)
--
--
- def ioctl(cfg, netnl) -> None:
-     mode1 = _get_hds_mode(cfg, netnl)
-     _ioctl_ringparam_modify(cfg, netnl)
+-include ../../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
 -- 
 2.53.0
 
