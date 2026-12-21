@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873574;
-	b=ZrccCTVZeOnT9ZZ/8RpHtf+6JdchirA040U7/lB5kUJJB145J2wzsdCQICnzh+dMNHwd
-	 wj1AbB3swGUEfvNxNvWmD8LmRTWyHgRY/RID5F8FjYqumJCedObwXAO0/Kr+v0yihZ4W1
-	 /mUijvO83MWnkHol82F+zx/MZ0uvzCS/lanIru7t2nz2qvx+XcCiD2foE7CPrB/cLpBbT
-	 bAaoQOr0Fc9/NaAJ+weqZWYj7Qx2wOumrKJw2Zzm6g2tGi8xbd9RnvovYA53Z/8WMDOSw
-	 UY7lmiyxfIAYNCXj8LuTBb4Nbsdmjwa8QVPVnAeBG9+xZHKb5ROGOUwvKeDnvW+bzMg==
+	t=1797873589;
+	b=qWpnozLT3IjHbdilEmGAn80KvcFTCwRIxfL9IuwvmW6oxFFvNfuhK9UALvKGbGlO784a
+	 KLOy7NtW7IzMk1idvreeeT6DViTYZns53Ch9NU3/UuiwnlGSQW6K9AZzu+El05REB12yx
+	 3NfeUl9TZYaPNilIzbeo1nYncuB8tGTR2DxI45Wj3j8FJZDf8pCMlKD4GYzBQUslZvnBm
+	 8WuunyrB90Glet7N4SbYQEiuU5V4jvJ8PWxWjFi2Yp2b/FRokkFv+0CFNYrSOgKK9nuA7
+	 KBSRkIUMjD2tVxJgXByl9FJrjmbFToRXdH/objGtQVpwPCGJRIJzs+k1mxMoZnsSCrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
-	b=43sumA+Ii3TdkLZJIX+v5hsWTbQZf5ONdjqJaRTIEnmRkX9EOJvn31YVF8CFz1bqoGHN
-	 DxxbB/4WeMXhPuu3qxjgK1NlHND5CEZNElclcFn/49Qf8zWtUjg7GyjWih9kxlEE/S+xa
-	 9yPrNZ9dmCCf434LFJIvYvv9IYdgK0jj7awVfFBA3VYdSy/mml8GkFC/Xc8kQN5/W74oi
-	 UfOIQRa5sEYQq+WhU+nsry1MsHqenG8H9oH2284Xej2/+z9WdxJqhOioR/ZSokKwHO1Ca
-	 LNfpsN/OMFaB7xU/vaf+cDlLgquNj1hFRWaHzzEi8QI4lOQfTjWF5zeWweqxwv3X/qw==
+	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
+	b=QglIAevWr/bNzQi5vMt1AeA3yjIkmPTWBvLQbdR6mF2n2nGgBbMymTfjASoq3sQ3yOoP
+	 YXvqk194xO0jbtSXWfsYLTIyIG217BlmsGP72QmGD1rsyFnJDRv5t+hOsyYnTshd6OOqg
+	 WcQN4l3wkU7428s9s2PQ7ezCk+zHPmBH0I045hKSYw9mDre2T96qZgVFauYz0q4tzTlMt
+	 WKcBOtu/tZ2BpYA0YCmV9NgyQcNgxkRoDiMhgruu6+s5njOtK/FxsOG6uINKZhN7kLO5v
+	 ODNhB+lREz3lBPLJtkMJuTcjz3l5MdEY7cnyWXPce6R/OjVKN3YyNyKrX+JSnh/7syQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEF56077796;
-	Mon, 21 Dec 2026 17:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B67609317B;
+	Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VElwmYS+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C24C1F000E8;
-	Mon, 21 Dec 2026 17:19:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2363C1F000E8;
+	Mon, 21 Dec 2026 17:19:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873574;
-	bh=hOLUWZ/w18jTVp6GSIzN0AV8c/qnl8zvotGx+jfDVYM=;
+	s=k20260515; t=1797873588;
+	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VElwmYS+hIZlKeDKs7i6+I0j2Hh8g57jtpurKv0r8k6T1tYjE6KcIk0i6ccl/D8Uy
-	 lucUMpi7WRiiOhQTm8wjTrzJQBSYYVP3/Hzt6nRG7Ll2ZW8ZxqDAi6Z9JupiS6LtUS
-	 K6nzzjrH6mtjHz1YuJW4SgsywHycApgEefEgBSa7PQL1bnS8op0w7lWUt5xh66Yks9
-	 MLR3I9QPez7OtE9C49jvbzZ16ru96TxUFN+Hh9U9jxYEW0VWJNwk4Bkz+H7pZXUgwe
-	 FrGsszkwO8iTIU/GT88bVFXQBSo01HHM1eQYyo3L4wcaiJb69zCOn8syI3TdHxH+fY
-	 Vg2aZbGQESomA==
+	b=RFI4o7k9+uSNEkXmFuO03B5+g75bVknus6QaYpK8SUHfvuEIO9vhlMeAtu9D5Gvp4
+	 586JqetGWYe7qnJYaDFC24t9pyloIgHu37/msoxJRN79sC+Hxm6nUv7HEqX6ktWAm8
+	 e6UIXsT7ZtK0xQ2hbKpOSA2sV7smM9PGdyYRalCNFXNISdLyr/0OVD9TuzP27LoSFw
+	 KvRhlqx4aXKLCvOjCWzHoqIb6KMN8G5wa1fYoNUnSt/vzZhL3D0gjzaRK5Gak18s81
+	 d+0heXj1FV+iTFnQ4rsl4vqAILWSYABKeJix+TQhDcDlUY5J46MYgvvl9ot58kPfUP
+	 O/9tuX1YtiI4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
+Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	davem@davemloft.net,
+	edumazet@google.com,
 	pabeni@redhat.com,
 	shuah@kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: icmp_redirect: remove xfail support
-Date: Mon, 21 Dec 2026 11:51:57 -0500
-Message-ID: <20261221171316.1184659-202-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: net: big_tcp_tunnels: Fix the IPv6 route change
+Date: Mon, 21 Dec 2026 11:52:05 -0500
+Message-ID: <20261221171316.1184659-210-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,360 +75,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eric Dumazet <edumazet@google.com>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit b5a252adbe4a7c611c8a131383f278852a2773d2 ]
+[ Upstream commit 4077df74d71697ddb59ee2fc4c78d89bf8374702 ]
 
-Commit 0a36a75c6818 ("selftests: icmp_redirect: support expected failures")
-added xfail support to icmp_redirect.sh because the test "IPv6: mtu
-exception plus redirect" was failing at the time due to a perceived
-kernel bug described in commit 99513cfa16c6 ("selftest: Fixes for
-icmp_redirect test").
+On slow machines, do_test() raises initcwnd on the route into the tunnel
+with "ip route change". For IPv6 traffic this fails with:
 
-However, commit 0e02bf5de46a ("selftests: icmp_redirect: IPv6 PMTU info
-should be cleared after redirect") subsequently fixed the test logic:
-after redirecting to a new path, the old PMTU information should indeed
-be cleared, so the test was adjusted to verify the redirect without the
-old PMTU.
+  RTNETLINK answers: No such file or directory
 
-Since that fix, the test has been passing and is no longer expected to
-fail.
+The IPv6 prefix route of the tunnel address has metric 256, while
+"ip -6 route change" without a metric looks for a route with the default
+metric 1024, so nothing is changed. The test still passes, but without
+the larger initcwnd it is meant to use.
 
-Leaving xfail=1 in log_test() for all IPv6 tests was not only obsolete,
-but had the undesirable side effect of masking any future IPv6 failure
-as XFAIL instead of FAIL. Furthermore, commit 3748939bce3f ("selftests:
-icmp_redirect: pass xfail=0 to log_test()") had to work around a bash
-syntax error caused by the empty xfail argument on IPv4 tests.
+Pass the metric of the prefix route.
 
-Remove the obsolete xfail support from log_test() and restore standard
-pass/fail reporting across all tests.
-
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260908091327.349091-1-edumazet@google.com
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+Link: https://patch.msgid.link/20261007014731.1277055-1-yanhaishuang@cmss.chinamobile.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b5a252adbe4a` to the checked-out v7.3.6 tree.** I verified
-that when an IPv6 route incorrectly retains its old path MTU after a
-redirect, the local selftest prints `[XFAIL]`, counts zero failures, and
-exits `0`. The kselftest runner records that as a pass. With the
-candidate, the same input produces `[FAIL]`, counts one failure, and
-exits `1`. The patch applies cleanly and changes only the selftest.
+Backport `4077df74d716` to the checked-out **v7.3.6** tree. Its BIG TCP
+tunnel selftest can report a pass after failing to set the IPv6 initial
+congestion window. I reproduced the route failure on both VXLAN and
+Geneve. In both cases, adding `metric 256` installed `initcwnd 100` on
+the intended route. The patch applies cleanly and changes one selftest
+command.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `selftests: icmp_redirect` · `remove` · Restore ordinary
-pass/fail reporting by removing the obsolete expected-failure branch. |
-| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>`;
-`Reviewed-by: Ido Schimmel <idosch@nvidia.com>`; `Link:` to the v2
-submission; `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. No
+| 1.1 | Subsystem `selftests: net: big_tcp_tunnels`. Action `Fix`. The
+stated intent is to make the IPv6 route change succeed during slow-
+machine test setup. |
+| 1.2 | The committed trailers are `Signed-off-by: Haishuang Yan
+<yanhaishuang@cmss.chinamobile.com>`, `Reviewed-by: Narcisa Vasile
+<narcisav.kernel@gmail.com>`, `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`, and the `Link` to the submission. The commit has no
 `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-[Linked submission](https://patch.msgid.link/20260908091327.349091-1-
-edumazet@google.com) |
-| 1.3 Body | The exception was intended for one IPv6 case, “mtu
-exception plus redirect.” Commit `0e02bf5de46a` corrected that case to
-require the old path MTU to disappear. The script continued accepting
-status `1` for every IPv6 route assertion. The message gives no affected
-release range or crash report. |
-| 1.4 Hidden fix | This is a test correctness fix. Removing the branch
-changes the process exit status on a genuine assertion failure, which
-changes the result seen by automated test runners. |
+The mailing-list submission and replies provide additional evidence
+below. [Commit’s Link trailer](https://patch.msgid.link/20261007014731.1
+277055-1-yanhaishuang@cmss.chinamobile.com) |
+| 1.3 | The author reports `RTNETLINK answers: No such file or
+directory`. The tunnel’s connected IPv6 prefix has metric 256. With the
+metric omitted, the change requests metric 1024 and misses that route.
+The script can still pass its packet-count checks. The message names no
+affected release. |
+| 1.4 | This is an explicit correctness fix. The observable defect is
+that the test proceeds without a setting it announced and attempted to
+install. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/net/icmp_redirect.sh`, with 2 insertions and 8
-deletions. The edits touch `log_test()`, two calls in
-`check_exception()`, and top-level counter initialization and reporting.
-|
-| 2.2 Hunk behavior | `log_test()` drops its fourth argument and the
-XFAIL branch. The IPv4 call drops its redundant `0`; the IPv6 call drops
-its `1`. The final two hunks remove `nxfail=0` and the `Tests xfailed`
-summary. |
-| 2.3 Mechanism | A route-output `grep` returns `1` on a mismatch. The
-old IPv6 call classified that value as expected and bypassed `ret=1` and
-`nfail++`. The candidate sends the mismatch through the existing failure
-branch. |
-| 2.4 Quality | The patch leaves the route queries, match expressions,
-and network setup intact. Its observable effects are failure
-classification, the exit status, the failed-test count, and activation
-of the existing pause-on-failure option for these failures. Regression
-risk is low. |
+| 2.1 | One file and one hunk in `do_test()`, with two lines added and
+one removed. [Affected command]( /home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:148) |
+| 2.2 | Before the patch, the IPv6 branch requested `initcwnd 100` on
+`2001:db8::2:0/112 dev tun0` with an implicit metric. The patch supplies
+`metric 256` to the same command. This is test setup before traffic
+generation. |
+| 2.3 | The bug is a route-selection error. Local address configuration
+assigns the prefix metric 256. The IPv6 netlink route handler defaults
+an unspecified metric to 1024. The routing table compares metrics when
+replacing a route and returns `ENOENT` when it finds no match for a
+change-only request. [Metric definitions](/home/sasha/linux-
+cve/include/uapi/linux/ipv6_route.h:61) · [Prefix
+creation](/home/sasha/linux-cve/net/ipv6/addrconf.c:2498) · [Netlink
+default](/home/sasha/linux-cve/net/ipv6/route.c:5710) · [Failed
+replacement](/home/sasha/linux-cve/net/ipv6/ip6_fib.c:1299) |
+| 2.4 | The explicit metric matches the route that this script creates
+in its client namespace. The change is confined to that route, and the
+before-and-after runtime check confirmed the intended result on both
+tunnel types. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `0a36a75c6818` introduced both the XFAIL branch and the
-`1` at the common IPv6 call site. Ancestry checks place its first
-mainline release at v5.14 and confirm it is in local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes` trailer. I
-followed its four explicit references. `99513cfa16c6` documented the
-original failure, `0a36a75c6818` added XFAIL, `0e02bf5de46a` corrected
-the PMTU expectation, and `3748939bce3f` supplied the IPv4 fourth
-argument to avoid a shell diagnostic. All four are ancestors of `HEAD`.
-|
-| 3.3 File history | Subsequent changes converted the test to unique
-namespaces (`c1516b3563ac`) and removed redundant `rp_filter`
-configuration (`50ad88d57631`). The common IPv6 XFAIL call survived
-both. |
-| 3.4 Author | The local `MAINTAINERS` lists Eric Dumazet and Jakub
-Kicinski under networking and Ido Schimmel under IPv4/IPv6. Dumazet’s
-path-limited history includes other network selftests, including PMTU
-exception coverage in `e5c8e301b497`. |
-| 3.5 Dependencies | The relevant prerequisite is the corrected IPv6
-expectation in `0e02bf5de46a`, present in the checkout. The candidate
-needs no companion patch or kernel networking change. |
+| 3.1 | Blame on both `HEAD` and the candidate’s parent attributes the
+faulty command to Alice Mikityanska’s `1d62b83fb751`, “selftests: net:
+Fix slow configurations in big_tcp_tunnels.sh.” Ancestry places its
+introduction in the v7.3 development cycle, by v7.3-rc1. It is an
+ancestor of this checkout. |
+| 3.2 | The original email explicitly identifies `1d62b83fb751` in a
+`Fixes` trailer. Its diff introduced the slow-machine branch and both
+route commands. Its message explains that slow configurations could
+produce zero BIG TCP packets, motivating the larger window. The file
+history from that commit through local `HEAD` contains no intervening
+change. [Introducing patch](https://patch.msgid.link/20260822120308.1165
+200-5-alice.kernel@fastmail.im) |
+| 3.3 | Earlier file history includes test creation (`5cb53743e1ff`),
+waiting for `netserver` (`dc170da3347e`), and two threshold adjustments
+(`bb42c16f489f`, `f7d0400bd345`). The candidate directly follows the
+slow-machine change in the file history. |
+| 3.4 | Haishuang Yan has prior IPv6 tunnel contributions, including
+`01f5bffad555` in `ip6_tunnel`. The local `MAINTAINERS` entry identifies
+Jakub Kicinski as a networking maintainer. Narcisa Vasile supplied the
+recorded review. |
+| 3.5 | The slow-machine setup is present. The candidate needs no
+companion patch, new helper, or interface change. The local script and
+the candidate’s parent have identical Git blobs. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion and revisions | `b4` located v1 and v2. Both have the
-same patch ID. V1 reports **40 passed, 0 failed**. Schimmel reviewed the
-change and questioned v1’s attribution to a later UDP/RAW socket fix.
-Dumazet corrected the changelog in v2. I found no objection to the code
-or stable nomination in either thread. [V1 and test results](https://lor
-e.kernel.org/netdev/20260907132423.3353361-1-edumazet@google.com/) · [Re
-view](https://lore.kernel.org/netdev/20260907153733.GA755346@shredder/)
-· [V2](https://lore.kernel.org/netdev/20260908091327.349091-1-
-edumazet@google.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that netdev, Schimmel, David
-Ahern, David Miller, Kicinski, Paolo Abeni, and Simon Horman were
-included. Schimmel supplied the review. |
-| 4.3 Bug report | Ahern’s original submission records failures in the
-plain and VRF variants of “mtu exception plus redirect.” The subsequent
-PMTU correction explains the intended result. I found no report
-identifying a particular deployed kernel regression missed by the stale
-XFAIL, and no affected-user count. [Original report](https://lore.kernel
-.org/netdev/20190524233707.19509-1-dsahern@kernel.org/) |
-| 4.4 Series | Both revisions were single patches. Hangbin Liu said he
-would rebase his own `log_test()` cleanup on this change, placing that
-work downstream of the candidate. [Follow-
-up](https://lore.kernel.org/netdev/ap91kK58_DL2P9DH@fedora/) |
-| 4.5 Stable history | Targeted stable-list searches found historical
-postings of the PMTU correction and the IPv4 argument workaround. I
-found no stable-specific nomination or objection for this candidate in
-those results. [PMTU correction](https://lore.kernel.org/stable/20210726
-153847.101750697@linuxfoundation.org/) · [IPv4 workaround](https://lore.
-kernel.org/stable/20211220143042.254284802@linuxfoundation.org/) |
+| 4.1 | `b4 dig` matched the exact patch ID and found one revision, v1,
+posted October 7, 2026. Narcisa Vasile reviewed it. Alice Mikityanska
+subsequently supplied `Tested-by: Alice Mikityanska
+<alice.kernel@fastmail.im>`. The four-message thread contains no
+objection, requested revision, or stable nomination. [Original thread](h
+ttps://lore.kernel.org/netdev/20261007014731.1277055-1-
+yanhaishuang@cmss.chinamobile.com/) · [Tested-by reply](https://lore.ker
+nel.org/netdev/a300a06d-89d0-4977-95aa-a0b3d375a8b4@app.fastmail.com/) |
+| 4.2 | Original recipients included networking maintainers David
+Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni, selftest
+maintainer Shuah Khan, Alice Mikityanska, Matthieu Baerts, Simon Horman,
+and the `netdev`, `linux-kselftest`, and `linux-kernel` lists. |
+| 4.3 | The submission itself reports the IPv6 error and the passing
+test. The earlier slow-machine series also links a CI run that recorded
+zero BIG TCP RX and TX packets with inner IPv6 and checksum offload
+disabled. That log documents why the setup matters. It predates the
+faulty route command. The number of affected users is unverified. [CI
+log](https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-
+dbg/results/751124/21-big-tcp-tunnels-sh/stdout) |
+| 4.4 | This was a standalone `[PATCH net]`. The author’s nearby bareudp
+coverage work was a separate series. |
+| 4.5 | A targeted stable-list archive search returned no matches. On
+the *earlier* slow-machine series, Paolo Abeni preferred `net-next` for
+selftest stability improvements. Matthieu Baerts cited the CI benefit
+and considered stable backporting optional. Those comments establish the
+limited urgency of this class of change. [Predecessor discussion](https:
+//lore.kernel.org/netdev/90a3231f-663b-4d24-b08a-
+28ea87a2c148@kernel.org/) |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `log_test()` and `check_exception()` are the only
-modified functions. |
-| 5.2 Callers | `check_exception()` contains both calls to `log_test()`.
-`do_test()` calls `check_exception()` at five checkpoints. Main runs
-legacy routing with and without VRF, then both nexthop-object variants
-when supported. |
-| 5.3 Callees | `check_exception()` queries routes with `ip` and matches
-the output with `grep`. `log_test()` consumes the match status, prints
-the result, and updates counters and `ret`. The script ends with `exit
-$ret`. |
-| 5.4 Reachability | The net selftests Makefile registers the script in
-`TEST_PROGS`. The kselftest runner uses the process exit status. An
-isolated IPv6 assertion failure can therefore produce a passing result
-for the entire script. [Test registration](/home/sasha/linux-
-cve/tools/testing/selftests/net/Makefile:50) ·
-[Runner](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:142) |
-| 5.5 Similar patterns | The neighboring `fib_tests.sh` logger already
-sets `ret=1` and increments `nfail` on an unexpected result. A search
-under the net selftests found `nxfail` only in `icmp_redirect.sh`.
-[Sibling logger](/home/sasha/linux-
-cve/tools/testing/selftests/net/fib_tests.sh:25) |
+| 5.1 | `do_test()` is the sole modified function. |
+| 5.2 | Its sole caller in this script is the top-level test loop,
+immediately after `setup_tunnel()`. The networking selftests Makefile
+registers the script in `TEST_PROGS`. [Caller](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:213) ·
+[Registration](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:16) |
+| 5.3 | `setup_tunnel()` assigns `2001:db8::2:2/112` to `tun0` without
+an explicit metric. `do_test()` sets the TSO sysctl, changes the route,
+runs `netperf`, then evaluates BIG TCP and SACK packet counts. Those
+assertions do not inspect `initcwnd`. [Address setup](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:76) ·
+[Assertions](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:180) |
+| 5.4 | The path is reachable by invoking the userspace selftest with
+its namespace and networking prerequisites. Route modification requires
+`CAP_NET_ADMIN` in the target network namespace. [Permission
+check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
+| 5.5 | A scoped search of `tools/testing/selftests/net` found only the
+paired IPv4 and IPv6 `route change … initcwnd` commands in this script.
+|
 
-### Phase 6 — Local tree applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout contains both the corrected PMTU assertion
-and the fourth argument that masks its failure. [Local assertion and
-logger call](/home/sasha/linux-
-cve/tools/testing/selftests/net/icmp_redirect.sh:308) |
-| 6.2 Application | The working file, the `HEAD` blob, and the
-candidate’s parent blob all match `b13c89a99ecb`. `git apply --check
---verbose` succeeded. No backport adjustment is needed. |
-| 6.3 Equivalent fixes | The file history and direct execution both
-confirm the false pass persists. The earlier IPv4 workaround and IPv6
-PMTU correction addressed different parts of the script. |
-
-### Phase 7 — Subsystem
+### Phase 6 — Applicability to the checkout
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for networking regression testing. The
-changed file is a userspace kselftest for IPv4/IPv6 redirect and PMTU
-behavior. Its direct impact is on test results. |
-| 7.2 Activity | The local 20-entry net-selftest history shows active
-maintenance, including a November 2026 subtest return-value fix
-(`1c7e736601bf`). This script’s most recent local change was in May
-2025. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+local script still omits the metric at line 148. |
+| 6.2 | `git apply --check --verbose` accepted the upstream diff. The
+local file and upstream preimage both have blob ID
+`cc0875e52fb967e624018a370cd83ad5caa434a0`. No backport adjustment is
+needed. |
+| 6.3 | Local file history and direct source inspection found no
+equivalent correction. The current command retains the failure verified
+in the focused runtime check. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** to production runtime. The affected component is
+the userspace networking regression suite. Its results matter to
+developers and CI operators validating stable kernels. |
+| 7.2 | The latest 20 commits touching `tools/testing/selftests/net`
+show active maintenance, including corrections to packet filtering, test
+return values, and packet-count validation. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Developers, stable testers, and CI systems running
-`net/icmp_redirect.sh`. |
-| 8.2 Trigger | An IPv6 route assertion returns `1`. The reporting error
-is deterministic. The complete network test creates four namespaces and
-configures links and routes, requiring network setup privileges; the
-reporting path can be exercised unprivileged with controlled route
-output. |
-| 8.3 Severity | **MEDIUM**. A failed IPv6 routing assertion can yield a
-successful test-program exit. No production crash, corruption, or
-security impact was established. |
-| 8.4 Trade-off | The benefit is restoring failure detection at all five
-IPv6 checkpoints in each routing mode. The risk is low because only
-result handling changes. Both the passing control and the IPv4 failure
-control retained their exit statuses. |
+| 8.1 | The affected population is operators running this BIG TCP tunnel
+selftest in slow-machine mode. |
+| 8.2 | The exact conditions are `KSFT_MACHINE_SLOW=yes`, inner IPv6
+traffic, and transmit checksum offload disabled. Four of the script’s 16
+tunnel combinations meet them. The metric mismatch reproduced
+deterministically in the focused VXLAN and Geneve checks. |
+| 8.3 | **MEDIUM for test validity, LOW for production impact.** The
+route update fails, yet packet counters can satisfy the pass criteria. A
+passing result therefore cannot establish that the requested initial
+window was used. |
+| 8.4 | The benefit is reliable setup for a known slow-machine test
+condition. Regression risk is very low because the patch supplies one
+verified route attribute inside the test namespace. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the demonstrated false
-pass, the presence of the PMTU prerequisite, the clean application, the
-reviewer’s endorsement, and the author’s successful full run. The
-limitation is scope: the benefit accrues to users of the selftest. I
-independently tested the reporting path with controlled route output. A
-live namespace run on this exact kernel remains unverified.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the defect exists locally, the failure and correction
+reproduced on both tunnel types, the original setup author tested the
+patch, and the diff applies unchanged. **Against:** the benefit is
+confined to selftest runs under specific conditions. **Unverified:** the
+affected-user count and a full traffic run on the checked-out kernel. |
+| 9.2 | The six stable-rule checks are recorded below. [Local stable-
+kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies. |
+| 9.4 | Backporting is warranted on technical merit. It restores a test
+condition this tree already intends to enforce, with a verified and
+tightly scoped correction. |
 
-**9.2 Record:** The six requested criteria, assessed against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9), are:
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Identical v1/v2 patch IDs, 40
-passing tests reported by the author, and a locally verified failure
-case. |
-| Fixes a real user-visible bug | PASS | A failed IPv6 assertion
-produced exit `0` and zero failures. |
-| Important issue | PASS | A false success defeats the regression check.
-This meets the documented provision for consequential correctness
-issues, at medium severity. |
-| Small and contained | PASS | One shell script, 2 insertions and 8
-deletions. |
-| No new feature or API | PASS | Removes obsolete test-result handling.
-|
-| Applies to the local tree | PASS | Exact parent blob match and
-successful apply check. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** The false pass is reproducible in v7.3.6, and the
-candidate corrects it without changing the routing behavior under test.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — local source establishes
+the metric, both tunnel checks confirmed the result, and the thread
+records independent testing. |
+| 2. Fixes a real user-affecting bug | **PASS** — the selftest emits a
+route error and can report success with incomplete setup. |
+| 3. Important issue | **PASS for regression-test validity** — a passing
+result can conceal failure to install a setting specifically introduced
+for slow machines. Production severity is low. |
+| 4. Small and contained | **PASS** — one command, one hunk, one script,
+`+2/−1`. |
+| 5. No new features or APIs | **PASS** — the change supplies an
+existing `ip route` argument. |
+| 6. Applies to this tree | **PASS** — exact preimage match and
+successful dry run. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject with path-limited Git history. Read the
-upstream commit object, complete message, and trailers; the v2 message
-ID matches the supplied link. |
-| 2 | Inspected `git show --numstat --patch` and every hunk. Confirmed
-one file, two modified functions, and the two top-level counter edits. |
-| 3 | Ran line-limited `git blame`, inspected all four referenced
-commits, checked ancestry with `git merge-base --is-ancestor`, and
-searched file and author history. The XFAIL introduction is absent from
-v5.13, present at v5.14-rc1, and present in `HEAD`. Checked maintainer
-roles against the local `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with the commit, revision, recipient, and mbox
-options. Read both threads and compared their `git patch-id --stable`
-results. Queried the stable archive by subject terms and commit ID.
-Direct web fetches were inaccessible, and some historical queries
-returned HTTP 503; exact-message `lei` queries recovered the 2019 and
-2021 discussions. |
-| 5 | With semcode unavailable, used `git grep` and read both functions,
-their callers, the Makefile registration, the kselftest runner, its
-status constants, and the sibling logger. Confirmed the runner maps exit
-`0` to pass. |
-| 6 | Checked `git describe HEAD`, `git rev-parse HEAD`, the Makefile
-version fields, file history, blob identities, and `git apply --check
---verbose`. All identify the expected v7.3.6 preimage. |
-| 7 | Read the latest 20 path-limited commits under
-`tools/testing/selftests/net` and compared them with the individual
-script history. |
-| 8 | Ran `bash -n` on both script versions. Exercised their actual
-`check_exception()`, `log_test()`, counters, and exit code with
-controlled `ip` output. A valid route exited `0` in both; an IPv4
-mismatch exited `1` in both; stale IPv6 PMTU changed from `[XFAIL]`/`0`
-to `[FAIL]`/`1`. The local process had no effective capabilities, so the
-full privileged topology run is **unverified locally**. |
-| 9 | Compared the observed behavior, diff size, test evidence, and
-application result against the checkout’s `Documentation/process/stable-
-kernel-rules.rst`. No claim about a missed production incident is needed
-for the decision. |
+| 1 | Checked the repository root, Makefile version, and `git describe
+HEAD`. Located the upstream object by path-limited subject search. Read
+the commit and parsed its four trailers with `git interpret-trailers`. |
+| 2 | Inspected the patch, numstat, and parent script. Confirmed one
+changed command in the inner-IPv6 slow-machine branch. |
+| 3 | Blamed lines 140–149 in the checkout and upstream parent. An
+initial blame range was malformed, then the numeric range succeeded.
+Read the introducing diff, checked release and `HEAD` ancestry with `git
+merge-base --is-ancestor`, and searched path-limited file, function, and
+author history. |
+| 4 | Ran `b4 dig` by commit with the default, `-a`, `-w`, and `-m`
+modes. Read the candidate and predecessor mailboxes. Direct web views
+were unavailable and archive GET searches returned HTTP 403. The mailbox
+POST searches succeeded for the general and netdev archives and returned
+“No results found” for the targeted stable query. Read the raw
+predecessor CI log. |
+| 5 | With no semcode tool available, inspected the Makefile, script,
+and sibling tests using scoped searches. Read the IPv6 prefix creation,
+route default, FIB replacement, networking permission check, and TCP
+initial-window lookup. |
+| 6 | Compared the Git blobs, checked the working file against `HEAD`,
+searched local history for related fixes, ran `git apply --check`, and
+ran `bash -n` on the patched script. All applicability and syntax checks
+passed. |
+| 7 | Checked the networking and kselftest `MAINTAINERS` entries and the
+last 20 commits under the networking selftests directory. |
+| 8 | On the running `7.3.4+deb14-amd64` host, tested the route in
+disposable namespaces on loopback, VXLAN, and Geneve. Each original
+command returned `ENOENT`. Each corrected route showed `metric 256
+initcwnd 100`. The tunnel and archive checks completed on retry after a
+sandbox startup space error. The full selftest returned kselftest skip
+code 4 because `netperf` was unavailable. |
+| 9 | Compared the documented stable rules with the observed failure,
+independent testing, local applicability, and test-only scope. The
+verdict does not depend on a full traffic run or an estimate of affected
+users. |
 
 **YES**
 
- tools/testing/selftests/net/icmp_redirect.sh | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ tools/testing/selftests/net/big_tcp_tunnels.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/icmp_redirect.sh b/tools/testing/selftests/net/icmp_redirect.sh
-index b13c89a99ecba..35357d02e823b 100755
---- a/tools/testing/selftests/net/icmp_redirect.sh
-+++ b/tools/testing/selftests/net/icmp_redirect.sh
-@@ -64,14 +64,10 @@ log_test()
- 	local rc=$1
- 	local expected=$2
- 	local msg="$3"
--	local xfail=$4
- 
- 	if [ ${rc} -eq ${expected} ]; then
- 		printf "TEST: %-60s  [ OK ]\n" "${msg}"
- 		nsuccess=$((nsuccess+1))
--	elif [ ${rc} -eq ${xfail} ]; then
--		printf "TEST: %-60s  [XFAIL]\n" "${msg}"
--		nxfail=$((nxfail+1))
+diff --git a/tools/testing/selftests/net/big_tcp_tunnels.sh b/tools/testing/selftests/net/big_tcp_tunnels.sh
+index cc0875e52fb96..fb43fed824e31 100755
+--- a/tools/testing/selftests/net/big_tcp_tunnels.sh
++++ b/tools/testing/selftests/net/big_tcp_tunnels.sh
+@@ -145,7 +145,8 @@ do_test() {
+ 			    route change 192.168.2.0/24 dev tun0 initcwnd 100
+ 		else
+ 			ip -netns "$CLIENT_NS" -6 \
+-			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100
++			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100 \
++			    metric 256
+ 		fi
  	else
- 		ret=1
- 		nfail=$((nfail+1))
-@@ -303,7 +299,7 @@ check_exception()
- 		ip -netns $h1 ro get ${H1_VRF_ARG} ${H2_N2_IP} | \
- 		grep -E -v 'mtu|redirected' | grep -q "cache"
- 	fi
--	log_test $? 0 "IPv4: ${desc}" 0
-+	log_test $? 0 "IPv4: ${desc}"
- 
- 	# No PMTU info for test "redirect" and "mtu exception plus redirect"
- 	if [ "$with_redirect" = "yes" ] && [ "$desc" != "redirect exception plus mtu" ]; then
-@@ -319,7 +315,7 @@ check_exception()
- 		ip -netns $h1 -6 ro get ${H1_VRF_ARG} ${H2_N2_IP6} | \
- 		grep -v "mtu" | grep -q "${R1_LLADDR}"
- 	fi
--	log_test $? 0 "IPv6: ${desc}" 1
-+	log_test $? 0 "IPv6: ${desc}"
- }
- 
- run_ping()
-@@ -485,7 +481,6 @@ which ping6 > /dev/null 2>&1 && ping6=$(which ping6) || ping6=$(which ping)
- ret=0
- nsuccess=0
- nfail=0
--nxfail=0
- 
- while getopts :pv o
- do
-@@ -530,6 +525,5 @@ fi
- 
- printf "\nTests passed: %3d\n" ${nsuccess}
- printf "Tests failed: %3d\n"   ${nfail}
--printf "Tests xfailed: %3d\n"  ${nxfail}
- 
- exit $ret
+ 		ip netns exec "$CLIENT_NS" \
 -- 
 2.53.0
 
