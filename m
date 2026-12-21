@@ -1,87 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843504;
-	b=OtDmcsS94Wsk2RhgCgNqdZnzD6Ruh6g61uuc/3k5YOvLUfRGbDWDndy8/6muCfBfi6mM
-	 Uur7luEyGrQ1QratVrp2Ojc73i2+FhXk+qNQS9o809TrJut5CCgT9y3sEy6V2NVFqdV2O
-	 RyaRednfBXP3M/JJXZh8jMilCAyHR5Q/YsvVfKYf/rCwRi/PRiP8QSf3BmSn2nfqcMw3V
-	 6AImWXfk1wuIBUPse4mQ7EppW6mVXqzP+5xZ4Cez70HJT3nohALBQxiqibvk+ztTsyfQI
-	 dt4NnVI9W7wWc784szQeWf/NWtsDa5DLCUUfzmKYwMYEVczMthdhesl3PEJjeaDjWPA==
+	t=1797844482;
+	b=BmbEgGg7Dy03qRQHuIlm7Mk4W3D3ex3O7LXtzvYf+fGHUL2y0Lu0uyi5zu70f/uQ2LdY
+	 ygozeh1JA6ehJyS0oTeHyxlQw3+VFv3KPNFnRLpOhpt0+vLAhBLurmmfsX0T4z/wSUl2e
+	 WDL5Knpy7Tb7JVCeOEqzqJEfcebUFSHwcK9Xh84K8y1hmb4SA2HTFxjgjemKsmQqSTaeh
+	 xh2eqOIROC1ilVSGAVNOSHodeLBdpKb+dlVS/41/qy9wlYJSFcA504YwSqyZH/voZMYDB
+	 ltwi3BnLYVrDVfcU3NpAhRUcQTyYREvA+DImsgCcuGW6FFgwfiTfQZCBzhz7jiUozNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843504;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ifVQUDeTyNfnAdSPpYGVvy8OyMP0HYDfGJl/JGY3YN8=;
-	b=fLNppFWPMwHXf91aHxFRrvE7wJUOmEbPN67Zc7PtNEXKDMHGWbNXlCJ2qxTZ0dWnL0Lx
-	 sc8UfJGLR2mpuY6T2yJmIjisFRwhWphSDzokkbddYgpS36wLLpSI6P7t5sjn4USDDkK9p
-	 5GYGtHiKzdbE0i41+kHa4lXN3KMZI7uFD5gPJKQyt+qjryIB38D0NmSI+KPLceJZ7+1e3
-	 x61a55QTymdbVdoUqflEjpXqBPPtWKynP8neZI9XefJ/KS1MY5LoDw6WiuDCe0V2lr5ID
-	 U3B70mXwnCCmK99cHBS+pfPCXV2m3/f99zP3KrnCiQJS8MxgNeqa/V9MAcjh4TaKQnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844482;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TQGYeVOaB87WcZYmpgH7e3clSzMfqf+VKnjJBMZ50mw=;
+	b=C5lr1o72xA2DMD6aeAf77HDqxqDCKErCiU4ZkQ2JzHQZ6FGgG9CHSRsK0HBvnKZQW5/q
+	 UrhFmUIKwejr16kzXYVCIvJy6vZgvn3VM8ZtT/paM1btTztDPZ8p+9K6YsfllDFeh8tR8
+	 VFRJCoikIWg5fLSYT9GLeNITO6Kjh1Ago+Y/lsKED5hiTwS8ymTnPGycGGEFUaF3HUEvZ
+	 ZDdKOVV8Z3/3GREoW/NNQ2vI6VZQegK/96mKR+ODFH9iO/WUcuJzApWYnrcFQJFn0C621
+	 M8Y95OmLOaBa+AlPMUXoZtaYYBSITAOcb+ikvJxgSzFXnEURhfHNlqA6doeIm/dP3Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X1Vvuxrc;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=osdev.it;
+	spf=pass smtp.mailfrom=osdev.it;
+	dkim=pass header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039DC606A336;
-	Mon, 21 Dec 2026 08:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039DC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF861606A338
+	for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 09:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF861606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osdev.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osdev.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X1Vvuxrc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797843500; bh=ifVQUDeTyNfnAdSPpYGVvy8OyMP0HYDfGJl/JGY3YN8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X1VvuxrcWqKgAHUZp4ic4BYxWdTr+hOLgtEPaxB1vV5Xbz4/g5GQpkCk/7osFmo4e
-	 IcBMU4RKQiBIfOpsrnsbB3r26p1skO66/LQyjTdoqmm3L9po/1l9tVI6WCicB16zh7
-	 TaCZxFwI9/ZdwCIoizZIrC24aMuQvMwLk/0TTdoQ=
-Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id E8DB7685; Mon, 21 Dec 2026 16:58:13 +0800
-X-QQ-mid: xmsmtpt1797843497tr2sagyjz
-Message-ID: <tencent_3EEC101CD59C1302E39A86093FF8028DEE08@qq.com>
-X-QQ-XMAILINFO: MhK4DKsBP06iKa6bdeiXS0lmbqWZwcNCfxWTS1Ha1UFiorE8K90LoEMTTFtzn7
-	 kAjrhLNIhtd4YX1Xc4mimvKV9zwIoDC6XpV9bAAQ3/nPZ1wqj463HZJYdQMP5tv7gisRAXepT6D3
-	 C+BhKNfbDtiD1d9+f3DQdjU1TY4X/pVuZ8Jcpd5XmLn52lQF1N04C/Gq/IYN/cc+rv6YmV2Wu7ba
-	 06eWkGhxC3gVHM3A+5YoppeOxYeoGM9ajjW1Yh5YS4vz+vB3xSzeKy64g8K/vv/0lAnp9917cdSy
-	 LmjFbU0Sxy91UW6UJc1RM2vdjMlw1x83Ul7T6JjFvRjilXaPFQJrsYJaJ5GOq6EiuK4AelN8FC9g
-	 rDL5wTBIAfr13EyaBFexTSGSCH1wDFkIpqokM+ILROe55Ht+6q/mHlgIuY6YBrVDsmR4XbUFZ5r9
-	 RKyQ9epWoi1ch1oGe91L78bW6jkmeTB0XVSYyn65eimBjoUgiw34XL7mMieDg14fvMUIkWLPia7O
-	 Nl8QCh3nkpMmaMonSLv4QiXNziu0yIULMYfJP0V/Z6gtg06VZXA2oMLUWTIQ3/VfjtnB5rG8V9vy
-	 RPQTYknowEKjS3qgLNUcyYfooyj+QZTI2aKZEGeWTbpYLliDTg8gJtfxGSvw80ElqSh6p18l2kWH
-	 jrVRRoQ7RBD3M/TMqCWMqmE6MQTQiKRUB7c4kp/vJLbO/3BuN+Yc0PzDMvEfqHK15w4aUZteenkW
-	 7kwzR0v1wr2XoooGYlVaWuEb6Cpgc4CYW6H4qKrYlS8vzGMXis+zZqbEo73jqvJd1cgyEF4p/jxq
-	 d8mNWBfFKO4tIy8UJrajijRZNh0zvZzS/lwXXtLKUwPfcO24HVXciYNr/qnmvrZk4ThpMmdi9tqw
-	 Iot5VWQRzrvaR//q1l2ybJoYDktClMDGigjWcQMpCl7rsn3zxeKJQnH+pkR2+aTEWQ/J5B6/sqPe
-	 BA1jdApaPZkfh9R84qRUX3Zt33Stao9YZSrXjQKB7of1fg2Cy7oYjOyU/1G38sjzPRIyYHa/3Zdu
-	 ezuGvJ+InavXU9rrtUKxa1yOle7rkg/dMScPwAvrX0qS1ZZ1RiyjqvIrrZ9amN0IaBSt8DhNLeSR
-	 3EkQHzW48w7vPSICM7kYfK62Tm4w==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Yunzhi Ke <1578597627@qq.com>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Simon Horman <horms@kernel.org>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] selftests: net: add SRv6 HMAC validation test
-Date: Mon, 21 Dec 2026 16:58:10 +0800
-X-OQ-MSGID: <20261221085810.1105-2-1578597627@qq.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261221082818.221-1-trueringeni@gmail.com>
-References: <20261221082818.221-1-trueringeni@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ
+DKIM-Signature: a=rsa-sha256; b=JggwrDzhtvFGfdngGFmPUnnw/cJtEFbItIDuQtK57jkvu7g7FWhwHZAG3zFHmGQtt3EnPPffsc4rmLIqu4onk3K5MSwc9MwR1phXVwX7zrH5HQURtcLt9xq9lrw/b7/Q9Mf7whoFlDxtjNmG1TJvpPsr0e0Zozof51Re10c8eHRkZP7L9jbcCRJVmRKRfuo/RBxfUb2jdnrSzrTcfjV8mmKwzZUfIurPIl4ob57HMG0YsgmdQ+OPlt/VPR/GQbMvCz2VIx1Y3xN0GNTswdhi8c7RUN/VecCCVNDzjBsaegGTz7hrBZ0KzLqikJfpm/ITIh9CBmU78m0DUy8EXXkgjg==; s=purelymail3; d=osdev.it; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=f0UyNLiQPaEPALVYoeC13vXYk9mga2ccXL31LDCLbbxtCApW8QCiU2xLJnWM045UE8cL+NLLf79nxjrNQtqE9drJ/wyeaEAI1zfU0dVHHseGnJPnnIaVNOvz7iksJJ8M7k6U9ZU4PMsOhDE/9FgDbVRWMPZpF6GiR/rX+m1ax+8va2rQ8I0eqK3bzW+ITHJAYKyJbqym6cCuB1VA5lhlRPzBUPlLFuHpB91Dgh6w1tCFmTH2W+AkwyT4M4R2E4YTsmgzlUQSRhTrxT6PG7y5lfwWtLdmYT8bxI/9RrV3ZyhMK3gb3f8M+l2g7BUnaK8qNN5u8gIlPhAl2dCvoR3VMg==; s=purelymail3; d=purelymail.com; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1915243:72369:null:purelymail
+X-Pm-Original-To: linux-kselftest@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1364916417;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
+Date: Mon, 21 Dec 2026 10:13:47 +0100
+From: Stefano Garzarella <sgarzare@osdev.it>
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
+	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
+	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
+	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayjsifAxj3psIYX8@sgarzare-osdev>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,349 +74,85 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 
-Add a self-contained test for the SRv6 HMAC receive path. It uses
-iproute2 and the Python 3 standard library only; no scapy or other
-third-party module, and no tcpdump.
+On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
+>On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+>> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
+>> > vsock network namespaces let a host put each VM in a namespace of its
+>> > own. A guest has no equivalent yet. It has a single G2H device that
+>> > cannot be assigned to a network namespace.
+>> >
+>> > This series lets a guest move that device into a network namespace. A
+>> > new generic netlink family, "vsock", supports the command
+>> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+>> > by fd or PID, or else to the namespace the request was sent from. The
+>> > namespace's existing ns_mode then decides who may use it: a "global"
+>> > namespace shares the device with every other global namespace, and a
+>> > "local" namespace keeps the host connection to itself. The device starts
+>> > out in the initial namespace, so until the command is issued global
+>> > namespaces see no change, and local namespaces still cannot use it.
+>> > There is no explicit unassign as assigning the device back to the
+>> > initial namespace is equivalent.
+>> >
+>> > The command requires CAP_NET_ADMIN in the initial user namespace, so
+>> > that an unprivileged user namespace cannot claim the device.
+>> >
+>> > Connections that can no longer reach the device after a move are reset,
+>> > so that a namespace which has lost access cannot keep using a socket it
+>> > opened while it still had access. They are reset the same way as when
+>> > the device is removed, so to the old namespace a move looks like an
+>> > unplug. The assignment holds a reference on the namespace, so deleting
+>> > that namespace does not move the device; only another assignment does.
+>> >
+>> > Because a move looks like an unplug, swept sockets share two known
+>> > issues with unplug and replug: connect() can fail with ECONNRESET and
+>> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+>> > still be sent once the device is reachable again. These will be
+>> > addressed in a separate series.
+>> >
+>> > A socket swept while connect() sleeps hits the same connect() vs reset
+>> > race as on unplug, which is fixed separately in net. This series builds
+>> > and applies without it:
+>> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+>> >
+>> > Transports opt in through a new netns_assign_allow flag. Only
+>> > virtio-vsock sets it here, because it is the only guest transport
+>> > that I am able to test against.
+>> >
+>> > Based off of Stefano's original series:
+>> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+>> >
+>> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+>> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+>> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+>> > ---
+>>
+>> [...]
+>>
+>> @Stefano, @Michal: do you want to give this version a look or do you
+>> want me to send out v10 with the Sashiko changes?
 
-The topology is tx -- rx -- dst, with rx forwarding between the two
-links. The test checks that:
+Really up to you. I'm off this week, but I'll try to provide some 
+feedbacks if I can. That said, it's top priority for me next week to 
+review this or v10.
 
-  - kernel encap with a valid HMAC TLV is delivered;
-  - kernel encap.red with a valid HMAC TLV is delivered;
-  - an SRH without HMAC is dropped when seg6_require_hmac=1;
-  - a signed SRH with Segments Left > Last Entry + 1 is dropped,
-    Ip6InHdrErrors is incremented, and an ICMPv6 Parameter Problem
-    (Type 4, Code 0, Pointer 43) is returned instead of forwarding the
-    packet to the address stored after the segment list;
-  - an SRH with Last Entry > (Hdr Ext Len / 2) - 1 and no HMAC TLV
-    (seg6_require_hmac=0) is dropped with the same ICMPv6 Parameter
-    Problem.
+>>
+>> The only kernel change in v10 will be the tap device net (pick
+>> sock_net() for tx, the device's net for rx).
+>>
+>> The rest is other odds and ends in vmtest.sh.
+>>
+>> Best,
+>> Bobby
+>
+>CC'ing Stefano's new email.
 
-The malformed SRHs are built with hmac/hashlib/struct and sent through
-AF_PACKET sockets. ICMPv6 and forwarded packets are captured with
-AF_PACKET sockets in the tx and dst namespaces, and Ip6InHdrErrors is
-read from /proc/net/snmp6. Namespaces and interfaces carry a per-run
-random suffix and are removed on exit.
+Thanks for that :-) I still have access to the other for now, but this 
+new one is better.
 
-On a kernel without the Last Entry/Segments Left fix, test 4 observes
-the malformed packet being forwarded (fwd > 0, icmp == 0) and test 5
-observes no ICMPv6 Parameter Problem, so the test fails; with the fix
-all five tests pass. The test skips (ksft_skip=4) when the kernel or
-iproute2 lacks SRv6 HMAC support.
-
-Signed-off-by: Yunzhi Ke <1578597627@qq.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/srv6_hmac_test.sh | 288 ++++++++++++++++++
- 2 files changed, 289 insertions(+)
- create mode 100755 tools/testing/selftests/net/srv6_hmac_test.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443..c041400ff 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -106,6 +106,7 @@ TEST_PROGS := \
- 	srv6_end_x_next_csid_l3vpn_test.sh \
- 	srv6_hencap_red_l3vpn_test.sh \
- 	srv6_hl2encap_red_l2vpn_test.sh \
-+	srv6_hmac_test.sh \
- 	srv6_iptunnel_cache.sh \
- 	stress_reuseport_listen.sh \
- 	tcp_ecmp_failover.sh \
-diff --git a/tools/testing/selftests/net/srv6_hmac_test.sh b/tools/testing/selftests/net/srv6_hmac_test.sh
-new file mode 100755
-index 000000000..9edf65091
---- /dev/null
-+++ b/tools/testing/selftests/net/srv6_hmac_test.sh
-@@ -0,0 +1,288 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# SRv6 HMAC receive-path test.
-+#
-+# Test 1: kernel encap + HMAC is delivered.
-+# Test 2: kernel encap.red + HMAC is delivered.
-+# Test 3: an SRH without HMAC is dropped when seg6_require_hmac=1.
-+# Test 4: a signed SRH with Segments Left > Last Entry + 1 is dropped,
-+#         Ip6InHdrErrors increases and an ICMPv6 Parameter Problem with
-+#         Code 0 and Pointer 43 (Segments Left) is returned.
-+# Test 5: an SRH with Last Entry > (Hdr Ext Len / 2) - 1 and no HMAC TLV is
-+#         dropped by the first condition of the same check (require_hmac=0),
-+#         with the same ICMPv6 Parameter Problem.
-+#
-+# Only iproute2 and the Python 3 standard library are used.
-+
-+set -u
-+
-+KSFT_SKIP=4
-+SUFFIX="$$-$RANDOM"
-+ns_tx="srv6hmac-tx-$SUFFIX"
-+ns_rx="srv6hmac-rx-$SUFFIX"
-+ns_dst="srv6hmac-dst-$SUFFIX"
-+veth_tx="a$SUFFIX"
-+veth_rx0="b$SUFFIX"
-+veth_rx1="c$SUFFIX"
-+veth_dst="d$SUFFIX"
-+SID="2001:db8:aa::1"
-+INNER="2001:db8:2::2"
-+SECRET="srv6-hmac-selftest"
-+TMPDIR=$(mktemp -d)
-+TXMAC=""
-+RXMAC0=""
-+RXMAC1=""
-+DSTMAC=""
-+
-+cleanup()
-+{
-+	ip netns del "$ns_tx" 2>/dev/null
-+	ip netns del "$ns_rx" 2>/dev/null
-+	ip netns del "$ns_dst" 2>/dev/null
-+	rm -rf "$TMPDIR"
-+}
-+trap cleanup EXIT
-+
-+skip()
-+{
-+	echo "1..0 # SKIP $*"
-+	exit $KSFT_SKIP
-+}
-+
-+command -v ip >/dev/null 2>&1 || skip "ip command not found"
-+command -v python3 >/dev/null 2>&1 || skip "python3 not found"
-+
-+ip netns del "$ns_tx" 2>/dev/null
-+ip netns del "$ns_rx" 2>/dev/null
-+ip netns del "$ns_dst" 2>/dev/null
-+ip netns add "$ns_tx" 2>/dev/null || skip "cannot create netns"
-+ip netns add "$ns_rx" 2>/dev/null || skip "cannot create netns"
-+ip netns add "$ns_dst" 2>/dev/null || skip "cannot create netns"
-+
-+if ! printf '%s\n' "$SECRET" | ip netns exec "$ns_rx" ip sr hmac set 1 sha256 >/dev/null 2>&1; then
-+	skip "SRv6 HMAC support not available"
-+fi
-+
-+ip link add "$veth_tx" type veth peer name "$veth_rx0"
-+ip link add "$veth_rx1" type veth peer name "$veth_dst"
-+ip link set "$veth_tx" netns "$ns_tx"
-+ip link set "$veth_rx0" netns "$ns_rx"
-+ip link set "$veth_rx1" netns "$ns_rx"
-+ip link set "$veth_dst" netns "$ns_dst"
-+for n in "$ns_tx" "$ns_rx" "$ns_dst"; do
-+	ip -n "$n" link set lo up
-+done
-+ip -n "$ns_tx" link set "$veth_tx" up
-+ip -n "$ns_rx" link set "$veth_rx0" up
-+ip -n "$ns_rx" link set "$veth_rx1" up
-+ip -n "$ns_dst" link set "$veth_dst" up
-+
-+TXMAC=$(ip -n "$ns_tx" link show "$veth_tx" | awk '/link\/ether/ {print $2}')
-+RXMAC0=$(ip -n "$ns_rx" link show "$veth_rx0" | awk '/link\/ether/ {print $2}')
-+RXMAC1=$(ip -n "$ns_rx" link show "$veth_rx1" | awk '/link\/ether/ {print $2}')
-+DSTMAC=$(ip -n "$ns_dst" link show "$veth_dst" | awk '/link\/ether/ {print $2}')
-+
-+ip -n "$ns_tx" addr add 2001:db8:1::1/64 nodad dev "$veth_tx"
-+ip -n "$ns_rx" addr add 2001:db8:1::2/64 nodad dev "$veth_rx0"
-+ip -n "$ns_rx" addr add "$SID"/128 nodad dev "$veth_rx0"
-+ip -n "$ns_rx" addr add 2001:db8:2::1/64 nodad dev "$veth_rx1"
-+ip -n "$ns_dst" addr add "$INNER"/64 nodad dev "$veth_dst"
-+
-+ip -n "$ns_tx" neigh add 2001:db8:1::2 lladdr "$RXMAC0" dev "$veth_tx" nud permanent
-+ip -n "$ns_tx" neigh add "$SID" lladdr "$RXMAC0" dev "$veth_tx" nud permanent
-+ip -n "$ns_rx" neigh add 2001:db8:1::1 lladdr "$TXMAC" dev "$veth_rx0" nud permanent
-+ip -n "$ns_rx" neigh add "$INNER" lladdr "$DSTMAC" dev "$veth_rx1" nud permanent
-+ip -n "$ns_dst" neigh add 2001:db8:2::1 lladdr "$RXMAC1" dev "$veth_dst" nud permanent
-+
-+ip netns exec "$ns_rx" sysctl -qw net.ipv6.conf.all.forwarding=1
-+ip netns exec "$ns_rx" sysctl -qw net.ipv6.conf.all.seg6_enabled=1
-+ip netns exec "$ns_rx" sysctl -qw net.ipv6.conf."$veth_rx0".seg6_enabled=1
-+ip netns exec "$ns_rx" sysctl -qw net.ipv6.conf."$veth_rx0".seg6_require_hmac=1
-+ip netns exec "$ns_tx" sysctl -qw net.ipv6.conf.all.seg6_enabled=1
-+ip netns exec "$ns_tx" sysctl -qw net.ipv6.conf."$veth_tx".seg6_enabled=1
-+printf '%s\n' "$SECRET" | ip netns exec "$ns_tx" ip sr hmac set 1 sha256 >/dev/null 2>&1
-+
-+ip -n "$ns_dst" -6 route add 2001:db8:1::/64 via 2001:db8:2::1 dev "$veth_dst" 2>/dev/null
-+ip -n "$ns_tx" -6 route add "$SID"/128 dev "$veth_tx"
-+
-+pass=0
-+fail=0
-+ok()  { echo "ok $1 - $2"; pass=$((pass + 1)); }
-+nok() { echo "not ok $1 - $2"; fail=$((fail + 1)); }
-+
-+flush_routes()
-+{
-+	ip -n "$ns_tx" -6 route flush dev "$veth_tx" 2>/dev/null
-+	ip -n "$ns_tx" -6 route add 2001:db8:1::/64 dev "$veth_tx" 2>/dev/null
-+	ip -n "$ns_tx" -6 route add "$SID"/128 dev "$veth_tx" 2>/dev/null
-+}
-+
-+run_icmp_listener()   # iface outfile seconds
-+{
-+	ip netns exec "$ns_tx" python3 - "$1" "$2" "$3" <<'PY' &
-+import socket, struct, sys, time
-+iface, out, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
-+s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(0x86dd))
-+s.bind((iface, 0))
-+s.settimeout(0.3)
-+end = time.time() + dur
-+n = 0
-+while time.time() < end:
-+    try:
-+        f = s.recv(65535)
-+    except socket.timeout:
-+        continue
-+    if len(f) < 14 + 40 + 8:
-+        continue
-+    if f[12:14] != b'\x86\xdd' or f[14+6] != 58:
-+        continue
-+    icmp = f[14+40:]
-+    if icmp[0] == 4 and icmp[1] == 0 and struct.unpack('!I', icmp[4:8])[0] == 43:
-+        n += 1
-+open(out, 'w').write(str(n))
-+PY
-+}
-+
-+run_fwd_listener()    # iface outfile seconds target
-+{
-+	ip netns exec "$ns_dst" python3 - "$1" "$2" "$3" "$4" <<'PY' &
-+import socket, struct, sys, time
-+iface, out, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
-+target = socket.inet_pton(socket.AF_INET6, sys.argv[4])
-+s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(0x86dd))
-+s.bind((iface, 0))
-+s.settimeout(0.3)
-+end = time.time() + dur
-+n = 0
-+while time.time() < end:
-+    try:
-+        f = s.recv(65535)
-+    except socket.timeout:
-+        continue
-+    if len(f) < 14 + 40:
-+        continue
-+    if f[12:14] != b'\x86\xdd':
-+        continue
-+    if f[14+24:14+40] == target:
-+        n += 1
-+open(out, 'w').write(str(n))
-+PY
-+}
-+
-+hdrerrors()
-+{
-+	ip netns exec "$ns_rx" cat /proc/net/snmp6 2>/dev/null |
-+		awk '$1 == "Ip6InHdrErrors" {print $2; exit}'
-+}
-+
-+# 1. encap + HMAC
-+flush_routes
-+ip -n "$ns_tx" -6 route add "$INNER"/128 encap seg6 mode encap \
-+	segs "$SID" hmac 1 src 2001:db8:1::1 dev "$veth_tx" 2>/dev/null
-+ip netns exec "$ns_tx" ping -6 -I 2001:db8:1::1 -c 1 -W 1 "$INNER" >/dev/null 2>&1
-+if ip netns exec "$ns_tx" ping -6 -I 2001:db8:1::1 -c 1 -W 2 "$INNER" >/dev/null 2>&1; then
-+	ok 1 "encap with HMAC is delivered"
-+else
-+	nok 1 "encap with HMAC is delivered"
-+fi
-+
-+# 2. encap.red + HMAC
-+flush_routes
-+ip -n "$ns_tx" -6 route add "$INNER"/128 encap seg6 mode encap.red \
-+	segs "$SID" hmac 1 src 2001:db8:1::1 dev "$veth_tx" 2>/dev/null
-+ip netns exec "$ns_tx" ping -6 -I 2001:db8:1::1 -c 1 -W 1 "$INNER" >/dev/null 2>&1
-+if ip netns exec "$ns_tx" ping -6 -I 2001:db8:1::1 -c 1 -W 2 "$INNER" >/dev/null 2>&1; then
-+	ok 2 "encap.red with HMAC is delivered"
-+else
-+	nok 2 "encap.red with HMAC is delivered"
-+fi
-+
-+# 3. SRH without HMAC is dropped when seg6_require_hmac=1
-+flush_routes
-+ip -n "$ns_tx" -6 route add "$INNER"/128 encap seg6 mode encap \
-+	segs "$SID" src 2001:db8:1::1 dev "$veth_tx" 2>/dev/null
-+if ip netns exec "$ns_tx" ping -6 -I 2001:db8:1::1 -c 1 -W 2 "$INNER" >/dev/null 2>&1; then
-+	nok 3 "SRH without HMAC is dropped when seg6_require_hmac=1"
-+else
-+	ok 3 "SRH without HMAC is dropped when seg6_require_hmac=1"
-+fi
-+
-+# helper: send raw SRH, listen for ICMP and forwarded packet
-+run_raw_case()
-+{
-+	local name=$1 sid=$2 hdrlen=$3 sl=$4 last=$5 flags=$6 body=$7 require=$8
-+	local icmpf="$TMPDIR/icmp-$name" fwdf="$TMPDIR/fwd-$name"
-+	local before after
-+	for i in all "$veth_rx0"; do
-+		ip netns exec "$ns_rx" sysctl -qw net.ipv6.conf.$i.seg6_require_hmac="$require"
-+	done
-+	before=$(hdrerrors)
-+	run_icmp_listener "$veth_tx" "$icmpf" 4
-+	run_fwd_listener "$veth_dst" "$fwdf" 4 "$INNER"
-+	sleep 1
-+	ip netns exec "$ns_tx" python3 - "$veth_tx" "$sid" "$hdrlen" "$sl" \
-+		"$last" "$flags" "$body" "$TXMAC" "$RXMAC0" <<'PY'
-+import socket, struct, sys
-+iface, sid, hdrlen, sl, last, flags, body, txmac, rxmac = sys.argv[1:10]
-+hdrlen = int(hdrlen); sl = int(sl); last = int(last); flags = int(flags)
-+def a6(s): return socket.inet_pton(socket.AF_INET6, s)
-+srh = struct.pack('!BBBBBBH', 59, hdrlen, 4, sl, last, flags, 0)
-+srh += bytes.fromhex(body)
-+outer = struct.pack('!IHBB', 6 << 28, len(srh), 43, 64) + a6('2001:db8:1::1') + a6(sid) + srh
-+f = struct.pack('!6s6sH', bytes.fromhex(rxmac.replace(':', '')),
-+                bytes.fromhex(txmac.replace(':', '')), 0x86dd) + outer
-+s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW); s.bind((iface, 0))
-+for _ in range(3): s.send(f)
-+PY
-+	sleep 4
-+	after=$(hdrerrors)
-+	[ -f "$icmpf" ] || echo 0 > "$icmpf"
-+	[ -f "$fwdf" ] || echo 0 > "$fwdf"
-+	echo "RAW $name icmp=$(cat "$icmpf") fwd=$(cat "$fwdf") hdrerrors=$((after - before))"
-+	RAW_NAME=$name
-+	RAW_ICMP=$(cat "$icmpf")
-+	RAW_FWD=$(cat "$fwdf")
-+	RAW_ERR=$((after - before))
-+}
-+
-+# 4. signed SRH with SL > Last Entry + 1 (valid HMAC, require_hmac=1)
-+# body: SID(16) + target(16) + TLV(40), hdrlen=9
-+BODY_SL=$(python3 - <<'PY'
-+import hashlib, hmac, struct, socket
-+def a6(s): return socket.inet_pton(socket.AF_INET6, s)
-+sid = a6('2001:db8:aa::1'); target = a6('2001:db8:2::2')
-+text = a6('2001:db8:1::1') + bytes([0, 8]) + struct.pack('!I', 1) + sid
-+mac = hmac.new(b'srv6-hmac-selftest', text, hashlib.sha256).digest()
-+body = struct.pack('!BBBBBBH', 59, 9, 4, 2, 0, 8, 0) + sid + target
-+body += struct.pack('!BBHI', 5, 38, 0, 1) + mac
-+# strip the 8-byte SRH header: the helper adds it
-+print(body[8:].hex())
-+PY
-+)
-+run_raw_case sl2 "2001:db8:aa::1" 9 2 0 8 "$BODY_SL" 1
-+if [ "$RAW_ICMP" -gt 0 ] && [ "$RAW_FWD" -eq 0 ] && [ "$RAW_ERR" -gt 0 ]; then
-+	ok 4 "SL > Last Entry + 1 is dropped with ICMPv6 Parameter Problem"
-+else
-+	nok 4 "SL check failed (icmp=$RAW_ICMP fwd=$RAW_FWD err=$RAW_ERR)"
-+fi
-+
-+# 5. Last Entry > (Hdr Ext Len / 2) - 1, SL=2, no HMAC TLV, require_hmac=0
-+# hdrlen=6 (56 bytes): segment[0] + 32 bytes; Last Entry=3 is invalid.
-+BODY_LE=$(python3 - <<'PY'
-+import struct, socket
-+def a6(s): return socket.inet_pton(socket.AF_INET6, s)
-+sid = a6('2001:db8:aa::1')
-+body = struct.pack('!BBBBBBH', 59, 6, 4, 2, 3, 0, 0) + sid + b'\x00' * 32
-+print(body[8:].hex())
-+PY
-+)
-+run_raw_case le "2001:db8:aa::1" 6 2 3 0 "$BODY_LE" 0
-+if [ "$RAW_ICMP" -gt 0 ] && [ "$RAW_ERR" -gt 0 ]; then
-+	ok 5 "Last Entry > (Hdr Ext Len / 2) - 1 is dropped with ICMPv6 Parameter Problem"
-+else
-+	nok 5 "Last Entry check failed (icmp=$RAW_ICMP err=$RAW_ERR)"
-+fi
-+
-+echo "1..5"
-+[ "$fail" -eq 0 ]
+Thanks,
+Stefano
 
