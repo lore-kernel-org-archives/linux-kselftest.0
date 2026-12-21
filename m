@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873918;
-	b=IMqk2e/5nMYOXmqzSt0XdsH3i/9xUq9p7FJx4DBNLl+JG7cD/IMfLpT0ufyS8VEv2mZd
-	 KRLj04hTwbHkPY8E72mCwADTmjJOsbvXn8oRAhClZ6Ed03LFOeWMTMbhriFr2xpJjv/o4
-	 l5CbYVK5gZIKcL6BucQnhWQdI8ST26FLsjEZvBoRIapKWbhbzealYOwUB3kN0tcFmXXrQ
-	 svWspX4mENtt7zm2kBYLW9GsF9xJJegRhO7p7/0JVzG3DzwsF+zX/AUuF8a7p9AnXl9N/
-	 CcYQUxdrHZWEt5fTEXxJpSwd9DEjVlZEjBjnbaxfvBh3hTJDAJu1Zdi92to5REi939w==
+	t=1797873942;
+	b=0Ow10/ClCzTfgAubj0Jho5F9gIpDmtD8GNamonGMj63M2ZvdzLgyTc1+SeSW46hE9iIU
+	 xrD/RjVjdjTCdRyqM/SvH4hG5+n5KG7oxT/ePalpZzNS+hPE8etdmZzxaKYLrzaP9AcGa
+	 y42Udqo8thrUVs7O3Yl7I+Pj/+gOvad6+O4RtYkPAwnsThPsHtRh+JvAGEjNecAFWooTf
+	 fFw2WkZ+U+NhKxZSSDxXNB2tmbJc6sT29enlCDY3WPI30mCvIkLNI8mi/qvd/J8W62Ehw
+	 EDuaNDr+LyPy6FecpllPgDvHCpCTfknXwm+pOfzUa4P09iBYqICo/qpdims8QicQ10Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qklFzOeiDpE3t594pMYnmMJFqQzmDKTWE/kXyq9jJrY=;
-	b=nWy1YEskabGrL+1MKSrwEmZNige38YIKISMUZkJ9RGfc/FHfGQ4Idjd9yFFXk+2mn+y2
-	 sGB8BgQk1HfsNeyEWgtaIISronx8n6nfVnjvn+K9K0ob94V2H7mSjFp1UCPbO6L+/jZ7F
-	 DrB6ErB17C8KdTilcY8fp1dGQT1AzMfCsb+mFVxYKCX53H/A3U1LIPA09CcGSpLSIwUmk
-	 +oxcDQ4OfDK1fpnbDyluI14tURI5J4BJzSS+nG4e/AxW8EJRqVQBqxdzu/pN+0cw0vYxs
-	 lb61kg24h9k13bFDoAQwI7DgXXk2ZUBtLyGPKvOf4u4AmWuPLj0mbXfrVvQiClNwcVg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
+	b=lhs5SHjzRKM6et/Ft8+CWB23jlpZF4sLTl9uXQxH+zmfw/0Co0vmIuivjzaro2lort6D
+	 oHSDBFWo+FK3tW8shxQciqO/KcIIl/1QDKtN40k5XUB77+buN3JEQyjMi98rgZcVYsq9Y
+	 fwX6cMul+MP/AoKTsTqxggde1zLZsDC1qq5JVdh8+58xDW8HANQydx8a4dphkNdChT3a/
+	 uqxyMGjzVuz8rWLxOBe/VnXa/tbyHDj0OOnalr94I6vsKMj1EqNWjUKuzb41sNs9GC9C4
+	 P68C3UvXekYc2T+qp057IXEfrUqiz9Dz7XtntAaJ0f5/wtXbyGr6nzv9JSZlw8GxrCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIA7zd1F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HhL/2fPh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCC2608903C;
-	Mon, 21 Dec 2026 17:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C9A60CF2D3;
+	Mon, 21 Dec 2026 17:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIA7zd1F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D171A1F000E7;
-	Mon, 21 Dec 2026 17:25:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhL/2fPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901981F000D9;
+	Mon, 21 Dec 2026 17:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873917;
-	bh=qklFzOeiDpE3t594pMYnmMJFqQzmDKTWE/kXyq9jJrY=;
+	s=k20260515; t=1797873942;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dIA7zd1FOm0vMibzOq6xypZQZruE15Lt5FxoTmh7l+6vmPIqatyNDHzAePm7gzl22
-	 KeKJuCAhYD7U7zdu5aux6dw2vTo+t2Q4Jfbrgyl2ZCf3Gkt9H+Yojyex/iY0FqM9/c
-	 9N5GS2LJ4AJmXMILNzoabejvZDOqKxVVtphBGlESn4Mgrxx9QgsC65RzpWjLYtLTbg
-	 5pF20/CbcrKDOhsnJ/uHxhggPFQKb7v5FspwZ/SZY1oeX5Ae74ljZGzdg+VnzzUT/V
-	 +fEGuIWos+tn68PXJTDPjsaHXev1+Ce8F/DNUDD1GO5yZvCCQJPdDiitYyL4HD+GTb
-	 gUK391l34g/9w==
+	b=HhL/2fPhUS2PmzQMn40Ea9e64+FWaR/1K/er4+ehItUJ5ZU47bD8Il+GRvZR4BFVR
+	 qqk7Gj6yfghiBDd4mXty0XmigMnFX5s2AoEf0j1tR4mGyw87OrN4a98kYhRkNUk/Wi
+	 35E+2EX0jDaotCcXn8e/8spEZiwjXuLdX8uBZfy38NwZHzvQDWcqXpZsxXD3pMRWU1
+	 gIIu0v48DEn23IOWdSh09tybMeXNxv/eYFvi36cFSvBb6iktWIq4nd33rszZJPo3G9
+	 hYrtYnQq1VpawLawStiQ/alxJPJuoEE5e6AZJhwf2YimOLxo1k5S07jwowX60xGZZP
+	 7PU8BL6yIpEEA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Aditya Sharma <adi.sharma@zohomail.in>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
 	shuah@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: netdevsim: Add FIB notification tests for nexthop objects
-Date: Mon, 21 Dec 2026 11:55:03 -0500
-Message-ID: <20261221171316.1184659-388-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test bpf_send_signal_task() from kernel thread context
+Date: Mon, 21 Dec 2026 11:55:15 -0500
+Message-ID: <20261221171316.1184659-400-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,283 +70,380 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Aditya Sharma <adi.sharma@zohomail.in>
 
-[ Upstream commit b5dc3fde8b92286a0cb06bf08e2ec0141cf867bb ]
+[ Upstream commit 2c79610f72bb880cbb42adacec5a4b1b335040bf ]
 
-Add IPv4 and IPv6 test cases that program a route that uses a nexthop
-object and check that two notifications are emitted for it, with the
-second one carrying the RTM_F_TRAP flag.
+The existing send_signal tests, including the _remote variants that
+exercise bpf_send_signal_task() with a caller-supplied target, all
+gate on
 
-The new route_nexthop_check() helper follows the same pattern as the
-existing route_{addition,deletion,replacement}_check() helpers.
+  if ((bpf_get_current_pid_tgid() >> 32) == pid)
 
-Without "ipv6: Hold RCU when emitting route hardware flags
-notification", the IPv6 test case passes, but triggers suspicious RCU
-usage splats. The IPv4 test case is added for completeness.
+so the BPF program only ever runs while current is the test process.
+The caller-context dimension is therefore untested, which is how
+bpf_send_signal_task() failing from kernel thread context went
+unnoticed.
 
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Link: https://patch.msgid.link/20261019140337.2886875-3-idosch@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Add a program attached to tp_btf/workqueue_execute_start, where
+current is always a kworker. It cannot filter on current, so it is
+driven by target_pid and gated on a kworker_test flag that only this
+test sets, and the test asserts the child receives the signal.
+Setting pid to 0 leaves the pre-existing programs in the skeleton
+inert. Workqueues run on their own, so nothing has to be triggered
+from userspace.
+
+Without removing the nmi_uaccess_okay() check, this test fails on x86.
+
+Signed-off-by: Aditya Sharma <adi.sharma@zohomail.in>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261001072449.1377267-3-adi.sharma@zohomail.in
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking: the companion IPv6 fix is in this tree, the
-selftest applies cleanly, and the netdevsim code path it exercises is
-present. My verdict is YES: this is the regression test for a fix this
-tree already carries.
+# Should 2c79610f72bb8 ("selftests/bpf: Test bpf_send_signal_task() from
+kernel thread context") go into 7.3.y?
+
+Yes. This is the selftest half of a two-patch series. The kernel fix
+from patch 1 is already in this tree, and the test applies cleanly.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Record: `selftests: netdevsim:`, verb "Add". Adds
-  IPv4/IPv6 tests for FIB hardware-flag notifications on routes that use
-  nexthop objects.
-- **1.2 Tags.** Record: SoB Ido Schimmel (author); Reviewed-by Eric
-  Dumazet and David Ahern; Link to the patch.msgid of patch 3 in the
-  thread (2/2 of the series); SoB Jakub Kicinski (net maintainer). It
-  has no Fixes:, Reported-by: or Cc: stable tag, which is expected for
-  this review.
-- **1.3 Body.** Record: the test adds a route with `nhid` and checks for
-  two notifications, the second carrying RTM_F_TRAP. The author says
-  that without "ipv6: Hold RCU when emitting route hardware flags
-  notification" the IPv6 case still passes but triggers suspicious RCU
-  usage splats. The IPv4 case is there for completeness.
-- **1.4 Hidden fix?** Record: no. It is a test only and changes no
-  kernel code. Its value is regression coverage for its companion fix
-  (patch 1/2).
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
+  test showing that `bpf_send_signal_task()` fails when called from
+  kernel thread context.
+- **1.2 Tags:** the author's SoB (Aditya Sharma) and Alexei
+  Starovoitov's SoB as BPF maintainer. Link points to msgid
+  `20261001072449.1377267-3`. There is no Fixes:, Reported-by:, Tested-
+  by: or Cc: stable tag.
+- **1.3 Body:** every existing send_signal program filters on
+  `current`'s pid. So nothing ever called the kfunc from a kworker, and
+  the `nmi_uaccess_okay()` bug went unnoticed. The commit says the test
+  "fails on x86" without the `nmi_uaccess_okay()` removal.
+- **1.4 Hidden fix?** No. It is purely a test, a regression test for a
+  specific kernel fix.
 
 ## Phase 2: Diff
 
-- **2.1 Scope.** Record: one file,
-  `tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh`,
-  +66/-0. It adds `route_nexthop_check()`, `ipv4_route_nexthop_test()`
-  and `ipv6_route_nexthop_test()`, and puts both tests in ALL_TESTS.
-- **2.2 Flow.** Record: the tests create a nexthop on dummy1, start `ip
-  monitor route`, add a route with `nhid`, kill the monitor, count
-  notifications with the existing `route_notify_check`, then clean up.
-- **2.3 Bug category.** Record: none. It is test coverage for the fix in
-  7c9cb1edaf8fd.
-- **2.4 Quality and risk.** Record: it follows the existing
-  `route_{addition,deletion,replacement}_check` pattern. It cannot cause
-  a kernel runtime regression.
+- **2.1 Scope:** two files, about +134/-0, selftests only, no kernel
+  code.
+  - `prog_tests/send_signal.c` gains `test_send_signal_kworker()` and a
+    new `send_signal_kworker` subtest.
+  - `progs/test_send_signal_kern.c` gains a `kworker_test` global and a
+    `SEC("tp_btf/workqueue_execute_start")` program.
+- **2.2 Behaviour:** the new BPF program runs in kworker context and
+  calls `bpf_task_from_pid()` and then `bpf_send_signal_task(target,
+  sig, PIDTYPE_TGID, 8)`. It sets `status = 1` on success. A forked
+  child waits for SIGUSR1 with `si_value` 8. Setting `pid = 0` keeps the
+  older programs in the skeleton inactive.
+- **2.3 Category:** test coverage for a logic fix. It does not fix a bug
+  itself.
+- **2.4 Quality:** small and self-contained.
+  - Error paths close every pipe, and the child is killed and reaped.
+  - The program only acts once: the `status != 0` gate stops it after
+    the first successful send.
+  - The parent waits at most 10 seconds.
+  - It adds no kernel runtime risk.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: the file comes from 19d36d2971e67 ("Add
-  fib_notifications test"), extended by 9ee53e37532f0 and 46f6569cf0754
-  (`kill_process`), all in this tree.
-- **3.2 Fixes tag.** Record: N/A for this commit. The companion
-  7c9cb1edaf8fd has `Fixes: 907eea486888` and Reported-by Sashiko.
-- **3.3 Related commits.** Record: the upstream parent b5dc3fde8b922~1
-  is 7c9cb1edaf8fd (patch 1/2). Its stable backport, 2c7d4e38337de, is
-  in this tree: `merge-base --is-ancestor` passed, so it shipped in
-  v7.3.6 or earlier.
-- **3.4 Author.** Record: Ido Schimmel wrote the netdevsim FIB offload
-  and notification code and this selftest.
-- **3.5 Dependencies.** Record: it uses `route_notify_check`,
-  `kill_process` (from `net/lib.sh`, sourced through
-  `forwarding/lib.sh:132`), `$IP` and dummy1, all present here. It
-  stands alone.
+- **3.1 Blame:** the code under test is `bpf_send_signal_common()`. The
+  `nmi_uaccess_okay()` check came from 8b401f9ed244, and testing the
+  supplied task instead of `current` came from 6280cf718db0.
+- **3.2 Fixes target:** this commit has no Fixes: tag. Its companion,
+  upstream 93bd472336ac, has `Fixes: 6280cf718db0`.
+- **3.3 File history:** the base commit c13339039891d ("Fix failure
+  paths in send_signal test") is already in this tree. On origin/master
+  the selftest sits directly on top of it.
+- **3.4 Author:** a contributor, not a maintainer. Only these two
+  commits, both in this series.
+- **3.5 Dependencies:** the test needs the kernel fix to pass on x86.
+  That fix is in this tree as 8d418195f5f9d (`git describe --contains`
+  gives v7.3.6~270). The helpers the test uses (`read_with_timeout`,
+  `sigusr1_siginfo_handler`, `sigusr1_received`) and the tracepoint
+  (`workqueue_execute_start`) exist here.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** Record: `b4 dig` found "[PATCH net 0/2] ipv6: Fix
-  suspicious RCU usage in route hardware flags notification", a v1 only,
-  sent to `net` (the fixes tree). Eric Dumazet and David Ahern reviewed
-  both patches, and patchwork-bot shows it applied.
-- **4.2 Reviewers.** Record: the net maintainers and the IPv6 and
-  nexthop experts reviewed it.
-- **4.3 Bug report.** Record: no bug report applies to this patch
-  itself. The fix's report came from Sashiko.
-- **4.4 Series.** Record: 2/2. Patch 1/2, the kernel fix, is already in
-  this tree.
-- **4.5 Stable discussion.** Record: grepping the thread for stable, NAK
-  or backport found nothing. No objections were raised.
+- **4.1:** `b4 dig -a` finds a single series, "[PATCH bpf-next v2 0/2]
+  bpf: Fix bpf_send_signal_task() from kernel thread context". This
+  commit is patch 2/2, the applied v2.
+- **4.2:** the thread was Cc'd to the bpf maintainers, the trace
+  maintainers (Steven Rostedt, Masami Hiramatsu), linux-kselftest and
+  Shuah Khan. Andrii Nakryiko wrote on 2026-10-23 that it "looks good to
+  me". The patchwork bot then reported it as applied.
+- **4.3:** there is no external bug report. The author found the problem
+  by code analysis.
+- **4.4:** patch 1/2 is the kernel fix, already in this tree. This patch
+  is its test.
+- **4.5:** the thread has no NAKs and no stable discussion.
 
-## Phase 5: Code semantics
+## Phase 5: Code reach
 
-- **5.1–5.4 Paths exercised.** Record: `nsim_fib6_rt_add` calls
-  `fib6_info_hw_flags_set` (`drivers/net/netdevsim/fib.c:671`) from the
-  `nsim_fib_event_work` workqueue. That is the exact path the fix's
-  splat came from, and it is present in this tree.
-- **5.5 Similar patterns.** Record: the IPv4 equivalent
-  (`fib_alias_hw_flags_set`) already holds RCU. The IPv4 test only adds
-  coverage.
+- **5.1:** the diff adds `test_send_signal_kworker()` and
+  `send_signal_kworker()`.
+- **5.2 / 5.3:** both kfuncs the program needs are available to tracing
+  programs in this tree. `bpf_task_from_pid` and `bpf_send_signal_task`
+  are in `generic_btf_ids` (`kernel/bpf/helpers.c:4892`, `:4896`). That
+  set is registered for `BPF_PROG_TYPE_TRACING` (`:5038`).
+- **5.4:** this is userspace test code, reachable only by running
+  test_progs.
+- **5.5:** the existing `_remote` subtests use the same pattern but
+  always gate on `current`.
 
-## Phase 6: This tree
+## Phase 6: This tree (v7.3.6)
 
-- **6.1 Tree.** Record: `v7.3.6`. The test file exists, is listed in the
-  netdevsim Makefile, and the fix it covers is present.
-- **6.2 Apply.** Record: `git show b5dc3fde8b922 | git apply --check`
-  returned rc=0, so it applies cleanly.
-- **6.3 Existing coverage.** Record: the tree has no nexthop
-  notification test today.
+- **6.1:** the fix is present. `bpf_send_signal_common()`
+  (`kernel/trace/bpf_trace.c:850`) no longer has the
+  `nmi_uaccess_okay()` check, so the test is expected to pass.
+- **6.2:** `git apply --check` on the upstream patch succeeds: it
+  applies cleanly.
+- **6.3:** the selftest is not in the tree yet (`merge-base --is-
+  ancestor` fails).
 
 ## Phase 7: Subsystem
 
-- **7.1–7.2.** Record: networking selftests (netdevsim). Only test
-  infrastructure is affected, so criticality is PERIPHERAL. The area is
-  actively maintained.
+- **7.1:** BPF selftests (tools/testing). They are not part of the
+  kernel at runtime.
+- **7.2:** the area is very active. 31 `selftests/bpf` commits have
+  already gone into v7.3..v7.3.6, including companion tests such as
+  "Test freeing a struct_ops map under a running prog".
 
 ## Phase 8: Impact and risk
 
-- **8.1–8.3.** Record: only kselftest and CI users are affected. It adds
-  regression coverage for an RCU fix already shipped in this tree, so
-  with lockdep/RCU debugging enabled, a regression of that fix would
-  show up.
-- **8.4.** Record: the benefit is modest (test coverage that matches a
-  backported fix). The kernel risk is zero. That trade-off favours
-  taking it.
+- **8.1 Who benefits:** anyone running BPF selftests on 7.3.y.
+- **8.2 What it guards:** a regression of the `bpf_send_signal_task()`
+  fix in later 7.3.y releases.
+- **8.3 Failure mode it addresses:** a test-coverage gap, not a kernel
+  failure, so severity is low.
+- **8.4 Risk:** essentially none, since no kernel code changes. The only
+  risk is a flaky test, which the 10 s timeout and the status gate
+  limit. Benefit is low to medium: it is regression coverage for a fix
+  that has already shipped.
 
-## Phase 9: Synthesis
+## Phase 9: Decision
 
-- **For:**
-  - It is the companion test (2/2) of a fix already in 7.3.6.
-  - It applies cleanly and needs no other commits.
-  - It went through net (the fixes tree) and was reviewed by Eric
-    Dumazet and David Ahern.
-  - It cannot affect kernel runtime.
-- **Against:** it fixes no bug itself, and the IPv6 case passes even
-  without the fix; the regression only shows as splats in dmesg.
-- **Stable checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: FAIL on its own, but it is the test for a real fix
-     already backported.
-  3. Important issue: N/A (test only).
-  4. Small and contained: PASS (+66 lines).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** selftests that accompany a fix already in the
-  stable tree, which stable routinely takes.
-- **Decision:** keeping the tree's selftests in step with the fix it
-  carries is worthwhile and carries no risk.
+- **9.1 Evidence:**
+  - For: companion test of a fix already backported here; applies
+    cleanly; zero runtime risk; the maintainer accepted it; the tree
+    routinely takes BPF selftests.
+  - Against: it does not fix a kernel bug by itself.
+- **9.2 Stable rules checklist:**
+  1. Correct and tested: PASS (maintainer-applied, reviewed by Andrii).
+  2. Real bug: PASS, as the test for one.
+  3. Important: PASS in the companion sense only. The underlying fix was
+     important enough to be backported.
+  4. Small: PASS.
+  5. No new feature: PASS (tests only).
+  6. Applies: PASS.
+- **9.3 Exception category:** selftest accompanying a backported fix.
+- **9.4 Verdict:** YES.
 
 ## Verification
-- [Phase 1] Read the commit message and tags; confirmed it is patch 2/2
-  of a net series.
-- [Phase 3] `git describe HEAD` gave v7.3.6. `git log` on the test file
-  found 19d36d2971e67, 9ee53e37532f0 and 46f6569cf0754.
-- [Phase 3] Found upstream commit b5dc3fde8b922; its parent is
-  7c9cb1edaf8fd. The backport 2c7d4e38337de is an ancestor of HEAD, and
-  its message carries `Fixes: 907eea486888` and Reported-by Sashiko.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m` produced the
-  thread, which has review replies from Eric Dumazet and David Ahern and
-  the patchwork-bot "applied" mail. No stable, NAK or backport remarks.
-- [Phase 5] `fib6_info_hw_flags_set` is called at
-  `drivers/net/netdevsim/fib.c:671` in this tree.
-- [Phase 6] `git apply --check` returned rc=0. `kill_process` is defined
-  at `tools/testing/selftests/net/lib.sh:555` and reachable via
-  `forwarding/lib.sh:132`. `fib_notifications.sh` is in the netdevsim
-  Makefile.
-- Not run: I did not execute the test in a VM on this tree.
+
+- [Phase 1] Tags: only SoBs and a Link:. The commit is the `-3` message
+  of a series whose `-2` is the kernel fix.
+- [Phase 2] Read the full diff: two selftest files, about 134 added
+  lines, no kernel code.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git show 8d418195f5f9d`: the backport of upstream
+  93bd472336ac, in v7.3.6. The local `bpf_send_signal_common()` has no
+  `nmi_uaccess_okay()` check.
+- [Phase 3] `git log origin/master`: upstream commit is 2c79610f72bb8,
+  directly on top of c13339039891d. c13339039891d is in HEAD;
+  2c79610f72bb8 is not.
+- [Phase 3] grep: `read_with_timeout`, `sigusr1_siginfo_handler`,
+  `sigusr1_received` and `TRACE_EVENT(workqueue_execute_start` all exist
+  locally.
+- [Phase 4] `b4 dig -a`: one series, v2 0/2. Read the thread mbox:
+  Andrii says "looks good to me", patchwork reports it applied, no NAK,
+  no stable discussion.
+- [Phase 5] grep of `kernel/bpf/helpers.c`: both kfuncs are in
+  `generic_btf_ids`, which is registered for TRACING.
+- [Phase 6] `git apply --check` on the format-patch: applies cleanly.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf/`: 31
+  commits.
+- UNVERIFIED: I did not build or run the BPF selftests on this tree.
 
 **YES**
 
- .../net/netdevsim/fib_notifications.sh        | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ .../selftests/bpf/prog_tests/send_signal.c    | 106 ++++++++++++++++++
+ .../bpf/progs/test_send_signal_kern.c         |  29 +++++
+ 2 files changed, 135 insertions(+)
 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh b/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-index 9896580c3d858..c49d6deb621a0 100755
---- a/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-+++ b/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-@@ -8,10 +8,12 @@ ALL_TESTS="
- 	ipv4_route_deletion_test
- 	ipv4_route_replacement_test
- 	ipv4_route_offload_failed_test
-+	ipv4_route_nexthop_test
- 	ipv6_route_addition_test
- 	ipv6_route_deletion_test
- 	ipv6_route_replacement_test
- 	ipv6_route_offload_failed_test
-+	ipv6_route_nexthop_test
- "
- 
- NETDEVSIM_PATH=/sys/bus/netdevsim/
-@@ -269,6 +271,50 @@ ipv4_route_offload_failed_test()
- 	log_test "IPv4 route offload failed"
+diff --git a/tools/testing/selftests/bpf/prog_tests/send_signal.c b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+index 7ac4d5a488aa5..ecec2ee8b19a9 100644
+--- a/tools/testing/selftests/bpf/prog_tests/send_signal.c
++++ b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+@@ -261,6 +261,110 @@ static void test_send_signal_nmi(bool signal_thread, bool remote)
+ 	test_send_signal_common(&attr, signal_thread, remote);
  }
  
-+route_nexthop_check()
++static void test_send_signal_kworker(void)
 +{
-+	local ip=$1; shift
-+	local route=$1; shift
-+	local nhid=$1; shift
-+	local expected_num_notifications=$1; shift
-+	local outfile
++	struct test_send_signal_kern *skel;
++	int pipe_c2p[2], pipe_p2c[2];
++	struct sigaction sa = {};
++	char buf[256];
++	int err = -1;
++	pid_t pid;
 +
-+	ip netns exec testns1 sysctl -qw net.$ip.fib_notify_on_flag_change=1
++	if (!ASSERT_OK(pipe(pipe_c2p), "pipe_c2p"))
++		return;
 +
-+	outfile=$(mktemp)
++	if (!ASSERT_OK(pipe(pipe_p2c), "pipe_p2c")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		return;
++	}
 +
-+	$IP monitor route &> $outfile &
-+	sleep 1
-+	$IP route add $route nhid $nhid
-+	sleep 1
-+	kill_process %%
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		close(pipe_p2c[1]);
++		return;
++	}
 +
-+	route_notify_check $outfile $expected_num_notifications
-+	rm -f $outfile
++	if (pid == 0) {
++		/* install signal handler and notify parent */
++		sa.sa_sigaction = sigusr1_siginfo_handler;
++		sa.sa_flags = SA_RESTART | SA_SIGINFO;
++		ASSERT_NEQ(sigaction(SIGUSR1, &sa, NULL), -1, "sigaction");
 +
-+	$IP route del $route nhid $nhid
++		close(pipe_c2p[0]); /* close read */
++		close(pipe_p2c[1]); /* close write */
++
++		/* notify parent signal handler is installed */
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		/* make sure parent enabled bpf program to send_signal */
++		ASSERT_EQ(read(pipe_p2c[0], buf, 1), 1, "pipe_read");
++
++		/*
++		 * The signal is sent from workqueue context, so nothing has
++		 * to be triggered from here.
++		 */
++		while (!sigusr1_received)
++			sleep(1);
++
++		buf[0] = sigusr1_received;
++
++		ASSERT_EQ(sigusr1_received, 8, "sigusr1_received");
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		exit(0);
++	}
++
++	close(pipe_c2p[1]); /* close write */
++	close(pipe_p2c[0]); /* close read */
++
++	skel = test_send_signal_kern__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		goto skel_open_load_failure;
++
++	/* wait until child signal handler installed */
++	ASSERT_EQ(read(pipe_c2p[0], buf, 1), 1, "pipe_read");
++
++	/* pid == 0 keeps the other programs of this skeleton inactive */
++	skel->bss->kworker_test = 1;
++	skel->bss->pid = 0;
++	skel->bss->sig = SIGUSR1;
++	skel->bss->target_pid = pid;
++
++	err = test_send_signal_kern__attach(skel);
++	if (!ASSERT_OK(err, "skel_attach")) {
++		err = -1;
++		goto destroy_skel;
++	}
++
++	/* notify child that bpf program can send_signal now */
++	ASSERT_EQ(write(pipe_p2c[1], buf, 1), 1, "pipe_write");
++
++	/* wait for result, workqueues run on their own */
++	err = read_with_timeout(pipe_c2p[0], buf, 1, 10 * 1000 * 1000);
++	if (!ASSERT_GT(err, 0, "reading pipe"))
++		goto destroy_skel;
++
++	ASSERT_EQ(buf[0], 8, "incorrect result");
++
++destroy_skel:
++	test_send_signal_kern__destroy(skel);
++skel_open_load_failure:
++	close(pipe_c2p[0]);
++	close(pipe_p2c[1]);
++	/*
++	 * Child is either about to exit cleanly or stuck in case of errors.
++	 * Nudge it to exit.
++	 */
++	kill(pid, SIGKILL);
++	wait(NULL);
 +}
 +
-+ipv4_route_nexthop_test()
-+{
-+	RET=0
-+
-+	local ip="ipv4"
-+	local route=192.0.2.0/24
-+	local nhid=1
-+
-+	$IP -4 nexthop add id $nhid dev dummy1
-+
-+	# Make sure two notifications will be emitted for a programmed route
-+	# that uses a nexthop object.
-+	local expected_num_notifications=2
-+	route_nexthop_check $ip $route $nhid $expected_num_notifications
-+
-+	$IP nexthop del id $nhid
-+
-+	log_test "IPv4 route with nexthop object"
-+}
-+
- ipv6_route_addition_test()
+ void test_send_signal(void)
  {
- 	RET=0
-@@ -385,6 +431,26 @@ ipv6_route_offload_failed_test()
- 	log_test "IPv6 route offload failed"
+ 	if (test__start_subtest("send_signal_tracepoint"))
+@@ -289,4 +393,6 @@ void test_send_signal(void)
+ 		test_send_signal_perf(true, true);
+ 	if (test__start_subtest("send_signal_nmi_thread_remote"))
+ 		test_send_signal_nmi(true, true);
++	if (test__start_subtest("send_signal_kworker"))
++		test_send_signal_kworker();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+index 176a355e30624..f9c4496d9fe11 100644
+--- a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
++++ b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+@@ -9,6 +9,7 @@ void bpf_task_release(struct task_struct *p) __ksym;
+ int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
+ 
+ __u32 sig = 0, pid = 0, status = 0, signal_thread = 0, target_pid = 0;
++__u32 kworker_test = 0;
+ 
+ static __always_inline int bpf_send_signal_test(void *ctx)
+ {
+@@ -60,6 +61,34 @@ int send_signal_tp_sched(void *ctx)
+ 	return bpf_send_signal_test(ctx);
  }
  
-+ipv6_route_nexthop_test()
++/*
++ * Send a signal to a task other than current, from a context where current
++ * is a kernel thread. No filtering on current is possible here, so this is
++ * driven by target_pid, and gated on kworker_test so that it stays inactive
++ * in the other tests.
++ */
++SEC("tp_btf/workqueue_execute_start")
++int send_signal_kworker(void *ctx)
 +{
-+	RET=0
++	struct task_struct *target_task;
++	int ret;
 +
-+	local ip="ipv6"
-+	local route=2001:db8:1::/64
-+	local nhid=1
++	if (status != 0 || !kworker_test || target_pid == 0)
++		return 0;
 +
-+	$IP -6 nexthop add id $nhid dev dummy1
++	target_task = bpf_task_from_pid(target_pid);
++	if (!target_task)
++		return 0;
 +
-+	# Make sure two notifications will be emitted for a programmed route
-+	# that uses a nexthop object.
-+	local expected_num_notifications=2
-+	route_nexthop_check $ip $route $nhid $expected_num_notifications
++	ret = bpf_send_signal_task(target_task, sig, PIDTYPE_TGID, 8);
++	bpf_task_release(target_task);
 +
-+	$IP nexthop del id $nhid
++	if (ret == 0)
++		status = 1;
 +
-+	log_test "IPv6 route with nexthop object"
++	return 0;
 +}
 +
- setup_prepare()
+ SEC("perf_event")
+ int send_signal_perf(void *ctx)
  {
- 	modprobe netdevsim &> /dev/null
 -- 
 2.53.0
 
