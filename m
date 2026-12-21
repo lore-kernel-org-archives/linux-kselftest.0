@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888955;
-	b=HLXa6U0UKBfSpndtGhvx0ZyAtDo944c3zYvvx8EA7h5FBkXw//Yb8fE45hT+oVuj6EIs
-	 z4toB132M5q3/TTCLa2IrJfgOYdo5cJrrp5PAggj7jAYYILRfnVR0ooKAafhq9EgZjccF
-	 os8OrXVa9SNOJjalC4kpw1WmRqlzL025xdYvmu2pezGLPRZ5lkKtdRgle61xksyCRS0k7
-	 iy167izt6DmilnAZTHIEpsvU8QgfcvcVmwhh2BEuxOudJMKWiIJ/HQV2qtkWDwPNFtAR2
-	 i83ItiJ0w0rsgdI0MyfwUrRc7GelLnx78/Tdn+auXFM2bJqSNboim6aystbsT59Bfmw==
+	t=1797888957;
+	b=BGaplM+i9HmM+WKtR4mT+cHdzrxArFZdQciza6DofCG0XPTJQmAduGNhRd8Na8VFUvC7
+	 54NpkI4VgteTgUig2xfzxX2mmMNCR4qt1/RucpVHnzYwU1L6aBTSWxjycMS9H73jT5gVT
+	 0Lr3sELwgLBh8Vc0TADZ5U7dyGIsS1b9ZPps4fd7g0/AlwJywB+uSCH+yrlYHrwrXNYbF
+	 S4WIeNkRqEgYhIzz6CYzacXPpgI+Nrqy+vefm5LsIE4vuuOML+smNfWQbuZ2MgEppvMIO
+	 EGh+WJU5gQu1fsunFw7ZIiPQ449SgsxP/aU+h8/e2pNCVh8B+eDpe6j5AOLLWgit3HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888957;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gFaaFb9dK/sfy0U6uMukfB2WLxJ2lr7zVG/YPCGIkAo=;
-	b=XhEKFEunlsghAD50Go9ReY9hbQXmkqyKtfsZtGzfvMb02k9q6na4QcpiLCJK2u/X1yud
-	 vkX1LI0SyzH34sFBrfqYr7BUn+VzZes5uf1HBZrEPImZYoHOK5CIOK9C8/6nuJ5D/3hPt
-	 cUT0UkJ6e1QhGV/wOIJE78MyMdQ95Yeb+J9395KdY19IEgLz05DR5TkG8vb+yNi4dJ6at
-	 VQv/HmXBcBl5HRSpmVtJFU5INZrzqly9ibd8v7mxpBlEt1UfRe5GdY0g1nmg+tNf1+yRh
-	 s6xyYq1ViMAZ/YQPm053/t3Mr5GUCLZeB1qiRcm68VP6N1MN9fFn1c8GunD97ptB5Gw==
+	bh=1so4Ytan77JbmOuoV4iMzPHoQld1I95dECtzbrGnq5I=;
+	b=oPAYVBoYr7GEP5j0ZeCKWAlWhNRr7/OMDUNdaRzq1EB4cf6HVvt2nKs4yL/jXYDt5mlD
+	 4uWE+fTtCl3OzahSWvTNWwJG3AA+ODWENxD3GFO6plrK0uhw8TcbfPCeXlXLPYVwPD62n
+	 ehB9BK68NvS9KONfnAFilZUM9M5WMS2L/Rd61YqHQC+Ub847D9ZZv+Sb5YvAoCXADwzI4
+	 xFzd6JfYcdsba8ZBi2OpLSReI39gEZYAdKOB/1cvL9TE1Yas1BfrfQVbmuRZ/J0ITMAjC
+	 x20ltZZc+n1zz9khBVgDIWin/IrMO8/YzKBV4kftXT3Jqu7tr9j+N6OKTyniFR9a2XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f2X+I/s0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9QLWWKc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC51E606A69A;
-	Mon, 21 Dec 2026 21:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED875606A6A4;
+	Mon, 21 Dec 2026 21:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2X+I/s0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E461F000D9;
-	Mon, 21 Dec 2026 21:35:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9QLWWKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91BD81F008B4;
+	Mon, 21 Dec 2026 21:35:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888955;
-	bh=gFaaFb9dK/sfy0U6uMukfB2WLxJ2lr7zVG/YPCGIkAo=;
+	s=k20260515; t=1797888956;
+	bh=1so4Ytan77JbmOuoV4iMzPHoQld1I95dECtzbrGnq5I=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=f2X+I/s0aDACd195foME66Rcjd4uYvAENbyJ124YAcS++fntLfpu3co1zCFe+AwYx
-	 vBa9L4ZXJ8gtQQq1umpeJJVixBEI6sMFiHc+Xmn+hV7iSstix/EWBbby5zbwpGU0tB
-	 tgb4Xq7adoS/qsA9BjaXT/39RevitV86cNNLFoudPiduTpZbcZP/pval+cvtlaXXA7
-	 qYyRkn4NVF92MHBQc2qCcUz0w7PeQEZP/JHjXWZJSqIGlX5QrZ9X0LVMxYd5l2kIhC
-	 kSS2y6zTGacBY3m3Rpx5eUtENxy/f5iNtXUVcdZ5JVwm8J0FUBpEWS1MEXzDvmmg4Y
-	 LU73EraQoC5Rw==
+	b=M9QLWWKcTILD5emq5Auoo3fy6m22zTQah0xg6o28sjASEluth11T55tm8Jq6v9F8z
+	 Lgaz6Lxq4HP7A4PXMhwv6GU2gpzM7Vztb1WmakdBieeJgCYf2IUBjFufsVfsoPoycF
+	 WXUipI4+TeZWzGLaY0zss9pDhiM095KLFHDG363nASpT2yVvb/weJmZ/PtUv5qOenA
+	 445hA0ZZMEi7mxO625YSeSepUOJgLtLespq2GTcPaI/mPNnedIvFVCFbIb2eHHL3Nt
+	 Oq00T54B7L3nlF65pgpS+1eBwdvSaKXgz0ksRjl6E2BoiOyLVg0vrI/JvJfDfejMEa
+	 sxttLgbwJxUCg==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 4/8] selftests/liveupdate: catch incorrect file
- accounting across kexec
+Subject: Re: [PATCH v3 5/8] kho: expose handover status in sysfs
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
@@ -62,292 +61,296 @@ Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, kernel-team@meta.com, 
  Breno Leitao <leitao@debian.org>, sashiko-bot@kernel.org
-In-Reply-To: <2d32f03a657786e0bd80ac64b6723c9ec1b9a1f0.1797802756.git.chris@chrisdown.name>
+In-Reply-To: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
 References: <cover.1797802756.git.chris@chrisdown.name>
- <2d32f03a657786e0bd80ac64b6723c9ec1b9a1f0.1797802756.git.chris@chrisdown.name>
+ <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
 Date: Mon, 21 Dec 2026 16:35:44 -0500
-Message-Id: <179788894483.2551658.3863805247396681837.b4-review@b4>
+Message-Id: <179788894484.2551658.13591868302091065676.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9201; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=bp8h1D9EbsR2vYOzXi/ucvPtRe4zaEQBnOJ55sS6cJk=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZuzmj9Wv8p9ShLqu5Ln6XF8BcwVBP/J40hj9
- bfb17Fbx+WJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbswAKCRC7dyhM23N6
- 3ilfD/9vtdyyjqkR3Yd9iR91b59AsjAe0738cw1d0if05tU7agIW/cxDh9pCDVQrZIpAO8Y/VQe
- nSejDeysgeK2RWCrjQembnznxjG+Gp0dveCr0YIM9hqAxtvxi2KnVSd+ngbCGkxeE/VKxVLKyjK
- TylBW4cYLCpmd7F5wja3KgdqNzZcfFSlP+wYDSdim9yC/UVS/18Fjz1vwk0MnaijbO5jR1bYK/w
- nkSEDm9NfYM0Jx6dHvXl/Qwm89WGhJYsoHrTknCTivKW1jMwiBtD9hKKaajd0ZJFD4/kxZjI+cG
- tSKC8mfy7z8sNCmGEOCvapKfRgO7/L7/TQh7aX5iCnHn9V1YSDEtzKcsgP+1YwYwHp3lUYBFXKx
- nbSJeL1SA7VWyAhbYVtaEADJD1b85qg8uI0rnY1cZP49Cfqx++ouXlimpiSwT/f7OWW/cwd8f9s
- +io5DfayZmVKTAztR+PKdY/MooHQ1Mn0ufeo8B0HpdcmaeCf/LQh+o8rAkvrHBNoa2etmBKI1oP
- Ro3IgyA7ZRJPvTw4dzAeMdY54nrBu2k4SJK9d22ql/RoKZsNYa7EpZkwwFVXVG2JjJZQ+rBCOQg
- 4oQ7Lbc92lP0Qh1pH5gxa2cUMcxEgIdK5SBvLJ89XqAbF58i4APUYYkMZh5+mv37vSAP/u9smNv
- jdh7eB0VwCVh2Cg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9233; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=YG1OfPkrHOaSBQg9wzIkPuJTDQbYQPmDjWoKlA72kZ4=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZu0wElbMmxab+hlB9mj+12GkAVTOWNieiUPJ
+ xww24ebNrKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbtAAKCRC7dyhM23N6
+ 3rR4EACuVYRUnOdtpIIVDs0AVddWy+aSW1pwjZ0U8IMTNy3RUP0YkgAevm+MXCqXOx9apm7Gl6B
+ NoWE4cYA29tyMBnlh3G+zy+3XgjKPa4ar4+U5Cb++0U/VaBMNCdBklvNRr9fhY5vT1eCxmVL0Ov
+ wh4AbbBCERK8P1XJMdvWKco5/pGyC09BO3+uXyZ1Y6vyNzx/47iOO7yQJkodND7Ct2bYzpIUdVg
+ ShUktSt5ikPsLr4Xx+RrkjPAHbPip+UNW5xwWSTgbur3/6uzXPjyv3y4Dp0R+DUszoG34aifqwv
+ njFIDbfJPl0dGczTiy4EJf446XStFlgX4WL60iVSVnSkyc/dlkxEimlu51mQCncpob9EmIQVHUr
+ iUtiMur/VEeo/osVRFjk8YSsrfKQCqxmiE+QHH1VWPJ1sQaC9SCejIJBifiaRW2Hn4bFT1hczmm
+ yoXND+y5qwwwcYLaTIzDxYn1MOMego6NG7Gc2HJkbHqHhrOKS1efZ7EL/G7bQ3S8xNAVEqmo3ZF
+ r55iPE+h3Vh2jFmMBF9J0MZu0a1bmciR2gDUU9k74auUTYRtES6YP6uM5TxpNGLIqALAS1cuUem
+ EsNm32gE/cTD/5uwwsmmPDjO57aGRhXVCkJGl4gP4b0ngx9uzcUmy3ezm+csYSmrAYU41/lboVG
+ stRWIai+r/wpt+w==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> Check that each retrieve is counted while the session is still open.
-> Finishing the session should count its unretrieved file as dropped,
-> while a file in an unclaimed session should still be held.
+> At Meta, our rollout needs to stop if the new kernel rejects the KHO
+> handover. For example, if it doesn't recognise the handover FDT's
+> compatible string, it can boot normally with all the preserved state
+> lost. LUO's incoming/state reads "none", as on a cold boot. We log
+> "disabling KHO revival", but our fleet collector reads procfs and sysfs
+> and can't rely on kernel logs from every host.
+> 
+> Add /sys/kernel/kho/incoming/state so the collector can tell a rejected
+> handover from an ordinary boot. "revived" means the kernel accepted the
+> handover and completed the preserved memory map walk. LUO reports the
+> outcome of restoring sessions separately.
+> 
+> The state starts as "none". kho_populate() sets it to "failed" as soon
+> as it is called, and kho_memory_init() only sets it to "revived" once
+> the preserved memory has been reserved, so the error paths in between
+> don't need to touch it.
+> 
+> KHO has no sysfs directory yet, so this adds /sys/kernel/kho in its own
+> file, kho_sysfs.c. It is set up separately from kho_init(), because
+> kho_init() returns early when KHO is disabled, and a rejected handover
+> still needs to be reported then.
 > 
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  tools/testing/selftests/liveupdate/Makefile   |   1 +
->  tools/testing/selftests/liveupdate/init.c     |   5 +
->  .../selftests/liveupdate/luo_handover_stats.c | 198 ++++++++++++++++++
->  .../selftests/liveupdate/run-vmtests.sh       |   1 +
->  tools/testing/selftests/liveupdate/vmtest.sh  |   2 +
->  5 files changed, 207 insertions(+)
->  create mode 100644 tools/testing/selftests/liveupdate/luo_handover_stats.c
+>  Documentation/ABI/testing/sysfs-kernel-kho    | 11 ++++
+>  .../ABI/testing/sysfs-kernel-liveupdate       |  3 ++
+>  Documentation/admin-guide/mm/kho.rst          |  8 +++
+>  MAINTAINERS                                   |  1 +
+>  kernel/liveupdate/Makefile                    |  3 +-
+>  kernel/liveupdate/kho_core.c                  | 16 ++++++
+>  kernel/liveupdate/kho_internal.h              |  8 +++
+>  kernel/liveupdate/kho_sysfs.c                 | 54 +++++++++++++++++++
+>  8 files changed, 103 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+>  create mode 100644 kernel/liveupdate/kho_sysfs.c
 >
-> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-> index 634211c66652..78a4419ff610 100644
-> --- a/tools/testing/selftests/liveupdate/Makefile
-> +++ b/tools/testing/selftests/liveupdate/Makefile
-> @@ -2,6 +2,7 @@
->  
->  TEST_GEN_PROGS += liveupdate
->  
-> +TEST_GEN_PROGS_EXTENDED += luo_handover_stats
->  TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
->  TEST_GEN_PROGS_EXTENDED += luo_multi_session
->  TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
-> diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
-> index fb08bd58b9b9..31bd8f0ec3a9 100644
-> --- a/tools/testing/selftests/liveupdate/init.c
-> +++ b/tools/testing/selftests/liveupdate/init.c
-> @@ -37,6 +37,11 @@ static int mount_filesystems(void)
->  		return -1;
->  	}
->  
-> +	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0) {
-> +		fprintf(stderr, "INIT: Failed to mount sysfs\n");
-> +		return -1;
-> +	}
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+> new file mode 100644
+> index 000000000000..f485c8fd994a
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
+> @@ -0,0 +1,11 @@
+> +What:		/sys/kernel/kho/incoming/state
+> +Date:		Dec 2026
+> +Contact:	liveupdate@lists.linux.dev
+> +Description:	read only
+> +		Status of the incoming KHO handover:
 > +
->  	return 0;
+> +		"none"     No handover was passed to this kernel.
+> +		"revived"  The kernel accepted the handover and completed
+> +		           the walk of its preserved memory map.
+
+Sounds like we are spilling some implementation details, perhaps:
+
+        - "revived": The kernel accepted the handover and reserved
+          the preserved memory
+
+
+> +		"failed"   The kernel rejected the handover.
+
+Same htmldocs indentation issue as patch 2
+
+> +Users:		system monitoring
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> index 1f9facc38bd8..886e8a8e155c 100644
+> --- a/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> +++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> @@ -19,6 +19,9 @@ Description:	read only
+>  		"deserialized"  The sessions can be retrieved.
+>  		"failed"        Deserialization failed. Opening
+>  		                /dev/liveupdate returns -EIO.
+> +
+> +		See /sys/kernel/kho/incoming/state for the status of
+> +		the underlying KHO handover.
+>  Users:		system monitoring
+>  
+>  What:		/sys/kernel/liveupdate/incoming/sessions/count
+> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+> index 2535606a0d27..51ecf29599b8 100644
+> --- a/Documentation/admin-guide/mm/kho.rst
+> +++ b/Documentation/admin-guide/mm/kho.rst
+> @@ -94,6 +94,14 @@ At scale, correlating crashes to the previous kernel version enables
+>  faster root cause analysis when issues only occur in specific kernel
+>  transition scenarios.
+>  
+> +sysfs Interfaces
+> +================
+> +
+> +``/sys/kernel/kho/incoming/state``
+> +    Status of the incoming KHO handover.
+> +
+> +See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
+> +
+>  debugfs Interfaces
+>  ==================
+>  
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 875e1f32d5e7..7219e457b330 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14800,6 +14800,7 @@ L:	linux-mm@kvack.org
+>  S:	Maintained
+>  C:	irc://irc.oftc.net/liveupdate
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+> +F:	Documentation/ABI/testing/sysfs-kernel-kho
+>  F:	Documentation/admin-guide/mm/kho.rst
+>  F:	Documentation/core-api/kho/*
+>  F:	drivers/of/kexec.c
+> diff --git a/kernel/liveupdate/Makefile b/kernel/liveupdate/Makefile
+> index 1db58ff72bfb..39e51344a373 100644
+> --- a/kernel/liveupdate/Makefile
+> +++ b/kernel/liveupdate/Makefile
+> @@ -2,7 +2,8 @@
+>  
+>  kho-y :=								\
+>  		kho_core.o					\
+> -		kho_block.o
+> +		kho_block.o					\
+> +		kho_sysfs.o
+
+kho-$(CONFIG_SYSFS) += kho_sysfs.o
+
+>  
+>  kho-$(CONFIG_KEXEC_HANDOVER_DEBUGFS) += kho_debugfs.o
+>  
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 22e4d11052cc..064ad54c8e91 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -102,11 +102,13 @@ struct kho_in {
+>  	phys_addr_t bootmem_phys;
+>  	char previous_release[__NEW_UTS_LEN + 1];
+>  	u32 kexec_count;
+> +	enum kho_incoming_state state;
+>  	struct kho_debugfs dbg;
+>  	struct kho_radix_tree radix_tree;
+>  };
+>  
+>  static struct kho_in kho_in = {
+> +	.state = KHO_INCOMING_NONE,
+>  };
+>  
+>  static const void *kho_get_fdt(void)
+> @@ -1782,6 +1784,11 @@ static __init int kho_out_fdt_setup(void)
+>  	return err;
 >  }
 >  
-> diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> +enum kho_incoming_state kho_in_state(void)
+> +{
+> +	return kho_in.state;
+> +}
+> +
+>  static void __init kho_in_kexec_metadata(void)
+>  {
+>  	struct kho_kexec_metadata *metadata;
+> @@ -2037,6 +2044,9 @@ void __init kho_memory_init(void)
+>  
+>  	if (is_kho_boot()) {
+>  		kho_mem_retrieve();
+> +		/* kho_mem_retrieve() drops the handover if it fails */
+> +		if (is_kho_boot())
+> +			kho_in.state = KHO_INCOMING_REVIVED;
+>  		return;
+>  	}
+>  
+> @@ -2058,6 +2068,12 @@ void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+>  	bool populated = false;
+>  	int err;
+>  
+> +	/*
+> +	 * A handover was passed, so report it as failed until
+> +	 * kho_memory_init() has reserved the preserved memory.
+> +	 */
+> +	kho_in.state = KHO_INCOMING_FAILED;
+
+We also have: early_init_dt_check_kho() and add_kho() that can fail and 
+leave state as "none", we should add a helper to set failed states there 
+as well.
+
+> +
+>  	/* Validate the input FDT */
+>  	fdt = early_memremap(fdt_phys, fdt_len);
+>  	if (!fdt) {
+> diff --git a/kernel/liveupdate/kho_internal.h b/kernel/liveupdate/kho_internal.h
+> index 5c3cc7ad784b..e0eec4260d4d 100644
+> --- a/kernel/liveupdate/kho_internal.h
+> +++ b/kernel/liveupdate/kho_internal.h
+> @@ -22,6 +22,14 @@ struct kho_debugfs {};
+>  extern struct kho_bootmem *kho_bootmem;
+>  extern unsigned int kho_bootmem_cnt;
+>  
+> +enum kho_incoming_state {
+> +	KHO_INCOMING_NONE,
+> +	KHO_INCOMING_REVIVED,
+> +	KHO_INCOMING_FAILED,
+> +};
+> +
+> +enum kho_incoming_state kho_in_state(void);
+> +
+>  #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+>  void kho_debugfs_init(void);
+>  void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
+> diff --git a/kernel/liveupdate/kho_sysfs.c b/kernel/liveupdate/kho_sysfs.c
 > new file mode 100644
-> index 000000000000..c465a938ec99
+> index 000000000000..8b9a70f171af
 > --- /dev/null
-> +++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> @@ -0,0 +1,198 @@
+> +++ b/kernel/liveupdate/kho_sysfs.c
+> @@ -0,0 +1,54 @@
 > +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * kho_sysfs.c - kexec handover sysfs interfaces
+> + */
 > +
-> +/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-> +
-> +#include <fcntl.h>
-> +#include <limits.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +#include <libliveupdate.h>
-> +
-> +#define LUO_DIR "/sys/kernel/liveupdate/"
-> +
-> +#define SESSION_CLAIMED "stats-claimed"
-> +#define SESSION_UNCLAIMED "stats-unclaimed"
-> +
-> +#define MFD_RETRIEVED_TOKEN 0x51
-> +#define MFD_DROPPED_TOKEN 0x52
-> +#define MFD_UNCLAIMED_TOKEN 0x53
-> +
-> +#define MFD_RETRIEVED_DATA "retrieved before finish"
-> +#define MFD_DROPPED_DATA "never retrieved"
-> +#define MFD_UNCLAIMED_DATA "session never retrieved"
-> +
-> +#define STATE_SESSION_NAME "handover_stats_state"
-> +#define STATE_MEMFD_TOKEN 997
-> +
-> +/* The first open starts deserialization. */
-> +static char state_before_open[16];
-> +
-> +static void read_luo(const char *name, char *buf, size_t len)
-> +{
-> +	char path[128];
-> +	ssize_t n;
-> +	int fd;
-> +
-> +	snprintf(path, sizeof(path), LUO_DIR "%s", name);
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		fail_exit("open %s", path);
-> +
-> +	n = read(fd, buf, len - 1);
-> +	if (n < 0)
-> +		fail_exit("read %s", path);
-> +	close(fd);
-> +
-> +	/* A full buffer could hide the rest of a malformed value */
-> +	if ((size_t)n == len - 1)
-> +		ksft_exit_fail_msg("%s is longer than %zu bytes\n", path,
-> +				   len - 2);
-> +
-> +	buf[n] = '\0';
-> +	if (n > 0 && buf[n - 1] == '\n')
-> +		buf[n - 1] = '\0';
-> +}
-> +
-> +static void expect_state(const char *state, const char *expected)
-> +{
-> +	if (strcmp(state, expected))
-> +		ksft_exit_fail_msg("state is '%s', expected '%s'\n", state,
-> +				   expected);
-> +}
-> +
-> +static unsigned long long read_number(const char *name)
-> +{
-> +	unsigned long long val = 0;
-> +	char buf[32];
-> +	char *p;
-> +
-> +	read_luo(name, buf, sizeof(buf));
-> +	for (p = buf; *p >= '0' && *p <= '9'; p++) {
-> +		if (val > (ULLONG_MAX - (*p - '0')) / 10)
-> +			break;
-> +		val = val * 10 + (*p - '0');
-> +	}
-> +	if (p == buf || *p)
-> +		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
-> +				   LUO_DIR, name, buf);
-> +	return val;
-> +}
-> +
-> +static void expect_count(const char *name, unsigned long long expected)
-> +{
-> +	unsigned long long val = read_number(name);
-> +
-> +	if (val != expected)
-> +		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
-> +				   expected);
-> +}
-> +
-> +static void expect_counts(long retrieved, long dropped)
+> +#include <linux/init.h>
+> +#include <linux/kobject.h>
+> +#include <linux/sysfs.h>
+> +#include "kho_internal.h"
 
-Nit: use unsigned long long here to match expect_count().
-
-> +{
-> +	char state[16];
-> +
-> +	read_luo("incoming/state", state, sizeof(state));
-> +	expect_state(state, "deserialized");
-> +
-> +	/* Three sessions, including the one carrying the test stage. */
-> +	expect_count("incoming/sessions/count", 3);
-> +	expect_count("incoming/files/count", 4);
-> +	expect_count("incoming/files/retrieved", retrieved);
-> +	expect_count("incoming/files/failed", 0);
-> +	expect_count("incoming/files/dropped", dropped);
-> +}
-> +
-> +static void run_stage_1(int luo_fd)
-> +{
-> +	int claimed_fd, unclaimed_fd;
-> +
-> +	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
-> +	expect_state(state_before_open, "none");
-> +	expect_count("incoming/sessions/count", 0);
-> +	expect_count("incoming/files/count", 0);
-> +
-> +	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
-> +
-> +	ksft_print_msg("[STAGE 1] Preserving two memfds in '%s'...\n",
-> +		       SESSION_CLAIMED);
-> +	claimed_fd = luo_create_session(luo_fd, SESSION_CLAIMED);
-> +	if (claimed_fd < 0)
-> +		fail_exit("luo_create_session for '%s'", SESSION_CLAIMED);
-> +	if (create_and_preserve_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
-> +				      MFD_RETRIEVED_DATA) < 0)
-> +		fail_exit("create_and_preserve_memfd for token %#x",
-> +			  MFD_RETRIEVED_TOKEN);
-> +	if (create_and_preserve_memfd(claimed_fd, MFD_DROPPED_TOKEN,
-> +				      MFD_DROPPED_DATA) < 0)
-> +		fail_exit("create_and_preserve_memfd for token %#x",
-> +			  MFD_DROPPED_TOKEN);
-> +
-> +	ksft_print_msg("[STAGE 1] Preserving one memfd in '%s'...\n",
-> +		       SESSION_UNCLAIMED);
-> +	unclaimed_fd = luo_create_session(luo_fd, SESSION_UNCLAIMED);
-> +	if (unclaimed_fd < 0)
-> +		fail_exit("luo_create_session for '%s'", SESSION_UNCLAIMED);
-> +	if (create_and_preserve_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
-> +				      MFD_UNCLAIMED_DATA) < 0)
-> +		fail_exit("create_and_preserve_memfd for token %#x",
-> +			  MFD_UNCLAIMED_TOKEN);
-> +
-> +	close(luo_fd);
-> +	daemonize_and_wait();
-> +}
-> +
-> +static void run_stage_2(int luo_fd, int state_session_fd)
-> +{
-> +	int claimed_fd, mfd, stage;
-> +
-> +	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
-> +	expect_state(state_before_open, "pending");
-> +	expect_counts(0, 0);
-> +
-> +	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
-> +	if (stage != 2)
-> +		fail_exit("Expected stage 2, but state file contains %d", stage);
-> +
-> +	/* The retrieve must count before the session finishes. */
-> +	expect_counts(1, 0);
-> +
-> +	ksft_print_msg("[STAGE 2] Retrieving one of the two memfds in '%s'...\n",
-> +		       SESSION_CLAIMED);
-> +	claimed_fd = luo_retrieve_session(luo_fd, SESSION_CLAIMED);
-> +	if (claimed_fd < 0)
-> +		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
-> +
-> +	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
-> +				       MFD_RETRIEVED_DATA);
-> +	if (mfd < 0)
-> +		fail_exit("restore_and_verify_memfd for token %#x",
-> +			  MFD_RETRIEVED_TOKEN);
-> +	close(mfd);
-> +	expect_counts(2, 0);
-
-Worth also retrieving MFD_RETRIEVED_TOKEN a second time (checking 
-files/retrieved stays 2) and calling luo_session_retrieve_fd() with an 
-unknown token (expecting -ENOENT and files/failed staying 0), to cover 
-both cases documented in patch 3.
+Nit: IWYU, please include <linux/errno.h> for -ENOMEM.
 
 > +
-> +	ksft_print_msg("[STAGE 2] Finishing '%s'...\n", SESSION_CLAIMED);
-> +	if (luo_session_finish(claimed_fd) < 0)
-> +		fail_exit("luo_session_finish for '%s'", SESSION_CLAIMED);
-> +	close(claimed_fd);
+> +static const char * const kho_incoming_state_names[] = {
+> +	[KHO_INCOMING_NONE]	= "none",
+> +	[KHO_INCOMING_REVIVED]	= "revived",
+> +	[KHO_INCOMING_FAILED]	= "failed",
+> +};
 > +
-> +	expect_counts(2, 1);
-> +
-> +	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
-> +	if (luo_session_finish(state_session_fd) < 0)
-> +		fail_exit("luo_session_finish for state session");
-> +	close(state_session_fd);
-> +
-> +	/* Finishing the state session must not drop anything. */
-> +	expect_counts(2, 1);
-> +
-> +	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
-> +}
-> +
-> +int main(int argc, char *argv[])
+> +static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+> +			  char *buf)
 > +{
-> +	read_luo("incoming/state", state_before_open, sizeof(state_before_open));
-> +
-> +	return luo_test(argc, argv, STATE_SESSION_NAME,
-> +			run_stage_1, run_stage_2);
+> +	return sysfs_emit(buf, "%s\n", kho_incoming_state_names[kho_in_state()]);
 > +}
+> +static struct kobj_attribute state_attr = __ATTR_RO(state);
+> +
+> +static struct attribute *incoming_attrs[] = {
+> +	&state_attr.attr,
+> +	NULL
+> +};
+> +
+> +static const struct attribute_group incoming_group = {
+> +	.name	= "incoming",
+> +	.attrs	= incoming_attrs,
+> +};
+> +
+> +/*
+> + * Set up separately from kho_init(), because kho_init() returns early
+> + * when KHO is disabled, and a rejected handover still needs to be
+> + * reported then.
+> + */
+> +static int __init kho_sysfs_init(void)
+> +{
+> +	struct kobject *kho_kobj;
+> +	int err;
+> +
+> +	kho_kobj = kobject_create_and_add("kho", kernel_kobj);
+> +	if (!kho_kobj)
+> +		return -ENOMEM;
+> +
+> +	err = sysfs_create_group(kho_kobj, &incoming_group);
+> +	if (err)
+> +		kobject_put(kho_kobj);
+> +
+> +	return err;
+> +}
+> +late_initcall(kho_sysfs_init);
 
-Calling read_luo() before luo_test() fails instead of skipping when LUO 
-is disabled (or /sys is unavailable). Save any open error here and check 
-it in stage 1/2 (skip if /sys/kernel is missing, fail otherwise).
-
-With the patch 3 change, please also snapshot sessions/count and 
-files/count here and check they are 0/0 in stage 1 and 3/4 before open 
-in stage 2.
+I would call from kho_init().
 
 -- 
 Pasha
