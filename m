@@ -1,47 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940478;
-	b=syp/0Myx66gXodqv07Zj8FCvNl5ZYTvwpcOEGsC7VBJllsWQdxE9R3OnQwMmCqvjOrx4
-	 RyNZ4Y1M9FgqUtI7ur16kg3gYvWSNBtEDV3tfWZ8ySwNDgSlL6Y0V0lh1b4xCiJsq1IQW
-	 dquTBVwhEhSNbpeUKCbKbiKiBuI+KDvJZKlZV5UeHQB+ZINjLRYQvJpIAThFcJ1/zOF1/
-	 GygzgH59QvEsspioMcJbeidQmBM4lmYd3g1HRIV38FqLECaFkyIG6dKcORIqI6mhM6uij
-	 tnXkGKB+1mMtdzGQRlY8whGGaqa4xJPsk2F68xcu772J8KV6rxGOdPELuhfqgT2yijg==
+	t=1797944691;
+	b=XQRJ+IfMhu8ijzOdO8RFjyrBJNL/JrC2J3noYmYxcEHGyWxhRQ+U7OW3y4eF1MNzIBfu
+	 dyp4OfQpbPXlTWV3KvchjUSF3gZQt7bfUvo6VH3+vtekHOIm9sVf6tM/3HGdAG8hDfRPm
+	 tD/+ntcr91U5ylDnqFUGSbpnIdA4hl2pEIOAwi+ZyqyIRsFsB5IAXnK402i9p3xd92RGZ
+	 HOz4S1JMLrVIGNn1uL/k+PBg6GfiUVDHZEhyI+PnZyh1SPcKi1ueAFfmPrsQryTthNJq/
+	 5yN2WBwHjTSrxWwMplhRgzqy21PK5kXpm3OQIHxmeqE8FU3uAS/gbN6tdN9MA0sGU/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940478;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
-	b=Ol9pp7zaqLiA6p18ftAOQVkRGPWTveTSKwruFe3iykW/s8wPUkH6pp+cxG8IRIN/ngxy
-	 DPYMaOFbvj2iYXEOPzohZQLv21GXjpG4rMyjjHVK+3xItJHrSdRaTQ7Y1eudnCzFhwXBy
-	 ZU6XQkyhRj3yQeaC6MUii8Mpe3CjOQI5ikVh61RipK6wceM8+Fx4BdGOcyuUqyfor7CRE
-	 y7vR2uRmX0GdMqSqog3dB9KMWvpnhdQ/x+W/NsqbzKjCkSC8dDOm5MaVv9NFyk+O/mvOj
-	 XjbzUaJq36eqep8uQAePu0Da5Vj9m777eOlyqZ8GgK8clNyN31rYsenbNv3GXffkEMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944691;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	b=4k1uG1eoEMmQRoATnjl9UYJSYyuQq/dylg7H6uUU5dmeWTV+XiIhSgcrKJnqnkFVzH1z
+	 EYWMSfG2nkNY4PzdtGifdcIEE2//aSr/ap0Hd2fnvP035Buy3+PQhT8xWzdR0tQYwSKz0
+	 nAoQXgsRQiMZonoMZBnN9VsmM17yXNEPJiYqsK5C4KzMndonfD2iPG9ShL0W+ijJVd99W
+	 D5P7kx25vG6iQz2KrgwHmReleW/6lcViDwLujjbx455HiMqbJ44BDoABmPEL159v6c5X4
+	 JUJ0Rz0/vQa6lmNbqfV48/6nuJ1WFKVJ0jJNagR+MjMEsRV4AY9bUIO7rpPEMkduihA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF45A606A337;
-	Tue, 22 Dec 2026 11:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A31A;
+	Tue, 22 Dec 2026 13:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOEYX7St
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D27B1F000D9;
-	Tue, 22 Dec 2026 11:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E431F000D9;
+	Tue, 22 Dec 2026 13:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940478;
-	bh=KG5xUlWaVnEn2+oixSr708dfThw/WULgSX/81bH8Rww=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NOEYX7StsmQY9UugFyPAxZ5+tF8zoqwlbY+cUCX2H/cmUMoQCKQykuleFFHPxPxZS
-	 0sULuzxKVk0HbV1ez+ojy59Dux35ByWmgRDEpPIm1ItY93x+tSZqfTSq2WHNIhm4tu
-	 y5eINMVM0ZopGcsD2Ug4MkCu3laChyplASHDoQrjMkC3Rmwf8sW3e/Yl/oV1Q1WBTc
-	 yLyu1srE/9ghvOiM479/bpW7buzgAXPy86kQ89+4eLiX6fKwMVZFl79VG/EvHMlogB
-	 iXd84QkIwC/VxGMHfs3Amd6tUkK1iG36wZ6+GPaef/fJ5iCdyQ5XsBGupDi/8PZFaV
-	 K/QBU1roGOd0Q==
-Message-ID: <823b72eb-304f-4844-880f-f906654755a5@kernel.org>
-Date: Tue, 22 Dec 2026 12:54:31 +0100
+	s=k20260515; t=1797944690;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FtZMgW2t7AojKhlJCO9TRR+kDu6HrgMM95ezaDX51Jjw41bdLc5nINcTyD2TWAVqz
+	 MNOrK7kDE+QFpS2ZHXefYiCRLwBBclfU3fODwmIHqpZGhEHd8mfTi5uHldCobXGwV1
+	 oz+lc78c+1KPlHmcAhluz1hRon3kXB2Yqt1Z5J0Y+KabmR+cf4WkegEV+YzZqoq+s4
+	 1l0ivS5hX3fZOsfN0F5znxDVALO3G7XfCfssL56bOEsq0nbQeAY9dbQJrYVgw3C0ry
+	 lCvHhTgw6qSd9ypn0HA8dK3ZaSwMzMAIeC6hoxSanW9gpZBDbTL9mWoBn/V+g+bJJ/
+	 X/BZq9Dc02qbA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
+In-Reply-To: <179788554042.3133.12321049884450664259@kernel.org>
+References: <20261218133846.1145413-4-bjorn@kernel.org>
+ <179788554042.3133.12321049884450664259@kernel.org>
+Date: Tue, 22 Dec 2026 14:04:48 +0100
+Message-ID: <874ic5mpov.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,87 +73,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH RFC net-next 0/2] vxlan: send the mark as GBP in collect
- metadata mode
-Content-Language: fr
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Ido Schimmel <idosch@nvidia.com>, Nikolay Aleksandrov <razor@blackwall.org>
-References: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261221-for-upstream-vxlan-gbp-src-v1-v1-0-66700760c020@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Vincent,
+netdev-bot+sashiko@kernel.org writes:
 
-On 21/12/2026 23:37, Vincent Jardin via B4 Relay wrote:
-> Add micro segmentation using VXLAN GBP,so that the receiving VTEP can
-> filter properly.
+> [Severity: Medium]
+> The kernel-doc says @pool may go away at once after this call, as the
+> niovs may have been its last. atomic_add() is a void RMW, though, and
+> it has no ordering at all (see Documentation/atomic_t.txt).
+>
+> On weakly ordered machines such as arm64, powerpc or riscv, the
+> provider's earlier accesses can become visible after the increment of
+> pool->pages_state_release_cnt. Those accesses include reads of
+> pool->mp_priv and stores to provider and niov state. Examples are
+> niov->mp_hand_off, niov->mp_state, and the returned-list bookkeeping
+> that the AF_XDP provider does later in the series.
+>
+> On another CPU, page_pool_release_retry() calls page_pool_release(),
+> which reads the counter with a plain atomic_read() in
+> page_pool_inflight(). The producer_lock lock/unlock that follows gives
+> no synchronization edge here, because net_mp_release_page_pool() never
+> takes that lock. If inflight reads as zero, __page_pool_destroy() calls
+> pool->mp_ops->destroy() and frees the pool. The releasing CPU may still
+> have accesses in flight to the pool, or to provider state that
+> destroy() tears down. That is a use-after-free window on teardown.
+>
+> This mirrors the existing atomic_inc_return_relaxed() in
+> page_pool_return_netmem(), so the same question may apply there. The
+> new helper widens it, though: it is called from provider code that
+> touches shared state right before the release.
+>
+> Would atomic_add_return_release() work here, or smp_mb__before_atomic()
+> ahead of the atomic_add()? It would need to pair with acquire ordering
+> on the inflight check before __page_pool_destroy(). Or is there an
+> ordering edge in the AF_XDP provider that I am missing?
 
-(...)
-> The iproute2 support of this option, "gbp_src mark", will be sent on
-> its own to iproute2-next. If missing, the selftest is skipped.
-> 
-> For Matthieu:
-> a branch with it and the uAPI header, for the CI:
-> 
->   https://github.com/vjardin/iproute2/tree/vxlan-gbp-src-v1+uapi
+Right, the comment promises more than atomic_add() gives. I don't see a
+path where the provider goes away at that point today, but I'll add
+smp_mb__before_atomic(). The destroy side frees only after it has read
+the count, so that side should be fine.
 
-Thank you!
 
-FYI, I added the two patches, but please note that RFC series are not
-included in the test branches validating the selftests.
-
-Cheers,
-Matt
+Bj=C3=B6rn
