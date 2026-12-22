@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797904506;
-	b=KT44ntANuZpfTNKT6YBRtuodfoYGFfE7byoMYaIt4l1ebAIs42cYYAtMRUN13mA1poQP
-	 vp/tM7BPQP9BuiVU+uS44f5TDQlLEVbu3JH0GmHDQvfJ2X8+qIAxysHmq3g0/k8d2FnDT
-	 azebZdVVrGPveykO/z6dWEj8u4r4/2v8y9MVsNBCRTTHFQB8uRXXiIP01D/4y08/gjkj5
-	 nFoZg7/X3+OrnbvDwjMsN9Pwv9gw2gGqO/l5ek7Xbrt3D5eu80AlSmkNEf9SVA7JygWcP
-	 qvP8MCsZ+lWeQkbJ/Bqff4a/zdSzqXHXf2kh1W67ai/6v+LFRg6b9cxQls2bwU4m2ZQ==
+	b=klZOse1yqgCou7m7dJRJ1ByNbnvQnheDjEtQ+WI+UIVzsGarVa5ciRvX5oRgrk4QLcwg
+	 GwtkefdE6Ba5ir4r9C4d3kI7meG3v7jciV3DbGKHIuKnL2NR2NErpiGbQcnlHQKa54KRG
+	 d9sMdlA3DqZgn3wkcEBOEr8DlnUJtaq+bLWnFmljoXCrnNT5W0yxXzTvryDA1nqxP2YAW
+	 kpF81TgpE2tVr0EcQL33xtbLXu6h3qo+xruwQTYmVwjSCD8dVu9RKNYCpRGPYwvtQzT1w
+	 53f2l0zZ1qA9RfIt3xOqONbKxAFLHEX/7/HXHyV1n4hiilVVTzUe0PyN2O37DCe/iKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797904506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
-	b=ZukWyvuzjpsmq6l/xusOhaK45M84ddJhUMNbmGVRGe398jxWUTGIALOC6Mlx92KPsC2c
-	 KJyCMZTfbYrp48aFgRv+Ev11vC7ApqGI3H4TozmT/KPjo3sE+0ApqpyHUViDF+06A5eae
-	 kALnbgxRjYNNqlpyej6QIBvIYJYX3TL88fY2+mVnJLNy1AXmZwWcxhrJBI7AtUTG19IH9
-	 BJdceyagXHMsDAmRB80KK3qSuVJsklHWscghp+1NtnVGh8fN6jv4kUZKvLwH0UTwRN//e
-	 jr85a4Eg6x3vcm6m14lgowl3QG+Lp7hYdX1x+YFitMhWjUabGF8kuh44PUXi9cbKBuw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=inO/qfsMHnI1xYWWvP9TW9Ik4ShYbCUCA4pYhtLMl00=;
+	b=Mr4EzDOK5KLQAa+Pq3Wi8gZ8uh2LU2mGP7s80oXt8aJe/ubQulcQvavhws3n4rNlIGgJ
+	 /N0H9eG7R9gMTyosGrsztAIf0eNPgyZWS41kQ5jeP84yl8wtnY6UCRcv0046COYtEVlIi
+	 Wl+2JdIXCP8f6Gs5VoamZhJzBsvcUTqViuH7iXilQzzO0AsEmioAssbzB6FzbzF8eBZCu
+	 nboHwB/kEIYlq+EnmLSMk/q8waHO9VP6knDL/UCMKunsarFbTsF3/D31jrctcSJdGHeCf
+	 MyPXJ8frO5H+UoUc+VrYZjTw47KbGREAk6sY43TE2nYRndyKRYYvzlVqB2VQrC2j/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3asG45u;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E9E606A338
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 01:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E9E606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1B5606A682
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 01:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1B5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1d18fbb98so2231375ad.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3asG45u
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f776e574d7so27605ad.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 17:55:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904504; x=1798509304; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
-        b=uxThgHESJ+JE6hURsW8z9qNkJGl9pPCz6Mj0NmccGtnmV90WYbdLzDoUNsQJsNqAbP
-         SweIx5jdOtPMLUeLne/77hkMjXxdapcyGC4NGvViNcv67Mlw252O8vu2oGEUePPtKNnD
-         WdtGITBOPfz0G1cj69wyMiRsfM3sxKG7E5ti2PXyuH4D2x+/z4wGKH6r9hMPsNmltEU2
-         22Wcfc3atbuIdlF+KFBZnw/NenqscE5g27Cjg0HhIMKXOKpkis4ElozHrhQav/hJ2tM+
-         Wr2fJpEeZry6azy80oY3wYabXeORiHX1sTZ33ftu72qdecr2qKaWZVO1CVf7b6ImRlvl
-         xl1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904504; x=1798509304;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797904505; x=1798509305; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
-        b=kZJu316ixJZm7HiW3WYaQxghVoMOEzt1epY+cpHR7mtbnsy8ORvD1cF/LiDXSePmfm
-         q/TfX52kHSiYd5jYFN+DAZ1C/i9RlEpTazsAyah0JhgKrPJF6s0YhF7jC/OeAq4i5PKI
-         zovwfnozOmVH+p7IdopZKGsrqDWBMUWZJD/x3Gczc6qrWpgyh8BxQ2/dtOiG2JLdYMXk
-         yVIf4TF5vzVXonWGGhl/yTF9a7FaHMYIuxGSBLq0+h16vPgIaGKOWPrVfUNJD131BURI
-         h+2enTD8IaPtO8QgYWtkSOKSpUOszGZeNOGOiBn7V2cMXDiJcklwKPaA1DtKXkjS9Yfi
-         ZATQ==
-X-Forwarded-Encrypted: i=1; AL+hErFoObWzWyvBrtS/oMS3Qc75/QsmAKWpmuN1CQPy8V9ALB8zgS7pP8ljoPpDkqr24N5H7IW/fGqnYXHdzCHPI7s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6vU9t9f9PoUp0efUjrdJ/Wp1TYbEuJFTjbtR2Y0ENYuREkcde
-	Ccrf9qeYbZqx+AhT+Z1yVbRyoNTTKWWpI1AiCmH0xsUrs/qeKqYOpwpB
-X-Gm-Gg: AZFdTZdI+WxdjxfCy+OiKnZUXZ0PhDBfKHy5nM12QVHVdk+NNYtpXaVvjyrHRNm3UYc
-	UXciONOtfRvoYULk4dMbKXui6Utsvmqv9aPYYoJK/ZxHtdBmHpkN6czIGYnQuY7KK8hTdsxT8vs
-	hCgFMsceETNT26mZlgewmfGIs/QOb1glRsyxvF2LhadpF9tHemIambqLkA747xQP7bry3lyFUtV
-	e7LBf1sYl0+O/SG2j0nwCG4yqQVd+rA3BJgIqQ8WG38zsVFFGYXGJXjRYOy/vv9ujRL7YUrRBeU
-	Loi7bcSdXrBg8UZ4RbrCWDwY2XJizClG5o9YV6G6qXvTYUiPbwuRgAcop5x6LubPwJTH21DipV1
-	IK491TksH9UWjgxcrZGimE0EQu41kbzXzDOSj8Ich2Ij7U0q7D46HjH6JK9BAiEtbB/umERHB1r
-	DDaPa3+WTZiXP9lVNgEQ7fz9faY6hrQ/kshp1OEEeZO5OmP74JpK0ojSxMGslurYvif09Eh5aTL
-	KHahKqAb0JExQEQpyDSX9MSjhDiILkXS4ASG049UPr/n6UFHk/R0js4CtHc5AJZBXTAcdyJv4Jh
-	E7UBRGXVlMQOTAZtXIgUryxWx8jjtiSyn6kqMpfb4nXKCYjXumYuw7aWVQI24TL6bpw59nG6fMJ
-	4Z4Nt/FXpRYLHzZ6bdfnyNv1vM7HmZLNPJQF5CIKMq1vuvRtcmoMlE26KFQ==
-X-Received: by 2002:a17:902:ef52:b0:2f7:7005:cfd9 with SMTP id d9443c01a7336-2f772128cabmr3906745ad.33.1797904504392;
-        Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+        bh=inO/qfsMHnI1xYWWvP9TW9Ik4ShYbCUCA4pYhtLMl00=;
+        b=u3asG45uf1kYR5AtxHYGK3K8RgLLmRfWvRLQQbZXXRjt6T9gA+JbmQEOr5Dnrm4YNz
+         DptNppb7W38pUG7Ag2Mw0kj0+U9v64ZQAu9uZmkUeSCA6qjJ8gKretNnIlKnOpSNg5Va
+         Ns81pZD3dY42/bxnRaFN9W1qATKMup/fzhTEV019LV/XnoZR5M2haXVi4FlNTN/KOsiM
+         NwTtwEwCB5CWK3MZ2jxcrCdKp1urPpiYgqs2Wnr0UJkhmkEn1VnaSCAwDKVkmkvR7fCx
+         ZJqWrMxavaFaxnVf5mNW+K8b6HLghOp8ChnX2T4EtM6QBpTQ3+qciqNi1x3ViIyRWIpC
+         ia+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904505; x=1798509305;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=inO/qfsMHnI1xYWWvP9TW9Ik4ShYbCUCA4pYhtLMl00=;
+        b=xBs8LtG5QgaIZ7pXtNvXQFu7vseTf9JC0BIySAcaGH2GnNzv2SDpTNXQYrO652TeG5
+         Z6x5fUU1SFx3gJsnqsCWuAKHFR/Z7/kDLRJDFyPltmTnxSGqOAUYgbqGh51g25xTAu/7
+         joo6l7RqbcX6oaVOHXhHPqv7pgyq3o9EvN+0px3QMLAAPOSs1aqMHbHPvdPYULmk1YMY
+         hmBNFHZUAoGmxwEm8GaBzre4cKqNdVw8Dt6rZH9dZlMXp8K03MgPJ9wmbPmiJ34i7qn8
+         tqDFVzqD3tq9Ivdtz2m9GbVwAZoFTOU85yx6ExXo6TuPX3X4CYSZq8IMbYY+uqaoE0Zc
+         pKLw==
+X-Forwarded-Encrypted: i=1; AL+hErGmU4a/jqkce1MTl1Ahlypwp9pc/mhb3Dml213NOjn7oN/gbeIkQQVsJd480CcTj72yEboQJ3W1ElJDnpzX4hk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbLxh7AK5w3MFeVqiyeu6K64c4fzuStKOAIE39YnMUeaSOyjpw
+	OeInuAv+Tl2msXsnpxry7hwuoS187/8D/bogH8dqTtuU8zq4bDhRQwMovgPxvD2A
+X-Gm-Gg: AZFdTZcrXZTlFxIa2Y7WLUimNGtZun8VY3wYnGLBFVEEfiMb+VCGkBpo0vw2IWXzarN
+	t8R4h13Lk7tM+hW/i47YO78byxHwx04OGg0coDibP+icSJ134W5/sfOid51cjKgwgYQQfxy8fAm
+	Q+fsdzZGdAmt1EB+OwVyNkCxF/n59EimKqW6EAG6TpPTX6BVkQZjlZ+yg65WabNP0nL4fHphyZ5
+	Yp9n0akddUGWo6JgPQrVVKxPuBJGy299INotS7eZatUtsc9Pzok3SUKsv/iNLVLURq8uObMuQxn
+	xFL0nk5XkcW/ym//IvAcZyJZYQhrNUK/jrVFSpIacCeSOvrujI95k2zv84ERVFAEHd3ZLpWSx6R
+	4Noa3GJ22ois9lAsO5pMWlW0c4TOwF2JXNxsm5SrmEU7yXL2vpzt1BYhMmjs7aBRfRg5K1+WpiN
+	3LpJ+Qwpr1WW0koLZ8HK876DYxtM9Y/jOV3seMLIy4LvO+e7fwKwp0/9DEZLIMvpUtiW3YhCG4G
+	oGF3/feq75WGxTHg3tAxKxignlA2Tl3ijZ//Q8GPua7xSx1NaVEcysp9oV467U/bkc9mBvpW+Z8
+	0YayvO5NiUNkEp9k/j+kii8pwNnmkTNLKdVnSgCaVoL7RkJaSBK+UzXhxn2Pup3Tx1SZkG404EL
+	pWiT+kOtrMs7uGAyzkUGv1rozbx2YzS1uh1K5pk25uFoEN4+RjWwoACAKlUY=
+X-Received: by 2002:a17:903:40d1:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f771d4aa44mr4006055ad.7.1797904505522;
+        Mon, 21 Dec 2026 17:55:05 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.03
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:55:03 -0800 (PST)
+        Mon, 21 Dec 2026 17:55:05 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -102,10 +103,12 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next v2 0/6] bpf: Ranges from callbacks, ctx fields, rodata and the stack
-Date: Mon, 21 Dec 2026 17:54:11 -0800
-Message-ID: <20261222015417.4167978-1-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v2 1/6] bpf: Bound the index that bpf_loop() passes to its callback
+Date: Mon, 21 Dec 2026 17:54:12 -0800
+Message-ID: <20261222015417.4167978-2-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222015417.4167978-1-priya13swarn@gmail.com>
+References: <20261222015417.4167978-1-priya13swarn@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,105 +120,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The verifier gives an unknown value to five kinds of reads whose range it
-can know from what it already tracks:
+bpf_loop(nr_loops, cb, ctx, 0) calls cb with index 0 .. nr_loops - 1, and
+not at all when nr_loops > BPF_MAX_LOOPS. The verifier gives the index an
+unknown value, so a callback that uses it to index an array is rejected:
 
-1. the index bpf_loop() passes to its callback: below nr_loops;
-2. the key of an array map in a callback: below max_entries;
-3. __sk_buff pkt_type and vlan_present, which bpf_convert_ctx_access()
-   keeps at most 7 and 1;
-4. a read-only map read at a variable offset whose range is less than 256
-   bytes wide: the range of the values at those offsets;
-5. an 8-byte stack read at a variable offset where every offset is an
-   8-byte spilled scalar: the union of those scalars.
+  u8 table[64];
+  static int cb(u64 i, u64 *sum)
+  {
+          *sum += table[i];                 r1 += r2 /* r1 = &table */
+          return 0;                         w1 = *(u8 *)(r1 + 0)
+  }
+  ...
+  bpf_loop(64, cb, &sum, 0);
 
-Each gives safe C programs that are rejected today. We found them while
-comparing C programs with the same programs written in a language whose
-compiler inserts the bounds checks; small C programs for each are in the
-commit logs, and patch 6 adds a selftest for each, with a near program
-that must stay rejected. Ranges 1-4 are given only with bypass_spec_v1;
-5 needs it anyway for the variable offset.
+The read of table[i] is rejected: i is unbounded.
 
-Patches 1-5 do not depend on each other; patch 6 tests all five. Patch 4
-changes the data of two far-pointer tests (far_rodata in
-verifier_barrier.c, far_map_value.c), so that the read they check is
-still not decided by the new range.
+Give the index the range [0, min(umax32(nr_loops), BPF_MAX_LOOPS) - 1].
+The bound holds for every call, so it holds for the state the callback is
+verified with, however the calls are joined.
 
-Changes in v2 (all from the review of v1, thanks to Sashiko and the BPF
-CI reviewer):
-- All: ranges only with bypass_spec_v1, since a mispredicted branch may
-  give a value outside them (patches 1-4; 5 needs it already).
-- Patch 2: skip maps with BPF_F_INNER_MAP, whose array at run time may
-  have more entries; read the key pointer before the load overwrites its
-  register; no range for a sign-extending load.
-- Patch 3: only pkt_type and vlan_present (v1 also bounded five 16-bit
-  fields, which selftests use as unknown numbers, and broke linked_list);
-  pkt_type is 7 on big endian too (v1 failed on s390x).
-- Patch 4: fall back to an unknown value when the map's values cannot be
-  read (v1 rejected such reads, e.g. from a frozen array with more than
-  one entry); charge the scan to the verifier's cost; a loop that cannot
-  wrap; the limit is the width of the range, as now stated;
-  far_map_value.c updated as well as far_rodata (skipped on -ENOMEM).
-- Patch 5: the union is from_unproven if any slot is, and not grown;
-  the scan is charged to the verifier's cost; the slots show in the log;
-  the comment above check_stack_read_var_off() is updated.
-- Patch 6: each table in its own .data.* map, so the rejected programs do
-  not depend on variable order (and GCC); exact messages; the accepted
-  programs also run with CAP_BPF only, where they must be rejected; new
-  tests for the key loaded into its own pointer register, a per-CPU
-  array, inner arrays with and without BPF_F_INNER_MAP.
-- Comments in the multi-line style.
-v1: https://lore.kernel.org/bpf/20261221231643.4148390-1-priya13swarn@gmail.com/
+A mispredicted loop exit may still call the callback with index
+nr_loops, and neither bpf_loop() nor its inlined form has a barrier
+there. So the index gets the range only with bypass_spec_v1.
 
-Testing, on bpf-next 6eb627effe3d, x86-64, with and without the series:
+Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
+---
+ kernel/bpf/verifier.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-- test_progs, test_progs-no_alu32 and test_progs-cpuv4, whole suites
-  with -j: no test fails with the series that does not also fail
-  without it, apart from mmap and livepatch_trampoline, which fail on
-  and off on both kernels in parallel runs and pass when rerun alone.
-  The new tests pass, and the programs they expect to load are rejected
-  without the series. linked_list, which failed in v1's CI, passes.
-- Not run on v2 here: bpf_testmod does not load on this machine, so the
-  test groups that need it (among them verifier_ctx and ldsx_insn) and
-  test_verifier did not run. Big endian is not run here either; the
-  s390x failure of v1 (pkt_type) is fixed in patch 3 but untested.
-- veristat on the 239,104 programs of bpf-corpus (clang-20 objects):
-  233,325 load with and without the series, none lost or gained. Total
-  instructions +0.013%, total states +0.002%; 30 programs verify more
-  instructions and 81 fewer. The largest increase is in tracexec's
-  execve programs (sys_execve_fentry, clang-20 cpu v3: 3,219 -> 5,505
-  instructions, 717 -> 1,219 states): a bpf_loop() callback derives
-  values from its index, and with a bounded index they take more trips
-  to settle (patch 1).
-- The range oracle of a syzkaller-based fuzzer, which checks each
-  register value of a test run against the ranges in the verifier's
-  log: 50,000 generated graphs (112,368 programs), about 2.47 million
-  values, no violation with or without the series. Its coverage of the
-  new code is not measured.
-- Each patch builds on its own.
-
-Swarn Priya (6):
-  bpf: Bound the index that bpf_loop() passes to its callback
-  bpf: Bound the key of an array map read in a callback
-  bpf: Give ranges to __sk_buff pkt_type and vlan_present
-  bpf: Bound a read-only map read at a variable offset
-  bpf: Give the union of spilled scalars to a stack read at a variable
-    offset
-  selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
-
- include/linux/bpf.h                           |   1 +
- kernel/bpf/verifier.c                         | 188 +++++++++++++++++-
- net/core/filter.c                             |  23 +++
- .../selftests/bpf/prog_tests/far_map_value.c  |  25 +++
- .../selftests/bpf/progs/verifier_barrier.c    |   7 +-
- .../selftests/bpf/progs/verifier_const.c      |  28 +++
- .../bpf/progs/verifier_ctx_rewritten.c        |  37 ++++
- .../bpf/progs/verifier_iterating_callbacks.c  | 180 +++++++++++++++++
- .../selftests/bpf/progs/verifier_var_off.c    |  36 ++++
- 9 files changed, 518 insertions(+), 7 deletions(-)
-
-
-base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 03817f2f7ab..5a6960be605 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -12968,11 +12968,25 @@ static int set_loop_callback_state(struct bpf_verifier_env *env,
+ 				   struct bpf_func_state *callee,
+ 				   int insn_idx)
+ {
++	struct bpf_reg_state *index = &callee->regs[BPF_REG_1];
++	u32 max_loops;
++
+ 	/* bpf_loop(u32 nr_loops, void *callback_fn, void *callback_ctx,
+ 	 *	    u64 flags);
+ 	 * callback_fn(u64 index, void *callback_ctx);
++	 *
++	 * bpf_loop() passes index 0 .. nr_loops - 1, and makes no call
++	 * when nr_loops > BPF_MAX_LOOPS. A mispredicted loop exit may still
++	 * call the callback with index nr_loops: bound the index only when
++	 * Spectre v1 need not be mitigated.
+ 	 */
+-	callee->regs[BPF_REG_1].type = SCALAR_VALUE;
++	max_loops = min_t(u32, reg_u32_max(&caller->regs[BPF_REG_1]), BPF_MAX_LOOPS);
++	bpf_mark_reg_unknown(index);
++	if (max_loops && env->bypass_spec_v1) {
++		reg_set_urange64(index, 0, max_loops - 1);
++		reg_set_urange32(index, 0, max_loops - 1);
++		reg_bounds_sync(index);
++	}
+ 	callee->regs[BPF_REG_2] = caller->regs[BPF_REG_3];
+ 
+ 	callee->in_callback_fn = true;
 -- 
 2.53.0
 
