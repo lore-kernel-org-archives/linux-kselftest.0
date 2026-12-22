@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968243;
-	b=JBf/9BK91Q44De6kLoZk8fZyLBVh1Jo1XSPfH0vHL9llh+iwbGt/xqIHXQ2tt6w5QIfX
-	 wBIjz2Y76P+0GceCio5CKWXTNtcYwWa6Q+eT6ZIMEhVRAMqQSFAL/j9lm43e4YHlafWHp
-	 E0m/zoohVVvXj7+uFRQ56eZ94Qp4Fb6PVj8DFS2fNidqrKbzhm5N6KIXK0cucEmcp/IMK
-	 b5QKnPL2z1YdXsmQ+b89fjsZSrB5hwH00367k/Tr0mlhAsKzjEardoAJiITT+zmKAhjB7
-	 VSAzOjmWziQDmq5IF2VhYpo6L0q2Ej1u8KaCd0Hp4QFVCuMX2vYMCeS4f63XCdvcV+A==
+	t=1797968498;
+	b=4jLkfA5eUWZ7I5yaO2YZ1kLcIhRMA1bylD0tfWu3CZyKjeJyHhOp/62p/ZgFCN+EfNsn
+	 DGawVnfqmOogqiroSpY54k4iLUeTnki6MUVw3DH9NsAYn3Iszf1Ss00UMt+9+u6B/ZVFR
+	 EMq6wN4mcs0JyhGCiS3DFh152ImxAsAuXkixG4ISECOsbs9F4AXMungcPoC9hdXK9Uo6R
+	 K0Q5Vi2PD4WpBlEMjn4kihlLy0Xa45IldU6Fkggwf1YGEyuRdJCait9wajC5X0T5PV4HB
+	 tlr15k2nkWufBmMmXZzKsUf35i7TmLJRPwd12YZjemQEPzZSbE8OV6UEiyL2lqsOG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968243;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CC/YoKXmYzkvefVXD7Qmfso+sEdmR1l4+0wFURnFc08=;
-	b=MnBK/0iWyEp7RYjS8yW3md3Qzw5DMXqtJlqMyMYk9VYfWKRXMKshep2S4rE66evxBtZV
-	 V/3h288eVmzvgQ2LIgVl8HVLt7ANc1vCmXsybGzWCxqV1ggHmvu0AdS/gyfFJK6kTB5Pr
-	 KMiluixfYGDoCOS+h4+krZq+GZnp6uhdJIOKsUBK43Csg77oKQuIIMgb7yIS5rvyNdT2y
-	 t8Plbo5dtnpod3VSAwFqCLPEt3AJ8gyVeww6sAuOS9O6mCjbIvJhv4pXDdAc/z6emzuiQ
-	 T5q63JlygpbrxTB1KewrD32D4jAQbChh8VSBlHLxSp4frv9NUUbd47R10dh1FL2yA1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968498;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VhwZECB0DE1phxB2IAnCq49xb0RzAQ1KLe+0W7M8Ags=;
+	b=ZIZgRckhzJRv0kstR3Sfx/22ou9Fq9w5e/O7OXZnOsWDg2jxL+wKg2wwSMscsqOP1ynh
+	 ztfRDePmGvPmpoetQ+oFFxR/wd8whef5zuPjoJaGrdbH/2tlv/A7YJpHDuxnoF9A26hTq
+	 5M2U2EbyAP5TAa2LB/QVB25Jkf2Bh/BBum+rEnqyQGIk9aZ4tGlPWSZBovFCEnf3an4DT
+	 FcBC4CwZH1d94Yq8KUPEqn1pAqNEwau5Zh8iE/6w6zHROeFpvkwPs61eAOJiyWfun00z9
+	 ZiqOtw9nG8lDq0YbNMXYJ4AeisXTv9FiyCNyoWDGWpjnl6RfuSRZ0zfRlREoCf0qYSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjbtoDoG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tALBXtLj;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2757E606A336;
-	Tue, 22 Dec 2026 19:37:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4694F606A333
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 19:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4694F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjbtoDoG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B075E1F000D9;
-	Tue, 22 Dec 2026 19:37:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968243;
-	bh=CC/YoKXmYzkvefVXD7Qmfso+sEdmR1l4+0wFURnFc08=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CjbtoDoGsbHh8LJoUG4HS9X7AAY5FWkxEYI7F1Zvh+QfHHobOCnbnAJ/HrJImzwA5
-	 x3WsguCddpRcydmRzgm4QsgMVQRezlu1bgqzg+Yri7CRBmhs3gmV3YJjynTkzrdzYc
-	 vqE0th8MxHq64rr1ilYgRhQiRhmm1ctN4jNRjMATzMnflfLtQ3Ki3MSSDyE/VehcBT
-	 K7KDvAo634AtOzyVUJmCWLmU/1FeENU4x0Gah9WcWyuxHz6Q1Btu3uAuWqvqN2TsYo
-	 2cR2XvjVSCD84W+qBikIBXbIF6kV6kYH3tHKrpKguF3MuybeC53jD2rVgGKYlHgs5/
-	 2DcmOsNx+K9hQ==
-From: Benjamin Tissoires <bentiss@kernel.org>
-Date: Tue, 22 Dec 2026 20:36:11 +0100
-Subject: [PATCH 20/20] HID: bpf: test the device event buffer lifetime in
- KUnit
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tALBXtLj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so2711376eec.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 11:41:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797968496; x=1798573296; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VhwZECB0DE1phxB2IAnCq49xb0RzAQ1KLe+0W7M8Ags=;
+        b=tALBXtLjMtCizwIdnWUcENQgiGKeojfY0M1wY17ei+ooRwwh54lB6VNrP3MbFHzbG3
+         FpUSvlBBTI00VG43Ywk7WXLhHzgGG2+FX/j5rcONXMRlr3RqJ/CahjnRZPVhpr2MHRoK
+         9jlBAD5JeTW15cuj6V3P6+VBoY5VsAZOU+rPPcBqpv3KoGA1XWqQPhd2uKIkGmFSCAVI
+         ZdNLy3D5YnbkiyfyC8oUac4CgQT+D5l+2k2lrbC4oaYx3hh3wWsVW/NipQ4dsBj7SSQg
+         VZeUf0lJrDVHHo7YOboQwvdaavW19xyMlfd4L9gWzEHCGxC2fUZS6bx+2cStQ33pqyO8
+         opWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797968496; x=1798573296;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VhwZECB0DE1phxB2IAnCq49xb0RzAQ1KLe+0W7M8Ags=;
+        b=X96DH6rcbjW4t3AB/ey+x1BW/nFdKlcsD3Hv0hCrxBcMYNArXal0w7oBNY5AKPsvKT
+         lVkhKCQ0sHIKBEHFeU3LTzZL1r3zSXa9sHCZkPKqcCLin5AwaZTygBgqzDnhAbsi9jRt
+         L8Y/j6VOGgTYAyp4psnUoRs4d1oQtpT8JNq8SWfjvNmrFnaUxrUOpct9zYFdjYNHAT1J
+         yYDdiQO9m+LTjOiTcvFbKLtfviDI/DL1Sg7973R20oLcIAzdOEdB+OW5ONELNPteNop+
+         jTTFfGnIOMZfUPaOM9u2MdjqGDYAceojNl1STu3AYSaWo3P4AKIb4zO9D3fdVv6oLNEV
+         VmqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQOuE7stzUUvLxAnwvLV3VVvvyvOLJmKFq7kGIb+vmmJTLBr/rrzB12mV493+4Jq9Yk1qUP6OP5Jps1HIW8Qs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeOqG7+bIZW1Ap/4xn3EkOMwTtW5+ui5oWr/0GnR0Za9NN0dqE
+	Xc0dT0wYyk8A45baoZXoYt+GZpaBmZGytZkbQgaX1dn9aD4EameRnRljifa3B6cUniU=
+X-Gm-Gg: AZFdTZcec3XBm9VauTMtM2Angb5tjJKVFaFf7VCAevBQh+iJgCCGTDSkfKLM8iYRX9O
+	o5Frslojkp3GozRPuzEPi75ot5Qbnw+hF/kBJSIkSP8sTACdgvbADQImGixeBxHu4LU2IfZa9r9
+	oGCNElJTcLSe+b+/3rQ74aoOOv7HlIiGNySeFKsCooA6ox1+z1K2nn4064PmakBvqwMCU3tBMB2
+	Bw2s5HioUJ7W6N2v3U1cXglZ7ZbJ34EU8ppiMaIz+rFOqnhvjYgIEuhCdNLpDS/thcWDPY8TE1d
+	/YJ1MXF8b+lmeRqQROj/2NcBSrkwGv6Btevvskz1CFaWGtxHbwBlWRfpoTDVwNBEtoKLXUWWYw1
+	bHLBK3njxjZTmyACM+B4Sp6UOUA/0FOh+ifmCEyNGSaSq7CWU8TkvBPB1wUoqBKvHxedgiVxxIT
+	lHBFLo18BZ0oJMEUgxXgxQ211tOftzcO6SGOjFZQCV6dTCZplFfG6IgttV2nnz+pbf5r9OedlWF
+	tBs7DP4KFJR+zN3hM2slRbfBT6qMdw8/OL1NkBb4sKUMXIFEbkPVsYfMiTNhPnd/IxIlLKIRkyd
+	cAmR8vac23M7QbEczygYBKZxASf21PKXy+8sKsRBzFi3gAC69DEtIz0mbRxa3bNd0zCGvtRlcxA
+	QtRazPtGAcYEgjPgIymF9vBMtCTtE6jD3/8ro3gQVv7Atcl8IVgJwIDbBFobC7qGgV4gvJHH/2+
+	340V5jbtRD
+X-Received: by 2002:a05:693c:2281:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38b181eb94bmr4253876eec.1.1797968496213;
+        Tue, 22 Dec 2026 11:41:36 -0800 (PST)
+Received: from [10.61.97.38] ([155.98.132.6])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm3822015eec.29.2026.12.22.11.41.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:41:35 -0800 (PST)
+Message-ID: <71b76ad8-4d00-40d9-8bc7-b24fe99fbe15@kernel.dk>
+Date: Tue, 22 Dec 2026 12:41:34 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,174 +94,44 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] eventfd: Preserve batched vectored writes
+To: Ng Tian Xun <luckilystar08@gmail.com>, linux-fsdevel@vger.kernel.org
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ Ng Tian Xun <tianxun.ng@bytedance.com>
+References: <20261222033709.28786-1-luckilystar08@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261222033709.28786-1-luckilystar08@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-wip-hid-bpf-fixes-v1-20-dae7bfb60e48@kernel.org>
-References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: Yifan Zhang <yfzhang23@stu.pku.edu.cn>, 
- Sechang Lim <rhkrqnwk98@gmail.com>, Xiang Mei <xmei5@asu.edu>, 
- Yassine Ouamer <yassine.ouamer@proton.me>, linux-kernel@vger.kernel.org, 
- linux-input@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=5159;
- i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=RqfkCG3FOCJEgofM1UDKfajkqw9DToYx3ATknhIxfYM=;
- b=ohzUUu9QZIjB6NSKUTOhgt8ZumMJaSeRikGLRbFt7+F7ERLi5Q4ldzLjTYt2/J1aqKJyJI8eL
- VzHyTG37jPlD5ro9bWhlvm9fVQ6afwz10HgPz6NJAsPpx5Jt6cbIm3v
-X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
- pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-Add KUnit tests for the buffer the hid_device_event programs work on:
+On 12/21/26 8:37 PM, Ng Tian Xun wrote:
+> From: Ng Tian Xun <tianxun.ng@bytedance.com>
+> 
+> Before the write_iter conversion, writev() submitted each iovec
+> separately to eventfd_write(). Two eight-byte entries therefore
+> updated the counter twice. The iter callback instead requires eight
+> bytes across the entire vector, rejecting previously valid batches
+> before changing the counter. For example, entries of 2 and 3 now
+> return -EINVAL instead of writing 16 bytes and leaving a counter of 5.
+> 
+> For larger userspace vectors, process complete eight-byte segments
+> and return any progress if a later segment fails. Skip empty segments
+> after a complete write, as the VFS fallback did. Keep support for a
+> single eight-byte value split across segments and retain NOWAIT
+> handling. Revert the iterator only for the value that was not written.
+> 
+> Add selftests for complete and partial batches and for a split value.
+> The patched kernel passes both tests on x86-64 and arm64. The stock
+> kernel fails the batch test, and the pre-conversion control fails
+> the split test.
 
-- hid_bpf_test_event_data_lifetime: attached to a bound device, the
-  buffer is sized from the longest report, freed on unbind, allocated
-  again on bind, and freed with the last program;
+Looks good to me:
 
-- hid_bpf_test_event_data_unbound: attached to an unbound device, there
-  is no buffer until the device is bound;
-
-- hid_bpf_test_event_data_not_needed: other programs don't get one;
-
-- hid_bpf_test_event_data_reg_fails: a refused registration leaves no
-  buffer behind.
-
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
----
- drivers/hid/bpf/hid_bpf_kunit.c | 109 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
-
-diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_kunit.c
-index 1704adc7ecb6..0f0128fff4d2 100644
---- a/drivers/hid/bpf/hid_bpf_kunit.c
-+++ b/drivers/hid/bpf/hid_bpf_kunit.c
-@@ -408,6 +408,111 @@ static void hid_bpf_test_kfuncs_after_unbind(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, buf[1], HID_BPF_TEST_FEATURE_VALUE);
- }
- 
-+static int hid_bpf_test_noop_event(struct hid_bpf_ctx *ctx, enum hid_report_type type,
-+				   u64 source)
-+{
-+	return 0;
-+}
-+
-+static struct hid_bpf_ops *hid_bpf_test_event_ops(struct kunit *test, struct hid_device *hdev)
-+{
-+	struct hid_bpf_ops *ops;
-+
-+	ops = kunit_kzalloc(test, sizeof(*ops), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ops);
-+	ops->hid_id = hdev->id;
-+	ops->hid_device_event = hid_bpf_test_noop_event;
-+
-+	return ops;
-+}
-+
-+/* report ID and value, the longest report of hid_bpf_test_rdesc */
-+#define HID_BPF_TEST_REPORT_LEN 2
-+
-+/* size of the device event buffer, 0 without one */
-+static u32 hid_bpf_test_event_data_size(struct hid_device *hdev)
-+{
-+	struct hid_bpf_event_data *event_data;
-+	u32 size = 0;
-+	int idx;
-+
-+	idx = srcu_read_lock(&hdev->bpf.srcu);
-+	event_data = srcu_dereference(hdev->bpf.event_data, &hdev->bpf.srcu);
-+	if (event_data)
-+		size = event_data->size;
-+	srcu_read_unlock(&hdev->bpf.srcu, idx);
-+
-+	return size;
-+}
-+
-+/*
-+ * The device event buffer follows the reports: there while the device is
-+ * bound and a hid_device_event program is attached, holding the longest
-+ * report.
-+ */
-+static void hid_bpf_test_event_data_lifetime(struct kunit *test)
-+{
-+	struct hid_device *hdev = hid_bpf_test_create_device(test);
-+	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
-+
-+	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
-+	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
-+
-+	device_release_driver(&hdev->dev);
-+	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-+
-+	KUNIT_EXPECT_EQ(test, 1, device_attach(&hdev->dev));
-+	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
-+
-+	hid_bpf_unreg(ops, NULL);
-+	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-+}
-+
-+/* no reports to size the buffer from: no buffer until there are */
-+static void hid_bpf_test_event_data_unbound(struct kunit *test)
-+{
-+	struct hid_device *hdev = hid_bpf_test_create_device(test);
-+	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
-+
-+	device_release_driver(&hdev->dev);
-+
-+	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
-+	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-+
-+	KUNIT_EXPECT_EQ(test, 1, device_attach(&hdev->dev));
-+	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
-+
-+	hid_bpf_unreg(ops, NULL);
-+}
-+
-+/* only hid_device_event programs need the buffer */
-+static void hid_bpf_test_event_data_not_needed(struct kunit *test)
-+{
-+	struct hid_device *hdev = hid_bpf_test_create_device(test);
-+	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
-+
-+	ops->hid_device_event = NULL;
-+	ops->hid_hw_request = hid_bpf_test_hw_request;
-+
-+	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
-+	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-+
-+	hid_bpf_unreg(ops, NULL);
-+}
-+
-+/* a refused registration leaves no buffer behind */
-+static void hid_bpf_test_event_data_reg_fails(struct kunit *test)
-+{
-+	struct hid_device *hdev = hid_bpf_test_create_device(test);
-+	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
-+
-+	/* only the HID-BPF part: the device stays on the bus */
-+	hid_bpf_destroy_device(hdev);
-+
-+	KUNIT_ASSERT_EQ(test, -ENODEV, hid_bpf_reg(ops, NULL));
-+	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-+}
-+
- /* like init_srcu_struct() failing, which leaves the SRCU unusable */
- static int hid_bpf_test_device_init_fails(struct hid_device *hdev)
- {
-@@ -437,6 +542,10 @@ static struct kunit_case hid_bpf_test_cases[] = {
- 	KUNIT_CASE(hid_bpf_test_srcu_outlives_destroy),
- 	KUNIT_CASE(hid_bpf_test_hw_request_after_destroy),
- 	KUNIT_CASE(hid_bpf_test_kfuncs_after_unbind),
-+	KUNIT_CASE(hid_bpf_test_event_data_lifetime),
-+	KUNIT_CASE(hid_bpf_test_event_data_unbound),
-+	KUNIT_CASE(hid_bpf_test_event_data_not_needed),
-+	KUNIT_CASE(hid_bpf_test_event_data_reg_fails),
- 	{}
- };
- 
+Reviewed-by: Jens Axboe <axboe@kernel.dk>
 
 -- 
-2.56.1
+Jens Axboe
 
