@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945270;
-	b=WfLqR6l6CF0QD4jxBwuTEAdkoPZvh90QuudUi1IxCqaYViWbQV3y2DprCK/N7vQmF0Qa
-	 tClEcsAWkGGsclJ+wHSg54ACMp0pKO+52nTxwGtcbliD9upK57wFiP4ixPQlKB9kVPn3w
-	 YhwF0LRlUhOj+lLERLHFGfesOclFpGbjKGcr7g3c0PHyz5n7dphq0gDYUnM0ZeZl9wuBG
-	 VPfkaecXXS/eLX5+MUO/IKH9Mhm0S3B7sChHXvTilWYQko9C/PkLsxst4XPOJCcRVbTYW
-	 j+Yjxr96hanbitOgZYgWz+wZ4y8GYII7QL5JQXDaGVPuV7YWcj9NQWvq8N5LUPLA3Tg==
+	t=1797945305;
+	b=UnsKKtbhTtiMr+g4mN4DNVwBiEiZ5iLB8K+DFCRxZPX7vt9hlpEhHNlQ9fLfJPzOjwqJ
+	 DI3Fq9gmiTP1ibrURcnq6ttXkNPrJ5HF1sHQmfJdM/g5+cHBJiE1CbUxJBf866YfyBIyr
+	 +ncUnT4iTuivY2oH9qoGlvq3/zSlUSpi8ydcCKjNwfvC0ZKAAAimJ9JpCFxWnuF6vnutW
+	 XOdA1GlQ6EFlQfxCUD2ocSRQYOn8urwAjGBCQRMBlRRsu9FQAfLBuyzoJw5MbDJYUw+vx
+	 4bsWCXazdvZwjQMBx77giFf5GTdmwg1mplji0osZUONpK2mWsHnxbN86PzSJoSzBGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-	b=mIqzpliYsqRG8ejklnrTK+NX86AXEznE0pNEu4GNYBGwY7/dAU3JDB8V3S7OUpJJAoQB
-	 EEfVzfz7p5EsRIKII04IKuGh71BWJreBTsK2EvF21qtsqJr37qjm31xYFcpkbTsEx8tFz
-	 nsG9uNJExhhj2p2XHtd6c21e//pP6FmZ6OJVEeGi0Bnl8gUrSX7sDuJzXQPW4Z1EdrX7c
-	 H5zgboRhyPTm//tbq/2pxlepKyeZJuVc8mCV/+Z0H/hue3hcEJL88VRG67Xm3bRzB69Qo
-	 yjMZxtYxo3isRp8S4zZB8FhvDcw0zNSrBpb9r+H3VBePQPUsja6hPsRS4vowQh7RwvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945305;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
+	b=q1BSuX5tbpxRmO8Ywv6y4kRFgt3RjAkPGsKq0l/HexMC7a1v6Wu304ThwI6HuiORzf5u
+	 qA66Fe0Efzwd1jg6caVzThk2hyAbhMQKvPMj3ETNt/FNMfxq7P0qBRwRF1BPOlFws5Jun
+	 T7jFQZgsNKf9AdDQ19wSuEbmUFPp4zueuuwbueMONhNiGasT4zD0Raio1/3tLQ0LI0MMy
+	 PoNEXF+KWeM58arWoQclcLp9KOY1B5H/MCWE0jGI744FxWeUeNLaBqWuJ4fO0VnGFi7ax
+	 5QVL4vw1keL6lIS/JtVIqHlazXoyB02oBna3Gr76rUZFDdXxL28GVxw9eKOsIhhSDsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6262606A31A
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 13:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6262606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6F3606A336;
+	Tue, 22 Dec 2026 13:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso527477b3a.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 05:14:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945269; x=1798550069; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-        b=W5XwYleThHVNUWoUJlfw4v9o4QryJgH3fL0eb9siPkGH/I6gnT6J1/8HcaSRCe4fxf
-         5UcVsLH3V5CHkm3Y+/HJPDwxhsIw8RCjhIyVZeiMUR2wvnUzRgdW6FQU7LsbMbU/Z5vY
-         zQcCg6v43uFoVEH/cQwxkn+EgRJGRp6sf0DW4bJjopJx4p8t7gJ0CHyMAEYigW/RyD2t
-         0mcSVs1trGqxxdQr2Fsws8pmnbsLn+Vhn9VnvD2yRBoO3NHLeefBQTJ0R1HBRAaTGqqU
-         G3yrHKrGv89T5vN6y2RDpDRPwYJvKzHmuPJrqexqWBelR85+QtWPCJqoBEWSeLYSB8K4
-         iP6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945269; x=1798550069;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
-        b=aQcmw++5mTVwKhiaVnjF6AxkK4hMhIAlSqmERsB/yx79Mu9exxOoWmltyKc3gXKh4Y
-         PeBNUAmYoJMXG1WyBxdYOtzecKC9njEoaAadBXlmPPdkqneI7kpz0xTrs0u+9HPY55Ci
-         0cY+20TO/cO+Fwu/zOnqVfIa9rrgXfFHYroSI5paYE9AGxLEbKhI1RJriZXEElmDWLpH
-         f+1WPjBeIYQS3um9NUNoqRPqPFsPCfBp37X0kAvp59w/lBkNaqpo/V4dOYzfU1amtdfQ
-         odnZSs47qKFIEUMquqCZq6Q7gF11PuLwuhfQbJ/0Gd6XrcgHan8HXL+5ohU4gxeaBA2P
-         NGgA==
-X-Forwarded-Encrypted: i=1; AL+hErHb9vflML5Cn/xeOdv7zeZJtKB53TuvGyuNcETlUhAhM8ocWjmupbzfp/t6kjGvfbJVOTN+HKn/YpS+gfFy4Fs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMfdSC8caIZpjRzV4U8C60aCdbfCwqTyaZqBHeGeoQE0t1Wm2W
-	SsALRIGWbTilm/gIXNH1q65CF9myqivGON9Y+BL/Nd6tmsl5s86nF2Q6
-X-Gm-Gg: AZFdTZeta9QkZvRERBSnIt39bI7894ggh+LKUFLOb/csWt9oP3eYQw2x+Hu2/Tq1BpW
-	AGEJP2lpEwSL7GSPFw2wpcja6KT7daZvOtmV2KfHQyQQwVrcA408rTkpkfpvg2zX/xvCPmSWUta
-	9PJLPuKiOTd9epXZI75+0aH1uO6IIKb6s+spE50oBVWlAhifxxrw31SRGBa8m+E3QvYwPoNECU1
-	U/JujRionvmBHRghZllQdJFeuev8h2YWSlOKQmOah/dzTtIrodur6rIrRo7z7fTE1hw6WCHe52l
-	A6oF3XIptB0I9GvvGcEf8SAgULxYbBDZDntiVNoY1cUHL+rFVkOMA396qNq/ThHRE3X3uZqFw+R
-	O11RCOjCmjn71JqOMpZ7Pd1ji+MTz2wnrwv/6Xa1NRs3IfMI6abMjvma0HmXi+cEVwfkJv4vgk9
-	Wv0rrZAYT9kNEz3b4IEVYiBnwrXpldcNVlbHcwFWO0QqIJ5RwHfl5lJ67PPRNT34zCSvoyjolUe
-	ufCCQWXUOCS3iiFr3xo8dUf1ZrfYYs5gUQG4XwsxcMEMbPh5JnJhlejrRwzOM7hhppTxvPo2/QD
-	AcfF3fUQrG9dPYvn2IrzKTZ1O8QuWc66lZY3H8/MrfZqCccJobhB3er0vZdhnzlIAQ==
-X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr2018216a91.18.1797945268895;
-        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
-Received: from sregs-v2-outgoing.eml ([211.178.18.119])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm10847309a91.5.2026.12.22.05.14.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
-Date: Tue, 22 Dec 2026 22:13:28 +0900
-Message-ID: <179794520856.3191.6530886464594825187@gmail.com>
-From: UYeol Jo <jouyeol8739@gmail.com>
-To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Cc: seanjc@google.com, pbonzini@redhat.com, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, amirmohammadeftekhar@gmail.com
-Subject: Re: [PATCH v2 2/2] KVM: selftests: Test the sregs round trip with
- CS.L=1 outside long mode
-In-Reply-To: <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
-References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
- <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2510B1F000D9;
+	Tue, 22 Dec 2026 13:15:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797945304;
+	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Le281H0FcxyxYYCXohekge17t8/NK3IgnZDZ3ZMdXZ0fKkdtjDuDuZrUcqAyqz6FA
+	 2KDcqaYlClsWLelNINU5IqmvmX5shpvH6ZTTpqUg2WlvrP8F0WkCbGHfRU3pk5f4YT
+	 RShXVI6zi/68xikoPhOhwPrLvjrMi7V1qRBjioMD+O3+1u0OkFReRD3T+AC1DwxIAa
+	 R8N7ulfw9UHsjnA0KzclVydp/d4cu6OaxZWhnH3C8skplaWYdYKh72MOlrQLZYFdaE
+	 KZ2WocAl7XHwyPSg6SLU6zii4JIoOUGE71V2XqAPIzM5DYiS58A8BKRRhtLv81lcNG
+	 5GkJi6aWaLuQw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP
+ memory providers
+In-Reply-To: <179788554971.3133.4930149003914901422@kernel.org>
+References: <20261218133846.1145413-10-bjorn@kernel.org>
+ <179788554971.3133.4930149003914901422@kernel.org>
+Date: Tue, 22 Dec 2026 14:15:02 +0100
+Message-ID: <87jyl1land.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,12 +73,100 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
->  - nested SVM: L1 runs a 32-bit protected-mode L2 whose CS has L=1;
+netdev-bot+sashiko@kernel.org writes:
 
-I noticed that l1_svm_code() sets CS.L but leaves CS.D clear. With
-EFER.LMA clear, that gives L2 16-bit default operand and address sizes.
-The in al, imm8 probe seems to work either way.
+> [Severity: Medium]
+> This flag commits fbnic to refilling the rings only from NAPI softirq
+> context or with the netdev instance lock held, as documented for
+> PP_FLAG_ALLOW_XSK_NETMEM in include/net/page_pool/types.h. Does the
+> netpoll path keep to that?
+>
+> fbnic does not set IFF_DISABLE_NETPOLL, so with netconsole attached,
+> netpoll_send_skb() -> netpoll_poll_dev() -> poll_one_napi() can call
+> fbnic_poll(napi, 0) with interrupts disabled from process or hardirq
+> context, and without netdev->lock.
+>
+> fbnic_clean_twq() already skips its page pool work for a zero budget,
+> but fbnic_poll() still calls fbnic_clean_rcq() with budget 0. That
+> skips the completion loop, but then still refills both rings:
+>
+> 	fbnic_fill_bdq(&qt->sub0);
+> 	...
+> 	fbnic_fill_bdq(&qt->sub1);
+>
+> When a BDQ has free slots and the pool cache is empty, which is normal
+> once the AF_XDP FILL ring has run dry, fbnic_fill_bdq() ends up in
+> page_pool_dev_alloc_netmems() -> xsk_mp_alloc_netmems(). There napi is
+> in_softirq() && !in_hardirq(), which is false here, and netdev->lock is
+> not held, so the lockdep_assert_once() in xsk_mp_alloc_netmems() fires.
+> That function also skips its rx_need_wakeup update on this path, so
+> the flag userspace sees can be left stale.
+>
+> netpoll_poll_lock() still serializes this against the regular NAPI
+> poll, so this looks like a lockdep splat and wrong wakeup accounting
+> rather than corruption. Would it be enough to skip
+> fbnic_clean_rcq(), or at least the BDQ refills, when fbnic_poll() runs
+> with a zero budget?
 
-Is there a specific reason to call out "32-bit" here, or would
-"protected mode outside long mode" be more precise?
+Ya, and this is an existing issue with zcrx, so I'll send that fix to
+net on its own.
+
+> [Severity: High]
+> With PP_FLAG_ALLOW_XSK_NETMEM set, an AF_XDP provider can now back an
+> fbnic queue. Can that provider end up on a queue index above
+> dev->real_num_rx_queues?
+>
+> While the device is down, fbnic can leave real_num_rx_queues larger
+> than fbn->num_rx_queues. fbnic_netdev_alloc() allocates the netdev
+> with FBNIC_MAX_RXQS queues and calls fbnic_reset_queues() with
+> default_queues, but never calls netif_set_real_num_queues().
+> fbnic_set_channels() on a down device also only updates
+> fbn->num_rx_queues.
+>
+> xsk_mp_bind() and netif_mp_open_rxq() check queue_id only against
+> dev->real_num_rx_queues. So with a native program attached and the
+> device down, a provider can be bound to a queue_id with
+> fbn->num_rx_queues <=3D queue_id < real_num_rx_queues. The temporary pool
+> built by fbnic_queue_mem_alloc() through fbnic_alloc_qt_page_pools()
+> accepts it, and dev->_rx[queue_id].mp_params is installed. The next
+> fbnic_open() -> __fbnic_open() -> fbnic_set_netif_queues() then shrinks
+> real_num_rx_queues to fbn->num_rx_queues without looking at that queue.
+>
+> When the socket is closed, xsk_mp_unbind() calls netif_mp_close_rxq(),
+> which returns -EINVAL from this check and leaves mp_params in place:
+>
+> 	if (WARN_ON_ONCE(rxq_idx >=3D dev->real_num_rx_queues))
+> 		return -EINVAL;
+>
+> xsk_mp_unbind() still goes on to xsk_mp_detach() -> xsk_mp_put(), which
+> frees the struct xsk_mp. If the channel count is later grown past
+> queue_id, page_pool_create() from fbnic_alloc_qt_page_pools() reaches
+> page_pool_init(), which takes the stale mp_priv from
+> __netif_get_rx_queue() without a real_num_rx_queues check, and
+> xsk_mp_init() reads and refcounts the freed object.
+>
+> Even before the close, the hidden provider defeats the new checks.
+> dev_has_xsk_mp() scans only below real_num_rx_queues, so
+> dev_xdp_attach() lets the native program be detached, and the BDQ
+> growth check in fbnic_set_ringparam() does not fire. In
+> fbnic_set_channels() and __fbnic_open(), fbnic_alloc_resources() also
+> runs before fbnic_set_netif_queues() raises real_num_rx_queues, so
+> netif_rxq_has_xsk_mp() returns false here for such a queue and
+> pool_size is not the fbnic_bdq_pages() value, while page_pool_init()
+> still attaches the provider.
+>
+> Part of this sits in the core, but this patch is what makes it
+> reachable on fbnic. Should fbnic keep real_num_rx_queues in sync with
+> fbn->num_rx_queues while down, or refuse to drop below a queue with a
+> bound provider?
+
+The former. This is not new with the series, io_uring zcrx hits it too.
+I have a fbnic fix for it [1] that needs a respin.
+
+
+Bj=C3=B6rn
+
+[1] https://lore.kernel.org/netdev/20261002125617.409447-1-bjorn@kernel.org/
