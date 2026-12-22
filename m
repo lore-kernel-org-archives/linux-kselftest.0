@@ -1,112 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969717;
-	b=iRJ/xgRfMCtTONNdv6xsWaUkfNTZq81Z39nb4+Hqu8Tw4l9WIoY7b0RVfEbh8ejdWfEl
-	 O7IIKrbu6DsoAa0MwZhY7pLpnNGZGInoeUP1KQtz6yEk8TA19Q4TJEww0J8GWq7lwNYSj
-	 g6bf/7mzpk03zpAnnwQIM5uzhmfyBENXfp/OdF/lwfRatbbI5B4I1VJRXz/OgBN+LqKKC
-	 /BJNFjuI4PvJ058cSlaeToG/IBqJkVXni097Zys1hzMf3H13Eqzyh8XZY524lnhifGAO4
-	 r9YmJDc0p2h/37/ArRMurfoWJhwMtG7H7Yyyn24egs9t0sV2ygHNUg50TJ1HycWWKNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
-	b=Vm0LOb3VA2cyWME3Z1KFnW1ba3VAHPOBNxDaiQLJS3FOmR5g4hR5P0SdEkyegD25Z/89
-	 ADEQRVmkGdrJHDfwGHlkc50GkYv6Kn7rIh7bzaCLJcWP3wi6BxLasmZ6ii0u8JGDJSKEq
-	 82XOZ8Thnzd2xB47IHONdOSErL5er0EZkRprWOA+KhrkmXSTDFzk4UWQCIMrS1lf4F25Z
-	 R7rQpVU8knOWMAa7L5EP4L791QQRP0c5f/aeB9O5BdNlDinjDUXkCT8iqY6ErQUA4aWxp
-	 VARjk5l9y2wpc4ifrONqXKkc7S/Iq/+1sllwL8c3WLnZNPoafZAqvWuIAbM8/czdeBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh2ghyCP;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797972894;
+	b=S1P26udE5tI9bWeZCeRmqj1UldkyhA1N4eX42i+36t9oNHBk9xfDJngAPxG3/tMkYNY4
+	 XaVhCT+YrR9FHtoh9IyQN12wnLtIjb+EQJ91+KDZJcfIeVePoz8ZEgO9T3JqWsJcb/m9v
+	 n/obi6pMEYqWnHIaeXC75s9vZZ7GiZRJTM4ga0B5ZDozwz4OJMGwf/XKgXD0NO79No9qZ
+	 TYQsNaS/teb5IwDKEpCwY8shxllvcyq40/Y7lqzlCJYVjF1rZaCYn5HhcT/yogAlNa9V9
+	 0GMbzcSxysAuwJJCK5Xb2jrPJTTrtqUgDRQyGZTWErblfZ+0Ybb3Edw5H9A9ES+b4Qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972894;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=nmkwCr+zdeo38KstgHcoX7CyBVRX/OVK0Nf9JNV4HQ4=;
+	b=pQ55qJKX5qCWZRgB8Rm+3EeLB0jDSptFXYPaslVNS1tEQEn4yxM2Rm5P6Led+9Ip7QfY
+	 5QTG7DL3WgS2/wUgS4ulaGGmjjRJVFMKMaAcbjAdVDtB8kN/ZX96ec2+TrN/9/JLfqtCV
+	 KnQgoAHNzHc74bo+9UAZ2VE+210oFtfsQCMK20i3XqAvKWasFrS5m3XyW+X7iV2o9gU6s
+	 Emf5Bv+rQaJrppf+eMk4pYzRwbcuPTPtENrQK6UFCdMUzAYdiYUYoCn3Vmd2GxpjANqu3
+	 XJ4ARE+m0uNp1PC/YRlPGv9gtikDLyLvZkhdzisZ48bcCZpX/MqwzxNKCC0Kio7vJKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bOQsWoBv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0324606A6AC
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 20:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0324606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C40F606A333;
+	Tue, 22 Dec 2026 20:54:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C40F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh2ghyCP
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d60183f9so1146880c88.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 12:01:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969715; x=1798574515; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
-        b=uh2ghyCPMbWi0dlAq+Jnm4AthHSKsA5vMRK+sZWPtrcrPdWuLuxZ4bEvv2KDFddFJw
-         EXPPMWSoPFpZEQ2BHEiQNO80xtlVDXSw5jkyG21WOKdhm6PNLqI9K7EZ55nSqvcvZhFv
-         T9FukmwK8dyuHhh/isT4hbZ6x2ybuAyJ/4yS4cTUkYi/tDY3w0n6RjI2c2Ekke/y01JK
-         C+2pDXM+O42fOP0aPTV8WQecOpdpB/luvY2ITWRLZj3ti1ZzGDo63gcOp2KwPiKOarUe
-         jMkqT+M5OZzCsSHYdPNVHhPBjPbK8wU8YCP1L9gQwRWkd+pMj212kO1xiiEM3lyoBwBh
-         e/VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969715; x=1798574515;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
-        b=CLPITXfzpApqWDeRqvjmM5WTjENBR0emtKt/6Q2TYINZxL7oMeTj2KwSfhVkLvUGWR
-         3ZiQGTPnZhffI19fquR1VwH/mM4LeguwoY8BaVoWX112hj/EVRIq4wLWi0vhTjkGvdyM
-         9xSQHukSAAQ1F3datxRMM4Q3LZQKTi+l41xtlV1xPC22Gxw3HshK1LvOGHUVSda9/gWJ
-         1nQFkQ1UE0YZkYaVa5gRfD6wAcBEgZjHVM4KGO5mDKWn0thsyTj8TpKxqANPl4LwGeQB
-         9pb2hUAF1Ndb/M4pT83fW/DmhVF3Bg7XrTR5enkzeULzx6454OTqQfbA79Pbvd4TCM+W
-         +aEg==
-X-Forwarded-Encrypted: i=1; AL+hErF8nSS+F2JOErDhEkrupbE3EwMyi57mJPII4XK0dez4nAyR7NBqGJptxUN4i/yeR0ELDp5czx5ytMFf7tkJKHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIng3ZhR74GK59YueLSHkadjPkr32R41n6KNoGSXke3QwSmz37
-	jTF2Tm2FlunPGakK9OScA8GgmSI+SG9MsVYYyQvcLPNt3lEcWKJPGKuNPSut2F1m
-X-Gm-Gg: AZFdTZemElbmnwrLzD4b5gagYQaMIhdStq7Y9MIqlDYuw5tdswn5kN/4UNBapFhRAiK
-	2pKe1n3LNAiQALtZjxN1/Mo6u9sRzjBKI7/cIkEBQIPi1y5jLMQVrkw3ZJLh/stDWDhJRs//UoN
-	sg8n5bnu4Yg4BtjH/qMeE9p7bau4tn3TlOUhxsOu+bnTXnA1gV9VirzAbQTVJn4VFq3BrpM4V6s
-	qk1aHBQnNUH2hJ//C0qms1hQ7ujJZTbdKqmNW9PXTQGkMLuKckCyEpXywyxe5PyC8PTrDW84uQG
-	f9C+2L0Eq6VdPmiLsE01J+8MOAsng5XWNpjQTQvYNAcWU4gM13HZxKoUIIL/eQYaYfwu49FRxLm
-	2NyCwKz2/HW3E6xqwkN5Rr0F8+kY+rG4Emwvg3onOoynFY6nrN4Wm+hPyVCkQg2H8cG4io0OSWQ
-	YxnTlDfvSvOV0oGcglNE8HuZN4YODzp5Pv6qSeSyZEfZjOFkrr/b7JB4Labv5tQYZxS8eYpPBxP
-	W+HLsIq9h9JT4x5dHId6vKpMNfWEugK9x/z4KK4xBHnVhnNQXqi1NRd0hIEad8ojgd+TJ6qB72f
-	MF/eyNmMVj756zDUBBGKzG6r9FJL6Hq3I/opu7T4TE/F1jO4ji2VMGtxipwxQwTAsKzD5xfrJW/
-	RQltnyjntUf7u2L7NNpGE3FgE/IICo6q2ZX2E5x8v7dW35KM8QH2F2FeGRo6U58vftJs=
-X-Received: by 2002:a05:7022:b149:20b0:1c8:99ea:9d02 with SMTP id a92af1059eb24-1c9b76f8f9fmr2829709c88.10.1797969715245;
-        Tue, 22 Dec 2026 12:01:55 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:54 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Matt Mathis <matt.mathis@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Ondrej Mosnacek <omosnacek@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 6/6] selftests: net: test host-wide TCP socket dumps
-Date: Tue, 22 Dec 2026 12:01:47 -0800
-Message-ID: <20261222200147.131735-7-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
-References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bOQsWoBv
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
+	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C4CCE20044D;
+	Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797972886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nmkwCr+zdeo38KstgHcoX7CyBVRX/OVK0Nf9JNV4HQ4=;
+	b=bOQsWoBvDoebW4sPQ5KpQXnjgKaAkVMxcJxTP2vdy0xLIG1yOvDMHoi4zw1vGjed/V3Yuh
+	HswNz0LT17mYlYFyCxlrJb3JN5kkfTCxYDV4LUpFP7M2NMZAyNRMUR4QX1IPcVPedTsScG
+	oW9It/CVE6u57/CwbF0nX9XXShHKBEw7tC0fr/gacCuYayCLiWZIVVeAgZaMiRL4mwbOF4
+	sZgIPqb1yfAdBogWPwkUlDpPnB3cdyrcNGzmeOJe9uuoVp6+OcfNTbkSg9nk43YdTB/k1Z
+	KFCCyjJ3bkW61Dj1JS9wclm6gmYMn3QcWlbM6Ir3CdN1Hqvy6blvIvm23CO/Xw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797972886; a=rsa-sha256;
+	cv=none;
+	b=MK1M0vIEcEXmBmW8VCjJOau+D9FpDmPI0Ij4Zv5fWTny8ExltPaiKbvx2/yUGcu4gXeOKc
+	OD+uzxk20uRorim9wkypOkgPtE226A3k4Wr2n98rqDZzDoNnkhJEv1Sd4WWbmuatS0e4hW
+	2UhKLqsDQWEM+kozc+WNCYMd19HEA1rSoGfPxFcQ5C/yPZwz0NWh0Kywlzg2bAlRGVTfQD
+	+VhKtTxjZy26C62wFJvBkOIQCPZpLIp5xS3teDa3W4xDqcqbU67LlNGWV4BTXRwnWtqMTQ
+	kUxUf8K1ZZHai7EggYeRdXnzZ0WtUlCzj372i1vwiL0MKHO8NlwfTsEN9w4D4g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797972886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nmkwCr+zdeo38KstgHcoX7CyBVRX/OVK0Nf9JNV4HQ4=;
+	b=V6tPivVuRKwuJp2EwRCydoJS+DA80AThpHHCnlJndv+fUi1bNt4dB8gBLkpEzSEVHRo5Tx
+	gmyMS1JDNQ1cbq4a4Sxn17er6ldzLzJVssc2EwGFZmxmVgz0xdTGtUdW5LCA5+oHIKGRl7
+	H2moYXw5BvedFEUsAynN1GV+S/wbX7RFPzgJwIbFvhtn66iTghCgkMPJZV8daIZh3SQCaw
+	x39zgi1ZQqiljf9VXKJ0NwlosT8oK1wdEZwsSbuQl/KNbUv/tg4EIOVu57+O0Egu9aUwZE
+	OEB/71m5dkTTK1NYlp5/izL7GZY3qmAf7kSAR5O2iItuy7l9poXFTxScGj0msw==
+Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
+	id ABCBA3801E9; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Tue, 22 Dec 2026 21:54:44 +0100
+Subject: [PATCH can-next v2 01/14] can: j1939: transport: serialize a
+ session's state with a lock
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -116,908 +86,833 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-1-e3a5f622780f@pengutronix.de>
+References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Robin van der Gracht <robin@protonic.nl>, Shuah Khan <shuah@kernel.org>
+Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, 
+ linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
+X-Mailer: b4 0.14.2
 
-Cover SOCK_DIAG_BY_FAMILY_ALL_NETNS:
+Add a spinlock to the session, and take it in the receive handlers,
+both timer callbacks and the socket paths.
 
- - the sysctl gate, request validation and authorization, table driven;
- - parity with per-namespace dumps over shared and private established
-   tables, IPv4 and IPv6, including a namespace kept alive only by its
-   sockets;
- - listns() does not list that namespace, the host-wide dump reports its
-   sockets;
- - namespace cookies on timewait and request sockets;
- - a reader that stops reading does not delay namespace teardown, seen
-   as the veth peer of a deleted namespace disappearing while the dump
-   is still open;
- - the namespace whose private table is being walked goes away, and a
-   namespace appears, in the middle of a dump;
- - two dumps at once, many namespaces, and dumps racing namespaces that
-   exit with timewait and request sockets still hashed.
+These all change the state, packet counters, error and timers of a
+session. They run on different CPUs, and nothing serialized them. This
+led to a deadlock with the receive timer, a leaked session reference,
+data frames sent after socket close, and lost session results.
 
-INET_DIAG_ALL_NETNS_STRESS=1 lengthens the last two.
-
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/inet_diag_all_netns.py      | 859 ++++++++++++++++++
- 2 files changed, 860 insertions(+)
- create mode 100755 tools/testing/selftests/net/inet_diag_all_netns.py
+Changes in v2:
+- New in v2. Addresses the transmit timer report on v1 patch 2 (sashiko).
+---
+ net/can/j1939/j1939-priv.h |  16 +--
+ net/can/j1939/socket.c     |   8 ++
+ net/can/j1939/transport.c  | 337 +++++++++++++++++++++++++++++++--------------
+ 3 files changed, 252 insertions(+), 109 deletions(-)
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f8cd..f982e900d244 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -51,6 +51,7 @@ TEST_PROGS := \
- 	gtp.py \
- 	icmp.sh \
- 	icmp_redirect.sh \
-+	inet_diag_all_netns.py \
- 	io_uring_zerocopy_tx.sh \
- 	ioam6.sh \
- 	ip6_gre_headroom.sh \
-diff --git a/tools/testing/selftests/net/inet_diag_all_netns.py b/tools/testing/selftests/net/inet_diag_all_netns.py
-new file mode 100755
-index 000000000000..d69af415cbc5
---- /dev/null
-+++ b/tools/testing/selftests/net/inet_diag_all_netns.py
-@@ -0,0 +1,859 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+"""Host-wide TCP socket dumps: SOCK_DIAG_BY_FAMILY_ALL_NETNS."""
-+
-+import contextlib
-+import ctypes
-+import errno
-+import os
-+import platform
-+import resource
-+import socket
-+import struct
-+import time
-+import traceback
-+
-+from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_true, ksft_pr
-+from lib.py import ksft_variants, KsftNamedVariant, KsftSkipEx
-+from lib.py import NetNSEnter, ctl_file_write, defer, ip
-+
-+NETLINK_SOCK_DIAG = 4
-+LOCAL, GLOBAL = 20, 22          # SOCK_DIAG_BY_FAMILY{,_ALL_NETNS}
-+A_INFO, A_MD5, A_ULP, A_COOKIE = 2, 18, 19, 23
-+REQ_BYTECODE, REQ_PROTOCOL = 1, 3
-+NLMSG_ERROR, NLMSG_DONE = 2, 3
-+NLM_F_DUMP_INTR = 0x10
-+DUMP = 0x301                    # NLM_F_REQUEST | NLM_F_DUMP
-+TCP_MD5SIG = 14
-+ESTABLISHED, SYN_RECV, TIME_WAIT, LISTEN = 1, 3, 6, 10
-+CLONE_NEWUSER = 0x10000000
-+CLONE_NEWNET = 0x40000000
-+
-+SYSCTL = "/proc/sys/net/core/sock_diag_all_netns"
-+CHILD_EHASH = "/proc/sys/net/ipv4/tcp_child_ehash_entries"
-+STRESS = bool(os.environ.get("INET_DIAG_ALL_NETNS_STRESS"))
-+RDS_TCP_PORT = 16385            # rds_tcp listens here in every netns
-+LIBC = ctypes.CDLL(None, use_errno=True)
-+V4, V6 = socket.AF_INET, socket.AF_INET6
-+
-+# Two numbers that are not the same on every architecture.
-+MACHINE = platform.machine()
-+SO_NETNS_COOKIE = next((v for k, v in (("parisc", 0x4045), ("sparc", 0x50))
-+                        if MACHINE.startswith(k)), 71)
-+SYS_LISTNS = next((v for k, v in (("alpha", 580), ("mips", None))
-+                   if MACHINE.startswith(k)), 470)
-+
-+
-+class Dump:
-+    """One dump request, read one datagram at a time."""
-+
-+    seq = 0
-+
-+    def __init__(self, sk, command=GLOBAL, family=V4, protocol=6, flags=DUMP,
-+                 attrs=b"", states=0xffffffff, port=0):
-+        Dump.seq += 1
-+        self.sk, self.command, self.seq = sk, command, Dump.seq
-+        self.rows, self.datagrams, self.done = [], 0, False
-+        req = struct.pack("=BBBBI", family, protocol, 1 << (A_INFO - 1), 0,
-+                          states)
-+        req += struct.pack("!HH", port, 0) + bytes(36) + b"\xff" * 8
-+        sk.send(struct.pack("=IHHII", 16 + len(req) + len(attrs), command,
-+                            flags, self.seq, 0) + req + attrs)
-+
-+    def step(self):
-+        """Read one datagram. Returns True once NLMSG_DONE was seen."""
-+        data, _, flags, _ = self.sk.recvmsg(1 << 20)
-+        if flags & socket.MSG_TRUNC:
-+            raise RuntimeError("truncated datagram")
-+        self.datagrams += 1
-+        pos = 0
-+        while pos < len(data):
-+            size, kind, nlflags, seq, _ = struct.unpack_from("=IHHII", data,
-+                                                             pos)
-+            body = data[pos + 16:pos + size]
-+            pos += (size + 3) & ~3
-+            if seq != self.seq:
-+                raise RuntimeError("wrong sequence number")
-+            if nlflags & NLM_F_DUMP_INTR:
-+                raise RuntimeError("dump interrupted")
-+            if kind == NLMSG_ERROR:
-+                err = struct.unpack_from("=i", body)[0]
-+                if err:
-+                    raise OSError(-err, os.strerror(-err))
-+            elif kind == NLMSG_DONE:
-+                err = struct.unpack_from("=i", body)[0]
-+                if err < 0:
-+                    raise OSError(-err, os.strerror(-err))
-+                self.done = True
-+            else:
-+                self.rows.append(self.decode_row(self.command, kind, body))
-+        return self.done
-+
-+    @staticmethod
-+    def decode_row(command, kind, body):
-+        if kind != command:
-+            raise RuntimeError(f"unexpected message type {kind}")
-+        attrs, pos = {}, 72
-+        if len(body) < pos:
-+            raise ValueError("short record")
-+        while pos < len(body):
-+            if len(body) - pos < 4:
-+                raise ValueError("short attribute")
-+            size, attr = struct.unpack_from("=HH", body, pos)
-+            attr &= 0x3fff
-+            if size < 4 or pos + size > len(body):
-+                raise ValueError("invalid attribute length")
-+            if attr == A_COOKIE and attr in attrs:
-+                raise ValueError("duplicate cookie")
-+            attrs[attr] = body[pos + 4:pos + size]
-+            pos += (size + 3) & ~3
-+        cookie = attrs.get(A_COOKIE)
-+        if (cookie is not None) != (command == GLOBAL):
-+            raise ValueError("netns cookie present in the wrong mode")
-+        if cookie is not None:
-+            if len(cookie) != 8:
-+                raise ValueError("invalid cookie length")
-+            cookie = struct.unpack("=Q", cookie)[0]
-+        return cookie, body, attrs
-+
-+    def finish(self):
-+        end = time.monotonic() + 30
-+        while not self.step():
-+            if time.monotonic() > end:
-+                raise RuntimeError("dump did not complete in 30 seconds")
-+        return self.rows
-+
-+
-+def diag_socket():
-+    sk = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, NETLINK_SOCK_DIAG)
-+    sk.settimeout(10)
-+    sk.bind((0, 0))
-+    return sk
-+
-+
-+def dump(**kwargs):
-+    with diag_socket() as sk:
-+        return Dump(sk, **kwargs).finish()
-+
-+
-+def dump_errno(sk=None, **kwargs):
-+    try:
-+        if sk:
-+            Dump(sk, **kwargs).finish()
-+        else:
-+            dump(**kwargs)
-+    except OSError as e:
-+        return e.errno
-+    return 0
-+
-+
-+def identity(row):
-+    """Family, state and socket ID; TCP_INFO and timers are racy."""
-+    return row[1][:2] + row[1][4:52]
-+
-+
-+def by_cookie(rows):
-+    out = {}
-+    for row in rows:
-+        out.setdefault(row[0], []).append(identity(row))
-+    return out
-+
-+
-+def stalled_dump(sk, **kwargs):
-+    """Start a dump the reader does not drain; it must still be unfinished."""
-+    sk.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
-+    req = Dump(sk, **kwargs)
-+    data = sk.recv(1 << 20, socket.MSG_PEEK)
-+    pos = 0
-+    while pos < len(data):
-+        size, kind = struct.unpack_from("=IH", data, pos)
-+        if kind in (NLMSG_ERROR, NLMSG_DONE):
-+            raise RuntimeError("dump finished before it could stall")
-+        pos += (size + 3) & ~3
-+    return req
-+
-+
-+class Namespace:
-+    """A netns with TCP sockets and a veth peer that shows when it is gone."""
-+
-+    count = 0
-+
-+    def __init__(self, private=False, conns=3, families=(V4, V6)):
-+        Namespace.count += 1
-+        self.name = f"idan-{os.getpid()}-{Namespace.count}"
-+        self.link = f"idan{Namespace.count}"
-+        self.socks, self.alive = [], False
-+        with open(CHILD_EHASH, encoding="ascii") as f:
-+            saved = f.read()
-+        try:
-+            with open(CHILD_EHASH, "w", encoding="ascii") as f:
-+                f.write("4096" if private else "0")
-+            ip(f"netns add {self.name}")
-+        finally:
-+            with open(CHILD_EHASH, "w", encoding="ascii") as f:
-+                f.write(saved)
-+        self.alive = True
-+        defer(self.delete)
-+        ip(f"link add {self.link} type veth peer name peer netns {self.name}")
-+        ip("link set lo up", ns=self.name)
-+        with NetNSEnter(self.name):
-+            with open("/proc/sys/net/ipv4/tcp_ehash_entries",
-+                      encoding="ascii") as f:
-+                if (int(f.read()) > 0) != private:
-+                    raise KsftSkipEx("could not select the ehash mode")
-+            for family in families:
-+                listener = self.listen(family)
-+                for _ in range(conns):
-+                    self.connect(listener)
-+                bound = socket.socket(family, socket.SOCK_STREAM)
-+                bound.bind(("127.0.0.1" if family == V4 else "::1", 0))
-+                self.socks.append(bound)
-+            self.cookie = struct.unpack("=Q", self.socks[0].getsockopt(
-+                socket.SOL_SOCKET, SO_NETNS_COOKIE, 8))[0]
-+
-+    def listen(self, family, address=None):
-+        listener = socket.socket(family, socket.SOCK_STREAM)
-+        if family == V6:
-+            listener.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
-+        listener.bind((address or ("127.0.0.1" if family == V4 else "::1"), 0))
-+        listener.listen(128)
-+        self.socks.append(listener)
-+        return listener
-+
-+    def connect(self, listener):
-+        client = socket.socket(listener.family, socket.SOCK_STREAM)
-+        client.connect(listener.getsockname())
-+        server, _ = listener.accept()
-+        self.socks += [client, server]
-+        return client, server
-+
-+    def local(self, family):
-+        """What a dump from inside the namespace reports."""
-+        with NetNSEnter(self.name):
-+            return {identity(r) for r in dump(command=LOCAL, family=family)}
-+
-+    def close_sockets(self):
-+        # Reset rather than FIN, so no TIME_WAIT socket is left behind.
-+        for sk in self.socks:
-+            sk.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
-+                          struct.pack("=ii", 1, 0))
-+            sk.close()
-+        self.socks = []
-+
-+    def unlink(self):
-+        """Drop the name; sockets held by this process keep the netns alive."""
-+        if self.alive:
-+            ip(f"netns del {self.name}")
-+            self.alive = False
-+
-+    def delete(self):
-+        self.close_sockets()
-+        self.unlink()
-+
-+    def gone(self):
-+        return not os.path.exists(f"/sys/class/net/{self.link}")
-+
-+    def wait_gone(self, comment):
-+        end = time.monotonic() + 10
-+        while not self.gone() and time.monotonic() < end:
-+            time.sleep(0.01)
-+        ksft_true(self.gone(), comment)
-+
-+
-+def enable():
-+    if os.path.exists(SYSCTL):
-+        ctl_file_write(SYSCTL, "1")
-+
-+
-+def in_child(func):
-+    """Run func() in a forked child and return its integer result."""
-+    rfd, wfd = os.pipe()
-+    pid = os.fork()
-+    if pid == 0:
-+        try:
-+            os.write(wfd, struct.pack("=i", func()))
-+        except BaseException:
-+            traceback.print_exc()
-+        finally:
-+            os._exit(0)
-+    os.close(wfd)
-+    data = os.read(rfd, 4)
-+    os.close(rfd)
-+    os.waitpid(pid, 0)
-+    if len(data) != 4:
-+        raise RuntimeError("child failed")
-+    return struct.unpack("=i", data)[0]
-+
-+
-+def drop_privileges():
-+    os.setgroups([])
-+    os.setgid(65534)
-+    os.setuid(65534)
-+
-+
-+def enter_userns():
-+    uid, gid = os.getuid(), os.getgid()
-+    if LIBC.unshare(CLONE_NEWUSER):
-+        raise OSError(ctypes.get_errno(), "unshare")
-+    for path, text in (("setgroups", "deny"), ("uid_map", f"0 {uid} 1"),
-+                       ("gid_map", f"0 {gid} 1")):
-+        with open(f"/proc/self/{path}", "w", encoding="ascii") as f:
-+            f.write(text)
-+
-+
-+def test_sysctl():
-+    """Exercise admission with and without the optional host switch."""
-+    if not os.path.exists(SYSCTL):
-+        ksft_eq(dump_errno(states=0), 0, "capability-only admission without sysctl")
-+        return
-+    with open(SYSCTL, encoding="ascii") as f:
-+        ksft_eq(f.read().strip(), "0", "default")
-+    ksft_eq(dump_errno(), errno.EACCES, "disabled")
-+    enable()
-+    try:
-+        with open(SYSCTL, "w", encoding="ascii") as f:
-+            f.write("2")
-+    except OSError as e:
-+        ksft_eq(e.errno, errno.EINVAL, "out of range")
-+    else:
-+        ksft_true(False, "out-of-range value accepted")
-+    ksft_eq(dump(states=0), [], "no states requested")
-+
-+    ns = Namespace(conns=150, families=(V4,))
-+    with diag_socket() as sk:
-+        req = stalled_dump(sk)
-+        with open(SYSCTL, "w", encoding="ascii") as f:
-+            f.write("0")
-+        ksft_eq(dump_errno(), errno.EACCES, "new dump after disable")
-+
-+        def reader():
-+            drop_privileges()
-+            req.finish()
-+            return len(req.rows)
-+        ksft_true(in_child(reader) >= len(ns.local(V4)),
-+                  "admitted dump completes after disable and setuid")
-+    with open(SYSCTL, "w", encoding="ascii") as f:
-+        f.write("1")
-+
-+
-+def cookie_attr(payload):
-+    return struct.pack("=HH", 4 + len(payload), A_COOKIE) + payload + bytes(-len(payload) % 4)
-+
-+
-+wide_cookie = 0x123456789abcdef0
-+valid_attr = cookie_attr(struct.pack("=Q", wide_cookie))
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("positive-wide", "upper cookie bits survive", valid_attr, wide_cookie),
-+    KsftNamedVariant("negative-missing", "global cookie required", b"", ValueError),
-+    KsftNamedVariant("corner-duplicate", "cookie must be unique", valid_attr * 2, ValueError),
-+    KsftNamedVariant("boundary-short", "seven cookie bytes", cookie_attr(bytes(7)), ValueError),
-+    KsftNamedVariant("boundary-long", "nine cookie bytes", cookie_attr(bytes(9)), ValueError),
-+])
-+def test_decoder(description, attrs, expected):
-+    try:
-+        got = Dump.decode_row(GLOBAL, GLOBAL, bytes(72) + attrs)[0]
-+    except ValueError:
-+        got = ValueError
-+    ksft_eq(got, expected, description)
-+
-+
-+def request_cases():
-+    """Malformed and unsupported requests are refused."""
-+    dev_cond = struct.pack("=HHBBHI", 12, REQ_BYTECODE, 9, 8, 12, 1)
-+    cases = [
-+        {"description": "IPv6 TCP dump", "expected": 0, "request": {"family": V6}},
-+        {"description": "plain TCP dump", "expected": 0, "request": {}},
-+        {"description": "not a dump", "expected": errno.EOPNOTSUPP,
-+         "request": {"flags": 1}},
-+        {"description": "AF_UNIX", "expected": errno.EAFNOSUPPORT,
-+         "request": {"family": socket.AF_UNIX}},
-+        {"description": "UDP", "expected": errno.EPROTONOSUPPORT,
-+         "request": {"protocol": 17}},
-+        {"description": "UDP by protocol attribute",
-+         "expected": errno.EPROTONOSUPPORT,
-+         "request": {"attrs": struct.pack("=HHI", 8, REQ_PROTOCOL, 17)}},
-+        {"description": "malformed bytecode", "expected": errno.EINVAL,
-+         "request": {"attrs": struct.pack("=HHI", 8, REQ_BYTECODE,
-+                                          0xffffffff)}},
-+        {"description": "device condition", "expected": errno.EINVAL,
-+         "request": {"attrs": dev_cond}},
-+        {"description": "device condition, local dump", "expected": 0,
-+         "request": {"attrs": dev_cond, "command": LOCAL}},
-+    ]
-+    return [KsftNamedVariant(c["description"].lower().replace(" ", "_"), c) for c in cases]
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("protocol", {"protocol": 17}, errno.EPROTONOSUPPORT,
-+                     "Host-wide dumps require TCP"),
-+    KsftNamedVariant("device", {"attrs": struct.pack("=HHBBHI", 12, REQ_BYTECODE,
-+                                                     9, 8, 12, 1)},
-+                     errno.EINVAL, "Device filters are namespace-local"),
-+])
-+def test_extack(request, expected, message):
-+    """Check the extended ACK delivered to the requesting socket."""
-+    enable()
-+    sol_netlink, cap_ack, ext_ack = 270, 10, 11
-+    with diag_socket() as sk:
-+        sk.setsockopt(sol_netlink, cap_ack, 1)
-+        sk.setsockopt(sol_netlink, ext_ack, 1)
-+        req = Dump(sk, **request)
-+        data = sk.recv(4096)
-+    length, kind, flags, seq, _, error = struct.unpack_from("=IHHIIi", data)
-+    ksft_eq((kind, seq, error), (NLMSG_ERROR, req.seq, -expected), message)
-+    # Capped ACKs have a struct nlmsgerr followed immediately by TLVs.
-+    ksft_eq(flags & 0x300, 0x300, "NLM_F_CAPPED and NLM_F_ACK_TLVS")
-+    attrs = {}
-+    pos = 36
-+    while pos < length:
-+        size, attr = struct.unpack_from("=HH", data, pos)
-+        if size < 4 or pos + size > length:
-+            raise ValueError("invalid extended ACK attribute")
-+        attrs[attr] = data[pos + 4:pos + size]
-+        pos += (size + 3) & ~3
-+    ksft_eq(attrs.get(1), message.encode() + bytes(1), "NLMSGERR_ATTR_MSG")
-+
-+
-+@ksft_variants(request_cases())
-+def test_requests(case):
-+    enable()
-+    ksft_eq(dump_errno(**case["request"]), case["expected"], case["description"])
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("dump_errno", "host root, init_net",
-+                     "dump_errno", 0),
-+    KsftNamedVariant("negative-netns", "host admin with a child-netns socket",
-+                     "other_netns", errno.EPERM),
-+    KsftNamedVariant("negative-userns", "root of a child user namespace",
-+                     "userns_root", errno.EPERM),
-+    KsftNamedVariant("corner-opener", "unprivileged opener, privileged sender",
-+                     "borrowed_socket", errno.EPERM),
-+    KsftNamedVariant("unprivileged", "unprivileged user",
-+                     "unprivileged", errno.EPERM),
-+    KsftNamedVariant("unprivileged_bad_request", "credentials checked before family and flags",
-+                     "unprivileged_bad_request", errno.EPERM),
-+    KsftNamedVariant("unprivileged_local", "unprivileged user, local dump",
-+                     "unprivileged_local", 0),
-+    KsftNamedVariant("dropped_sender", "privileged opener, unprivileged sender",
-+                     "dropped_sender", errno.EPERM),
-+    KsftNamedVariant("sysctl_visible", "host sysctl hidden in child netns",
-+                     "sysctl_visible", 0),
-+])
-+def test_authorization(description, action, expected):
-+    """Only host CAP_NET_ADMIN on an init_net socket is admitted."""
-+    ns = Namespace(conns=0)
-+
-+    def sysctl_visible():
-+        with NetNSEnter(ns.name):
-+            return int(os.path.exists(SYSCTL))
-+
-+    def other_netns():
-+        with NetNSEnter(ns.name):
-+            return dump_errno()
-+
-+    def unprivileged():
-+        drop_privileges()
-+        return dump_errno()
-+
-+    def unprivileged_bad_request():
-+        drop_privileges()
-+        return dump_errno(family=socket.AF_UNIX, flags=1)
-+
-+    def unprivileged_local():
-+        drop_privileges()
-+        return dump_errno(command=LOCAL)
-+
-+    def userns_root():
-+        enter_userns()
-+        return dump_errno()
-+
-+    def borrowed_socket():
-+        # Opened without privilege, used by root: the opener's creds count.
-+        ours, theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
-+        pid = os.fork()
-+        if pid == 0:
-+            try:
-+                drop_privileges()
-+                with diag_socket() as sk:
-+                    socket.send_fds(theirs, [b"fd"], [sk.fileno()])
-+            finally:
-+                os._exit(0)
-+        _, fds, _, _ = socket.recv_fds(ours, 8, 1)
-+        os.waitpid(pid, 0)
-+        with socket.socket(fileno=fds[0]) as sk:
-+            sk.settimeout(10)
-+            return dump_errno(sk)
-+
-+    def dropped_sender():
-+        with diag_socket() as sk:
-+            drop_privileges()
-+            return dump_errno(sk)
-+
-+    actions = {
-+        "other_netns": other_netns,
-+        "userns_root": userns_root,
-+        "borrowed_socket": borrowed_socket,
-+        "dump_errno": dump_errno,
-+        "unprivileged": unprivileged,
-+        "unprivileged_local": unprivileged_local,
-+        "unprivileged_bad_request": unprivileged_bad_request,
-+        "dropped_sender": dropped_sender,
-+        "sysctl_visible": sysctl_visible,
-+    }
-+    enable()
-+    ksft_eq(in_child(actions[action]), expected, description)
-+
-+
-+def test_parity():
-+    """A global dump equals the union of per-namespace dumps."""
-+    enable()
-+    spaces = [Namespace() for _ in range(8)]
-+    spaces.append(Namespace(conns=150))
-+    spaces += [Namespace(private=True, conns=40) for _ in range(2)]
-+    kept = Namespace(private=True)
-+
-+    with NetNSEnter(spaces[0].name):
-+        md5 = spaces[0].listen(V4)
-+        addr = struct.pack("=H", V4) + bytes(2)
-+        addr += socket.inet_aton("127.0.0.2") + bytes(120)
-+        key = b"inet-diag-selftest"
-+        md5.setsockopt(socket.IPPROTO_TCP, TCP_MD5SIG, addr +
-+                       struct.pack("=BBHi", 0, 0, len(key), 0) +
-+                       key.ljust(80, b"\0"))
-+        local = dump(command=LOCAL)
-+        ksft_true(any(A_MD5 in row[2] for row in local), "MD5 fixture")
-+
-+    expected = {(f, ns.cookie): ns.local(f)
-+                for ns in spaces + [kept] for f in (V4, V6)}
-+    # Only the sockets this process holds keep this namespace alive.
-+    kept.unlink()
-+
-+    with diag_socket() as sk:
-+        for family in (V4, V6):
-+            req = Dump(sk, family=family)
-+            got = by_cookie(req.finish())
-+            ksft_true(req.datagrams > 2, "multipart dump")
-+            for row in req.rows:
-+                ksft_eq(row[1][0], family, "family filter")
-+                ksft_true(A_MD5 not in row[2] and A_ULP not in row[2],
-+                          "no MD5 keys or ULP data")
-+                if row[1][1] == ESTABLISHED:
-+                    ksft_true(A_INFO in row[2], "TCP_INFO")
-+            for (fam, cookie), want in expected.items():
-+                if fam != family:
-+                    continue
-+                have = got.get(cookie, [])
-+                ksft_eq(len(have), len(set(have)), "no duplicates")
-+                ksft_eq(set(have), want, f"netns {cookie} family {family}")
-+
-+    for _ in range(3):
-+        rows = dump(states=1 << LISTEN)
-+        ksft_true(rows and all(r[1][1] == LISTEN for r in rows),
-+                  "state filter")
-+
-+
-+def listns_net():
-+    """IDs of the network namespaces listns() reports to host root."""
-+    if SYS_LISTNS is None:
-+        raise KsftSkipEx(f"listns() number not known on {MACHINE}")
-+    ids, last = [], 0
-+    while True:
-+        req = struct.pack("=IIQIIQ", 32, 0, last, CLONE_NEWNET, 0, 0)
-+        buf = (ctypes.c_uint64 * 256)()
-+        got = LIBC.syscall(ctypes.c_long(SYS_LISTNS), ctypes.c_char_p(req),
-+                           buf, ctypes.c_size_t(256), ctypes.c_uint(0))
-+        if got < 0:
-+            # ENOENT: nothing after the last ID of a full batch.
-+            if last and ctypes.get_errno() == errno.ENOENT:
-+                return ids
-+            raise OSError(ctypes.get_errno(), "listns")
-+        ids += list(buf[:got])
-+        if got < len(buf):
-+            return ids
-+        last = ids[-1]
-+
-+
-+def test_socket_only_netns():
-+    """listns() skips a netns that only a socket keeps alive; the dump
-+    reports its sockets."""
-+    enable()
-+    ns = Namespace(conns=1)
-+    try:
-+        listed = ns.cookie in listns_net()
-+    except OSError as e:
-+        if e.errno == errno.ENOSYS:
-+            raise KsftSkipEx("no listns()") from e
-+        raise
-+    ksft_true(listed, "named netns is listed by listns()")
-+    want = ns.local(V4)
-+    ns.unlink()
-+    ksft_true(ns.cookie not in listns_net(),
-+              "socket-only netns is not listed by listns()")
-+    got = by_cookie(dump())
-+    ksft_eq(set(got.get(ns.cookie, [])), want, "socket-only netns is dumped")
-+
-+
-+def test_kernel_socket():
-+    """A kernel listener holds no netns reference and is still reported."""
-+    enable()
-+    ns = Namespace(conns=0)
-+    query = {"family": V6, "states": 1 << LISTEN, "port": RDS_TCP_PORT}
-+    with NetNSEnter(ns.name):
-+        want = {identity(row) for row in dump(command=LOCAL, **query)}
-+    if not want:
-+        raise KsftSkipEx("no kernel TCP listener, needs CONFIG_RDS_TCP")
-+    got = by_cookie(dump(**query))
-+    ksft_eq(set(got.get(ns.cookie, [])), want, "kernel listener")
-+    # Its namespace can go away while a dump is in flight.
-+    for _ in range(50 if STRESS else 5):
-+        victim = Namespace(conns=0)
-+        with diag_socket() as sk:
-+            req = Dump(sk, **query)
-+            victim.delete()
-+            req.finish()
-+
-+
-+def poll_for(cookie, state, port):
-+    """Dump until a socket in @state on @port shows up with @cookie."""
-+    end = time.monotonic() + 5
-+    while time.monotonic() < end:
-+        rows = dump(states=1 << state, port=port)
-+        if any(r[0] == cookie and r[1][1] == state for r in rows):
-+            return True
-+        time.sleep(0.01)
-+    return False
-+
-+
-+def make_timewait(ns):
-+    """Leave a TIME_WAIT socket in @ns and return its local port."""
-+    with NetNSEnter(ns.name):
-+        listener = socket.socket(V4, socket.SOCK_STREAM)
-+        listener.bind(("127.0.0.1", 0))
-+        listener.listen(1)
-+        client = socket.socket(V4, socket.SOCK_STREAM)
-+        client.connect(listener.getsockname())
-+        server, _ = listener.accept()
-+        port = client.getsockname()[1]
-+        client.shutdown(socket.SHUT_WR)
-+        server.recv(1)
-+        server.close()
-+        client.recv(1)
-+        client.close()
-+        listener.close()
-+    return port
-+
-+
-+def make_request(ns):
-+    """Leave a request socket in @ns: a SYN from a peer that never answers."""
-+    ip("link add reqdev type dummy", ns=ns.name)
-+    ip("addr add 10.23.0.1/24 dev reqdev", ns=ns.name)
-+    ip("link set reqdev up", ns=ns.name)
-+    with NetNSEnter(ns.name):
-+        listener = ns.listen(V4, "10.23.0.1")
-+        port = listener.getsockname()[1]
-+        src, dst = socket.inet_aton("10.23.0.2"), socket.inet_aton("10.23.0.1")
-+        tcp = struct.pack("!HHIIBBHHH", 40000, port, 123, 0, 80, 2, 4096, 0, 0)
-+        pseudo = src + dst + struct.pack("!BBH", 0, 6, len(tcp)) + tcp
-+        total = sum(struct.unpack("!16H", pseudo))
-+        while total >> 16:
-+            total = (total & 0xffff) + (total >> 16)
-+        tcp = tcp[:16] + struct.pack("!H", ~total & 0xffff) + tcp[18:]
-+        hdr = struct.pack("!BBHHHBBH", 0x45, 0, 40, 1, 0, 64, 6, 0) + src + dst
-+        with socket.socket(V4, socket.SOCK_RAW, socket.IPPROTO_RAW) as raw:
-+            raw.sendto(hdr + tcp, ("10.23.0.1", 0))
-+    return port
-+
-+
-+@ksft_variants([KsftNamedVariant("shared", False),
-+                KsftNamedVariant("private", True)])
-+def test_minisocks(private):
-+    """TIME_WAIT and request sockets carry their namespace's cookie."""
-+    enable()
-+    ns = Namespace(private=private)
-+    ksft_true(poll_for(ns.cookie, TIME_WAIT, make_timewait(ns)), "TIME_WAIT")
-+    ksft_true(poll_for(ns.cookie, SYN_RECV, make_request(ns)), "SYN_RECV")
-+
-+
-+@ksft_variants([KsftNamedVariant("shared", False),
-+                KsftNamedVariant("private", True)])
-+def test_stalled_reader(private):
-+    """A reader that stops reading does not delay namespace teardown."""
-+    enable()
-+    bulk = Namespace(conns=150, families=(V4,))
-+    victim = Namespace(private=private)
-+    with diag_socket() as sk:
-+        req = stalled_dump(sk)
-+        victim.delete()
-+        victim.wait_gone("teardown while a dump is stalled")
-+        got = by_cookie(req.finish())
-+        ksft_true(req.datagrams > 2, "dump was multipart")
-+        ksft_eq(set(got[bulk.cookie]), bulk.local(V4), "rest of the dump")
-+
-+    # Closing an unfinished dump has nothing to release either.
-+    for _ in range(8):
-+        other = Namespace(private=private)
-+        with diag_socket() as sk:
-+            stalled_dump(sk)
-+            other.delete()
-+        other.wait_gone("teardown after a dump was abandoned")
-+
-+
-+def test_private_netns_dies_mid_walk():
-+    """The walk moves on, from bucket zero, when its namespace goes away."""
-+    enable()
-+    first = Namespace(private=True, conns=150, families=(V4,))
-+    second = Namespace(private=True, conns=60, families=(V4,))
-+    total = sum(1 for i in first.local(V4) if i[1] == ESTABLISHED)
-+    want = second.local(V4)
-+    with diag_socket() as sk:
-+        req = stalled_dump(sk, states=1 << ESTABLISHED)
-+        req.step()
-+        seen = len(by_cookie(req.rows).get(first.cookie, []))
-+        if not 0 < seen < total:
-+            raise KsftSkipEx(f"dump did not stop inside the table: {seen}")
-+        first.delete()
-+        first.wait_gone("teardown of the namespace being walked")
-+        got = by_cookie(req.finish())
-+    ksft_true(len(got[first.cookie]) < total, "dead namespace is partial")
-+    have = got.get(second.cookie, [])
-+    ksft_eq(len(have), len(set(have)), "no duplicates")
-+    ksft_eq(set(have), {i for i in want if i[1] == ESTABLISHED},
-+            "next namespace walked in full")
-+
-+
-+def test_netns_created_mid_dump():
-+    """Allocate a private ID above the admitted limit while a reader is paused."""
-+    enable()
-+    Namespace(conns=150, families=(V4,))
-+    with diag_socket() as sk:
-+        req = stalled_dump(sk)
-+        shared = Namespace(conns=20, families=(V4,))
-+        private = Namespace(private=True, conns=20, families=(V4,))
-+        got = by_cookie(req.finish())
-+    for ns in (shared, private):
-+        have = got.get(ns.cookie, [])
-+        ksft_eq(len(have), len(set(have)), "no duplicates")
-+        ksft_true(set(have) <= ns.local(V4), "only its own sockets")
-+    ksft_true(all(i[1] != ESTABLISHED for i in got.get(private.cookie, [])),
-+              "new private table excluded from admitted dump")
-+    fresh = by_cookie(dump(states=1 << ESTABLISHED))
-+    ksft_eq(set(fresh[private.cookie]),
-+            {i for i in private.local(V4) if i[1] == ESTABLISHED},
-+            "new private table included in next dump")
-+
-+
-+def test_concurrent_dumps():
-+    """Two dumps on separate sockets do not disturb each other."""
-+    enable()
-+    spaces = [Namespace(conns=60, families=(V4,)),
-+              Namespace(private=True, conns=60, families=(V4,))]
-+    with diag_socket() as sk1, diag_socket() as sk2:
-+        reqs = [Dump(sk1), Dump(sk2)]
-+        while not all(r.done for r in reqs):
-+            for req in reqs:
-+                if not req.done:
-+                    req.step()
-+        for req in reqs:
-+            got = by_cookie(req.rows)
-+            for ns in spaces:
-+                have = got.get(ns.cookie, [])
-+                ksft_eq(len(have), len(set(have)), "no duplicates")
-+                ksft_eq(set(have), ns.local(V4), f"netns {ns.cookie}")
-+
-+
-+def test_many_namespaces():
-+    """Enumerating many namespaces without private tables stays cheap."""
-+    enable()
-+    count = 2000 if STRESS else 200
-+    spaces = [Namespace(conns=0, families=(V4,)) for _ in range(count)]
-+    began = time.monotonic()
-+    got = by_cookie(dump(states=1 << LISTEN))
-+    elapsed = time.monotonic() - began
-+    ksft_pr(f"{count} namespaces dumped in {elapsed:.3f}s")
-+    ksft_true(elapsed < 30, "dump deadline")
-+    ksft_eq(sum(1 for ns in spaces if len(got.get(ns.cookie, [])) == 1),
-+            count, "one listener per namespace")
-+
-+
-+def churn_worker(rounds):
-+    """Create and destroy namespaces that hold TIME_WAIT and request sockets."""
-+    Namespace.count += 10000   # names the parent will not reuse
-+    for i in range(rounds):
-+        ns = Namespace(private=bool(i % 2), conns=4, families=(V4,))
-+        make_timewait(ns)
-+        make_request(ns)
-+        # FIN, not reset: leave more TIME_WAIT sockets for netns exit to purge.
-+        for sk in ns.socks:
-+            sk.close()
-+        ns.socks = []
-+        ns.unlink()
-+    return 0
-+
-+
-+def test_churn():
-+    """Dumps stay safe and complete while namespaces come and go."""
-+    enable()
-+    Namespace(conns=150, families=(V4,))
-+    rounds = 128 if STRESS else 24
-+    rfd, wfd = os.pipe()
-+    pid = os.fork()
-+    if pid == 0:
-+        status = 1
-+        try:
-+            status = churn_worker(rounds)
-+        finally:
-+            os.write(wfd, b"x")
-+            os._exit(status)
-+    os.close(wfd)
-+    os.set_blocking(rfd, False)
-+    dumps = 0
-+    while True:
-+        for family, states in ((V4, 0xffffffff), (V6, 0xffffffff),
-+                               (V4, (1 << TIME_WAIT) | (1 << SYN_RECV))):
-+            rows = dump(family=family, states=states)
-+            ksft_true(all(row[0] for row in rows), "every record is tagged")
-+            dumps += 1
-+        with contextlib.suppress(BlockingIOError):
-+            os.read(rfd, 1)
-+            break
-+    os.close(rfd)
-+    _, status = os.waitpid(pid, 0)
-+    ksft_eq(os.waitstatus_to_exitcode(status), 0, "churn worker")
-+    ksft_pr(f"{dumps} dumps across {rounds} namespace generations")
-+
-+
-+def main():
-+    if os.geteuid() != 0:
-+        raise SystemExit("this test must run as root")
-+    _, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
-+    resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
-+    cases = [
-+        test_decoder,
-+        test_sysctl,
-+        test_requests,
-+        test_extack,
-+        test_authorization,
-+        test_parity,
-+        test_socket_only_netns,
-+        test_minisocks,
-+        test_kernel_socket,
-+        test_stalled_reader,
-+        test_private_netns_dies_mid_walk,
-+        test_netns_created_mid_dump,
-+        test_concurrent_dumps,
-+        test_many_namespaces,
-+        test_churn,
-+    ]
-+    if not os.path.exists(SYSCTL) and dump_errno(states=0):
-+        def test_unsupported():
-+            raise KsftSkipEx("kernel lacks SOCK_DIAG_BY_FAMILY_ALL_NETNS")
-+        cases = [test_unsupported]
-+    ksft_run(cases)
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 5ed4f4b592e368ac7f13fb0a3b01d217ac742a39..455f3a4e51bd234d8e57ca4c046b4f6fd32ffc6e 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -246,13 +246,8 @@ struct j1939_session {
+ 	struct j1939_sk_buff_cb skcb;
+ 	struct sk_buff_head skb_queue;
+ 
+-	/* all tx related stuff (last_txcmd, pkt.tx)
+-	 * is protected (modified only) with the txtimer hrtimer
+-	 * 'total' & 'block' are never changed,
+-	 * last_cmd, last & block are protected by ->lock
+-	 * this means that the tx may run after cts is received that should
+-	 * have stopped tx, but this time discrepancy is never avoided anyhow
+-	 */
++	/* serializes the state, counters and timers of the session */
++	spinlock_t lock;
+ 	u8 last_cmd, last_txcmd;
+ 	bool transmission;
+ 	bool extd;
+@@ -291,6 +286,12 @@ struct j1939_session {
+ 		unsigned int dpo;
+ 	} pkt;
+ 	struct hrtimer txtimer, rxtimer;
++	/* set while the timer holds a session reference */
++	bool txtimer_queued, rxtimer_queued;
++	/* set from start until stop or expiry; the callback does nothing
++	 * if clear
++	 */
++	bool txtimer_pending, rxtimer_pending;
+ };
+ 
+ struct j1939_sock {
+@@ -334,7 +335,6 @@ void j1939_session_skb_queue(struct j1939_session *session,
+ 			     struct sk_buff *skb);
+ int j1939_session_activate(struct j1939_session *session);
+ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec);
+-void j1939_session_timers_cancel(struct j1939_session *session);
+ 
+ #define J1939_MIN_TP_PACKET_SIZE 9
+ #define J1939_MAX_TP_PACKET_SIZE (7 * 0xff)
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 17e3d512b8b74d1f75c7ac9b588b0a8ce834ee98..53f09bcc8e1245aa6e6b0b00cf359538fe1c96da 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -142,7 +142,9 @@ static void j1939_sk_queue_drop_all(struct j1939_priv *priv,
+ 	list_for_each_entry_safe(session, tmp, &jsk->sk_session_queue,
+ 				 sk_session_queue_entry) {
+ 		list_del_init(&session->sk_session_queue_entry);
++		spin_lock_bh(&session->lock);
+ 		session->err = err;
++		spin_unlock_bh(&session->lock);
+ 		j1939_session_put(session);
+ 	}
+ 	spin_unlock_bh(&jsk->sk_session_queue_lock);
+@@ -161,7 +163,9 @@ static void j1939_sk_queue_activate_next_locked(struct j1939_session *session)
+ 	jsk = j1939_sk(session->sk);
+ 	lockdep_assert_held(&jsk->sk_session_queue_lock);
+ 
++	spin_lock_bh(&session->lock);
+ 	err = session->err;
++	spin_unlock_bh(&session->lock);
+ 
+ 	first = list_first_entry_or_null(&jsk->sk_session_queue,
+ 					 struct j1939_session,
+@@ -184,7 +188,9 @@ static void j1939_sk_queue_activate_next_locked(struct j1939_session *session)
+ 		netdev_warn_once(first->priv->ndev,
+ 				 "%s: 0x%p: Identical session is already activated.\n",
+ 				 __func__, first);
++		spin_lock_bh(&first->lock);
+ 		first->err = -EBUSY;
++		spin_unlock_bh(&first->lock);
+ 		goto activate_next;
+ 	} else {
+ 		/* Give receiver some time (arbitrary chosen) to recover */
+@@ -1193,7 +1199,9 @@ static int j1939_sk_send_loop(struct j1939_priv *priv,  struct sock *sk,
+ 					j1939_tp_schedule_txtimer(session, 0);
+ 				} else {
+ 					ret = -EBUSY;
++					spin_lock_bh(&session->lock);
+ 					session->err = ret;
++					spin_unlock_bh(&session->lock);
+ 					j1939_sk_queue_drop_all(priv, jsk,
+ 								EBUSY);
+ 					break;
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index fa30273df326389c05c0c8684190b22f39f18064..777823bcc43c39c84c7145cb4a0733bf7dc03c21 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -301,24 +301,103 @@ void j1939_session_put(struct j1939_session *session)
+ 	kref_put(&session->kref, __j1939_session_release);
+ }
+ 
+-static void j1939_session_txtimer_cancel(struct j1939_session *session)
++/* The timer callback takes session->lock, so code that holds the lock must
++ * not wait for a running callback. A callback that finds its timer stopped
++ * or started again does no work.
++ */
++static void j1939_session_timer_start(struct j1939_session *session,
++				      struct hrtimer *timer, bool *queued,
++				      bool *pending, int msec)
+ {
+-	if (hrtimer_cancel(&session->txtimer))
++	lockdep_assert_held(&session->lock);
++
++	if (!*queued) {
++		j1939_session_get(session);
++		*queued = true;
++	}
++	*pending = true;
++	hrtimer_start(timer, ms_to_ktime(msec), HRTIMER_MODE_REL_SOFT);
++}
++
++static void j1939_session_timer_stop(struct j1939_session *session,
++				     struct hrtimer *timer, bool *queued,
++				     bool *pending)
++{
++	int ret;
++
++	lockdep_assert_held(&session->lock);
++
++	*pending = false;
++	ret = hrtimer_try_to_cancel(timer);
++	if (ret == 1) {
++		*queued = false;
+ 		j1939_session_put(session);
++	} else if (ret < 0 && hrtimer_is_queued(timer)) {
++		/* The callback runs and the timer was started again. Let it
++		 * expire now, it drops the reference.
++		 */
++		hrtimer_start(timer, 0, HRTIMER_MODE_REL_SOFT);
++	}
++}
++
++/* Returns true if the callback has work to do. Sets *put if the callback
++ * must drop the reference the timer owns.
++ */
++static bool j1939_session_timer_run(struct j1939_session *session,
++				    struct hrtimer *timer, bool *queued,
++				    bool *pending, bool *put)
++{
++	lockdep_assert_held(&session->lock);
++
++	/* The timer was started again. It keeps the reference. */
++	if (hrtimer_is_queued(timer)) {
++		*put = false;
++		return false;
++	}
++
++	*queued = false;
++	*put = true;
++	if (!*pending)
++		return false;
++
++	*pending = false;
++	return true;
++}
++
++static void j1939_session_txtimer_start(struct j1939_session *session,
++					int msec)
++{
++	j1939_session_timer_start(session, &session->txtimer,
++				  &session->txtimer_queued,
++				  &session->txtimer_pending, msec);
++}
++
++static void j1939_session_txtimer_cancel(struct j1939_session *session)
++{
++	j1939_session_timer_stop(session, &session->txtimer,
++				 &session->txtimer_queued,
++				 &session->txtimer_pending);
+ }
+ 
+ static void j1939_session_rxtimer_cancel(struct j1939_session *session)
+ {
+-	if (hrtimer_cancel(&session->rxtimer))
+-		j1939_session_put(session);
++	j1939_session_timer_stop(session, &session->rxtimer,
++				 &session->rxtimer_queued,
++				 &session->rxtimer_pending);
+ }
+ 
+-void j1939_session_timers_cancel(struct j1939_session *session)
++static void j1939_session_timers_cancel_locked(struct j1939_session *session)
+ {
+ 	j1939_session_txtimer_cancel(session);
+ 	j1939_session_rxtimer_cancel(session);
+ }
+ 
++/* True unless the session is active. */
++static bool j1939_session_aborted(const struct j1939_session *session)
++{
++	return session->state != J1939_SESSION_ACTIVE;
++}
++
+ static inline bool j1939_cb_is_broadcast(const struct j1939_sk_buff_cb *skcb)
+ {
+ 	return (!skcb->addr.dst_name && (skcb->addr.da == 0xff));
+@@ -716,18 +795,17 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
+ 
+ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+ {
+-	j1939_session_get(session);
+-	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+-		      HRTIMER_MODE_REL_SOFT);
++	spin_lock_bh(&session->lock);
++	j1939_session_txtimer_start(session, msec);
++	spin_unlock_bh(&session->lock);
+ }
+ 
+ static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+ 					  int msec)
+ {
+-	j1939_session_rxtimer_cancel(session);
+-	j1939_session_get(session);
+-	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
+-		      HRTIMER_MODE_REL_SOFT);
++	j1939_session_timer_start(session, &session->rxtimer,
++				  &session->rxtimer_queued,
++				  &session->rxtimer_pending, msec);
+ }
+ 
+ static int j1939_session_tx_rts(struct j1939_session *session)
+@@ -766,7 +844,7 @@ static int j1939_session_tx_rts(struct j1939_session *session)
+ 
+ 	session->last_txcmd = dat[0];
+ 	if (dat[0] == J1939_TP_CMD_BAM) {
+-		j1939_tp_schedule_txtimer(session, 50);
++		j1939_session_txtimer_start(session, 50);
+ 		j1939_tp_set_rxtimeout(session, 250);
+ 	} else {
+ 		j1939_tp_set_rxtimeout(session, 1250);
+@@ -870,7 +948,7 @@ static int j1939_session_tx_dat(struct j1939_session *session)
+ 			j1939_tp_packet_delay;
+ 
+ 		if (session->pkt.tx < session->pkt.total && pdelay) {
+-			j1939_tp_schedule_txtimer(session, pdelay);
++			j1939_session_txtimer_start(session, pdelay);
+ 			break;
+ 		}
+ 	}
+@@ -1053,7 +1131,7 @@ static int j1939_xtp_txnext_receiver(struct j1939_session *session)
+ 	return ret;
+ }
+ 
+-static int j1939_simple_txnext(struct j1939_session *session)
++static int j1939_simple_txnext(struct j1939_session *session, bool *next)
+ {
+ 	struct j1939_priv *priv = session->priv;
+ 	struct sk_buff *se_skb = j1939_session_skb_get(session);
+@@ -1089,7 +1167,7 @@ static int j1939_simple_txnext(struct j1939_session *session)
+ 		goto out_free;
+ 
+ 	j1939_sk_errqueue(session, J1939_ERRQUEUE_TX_SCHED);
+-	j1939_sk_queue_activate_next(session);
++	*next = true;
+ 
+  out_free:
+ 	if (ret)
+@@ -1123,6 +1201,7 @@ static bool j1939_session_deactivate(struct j1939_session *session)
+ 	struct j1939_priv *priv = session->priv;
+ 	bool active;
+ 
++	j1939_session_timers_cancel_locked(session);
+ 	j1939_session_list_lock(priv);
+ 	active = j1939_session_deactivate_locked(session);
+ 	j1939_session_list_unlock(priv);
+@@ -1130,20 +1209,13 @@ static bool j1939_session_deactivate(struct j1939_session *session)
+ 	return active;
+ }
+ 
+-static void
+-j1939_session_deactivate_activate_next(struct j1939_session *session)
+-{
+-	if (j1939_session_deactivate(session))
+-		j1939_sk_queue_activate_next(session);
+-}
+-
+ static void __j1939_session_cancel(struct j1939_session *session,
+ 				   enum j1939_xtp_abort err)
+ {
+ 	struct j1939_priv *priv = session->priv;
+ 
+ 	WARN_ON_ONCE(!err);
+-	lockdep_assert_held(&session->priv->active_session_list_lock);
++	lockdep_assert_held(&session->lock);
+ 
+ 	session->err = j1939_xtp_abort_to_errno(priv, err);
+ 	session->state = J1939_SESSION_WAITING_ABORT;
+@@ -1161,16 +1233,14 @@ static void __j1939_session_cancel(struct j1939_session *session,
+ static void j1939_session_cancel(struct j1939_session *session,
+ 				 enum j1939_xtp_abort err)
+ {
+-	j1939_session_list_lock(session->priv);
++	lockdep_assert_held(&session->lock);
+ 
+-	if (session->state >= J1939_SESSION_ACTIVE &&
+-	    session->state < J1939_SESSION_WAITING_ABORT) {
++	if (session->state == J1939_SESSION_ACTIVE) {
++		j1939_session_txtimer_cancel(session);
+ 		j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
+ 		__j1939_session_cancel(session, err);
+ 	}
+ 
+-	j1939_session_list_unlock(session->priv);
+-
+ 	if (!session->sk)
+ 		j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+ }
+@@ -1180,10 +1250,19 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 	struct j1939_session *session =
+ 		container_of(hrtimer, struct j1939_session, txtimer);
+ 	struct j1939_priv *priv = session->priv;
++	bool next = false;
+ 	int ret = 0;
++	bool put;
++
++	spin_lock_bh(&session->lock);
++	if (!j1939_session_timer_run(session, hrtimer,
++				     &session->txtimer_queued,
++				     &session->txtimer_pending, &put) ||
++	    j1939_session_aborted(session))
++		goto out_unlock;
+ 
+ 	if (session->skcb.addr.type == J1939_SIMPLE) {
+-		ret = j1939_simple_txnext(session);
++		ret = j1939_simple_txnext(session, &next);
+ 	} else {
+ 		if (session->transmission)
+ 			ret = j1939_xtp_txnext_transmiter(session);
+@@ -1196,14 +1275,14 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		/* Retry limit is currently arbitrary chosen */
+ 		if (session->tx_retry < J1939_XTP_TX_RETRY_LIMIT) {
+ 			session->tx_retry++;
+-			j1939_tp_schedule_txtimer(session,
+-						  10 + get_random_u32_below(16));
++			j1939_session_txtimer_start(session,
++						    10 + get_random_u32_below(16));
+ 		} else {
+ 			netdev_alert(priv->ndev, "%s: 0x%p: tx retry count reached\n",
+ 				     __func__, session);
+ 			session->err = -ENETUNREACH;
+ 			j1939_session_rxtimer_cancel(session);
+-			j1939_session_deactivate_activate_next(session);
++			next = j1939_session_deactivate(session);
+ 		}
+ 		break;
+ 	case -ENETDOWN:
+@@ -1228,16 +1307,21 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		} else {
+ 			session->err = ret;
+ 			j1939_session_rxtimer_cancel(session);
+-			j1939_session_deactivate_activate_next(session);
++			next = j1939_session_deactivate(session);
+ 		}
+ 	}
+ 
+-	j1939_session_put(session);
++out_unlock:
++	spin_unlock_bh(&session->lock);
++	if (next)
++		j1939_sk_queue_activate_next(session);
++	if (put)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+ 
+-static void j1939_session_completed(struct j1939_session *session)
++static bool j1939_session_completed(struct j1939_session *session)
+ {
+ 	struct sk_buff *se_skb;
+ 
+@@ -1256,7 +1340,7 @@ static void j1939_session_completed(struct j1939_session *session)
+ 		}
+ 	}
+ 
+-	j1939_session_deactivate_activate_next(session);
++	return j1939_session_deactivate(session);
+ }
+ 
+ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+@@ -1265,12 +1349,20 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 						     struct j1939_session,
+ 						     rxtimer);
+ 	struct j1939_priv *priv = session->priv;
++	bool next = false;
++	bool put;
++
++	spin_lock_bh(&session->lock);
++	if (!j1939_session_timer_run(session, hrtimer,
++				     &session->rxtimer_queued,
++				     &session->rxtimer_pending, &put))
++		goto out_unlock;
+ 
+ 	if (session->state == J1939_SESSION_WAITING_ABORT) {
+ 		netdev_alert(priv->ndev, "%s: 0x%p: abort rx timeout. Force session deactivation\n",
+ 			     __func__, session);
+ 
+-		j1939_session_deactivate_activate_next(session);
++		next = j1939_session_deactivate(session);
+ 
+ 	} else if (session->skcb.addr.type == J1939_SIMPLE) {
+ 		netdev_alert(priv->ndev, "%s: 0x%p: Timeout. Failed to send simple message.\n",
+@@ -1282,24 +1374,18 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 		session->err = -ETIME;
+ 		j1939_session_deactivate(session);
+ 	} else {
+-		j1939_session_list_lock(session->priv);
+-		if (session->state >= J1939_SESSION_ACTIVE &&
+-		    session->state < J1939_SESSION_ACTIVE_MAX) {
++		if (session->state == J1939_SESSION_ACTIVE)
+ 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
+ 				     __func__, session);
+-			j1939_session_get(session);
+-			hrtimer_start(&session->rxtimer,
+-				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
+-				      HRTIMER_MODE_REL_SOFT);
+-			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
+-		}
+-		j1939_session_list_unlock(session->priv);
+-
+-		if (!session->sk)
+-			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
++		j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
+ 	}
+ 
+-	j1939_session_put(session);
++out_unlock:
++	spin_unlock_bh(&session->lock);
++	if (next)
++		j1939_sk_queue_activate_next(session);
++	if (put)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -1366,28 +1452,34 @@ static void j1939_xtp_rx_abort_one(struct j1939_priv *priv, struct sk_buff *skb,
+ 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
+ 	struct j1939_session *session;
+ 	u8 abort = skb->data[1];
++	bool next = false;
+ 
+ 	session = j1939_session_get_by_addr(priv, &skcb->addr, reverse,
+ 					    transmitter);
+ 	if (!session)
+ 		return;
+ 
+-	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+-		goto abort_put;
++	spin_lock_bh(&session->lock);
++	if (session->state == J1939_SESSION_DONE ||
++	    j1939_xtp_rx_cmd_bad_pgn(session, skb))
++		goto abort_unlock;
+ 
+ 	netdev_info(priv->ndev, "%s: 0x%p: 0x%05x: (%u) %s\n", __func__,
+ 		    session, j1939_xtp_ctl_to_pgn(skb->data), abort,
+ 		    j1939_xtp_abort_to_str(abort));
+ 
+-	j1939_session_timers_cancel(session);
++	j1939_session_timers_cancel_locked(session);
+ 	session->err = j1939_xtp_abort_to_errno(priv, abort);
+ 	if (session->sk)
+ 		j1939_sk_send_loop_abort(session->sk, session->err);
+ 	else
+ 		j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+-	j1939_session_deactivate_activate_next(session);
++	next = j1939_session_deactivate(session);
+ 
+-abort_put:
++abort_unlock:
++	spin_unlock_bh(&session->lock);
++	if (next)
++		j1939_sk_queue_activate_next(session);
+ 	j1939_session_put(session);
+ }
+ 
+@@ -1404,11 +1496,13 @@ static void
+ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+ {
+ 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
++	bool next = false;
+ 	const u8 *dat;
+ 	int len;
+ 
++	spin_lock_bh(&session->lock);
+ 	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+-		return;
++		goto out_unlock;
+ 
+ 	dat = skb->data;
+ 
+@@ -1427,9 +1521,14 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+ 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ 
+ 	session->pkt.tx_acked = session->pkt.total;
+-	j1939_session_timers_cancel(session);
++	j1939_session_timers_cancel_locked(session);
+ 	/* transmitted without problems */
+-	j1939_session_completed(session);
++	next = j1939_session_completed(session);
++
++out_unlock:
++	spin_unlock_bh(&session->lock);
++	if (next)
++		j1939_sk_queue_activate_next(session);
+ }
+ 
+ static void
+@@ -1457,8 +1556,9 @@ j1939_xtp_rx_cts_one(struct j1939_session *session, struct sk_buff *skb)
+ 
+ 	dat = skb->data;
+ 
++	spin_lock_bh(&session->lock);
+ 	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+-		return;
++		goto out_unlock;
+ 
+ 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ 
+@@ -1495,17 +1595,18 @@ j1939_xtp_rx_cts_one(struct j1939_session *session, struct sk_buff *skb)
+ 				j1939_sk_errqueue(session,
+ 						  J1939_ERRQUEUE_TX_SCHED);
+ 			j1939_session_txtimer_cancel(session);
+-			j1939_tp_schedule_txtimer(session, 0);
++			j1939_session_txtimer_start(session, 0);
+ 		}
+ 	} else {
+ 		/* CTS(0) */
+ 		j1939_tp_set_rxtimeout(session, 550);
+ 	}
+-	return;
++	goto out_unlock;
+ 
+  out_session_cancel:
+-	j1939_session_timers_cancel(session);
+ 	j1939_session_cancel(session, err);
++ out_unlock:
++	spin_unlock_bh(&session->lock);
+ }
+ 
+ static void
+@@ -1534,6 +1635,7 @@ static struct j1939_session *j1939_session_new(struct j1939_priv *priv,
+ 
+ 	INIT_LIST_HEAD(&session->active_session_list_entry);
+ 	INIT_LIST_HEAD(&session->sk_session_queue_entry);
++	spin_lock_init(&session->lock);
+ 	kref_init(&session->kref);
+ 	netdev_hold(priv->ndev, &session->priv_dev_tracker, gfp_any());
+ 
+@@ -1600,6 +1702,7 @@ int j1939_session_activate(struct j1939_session *session)
+ 	struct j1939_session *active = NULL;
+ 	int ret = 0;
+ 
++	spin_lock_bh(&session->lock);
+ 	j1939_session_list_lock(priv);
+ 	if (session->skcb.addr.type != J1939_SIMPLE)
+ 		active = j1939_session_get_by_addr_locked(priv,
+@@ -1622,6 +1725,7 @@ int j1939_session_activate(struct j1939_session *session)
+ 			   __func__, session);
+ 	}
+ 	j1939_session_list_unlock(priv);
++	spin_unlock_bh(&session->lock);
+ 
+ 	return ret;
+ }
+@@ -1690,6 +1794,8 @@ j1939_session *j1939_xtp_rx_rts_session_new(struct j1939_priv *priv,
+ 
+ 	session->pkt.rx = 0;
+ 	session->pkt.tx = 0;
++	/* frames of the session can come as soon as it is active */
++	session->last_cmd = dat[0];
+ 
+ 	session->tskey = priv->rx_tskey++;
+ 	j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_RTS);
+@@ -1715,17 +1821,18 @@ j1939_session *j1939_xtp_rx_rts_session_new(struct j1939_priv *priv,
+ }
+ 
+ static int j1939_xtp_rx_rts_session_active(struct j1939_session *session,
+-					   struct sk_buff *skb)
++					   struct sk_buff *skb, bool *next)
+ {
+ 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
+ 	struct j1939_priv *priv = session->priv;
+ 
++	lockdep_assert_held(&session->lock);
++
+ 	if (!session->transmission) {
+ 		if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+ 			return -EBUSY;
+ 
+ 		/* RTS on active session */
+-		j1939_session_timers_cancel(session);
+ 		j1939_session_cancel(session, J1939_XTP_ABORT_BUSY);
+ 	}
+ 
+@@ -1735,17 +1842,14 @@ static int j1939_xtp_rx_rts_session_active(struct j1939_session *session,
+ 			     __func__, session, skcb->addr.sa, skcb->addr.da,
+ 			     session->last_cmd);
+ 
+-		j1939_session_timers_cancel(session);
+ 		j1939_session_cancel(session, J1939_XTP_ABORT_BUSY);
+ 		if (session->transmission) {
+-			j1939_session_deactivate_activate_next(session);
++			*next = j1939_session_deactivate(session);
+ 		} else if (session->state == J1939_SESSION_WAITING_ABORT) {
+-			/* Force deactivation for the receiver.
+-			 * If we rely on the timer starting in j1939_session_cancel,
+-			 * a second RTS call here will cancel that timer and fail
+-			 * to restart it because the state is already WAITING_ABORT.
++			/* end the abort hold now, so the next RTS from the
++			 * peer opens a new session
+ 			 */
+-			j1939_session_deactivate_activate_next(session);
++			*next = j1939_session_deactivate(session);
+ 		}
+ 
+ 		return -EBUSY;
+@@ -1775,6 +1879,8 @@ static void j1939_xtp_rx_rts(struct j1939_priv *priv, struct sk_buff *skb,
+ 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
+ 	struct j1939_session *session;
+ 	u8 cmd = skb->data[0];
++	bool created = false;
++	bool next = false;
+ 
+ 	session = j1939_session_get_by_addr(priv, &skcb->addr, false,
+ 					    transmitter);
+@@ -1805,11 +1911,18 @@ static void j1939_xtp_rx_rts(struct j1939_priv *priv, struct sk_buff *skb,
+ 					    __func__);
+ 			return;
+ 		}
+-	} else {
+-		if (j1939_xtp_rx_rts_session_active(session, skb)) {
+-			j1939_session_put(session);
+-			return;
+-		}
++		created = true;
++	}
++
++	spin_lock_bh(&session->lock);
++	/* netdev down or another frame can end a new session once it is active */
++	if ((created && j1939_session_aborted(session)) ||
++	    (!created && j1939_xtp_rx_rts_session_active(session, skb, &next))) {
++		spin_unlock_bh(&session->lock);
++		if (next)
++			j1939_sk_queue_activate_next(session);
++		j1939_session_put(session);
++		return;
+ 	}
+ 	session->last_cmd = cmd;
+ 
+@@ -1819,11 +1932,12 @@ static void j1939_xtp_rx_rts(struct j1939_priv *priv, struct sk_buff *skb,
+ 	} else {
+ 		if (!session->transmission) {
+ 			j1939_session_txtimer_cancel(session);
+-			j1939_tp_schedule_txtimer(session, 0);
++			j1939_session_txtimer_start(session, 0);
+ 		}
+ 		j1939_tp_set_rxtimeout(session, 1250);
+ 	}
+ 
++	spin_unlock_bh(&session->lock);
+ 	j1939_session_put(session);
+ }
+ 
+@@ -1832,8 +1946,9 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
+ {
+ 	const u8 *dat = skb->data;
+ 
++	spin_lock_bh(&session->lock);
+ 	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+-		return;
++		goto out_unlock;
+ 
+ 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ 
+@@ -1844,6 +1959,9 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
+ 
+ 	if (!session->transmission)
+ 		j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_DPO);
++
++out_unlock:
++	spin_unlock_bh(&session->lock);
+ }
+ 
+ static void j1939_xtp_rx_dpo(struct j1939_priv *priv, struct sk_buff *skb,
+@@ -1878,8 +1996,10 @@ static void j1939_xtp_rx_dat_one(struct j1939_session *session,
+ 	bool final = false;
+ 	bool remain = false;
+ 	bool do_cts_eoma = false;
++	bool next = false;
+ 	int packet;
+ 
++	spin_lock_bh(&session->lock);
+ 	skcb = j1939_skb_to_cb(skb);
+ 	dat = skb->data;
+ 	if (skb->len != 8) {
+@@ -1964,28 +2084,29 @@ static void j1939_xtp_rx_dat_one(struct j1939_session *session,
+ 	}
+ 
+ 	if (final) {
+-		j1939_session_timers_cancel(session);
+-		j1939_session_completed(session);
++		j1939_session_timers_cancel_locked(session);
++		next = j1939_session_completed(session);
+ 	} else if (remain) {
+ 		if (!session->transmission)
+ 			j1939_tp_set_rxtimeout(session, 750);
+ 	} else if (do_cts_eoma) {
+ 		j1939_tp_set_rxtimeout(session, 1250);
+ 		if (!session->transmission)
+-			j1939_tp_schedule_txtimer(session, 0);
++			j1939_session_txtimer_start(session, 0);
+ 	} else {
+ 		j1939_tp_set_rxtimeout(session, 750);
+ 	}
+ 	session->last_cmd = 0xff;
+ 	consume_skb(se_skb);
+-	j1939_session_put(session);
+-
+-	return;
++	goto out_unlock;
+ 
+  out_session_cancel:
+ 	kfree_skb(se_skb);
+-	j1939_session_timers_cancel(session);
+ 	j1939_session_cancel(session, abort);
++ out_unlock:
++	spin_unlock_bh(&session->lock);
++	if (next)
++		j1939_sk_queue_activate_next(session);
+ 	j1939_session_put(session);
+ }
+ 
+@@ -2235,31 +2356,45 @@ void j1939_simple_recv(struct j1939_priv *priv, struct sk_buff *skb)
+ 		return;
+ 	}
+ 
+-	j1939_session_timers_cancel(session);
++	spin_lock_bh(&session->lock);
+ 	j1939_session_deactivate(session);
++	spin_unlock_bh(&session->lock);
+ 	j1939_session_put(session);
+ }
+ 
+-int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
++static struct j1939_session *
++j1939_session_get_by_sk(struct j1939_priv *priv, struct sock *sk)
+ {
+-	struct j1939_session *session, *saved;
++	struct j1939_session *session;
+ 
+-	netdev_dbg(priv->ndev, "%s, sk: %p\n", __func__, sk);
+ 	j1939_session_list_lock(priv);
+-	list_for_each_entry_safe(session, saved,
+-				 &priv->active_session_list,
+-				 active_session_list_entry) {
++	list_for_each_entry(session, &priv->active_session_list,
++			    active_session_list_entry) {
+ 		if (!sk || sk == session->sk) {
+-			if (hrtimer_try_to_cancel(&session->txtimer) == 1)
+-				j1939_session_put(session);
+-			if (hrtimer_try_to_cancel(&session->rxtimer) == 1)
+-				j1939_session_put(session);
+-
+-			session->err = ESHUTDOWN;
+-			j1939_session_deactivate_locked(session);
++			j1939_session_get(session);
++			j1939_session_list_unlock(priv);
++			return session;
+ 		}
+ 	}
+ 	j1939_session_list_unlock(priv);
++
++	return NULL;
++}
++
++int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
++{
++	struct j1939_session *session;
++
++	netdev_dbg(priv->ndev, "%s, sk: %p\n", __func__, sk);
++	/* the session lock comes before the list lock */
++	while ((session = j1939_session_get_by_sk(priv, sk))) {
++		spin_lock_bh(&session->lock);
++		if (j1939_session_deactivate(session))
++			session->err = ESHUTDOWN;
++		spin_unlock_bh(&session->lock);
++		j1939_session_put(session);
++	}
++
+ 	return NOTIFY_DONE;
+ }
+ 
+
+-- 
+2.47.3
+
