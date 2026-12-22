@@ -1,107 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950414;
-	b=Z4K8zDimi4LUjgvDBr+cf9ZBBuIwHOmQZY1WZRARUCHsjTZS7fP575gR4q/IfABP+SxI
-	 qwTpZ9Dyrl9JC3zxYdDjCawi6lpGh3GSlGkIqoVhGV3Rx0GY/e5yjwgtwDUOAXVdW9Vka
-	 9h13tX1ynR5arT9vXJu7nkyv8lm9dE/HBiP5TAEesAQzJS/nQd2NchecHWME+1b/nRWnk
-	 OYPV1f4aZKQAO3X4zZB/oD5MTE36wgo3IXXBe1jjSePYemAmR2Homks0XSaXglftQpydn
-	 IHqFD3+us/d2rQmCrJfAQ8aCLrvWjVZ2qY4VRZCOWT8A23S/3Pm6G9T1OfGt+q8wqpQ==
+	t=1797950548;
+	b=WXTS+WZXIRJdcasXewgsUXT+/zeNjlUQJgFvYEcZ5rqFvLeYUaMxOzmKbqpRpYVEB8/1
+	 maFkWRV0MVn1MUc2lP1sfHiBmdMihOYWeONOvDn/G0BhVsjx9XOn6AvBEptc8YFcS1ydh
+	 Y3fdImZtHf7oPUgdBb3bJ2gcyrbEeB/zIWUE8ECuHywqXbzfFOJrtSfOZgfDPmkUcmA3q
+	 FEuLsYNCXB8BEFX1t06QlnZTEBOmyF5Ylo86ul3Fp9SDSzC6uOik4Hrjfmv6qAfBtwiaS
+	 R30ZU++YGiCKmAGPz/AFCykTIKSZXFxYWIMxGfEBETpsH/Xui1CM9mpRnnKAM7IAwog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950548;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
-	b=DSedqlqIp5xkjaTtqM++4pBVPGLJjkcs/4QiQqItmCGCCY71SD8cBmmzAqDBezJ0MkXR
-	 65fX7C4K9mnlJZmH/cQWeeUwS6p7hwbVgxs56/FKtKGk7dVbYIy+Qv+1qnZ0+qwDHeu3X
-	 TT/npuGIQ4Wh0nAuDkFgDKwIIYVhrJ4AK89mF+VIKmUbbiY/Ctt6pyP6GnjB44FBMSeUX
-	 URiEbQqeB7eNJXmUDpgw9tsFwvXO/xDuvIjc/4CdluT8RMhSDjJrfA5a64lWTFvkpenY+
-	 T73FhMNBo5PcezIcZsbg8NafI/kxw57AKwoSqm4fmc+IhoAC6ycrgI/MOiE18765wCA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+	b=cGPMck86m9PfOkKjK+Z2HwnA6bl+4lgQn65aZ43P6Vlz3Dp3m6ff0vxVi9hlaOXB2tRM
+	 wlEegHcLG+xekw1NbXIpw1PT6nltcBzsRIoW/HYkioPSp7QhNMjAhtJ09QUj9tvYbrySr
+	 vdZ1Ufl7Cj+0hOu+9TqOgSFhi9b5qcF8MV3Cq9nDaZg6ls2lFOOXwfBjCVUXlk0xhhOYL
+	 ifrgfgcsLpXjPjC6eGImTnsuiWT//d16l/xQDg1CsVM6h5htLfQle/Jw9cc3xByjchlqr
+	 VKujUhfTH7ZxOvSgFSBT3e4cN8kZ2UVSmDVUI3tKQ8jVFGrmanXf/QplER7y7xm2BcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Lh/gniFi";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2BF606A334
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 14:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2BF606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700BA606A333
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 14:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700BA606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lh/gniFi
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso499574a91.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 06:40:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so6603355e9.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 06:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797950412; x=1798555212; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797950547; x=1798555347; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
-        b=Lh/gniFij55z3F0ipN7QK+Q5VMCNy7LeRahdqdVkKBUxPLk0V4dWyZkNb1hGcRZsr6
-         nQZkabrMHCiU1NR6u+8icVNsaHxMhhuysPce2ZFOBQLk4W3lUjutGmAg1+voYhD3PLzK
-         xm7g5vAdIVAjn6XAupjRcXtcDp6NHgGmspPcW9yTQ9DM+zOMj2Wz0pSeoX3dbd/VI17S
-         FQ3PDK3YOXvZQRy1QZ/6amH8xT3i3vtfqWGAUJUEwIWxwUVsOYf5/oDmiHU7YQb+fWq/
-         Jk8uxuoO26mfNkBf4qvJRYhWecpkJmY0reKkJm1iXHSs+zZnUTfWEdcMiNqICh+f2eir
-         W/iw==
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=y74ZSOhDBV1stJ7h/cEfbUuMuHVKR+yjItPkl9QTVxujg/ZEXSGg9nWd0jc6HBPRCh
+         ZqUeAK75zr2Q7JJ3HlhjKn2YATDizc6xM64g4utvj5W1uL0KazUTeu7gnR5eS6uDsDXl
+         qOvLviv/5DtTR2VPnTe4g0dSSX4wZGWq+fFYbJsOBBH+4b0PmghLYTviycGCrJ18XOsD
+         JQ/BNt+DHaZuK0lXYLhOCcthf0knav68sTT32jDKQITCTlIZ2riiif+r0Rs/mJQfMnEq
+         XU9rdRZ3pQ4fTkCM9sW/JA9WcbvLF5WowyBGSg/fTXu8h6/z5dQYeqk/UMu1qanW5inF
+         pBnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797950412; x=1798555212;
+        d=1e100.net; s=20260707; t=1797950547; x=1798555347;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=feH5dKl3iSo9E8V0Ikz0zW4nKxiGm9hOjGP4sCd4M2Q=;
-        b=D75GyzPcSd8JpyZO9RLvqq8dX++bM3usn9vcGBNM/xOjJ3mwN3DEggPicJJD/pEN8J
-         EU18WQqzLLiNp1+RONi8xhDIZnPN91ISGg1KcQFqBKPdYUY3LMFD51DStc12ZYN5vYZC
-         ejO2sNylAeuFjXEg/2dTS8Wzkn55NCvdfvSusraLGxb1o6D5i5qayv1HW1g5nvan2uWl
-         TbgFfCnKcuwaVcdeKBfRpkeUa1kgVBHQkP/mdOwpG0xlfoZu6Bbve20vLtIPRQNuDD/C
-         9rtb9JnTXsl8mnucBp6ujepr7mqaUPq1yMl3nroTITU0GufHsAmIwwhgt/LMCoFwHD80
-         btBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCNDcUlEbYKwMIb9cW6KC3qYxKlwmXNRHV6kY9Qk9QAzIyqWbhKAoAApTpQ5AFSMdGj2eCS4aMNJ9pUm4d0iU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdpTndFBvm02gVjePfhtcppRkb669UALTtJnmwynbQaNp7z9FM
-	T0UbZRVDRvTHAhA+ATwL4s8NCQ8TX0LNv/6J2euGw8cH1ITDBbbUbUtM
-X-Gm-Gg: AZFdTZeUByIFJgyB/e6WZRgbWlno4gxZshxnE+dumNzrytd8djnJ2rrvDMMrPKitJVL
-	MXAWI7AQbDwPOD13z/67j7lKn3VPjidnW5fyg83Gnrk5yFKSZ7IoyN/vU0xv3vwj4QHAKgNc5PX
-	ulvC80OTwvCv/EjEsXCtENySS5HHOsv7SPo+8GIX9ws6j3H8FKj1Pm1/iGJlp20gp27ZLZGF+sG
-	Zm53NW+9uq1Qi/B3Rjv/EocE7dA8D0cvkXqXjexh2v8dpnravSWGFOWYyGyip43qS5C+v9nRsFl
-	Vf/6M0QbAJyttkLgfqKh2N8ChqmRTscxJ4PLKXPxkRuKsxoCmDcqG9xHfm8ROVtRqpKeK6A8wH3
-	TqzfGBt5++zNxdFWgiSLKl9UqMZuRETlwNS/lMjMMBQvGei8i6EAxdOk7XtgyqxcJ/83e+9dcya
-	lzQb++XKmP3+ji0SXiVHFwc3n72aJ/FMzQ6TeNeoYJlh16DHsBiKUKRP1mY0wygBhD6C9M4PIqI
-	O6KH0M/jjzma9E5vUCGO+g2yDnyOz4Iscns5rGgDkAQSFJnGRG1OhsR24udMMKahgStgtqYz/Mh
-	8rTSWANT+y+aqiWxn5ZsUoVeicjSOn96qrgT3WvsMYgPH1+Lz5GjyOEQzmoB4w/3QHwTi2AXGqy
-	mEJ+qVqnd3gM4ul0Q1rdt+iEGx/wBcuS9QFU=
-X-Received: by 2002:a17:90b:3846:b0:3b5:29e:11a8 with SMTP id 98e67ed59e1d1-3bbbaebb50amr2094345a91.8.1797950412310;
-        Tue, 22 Dec 2026 06:40:12 -0800 (PST)
-Received: from ssy-wujie15pro ([43.108.12.247])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm17406428a91.9.2026.12.22.06.39.52
+        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
+        b=sRzlKm75LfeMmfBmtJ2CclxkpwHf9t9hUAXCV39cAaplxfBp88gyeUL9qD9PbjKnjQ
+         iU0A+sEYilN7esPgQO6zonOnlbyYYseD9QSJcZAur4sq2mT3KpAlb2OK0pYoM7KKQlJN
+         Aguc4GJaT63k/cyUjIsmYKVR+LsIf1NthEOGFfkTJxFE2wDyLHX3XwI/ddbMe+F//oYH
+         +DUSw+UlA/p/Ccj8vn/h3UO46RO1EIkJld28Js1YLE9U6uSTlz8kr5YFD6oxmd06Qo/n
+         O3YHwix08fQzdKUE23LVtQRhQu3/QpNTH+EvqJt3TTOkG23G11G2pb930RtYfq/HC0t2
+         C9jw==
+X-Gm-Message-State: AB4q+uG7fk4dYFdOdgVei6kVAbwjA8kGGC+P5gCwT+VSvI0ZC7VCZpMg
+	qul481UxjeiSf2uzPMXoeWY16hHDSHOUJgp2xa6PwgoC9HCAzzITvlJn
+X-Gm-Gg: AZFdTZcPB9Vy2jeftxUiWcJB6vthnNtNTwv8lcO0M6UKbgwD41oq5oZ+ruL6CxKAu4m
+	zJUu1bS9ZcqyUAVpMOC821HQHwcJ01im6aoDGN6hz7dBVB7YP/uExaZtTo0/6MP6ZhSV2bKN01C
+	vcswMgl62rBPBPXpk1i0O8NgKMAl0t5Vm6Ag5g4O5v8Ets1+GW6qxO6xMkZnWgMGUQRyiEAn+p+
+	I693Vrp+j2icSBWeHcj3fEKfjeweQ4dVLh5c4CGSbKxIzcjfAjBJVuxVCMEUzlmc0OYaAgACDgf
+	Aq2sLPH/bOGbXaokSVWJQlbA8olYmEMTB7Awr6N8rE2tPTrtSOjvOD8qaV56L1UxCLqUxtlJmaU
+	iuan3agSE3dDODII/Xu3E3VfMTD3hGiUPT3qI/pLncl1+sVS6X+OVV1XAfkvp8v07qHi59ckwmN
+	RnBKbE9OJTaZSx9eXuKqz4ieQxKkBpV9YgGLGJPcVct8NFH10fg2S4WKdGVBrX6AHQkNJh52rSg
+	i+CJVHztP4dHeXk4BB4e3G7oueX6dTAXWMxrhkwri9OYsxZRajhr+1QQ3TiCJu8codqJ7RzYf9r
+	9Amqtv/EtVV7MgtOshCC7PnTtWBrwZknhk/+vyeYU0MH2cTtYgZvtNwHymMHRLwb1iQR6+zyXeK
+	UBXfPPbDGJz3S1Vqmbjec29gPX+ymG5FO
+X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr41905475e9.30.1797950546508;
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm273439815e9.14.2026.12.22.06.42.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:40:11 -0800 (PST)
-From: SiyunaSun <a879650736@gmail.com>
-To: netdev@vger.kernel.org
-Cc: alexanderduyck@fb.com,
-	bpf@vger.kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	Siyuan Sun <a879650736@gmail.com>,
-	edumazet@kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org,
-	steffen.klassert@secunet.com,
-	alice.kernel@fastmail.im
-Subject: [PATCH net v4] udp: gso: preserve outer pseudo-header checksum for non-partial GSO segments
-Date: Tue, 22 Dec 2026 22:39:44 +0800
-Message-ID: <20261222143944.586571-1-a879650736@gmail.com>
+        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] selftests/proc: fix spelling mistakes in comments
+Date: Tue, 22 Dec 2026 15:42:22 +0100
+Message-ID: <20261222144222.63529-1-lorenz.b.barta@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -114,169 +97,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Siyuan Sun <a879650736@gmail.com>
+Fix several spelling typos ('exeuctables', 'resore', 'ioclt',
+'modifyer', and 'priviledges') in comments across the proc selftests.
 
-When forwarding TCP traffic over Geneve through a bond, a second round
-of software segmentation can produce packets with incorrect outer UDP
-checksums. The receiver drops these packets.
+Found by codespell.
 
-skb_segment() can return a UDP tunnel child that remains GSO without
-SKB_GSO_PARTIAL. If the inner checksum is CHECKSUM_PARTIAL,
-__skb_udp_tunnel_segment() calls gso_make_checksum() and overwrites
-uh->check. Non-partial GSO segments need the pseudo-header sum in this
-field for a later software segmentation pass or hardware UDP tunnel GSO.
-
-Keep the pseudo-header sum on such segments. Continue calculating the
-checksum for non-GSO and partial GSO segments.
-
-Add a veth/bond/Geneve forwarding selftest that exercises the two-pass
-software segmentation path for IPv4 and IPv6. Disable TX checksum
-offload on the bond slave so that the receiver checks the outer UDP
-checksum in both cases.
-
-Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
-Cc: stable@vger.kernel.org
-Cc: steffen.klassert@secunet.com
-Cc: alice.kernel@fastmail.im
-Assisted-by: OpenAI Codex <noreply@openai.com>
-Signed-off-by: Siyuan Sun <a879650736@gmail.com>
-
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
 ---
-Changes in v4:
-- Add the veth/bond/Geneve regression test for IPv4 and IPv6.
-- Check for UDP checksum errors at the receiver.
-- Clarify that drivers and later software segmentation need the
-  pseudo-header sum.
-- Drop the inaccurate remcsum description.
----
- net/ipv4/udp_offload.c                    |  6 +-
- tools/testing/selftests/net/udpgro_fwd.sh | 75 ++++++++++++++++++++++-
- 2 files changed, 79 insertions(+), 2 deletions(-)
+ tools/testing/selftests/proc/proc-empty-vm.c  |  2 +-
+ tools/testing/selftests/proc/proc-maps-race.c | 14 +++++++-------
+ tools/testing/selftests/proc/setns-dcache.c   |  2 +-
+ tools/testing/selftests/proc/setns-sysvipc.c  |  2 +-
+ 4 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95f..83aba5be3e 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -295,7 +295,11 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
- 				       (__force __wsum)htonl(len)));
+diff --git a/tools/testing/selftests/proc/proc-empty-vm.c b/tools/testing/selftests/proc/proc-empty-vm.c
+index b3f898aab..26687fa76 100644
+--- a/tools/testing/selftests/proc/proc-empty-vm.c
++++ b/tools/testing/selftests/proc/proc-empty-vm.c
+@@ -363,7 +363,7 @@ static const char *parse_u64(const char *p, const char *const end, uint64_t *rv)
  
- 		if (skb->encapsulation || !offload_csum) {
--			uh->check = gso_make_checksum(skb, ~uh->check);
-+			/* Non-partial GSO segments must keep the pseudo-header sum,
-+			 * as expected by drivers or a later software segmentation.
-+			 */
-+			if (!skb_is_gso(skb) || gso_partial)
-+				uh->check = gso_make_checksum(skb, ~uh->check);
- 			if (uh->check == 0)
- 				uh->check = CSUM_MANGLED_0;
- 		} else {
-diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
-index 9b722c1e4b..0f4f20e401 100755
---- a/tools/testing/selftests/net/udpgro_fwd.sh
-+++ b/tools/testing/selftests/net/udpgro_fwd.sh
-@@ -10,11 +10,16 @@ readonly DST=1
- readonly DST_NAT=100
- readonly NS_SRC=$BASE$SRC
- readonly NS_DST=$BASE$DST
-+readonly NS_GW=${BASE}3
+ /*
+  * There seems to be 2 types of valid output:
+- * "0 A A B 0 0 0\n" for dynamic exeuctables,
++ * "0 A A B 0 0 0\n" for dynamic executables,
+  * "0 0 0 B 0 0 0\n" for static executables.
+  */
+ static int test_proc_pid_statm(pid_t pid)
+diff --git a/tools/testing/selftests/proc/proc-maps-race.c b/tools/testing/selftests/proc/proc-maps-race.c
+index bf4c5073f..7c617c465 100644
+--- a/tools/testing/selftests/proc/proc-maps-race.c
++++ b/tools/testing/selftests/proc/proc-maps-race.c
+@@ -608,7 +608,7 @@ static bool capture_mod_pattern(FIXTURE_DATA(proc_maps_race) *self,
+ 		return false;
  
- # "baremetal" network used for raw UDP traffic
- readonly BM_NET_V4=192.168.1.
- readonly BM_NET_V6=2001:db8::
+ 	/*
+-	 * The content of these lines after modify+resore should be the same
++	 * The content of these lines after modify+restore should be the same
+ 	 * as the original.
+ 	 */
+ 	return strcmp(restored_last_line->text, self->last_line.text) == 0 &&
+@@ -942,7 +942,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 		first_line_changed = strcmp(new_first_line.text, self->first_line.text) != 0;
+ 		ASSERT_EQ(last_line_changed, first_line_changed);
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -965,7 +965,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
  
-+# "gateway" client-side network used for forwarded Geneve tests
-+readonly GW_NET_V4=192.168.2.
-+readonly GW_NET_V6=2001:db8:2::
-+
- # "overlay" network used for UDP over UDP tunnel traffic
- readonly OL_NET_V4=172.16.1.
- readonly OL_NET_V6=2001:db8:1::
-@@ -25,7 +30,7 @@ cleanup() {
- 	local -r jobs="$(jobs -p)"
- 	[ -n "${jobs}" ] && kill -1 ${jobs} 2>/dev/null
- 
--	for ns in $NS_SRC $NS_DST; do
-+	for ns in $NS_SRC $NS_DST $NS_GW; do
- 		ip netns del $ns 2>/dev/null
- 	done
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
  }
-@@ -324,6 +329,74 @@ for family in 4 6; do
  
- 	run_test_csum "GSO after GRO" "$OL_NET$DST"
- 	cleanup
-+
-+	# two-pass software GSO over bonding + Geneve
-+	GW_NET=$GW_NET_V4
-+	GW_PREFIX="${GW_NET}0/24"
-+	GENEVE_CSUM="udpcsum"
-+	if [ $family = 6 ]; then
-+		GW_NET=$GW_NET_V6
-+		GW_PREFIX="${GW_NET}/64"
-+		GENEVE_CSUM=""
-+	fi
-+
-+	for ns in $NS_SRC $NS_GW $NS_DST; do
-+		ip netns add $ns
-+		ip -n $ns link set dev lo up
-+		ip netns exec $ns sysctl -qw net.ipv6.conf.default.router_solicitations=0
-+		ip netns exec $ns sysctl -qw net.ipv6.conf.all.router_solicitations=0
-+	done
-+
-+	ip link add name veth$SRC type veth peer name veth_gw
-+	ip link set dev veth$SRC netns $NS_SRC
-+	ip link set dev veth_gw netns $NS_GW
-+	ip -n $NS_SRC link set dev veth$SRC up
-+	ip -n $NS_SRC addr add dev veth$SRC $GW_NET$SRC/$SUFFIX
-+	ip netns exec $NS_SRC ethtool -K veth$SRC tso off gso off
-+
-+	ip -n $NS_GW link set dev veth_gw up
-+	ip -n $NS_GW addr add dev veth_gw $GW_NET$DST/$SUFFIX
-+	ip -n $NS_GW link set veth_gw xdp object ${BPF_FILE} section xdp 2>/dev/null
-+	ip netns exec $NS_GW ethtool -K veth_gw generic-receive-offload on
-+	ip netns exec $NS_GW bash -c 'echo 1 > /sys/class/net/veth_gw/threaded'
-+
-+	ip link add name veth_slave type veth peer name veth$DST
-+	ip link set dev veth_slave netns $NS_GW
-+	ip link set dev veth$DST netns $NS_DST
-+
-+	ip -n $NS_GW link add bond0 type bond mode active-backup
-+	ip -n $NS_GW link set dev veth_slave down
-+	ip -n $NS_GW link set dev veth_slave master bond0
-+	ip -n $NS_GW link set dev veth_slave mtu 1600
-+	ip -n $NS_GW link set dev bond0 mtu 1600 up
-+	ip -n $NS_GW addr add dev bond0 $BM_NET$SRC/$SUFFIX
-+	ip netns exec $NS_GW ethtool -K bond0 tx-gso-list off
-+	ip netns exec $NS_GW ethtool -K veth_slave tx-gso-list off tx-udp_tnl-csum-segmentation off
-+	# Complete checksums before crossing the veth so the receiver verifies them.
-+	ip netns exec $NS_GW ethtool -K veth_slave tx-checksumming off
-+
-+	ip -n $NS_GW link add dev geneve0 type geneve id 100 remote $BM_NET$DST $GENEVE_CSUM
-+	ip -n $NS_GW link set dev geneve0 mtu 1500 up
-+	ip -n $NS_GW addr add dev geneve0 $OL_NET$SRC/$SUFFIX
-+
-+	ip -n $NS_DST link set dev veth$DST mtu 1600 up
-+	ip -n $NS_DST addr add dev veth$DST $BM_NET$DST/$SUFFIX
-+	ip -n $NS_DST link add dev geneve0 type geneve id 100 remote $BM_NET$SRC $GENEVE_CSUM
-+	ip -n $NS_DST link set dev geneve0 mtu 1500 up
-+	ip -n $NS_DST addr add dev geneve0 $OL_NET$DST/$SUFFIX
-+
-+	if [ $family = 4 ]; then
-+		ip -n $NS_SRC route add default via $GW_NET$DST
-+		ip netns exec $NS_GW sysctl -qw net.ipv4.ip_forward=1
-+		ip -n $NS_DST route add $GW_PREFIX via $OL_NET$SRC
-+	else
-+		ip -6 -n $NS_SRC route add default via $GW_NET$DST
-+		ip netns exec $NS_GW sysctl -qw net.ipv6.conf.all.forwarding=1
-+		ip -6 -n $NS_DST route add $GW_PREFIX via $OL_NET$SRC
-+	fi
-+
-+	run_test_csum "GSO after GRO over bonding Geneve" "$OL_NET$DST"
-+	cleanup
- done
+@@ -1033,7 +1033,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 					"Expand result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1054,7 +1054,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
  
- exit $ret
-
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+@@ -1122,7 +1122,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 					"Remap restore result invalid", self));
+ 		}
+ 		if (self->maps_file == MAPS) {
+-			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
++			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
+ 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
+ 						  &vma_start, &vma_end));
+ 			/*
+@@ -1145,7 +1145,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
+ 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
+ 	end_test_loop(self->verbose);
+ 
+-	/* Signal the modifyer thread to stop and wait until it exits */
++	/* Signal the modifier thread to stop and wait until it exits */
+ 	signal_state(mod_info, TEST_DONE);
+ }
+ 
+diff --git a/tools/testing/selftests/proc/setns-dcache.c b/tools/testing/selftests/proc/setns-dcache.c
+index 60ab197a7..70389832d 100644
+--- a/tools/testing/selftests/proc/setns-dcache.c
++++ b/tools/testing/selftests/proc/setns-dcache.c
+@@ -50,7 +50,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWNET) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
+diff --git a/tools/testing/selftests/proc/setns-sysvipc.c b/tools/testing/selftests/proc/setns-sysvipc.c
+index 903890c5e..d03aa4838 100644
+--- a/tools/testing/selftests/proc/setns-sysvipc.c
++++ b/tools/testing/selftests/proc/setns-sysvipc.c
+@@ -49,7 +49,7 @@ int main(void)
+ 
+ 	atexit(f);
+ 
+-	/* Check for priviledges and syscall availability straight away. */
++	/* Check for privileges and syscall availability straight away. */
+ 	if (unshare(CLONE_NEWIPC) == -1) {
+ 		if (errno == ENOSYS || errno == EPERM) {
+ 			return 4;
 -- 
 2.53.0
 
