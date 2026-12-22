@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975030;
-	b=AtIhbPsZyJNdDETYN+yzQlAjx1FvKXT6U7MlbxdmGW7UzZMGVsEMdsqStFBVU0AEf+NB
-	 Jo4+hIlJwMlZsZ+XcoprDwiL1kmpEtkPAfiCOCD3oWGS/hg/sJsJNrPwnmVHRQBVgyJN5
-	 soD1vtSg3vfq6aqScMEtlJf75wf/uEwQgVV9vU0P+8gmXgCXg7z8LiFEBZdjaFDsljYDe
-	 MstllupJGh+C2nj5DV2z20Gzhy/lJwwvt7dRP8/JBpks8chRrtnd/unnwIKAO86eOBDLm
-	 djrzTtjb8NCD+E8SYp1fwd1cahRAnuwiC7PdKfz7WaPqBWJ6IHTL/wKMiR4j5JLC/nQ==
+	t=1797976430;
+	b=jqq7AaicrFCzDwfIVPMqBKqTdRD7eQikKFktBy8T+Dywkkv3y0LQjAOe3nmC9O1+CG++
+	 sNJEItbRdEZX1YXlJlrI2y0n3pP9ofgXgYHRYaDCeXsUwFlGxycFCTIWjwTYcPtBpH1ot
+	 BX1EBOrPIMT3LEqUhWN4YG4l4eULVYwqaCOjgepbkVC7aNY11uhd5N+akBUCCh6p1KWcq
+	 8dvOq0zPhbVNc9KnZHgQArGUxUzGzcX4r7p329EK8H8zhLXGe6RtXiIHRZ4In5WuFF4vr
+	 xiEnEHk4OYn5u9Bz3L5CDXECRIqHbSunkonQpXCQl85ON6C+GwHIOy+4jsdL6+xw42g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
-	 In-Reply-To;
-	bh=IiBw146NYF5A/sYndjtuh7OLHGL4N5zbyosLo3PhPvQ=;
-	b=HaTQsfVzoQyGz09tJg5tl/4uWrczgnfKathrBfzzQ2zB8T1SrV6AME1V1szPtzsYkGmZ
-	 pxgDooLAeiUf/6R/wmAVJyGkQjN99X4n7nHKegpdyXFP7bjuuYhdsRstpcVbGIoaAY27q
-	 eFVWBPwofYXdekbbvXoO1PChHQogg5CHKM+o1bKvMI66Xsb4aKPBAshAOs3gpiSV76nNS
-	 v4S008hTd0ft3pWMuz94ZohYx/TtwN81H8xDqgOm//UEoF8d8pEHNnNNmNO/NlbGLjlAY
-	 I90xldQYTBIvYpa61aMBTuSfMLlUWPASeC+49n82u5svE2J+sG6ypc3nYSc/ofjyeUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976430;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mJ/io50svdbAVn3oORMT+4oFqaliGFh5zqEB/AEUixM=;
+	b=JQzaFNPgamVGG3kifZrRq9weAWdUg5zyvM1f2P8OdWZTJFzJCwxQIj9NJX6lzT1Z6426
+	 f8S7MdB+qhsSw19hF7FFlBWcUnrSlhOrAVluqjVcyoFBC2+6Bqen23KAunYsEk/c+cgqN
+	 UDq5IUQ00xwnAUi3F9nnwvgq7904HNUGcichGVPD2VPI1UftrPs1F8p5Unu3OvV2WHOjw
+	 sALWrAk4+n7ClpdcERE3vOU/QQ+3lDtPr+ZgkNbgLGNmvFNTGGHO+4Js6akreMIw/68wX
+	 fazQkQ8n04MBI370KpeuW6eLij0O5pSUORMWxBKX5foF6ISCdQ1eNeoqCv399KS7sTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmNaAYjG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=YezzMmlm;
+	arc=none smtp.remote-ip=79.135.106.120
+Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1C3606A337;
-	Tue, 22 Dec 2026 21:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70889606A333
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 21:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70889606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmNaAYjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED581F000DE;
-	Tue, 22 Dec 2026 21:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975030;
-	bh=IiBw146NYF5A/sYndjtuh7OLHGL4N5zbyosLo3PhPvQ=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=RmNaAYjG0DdV98DKCnoezp8lpC00n0D+BEl7OK5JMV8nAZfzS/ZT39jMD1ziTISqL
-	 S1CEhm8kfjLu/BIkZg2S/wmGS/dFhoDpngxw7iHufWNCzSrlRZfgeJjoZ7j/ozswjU
-	 OIpBNkXZdUnJKCv2okLXQpfKCZ+eby7pfjoNuRehnD7kdLvYpfFO4Yu94ILtclFp9t
-	 tNMlVjZ7+lxvE/yqcHU2O81Z7TbgDs5PDrQ+KWhssjs2fXmKUlwoiITuIl4kMAiUge
-	 LDahS0WAJAYzfKxcFBHVWsDdrYrLjApV+H65rrfqDHQHQ28ewCu+W9h37ux8Pv7aNh
-	 oz7cS0qXWQ0xw==
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=YezzMmlm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797976426; x=1798235626;
+	bh=mJ/io50svdbAVn3oORMT+4oFqaliGFh5zqEB/AEUixM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=YezzMmlmI5TEz4j/pDSPASLucKuOKpOGdwbD8ayb1/865eAb9FvAiZCY9ZwBsKcWl
+	 uMJmyRTMoRSKKC2davjPtDs/Pe/m2g6IntT2s5ofEVuFOGmjVFtwzTg0bbyv4Zmgvg
+	 cEOp2oCr6K7UIKpp9BMHVSQrYiWqS21FGEKhvpgGSCU2QDmbl0X5X5IOx43C81kdC9
+	 PFaRzs3jrZ/4iWeSNdwQOGQeBuTGja5rXfKlwGdvCEyVXIWWo5RZtfn1NA/9rNilK4
+	 L9nYEX93yQTl+gr+opMxAEtGMHJEmRmG86MHh4F5TJ4g5dBqQw7911OlYG7v8PbC2P
+	 VXGaKLufYZxYA==
+Date: Tue, 22 Dec 2026 21:53:40 +0000
+To: netdev@vger.kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+Subject: [PATCH net v2 1/2] ipv6: ping: validate flowlabel ownership
+Message-ID: <1797976411.203628.10527506025691342066-1@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 632191866c2beffb4a70126154e656c48ae161f3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -48,159 +60,122 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:30:28 -0500
-Message-Id: <DNRKYDBPCVG6.1W9VF79I81BZ4@kernel.org>
-Subject: Re: [PATCH v6 4/7] liveupdate: luo_flb: serialize outgoing FLBs
- incrementally
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>
-Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
- <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
- <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
- <linux-api@vger.kernel.org>, <dmatlack@google.com>,
- <kexec@lists.infradead.org>, <pratyush@kernel.org>,
- <rdunlap@infradead.org>, <graf@amazon.com>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
- <20261118212845.2855249-5-pasha.tatashin@soleen.com>
- <179508622989.425130.18199233960609980187.b4-review@b4>
-In-Reply-To: <179508622989.425130.18199233960609980187.b4-review@b4>
 
-On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
-> Hi,
->
->> Currently, outgoing FLB metadata is written in a single pass by
->> luo_flb_serialize() during liveupdate_reboot(). When sessions are
->> serialized ahead of reboot, any FLBs their files depend on must also
->> be serialized at that time so the outgoing KHO state stays consistent.
->>=20
->> Serialize each file's FLB dependencies from luo_session_serialize_one(),
->> appending new FLB entries or incrementing the serialized file count in
->> place. Since every serialized session now updates its FLBs as it is
->> serialized, drop the separate luo_flb_serialize() pass from
->> liveupdate_reboot().
->>=20
->> Because serialized sessions never unpreserve their files, FLB
->> serialization is one-way: once an FLB is serialized, its .unpreserve()
->> callback will not run and its root handle from .preserve() remains
->> fixed for the rest of the boot.
->>=20
->> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
->> ---
->>  kernel/liveupdate/luo_core.c     |  10 +--
->>  kernel/liveupdate/luo_file.c     |  15 +++++
->>  kernel/liveupdate/luo_flb.c      | 102 ++++++++++++++++++++-----------
->>  kernel/liveupdate/luo_internal.h |   3 +-
->>  kernel/liveupdate/luo_session.c  |   2 +
->>  5 files changed, 85 insertions(+), 47 deletions(-)
->>
->> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
->> index 1b2bda22902d2..9fef5161a1f3d 100644
->> --- a/kernel/liveupdate/luo_core.c
->> +++ b/kernel/liveupdate/luo_core.c
->> @@ -219,18 +219,10 @@ late_initcall(luo_late_startup);
->>   */
->>  int liveupdate_reboot(void)
->>  {
->> -	int err;
->> -
->>  	if (!liveupdate_enabled())
->>  		return 0;
->> =20
->> -	err =3D luo_session_serialize();
->> -	if (err)
->> -		return err;
->> -
->> -	luo_flb_serialize();
->> -
->> -	return 0;
->> +	return luo_session_serialize();
->>  }
->> =20
->>  /**
->> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
->> index 988eb313a135f..cdd3c466e5ac3 100644
->> --- a/kernel/liveupdate/luo_file.c
->> +++ b/kernel/liveupdate/luo_file.c
->> @@ -380,6 +380,21 @@ void luo_file_unpreserve_files(struct luo_file_set =
-*file_set)
->>  	kho_block_set_destroy(&file_set->block_set);
->>  }
->> =20
->> +/**
->> + * luo_file_serialize_flbs - Serialize FLBs for all preserved files in =
-a file_set.
->> + * @file_set: The file_set being serialized.
->> + *
->> + * Iterates through all preserved files in @file_set and serializes the=
-ir
->> + * associated FLB metadata into the outgoing KHO FLB array.
->> + */
->> +void luo_file_serialize_flbs(struct luo_file_set *file_set)
->> +{
->> +	struct luo_file *luo_file;
->> +
->> +	list_for_each_entry(luo_file, &file_set->files_list, list)
->> +		luo_flb_file_serialize(luo_file->fh);
->> +}
->> +
->>  static int luo_file_freeze_one(struct luo_file_set *file_set,
->>  			       struct luo_file *luo_file)
->>  {
->> diff --git a/kernel/liveupdate/luo_flb.c b/kernel/liveupdate/luo_flb.c
->> index cd715a7c1d992..4ac534171d423 100644
->> --- a/kernel/liveupdate/luo_flb.c
->> +++ b/kernel/liveupdate/luo_flb.c
->> @@ -34,6 +34,12 @@
->>   * This reference-counted approach ensures that shared state is saved e=
-xactly
->>   * once and restored exactly once, regardless of how many files depend =
-on it,
->>   * and that its lifecycle is correctly managed across the kexec transit=
-ion.
->> + *
->> + * Serialization: Outgoing FLB metadata is serialized into the KHO FLB =
-array
->> + * incrementally as sessions are serialized. Once serialized, the FLB's
->> + * .unpreserve() callback is never invoked and its root KHO handle from
->> + * .preserve() remains fixed, while later sessions may still update per=
--FD
->> + * state in the shared live object under the FLB handler's own locking.
->>   */
->> =20
->>  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->> @@ -72,6 +78,13 @@ static struct luo_flb_global luo_flb_global =3D {
->>  	.list =3D LIST_HEAD_INIT(luo_flb_global.list),
->>  };
->> =20
->> +/*
->> + * Serializes updates to luo_flb_global.outgoing.header_ser and .ser[].
->> + * Lock hierarchy:
->> + *   luo_register_rwlock -> private->outgoing.lock -> luo_flb_ser_lock
->> + */
->> +static DEFINE_MUTEX(luo_flb_ser_lock);
->
-> Why is this needed? luo_flb_file_serialize() is called only from
-> luo_session_serialize_one() and that runs with sh->rwsem held for write, =
-so
-> all the writers to the outgoing FLB block set are already serialized.
+Unlike UDPv6, ping_v6_sendmsg() does not validate flowlabels supplied
+through sin6_flowinfo in the sendmsg sockaddr or an IPV6_FLOWINFO cmsg.
+A ping socket can therefore transmit packets carrying a flowlabel
+allocated exclusively to another socket.
 
-You are right, luo_flb_ser_lock is redundant. Both the explicit COMMIT=20
-and reboot paths hold sh->rwsem for write when serializing FLBs
+Validate flowlabels supplied through the sendmsg sockaddr or ancillary
+data with fl6_sock_lookup() after ip6_datagram_send_ctl(), returning
+-EINVAL on lookup errors. Leave connected sends without a sockaddr or
+ancillary data unchanged, relying on the connect-time validation in
+ip6_datagram_dst_update(), as UDPv6 does.
 
->
-> I'd drop the mutex and add lockdep_assert_held_write() for the outer lock=
-,
-> or at least mention sh->rwsem in the lock hierarchy comment above.
-> Currently it lists only the inner part of the hierarchy, which is confusi=
-ng.
+Keep the flowlabel reference for the duration of the send path and
+release it on both the normal and error paths. Dropping the reference
+before the payload copy completes allows ip6_fl_gc() to free the label
+and another socket to allocate it with IPV6_FL_S_EXCL while the send is
+blocked.
 
-I will do both in v7: drop the mutex, add a lockdep assertion for the=20
-outgoing session rwsem, and document the full lock hierarchy.
+Narrow the stale comment above ipc6.opt =3D NULL to txoptions, since flow
+information from the cmsg is applied through ip6_make_flowinfo().
 
+Found during an LLM-assisted code review. Reproduced on v7.4-rc7
+and net/main (a229aea7c95a) with one socket owning an exclusive
+flowlabel and a separate ping socket sending with both IPV6_FLOWINFO
+and sin6_flowinfo.
+
+On the unpatched kernels, AF_PACKET captured ICMPv6 echo requests
+carrying the unowned flowlabel. UDPv6 rejected both sends with EINVAL.
+
+With the fix applied, both ping sends failed with EINVAL. Sends
+without an explicit flowlabel and plain connected sends succeeded.
+The regression tests in the following patch also passed.
+
+Fixes: e6652a8ef3e6 ("net: ping6: Fix ping -6 with interface name")
+Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+---
+Changes in v2:
+- Keep the flowlabel reference for the duration of the send path and
+  release it on the normal and error paths.
+- Limit the ownership check to sockaddr/cmsg paths so connected sends
+  without a message-supplied flowlabel keep UDPv6 behavior.
+- Narrow the stale comment about flowinfo to txoptions.
+- Rebase onto net/main (a229aea7c95a).
+
+v1: https://lore.kernel.org/netdev/179752922044.186053.14700198201617141523=
+@proton.me/
+
+ net/ipv6/ping.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
+index 6e90d0bf9..44d07bc10 100644
+--- a/net/ipv6/ping.c
++++ b/net/ipv6/ping.c
+@@ -72,6 +72,7 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr=
+ *msg, size_t len)
+ =09struct rt6_info *rt;
+ =09struct pingfakehdr pfh;
+ =09struct ipcm6_cookie ipc6;
++=09struct ip6_flowlabel *flowlabel =3D NULL;
+=20
+ =09err =3D ping_common_sendmsg(AF_INET6, msg, len, &user_icmph,
+ =09=09=09=09  sizeof(user_icmph));
+@@ -131,12 +132,19 @@ static int ping_v6_sendmsg(struct sock *sk, struct ms=
+ghdr *msg, size_t len)
+ =09=09if (err < 0)
+ =09=09=09return err;
+=20
+-=09=09/* Changes to txoptions and flow info are not implemented, yet.
++=09=09/* Changes to txoptions are not implemented, yet.
+ =09=09 * Drop the options.
+ =09=09 */
+ =09=09ipc6.opt =3D NULL;
+ =09}
+=20
++=09if ((msg->msg_name || msg->msg_controllen) &&
++=09    (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
++=09=09flowlabel =3D fl6_sock_lookup(sk, fl6.flowlabel);
++=09=09if (IS_ERR(flowlabel))
++=09=09=09return -EINVAL;
++=09}
++
+ =09fl6.flowi6_proto =3D IPPROTO_ICMPV6;
+ =09fl6.saddr =3D np->saddr;
+ =09fl6.daddr =3D *daddr;
+@@ -149,8 +157,10 @@ static int ping_v6_sendmsg(struct sock *sk, struct msg=
+hdr *msg, size_t len)
+ =09fl6.flowlabel =3D ip6_make_flowinfo(ipc6.tclass, fl6.flowlabel);
+=20
+ =09dst =3D ip6_sk_dst_lookup_flow(sk, &fl6, daddr, false);
+-=09if (IS_ERR(dst))
+-=09=09return PTR_ERR(dst);
++=09if (IS_ERR(dst)) {
++=09=09err =3D PTR_ERR(dst);
++=09=09goto out;
++=09}
+ =09rt =3D dst_rt6_info(dst);
+=20
+ =09if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
+@@ -187,6 +197,8 @@ static int ping_v6_sendmsg(struct sock *sk, struct msgh=
+dr *msg, size_t len)
+=20
+ =09dst_release(dst);
+=20
++out:
++=09fl6_sock_release(flowlabel);
+ =09if (err)
+ =09=09return err;
+=20
+
+base-commit: a229aea7c95a285039e8eac09ef748077a67a9d0
 --=20
-Pasha
+2.56.1
+
+
+
