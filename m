@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920826;
-	b=Hi3QpHAJ41zPZK6h9PgQ4c+d4jPZsS/QHyxEE98BcsQNaSR32Uydoo/4zNQKJmZGGyPY
-	 3nalXe+4qwEHdvxhvOZrF+VxixALnxqCol0a18VMWqBDD6pSxI3FG/gDPcBluQFKc/Ajm
-	 xNs/gXIn0BvmH3CHBSFNIUf2y2oTghsAkcf6iT7doBZ8TIodih+QZtYcsT4eRoktNOiYx
-	 zaMihsy3BLy/byPBR63O1qfLNkp1DLKXsNfxjNbWCjGwqeiqVRTeGZ3eOVnVqpUjl8NLr
-	 G40rNht9mRlBks5khBn7owiB8+z4SmPkCxRQkjZM0Bpu/K0mrriZLOzpeNOR2ZFXiBw==
+	t=1797921025;
+	b=c40vUlzGtli+ySODn+PjhXPylL3wmL2H3gFQrnbYbpKRtcRbYj+3rFTK/3P0OszF/W8K
+	 4MWDLnkzbNXMspx89l2FyT/1KP+hJ45CFUBrJCdxvd864TOFix2hxDvYyl0YujhnOsZ2P
+	 OJghiFZW+eszLkisWgutrVGgSRHo684QsQz0b/e31vP27yZYNSTFrAX1baShkAiOIRYSa
+	 At8xGg6i/teCNxdhTN17NfohKWtWjGt8g1NUWOsBNXqhgXYbTscE0t3VTBbzQuLW8YwH1
+	 VO6efNX+HM/xgCJxll5zSy7zAB2vtYxtKxwJ6zkuZP8bTvgwfFF1beC/DHZ9TGgroqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-	b=VRmtiP0MfvVIJqeKQOJtZduHCt4aghaZ6cB0/oIqxuxC5u9HW2oRrJjJa5Ae3wMykmVu
-	 pXU2N9+Y4SpelhL7HLQ0TCNPQjzVtnKHW5jrZ7IXRP7JRlLF/EXdVEBQd/hcLHn1rIeb0
-	 eTuK1GqyJE50Yi3+2AzKd6rBQ7TMNz/I7ksvlYmdJBUrzw/zfRRSsb9MC4d3QWPIfX47s
-	 FcIzToN8KvmI7GC93j81lZ+k7KEtFgBPRznTBZUudSEWs7ZW43OFN9Mt4VzcyOinCmUzn
-	 WorODzRlu9oZjagv25r2O8WGiExx1jv2w6O6Ohuss+UFiLSisQK9ugS304e9wmqJPkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921025;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=gqMmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=;
+	b=z6csNmpqQmfwoT2B91NCQaQvGyPxg2dvQDyzmNzlcAt1KLvP6xSVskEJ+1WxvcDmYpp/
+	 1TGqArEFDsoNzdzaG8aIDYb9gCR7HwwkXcL+wpUE4Xp3vHvjf9ZX0pxyfZrDgoX9WaiYu
+	 fPOr76x/c7i1Ga8q7hMscSTk+pEewZcKENecQ5rbGGWA8mkACnrfENTZt1hgPZU4DHgMs
+	 vvSrlLB4eNQDi+jZp3+lDGkOJsI4tetIgRD2Lr2TF80lkinCMmYw21+ehMVUYZS+N1WA4
+	 5jWo+Mrdk4LGRPlHP1z+mVWOtlkPQe08Bq3JPiZyiFJjhAHtdq/St29lh1p8ENslbbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC1F606A31A
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 06:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45E8606A31A;
+	Tue, 22 Dec 2026 06:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45E8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4ibNR4k
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso3514595ad.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 22:27:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920826; x=1798525626; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-        b=D4ibNR4k9Ut011dAhpkAhZZXDqCwV2U+3ya2uPg5nNCBmRLOoKA2xbiQVnH6excFLG
-         azx3OSxDoLsIiS8aoNc7HRI6YWGMWhH3BIAoQbHvj6L1LongzoW9Svgj8BXRpj6MwPdW
-         eL3iyVSJei4x78h4soWh1hEnGzc03oAMMtAYtTvifx7bM51uHHx81i5vTa49R77UXDiO
-         xLWLeKoL/XgXP7D8YtawW2RKldvomUr9VgK8qX+V+alCXYMKtgQpF5e+RjPSoRo8Y8sa
-         XIW2dVZJSp0WWOxrp4sSute8PeJOZK7dWmI+ZWXr/1hOkiEr8Ii62kqLQdJvuGvFlrmx
-         gFrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920826; x=1798525626;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fy7BFtuIUuweZeX9Qa4vUrFOJvJQPMbfm+5EK55S61g=;
-        b=lDvo4H2W8oHELo7u4t1sK6sTvSOCY49fmrK4UwO1AOfhLL2Ohvq1Nb/i/rcCiwcH8H
-         i7KQ4QCoRl9Buu68KN3pRC26e4gCtDtcwpc21ymUwzYE3Iw5J/stBgiOE+9lMoTqNJNU
-         SN57K/2foURrA+2Ytuyrz896Mj1HQkkBF3uYK+gz1Y1OYpDBfc9g0Ceod0bO74uVLzN6
-         7GkjDQe7c8M7b34RDZMqgEoKS9VfZ6LvvibpRbVArc4C828juxrGfVF154/gKojt+Si9
-         /ssIIdiGzO/j8wV6SF+EJpwQQ9MlGtTbTgyZIs4CWaoqEbkzF22pVIUpNH3r8MdNxXws
-         vLwA==
-X-Forwarded-Encrypted: i=1; AL+hErGDjOXohga+PEQfu9heSvd30G/v0/p3r0YCoT5lkR9X11tYcak9TCDxXKvTBgLCQBpjX7aNB2KYJEysijuAeBw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ8/R3WF+Blsl2kcUn+GY2rXARxGlpJPGUSnLBqOW9kLJNMPel
-	6eVNBU15mL4FNfadtuul/J73pEdVv8nODZl/qp8uAHqfvY2QJuQl7ED4
-X-Gm-Gg: AZFdTZcQSv3KAB/usgoiDDBgrIMFM+AzaswPsjjTscSIE4NKImzLeFDiOxNzqwUs7gp
-	/vWdzT0MD8RHp7BBHcX9muQhWPggN0iPFHys47zsKnme5TMbSLA4dvXA2dvzji+UloFjyhaxMMq
-	2JkAy9Pmp6YEfzrYwAJnO/RhMz4FyGMsvfDMG5PATRDPhYQeKdUQ7R8BYIt+vCEBmXS6l2arQ0W
-	wd/skStGSopIEcMVQzXXg0iKwC1VdpA0PfPJ3GI+Wd/lLgr9a/itX0aSxKvGMpdwE9nq2RqlbQY
-	uLy6tBJsNfQL6+yd9rW//r896Y8JAzYgMPj3/XmLRQQyMmsYzfVv+LBk9CM2STbdanLmfgzVkZI
-	MCic+KfMqwhiIxNZjQLEUJl4ZcljAdcf4SotTBaxIsMk5gwtDlGU1s3WfXOrksmQk5BQhLsGoqZ
-	4M/biHwoMmzQ/eVTeEsk126h0o6wUycgsTP1AfmPnRQ4O5/lvUGuRheuLTPmjiRpdISs9BCKaq4
-	Rc3iqLbcsiPfZJ9QmWwFzA4DWARBHtrCCcUWsT0Bs1gzzrB6D5poZ/XC1cjsHg9pVanHEf82nnc
-	QdF1RrWptV1GcoH56jVnI6y2V11PX5HCHO2DBHH5GQz4c0Gc7j76X2voktf7tAcfY5sg95lpKR+
-	l7eLlw7qzRsO7awHXrFDXggAmtXkHCLnOSRbY
-X-Received: by 2002:a17:902:dacd:b0:2ef:fcd8:df75 with SMTP id d9443c01a7336-2f772328222mr10037645ad.36.1797920825742;
-        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
-Received: from C9P9279WY4 (151.240.142.34.bc.googleusercontent.com. [34.142.240.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246287a43sm7388861b3a.43.2026.12.21.22.27.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 22:27:05 -0800 (PST)
-From: Ng Tian Xun <luckilystar08@gmail.com>
-To: linux-fsdevel@vger.kernel.org
-Cc: brauner@kernel.org,
-	axboe@kernel.dk,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gq
+	MmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=; b=gX85EqeCCKfu7gG4xa
+	nAHZoFYR/HRhNxLtxd6QS+HWKV6yUBAIdcn/OGFkou1M/kMWRE8/3PJ23Hgf9hCk
+	8ei91MNL6Ue6CtZZXNM76ySr4/tAdd0SICB1ju8S21+RmxUg76JS/rvt36Y/8swX
+	l1SB+HW6Fi2seN0gH8Pgegg9U=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnj4TfGCprSwB_Lw--.1941S2;
+	Tue, 22 Dec 2026 14:29:51 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@kernel.org,
 	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Ng Tian Xun <tianxun.ng@bytedance.com>
-Subject: Re: [PATCH] eventfd: Preserve batched vectored writes
-Date: Tue, 22 Dec 2026 14:26:54 +0800
-Message-ID: <20261222062654.30408-1-luckilystar08@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222033709.28786-1-luckilystar08@gmail.com>
-References: <20261222033709.28786-1-luckilystar08@gmail.com>
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf] bpf: check token permissions for attachment commands
+Date: Tue, 22 Dec 2026 06:29:51 +0000
+Message-Id: <20261222062951.1681609-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,37 +64,295 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDnj4TfGCprSwB_Lw--.1941S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1kKF4UWF1rtFW3Jw4rAFb_yoWfZr48pF
+	Z5X34Utr4UJr4aqwn5t34xuryjya10q343GrWDury3ZFsrXrs2qryrKayagr13WFZ5X3Wf
+	Z34ayayDXry2vFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxyCJUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0ACjsWsqGOCLnwAA3v
 
-I retested v1 on x86-64 KVM and arm64 HVF with CONFIG_IO_URING enabled.
-I compared stock 64d0b2eb8742, the same tree with only the eventfd
-write_iter conversion reverted, and that stock tree with v1 applied.
+bpf: check token permissions for attachment commands
 
-For two 8-byte values (2 and 3), both architectures gave the same
-result. Each pair below is (bytes written or error, counter):
+BPF tokens use delegate_cmds to limit the commands available to token-backed
+programs. The command mask is checked when loading a program, but not for
+attachment operations. A program loaded through a token can therefore be
+attached or updated with commands that the token did not delegate.
 
-                          Stock        Revert       v1
-  writev()                (-EINVAL, 0) (16, 5)      (16, 5)
-  IORING_OP_WRITEV        (-EINVAL, 0) (16, 5)      (16, 5)
-  IORING_OP_WRITEV_FIXED  (-EINVAL, 0) (-EINVAL, 0) (-EINVAL, 0)
+Check the token command mask for raw tracepoint opens, program attachment,
+link creation, and link updates. Add selftests for the denied commands.
 
-So v1 restores the old batching behavior for ordinary writes. The
-registered-vector batch rejection is unchanged. A single 8-byte
-value split across iovecs or crossing a 4 KiB page boundary still
-works with WRITEV_FIXED on stock and v1. An empty registered iovec
-returns -EFAULT during import on all three kernels.
+Fixes: 6fe01d3cbb92 ("bpf: Add BPF token delegation mount options to BPF FS")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-All 148 expected outcomes matched on each of 10 boots: one stock,
-one revert, and three v1 boots per architecture. All six v1 boots
-also passed 11/11 eventfd kselftests and 13/13 supplemental syscall
-checks. The matrix covered short and malformed tails, empty and
-split segments, reserved values, counter saturation, RWF_NOWAIT on
-a blocking fd, and both normal and forced-async ring submissions.
+---
+Tested: Baseline and patched x86-64 QEMU tests for BPF_PROG_ATTACH,
+        BPF_LINK_CREATE, BPF_LINK_UPDATE, and BPF_RAW_TRACEPOINT_OPEN;
+        positive controls for delegated commands; BPF token selftest object
+        build; git apply --check; strict checkpatch.pl.
+Reproducer: A deterministic reproducer, kernel configuration, and
+        baseline/patched logs are available to maintainers on request.
+Patch summary:
+https://gist.github.com/shaos26/8db2138686dae492ac41f48a9888138b
 
-io_vec_fill_bvec() can split a user iovec at a page boundary, so
-applying the same segment-length rule to ITER_BVEC would make the
-result depend on buffer placement. I'd keep this fix scoped to
-restoring the old behavior and leave registered-buffer batching
-unchanged. Does that scope make sense?
+ kernel/bpf/syscall.c                           |   20 +++
+ tools/testing/selftests/bpf/prog_tests/token.c |  187 ++++++++++++++++++++++++
+ 2 files changed, 207 insertions(+)
 
-Thanks,
-Tian Xun
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 91d078bb13d2d..ebb4bb81a5aca 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -4462,6 +4462,11 @@ static int bpf_raw_tracepoint_open(const union bpf_attr *attr)
+ 	prog = bpf_prog_get(attr->raw_tracepoint.prog_fd);
+ 	if (IS_ERR(prog))
+ 		return PTR_ERR(prog);
++	if (prog->aux->token &&
++	    !bpf_token_allow_cmd(prog->aux->token, BPF_RAW_TRACEPOINT_OPEN)) {
++		bpf_prog_put(prog);
++		return -EPERM;
++	}
+ 
+ 	tp_name = u64_to_user_ptr(attr->raw_tracepoint.name);
+ 	cookie = attr->raw_tracepoint.cookie;
+@@ -4682,6 +4687,11 @@ static int bpf_prog_attach(const union bpf_attr *attr)
+ 	prog = bpf_prog_get_type(attr->attach_bpf_fd, ptype);
+ 	if (IS_ERR(prog))
+ 		return PTR_ERR(prog);
++	if (prog->aux->token &&
++	    !bpf_token_allow_cmd(prog->aux->token, BPF_PROG_ATTACH)) {
++		ret = -EPERM;
++		goto out;
++	}
+ 
+ 	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
+ 		bpf_prog_put(prog);
+@@ -5895,6 +5905,11 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr)
+ 	prog = bpf_prog_get(attr->link_create.prog_fd);
+ 	if (IS_ERR(prog))
+ 		return PTR_ERR(prog);
++	if (prog->aux->token &&
++	    !bpf_token_allow_cmd(prog->aux->token, BPF_LINK_CREATE)) {
++		ret = -EPERM;
++		goto out;
++	}
+ 
+ 	ret = bpf_prog_attach_check_attach_type(prog,
+ 						attr->link_create.attach_type);
+@@ -6046,6 +6061,11 @@ static int link_update(union bpf_attr *attr)
+ 		ret = PTR_ERR(new_prog);
+ 		goto out_put_link;
+ 	}
++	if (new_prog->aux->token &&
++	    !bpf_token_allow_cmd(new_prog->aux->token, BPF_LINK_UPDATE)) {
++		ret = -EPERM;
++		goto out_put_progs;
++	}
+ 
+ 	if (flags & BPF_F_REPLACE) {
+ 		old_prog = bpf_prog_get(attr->link_update.old_prog_fd);
+diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
+index f2f5d36ae00a4..7860c797bc598 100644
+--- a/tools/testing/selftests/bpf/prog_tests/token.c
++++ b/tools/testing/selftests/bpf/prog_tests/token.c
+@@ -719,6 +719,152 @@ static int userns_prog_load(int mnt_fd, struct token_lsm *lsm_skel)
+ 	return err;
+ }
+ 
++static int token_test_cgroup_fd = -1;
++
++static int userns_raw_tp_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
++{
++	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
++	struct bpf_insn insns[] = {
++		BPF_MOV64_IMM(BPF_REG_0, 0),
++		BPF_EXIT_INSN(),
++	};
++	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
++
++	token_fd = bpf_token_create(mnt_fd, NULL);
++	if (!ASSERT_GT(token_fd, 0, "token_create")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	prog_opts.prog_flags = BPF_F_TOKEN_FD;
++	prog_opts.token_fd = token_fd;
++	prog_fd = bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,
++				"token_raw_tp", "GPL", insns,
++				ARRAY_SIZE(insns), &prog_opts);
++	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	link_fd = bpf_raw_tracepoint_open("sched_process_exec", prog_fd);
++	if (!ASSERT_EQ(link_fd, -EPERM, "raw_tp_command_denied")) {
++		zclose(link_fd);
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	err = 0;
++cleanup:
++	zclose(link_fd);
++	zclose(prog_fd);
++	zclose(token_fd);
++	return err;
++}
++
++static int userns_prog_attach_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
++{
++	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
++	struct bpf_insn insns[] = {
++		BPF_MOV64_IMM(BPF_REG_0, 1),
++		BPF_EXIT_INSN(),
++	};
++	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
++
++	token_fd = bpf_token_create(mnt_fd, NULL);
++	if (!ASSERT_GT(token_fd, 0, "token_create")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	prog_opts.prog_flags = BPF_F_TOKEN_FD;
++	prog_opts.token_fd = token_fd;
++	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
++	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
++				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
++	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	err = bpf_prog_attach(prog_fd, token_test_cgroup_fd,
++			      BPF_CGROUP_INET_INGRESS, 0);
++	if (!ASSERT_EQ(err, -EPERM, "prog_attach_command_denied")) {
++		if (!err)
++			bpf_prog_detach2(prog_fd, token_test_cgroup_fd,
++					 BPF_CGROUP_INET_INGRESS);
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
++				  BPF_CGROUP_INET_INGRESS, NULL);
++	if (!ASSERT_EQ(link_fd, -EPERM, "link_create_command_denied")) {
++		zclose(link_fd);
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	err = 0;
++cleanup:
++	zclose(link_fd);
++	zclose(prog_fd);
++	zclose(token_fd);
++	return err;
++}
++
++static int userns_link_update_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
++{
++	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
++	struct bpf_insn insns[] = {
++		BPF_MOV64_IMM(BPF_REG_0, 1),
++		BPF_EXIT_INSN(),
++	};
++	int err, token_fd = -1, prog_fd = -1, new_prog_fd = -1, link_fd = -1;
++
++	token_fd = bpf_token_create(mnt_fd, NULL);
++	if (!ASSERT_GT(token_fd, 0, "token_create")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	prog_opts.prog_flags = BPF_F_TOKEN_FD;
++	prog_opts.token_fd = token_fd;
++	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
++	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
++				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
++	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++	new_prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
++				    "GPL", insns, ARRAY_SIZE(insns), &prog_opts);
++	if (!ASSERT_GT(new_prog_fd, 0, "new_prog_load")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
++				  BPF_CGROUP_INET_INGRESS, NULL);
++	if (!ASSERT_GT(link_fd, 0, "link_create")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	err = bpf_link_update(link_fd, new_prog_fd, NULL);
++	if (!ASSERT_EQ(err, -EPERM, "link_update_command_denied")) {
++		err = -EINVAL;
++		goto cleanup;
++	}
++
++	err = 0;
++cleanup:
++	zclose(link_fd);
++	zclose(new_prog_fd);
++	zclose(prog_fd);
++	zclose(token_fd);
++	return err;
++}
++
+ static int userns_obj_priv_map(int mnt_fd, struct token_lsm *lsm_skel)
+ {
+ 	LIBBPF_OPTS(bpf_object_open_opts, opts);
+@@ -1142,6 +1288,47 @@ static int userns_bpf_token_info(int mnt_fd, struct token_lsm *lsm_skel)
+ 
+ void serial_test_token(void)
+ {
++	if (test__start_subtest("raw_tp_cmd_denied")) {
++		if (libbpf_probe_bpf_prog_type(BPF_PROG_TYPE_RAW_TRACEPOINT, NULL) != 1) {
++			test__skip();
++		} else {
++			struct bpffs_opts opts = {
++				.cmds = bit(BPF_PROG_LOAD),
++				.progs = bit(BPF_PROG_TYPE_RAW_TRACEPOINT),
++				.attachs = ~0ULL,
++			};
++
++			subtest_userns(&opts, userns_raw_tp_cmd_denied);
++		}
++	}
++	if (test__start_subtest("prog_attach_cmd_denied")) {
++		struct bpffs_opts opts = {
++			.cmds = bit(BPF_PROG_LOAD),
++			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
++			.attachs = bit(BPF_CGROUP_INET_INGRESS),
++		};
++
++		token_test_cgroup_fd = test__join_cgroup("/token_prog_attach_cmd_denied");
++		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
++			subtest_userns(&opts, userns_prog_attach_cmd_denied);
++			close(token_test_cgroup_fd);
++			token_test_cgroup_fd = -1;
++		}
++	}
++	if (test__start_subtest("link_update_cmd_denied")) {
++		struct bpffs_opts opts = {
++			.cmds = bit(BPF_PROG_LOAD) | bit(BPF_LINK_CREATE),
++			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
++			.attachs = bit(BPF_CGROUP_INET_INGRESS),
++		};
++
++		token_test_cgroup_fd = test__join_cgroup("/token_link_update_cmd_denied");
++		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
++			subtest_userns(&opts, userns_link_update_cmd_denied);
++			close(token_test_cgroup_fd);
++			token_test_cgroup_fd = -1;
++		}
++	}
+ 	if (test__start_subtest("map_token")) {
+ 		struct bpffs_opts opts = {
+ 			.cmds_str = "map_create",
+
