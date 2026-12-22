@@ -1,45 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913371;
-	b=0LRvnkFKna8MA4v9DLHL7fNQVut78V0UL9u+3ypHyjP6cwb0zROQzAPLEwNKUOqXMsQ+
-	 /ONL89hodjMlk3ALp9a13uFZy3PXKtAcW5PCv24GDDchF1DFDOBH35u+lCxV3h1elyKVK
-	 jGCLjx3d96Q4gNDu5UPiZuY6CuzU1ORsyFPPtfks76OnoiS0TcO3j7w1e1K0a2UCa2Xgd
-	 e8fIYP6OQlKsff7UlzJLil7EmukX4XWB2RPdvsYCW42zYz//e5v1r72ZrFI4CgiF+nFCR
-	 I0BEMrHjrMHMZBlcSTbrOBqCspA1R2rfjhM11HCMN7RCN/5ByeTnkFVHX7kp7fGv9Hw==
+	t=1797915140;
+	b=xapB936s26eCj+bkxvjRfHcDceC4ojz8MwDyabSV2Ovn9daTHwlOZG5n8aAWZXdt2cze
+	 uEK/CauzWR6TrNN+gO7nt34PNOz6UYSsi2gPFaOZVp2LRgwT1U2P5W+kQGvcoapddGrAr
+	 R0+g3GxyYIG0BgV6Km3S/SQhmyhIjE+kmSr+ejrrBHnglV/Ry/IwbJBzNk6t1KiVf0OPe
+	 b7QZkRrvHEiGSqZW9HtbTU6OnXsxSTwI45XqebuQgppUkkvKLZel0XWO2jHm69OQfLyjE
+	 Swc6AIlCWj7ZpMqr1oza/JY/KCmziAvFY5Ts+A6fqbmr7nToWyUb1LEEKl5ZRKdytiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913371;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
-	b=x7W3ynqgfHDusALOSV/2Sn3UbXdhAmc5DBbYhY6W+8nofTOmwuPh6CPUtjVFKVAXgdt8
-	 dAFIT985vwnABdQ7stqz8nWDv21/Zn7vIRoi5HiHE20NbO3vdo/RLfsqb3yPfTWn1mtx7
-	 CGtj987wtV71b2IzHQgi/4FYl+T7Jf7aq8KdrzWcamkxsjkO+2/sdFC+BlJwr4tepmYru
-	 m3GqP4kaNIwAtd2QAT/5vf6Cz/WYRdoH4Il/uUjh5nPQXxEJQutZlEealpzaGp65oAoTV
-	 B/KxGQ0EGaXvM/As6RbmaMccs+tDP4fy0x0itBbvSIIJEkIKIdP9kF18jjmid5Y68AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915140;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Ck2cgfMYBC3nNxN5b7CcgG7P3f44k/jjfNLjYUUv87E=;
+	b=QXH5zI7tvFo+Ho5zAeXO15tjknwTo3D+LcZmZNAOEoU/RppFt+gbAuo/3IOYIHZ4mDSo
+	 GYKcqbzQQ4Q/9lzS6owy/TH6m7XjHbAY5rZFpqAvVueTApQ0yxBYyiYws20SO5ONLvirJ
+	 3eL4JxuOX/kunl7k7fHssRK9H8szGlKODUx/96RyM+zacbOqiBu9Zs/d1htGR4Piux7Ux
+	 4CFKoCl8BTpwYGPuays4leWP4ntovrT+0ovf+vY5nj6dtpOxzxzPx00LBDOMV6Rt0pdGm
+	 j3PmvS0R+qm0hph2AQLW3gnpnK1sw+3K8gpXi2oToCDfA/tXt2rbbocbYD7aiTuoXLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbyy2hFG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jHYuS427;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418C2606A6A5;
-	Tue, 22 Dec 2026 04:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F824606A684;
+	Tue, 22 Dec 2026 04:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F824606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbyy2hFG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6D71F000D9;
-	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913370;
-	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Kbyy2hFGEIru/QRLEwBL07MvJfiqtL9tTGw+R6VhdAogxIVbO4MKq/7vslyYWUx8f
-	 fUOlxQLkfa8Sp9bHAbMUnryLsDAOCMgBavp9n1z4I2+vykP23S504g3uPqvktXmgyF
-	 RDwzZ8zGIZAARBkN3FwOeqsEgcTFaVIhKN4uQq0CQY3hjTJzqfBl1S+Esl6CtEa+hX
-	 i/jlZaQrs2L1PevjGjekIuZsJuQXouRyVcEw9qXMyFfUfSEpcfqmBhGnR/HLjQk4C7
-	 ugCkM40tDTZ0k8rpuLKYKZ1ScoGM1xH/+YMw95lRFiNvVFHPcT0KpokIJi2qoi+bho
-	 suSwGZjHqZIJw==
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jHYuS427
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Ck2cgfMYBC3nNxN5b7CcgG7P3f44k/jjfNLjYUUv87E=;
+	b=jHYuS427ZK37aVVKUNpevgRq8k7zl7fF+lToGcO4W6P19g7RmDEH4QcDcy5biyygr+RoBmJn3
+	/pr2UARu+akRUsT9MjH6Wy0Wtq8C4DT1H7L2/z1c0NkJwZRJr6XiJojHqHkXowu0wRNOA5w509G
+	PV+cqrv4QiQWlQqLSM9fG20=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jtjPN2D0hz1T4KY;
+	Tue, 22 Dec 2026 12:50:48 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id 781B240538;
+	Tue, 22 Dec 2026 12:52:16 +0800 (CST)
+Received: from localhost.localdomain (10.50.159.234) by
+ kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 12:52:15 +0800
+From: Long Wei <longwei27@huawei.com>
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>, Pasha Tatashin
+	<tatashin@kernel.org>
+Subject: [PATCH v5 1/2] mm/memfd: reject seal additions while the mapping is frozen
+Date: Tue, 22 Dec 2026 12:50:04 +0800
+Message-ID: <20261222045005.1049317-2-longwei27@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
+References: <20261222045005.1049317-1-longwei27@huawei.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,70 +76,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 05/27] PCI: liveupdate: Add helpers to preserve
- struct pci_saved_state
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Vipin Sharma <vipinsh@google.com>
-Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-mm@kvack.org, 
- linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
- ajayachandra@nvidia.com, alex@shazbot.org, amastro@fb.com, 
- ankita@nvidia.com, apopple@nvidia.com, bhelgaas@google.com, 
- chrisl@kernel.org, christian.koenig@amd.com, corbet@lwn.net, 
- dmatlack@google.com, graf@amazon.com, jacob.pan@linux.microsoft.com, 
- jgg@nvidia.com, jgg@ziepe.ca, jrhilke@google.com, julianr@linux.ibm.com, 
- kees@kernel.org, kevin.tian@intel.com, leon@kernel.org, leonro@nvidia.com, 
- lukas@wunner.de, mattev@meta.com, michal.winiarski@intel.com, 
- parav@nvidia.com, pasha.tatashin@soleen.com, praan@google.com, 
- pratyush@kernel.org, rananta@google.com, rdunlap@infradead.org, 
- rientjes@google.com, rodrigo.vivi@intel.com, rppt@kernel.org, 
- saeedm@nvidia.com, schnelle@linux.ibm.com, skhan@linuxfoundation.org, 
- skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
- yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-6-vipinsh@google.com>
-References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-6-vipinsh@google.com>
-Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334516.2593083.5574882475778515933.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=898; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=SiYT8QmZ+i978JTD4HQcbr6xBncLjobpFdnK+luWl5g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsJzHkMh9vFLptb9M3Kwgv4Dr6+HKqYYCgW8
- roBFRqHtsuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CQAKCRC7dyhM23N6
- 3gugD/49XJSF7nj0+XAnrwFM2don9exi/WCiFvSc3/CpZnEGwRgfOeeu332/ZqWFDrzjaDolPKA
- WRUy9niv3Trqx3SDYh57pI5czdVSDVCGTPQ6htjj8e2J2gP7qkRjL7Uz+2y2Fqoblrwbv49g8W/
- LtACcrfxFMDjrilz5MNwkcyQHV5s2RE09BbqYxcoRbE7GnJ0S736iu+zxhDrZQIrunhajrUgfX/
- TmGq6OH0/4cCUqbAHCfBIDnUzaHTPEiVcKlbPalDUc3MHdXdakxxzhdyLjipYyrD60Jil3x7Qxw
- V1agkaM732Lp2UnGDyu49UN7mghO2deTXxer8HbDbh0xbIIe2Xj/U5MLAVnRoMCOFjpPSQE97Ix
- ToPiMdi7KD4sCWGMmy15utAn9iF1gGqt3nIxlGZ+6QFFYPmNbbekC+I9s6Ws/GPcpG770dDBFtK
- j3vVafVBPWGR4UJgMWN40IB0C14ATFhfYVzLclQqRvJS0eeK2fgkOmHt144UqUSDwIsQefgh8Cn
- fD8SSxYGVj4x6ylZ7ut+MxSuwqen6XMR2HFejPItV1T6og0S2Rf7D/aeGR/Ya2rBcH8Q7nZvSNN
- 4bt9Nx55GSN8ciUbmvrG6cWI9s2TVPpKV5pSb84aPAPIojXJu+MrmhkH/8W3vUz5aa3aHPKrj44
- F/OLXfTDbyITXaQ==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 
-On Mon, 02 Nov 2026 07:36:34 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> Drivers that keep a device running across Live Update need to hand the
-> state they captured with pci_store_saved_state() to the next kernel,
-> since the next kernel never sees the device in that state. VFIO, for
-> example, captures it at first open and uses it to restore the device
-> when the last user closes it.
-> 
-> struct pci_saved_state is private to the PCI core and its in-memory
-> layout is not a stable ABI. Add helpers to serialize it into a
-> caller-provided buffer and rebuild it in the next kernel with a stable
-> struct pci_saved_state_ser ABI. Using caller-provided buffers allows
-> drivers to embed the serialized saved state directly in their own
-> KHO-preserved data with a single allocation and lifetime.
-> 
-> [...]
+memfd_luo_preserve() snapshots file seals at preserve time, so a seal
+added afterward is silently lost across kexec. Unlike ftruncate(),
+fallocate(), and writes past EOF (already blocked by
+SHMEM_F_MAPPING_FROZEN), adding seals is not yet rejected.
 
+Add shmem_is_mapping_frozen() and return -EBUSY from memfd_add_seals()
+when adding new seal bits to a frozen shmem mapping (between preserve
+and unpreserve, and between retrieve and finish).
+
+Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
+Signed-off-by: Long Wei <longwei27@huawei.com>
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ include/linux/shmem_fs.h |  6 ++++++
+ mm/memfd.c               | 13 +++++++++++++
+ mm/memfd_luo.c           |  5 +----
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..ecc319766a3c 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -208,6 +208,12 @@ static inline void shmem_freeze(struct inode *inode, bool freeze)
+ 		SHMEM_I(inode)->flags &= ~SHMEM_F_MAPPING_FROZEN;
+ }
+ 
++/* Must be called with inode lock taken exclusive. */
++static inline bool shmem_is_mapping_frozen(struct inode *inode)
++{
++	return SHMEM_I(inode)->flags & SHMEM_F_MAPPING_FROZEN;
++}
++
+ /*
+  * If fallocate(FALLOC_FL_KEEP_SIZE) has been used, there may be pages
+  * beyond i_size's notion of EOF, which fallocate has committed to reserving:
+diff --git a/mm/memfd.c b/mm/memfd.c
+index 05088ab210ba..3b5a33afa290 100644
+--- a/mm/memfd.c
++++ b/mm/memfd.c
+@@ -229,6 +229,14 @@ static unsigned int *memfd_file_seals_ptr(struct file *file)
+ 	return NULL;
+ }
+ 
++static bool memfd_file_is_frozen(struct file *file)
++{
++	if (!shmem_file(file))
++		return false;
++
++	return shmem_is_mapping_frozen(file_inode(file));
++}
++
+ #define F_ALL_SEALS (F_SEAL_SEAL | \
+ 		     F_SEAL_EXEC | \
+ 		     F_SEAL_SHRINK | \
+@@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned int seals)
+ 		goto unlock;
+ 	}
+ 
++	if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
++		error = -EBUSY;
++		goto unlock;
++	}
++
+ 	/*
+ 	 * SEAL_EXEC implies SEAL_WRITE, making W^X from the start.
+ 	 */
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..277582211aab 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -63,10 +63,7 @@
+  * ``ftruncate()`` and writes past the end of the file fail. ``fallocate()``
+  * fails in all modes.
+  *
+- * Adding ``F_SEAL_WRITE`` also fails with ``-EBUSY`` while the memfd is
+- * preserved, and after it is retrieved until the session is finished.
+- * memfd_luo holds an extra reference on the memfd's folios, which the seal
+- * treats as outstanding pins.
++ * Adding seals also fails with ``-EBUSY`` during that interval.
+  *
+  * Non-Preserved Properties
+  * ========================
 -- 
-Pasha
+2.43.0
 
