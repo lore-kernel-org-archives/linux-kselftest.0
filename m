@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959810;
-	b=gN8eLZN5B7F46w7a77fXC7VliQ+NrqmjhfxquqKFnB/20QnkAevzULegVcw+6Gua46sU
-	 5sdWAwG2C+E3EYugH2xU61+8Jajth2orpr1+jL/0B1kfmNNyMm89VR4g4r/9x7R8GMoy+
-	 Z/mlB7+ZXUDgIgq4JwvfvA3UaOpQBUmWgLMVhPc7nRSw5VkRyGkBxhr0O0HOCFMuisKQn
-	 hBIJSSci+poRGjSV2EPVEf9+P8tJwCSzQq6xp/U9TYdNMrriCZIJddRQNFysiIWEtP+z9
-	 6pdESj8HYnxNJM5vA+63NVyj0OrzaVYX8hBm92QqlDhE9aBZ+N5avqW4z1wU1TpYb+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-	b=xCIaKjiYIQ/x+dqzf9diDJ2Z6QibObjdByKGJC7fYPNCe8pmFpPdHJTUYnzHPCyUfccb
-	 qzOMIv2Kvw0IEoTOwACtpYNRXtZjx4wKg9ZOQ13/NVC7ZUHgMNKGra0Gl//fOP/fr8wAV
-	 y2PxT0jUW9WGVuuehq+V5fVapDTOeOtQ0W+HGpk4C1NYZ/3J+yB+ToisNMT6jS/4e4aao
-	 D2pGF4wdwPwM2DVpm0b4/wDgU4stnrzaSq8Nrq0EyXcEGSfhlkq4ddTJSLdnYJtcdKT90
-	 973LBEzDLTTyIqu9vTf9aEH7FnwKr5mVMNFNTS0mftVYsD1P8Zabe+t2+nCxBXuu5PA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9j8pSqI;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797959845;
+	b=O4kPUjG5OcExr2Kv3YlecAahz3hYHtCIHL57iBFk3cqnuDfALZdow9rwk+fDB1K7tRTa
+	 6qaEmzBw05sr7rTBNA/AG55JszUwjyrV+KipPsH0+uyEVj83ldfd0zF0qpbmaKPvxnmtw
+	 uxg7kTQy7YSc7F/IjNNivteSNoyTkB8UfniYuGPlrmiuiRNaiMUnxRTkWo9+gr0Y03TLU
+	 FMKK82y8t70kguNddUwcjd0ra+3+IOe7AqybdZcSuFgmExXWZJ2rKvXSEGqFLqXTH2UFW
+	 u8n6szcAVLDKeC/QTmi6u7Y9YZ7egqYoFKLjWvmLtslgqlx5sBrFaVWDAr2e5eGMH7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959845;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yn9+F2PY/bOZbcglGIhcKgbdrosBCR0JXNGzIIvJ4W0=;
+	b=zTn/PqXH3ky6uZGmur0qOLkuvePWJg0Mq6d69x4kixyZO0H2u2+S7TqkxhMUBFkMFluO
+	 n0228R9/GQkds1csNjqoHg1TgJVkGwcT1w2Ff0lvZ6T6In4ej8kaxNQpe1sqTkgiWOtaf
+	 1BBbZDd9NxC01E8dzhcuuOYfa7MU/v0LyefyP3H93Cm/iPhdkM0XvmpMNOo4k5FVO+N08
+	 kcpZ8YUpoZUgokL223+xoller615zUSBCa1TjAGMMyIPdMUTjA8AnAFh17YOtBj2DEu+9
+	 ja5/j1G8kSkVZGLMQJk8FmEqQEIudip69Sdg24UkpGA0RaFDOmI++ap+m1MZzZwWvKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L4j/VQU6";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF3A606A33D;
+	Tue, 22 Dec 2026 17:17:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4j/VQU6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797959844;
+	b=0+vOrU9pJ2n/gu1I/0eRPYwJfa4vspfbas3NGxYAhr12eXb0zpIo841HqEHn58dqsdd3
+	 /875HonUi8ja6mHVXlfEkZnF51js7Pod258WdAbwADTf92glO2gB+Pq484lRh+FM+pgE2
+	 ZMaFsH1Y/ej9/2kWeoBki1uJm9aml93nYMNXM3QBDS1+ZCcT5MBQmLH9zomtRQ7GmjVI5
+	 FozHSxxJAVP1LzzJySP6eI2fnun12lusLd+wpMy3Xux/l5VW7ehhizRTs6ACTE6Np/bGj
+	 kLhfBpeve7w10/qWOh1xvMHze2RhrQ4xgPZRuvLoWMi5+kKhfNUUJkBtgmKF31jPVXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797959844;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yn9+F2PY/bOZbcglGIhcKgbdrosBCR0JXNGzIIvJ4W0=;
+	b=Ff7Xcjx12Jr8n6fVg3fsGmQouE4w5u06LYnrWnL42SbAQnOBxU/PeOgVBiXp0/17/Lsi
+	 s3fmbe4uAldLkrnvyZ/QCkPo+7YBMOqU5yrariTfe01CUEdF0Z1TAj4Vi6oa7UrnQSDOz
+	 +whSdSwi1vwtA4zGhXzniERjh2Mn+fW7kayYQOcYDCCLIsWbYuC7UixTJKefexyLYw8iH
+	 /4lKduORM88r8OqgB0PSAlzGAaQr2skyZWIDNTHhVBVODDXirXtFpNBjuE1tkpb0thW6X
+	 eN/Uk9T0iM2cF1zKlxRKfbkuy2Z4kejiN2/wYRO2xxcqXXPkTuWFJGudjP3fhc7ZTkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30930606A338
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 17:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30930606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9j8pSqI
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so8922925e9.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 09:16:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797959808; x=1798564608; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-        b=M9j8pSqIPybVVeeILASjHn1cKDG1gLH28fY+jrcpcQo0qQBTOBTmWNxDbs15yadwNT
-         wBSZN/7F/uuCRvtUu2EPYCNHMiv8jJZyV0QccjzwDxF9eStFhf5HloHTu3OEAeq12Lnd
-         bG31BWdN49/3wVYk6uCmao1pmfqtuBuQpFO1ZSzodgXRH24Yt5HMX4g9peuQDCthb0sc
-         o7Sk/LpKkljJ+WN55qySNSI0h4jSnfYbxbA2wHYyglWRV4mc0q6kPLLPi53Ks+W+g+IS
-         kwoD8Z2y77OvKYnSyTuSfRcI86LfNkD2Lq1UTxEdw7D6OiYH4ZEdXt8frgvWFlCx2slB
-         v2Cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797959808; x=1798564608;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-        b=n2ld3XiWi+FRsocJIhArT8ZwEJNB+Drqth33YfwkADjEgnqyOuBV9QPqVIS/iVMM+C
-         pddUO7zvggXJwA6OZ7oIh0RgXhZ0y4vMERvGslTuyAXFvG+aUYRtnN/vSVqYBVmlQrm/
-         /mn9Aa37skPV3Xgl3bymEbdejRH2kUp6N7BsouUqtzUcjIhtULVEhO+5TG2JMG6/r5tV
-         4GXlVFH/UuxX/trNTAb3KlMb29Gn0E9T/SG9JNV2BaQX1XRQHCoQD//DzYuOeLly4ceJ
-         AQDpcqY+vXnfZbO+WnqtJsY7w38QXum6x1i6xHk46ScRvYugHxFttLyAMgA2OebZDQfs
-         eELg==
-X-Forwarded-Encrypted: i=1; AL+hErG7xrrON/5kwDI42QAMa1yhqqqCEGUFE4YEx4CMenjlACalJmWzQ1q6dNFx3rwP7L0QI7M2Sofx6S7WDer2N40=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6EhplAMJ+onTBJPFvTC8sYFvagaskzVz0DCAQfMif6VIrBS5Z
-	xElSuKI/IuMCBXhuvEEHMeoQgBbf7ZFZufPjI9qler52jNUJYj7NZvEUBpr/PjSB
-X-Gm-Gg: AZFdTZexm7pquojBeP0kCeZ9HgglP+1ZyPBwkxkPzUcfUNnOBf0TK1WxBZBfDR3UINN
-	DBUkSH9nNfdFI2P0urj9TeGA6YrKBgU8a/s4vE9IjkFAFEqzg3HKwxTh4TbUHrlzQmj7dwI2zVM
-	wqvxk8KQdSPIOi4GWjBZl+Hryr+tVBLnYSA3cALcqOVXSpfWDTFjrOE8IwO1iZ5f9VlucMrzdSl
-	G4sq0cr/BoGGM8cQykTTKtfIAMsJSzU9UPh/utq83UkOyh4jp78AatzgdnimT39gVMlanQBLhq+
-	dU5zSJrCy3XkGhO1l0iOaYgyuyEXGNirdMn2/5ttRIvD8aqQrtHajmqjIprzgzAKkXx8stQ/4n6
-	AkxXdLi4ql/1142Rje9n7BXY0CQNJiQjhM1UbFBV/AxInU8qNj2sS8H2yG/Z4y075qkIcA8603g
-	w+0AjarJ0/nrZUUkLE8+F9ETjFcG2ZW3wTqI75kpRXoF6MmU/SYmIpq9TNyZWmkRing7KO1PmaX
-	tUqdr/sGaIQ6IiuuxN3disEV6WfPoWzV/dduOcveSvgWZjju7KrSFIcxpcuugfbYwEd7Hiv+MmQ
-	QzEIalOz6BZ6MojIwbANmxi8Vq3eruYknXz6WW2FzKMGEXRZRNE7ZuSVndGJiJWcR6ZLaDUGWNE
-	=
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr56231725e9.23.1797959808360;
-        Tue, 22 Dec 2026 09:16:48 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm300639805e9.14.2026.12.22.09.16.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:16:48 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:16:46 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 26/27] selftests/landlock: Use EXPECT for closing FDs
- and stopping threads
-Message-ID: <20261222.ab2965209a8b@gnoack.org>
-References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-26-c52f23f7ce33@gmail.com>
- <20261204.iJah2viiboov@digikod.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id D64071F000DB;
+	Tue, 22 Dec 2026 17:17:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797959844;
+	bh=yn9+F2PY/bOZbcglGIhcKgbdrosBCR0JXNGzIIvJ4W0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L4j/VQU6Jby2RXWEluYZBjl0PpHAWxNfxh+w8ubGVNbAUdnQXgZoId6Q/cHLiDIC7
+	 dcWyYuJVxwj3DcgikSsOUE968mR+XPwpZQnh0whN1syPxCOPKGt6UZWEcxGrxVGnPq
+	 EqJRwJRQX/L3QRROv2KLVH6hvbwR0Tmjzk/2jvLJ+dV/iXp7pgyF7T85/JE6ysB6bn
+	 eASTnOR0VGa9Yahwtb6sgCpfeZRZQzlJYdTc/ia0tUuHRaJDowm85u1rAwoN8vBC8c
+	 2BA2CeMit5oM+k91oAGcuTMBojffffpA2d+RVMzqEGg1C4fVsss7cbTqbF67cIGA1z
+	 YFERAiCPsUSAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 608E0569B6;
+	Tue, 22 Dec 2026 17:17:23 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Wed, 23 Dec 2026 02:17:23 +0900
+Subject: [PATCH 1/3] KVM: Don't treat guest reads as writes in the async
+ #PF worker
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,35 +83,160 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.iJah2viiboov@digikod.net>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-kvm-apf-read-faults-v1-1-6264215e2c1c@samsung.com>
+References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
+In-Reply-To: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Janosch Frank <frankja@linux.ibm.com>, 
+ Claudio Imbrenda <imbrenda@linux.ibm.com>
+Cc: Steffen Eiden <seiden@linux.ibm.com>, 
+ Andreas Grapentin <gra@linux.ibm.com>, Marc Zyngier <maz@kernel.org>, 
+ David Hildenbrand <david@kernel.org>, Heiko Carstens <hca@linux.ibm.com>, 
+ Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>, 
+ Nina Schoetterl-Glausch <nsg@linux.ibm.com>, 
+ Douglas Freimuth <freimuth@linux.ibm.com>, 
+ Marcelo Tosatti <mtosatti@redhat.com>, Avi Kivity <avi@redhat.com>, 
+ Dominik Dingel <dingel@linux.vnet.ibm.com>, kvm@vger.kernel.org, 
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Vivek Goyal <vgoyal@redhat.com>, 
+ pdaejun@gmail.com, zyr_ms@outlook.com, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797959842; l=4292;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=PVJGhtWWSyHGALctZXAjkvwt1NdQ2gTYPV2QtcE9umI=;
+ b=Tx9EiY2uHyug91hJuStEssq0nLBESP11jKKHnPNU6UgPpFd9HYJGDfwQtA6897v2RsfjPI0np
+ +/VcDYrtrDiCkNswfWRWHk/4PhnIN+hJEIJr979CEW63UYbCgyWOH7K
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 06:08:14PM +0100, Mickaël Salaün wrote:
-> On Wed, Nov 04, 2026 at 10:09:12PM +0100, Günther Noack wrote:
-> > diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-> > index 2b53596c986e..aff973ba4735 100644
-> > --- a/tools/testing/selftests/landlock/tsync_test.c
-> > +++ b/tools/testing/selftests/landlock/tsync_test.c
-> > @@ -152,10 +152,10 @@ TEST_F(multi_threaded, restrict)
-> >  	EXPECT_EQ(variant->expected_no_new_privs,
-> >  		  prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
-> >  
-> > -	ASSERT_EQ(0, pthread_cancel(t1));
-> > -	ASSERT_EQ(0, pthread_cancel(t2));
-> > -	ASSERT_EQ(0, pthread_join(t1, NULL));
-> > -	ASSERT_EQ(0, pthread_join(t2, NULL));
-> > +	EXPECT_EQ(0, pthread_cancel(t1));
-> > +	EXPECT_EQ(0, pthread_cancel(t2));
-> > +	EXPECT_EQ(0, pthread_join(t1, NULL));
-> > +	EXPECT_EQ(0, pthread_join(t2, NULL));
-> 
-> Could you leave the ASSERTs here? If cancellation fails, the join can
-> wait forever. If the join fails, we can't safely check the no_new_privs
-> value written by the worker.
+From: Daejun Park <daejun7.park@samsung.com>
 
-OK, undoing that for the cases in tsync_test.c (which all use
-phtread_cancel()).
+Pass the access type of the guest fault to the async #PF worker. Use
+FOLL_WRITE only if the guest is writing, as KVM's synchronous path does.
+s390 keeps passing true for now.
 
-–Günther
+With FOLL_WRITE, a guest read breaks CoW of a MAP_PRIVATE file mapping,
+e.g. of a VM snapshot, and dirties the page of a MAP_SHARED one.
+
+A guest write after such a read may now fault once more, as it already
+does after a synchronous read.
+
+Fixes: 612819c3c6e6 ("KVM: propagate fault r/w information to gup(), allow read-only memory")
+Reported-by: zyr_ms@outlook.com
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222414
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+ arch/s390/kvm/s390/s390.c | 3 ++-
+ arch/x86/kvm/mmu/mmu.c    | 3 ++-
+ include/linux/kvm_host.h  | 4 +++-
+ virt/kvm/async_pf.c       | 7 +++++--
+ 4 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
+index 9900a1a1c148..f70c36c1e7d3 100644
+--- a/arch/s390/kvm/s390/s390.c
++++ b/arch/s390/kvm/s390/s390.c
+@@ -4518,7 +4518,8 @@ bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu)
+ 	if (read_guest_real(vcpu, vcpu->arch.pfault_token, &arch.pfault_token, 8))
+ 		return false;
+ 
+-	return kvm_setup_async_pf(vcpu, current->thread.gmap_teid.addr * PAGE_SIZE, hva, &arch);
++	return kvm_setup_async_pf(vcpu, current->thread.gmap_teid.addr * PAGE_SIZE, hva,
++				  true, &arch);
+ }
+ 
+ static int vcpu_pre_run(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..9dc94dd4ed18 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -4675,7 +4675,8 @@ static bool kvm_arch_setup_async_pf(struct kvm_vcpu *vcpu,
+ 		arch.cr3 = kvm_mmu_get_guest_pgd(vcpu, vcpu->arch.mmu->w);
+ 
+ 	return kvm_setup_async_pf(vcpu, fault->addr,
+-				  kvm_vcpu_gfn_to_hva(vcpu, fault->gfn), &arch);
++				  kvm_vcpu_gfn_to_hva(vcpu, fault->gfn),
++				  fault->write, &arch);
+ }
+ 
+ static void kvm_mmu_finish_page_fault(struct kvm_vcpu *vcpu,
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index fe300a22ab0f..5dcd2bf0b4ee 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -246,6 +246,7 @@ struct kvm_async_pf {
+ 	gpa_t cr2_or_gpa;
+ 	unsigned long addr;
+ 	struct kvm_arch_async_pf arch;
++	bool write;
+ 	bool   wakeup_all;
+ 	bool notpresent_injected;
+ };
+@@ -253,7 +254,8 @@ struct kvm_async_pf {
+ void kvm_clear_async_pf_completion_queue(struct kvm_vcpu *vcpu);
+ void kvm_check_async_pf_completion(struct kvm_vcpu *vcpu);
+ bool kvm_setup_async_pf(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
+-			unsigned long hva, struct kvm_arch_async_pf *arch);
++			unsigned long hva, bool write,
++			struct kvm_arch_async_pf *arch);
+ int kvm_async_pf_wakeup_all(struct kvm_vcpu *vcpu);
+ #endif
+ 
+diff --git a/virt/kvm/async_pf.c b/virt/kvm/async_pf.c
+index 6b3b6353cb9d..5faedac52e9c 100644
+--- a/virt/kvm/async_pf.c
++++ b/virt/kvm/async_pf.c
+@@ -52,6 +52,7 @@ static void async_pf_execute(struct work_struct *work)
+ 	struct kvm_vcpu *vcpu = apf->vcpu;
+ 	struct mm_struct *mm = vcpu->kvm->mm;
+ 	unsigned long addr = apf->addr;
++	unsigned int foll = apf->write ? FOLL_WRITE : 0;
+ 	gpa_t cr2_or_gpa = apf->cr2_or_gpa;
+ 	int locked = 1;
+ 	bool first;
+@@ -67,7 +68,7 @@ static void async_pf_execute(struct work_struct *work)
+ 	 */
+ 	if (mmget_not_zero(mm)) {
+ 		mmap_read_lock(mm);
+-		get_user_pages_remote(mm, addr, 1, FOLL_WRITE, NULL, &locked);
++		get_user_pages_remote(mm, addr, 1, foll, NULL, &locked);
+ 		if (locked)
+ 			mmap_read_unlock(mm);
+ 		mmput(mm);
+@@ -180,7 +181,8 @@ void kvm_check_async_pf_completion(struct kvm_vcpu *vcpu)
+  * success, 'false' on failure (page fault has to be handled synchronously).
+  */
+ bool kvm_setup_async_pf(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
+-			unsigned long hva, struct kvm_arch_async_pf *arch)
++			unsigned long hva, bool write,
++			struct kvm_arch_async_pf *arch)
+ {
+ 	struct kvm_async_pf *work;
+ 
+@@ -203,6 +205,7 @@ bool kvm_setup_async_pf(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
+ 	work->vcpu = vcpu;
+ 	work->cr2_or_gpa = cr2_or_gpa;
+ 	work->addr = hva;
++	work->write = write;
+ 	work->arch = *arch;
+ 
+ 	INIT_WORK(&work->work, async_pf_execute);
+
+-- 
+2.43.0
+
+
