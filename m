@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797972897;
-	b=Bw6WiZS+6i7f4nEtKa49mWO1hMwxniklTjol9lj5Vmt/WCm7/bGJ/dbAsPw2nG4ZEKLW
-	 42Jr+7XeCZuF+MioB6yR3ClPZhDnE8bXGo4pUxLtE5T9mp8N27MBXE9frmz9fz+635TlR
-	 f7hYLy/M7nzlpCqpclyrujezJsIw2bRrYIhac/yI2o2HPQLBQIFNtajRf9LUqugmW31Jl
-	 KARsFoucC4FmVIJQDPRP/5hKFP5ByiZyCjYiRu54WkQfMDSCh/7mAOnDqNCGsaoqw2ABJ
-	 dsqTpDfnJo76P02TfVz8I5abF+CdQzWzNdYfOoOAOMtsvCTcb0Qyt+IZtw2J9rtvVnA==
+	t=1797972898;
+	b=3G+8L94Mhg+P0kirjgFghq4pmezAxhTq4wI1vtFSRS5XddOMwuAuiLV0wpk0SHtSCB1w
+	 3Hpxp2JgZXsCQnJYnUJxAe+4LjGgp4TrjkfRXQ53kV5URQ9ItFn2Xe3EA0KazdnwTEYSk
+	 AC8eRsttpEUpqvmrx6t9PuxaKBgmdgXM6ZQNk9vQkcfFVsfb7IXS6ZBKRt46AOGHGxzI/
+	 iOa3VUAaFJLRL3aTrVhBFzNqGZ2GIL5FshoJhUZIfCDogMbrHheJI5FyPc6ZvuHxIZZdy
+	 l7N/b/0VBHyZNGkmqciPRSAaDZVUYl8ZiBvZfqkNkSqO404pmBu5Gs/VGg06u9ba+ZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972898;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
-	b=RckaqjACKCRMJJVrR6cEUAqWiGg+T7R7uK4ifex2dx4dLhMHFmBZ/l6Rgd1V15L8meHZ
-	 0FOPfKvQ+gqEVP9Jw3jcT6FDDbgQVG7+YhY9a2Kumhlf6nRFr7EyJQ74ITKTzoXPFdzqT
-	 HhEKF3I3RKMkNEcgSP0vHdFIlofUBWSbZF5lqRcdyFWpR26Wv2kJ3jUWUouVN+UsbajfQ
-	 W87mDxe/pIkWwjI5ByddkDLiC27ndR3MnyLonISwsoLWPhK053qqkjzDuImqaduqC1Two
-	 ZEOMlQzB9PjxkvM9RrGcaYLJhWCqKcG5cNFOcbZbIlQUvHYDXhAkipEg7b6ibQH4Xtw==
+	bh=aPKM/sZjUosmnlLbmqcotLBIvjvZ4Rz5NJG1B+4N2RA=;
+	b=4CV+iHw7lURHLzOlYfmRWeNQqwPK2abXIGlbN4nUdLNjMC/C/OQdDUZ0QGk+TmA3erLf
+	 /gQkBoFdGBWt2XOW5zUf0PGBfVWS13ZfrqTqEcC9NohHbNzBaTHURB/3aoE5/hj5wwXzS
+	 KC9bjDK6vTLs5n93IfM4hniXJDQA/IiEFvKBK6hd705Xsr54dntTLztPITeyosud1OJri
+	 l9gHeV0mSQXWpkJayg8nVu6K9h4iHEAYT4ZjL7Xsrd2kPTuh5Yl/jnJ+SQZ+hkfI/HMKK
+	 Q9l+FifQY6GDM9ysfnuGisvdnRnfNnNRkoPYyKTzGRTrmBkHH8VuMHH6FQMNR39R25Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpNTexYl;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IdZqvKdS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE563606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE527606A336;
 	Tue, 22 Dec 2026 20:54:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE563606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE527606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpNTexYl
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IdZqvKdS
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 04C90201A2A;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1EBB5205CBE;
 	Tue, 22 Dec 2026 21:54:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972891;
@@ -43,19 +43,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
-	b=MpNTexYloVIyITvGJxiZq2IJj7+4ZBnSdMeRFpkASnP9nQIZ8U/a+PMwskg8clhR7ll0P/
-	uD/GGkNfTDp5hxTC3KmdPT/S6bcVXhq45vUqgBxMPvxzMwBVoNcGx7Q5IPejcxhALeQq0e
-	/YyRM99/uJduhle5hvLYjxFQOKjE4WOE0S8FcGDPRqUotjvi8kyCi7n0IuDeHXU2IYG7Kz
-	eHSu1LZbqIRBnMiqxUWnDkOx8KsLHCR/+KUhcbyEpWCMR8VFlExcSytvlXdgflTp9VGBOQ
-	H0pDKbJ2HStquja6YVO78oXJsDteH71/G/N8KYLTLMPBt59ehn14XPaKl0p93Q==
+	bh=aPKM/sZjUosmnlLbmqcotLBIvjvZ4Rz5NJG1B+4N2RA=;
+	b=IdZqvKdSrA8tiU+FS1sTcW5BBVtqfkZBSv/LXU1Wyo+IIkwqfV2SWoLKp4moOSHugjmRag
+	bTPUhVeMHUIvTBcoTCZ4WRvXeUB/nFUY9j6zrOXZnvkRz4APg8PhEzSEWTi5CQHpaDyz+P
+	1wrCiQylaZrJEuId81WM9xMH2EYzviMtoC+Upppvw16lLJKNzW5wN9hBmdmMDcAg5S6euZ
+	mOWUZkj8/51rY0FVCdP8eGA70oorVMkaEFNgxzR4C06X9sRHuCNBAxfOLaLPl0VKDkyqEJ
+	TQxI93KvyI8Fl+9CV5WMUM1wHq97h2PHOzwX9ldy/DoEyahN6Dv01z+Z/jo6nw==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797972891; a=rsa-sha256;
 	cv=none;
-	b=f1hwnbdMdnZC5rwoNWE8gpy3R8xiBGB6XHwk5H+B4elb/M0haQGdUJqsFpszyl6PjAAXur
-	1LMyYKiup7GaI8VrUtvRkja0uN3T52iyKGWkSfwZ5zwVdLC4kNNXuJXjeQsNEIU23WeTNB
-	6od2c1n9BcTVMvAiES5O4TDFj733TCuez+0pTeT3OcXwGk0iv2dSkUXbwgEaZP+4Dv90G7
-	dHbaLmTaXqGy16p6vXnjszPvrjvdT54jDkOpTfIIsHue+ko+H1qdOHgpviGQenhnwbNLRX
-	TgOI8Gnepa+OYFNhky7ixaZjmsfQpeA+WQRrxnwIT1bHk1gtsqhyzF29Tsc2jQ==
+	b=Hf40nlf3IK2/UufyeJbnvml8sk7GvQ12ezN5da2sOpVhiXnUu2+4fFieP2cXtWB2ZprFka
+	DkAAmtKXPzx2RKdFE10ZVx3VvVPrqU3+lqNbi4AF7hhFrr7BqTBxfwnnmEsldFve1CSjIS
+	A0keMHKps+BDs/OI4D+sXwN72/96V9Z3ZyxNVIhcmeRLT4yt0SVGynnrbBBt0e2x93hHom
+	7uWdVCpRKm53QpsDeljU+KsDzdWhdfNioVtRenW5ANdnwnjmyng8Tltvpmj5eC1+FF641I
+	TdfS/dkM6a7BFH8SYyD1HnlIlAcchetHT0uIoijO8talv+tMjPGDG8zqTNwb/Q==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
@@ -65,18 +65,18 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
-	b=N4XWtvytdv/4BPTN/wsMXZ9uYGLCYrtqZVDVOghqIHsbW+7GCljGGMzBPdTCs/Z7BiNAFR
-	bmHDcf+pFfxuM1LADNMYeqTRTIn0ASSPiVuQL4Gr9WZTvLK8Qx4WnYfz9eLocU78NZsHyR
-	cTiEIvksxNtliMcNpINlNkShbVQS3MTCsFhfHAjdVqJp6tWKHi+nWcoNbWVHGSgUK3uyP3
-	nG7pA+sgvrswRtI1fOiA3wFPDGlONmT2wtEdUYak0fle+VZ9l7bip2tm7YDdEB8/kuRbi7
-	DiLxtCKmIANQjA53Ia3CSKpneRAEGP5CVR9ma8Z7qOXzw7jLaKd55kQJe9XyQA==
+	bh=aPKM/sZjUosmnlLbmqcotLBIvjvZ4Rz5NJG1B+4N2RA=;
+	b=FqHUOZQCi8mjbS7ZduGVs7w792XKmWeVuqtPDHteQ2drcUOxDSmG6IDA4z1zhR3GVbuxay
+	bYDI5K/owIKAmfuYaoMzIoypZ9dJ7/chSqP77aqk/bBkU6fA6JrNdsFgYaRhO6JLwIaIEs
+	tJ+fa/n36faXWEChi+qWQ9xBQvbzGIxCwpLyOnJN9DwT52MZfUZgsCyOuMikMrCFQyl5ym
+	Nsd/vBOnaD55CRzfLYQyyVQHeuwA4I4ItYPQ8mwEYjzVkMbvMj+NIxYa20Qxb8RKkgHy1s
+	iPveJ4Fdo381oN1OlIqZFYvjBw71Y/9TFa+mFTOei4n1aMd0/2JI9K/2JwMELg==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id B52CA381C69; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+	id BDFBA3824A8; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 22 Dec 2026 21:54:49 +0100
-Subject: [PATCH can-next v2 06/14] can: j1939: transport: do not complete a
- receive session before the data
+Date: Tue, 22 Dec 2026 21:54:54 +0100
+Subject: [PATCH can-next v2 11/14] selftests: can: test bad and late frames
+ in J1939 receive sessions
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-6-e3a5f622780f@pengutronix.de>
+Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-11-e3a5f622780f@pengutronix.de>
 References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
@@ -99,54 +99,313 @@ Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
  kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-Ignore an EOMA while a receiving session has fewer packets than
-announced.
+Add cases in which the CAN_RAW peer sends a frame that the kernel must
+reject or ignore in a J1939 receive session. Accepting such a frame can
+deliver a message that no node sent, or keep an aborted session that
+blocks the next RTS on the connection.
 
-j1939_xtp_rx_eoma_one() completes a receiving session on any EOMA, even
-when no data packet has arrived. The kernel sends its EOMA only after
-all packets have arrived (j1939_xtp_txnext_receiver()), and it receives
-that EOMA back as a loopback frame. A bus frame with a local source
-address takes the same path, because j1939_can_recv() sets
-J1939_ECU_LOCAL_SRC for it.
+etp_rx_dpo_offset_too_big sends an ETP.CM_DPO with an offset past the
+last packet of the message. The kernel must abort the session with
+reason 12, "Bad EDPO offset".
 
-A peer can send an ETP.CM_RTS and then an EOMA with a local source
-address. A socket then receives a message of the announced size that no
-node sent. The data is zeros, because commit eb96c5890792 ("can: j1939:
-transport: j1939_session_fresh_new(): initialize receive buffer")
-initializes the receive buffer.
+etp_rx_eoma_without_data sends an EOMA and no data packet. The socket
+must receive nothing.
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+tp_rx_bad_dt_after_abort and etp_rx_bad_dpo_after_abort send a bad
+frame, which makes the kernel abort the session, and then a second bad
+frame, which the kernel must ignore. After the kernel has dropped the
+aborted session, a new RTS must get a CTS.
+
+tp_rx_data_after_abort makes the kernel abort the session with a bad
+DT, then sends the whole message. The kernel must not answer, and the
+socket must receive nothing.
+
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
 Changes in v2:
-- Check the packet count under the session lock from patch 1 (sashiko).
+- New in v2.
 ---
- net/can/j1939/transport.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ tools/testing/selftests/net/can/test_j1939_multi.c | 220 ++++++++++++++++++++-
+ 1 file changed, 216 insertions(+), 4 deletions(-)
 
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index d8692756329a9c1781776ea6e4a6c133066b1265..f70f70a1e1f93133ec7e8933920a99f401246d92 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -1518,6 +1518,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
+index ad1085472cbbd6a13d5beb174076c6067ae11999..979d66a7725961245ab1809659491ac22368a661 100644
+--- a/tools/testing/selftests/net/can/test_j1939_multi.c
++++ b/tools/testing/selftests/net/can/test_j1939_multi.c
+@@ -107,6 +107,8 @@ static_assert(TP_SIZE > UINT8_MAX,
+ 	      "TP_SIZE must use the high byte of the TP.CM size field");
+ static_assert(TP_SIZE % J1939_DT_DATA_LEN != 0,
+ 	      "the last TP DT frame must be partial, so its fill is checked");
++static_assert(J1939_NUM_PKTS(TP_SIZE) < J1939_DT_SEQ_MAX,
++	      "a DT past the last packet needs a free sequence number");
  
- 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ #define ETP_SIZE		6000U
+ static_assert(ETP_SIZE > J1939_TP_MAX_SIZE, "ETP_SIZE must need ETP");
+@@ -137,6 +139,8 @@ static_assert(J1939_NUM_PKTS(TP_SIZE) % TP_CTS_LIMIT != 0,
+  */
+ #define ABORT_REASON_BUSY	1
+ #define ABORT_REASON_TIMEOUT	3
++/* ETP only, ISO 11783-3:2014 Table 9 */
++#define ABORT_REASON_BAD_EDPO_OFFSET	12
  
-+	/* The kernel sends its own EOMA only after every packet has
-+	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
-+	 * completes on the loopback copy of it, but a bus frame with a
-+	 * local source address also reaches this code.
-+	 */
-+	if (!session->transmission && session->pkt.rx < session->pkt.total) {
-+		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u packets, ignored\n",
-+				 __func__, session, session->pkt.rx,
-+				 session->pkt.total);
-+		goto out_unlock;
-+	}
+ /*
+  * TP responder T2: wait for the next DT after CTS (SAE J1939-21:2001
+@@ -167,6 +171,13 @@ static_assert(J1939_NUM_PKTS(TP_SIZE) % TP_CTS_LIMIT != 0,
+ #define TP_STRICT_MIN_MS(t)	((t) - TP_STRICT_EARLY_MS)
+ #define TP_STRICT_MAX_MS(t)	((t) + TP_STRICT_LATE_MS)
+ 
++/*
++ * How long the kernel keeps an aborted session before it frees it
++ * (J1939_XTP_ABORT_TIMEOUT_MS in net/can/j1939/j1939-priv.h). A kernel
++ * value, not a spec value.
++ */
++#define KERNEL_ABORT_HOLD_MS	500
 +
- 	session->pkt.tx_acked = session->pkt.total;
- 	j1939_session_timers_cancel_locked(session);
- 	/* transmitted without problems */
+ /* for any timer: the relaxed bounds must contain the strict bounds */
+ static_assert(TP_RELAXED_EARLY_MS >= TP_STRICT_EARLY_MS,
+ 	      "the relaxed minimum must not be above the strict one");
+@@ -496,6 +507,16 @@ static bool tp_rx_open_and_send_rts_ok(int *j1939, int raw, int ifindex,
+ 			      J1939_NUM_PKTS(TP_SIZE), cts_limit);
+ }
+ 
++/* Send the RTS for an ETP_SIZE message from the peer to the kernel. */
++static bool etp_rx_send_rts_ok(int raw)
++{
++	uint8_t dat[CAN_MAX_DLEN];
++
++	cm_dat_init(dat, ETP_CMD_RTS);
++	put_le32(&dat[ETP_RTS_SIZE_OFF], ETP_SIZE);
++	return peer_send_cm_ok(raw, ETP_CM, dat);
++}
++
+ /*
+  * TP-RX round-trip: open the j1939 socket, drive a full TP receive from the
+  * raw peer advertising cts_limit packets per CTS, and verify the reassembled
+@@ -863,14 +884,14 @@ TEST_F(j1939_multi, etp_tx_to_raw)
+ 		TH_LOG("no TX-completion ACK after the EOMA");
+ }
+ 
+-/* Send a TP.CM_Abort control frame from the peer to the kernel. */
+-static bool send_abort_ok(int raw, uint8_t reason)
++/* Send a connection abort from the peer to the kernel. */
++static bool send_abort_ok(int raw, pgn_t cm_pgn, uint8_t reason)
+ {
+ 	uint8_t dat[CAN_MAX_DLEN];
+ 
+ 	cm_dat_init(dat, TP_CMD_ABORT);
+ 	dat[TP_ABORT_REASON_OFF] = reason;
+-	return peer_send_cm_ok(raw, TP_CM, dat);
++	return peer_send_cm_ok(raw, cm_pgn, dat);
+ }
+ 
+ /*
+@@ -944,7 +965,7 @@ TEST_F(j1939_multi, tp_rx_abort_from_raw)
+ 					   self->ifindex, &frame))
+ 		TH_LOG("failed to open and start the TP rx session");
+ 
+-	ASSERT_TRUE(send_abort_ok(self->raw, ABORT_REASON_BUSY));
++	ASSERT_TRUE(send_abort_ok(self->raw, TP_CM, ABORT_REASON_BUSY));
+ 
+ 	/*
+ 	 * Send all DT frames anyway. A kernel that ignored the abort would
+@@ -958,6 +979,197 @@ TEST_F(j1939_multi, tp_rx_abort_from_raw)
+ 		TH_LOG("socket delivered data despite the abort");
+ }
+ 
++/*
++ * Open an ETP RX j1939 socket, send the RTS for an ETP_SIZE message and
++ * receive the first ETP.CTS.
++ */
++static bool etp_rx_start_session_ok(int *j1939, int raw, int ifindex,
++				    struct can_frame *cts)
++{
++	*j1939 = j1939_open(ifindex, SA_LOCAL, PGN_DATA);
++	if (*j1939 < 0)
++		return false;
++
++	if (!etp_rx_send_rts_ok(raw))
++		return false;
++
++	return recv_kernel_cm_ok(raw, ETP_CM, ETP_CMD_CTS, cts,
++				 J1939_RECV_TIMEOUT_MS);
++}
++
++/* send an ETP.CM_DPO for one packet, with the offset past the last packet */
++static bool send_dpo_past_end_ok(int raw)
++{
++	uint8_t dat[CAN_MAX_DLEN];
++
++	cm_dat_init(dat, ETP_CMD_DPO);
++	dat[ETP_DPO_PKTS_OFF] = 1;
++	put_le24(&dat[ETP_DPO_BASE_OFF], J1939_NUM_PKTS(ETP_SIZE));
++	return peer_send_cm_ok(raw, ETP_CM, dat);
++}
++
++/*
++ * ETP RX, malformed DPO: the offset names a packet past the end of the
++ * message. The kernel must abort the session with reason 12.
++ */
++TEST_F(j1939_multi, etp_rx_dpo_offset_too_big)
++{
++	struct can_frame frame;
++	bool got_abort;
++
++	ASSERT_TRUE(etp_rx_start_session_ok(&self->j1939, self->raw,
++					    self->ifindex, &frame))
++		TH_LOG("no ETP CTS from the kernel after the RTS");
++
++	ASSERT_TRUE(send_dpo_past_end_ok(self->raw));
++
++	/* the kernel must reject the offset and abort the session */
++	got_abort = recv_kernel_cm_ok(self->raw, ETP_CM, TP_CMD_ABORT, &frame,
++				      J1939_RECV_TIMEOUT_MS);
++	EXPECT_TRUE(got_abort)
++		TH_LOG("no ETP abort from the kernel after the bad DPO");
++	if (got_abort)
++		EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF],
++			  ABORT_REASON_BAD_EDPO_OFFSET);
++}
++
++/*
++ * ETP RX, an EOMA before any data: no DT frame has arrived, so the kernel
++ * has nothing to deliver. The EOMA carries SA_LOCAL as its source, so the
++ * kernel takes it for the loopback copy of its own EOMA.
++ */
++TEST_F(j1939_multi, etp_rx_eoma_without_data)
++{
++	uint8_t dat[CAN_MAX_DLEN];
++	struct can_frame frame;
++
++	ASSERT_TRUE(etp_rx_start_session_ok(&self->j1939, self->raw,
++					    self->ifindex, &frame));
++
++	cm_dat_init(dat, ETP_CMD_EOMA);
++	put_le32(&dat[ETP_EOMA_SIZE_OFF], ETP_SIZE);
++	ASSERT_TRUE(send_cm_frame_ok(self->raw, PRIO, ETP_CM, SA_PEER,
++				     SA_LOCAL, dat, PGN_DATA));
++
++	EXPECT_TRUE(recv_none_ok(self->j1939))
++		TH_LOG("socket got a message although no data arrived");
++
++	/*
++	 * End the open session, so that its timeout abort does not reach the
++	 * next test.
++	 */
++	ASSERT_TRUE(send_abort_ok(self->raw, ETP_CM, ABORT_REASON_BUSY));
++}
++
++/*
++ * TP RX, a bad DT while the kernel holds an aborted session: the kernel must
++ * free that session when its abort timer expires. Then a new RTS on the same
++ * connection gets a CTS.
++ */
++TEST_F(j1939_multi, tp_rx_bad_dt_after_abort)
++{
++	uint8_t dat[CAN_MAX_DLEN] = { 0 };
++	struct can_frame frame;
++
++	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
++					   self->ifindex, &frame));
++
++	/* a DT whose sequence number is past the last packet */
++	dat[J1939_DT_SEQ_OFF] = J1939_NUM_PKTS(TP_SIZE) + 1;
++	ASSERT_TRUE(send_raw8_ok(self->raw, PRIO, TP_DT, SA_LOCAL, SA_PEER,
++				 dat));
++	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_ABORT, &frame,
++				      J1939_RECV_TIMEOUT_MS))
++		TH_LOG("no abort from the kernel after the bad DT");
++
++	/* the same DT again, while the kernel holds the aborted session */
++	ASSERT_TRUE(send_raw8_ok(self->raw, PRIO, TP_DT, SA_LOCAL, SA_PEER,
++				 dat));
++
++	poll(NULL, 0, TP_RELAXED_MAX_MS(KERNEL_ABORT_HOLD_MS));
++
++	ASSERT_TRUE(send_tp_rts_ok(self->raw, PRIO, PGN_DATA, SA_LOCAL, SA_PEER,
++				   TP_SIZE, J1939_NUM_PKTS(TP_SIZE),
++				   TP_CTS_ALL));
++	EXPECT_TRUE(recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_CTS, &frame,
++				      J1939_RECV_TIMEOUT_MS))
++		TH_LOG("no CTS: the aborted session was not freed");
++
++	/*
++	 * End the open session, so that its timeout abort does not reach the
++	 * next test.
++	 */
++	ASSERT_TRUE(send_abort_ok(self->raw, TP_CM, ABORT_REASON_BUSY));
++}
++
++/*
++ * ETP RX, a second bad DPO while the kernel holds the aborted session. As in
++ * tp_rx_bad_dt_after_abort, a new RTS must get a CTS.
++ */
++TEST_F(j1939_multi, etp_rx_bad_dpo_after_abort)
++{
++	struct can_frame frame;
++
++	ASSERT_TRUE(etp_rx_start_session_ok(&self->j1939, self->raw,
++					    self->ifindex, &frame));
++
++	ASSERT_TRUE(send_dpo_past_end_ok(self->raw));
++	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, ETP_CM, TP_CMD_ABORT, &frame,
++				      J1939_RECV_TIMEOUT_MS))
++		TH_LOG("no ETP abort from the kernel after the bad DPO");
++
++	ASSERT_TRUE(send_dpo_past_end_ok(self->raw));
++
++	poll(NULL, 0, TP_RELAXED_MAX_MS(KERNEL_ABORT_HOLD_MS));
++
++	ASSERT_TRUE(etp_rx_send_rts_ok(self->raw));
++	EXPECT_TRUE(recv_kernel_cm_ok(self->raw, ETP_CM, ETP_CMD_CTS, &frame,
++				      J1939_RECV_TIMEOUT_MS))
++		TH_LOG("no ETP CTS: the aborted session was not freed");
++
++	/*
++	 * End the open session, so that its timeout abort does not reach the
++	 * next test.
++	 */
++	ASSERT_TRUE(send_abort_ok(self->raw, ETP_CM, ABORT_REASON_BUSY));
++}
++
++/*
++ * TP RX, the whole message after the kernel aborted the session: the
++ * kernel must send no TP.CM frame and deliver no message.
++ */
++TEST_F(j1939_multi, tp_rx_data_after_abort)
++{
++	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
++	uint8_t dat[CAN_MAX_DLEN] = { 0 };
++	uint8_t payload[TP_SIZE];
++	struct can_frame frame;
++
++	fill_pattern(payload, sizeof(payload));
++	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
++					   self->ifindex, &frame));
++
++	/* a DT whose sequence number is past the last packet */
++	dat[J1939_DT_SEQ_OFF] = num_pkts + 1;
++	ASSERT_TRUE(send_raw8_ok(self->raw, PRIO, TP_DT, SA_LOCAL, SA_PEER,
++				 dat));
++	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_ABORT, &frame,
++				      J1939_RECV_TIMEOUT_MS))
++		TH_LOG("no abort from the kernel after the bad DT");
++
++	/* every packet of the message, while the kernel holds the session */
++	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
++					TP_FIRST_PKT, num_pkts, payload,
++					sizeof(payload)));
++
++	EXPECT_FALSE(recv_for_peer_ok(self->raw, J1939_PF(TP_CM), SA_PEER,
++				      SA_LOCAL, &frame,
++				      J1939_NEG_RECV_TIMEOUT_MS))
++		TH_LOG("the kernel sent a frame for the aborted session");
++	EXPECT_TRUE(recv_none_ok(self->j1939))
++		TH_LOG("the socket got the aborted message");
++}
++
+ int main(int argc, char **argv)
+ {
+ 	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
 
 -- 
 2.47.3
