@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797901937;
-	b=MuYuMFsST65fyaqy3sweyJe64LIopBMpNuPZB2TVXC8BGL8d15Kc+YySLLep7gEyftaZ
-	 sg2KQYyhD+1mBWzqdO9ahZVcN/WHfas6Vp1Br+2Hu8wQj5PH7PWdg7/hG15+HCUKjlk0r
-	 W91nXCAaMA1l5YtYo2G+pNOm9aVDseonVKmLFaR54Rysvpk0eVzproql4T3FDVHNmuvwb
-	 GaHpRyQYKXQGf0VvbxJYjvvJw8yOjuGFipIByRjRQRcxKMPX8BUqVn2fE8bm8g7H4xJHU
-	 Udb02nnHaYyaIheosFb1aVz0m3+5XFX93TcvOHe5pBIRXi89hFSxU3YC8LqLqubDlAA==
+	t=1797904506;
+	b=KT44ntANuZpfTNKT6YBRtuodfoYGFfE7byoMYaIt4l1ebAIs42cYYAtMRUN13mA1poQP
+	 vp/tM7BPQP9BuiVU+uS44f5TDQlLEVbu3JH0GmHDQvfJ2X8+qIAxysHmq3g0/k8d2FnDT
+	 azebZdVVrGPveykO/z6dWEj8u4r4/2v8y9MVsNBCRTTHFQB8uRXXiIP01D/4y08/gjkj5
+	 nFoZg7/X3+OrnbvDwjMsN9Pwv9gw2gGqO/l5ek7Xbrt3D5eu80AlSmkNEf9SVA7JygWcP
+	 qvP8MCsZ+lWeQkbJ/Bqff4a/zdSzqXHXf2kh1W67ai/6v+LFRg6b9cxQls2bwU4m2ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797901937;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=qm0YxZ4+QPNjqobOuIAOY9e3PKBSe3baRy/FKvD3sNo=;
-	b=CBLKEhnfY5JcNepY8wRJGjjBUvTEPFwo2PZZ3nKX4Ig71AHwk71ae4g8cR8qR6HqgpAx
-	 o8aJdjFdeOcf0eR9Gj6NwAVDx4Xi9iJOlpvmeUwWd2mNVObdxR/7GLb0c1ayi4iG0K4V2
-	 Kn7KpSSml10FNXlSzANPU0JAmnHXg7gDBAS67j0iueA9Bq9rRB6RumGtZrzxnUv9WdZ6Y
-	 ARQhaqw5nt9Vx5D6ctluQbU/CAmuYd7VTHS00+Oh9yc6Ary5MNXSlvhWMDUpASV79krFc
-	 nXpxCT0MY631SSmxVQk4rsz2SHz75l2nS0VRob5c5w86NX1HZNSzzO/kO1JjGBgWgKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+	b=ZukWyvuzjpsmq6l/xusOhaK45M84ddJhUMNbmGVRGe398jxWUTGIALOC6Mlx92KPsC2c
+	 KJyCMZTfbYrp48aFgRv+Ev11vC7ApqGI3H4TozmT/KPjo3sE+0ApqpyHUViDF+06A5eae
+	 kALnbgxRjYNNqlpyej6QIBvIYJYX3TL88fY2+mVnJLNy1AXmZwWcxhrJBI7AtUTG19IH9
+	 BJdceyagXHMsDAmRB80KK3qSuVJsklHWscghp+1NtnVGh8fN6jv4kUZKvLwH0UTwRN//e
+	 jr85a4Eg6x3vcm6m14lgowl3QG+Lp7hYdX1x+YFitMhWjUabGF8kuh44PUXi9cbKBuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wuxFkV97;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956D7606A31A;
-	Tue, 22 Dec 2026 01:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E9E606A338
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 01:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E9E606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wuxFkV97
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=qm0YxZ4+QPNjqobOuIAOY9e3PKBSe3baRy/FKvD3sNo=;
-	b=wuxFkV97iYZ0rESaEcojUJSJSVLSRpEQ9N2SydZAau/A5MdTnGBC83ZMOgxwmdMuTcNqFeul9
-	eXPqJTcTiW4msQNSCqn6sYtAQuEUwQIvZPkLQW9Hiz50GhQBCOrvQzOHpls0pJw4RLOhas17t1O
-	jB4RZ71637lKqOiWzqZAFg8=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jtcW363p6zpStF;
-	Tue, 22 Dec 2026 09:10:23 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id ADBAA4058C;
-	Tue, 22 Dec 2026 09:12:13 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
- 2026 09:12:12 +0800
-Message-ID: <987600b2-e8c4-4a8f-b397-5659b04faa96@huawei.com>
-Date: Tue, 22 Dec 2026 09:12:12 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxThgHES
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1d18fbb98so2231375ad.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797904504; x=1798509304; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+        b=uxThgHESJ+JE6hURsW8z9qNkJGl9pPCz6Mj0NmccGtnmV90WYbdLzDoUNsQJsNqAbP
+         SweIx5jdOtPMLUeLne/77hkMjXxdapcyGC4NGvViNcv67Mlw252O8vu2oGEUePPtKNnD
+         WdtGITBOPfz0G1cj69wyMiRsfM3sxKG7E5ti2PXyuH4D2x+/z4wGKH6r9hMPsNmltEU2
+         22Wcfc3atbuIdlF+KFBZnw/NenqscE5g27Cjg0HhIMKXOKpkis4ElozHrhQav/hJ2tM+
+         Wr2fJpEeZry6azy80oY3wYabXeORiHX1sTZ33ftu72qdecr2qKaWZVO1CVf7b6ImRlvl
+         xl1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904504; x=1798509304;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bgIGWYIYjgPR8S/CU4hSHoYIovj5f3xv0O17anSbjM4=;
+        b=kZJu316ixJZm7HiW3WYaQxghVoMOEzt1epY+cpHR7mtbnsy8ORvD1cF/LiDXSePmfm
+         q/TfX52kHSiYd5jYFN+DAZ1C/i9RlEpTazsAyah0JhgKrPJF6s0YhF7jC/OeAq4i5PKI
+         zovwfnozOmVH+p7IdopZKGsrqDWBMUWZJD/x3Gczc6qrWpgyh8BxQ2/dtOiG2JLdYMXk
+         yVIf4TF5vzVXonWGGhl/yTF9a7FaHMYIuxGSBLq0+h16vPgIaGKOWPrVfUNJD131BURI
+         h+2enTD8IaPtO8QgYWtkSOKSpUOszGZeNOGOiBn7V2cMXDiJcklwKPaA1DtKXkjS9Yfi
+         ZATQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoObWzWyvBrtS/oMS3Qc75/QsmAKWpmuN1CQPy8V9ALB8zgS7pP8ljoPpDkqr24N5H7IW/fGqnYXHdzCHPI7s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6vU9t9f9PoUp0efUjrdJ/Wp1TYbEuJFTjbtR2Y0ENYuREkcde
+	Ccrf9qeYbZqx+AhT+Z1yVbRyoNTTKWWpI1AiCmH0xsUrs/qeKqYOpwpB
+X-Gm-Gg: AZFdTZdI+WxdjxfCy+OiKnZUXZ0PhDBfKHy5nM12QVHVdk+NNYtpXaVvjyrHRNm3UYc
+	UXciONOtfRvoYULk4dMbKXui6Utsvmqv9aPYYoJK/ZxHtdBmHpkN6czIGYnQuY7KK8hTdsxT8vs
+	hCgFMsceETNT26mZlgewmfGIs/QOb1glRsyxvF2LhadpF9tHemIambqLkA747xQP7bry3lyFUtV
+	e7LBf1sYl0+O/SG2j0nwCG4yqQVd+rA3BJgIqQ8WG38zsVFFGYXGJXjRYOy/vv9ujRL7YUrRBeU
+	Loi7bcSdXrBg8UZ4RbrCWDwY2XJizClG5o9YV6G6qXvTYUiPbwuRgAcop5x6LubPwJTH21DipV1
+	IK491TksH9UWjgxcrZGimE0EQu41kbzXzDOSj8Ich2Ij7U0q7D46HjH6JK9BAiEtbB/umERHB1r
+	DDaPa3+WTZiXP9lVNgEQ7fz9faY6hrQ/kshp1OEEeZO5OmP74JpK0ojSxMGslurYvif09Eh5aTL
+	KHahKqAb0JExQEQpyDSX9MSjhDiILkXS4ASG049UPr/n6UFHk/R0js4CtHc5AJZBXTAcdyJv4Jh
+	E7UBRGXVlMQOTAZtXIgUryxWx8jjtiSyn6kqMpfb4nXKCYjXumYuw7aWVQI24TL6bpw59nG6fMJ
+	4Z4Nt/FXpRYLHzZ6bdfnyNv1vM7HmZLNPJQF5CIKMq1vuvRtcmoMlE26KFQ==
+X-Received: by 2002:a17:902:ef52:b0:2f7:7005:cfd9 with SMTP id d9443c01a7336-2f772128cabmr3906745ad.33.1797904504392;
+        Mon, 21 Dec 2026 17:55:04 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 17:55:03 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v2 0/6] bpf: Ranges from callbacks, ctx fields, rodata and the stack
+Date: Mon, 21 Dec 2026 17:54:11 -0800
+Message-ID: <20261222015417.4167978-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,50 +115,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] selftests/liveupdate: verify seals cannot be added
- while preserved
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261219104039.40070-1-longwei27@huawei.com>
- <20261219104039.40070-3-longwei27@huawei.com>
- <179788987842.2593083.8933576121192547386.b4-review@b4>
-From: Long Wei <longwei27@huawei.com>
-In-Reply-To: <179788987842.2593083.8933576121192547386.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Content-Transfer-Encoding: 8bit
+
+The verifier gives an unknown value to five kinds of reads whose range it
+can know from what it already tracks:
+
+1. the index bpf_loop() passes to its callback: below nr_loops;
+2. the key of an array map in a callback: below max_entries;
+3. __sk_buff pkt_type and vlan_present, which bpf_convert_ctx_access()
+   keeps at most 7 and 1;
+4. a read-only map read at a variable offset whose range is less than 256
+   bytes wide: the range of the values at those offsets;
+5. an 8-byte stack read at a variable offset where every offset is an
+   8-byte spilled scalar: the union of those scalars.
+
+Each gives safe C programs that are rejected today. We found them while
+comparing C programs with the same programs written in a language whose
+compiler inserts the bounds checks; small C programs for each are in the
+commit logs, and patch 6 adds a selftest for each, with a near program
+that must stay rejected. Ranges 1-4 are given only with bypass_spec_v1;
+5 needs it anyway for the variable offset.
+
+Patches 1-5 do not depend on each other; patch 6 tests all five. Patch 4
+changes the data of two far-pointer tests (far_rodata in
+verifier_barrier.c, far_map_value.c), so that the read they check is
+still not decided by the new range.
+
+Changes in v2 (all from the review of v1, thanks to Sashiko and the BPF
+CI reviewer):
+- All: ranges only with bypass_spec_v1, since a mispredicted branch may
+  give a value outside them (patches 1-4; 5 needs it already).
+- Patch 2: skip maps with BPF_F_INNER_MAP, whose array at run time may
+  have more entries; read the key pointer before the load overwrites its
+  register; no range for a sign-extending load.
+- Patch 3: only pkt_type and vlan_present (v1 also bounded five 16-bit
+  fields, which selftests use as unknown numbers, and broke linked_list);
+  pkt_type is 7 on big endian too (v1 failed on s390x).
+- Patch 4: fall back to an unknown value when the map's values cannot be
+  read (v1 rejected such reads, e.g. from a frozen array with more than
+  one entry); charge the scan to the verifier's cost; a loop that cannot
+  wrap; the limit is the width of the range, as now stated;
+  far_map_value.c updated as well as far_rodata (skipped on -ENOMEM).
+- Patch 5: the union is from_unproven if any slot is, and not grown;
+  the scan is charged to the verifier's cost; the slots show in the log;
+  the comment above check_stack_read_var_off() is updated.
+- Patch 6: each table in its own .data.* map, so the rejected programs do
+  not depend on variable order (and GCC); exact messages; the accepted
+  programs also run with CAP_BPF only, where they must be rejected; new
+  tests for the key loaded into its own pointer register, a per-CPU
+  array, inner arrays with and without BPF_F_INNER_MAP.
+- Comments in the multi-line style.
+v1: https://lore.kernel.org/bpf/20261221231643.4148390-1-priya13swarn@gmail.com/
+
+Testing, on bpf-next 6eb627effe3d, x86-64, with and without the series:
+
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4, whole suites
+  with -j: no test fails with the series that does not also fail
+  without it, apart from mmap and livepatch_trampoline, which fail on
+  and off on both kernels in parallel runs and pass when rerun alone.
+  The new tests pass, and the programs they expect to load are rejected
+  without the series. linked_list, which failed in v1's CI, passes.
+- Not run on v2 here: bpf_testmod does not load on this machine, so the
+  test groups that need it (among them verifier_ctx and ldsx_insn) and
+  test_verifier did not run. Big endian is not run here either; the
+  s390x failure of v1 (pkt_type) is fixed in patch 3 but untested.
+- veristat on the 239,104 programs of bpf-corpus (clang-20 objects):
+  233,325 load with and without the series, none lost or gained. Total
+  instructions +0.013%, total states +0.002%; 30 programs verify more
+  instructions and 81 fewer. The largest increase is in tracexec's
+  execve programs (sys_execve_fentry, clang-20 cpu v3: 3,219 -> 5,505
+  instructions, 717 -> 1,219 states): a bpf_loop() callback derives
+  values from its index, and with a bounded index they take more trips
+  to settle (patch 1).
+- The range oracle of a syzkaller-based fuzzer, which checks each
+  register value of a test run against the ranges in the verifier's
+  log: 50,000 generated graphs (112,368 programs), about 2.47 million
+  values, no violation with or without the series. Its coverage of the
+  new code is not measured.
+- Each patch builds on its own.
+
+Swarn Priya (6):
+  bpf: Bound the index that bpf_loop() passes to its callback
+  bpf: Bound the key of an array map read in a callback
+  bpf: Give ranges to __sk_buff pkt_type and vlan_present
+  bpf: Bound a read-only map read at a variable offset
+  bpf: Give the union of spilled scalars to a stack read at a variable
+    offset
+  selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
+
+ include/linux/bpf.h                           |   1 +
+ kernel/bpf/verifier.c                         | 188 +++++++++++++++++-
+ net/core/filter.c                             |  23 +++
+ .../selftests/bpf/prog_tests/far_map_value.c  |  25 +++
+ .../selftests/bpf/progs/verifier_barrier.c    |   7 +-
+ .../selftests/bpf/progs/verifier_const.c      |  28 +++
+ .../bpf/progs/verifier_ctx_rewritten.c        |  37 ++++
+ .../bpf/progs/verifier_iterating_callbacks.c  | 180 +++++++++++++++++
+ .../selftests/bpf/progs/verifier_var_off.c    |  36 ++++
+ 9 files changed, 518 insertions(+), 7 deletions(-)
 
 
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+-- 
+2.53.0
 
-=E5=9C=A8 2026/12/22 5:51, Pasha Tatashin =E5=86=99=E9=81=93:
->> Add a non-kexec case to liveupdate.c.  While a memfd is preserved,
->=20
-> Drop the first sentence, it isn't needed in the commit message.
->=20
->> adding a new seal must fail with -EBUSY; re-adding a seal it
->> already has must succeed as a no-op; adding any seal to a memfd
->> that already has F_SEAL_SEAL must fail with -EPERM, which takes
->> precedence over the frozen state.  Sealing must work again after
->> the session is closed and the memfd unpreserved.
->>
->> The test creates its own memfd with MFD_ALLOW_SEALING instead of
->> using the create_and_preserve_memfd() helper, which creates the
->> memfd without it and thus unsealable.
->=20
-> Otherwise:
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
->=20
-
-Thanks for the review. I'll drop the first sentence as suggested and add
-your Reviewed-by tag in v5.
-
-Thanks,
-Long Wei
