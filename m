@@ -1,68 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945062;
-	b=0/KFIcUAN9hitxzik+mhdEiYjiC1D0dxH1F53iEsuamHAVYwplWXp1mOc9hSB4SUi+0a
-	 mQG+APcBEmtANehzKpfjEdU1AfLZAI+h6hQkId/nxge+wub8oVbblkluNUErJswW3SP5Q
-	 EH32+Wep/RQFzLz7NemXHORW9P7ua/ZAGsca8zjLHOq+lsliDNB64VphUkovm03yTpnI7
-	 Cokh3xwV33f/6QqKGYtm2qRzPHZS8m1FC8wsVYKxT8OxNFYWfNVq9jAJo97vpc1hTf8rS
-	 b/qaN5U43tLFHdN2MW1WFS3lCkUNGSAoKODfjgYd5n+xv2uIMAb+nRtv5RbupR+D39w==
+	t=1797945270;
+	b=WfLqR6l6CF0QD4jxBwuTEAdkoPZvh90QuudUi1IxCqaYViWbQV3y2DprCK/N7vQmF0Qa
+	 tClEcsAWkGGsclJ+wHSg54ACMp0pKO+52nTxwGtcbliD9upK57wFiP4ixPQlKB9kVPn3w
+	 YhwF0LRlUhOj+lLERLHFGfesOclFpGbjKGcr7g3c0PHyz5n7dphq0gDYUnM0ZeZl9wuBG
+	 VPfkaecXXS/eLX5+MUO/IKH9Mhm0S3B7sChHXvTilWYQko9C/PkLsxst4XPOJCcRVbTYW
+	 j+Yjxr96hanbitOgZYgWz+wZ4y8GYII7QL5JQXDaGVPuV7YWcj9NQWvq8N5LUPLA3Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945062;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
-	b=Td858bynUfpBd2yABtYJjOdZlAp0JccZqZvurcPBKmRb/D5ygrNbP3t206a/cWDnA9fw
-	 8V046BsAqA7n7r2bNEljqzhoBrwsIglhaYlS4o1BticdFcB4lyv5BIz7HC1Z+o9/3niGX
-	 s3YeybGbFr1lnuzhAhOf4B3JWq7pHNNB207FEgwtoohMaL9u3Jwgr4kedMRxIgzRgsmSF
-	 PF+51hmuzZWBE8dt6wLTPrnt5g1DIFW2zxuvg9HY/sPX7uwka5TlrbjgGAS3p5AIyGgIW
-	 WZSrVllZWolrywkdQhcGSWKE+Zwe5Zppp8uqOdXC9NxBxN8el15eZJpqcbv3iJSBaow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+	b=mIqzpliYsqRG8ejklnrTK+NX86AXEznE0pNEu4GNYBGwY7/dAU3JDB8V3S7OUpJJAoQB
+	 EEfVzfz7p5EsRIKII04IKuGh71BWJreBTsK2EvF21qtsqJr37qjm31xYFcpkbTsEx8tFz
+	 nsG9uNJExhhj2p2XHtd6c21e//pP6FmZ6OJVEeGi0Bnl8gUrSX7sDuJzXQPW4Z1EdrX7c
+	 H5zgboRhyPTm//tbq/2pxlepKyeZJuVc8mCV/+Z0H/hue3hcEJL88VRG67Xm3bRzB69Qo
+	 yjMZxtYxo3isRp8S4zZB8FhvDcw0zNSrBpb9r+H3VBePQPUsja6hPsRS4vowQh7RwvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00575606A33A;
-	Tue, 22 Dec 2026 13:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6262606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 13:14:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6262606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC331F000D9;
-	Tue, 22 Dec 2026 13:11:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945061;
-	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=mXgFwvOI41zwT7nbjgiUa1w7tUv9j+R+6rbqovCjp4AegHC34ZWa+4MsBd6/QURjS
-	 pHRfDXwHLylQCalmlcIAt7SQKSNBOZ1M0xAtzg5pO7Wf1lGRfNOXqgfyxsC22SoO97
-	 qkqBNNYKIaZu+8L5OjMJdi8t6ZThawKo6S4CoLNRSuiwxVpEro5lBeuouzkbpaU7GG
-	 InrXLaX9MIukLWft0O2apsJLhTGboXmE3iNepUveVc6x9vvTzP3jta65stt8V5DPTe
-	 Op4yPoTtz9KVXZ4g6duGsbXssUBih+dhy9beDbQT798QdqOg8RRmP4ry6YhyIG6adP
-	 kHUWi8JN6/JAQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
-In-Reply-To: <179788554652.3133.4550513923982764833@kernel.org>
-References: <20261218133846.1145413-8-bjorn@kernel.org>
- <179788554652.3133.4550513923982764833@kernel.org>
-Date: Tue, 22 Dec 2026 14:10:58 +0100
-Message-ID: <87o6adlau5.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5XwYleT
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso527477b3a.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 05:14:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797945269; x=1798550069; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+        b=W5XwYleThHVNUWoUJlfw4v9o4QryJgH3fL0eb9siPkGH/I6gnT6J1/8HcaSRCe4fxf
+         5UcVsLH3V5CHkm3Y+/HJPDwxhsIw8RCjhIyVZeiMUR2wvnUzRgdW6FQU7LsbMbU/Z5vY
+         zQcCg6v43uFoVEH/cQwxkn+EgRJGRp6sf0DW4bJjopJx4p8t7gJ0CHyMAEYigW/RyD2t
+         0mcSVs1trGqxxdQr2Fsws8pmnbsLn+Vhn9VnvD2yRBoO3NHLeefBQTJ0R1HBRAaTGqqU
+         G3yrHKrGv89T5vN6y2RDpDRPwYJvKzHmuPJrqexqWBelR85+QtWPCJqoBEWSeLYSB8K4
+         iP6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945269; x=1798550069;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YrfvBXx9luQuGiyNHWiiYqez+PSeiA1NUr7eJgwrjM4=;
+        b=aQcmw++5mTVwKhiaVnjF6AxkK4hMhIAlSqmERsB/yx79Mu9exxOoWmltyKc3gXKh4Y
+         PeBNUAmYoJMXG1WyBxdYOtzecKC9njEoaAadBXlmPPdkqneI7kpz0xTrs0u+9HPY55Ci
+         0cY+20TO/cO+Fwu/zOnqVfIa9rrgXfFHYroSI5paYE9AGxLEbKhI1RJriZXEElmDWLpH
+         f+1WPjBeIYQS3um9NUNoqRPqPFsPCfBp37X0kAvp59w/lBkNaqpo/V4dOYzfU1amtdfQ
+         odnZSs47qKFIEUMquqCZq6Q7gF11PuLwuhfQbJ/0Gd6XrcgHan8HXL+5ohU4gxeaBA2P
+         NGgA==
+X-Forwarded-Encrypted: i=1; AL+hErHb9vflML5Cn/xeOdv7zeZJtKB53TuvGyuNcETlUhAhM8ocWjmupbzfp/t6kjGvfbJVOTN+HKn/YpS+gfFy4Fs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMfdSC8caIZpjRzV4U8C60aCdbfCwqTyaZqBHeGeoQE0t1Wm2W
+	SsALRIGWbTilm/gIXNH1q65CF9myqivGON9Y+BL/Nd6tmsl5s86nF2Q6
+X-Gm-Gg: AZFdTZeta9QkZvRERBSnIt39bI7894ggh+LKUFLOb/csWt9oP3eYQw2x+Hu2/Tq1BpW
+	AGEJP2lpEwSL7GSPFw2wpcja6KT7daZvOtmV2KfHQyQQwVrcA408rTkpkfpvg2zX/xvCPmSWUta
+	9PJLPuKiOTd9epXZI75+0aH1uO6IIKb6s+spE50oBVWlAhifxxrw31SRGBa8m+E3QvYwPoNECU1
+	U/JujRionvmBHRghZllQdJFeuev8h2YWSlOKQmOah/dzTtIrodur6rIrRo7z7fTE1hw6WCHe52l
+	A6oF3XIptB0I9GvvGcEf8SAgULxYbBDZDntiVNoY1cUHL+rFVkOMA396qNq/ThHRE3X3uZqFw+R
+	O11RCOjCmjn71JqOMpZ7Pd1ji+MTz2wnrwv/6Xa1NRs3IfMI6abMjvma0HmXi+cEVwfkJv4vgk9
+	Wv0rrZAYT9kNEz3b4IEVYiBnwrXpldcNVlbHcwFWO0QqIJ5RwHfl5lJ67PPRNT34zCSvoyjolUe
+	ufCCQWXUOCS3iiFr3xo8dUf1ZrfYYs5gUQG4XwsxcMEMbPh5JnJhlejrRwzOM7hhppTxvPo2/QD
+	AcfF3fUQrG9dPYvn2IrzKTZ1O8QuWc66lZY3H8/MrfZqCccJobhB3er0vZdhnzlIAQ==
+X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr2018216a91.18.1797945268895;
+        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
+Received: from sregs-v2-outgoing.eml ([211.178.18.119])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm10847309a91.5.2026.12.22.05.14.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:14:28 -0800 (PST)
+Date: Tue, 22 Dec 2026 22:13:28 +0900
+Message-ID: <179794520856.3191.6530886464594825187@gmail.com>
+From: UYeol Jo <jouyeol8739@gmail.com>
+To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Cc: seanjc@google.com, pbonzini@redhat.com, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, amirmohammadeftekhar@gmail.com
+Subject: Re: [PATCH v2 2/2] KVM: selftests: Test the sregs round trip with
+ CS.L=1 outside long mode
+In-Reply-To: <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
+References: <20261219231613.308122-1-amirmohammad.eftekhar@cispa.de>
+ <20261219231613.308122-3-amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,94 +103,12 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-netdev-bot+sashiko@kernel.org writes:
+>  - nested SVM: L1 runs a 32-bit protected-mode L2 whose CS has L=1;
 
-> [Severity: Medium]
-> Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
-> that dereferences it?
->
-> xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
-> rcu_read_lock() and passes it straight to napi_schedule(). That reads
-> and updates napi->state and links napi->poll_list into the per-CPU
-> poll list.
->
-> The comment added to struct netdev_rx_queue says when the NAPI may be
-> freed. It does not say what orders the NAPI's initialization before
-> the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
-> tearing the store; it does not order earlier stores before it.
->
-> netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
-> NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
-> release in list_add_rcu() inside netif_napi_dev_list_add() orders
-> those stores before the dev->napi_list update. It does not order them
-> before a later store to rxq->napi.
->
-> Drivers then publish the NAPI with netif_queue_set_napi(), some of
-> them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
-> powerpc or riscv a waker could see the new pointer while napi->state
-> still reads stale, which is zero for a freshly allocated NAPI.
-> napi_schedule_prep() would then succeed and queue a NAPI that is not
-> set up yet.
->
-> A similar question applies to driver state set just before the
-> publish. One example is MLX5E_RQ_STATE_ENABLED, set in
-> mlx5e_activate_rq() just before mlx5e_activate_channel() calls
-> netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
-> is visible, can the refill it asked for be lost?
->
-> The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
-> patch is what turns the pointer into a lockless publication.
->
-> Would smp_store_release() in netif_queue_set_napi() be enough here,
-> pairing with the address dependency after the READ_ONCE() in
-> xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
-> rcu_assign_pointer() and rcu_dereference(), though that touches every
-> reader of the field. Either way, could the comment in struct
-> netdev_rx_queue state the ordering rule too?
+I noticed that l1_svm_code() sets CS.L but leaves CS.D clear. With
+EFER.LMA clear, that gives L2 16-bit default operand and address sizes.
+The in al, imm8 probe seems to work either way.
 
-I think so. I'll do that, and add the ordering rule to the comment...
-
-> [Severity: Medium]
-> Does this need to wait out the grace period with RTNL and the instance
-> lock held?
->
-> xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
-> calls xsk_mp_del_sock(). That function clears mp->xs and calls
-> synchronize_net(). With RTNL held, synchronize_net() takes the
-> expedited path:
->
-> net/core/dev.c:synchronize_net() {
-> 	might_sleep();
-> 	if (from_cleanup_net() || rtnl_is_locked())
-> 		synchronize_rcu_expedited();
-> 	else
-> 		synchronize_rcu();
-> }
->
-> So every close of a receiving socket on an explicit-return UMEM sends
-> expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
-> user on the host, and every ops-locked operation on this device, waits.
->
-> Right after the locks are dropped, xsk_release() calls
-> xsk_unbind_dev(), which calls synchronize_net() again. Each close
-> therefore pays for two grace periods back to back.
->
-> An application with one socket per queue pays this once per queue on
-> exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
-> Before this patch, xsk_release() never took RTNL and waited for a
-> single normal grace period.
->
-> Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
-> never install another receiver. Could xsk_mp_del_sock() only clear
-> mp->xs under the locks?
-
-Hmm, yes. Nobody looks at mp->owed once mp->xs is NULL. If the notifier
-already unbound the socket, xsk_mp_stop() has cleared mp->xs and waited.
-
-So I think both the wait and the mp->owed =3D 0 can go.
-
-
-Bj=C3=B6rn
+Is there a specific reason to call out "32-bit" here, or would
+"protected mode outside long mode" be more precise?
