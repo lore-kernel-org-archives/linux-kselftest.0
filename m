@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797972894;
-	b=0bSpRTvbCwb3xe9uR+TORu8v5QiiLEcD1KBbQNy2DN9Mzxkeu+QCsWT1qp4SMmGwWEra
-	 O29XNIrJ7KadVXrmZt+O4gL5M6zSU8/Hpl2ibjZZO1u3YWYTXgC/H8b+FJMiOzn9MxCCN
-	 sOapbqQXEWMb74/0zqRwTgzj+YoiC+c1oXq4umnRujiDht1Pi4bZ6CgnwUPBy99/jZTU9
-	 RoRKqvK2/M0WXio5yXLD8YL114lL7Z3USX1bpQxq9cE1ZsLEO5+oCHTO2pWXQYAZ/tArB
-	 EkdkgJY5eHZ6g9nbVFVbpnOiUvYeMGZsws0CkBegRzFr0AORWCyjK9giXgQkEPChwlA==
+	b=EhmiMMT4wCGU/MitxvEtHAI+/zNY2rTvpenp58n2M5G9orLql790VuehWeGr3OtjGKGb
+	 gVUNnTfgVjHDKPWDNLRfCrISuhF0xRSbBDEMjSsHhHDNLAhVJF2Qo/cGvziha9luB2Djk
+	 1Z+LmsOudkDrZ99IsjCT0JVlJk2963g4+BvcSaOs+CEU4IFNbJMOJVPSt2425Ey6Irpqw
+	 UbtLrDqCTr7zkKOPWGuWgPM99WWRvp7XQGnreXlF2ZULliB2lon+oN5aTBk78gos6nbRU
+	 NLJLP0Teed77uspIx20t4XCMi3m09GhWuWWl5S0O6npWSavOlr3GF7Z8TIuN0O7SsPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797972894;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=zE6Jx0w1v8FbmMSsfJJBRdJA9q41Qrl9UDtxd63Otpk=;
-	b=nCRPP51B17NjdlZFamdwsx9N39LYIalWu/fQXxztZinQTDzHhtmYtxakzDq3+ld5gEmb
-	 WqjrnNp+JvDmpFkVNDilnve1Q0IGaecaE4gNKFR5GTY1NBenuMAT/zyqr6gjd4/dxcvT5
-	 Ao0k3ACl3nh7jV9x7G6WZcMQxB33CA8RebBTJIlZOPTIZ24FExbBhpQ75A5b4jWuB0fbq
-	 RXX67tG/vLspvmwEI8LyYSUW5on5gCKrR1WPCC/40xdfb0LhREBK8iyHWhphCI3VfHrDT
-	 yNtHgJNKZN1zqtSt+Tff7yNGmFysJvXSuKgOb2mVsJE5WNDYym0uVs4Y2wym9RtumdA==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
+	b=xBQlnHF/4ZMoBUmFj+uBPAxb6JpN/WVpcuMPj+4YwGkoPj3NQrCyfW3K9QhMBiD/AkAP
+	 4l0c8s1LL+5FVFGy0nkf7WpgfYNjt/q8Elynws9hCen1c5MXif0+ScJUiKkyiZx3TIO1K
+	 jsL8Cm+eI6NDEbcFrpLtpE1KzpBM5hNZKAJR7/GGlS2f8ZQjInJ2PWKO/gIw0Cl/a5TIk
+	 RYjMXp/Gxmh1QRhPOY5bh3QmUKOaLiPeWJKVOHT8pmcOZiNUoSPWdTzWx9NhZKtauJMV2
+	 OD1uGCh59BJa/RvMLkBs5E+BU+uFU07OXIY79h4P2bn8nQOYqJnGTzWxRjOAGDZW+lQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YGLGOmbm;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O3JENbaJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5A8606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4AC606A334;
 	Tue, 22 Dec 2026 20:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5A8606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4AC606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YGLGOmbm
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O3JENbaJ
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CD8DF200D7B;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B5FB92003A3;
 	Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zE6Jx0w1v8FbmMSsfJJBRdJA9q41Qrl9UDtxd63Otpk=;
-	b=YGLGOmbmeh/lAyQkNO64IDkID0t9JAWtmmC14miWmW9Sihayv8nRp6F48jnFIDaQZ+8bJg
-	TE04tYLm9veC9cUYp597hVmNDHQwhmED2HEmXm6MhbexynMX2vbLWZhtl+ZhcIPQ/NfvAz
-	gKI8wtIrBMvjBHWxdB2b4TpYTXNkkHbeCBgauFIfg4rKDdksnPxXp9e5kB2wJrxtXpiOKK
-	dt5u5D/EHMLVZlr3PHKXqKSKBUldYyUDUwifOi1in+hbkpNpH+Zi1kLYuyqY/OgjP9DEc6
-	+TP85i+w0Zs4bfTAcF0ZNqfODQ6LZjhFvW1Y2KhuFxLMiGlb4H2AeLDBP4YZ9Q==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
+	b=O3JENbaJMtrBDNdk90oejCajCsa3Tb807dMu573B4YSx9Igsi5soZyPI4t7OSD+jmffo/M
+	z4xxmRq4BZs5VqSQx8N4K6DKcTa5j6fbpQwbN2wdrNhwivjFyCDglqkOu/iiuwsiMhnKpZ
+	mvGsW5HzMLILYDESGCLNkwsB3MTvgXJlbJlLNxKqYtj+6m5Uc7y4glSnLCB78JgrbdZr+t
+	KVjMCf2Jwr67kaj2fbWfA5XeSgt7M9szildWIZhTG2RP3gzNwEk6tOOPZIilvnYfsZin3A
+	MKyQQ5tWXUOwM1Cr/EZRjEtaJYIS4IZZhI3NF44EJM1T80Tja0NTdPEptoveeg==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797972886; a=rsa-sha256;
 	cv=none;
-	b=XPu7XCEnL+0dvpq7hw8gviynkXTzpa8g1YNhzT6UK8w+VdENaqlcbuWkvN8kUPlAvILfQ+
-	UposqBQTcqZDYXvWq+d0OKll5ElL6SV7HviN4ZkJm5mZ0ZNrARCpZD/wWV+BOPrw8EUnEL
-	jMb4G2lO2vMvdUP3Cw2Q5g1UM//59q/EHIfuUFGvSFqxqeuXHIV943pc0ka7ElEdPXTPUI
-	MG5FeFRo8en/wQNQAWb4MMEF5O1Usn8cOZVkKFx0MF5Vy4ulLBTEleesKBCIxINn6/mvTG
-	qcAzYqwvLNZ1/n9Hdey4Z8MxzgQyHvG9+YB07QGux0dtkOf2Zvdb6e5EtTJ7BA==
+	b=dZZBUjwO18z3UYIkMbG9FUZ3o/j9JTXWAy3SXoYNUtFRV5YsH7KUJ65RftetWPyuEyAkVJ
+	K1hmiBY4Api2Gy7IhjQaFf6muB/2lEu6R2exEjrZCg4DTEO8h14Tf2RelvTWUxHlHa4qDA
+	puCoYnMutLyw7YLImykpcT9GsqsPs+AplK+BfCV06v47cThQh38sRk65DQfi3mrZvFVq2c
+	GWsJUv5Rt9YAyT621RSzllXLREFkNVKVaW1WhkMs+CXWV7I9rEu/btIISprnAdyziPlRue
+	rNv7Mx07dv4tNThjaHwkby6x9NwnTfL/IAImydO8WwBvFYM2k3mlAULMTRlkkA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
@@ -63,20 +62,20 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zE6Jx0w1v8FbmMSsfJJBRdJA9q41Qrl9UDtxd63Otpk=;
-	b=dLGKB+3vwCqwULm27ees3zPG2ljqAvKgqWWx7SYTvPMuQpVQV4EuLTwrCoZBhwM3wkf64X
-	2vShRBd7eO61RShOeeRN+ThpCPL/8a+6NaYYTy9Et6xyGX+EyZWZztmJ1dNWCcvHMjh5/f
-	ndDQ9adEy5UqE5Z0NbisxIZx691yivI4YLlB+8DB50V4PVFVUAekslhOHzhM8LcnklHadr
-	9ZTtDRbg30/6eYVxAwci0SkGF4FzvVeRhvuECTL9CyWe8bNIb32MPt7Z0AjKw5vrkbBWO3
-	MPAM46vd1pxC75biZ9nH58ypzyA4dILJ6l2/zif5VxzPnHXGNUsjhowYPKJsdg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
+	b=COt2gzbs01CGQrxSpXgvgtL5pRZEldBmMgTe7VAICuk/h8PstHed9L7HaWXExYhjdfArx6
+	eyYtwN+r1ysmA4IBPF8j6tT1iOx0sgZugxaLSoN9JBWawhcX2Y9U2CsCC5KPsogdmqv5/q
+	UIROeDNvVicDLuX3DAx8qIpbSKyfoDW0s2GEEvNt4J4C+rfA5I8PlXO4I5hEWLWbs5M2Ay
+	V77p3jmEGdxJmSo+QF8oiCbF0/SRIgow4+YMNKR8OMv5rlYOl37kQLJV7hu2M7JrIVJW3e
+	w+LU3RtrTOVS89v7bNWrGmbX5qPFka0ZsE+EqSZl7cNVmMkGXdzJUoPtLUCbeQ==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id B1623381513; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+	id A98B938097E; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 22 Dec 2026 21:54:47 +0100
-Subject: [PATCH can-next v2 04/14] can: j1939: socket: keep the result of a
- completed session
+Subject: [PATCH can-next v2 00/14] can: j1939: serialize transport sessions
+ and fix receive checks
+Date: Tue, 22 Dec 2026 21:54:43 +0100
+Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,9 +87,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-4-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAJPjKmsC/4WOQQ6DIBREr2L+ur8FRKJd9R6NC9Sv0kQwYA2N8
+ e5F032XkzfzMhsE8oYC3LMNPK0mGGdTEJcM2lHbgdB0KYNgQnHBc3Se8MWrvEIfsTeRAh4MucB
+ EWVOVrOykrkhBcsyezk5SPKHVFi3FBepEGh0IG69tOx7+Tq80JbqcjdukjT32owmL85/z3spPy
+ +9J8efJypGh7nupZKGUYPIxkx3ei3fWxGtHUO/7/gUcHTA3/wAAAA==
+X-Change-ID: 20261213-ore-j1939-rx-fixes-2026-12-13-0b9808d4a9e6
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>, 
  Robin van der Gracht <robin@protonic.nl>, Shuah Khan <shuah@kernel.org>
@@ -99,42 +100,44 @@ Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
  kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-Do not set an error in j1939_sk_queue_drop_all() on a send session that
-completed without error.
+This series puts the state of a J1939 TP or ETP session under a lock of
+its own. It also fixes checks in the session paths and adds selftests.
 
-A completed send session stays first in the queue of its socket until
-j1939_sk_queue_activate_next() runs. The netdev can go down before that.
-Then j1939_sk_queue_drop_all() sets the error of every session in the
-queue, including the completed one. The sender gets an abort in its
-error queue for a message that was sent.
-
-An aborted session still gets the new error, so netdev down reports
-ENETDOWN.
-
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
----
 Changes in v2:
-- New in v2.
+- Target can-next instead of can. The fixes now build on the lock in
+  patch 1.
+- v1 patches 1 to 4 are now patches 6, 7, 8 and 10.
+- Link to v1: https://lore.kernel.org/r/20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de
+
 ---
- net/can/j1939/socket.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Oleksij Rempel (14):
+      can: j1939: transport: serialize a session's state with a lock
+      can: j1939: annotate the locks for context analysis
+      can: j1939: transport: handle a peer abort with reason 0 as unknown
+      can: j1939: socket: keep the result of a completed session
+      can: j1939: transport: abort a TP receive session with a wrong packet count
+      can: j1939: transport: do not complete a receive session before the data
+      can: j1939: transport: ignore frames for an aborted session
+      can: j1939: transport: abort a receive session on a bad DPO offset
+      can: j1939: transport: set up the receive block when the CTS is sent
+      can: j1939: transport: honour the packet count of an ETP DPO
+      selftests: can: test bad and late frames in J1939 receive sessions
+      selftests: can: test short DPO blocks in J1939 ETP receive
+      selftests: can: test packet counts and DPO offsets in J1939 receive
+      selftests: can: test the J1939 transmit session queue
 
-diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
-index fafa9cd7902c20b0c304e7a0368fca1cd2e4ba22..a36030340ffd2af68109152ff30a10a103bb5d39 100644
---- a/net/can/j1939/socket.c
-+++ b/net/can/j1939/socket.c
-@@ -143,7 +143,8 @@ static void j1939_sk_queue_drop_all(struct j1939_priv *priv,
- 				 sk_session_queue_entry) {
- 		list_del_init(&session->sk_session_queue_entry);
- 		spin_lock_bh(&session->lock);
--		session->err = err;
-+		if (session->state != J1939_SESSION_DONE || session->err)
-+			session->err = err;
- 		spin_unlock_bh(&session->lock);
- 		j1939_session_put(session);
- 	}
+ net/can/j1939/Makefile                             |   2 +
+ net/can/j1939/j1939-priv.h                         |  30 +-
+ net/can/j1939/main.c                               |   7 +-
+ net/can/j1939/socket.c                             |  18 +-
+ net/can/j1939/transport.c                          | 427 +++++++++----
+ tools/testing/selftests/net/can/test_j1939_multi.c | 673 ++++++++++++++++++++-
+ 6 files changed, 991 insertions(+), 166 deletions(-)
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261213-ore-j1939-rx-fixes-2026-12-13-0b9808d4a9e6
 
+Best regards,
 -- 
-2.47.3
+Oleksij Rempel <o.rempel@pengutronix.de>
 
