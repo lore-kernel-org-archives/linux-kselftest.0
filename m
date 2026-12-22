@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973786;
-	b=G0KNebVo6gJ9EuQpvwTk35xnGEINAhemyDcyVE0E/qKY3/QKKH1nKD3BeA+5su6iUkLO
-	 cmU4W3eVVkVjJ/QovN2kmu12kGEmUZfzI6falT74CHDTCi3N6qOq/cF1ThwQo8dQdTZ28
-	 EVHeF3i3YBA3AJX+WpRvnr8Ijv9vQJ/xSHmSOzle1XWARLxAEb6IT6Lk+TVaYOQWBJr0R
-	 M7rKxngianOf3LxMtSeLWzU9l7VpZ3e2Ji29iG/X397QvHiWfAKEz2vDhpS6TkXlvZhAC
-	 0SApLxXoSrHkDPMSHASC+WWozzdn1ohRHmNPZ+Z4Lo3GxPROmTpfMviyrZ/WW6CAH2A==
+	t=1797974841;
+	b=FFgPZS7wsdEENf8XT1YIaotOpwxFq+CmluG83rehqw87IVBGjh8XHuz8Pq3vmKDB+yDR
+	 dokJIrSHCrKhJW7GvQgxZsIjQ2Pit2QadhbHiJ1Z85e6neaVq+SG52IRsdxlP/3NIj+id
+	 8LkPgBd9uYeOznaxa3EZJlGt13Plz/fDSsXl9kOrdwOLpmNKo9sdusInjelhRhp3jnEXX
+	 ah4yFY/dKuU9kc6UFz1cwN05Mx97uxktlKYsWRQst7XD6UunwMtBKc+RgFxHAFgifiup+
+	 tDk6D9euzC+swHTrSp4BDDqXKf4Zf1ZUQi/2RHcX5XnHwHVDwB1LWLJo2VQVwCRnqEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973786;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+Mr6vYucG0FKAnlqw7qGuXVLq7np7Hz+sQa/mF09UiA=;
-	b=OhvF/iFnJfRX/rjJy/7D8NXm9KrH/ol/FVWzXbDw9X+Dldy9sMkfMLV0RT/guEu2hVEd
-	 EqBU7Wca/ZL3hGQih5jquxBiChv28PBX+j6sQ7L+AoAH61gxSL6yfI4766TEr1w47xcqp
-	 oYFhkXbQf3n/YOfF7Ar29ONC756rdppU5lcYS3tvrzhhBp0DpjOi69PGqnq9EgHqpSYaY
-	 Dw2eZndNve794JKzFI/bMW54a1+G2uRgU/FS4pqOb8CLPP2ILhQ7ZoOLTopVEpl5rolmJ
-	 gvB0J16wM7Y2ncBZY/l70UpLNN33vWTam0Vm9+n1etba5ci6Ftmytx9vAbcNQnKdsNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974841;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
+	 In-Reply-To;
+	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
+	b=zrZZ9j7G/nooCV5WggypN4iHHDTXamRhQaqgXgo/Fl0quAUbUFeV7X1CcwAgfKd5BvYM
+	 8FQPJINF6d8VLSgX1kXlhQQt4bNDZycmilpqzP1wwte/RfdVH7a3QUSNJBDTEzwrXYjAE
+	 Rn9HKLVrRjA2JwTX3NN/CjdcSF72I5FVMnOqSC9ar994zCYR0QwciHW6UxXELuglAsl5v
+	 KsO8h0cB395YkPb2+UEhd+w5Qg/VwSyabtMGveYNmbRxpOBi6JE5z0jCeukw3lBXGiii8
+	 bBXEac+O2AFya5bejongmhn4fh0HXxTxbYK/bRhS8CyFxUYXwltpBBc/l+IBtbPekjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Ot8E1VNS;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54747606A338
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 21:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54747606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83AB606A31A;
+	Tue, 22 Dec 2026 21:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Ot8E1VNS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797973781; x=1798232981;
-	bh=+Mr6vYucG0FKAnlqw7qGuXVLq7np7Hz+sQa/mF09UiA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Ot8E1VNSTTTpXSC95cm6quk7Ljl/U7Xrb8xO4bMK9KYTUTC8YGIQk3yh/W7SbCw4/
-	 uDEN9PcKCHgvxyMBewYZhNfy2jQQs1T26gZJaQaodeR/M3LgbdMfMLNShl4iDRuUR7
-	 E3MDhd4kSguV2UPBtlagzInlHjo3SHkhPUmd4sT+L3V7DZtv1+9NpLmT+61AINkmiO
-	 wXn5cbxMmjuJ824sKjE0cU1nwhbTw5ABhQnHSDDzKesGnWl8nPyzCIBvOyixwT1gle
-	 vrxuDM4ZZOQcsVk0rRt1KxpFIa17gts+qKYFdPXKGP5p2+tsScX5rN86Ki62KyMyLU
-	 Ee3cSXlm3FHsg==
-Date: Tue, 22 Dec 2026 21:09:37 +0000
-To: bpf@vger.kernel.org
-From: Vinicius Sampaio <vldsampaio@pm.me>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, puranjay@kernel.org, john.fastabend@gmail.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, tangyazhou518@outlook.com, shenghaoyuan0928@163.com, Vinicius Sampaio <vldsampaio@pm.me>
-Subject: [PATCH bpf-next v2 2/2] selftests/bpf: Test xlated dumps of signed probe loads
-Message-ID: <20261222210905.43708-3-vldsampaio@pm.me>
-In-Reply-To: <20261222210905.43708-1-vldsampaio@pm.me>
-References: <20261222210905.43708-1-vldsampaio@pm.me>
-Feedback-ID: 138063245:user:proton
-X-Pm-Message-ID: 46003cf6c3cc920f64be95c50a532aa804da1c76
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ76mbeH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949431F000D9;
+	Tue, 22 Dec 2026 21:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797974841;
+	bh=kcRu7vOZ8KPopvtC6bz4RY95nZpCm1NDd66tydccqkM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kZ76mbeHhajJPaoXEdznpgihs7pM2xwHJZxdnSXXycuh/aNonjqOYJSR8/KWok4QI
+	 u/QiNaHr0dEe8CsLKBu/TfYqdo6J378gPJZimiLYoc31aMGUy2H8JL9YpA/O6dJXJU
+	 d2Dtypr2cz2ccnONHb+8nzmNeYAT440SnZN4Buil3K+31N1uP0ULVYzKg52Fz+QCcb
+	 ylqG3ZKoOkd9wtHzsi8qRBMvcwkgEvhoE4RcJ3Sgadklm4+LvgoM0bTdaf+kPxQ/Te
+	 hHPy3q6c7Edz8m8wUNOhIAX+n2L2rbrIwgvdh8Jn72b8WcFhAPnXdXje9U1IRkj0UA
+	 bDx/l55DnhhEA==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,96 +48,95 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:27:19 -0500
+Message-Id: <DNRKVYQ8J1RB.2C7R4ZWYGJAHY@kernel.org>
+From: "Pasha Tatashin" <tatashin@kernel.org>
+To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>
+Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
+ <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
+ <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
+ <linux-api@vger.kernel.org>, <dmatlack@google.com>,
+ <kexec@lists.infradead.org>, <pratyush@kernel.org>,
+ <rdunlap@infradead.org>, <graf@amazon.com>
+Subject: Re: [PATCH v6 2/7] kho: link outgoing blocks lazily in kho_block
+X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
+References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
+ <20261118212845.2855249-3-pasha.tatashin@soleen.com>
+ <179508622989.425130.3752251663949335075.b4-review@b4>
+In-Reply-To: <179508622989.425130.3752251663949335075.b4-review@b4>
 
-Check that translated instruction dumps show BPF_MEMSX instead of the
-internal BPF_PROBE_MEMSX and BPF_PROBE_MEM32SX modes.
+On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
+> Hi,
+>
+>> Currently, kho_block_add() links each preallocated block onto the
+>> serialized chain immediately, even while it is still empty. This
+>> assumes all preallocated blocks are populated together before the
+>> chain is referenced by KHO.
+>>=20
+>> When sessions are serialized incrementally ahead of reboot, extra
+>> blocks may be preallocated for sessions that have not been serialized
+>> yet. Keeping those blocks linked leaves empty trailing blocks on the
+>> KHO chain.
+>>=20
+>> Keep preallocated outgoing blocks unlinked in kho_block_add() and link
+>> each block lazily in kho_block_set_it_reserve_entry() when advancing
+>> into it. Also unlink blocks in kho_block_set_clear() and stop at
+>> unlinked blocks in kho_block_set_it_read_entry().
+>>=20
+>> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+>> ---
+>>  kernel/liveupdate/kho_block.c | 38 +++++++++++++++++++++++------------
+>>  1 file changed, 25 insertions(+), 13 deletions(-)
+>>
+>> diff --git a/kernel/liveupdate/kho_block.c b/kernel/liveupdate/kho_block=
+.c
+>> index 0d2a342ef4228..21cee45fa1cc0 100644
+>> --- a/kernel/liveupdate/kho_block.c
+>> +++ b/kernel/liveupdate/kho_block.c
+>> @@ -16,6 +16,11 @@
+>>   * array of serialized entries. Multiple blocks are linked together via=
+ a
+>>   * physical pointer in the header, forming a linked list that can be ea=
+sily
+>>   * traversed in both the current and the next kernel.
+>> + *
+>> + * Outgoing blocks preallocated via kho_block_set_grow() remain unlinke=
+d until
+>> + * entries are reserved via kho_block_set_it_reserve_entry(). This allo=
+ws
+>> + * entries to be serialized incrementally without exposing empty traili=
+ng blocks
+>> + * on the physical chain.
+>
+> With the kho-ro preparation dropped, I don't see what the empty linked
+> blocks break. Every session is serialized in luo_session_serialize() befo=
+re
+> kexec, and nblocks always matches ceil(count / entries per block), so by =
+the
+> time the chain is handed over all the preallocated blocks are populated.
+>
+> Empty trailing blocks exist only for a short while before reboot and nobo=
+dy
+> looks at them. If they did reach the next kernel, kho_block_set_restore()
+> would refuse them anyway.
+>
+> It only matters if something reads the chain while sessions are being
+> serialized, and that's kho-ro. So either describe here what actually goes
+> wrong without this patch, or move it to the kho-ro series where it's need=
+ed.
 
-Add __xlated checks to the arena signed load test and a new test for
-regular signed probe loads. Both cover 8-bit, 16-bit and 32-bit loads.
+You are right. My intention was to keep the serialized chain valid after=20
+each COMMIT, even if more sessions are created but not yet serialized.
 
-Co-developed-by: Yazhou Tang <tangyazhou518@outlook.com>
-Signed-off-by: Yazhou Tang <tangyazhou518@outlook.com>
-Co-developed-by: Shenghao Yuan <shenghaoyuan0928@163.com>
-Signed-off-by: Shenghao Yuan <shenghaoyuan0928@163.com>
-Signed-off-by: Vinicius Sampaio <vldsampaio@pm.me>
----
- .../selftests/bpf/progs/verifier_ldsx.c       | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+But, without kho-ro, nothing consumes the chain before kexec,
+and luo_session_serialize() ensures that all preallocated blocks are
+populated before handing them over to the next kernel.
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/test=
-ing/selftests/bpf/progs/verifier_ldsx.c
-index acf4f0471e4c..e398a8076dc5 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-@@ -1,8 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
-=20
-+#include <stdbool.h>
- #include <linux/bpf.h>
- #include <bpf/bpf_helpers.h>
- #include "bpf_misc.h"
-+#include "bpf_kfuncs.h"
- #include <bpf_arena_common.h>
-=20
- #if (defined(__TARGET_ARCH_arm64) || defined(__TARGET_ARCH_x86) || \
-@@ -266,6 +268,12 @@ struct {
- SEC("syscall")
- __description("Arena LDSX Disasm")
- __success
-+__xlated(": r8 =3D *(s32 *)(r0 +16)")
-+__xlated(": r8 =3D *(s16 *)(r0 +24)")
-+__xlated(": r8 =3D *(s8 *)(r0 +32)")
-+__xlated(": r9 =3D *(s32 *)(r1 +16)")
-+__xlated(": r9 =3D *(s16 *)(r1 +24)")
-+__xlated(": r9 =3D *(s8 *)(r1 +32)")
- __arch_x86_64
- __jited("movslq=090x10(%rax,%r12), %r14")
- __jited("movswq=090x18(%rax,%r12), %r14")
-@@ -453,9 +461,40 @@ __naked void arena_ldsx_s32(void *ctx)
- =09);
- }
-=20
-+SEC("socket")
-+__description("Signed probe loads disasm")
-+__success
-+__arch_x86_64
-+__arch_arm64
-+__arch_riscv64
-+__arch_s390x
-+__arch_loongarch
-+__xlated(": r1 =3D *(s32 *)(r0 +0)")
-+__xlated(": r2 =3D *(s16 *)(r0 +0)")
-+__xlated(": r3 =3D *(s8 *)(r0 +0)")
-+__naked void probe_memsx(void)
-+{
-+=09asm volatile (
-+=09"r1 =3D 0;"
-+=09"r2 =3D 0;"
-+=09"call %[bpf_rdonly_cast];"
-+=09"r1 =3D *(s32 *)(r0 + 0);"
-+=09"r2 =3D *(s16 *)(r0 + 0);"
-+=09"r3 =3D *(s8 *)(r0 + 0);"
-+=09"r0 =3D r1;"
-+=09"r0 +=3D r2;"
-+=09"r0 +=3D r3;"
-+=09"exit;"
-+=09:
-+=09: __imm(bpf_rdonly_cast)
-+=09: __clobber_all
-+=09);
-+}
-+
- /* to retain debug info for BTF generation */
- void kfunc_root(void)
- {
-+=09bpf_rdonly_cast(0, 0);
- =09bpf_arena_alloc_pages(0, 0, 0, 0, 0);
- }
-=20
+I will drop this patch from v7 and move it to the kho-ro series.
+
 --=20
-2.56.1
-
-
+Pasha
