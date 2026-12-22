@@ -1,91 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950548;
-	b=WXTS+WZXIRJdcasXewgsUXT+/zeNjlUQJgFvYEcZ5rqFvLeYUaMxOzmKbqpRpYVEB8/1
-	 maFkWRV0MVn1MUc2lP1sfHiBmdMihOYWeONOvDn/G0BhVsjx9XOn6AvBEptc8YFcS1ydh
-	 Y3fdImZtHf7oPUgdBb3bJ2gcyrbEeB/zIWUE8ECuHywqXbzfFOJrtSfOZgfDPmkUcmA3q
-	 FEuLsYNCXB8BEFX1t06QlnZTEBOmyF5Ylo86ul3Fp9SDSzC6uOik4Hrjfmv6qAfBtwiaS
-	 R30ZU++YGiCKmAGPz/AFCykTIKSZXFxYWIMxGfEBETpsH/Xui1CM9mpRnnKAM7IAwog==
+	t=1797950974;
+	b=WfSgmhQPakVCKPUNENXu4iMqzlr5PYlpxF6nsery3biMDqd28F1aa/niQuVbBQz104kj
+	 tqMBlydwKiNaMRDLyBWpnj4+KN4HxKwrrYbX/9LuWgbRVgvb/lQVv4qpRxZM1qUHLbzWZ
+	 jHCwwcKoremr0isJiv2JGcSkYe6SBmQKwEXUQw8SsSEikdjb2gOsDJ/JyJwZipqnkAWWp
+	 UtDmh63eV8AIQZcSs9egKYvq2gda4ICKD5gOlmB2aimLz3iWfzm2Od2GakUK48D9MV7FA
+	 5IPZ5BK0oHQTVnrxS9pgE9gN8U+fDRWIiFOf0/rP7eUYooJ//Fj7W+G/h+J8Me3erMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950548;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
-	b=cGPMck86m9PfOkKjK+Z2HwnA6bl+4lgQn65aZ43P6Vlz3Dp3m6ff0vxVi9hlaOXB2tRM
-	 wlEegHcLG+xekw1NbXIpw1PT6nltcBzsRIoW/HYkioPSp7QhNMjAhtJ09QUj9tvYbrySr
-	 vdZ1Ufl7Cj+0hOu+9TqOgSFhi9b5qcF8MV3Cq9nDaZg6ls2lFOOXwfBjCVUXlk0xhhOYL
-	 ifrgfgcsLpXjPjC6eGImTnsuiWT//d16l/xQDg1CsVM6h5htLfQle/Jw9cc3xByjchlqr
-	 VKujUhfTH7ZxOvSgFSBT3e4cN8kZ2UVSmDVUI3tKQ8jVFGrmanXf/QplER7y7xm2BcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950974;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+	b=izTMuUJV2sM+JcpyXiwY54CqtfvKy4fKFlrWgrgFMJBb0eEnz9smdpJ/0R9rJYQSyPAM
+	 qf/VlZgnXBVLMHUebUnODk/WVux9e/yxMvVFk66CIlRE/S6yajSReoRcbtutyMTYn1n/h
+	 VNdmxsslJ7G2zYgOnLHzuke+M79ArMQ4SVt2w+gUy/fl9W/0EoUFxqIEHlo9Ls+0bAp6S
+	 hHcXuHf57AaHxy/8mJ1RIExPlWrj7GkMBrQvQNXSFZXTyDNQyCF0VxSeJmx5pq6cp7Khm
+	 93BxctOcIQK5wwOrTfEEQ3+3mXek3aJ4zwKHV6IryRRr6rESjxDD5o37oy7msT9BhQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uk6Mt5+v;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=svBAuyRO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700BA606A333
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 14:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700BA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1D0606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 14:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B1D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y74ZSOhD
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so6603355e9.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 06:42:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uk6Mt5+v;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=svBAuyRO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797950973;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+	b=Uk6Mt5+v9hgwG1+1aHToh/zYI+tR3TBFc90ze5GTmI51F57S3KfeTekDwqDOgR6F05CzO7
+	CKDNq9OCEl0aQY5wWRzcVzkRwLkx761xBhJI6f5eSk5+lxxZC5KAFPLNKbx4+/uDWJLQ5R
+	19dgEL0uxC/EY3PjTe6z5K1Tjx+Htvg=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-246-9uJSpTvzOwiH7ZDHTui2_w-1; Tue, 22 Dec 2026 14:49:30 +0000
+X-MC-Unique: 9uJSpTvzOwiH7ZDHTui2_w-1
+X-Mimecast-MFC-AGG-ID: 9uJSpTvzOwiH7ZDHTui2_w_1797950969
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4aae099f5baso585532f8f.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 06:49:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797950547; x=1798555347; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
-        b=y74ZSOhDBV1stJ7h/cEfbUuMuHVKR+yjItPkl9QTVxujg/ZEXSGg9nWd0jc6HBPRCh
-         ZqUeAK75zr2Q7JJ3HlhjKn2YATDizc6xM64g4utvj5W1uL0KazUTeu7gnR5eS6uDsDXl
-         qOvLviv/5DtTR2VPnTe4g0dSSX4wZGWq+fFYbJsOBBH+4b0PmghLYTviycGCrJ18XOsD
-         JQ/BNt+DHaZuK0lXYLhOCcthf0knav68sTT32jDKQITCTlIZ2riiif+r0Rs/mJQfMnEq
-         XU9rdRZ3pQ4fTkCM9sW/JA9WcbvLF5WowyBGSg/fTXu8h6/z5dQYeqk/UMu1qanW5inF
-         pBnQ==
+        d=redhat.com; s=google; t=1797950969; x=1798555769; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+        b=svBAuyROtLyGDGi47SDlGbYvEoLK+m5L+nCTo6PzEwoeB5O59MWcwVGxEl3vCYOdLn
+         7EvlbHuOdt1vD6goCYGXsgcXZyelcqblNji3snxnLFX9vFbBMb+b3O3LrrVGTqr1vot6
+         52tVIZv5wTH7crd6S5raCTiJGYC2MZpW01Td9LOZpPUFPRmOIWmVnJcVMPSIzMH17WX+
+         AK41HwTy2KAabyjGzzKkAgn4UAqAPM3VEiPRWjz7grJ24C7SmGpyyQhykZ82WqTu4+Fu
+         7yBRW6LJcx5d1Ejffq1Y/Vbhf85hVbW90o+L9ONBHqSVbX2zmd8LlRva0+ZTNVM2888W
+         3rDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797950547; x=1798555347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797950969; x=1798555769;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a6vK9+4N4F2FqE9B7fsGg3/IxaF+RuDZSzO3IefekSI=;
-        b=sRzlKm75LfeMmfBmtJ2CclxkpwHf9t9hUAXCV39cAaplxfBp88gyeUL9qD9PbjKnjQ
-         iU0A+sEYilN7esPgQO6zonOnlbyYYseD9QSJcZAur4sq2mT3KpAlb2OK0pYoM7KKQlJN
-         Aguc4GJaT63k/cyUjIsmYKVR+LsIf1NthEOGFfkTJxFE2wDyLHX3XwI/ddbMe+F//oYH
-         +DUSw+UlA/p/Ccj8vn/h3UO46RO1EIkJld28Js1YLE9U6uSTlz8kr5YFD6oxmd06Qo/n
-         O3YHwix08fQzdKUE23LVtQRhQu3/QpNTH+EvqJt3TTOkG23G11G2pb930RtYfq/HC0t2
-         C9jw==
-X-Gm-Message-State: AB4q+uG7fk4dYFdOdgVei6kVAbwjA8kGGC+P5gCwT+VSvI0ZC7VCZpMg
-	qul481UxjeiSf2uzPMXoeWY16hHDSHOUJgp2xa6PwgoC9HCAzzITvlJn
-X-Gm-Gg: AZFdTZcPB9Vy2jeftxUiWcJB6vthnNtNTwv8lcO0M6UKbgwD41oq5oZ+ruL6CxKAu4m
-	zJUu1bS9ZcqyUAVpMOC821HQHwcJ01im6aoDGN6hz7dBVB7YP/uExaZtTo0/6MP6ZhSV2bKN01C
-	vcswMgl62rBPBPXpk1i0O8NgKMAl0t5Vm6Ag5g4O5v8Ets1+GW6qxO6xMkZnWgMGUQRyiEAn+p+
-	I693Vrp+j2icSBWeHcj3fEKfjeweQ4dVLh5c4CGSbKxIzcjfAjBJVuxVCMEUzlmc0OYaAgACDgf
-	Aq2sLPH/bOGbXaokSVWJQlbA8olYmEMTB7Awr6N8rE2tPTrtSOjvOD8qaV56L1UxCLqUxtlJmaU
-	iuan3agSE3dDODII/Xu3E3VfMTD3hGiUPT3qI/pLncl1+sVS6X+OVV1XAfkvp8v07qHi59ckwmN
-	RnBKbE9OJTaZSx9eXuKqz4ieQxKkBpV9YgGLGJPcVct8NFH10fg2S4WKdGVBrX6AHQkNJh52rSg
-	i+CJVHztP4dHeXk4BB4e3G7oueX6dTAXWMxrhkwri9OYsxZRajhr+1QQ3TiCJu8codqJ7RzYf9r
-	9Amqtv/EtVV7MgtOshCC7PnTtWBrwZknhk/+vyeYU0MH2cTtYgZvtNwHymMHRLwb1iQR6+zyXeK
-	UBXfPPbDGJz3S1Vqmbjec29gPX+ymG5FO
-X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr41905475e9.30.1797950546508;
-        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm273439815e9.14.2026.12.22.06.42.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:42:26 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] selftests/proc: fix spelling mistakes in comments
-Date: Tue, 22 Dec 2026 15:42:22 +0100
-Message-ID: <20261222144222.63529-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        bh=23Wyv9TvzycoIZjavmylUKmPROkaUzd+XdyXv+w+UQ4=;
+        b=NaiWRcUwYQHkl43fHodAG4MoDEv4k+bU2iHGFlYbsiC4zONkxBskYLVJ2G8WPmwLfI
+         GX7rgafrMguK7vFWP647uqGyNPYaWrzoMcHW028K7Et9rCian8sYAgogBEQtC8mA+TfA
+         Fwz7aXUvCSlIE74cbV5d8+wH8SkLq41Iwhhiul5bsPtc/ouBPpVhBCa2RGYf/1qnMaYm
+         FAY7+7YpiQHXN4R1Wjkd6bvQ7vZ1Be76b4uH/QQQnnsL5DhpHtq45XKXNgrVgb+887Z3
+         OSrI0ux0dh3hph2dUoRPzHP3TXqAsgkK8g04K57gtl7Oc9HFl54+Qbs2ubeaNNUhpzp3
+         0ShQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmaH+r9gT2XwbfUCYFNwYSefzGW7vqmL//OUrEuOHKDwXXdsv8Ot+ECuahUeomYrFp6rpwYgJGDbmRxCNEYT0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEGQAVRKrTdIO4AcVJgEQEyy2e07a1Ndlw32nUe5Vym2iZcSWL
+	ktH74TU01i/t8Z7AoRCjAkHZkQ0Cir3OWQDFYi65mm0gaD2U4FjM/ydLIlX11z90VxpQ5huqXKx
+	CTTIGhigSGYfDi6xqboROnjkBgqECYQN5nGbMr2IL+6L+zDCFPs3n9f8/MxFGjAy6YGvntA==
+X-Gm-Gg: AZFdTZcbp2D7vC4wZ+q/+pTM7SrVmMjOig2IAm4ZXmLWU3SHHu8OQwX5ytr5opn3C+U
+	RIhxrArWuqGt00d6gehaYuLE+MPLRV28/t86LdWKRJV0dXRBPNwb2OfvSERjjNRLlgKVU1mp/nM
+	es9yuqrYx9F234784sQYlzjUGgbc7nr+PG7IS35+Nj+DQAvNYdlYPzUqOgCL84/e4qPG5lauUko
+	9GHPOlLYGNJRKVa37t+fw6vBvEJEEh4MSY+iKPsuw4KVbLDe7hsE31ZTNe3vtIS5qUznzF7XJc8
+	LcCWDJ3U1XKVGPzXJoxpwm706l1f1gn3Iz0l+cE0RWcQwPiVfR6eaPpAZemunBxuZSd48AfZKi9
+	TzTg/uFQTKGqyHYmsF4pFX7Jhklhe3o6kUkoJTnCVmnAjupJ3H4mRzaX+371GPA5tnNhjnBnTqT
+	DjNXCLlJYUgc+bJIvSUd4mxoeRduMy7M07nHPQ8OE3WTzit3BjWc8dG0o=
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr3883695f8f.26.1797950969329;
+        Tue, 22 Dec 2026 06:49:29 -0800 (PST)
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr3883650f8f.26.1797950968806;
+        Tue, 22 Dec 2026 06:49:28 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm24897172f8f.23.2026.12.22.06.49.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 06:49:28 -0800 (PST)
+Message-ID: <34e774c2-9807-4922-a569-286858575413@redhat.com>
+Date: Tue, 22 Dec 2026 15:49:27 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,127 +112,154 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/3] vlan: fix MTU propagation over macsec
+To: xiaolinkui@126.com, sd@queasysnail.net
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ willemb@google.com, shuah@kernel.org, netdev@vger.kernel.org,
+ horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn,
+ netdev-bot+sashiko@kernel.org
+References: <20261214100406.2291385-3-xiaolinkui@126.com>
+ <179752346228.3147.2240246137327129296@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179752346228.3147.2240246137327129296@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Fix several spelling typos ('exeuctables', 'resore', 'ioclt',
-'modifyer', and 'priviledges') in comments across the proc selftests.
+On 12/17/26 17:04, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The new guard in vlan_dev_work()
+>    (net/8021q/vlan_dev.c:1099-1101), `if (vlandev->mtu > max_mtu &&…
+> - [Low] The updated VLAN_WORK_MTU comment in net/8021q/vlan.h:139 reads
+>    "clamp mtu to vlan_max_mtu(real_dev)".
+> 
+> --
+> 
+> vlan: fix MTU propagation over macsec
+> 
+> This patch makes vlan_device_event() (NETDEV_CHANGEMTU) and vlan_dev_work()
+> (VLAN_WORK_MTU) use vlan_max_mtu(). As a result, a VLAN over macsec is
+> clamped to real_dev->mtu - VLAN_HLEN when the lower device shrinks. The
+> clamp is skipped when the lower device is macsec and the saturated limit
+> is 0.
+> 
+>> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+>> index c23704e2a04b9..a8eae98e11078 100644
+>> --- a/net/8021q/vlan.h
+>> +++ b/net/8021q/vlan.h
+>> @@ -136,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
+>>   /* netdev_work events propagated from the real device, see vlan_dev_work(). */
+>>   enum {
+>>   	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
+>> -	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
+>> +	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+> 
+> [Severity: Low]
+> This isn't a bug, but the commit message says the comment was updated "to
+> match the new behavior". The new comment describes a clamp that always
+> happens.
+> 
+> vlan_dev_work() skips the clamp when vlan_max_mtu(real_dev) is 0 and
+> real_dev is a netif_reduces_vlan_mtu() device:
+> 
+>      (max_mtu || !netif_reduces_vlan_mtu(real_dev))
+> 
+> Should the comment mention that exception?
+> 
+>>   	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
+>>   };
+>>   
+>> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+>> index c51a6b9b12560..369aa3cf84e69 100644
+>> --- a/net/8021q/vlan_dev.c
+>> +++ b/net/8021q/vlan_dev.c
+>> @@ -1093,8 +1093,13 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+>>   		}
+>>   	}
+>>   
+>> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+>> -		netif_set_mtu(vlandev, real_dev->mtu);
+>> +	if (events & VLAN_WORK_MTU) {
+>> +		unsigned int max_mtu = vlan_max_mtu(real_dev);
+>> +
+>> +		if (vlandev->mtu > max_mtu &&
+>> +		    (max_mtu || !netif_reduces_vlan_mtu(real_dev)))
+>> +			netif_set_mtu(vlandev, max_mtu);
+> 
+> [Severity: Medium]
+> Does this still leave the state the commit message says it fixes, "the
+> VLAN device keeps an MTU that the lower device can no longer carry", when
+> the macsec lower device is set to an MTU between 0 and VLAN_HLEN?
+> 
+> macsec_setup() sets min_mtu = 0, so something like
+> "ip link set macsec0 mtu 2" is accepted. vlan_max_mtu() then saturates to
+> 0 and netif_reduces_vlan_mtu() returns true. netif_set_mtu() is skipped,
+> so a VLAN at 1464 stays at 1464.
+> 
+> The commit message says there is "no meaningful clamp target" in this
+> case. But 0 looks like a valid target. vlan_setup() sets min_mtu = 0, and
+> vlan_dev_change_mtu() accepts new_mtu == 0 when vlan_max_mtu() is 0:
+> 
+> net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
+>      ...
+> 	if (vlan_max_mtu(real_dev) < new_mtu)
+> 		return -ERANGE;
+>      ...
+> }
+> 
+> vlan_newlink() already uses 0 for a VLAN created over the same macsec
+> device:
+> 
+> net/8021q/vlan_netlink.c:vlan_newlink() {
+>      ...
+> 	max_mtu = vlan_max_mtu(real_dev);
+> 	if (!tb[IFLA_MTU])
+> 		dev->mtu = max_mtu;
+>      ...
+> }
+> 
+> The mtu_limit_no_wrap selftest that goes with "vlan: saturate VLAN_HLEN
+> subtraction in the MTU limit" expects that.
+> 
+> So a VLAN created over macsec at MTU 2 gets MTU 0. An existing VLAN whose
+> macsec lower device shrinks to MTU 2 keeps 1464, and
+> vlan_dev_change_mtu() would reject that value with -ERANGE. Is this
+> difference intended?
+> 
+> Does this also change behavior when the macsec MTU is exactly 0? Before
+> this patch, vlan_dev_work() called netif_set_mtu(vlandev, 0) and
+> vlan_dev_change_mtu() accepted it, so the VLAN went to 0. With this patch
+> the VLAN keeps its old MTU.
+> 
+> The VLAN MTU never drops below the IPv4/IPv6 minimum, so the IP
+> configuration on the VLAN is not torn down. Routes keep pointing at a link
+> that silently drops full-size frames.
+> 
+> vlan_device_event() also has no matching exemption. Every
+> NETDEV_CHANGEMTU on the macsec device still schedules VLAN_WORK_MTU, and
+> vlan_dev_work() then does nothing with it.
+> 
+> The later patch "selftests: net: add VLAN over macsec MTU test" does not
+> change this. Its mtu_shrink_below_vlan_hlen case asserts that the VLAN MTU
+> stays unchanged.
+> 
+> Would it be simpler to drop the max_mtu/netif_reduces_vlan_mtu() guard and
+> always clamp to vlan_max_mtu(real_dev)?
+I think the above suggestion makes sense, even just to simplify the code.
 
-Found by codespell.
+Also I'm wondering if it would be simpler/cleaner just raise macvlan min_mtu?!?
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- tools/testing/selftests/proc/proc-empty-vm.c  |  2 +-
- tools/testing/selftests/proc/proc-maps-race.c | 14 +++++++-------
- tools/testing/selftests/proc/setns-dcache.c   |  2 +-
- tools/testing/selftests/proc/setns-sysvipc.c  |  2 +-
- 4 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/tools/testing/selftests/proc/proc-empty-vm.c b/tools/testing/selftests/proc/proc-empty-vm.c
-index b3f898aab..26687fa76 100644
---- a/tools/testing/selftests/proc/proc-empty-vm.c
-+++ b/tools/testing/selftests/proc/proc-empty-vm.c
-@@ -363,7 +363,7 @@ static const char *parse_u64(const char *p, const char *const end, uint64_t *rv)
- 
- /*
-  * There seems to be 2 types of valid output:
-- * "0 A A B 0 0 0\n" for dynamic exeuctables,
-+ * "0 A A B 0 0 0\n" for dynamic executables,
-  * "0 0 0 B 0 0 0\n" for static executables.
-  */
- static int test_proc_pid_statm(pid_t pid)
-diff --git a/tools/testing/selftests/proc/proc-maps-race.c b/tools/testing/selftests/proc/proc-maps-race.c
-index bf4c5073f..7c617c465 100644
---- a/tools/testing/selftests/proc/proc-maps-race.c
-+++ b/tools/testing/selftests/proc/proc-maps-race.c
-@@ -608,7 +608,7 @@ static bool capture_mod_pattern(FIXTURE_DATA(proc_maps_race) *self,
- 		return false;
- 
- 	/*
--	 * The content of these lines after modify+resore should be the same
-+	 * The content of these lines after modify+restore should be the same
- 	 * as the original.
- 	 */
- 	return strcmp(restored_last_line->text, self->last_line.text) == 0 &&
-@@ -942,7 +942,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
- 		first_line_changed = strcmp(new_first_line.text, self->first_line.text) != 0;
- 		ASSERT_EQ(last_line_changed, first_line_changed);
- 		if (self->maps_file == MAPS) {
--			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
-+			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
- 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
- 						  &vma_start, &vma_end));
- 			/*
-@@ -965,7 +965,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_split)
- 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
- 	end_test_loop(self->verbose);
- 
--	/* Signal the modifyer thread to stop and wait until it exits */
-+	/* Signal the modifier thread to stop and wait until it exits */
- 	signal_state(mod_info, TEST_DONE);
- }
- 
-@@ -1033,7 +1033,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
- 					"Expand result invalid", self));
- 		}
- 		if (self->maps_file == MAPS) {
--			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
-+			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
- 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr,
- 						  &vma_start, &vma_end));
- 			/*
-@@ -1054,7 +1054,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_resize)
- 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
- 	end_test_loop(self->verbose);
- 
--	/* Signal the modifyer thread to stop and wait until it exits */
-+	/* Signal the modifier thread to stop and wait until it exits */
- 	signal_state(mod_info, TEST_DONE);
- }
- 
-@@ -1122,7 +1122,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
- 					"Remap restore result invalid", self));
- 		}
- 		if (self->maps_file == MAPS) {
--			/* Check if PROCMAP_QUERY ioclt() finds the right VMA */
-+			/* Check if PROCMAP_QUERY ioctl() finds the right VMA */
- 			ASSERT_TRUE(query_addr_at(self->maps_fd, mod_info->addr + self->page_size,
- 						  &vma_start, &vma_end));
- 			/*
-@@ -1145,7 +1145,7 @@ TEST_F(proc_maps_race, test_maps_tearing_from_remap)
- 	} while (end_ts.tv_sec - start_ts.tv_sec < self->duration_sec);
- 	end_test_loop(self->verbose);
- 
--	/* Signal the modifyer thread to stop and wait until it exits */
-+	/* Signal the modifier thread to stop and wait until it exits */
- 	signal_state(mod_info, TEST_DONE);
- }
- 
-diff --git a/tools/testing/selftests/proc/setns-dcache.c b/tools/testing/selftests/proc/setns-dcache.c
-index 60ab197a7..70389832d 100644
---- a/tools/testing/selftests/proc/setns-dcache.c
-+++ b/tools/testing/selftests/proc/setns-dcache.c
-@@ -50,7 +50,7 @@ int main(void)
- 
- 	atexit(f);
- 
--	/* Check for priviledges and syscall availability straight away. */
-+	/* Check for privileges and syscall availability straight away. */
- 	if (unshare(CLONE_NEWNET) == -1) {
- 		if (errno == ENOSYS || errno == EPERM) {
- 			return 4;
-diff --git a/tools/testing/selftests/proc/setns-sysvipc.c b/tools/testing/selftests/proc/setns-sysvipc.c
-index 903890c5e..d03aa4838 100644
---- a/tools/testing/selftests/proc/setns-sysvipc.c
-+++ b/tools/testing/selftests/proc/setns-sysvipc.c
-@@ -49,7 +49,7 @@ int main(void)
- 
- 	atexit(f);
- 
--	/* Check for priviledges and syscall availability straight away. */
-+	/* Check for privileges and syscall availability straight away. */
- 	if (unshare(CLONE_NEWIPC) == -1) {
- 		if (errno == ENOSYS || errno == EPERM) {
- 			return 4;
--- 
-2.53.0
+/P
 
