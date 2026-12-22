@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930957;
-	b=ZSXH9NDHsphkFZQQUJP8V4z5EluXbNi7eSf1lHcicGVkpQHZ3iSyWK1hCvP0AsQ60IUS
-	 D0ESH9cCM7SVCFC0J/nexaaDtia1h8BY/5Jto7DzB0vX36wTSrG4mdG5KO+I/K8rYRvU7
-	 HPKEcOCZwqSpUzb2Sk7KtBVhi+6LFHovcHdxv+LtBYsTTQXDKdk9GB2rQQ8l7FIRdN3+j
-	 BbhhWfdR4ms7X7X+cejFKgDJRadNZhg3DesoyZCHS2dliV6SPfLE4rX894jiNMToRfoN9
-	 r7E6eXEjYTHIH+kes/yBjx0oO5pdp+zi73/q7aZhsvfu1timLdn8u45RUsDD3nnDd6A==
+	t=1797933612;
+	b=AnAyMa5p4BJ+4Shm1TpH9QxlUf2pw5GOiN57osy9KfYrvnhCNVml9IL6OpnoXlzEvQMO
+	 EuZ8Mj3MwaSFs5P27SyjZZn/2uU10sJyxSzFo0xBWZiuGiTYf/Oj5cakDxnJy36Ard394
+	 R9Mlc5BSbU0OysvcC/2GEPso7GzkpKNvJdH9ELFVXmqAZmozQOKcd4Rf7k04eFkxbE2lw
+	 zKqdkLExr3dUIporgi6FpHdiF45xwYDvVI7okiWhrR4WwglCOIDhkPjHIIQbM8nds7NPx
+	 8mTHhLqL/LRr1vRqfI/5+N0E2qllpqWtv7LDDY3xVMoug1I9IQzrigIXPfSE+/tEmeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-	b=ufjkzCjHzo3mmsjqQqazdJF/qeoCUpCZq6CoPBljg3BCooxZE2bvM6pTSp4rRpC0ISZ1
-	 q/3puw7VNl7rpoWvyPux5aiRg44LbKX92oZCZ+3oxLop1RTbqqDvKAc1M/2aRn2bhsPMO
-	 U1wtdJ6xGnxzCwgC7+UKNa9/VDmVvvOJzR+FvUp7PCkH7HhYq9oiKChVOXny/8sxNJs0I
-	 nr7TculRywatCOorh9tBz5B6v4NysbygfAMNiLwYAqaSo1nkotj+WOrf0oAt/+hYbORC4
-	 a9IS36qjm1zeykaBOKd3AcaY6Gv94HxgweLGqWvbHwhlSoWk4Xr3MboQkFzjwfqp5WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933612;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=QBNGG6ejvtAe5T5QN7xw0yrG3b9f2gR+QMHy11NIMIE=;
+	b=1OmDbdqPADl7QjVK3XLZJ7cTU6G7o1KSEEuGz3fKMA9jk+dSvv+dl5h0wkfMDkoaKcOr
+	 dROwQE2BTY3ywoeboz1RxFadKNAb496QVrL3Ocpb3GnTU4SUpDsLVHR6wIK79geMF7K0m
+	 LT1fhZahqU3u9QENy2yxRhkVJxW3MP1JSj6J8bppO7PNACAD2lwIlkQ+8GETVbZnyPXTR
+	 96DvAcNWQFDNNSSIv8+OMFAxHBzrGQHI8Vk41DURIQQYSng3k2T0eMLtYH30C9dawDnSF
+	 mpRHbAGnV6+yXtHtqmAKXlc0QOHc2osiSDMD/XqxLdBesE6Bq5uN1QVbyOWhyBqn+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=llemBn0h;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27675606A336
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 09:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27675606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE36606A31A;
+	Tue, 22 Dec 2026 10:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKHDD9Wj
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4a41f46d629so547918b6e.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 01:15:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797930956; x=1798535756; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-        b=ZKHDD9Wj5yndgh+YANg7hhECplYBEBNSw0HwhcPAegvRdDukOdqVHWYqsSdSObsj9i
-         1+bqcjmy1IrwnXp0fX1/sABD4+qlft4nCnRH1BedERJEgsDzL3dfp8/QQR/bcduU83FI
-         jCUCcptcSthYpxGBPlaMJeuFwJlP+0crv8PTtvuFixyK1YSl9xBRFgfqmwb32Sw68QxQ
-         /kdojuwb3g3ZDHpdINWEIkN8rnsIK+9b+jN3ik0il8WbImhRUd5Sw5nB2MADb7xFVgQ0
-         SPV9myzhzt1uChhrPRdXWdjRcaqaKivPBPVJhTUOemVi6UcTkSFU01N3hn808zoY9C6y
-         lMXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930956; x=1798535756;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mkM8rvl+ftkRlMmwtPAQ7IeNzjKVZIusJG5RaHZbD90=;
-        b=160/h9wsbs0Dvf7/rDG3uKvUk97Nuk/IfCnm3eyOvi1rFOH9VLcNpSWbcOlU8DWflF
-         QJX2nHNLTOqOL0mV+9U9t6c5DST/6sHYOrVu7C1+TjtU9XRLrblSTYa62u5oqwoecomL
-         CNRswcKGT3LJN6k8pguV3GD7ZhC7yaxWpTBbCOdjFQQZMeTB7xexrYq9OgKBkdYbv2gX
-         KquFqq4cosfnSGNAITsXdpL5itQkyzJH/epgSCTN2Jdyt/vPDc6NVvePWc9X9EaVEIrP
-         0yVxdASsybYekVMFfRhtxjicXFL3RmzT0ye6Ri/UuXAwCRcZLYxJFPlZ5zFKKDXoGtVV
-         0TTw==
-X-Forwarded-Encrypted: i=1; AL+hErEyxxILwJdl/XUNz826BlYT5JgRRszzOuu/8gFmAv7oy1E/UzR/PXK5jC3k6f+DT4HrAwWq/FEL/PbwjtS0ojE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlg2ChQGTJYBpXBSkJE3JyEO4t4RKlzlQbHWSMZunMIEb0Kdsl
-	dKVb6Chml6l3ezhCtNmC7sM6JC6Pc0vxph6WSLRBrxevzY8PMyJHO7UTgyFMoqCg33WfQgqrSsr
-	tfqfS8G4ipkScL76jsQ==
-X-Received: from jabay34.prod.google.com ([2002:a05:6638:4122:b0:624:e10c:c439])
- (user=starchang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2f18:b0:54f:c850:fa53 with SMTP id 5614622812f47-5899d7afa7emr1285781b6e.17.1797930955918;
- Tue, 22 Dec 2026 01:15:55 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:15:51 +0000
-In-Reply-To: <179772738464.3147.14700195299737192752@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=llemBn0h
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jtrG83Y3dzKnQt;
+	Tue, 22 Dec 2026 11:00:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797933600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QBNGG6ejvtAe5T5QN7xw0yrG3b9f2gR+QMHy11NIMIE=;
+	b=llemBn0hQrTrdS/LVE50KpMcyVFZaO9aAFhlXPnduWXC1cHCoJg4mUxtXfKgFC4Rn2IXTz
+	m/wxLSk82R0PVhrEP38VtAVW88xQWTRueQ77nsgHE9xihFzWg2rqCpCvEO0Nc4oPHVdPsI
+	HS+Sgz7N1DkX6WcglMV6ZfBAw+74CUnOVKXEdZys7gLjf62mH56Hqdia0ebX2EeD1qMKbq
+	/TqORxT06SkkYl9JBWwvbpHfXgTCpnlmub/U5HZjT4poOkJOKXnHBNF1YjNrTUQQzlQgFj
+	TkWEK6dqQuTj0MX9Hi8kgcb3LizbyLL5BEIbYR//KeeuYhp8lNYfhCaRnzz8pA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Luyao Bai <bailuyao1997@gmail.com>
+Cc: Antonio Quartulli <antonio@openvpn.net>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] selftests: ovpn: fix socket leak in nl_ctx_alloc_flags()
+Date: Tue, 22 Dec 2026 10:59:52 +0100
+Message-ID: <20261222095952.132171-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221235701.1021323-1-bailuyao1997@gmail.com>
+References: <20261221235701.1021323-1-bailuyao1997@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,37 +82,40 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217063105.1117356-3-starchang@google.com> <179772738464.3147.14700195299737192752@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222091552.3736021-1-starchang@google.com>
-Subject: Re: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast
- test
-From: Star Chang <starchang@google.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg, 
-	donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org, 
-	skhan@linuxfoundation.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	starchang@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jtrG83Y3dzKnQt
 
-Thanks for the review. All three points are valid; v10 will address them
-once net-next reopens for v7.6:
+On Mon, 21 Dec 2026 23:57:01 +0000, Luyao Bai <bailuyao1997@gmail.com> wrote:
+> nl_ctx_alloc_flags() allocates and connects a netlink socket before it
+> resolves the ovpn generic netlink family. When genl_ctrl_resolve()
+> fails, for example on a kernel without ovpn support, the code jumps to
+> err_free, which only frees ctx, so the socket is not freed. The error
+> paths before and after this one go to err_sock. ovpn-cli exits soon
+> after this failure, so the leak only shows under a leak checker.
+>
+> Jump to err_sock here as well, so that the socket is freed with
+> nl_socket_free().
+>
+> This was found with an experimental script that looks for error gotos
+> that skip the release of something the function has already acquired.
+> We wrote it for a research project that turns review feedback on
+> earlier kernel patches into search rules. The hit was then checked by an
+> AI code review agent, and I confirmed it by reading the code.
+>
+> I tested by building ovpn-cli with -fsanitize=address and running
+> "ovpn-cli get_peer lo" in a QEMU guest whose kernel
+> (v7.4-rc7-58-gdb76e4b3b62c) has no ovpn support, so that
+> genl_ctrl_resolve() fails. Without this patch LeakSanitizer reports the
+> 64 bytes allocated by the nl_socket_alloc() call in
+> nl_ctx_alloc_flags() and the 224 bytes of the callback set that belongs
+> to that socket. With this patch it reports no leak.
+>
+> Fixes: 959bc330a439 ("testing/selftests: add test tool and scripts for ovpn module")
+> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 
-2/2 [Medium]: Agreed. v10 drops the arping dependency and uses a small
-Python AF_PACKET helper instead, avoiding the iputils vs. Thomas Habets'
-arping incompatibilities and checking send failures directly.
+Reviewed-by: Ralf Lici <ralf@mandelbit.com>
 
-2/2 [Low]: v10 extends the selftest to cover L2 multicast frames
-(PACKET_MULTICAST), conf/all (IN_DEV_ORCONF), IN_DEV_FORWARD + proxy_arp,
-and pending INCOMPLETE entry resolution by broadcast vs. unicast
-replies.
-
-1/2 [Low]: v10 clarifies in Documentation/networking/ip-sysctl.rst that
-the knob protects IPv4 (ARP) neighbour entries and does not cover IPv6
-neighbour discovery (such as multicast Neighbor Solicitation with SLLAO).
-
-pw-bot: cr
+-- 
+Ralf Lici
+Mandelbit Srl
