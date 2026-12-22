@@ -1,59 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921025;
-	b=c40vUlzGtli+ySODn+PjhXPylL3wmL2H3gFQrnbYbpKRtcRbYj+3rFTK/3P0OszF/W8K
-	 4MWDLnkzbNXMspx89l2FyT/1KP+hJ45CFUBrJCdxvd864TOFix2hxDvYyl0YujhnOsZ2P
-	 OJghiFZW+eszLkisWgutrVGgSRHo684QsQz0b/e31vP27yZYNSTFrAX1baShkAiOIRYSa
-	 At8xGg6i/teCNxdhTN17NfohKWtWjGt8g1NUWOsBNXqhgXYbTscE0t3VTBbzQuLW8YwH1
-	 VO6efNX+HM/xgCJxll5zSy7zAB2vtYxtKxwJ6zkuZP8bTvgwfFF1beC/DHZ9TGgroqQ==
+	t=1797926236;
+	b=0ybl1o+shJRZ37tTfE79BYHbKOY8O1lSgkK5oFLfn/H2M1Iz5Q8PC6T2mNvEF4IF1dqy
+	 O+RjkfKz96Q4e5is7H0U8bG1kDvt3iVSfR2cZLJZj0LvnTioxBuFfCu3wrDzb/pmvoFIL
+	 jYByAhlYkJMADr8zzx09755OnHPWPSIN3Di76EvrDzcwGVwyIwcA4pmV6B5ZGJoj+oERO
+	 QUbWhB85co9H9rLstgcfyuE4HyRXCYscsJiECnyL4YUrUS9xKL2gWFNSbt85HKSvPbtJl
+	 al07iGh2pOulTGB6uJF2vrTU+ENcQb734nwXlehLWVVUZw7N4D1mBnPke4OjRU4hL0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921025;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gqMmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=;
-	b=z6csNmpqQmfwoT2B91NCQaQvGyPxg2dvQDyzmNzlcAt1KLvP6xSVskEJ+1WxvcDmYpp/
-	 1TGqArEFDsoNzdzaG8aIDYb9gCR7HwwkXcL+wpUE4Xp3vHvjf9ZX0pxyfZrDgoX9WaiYu
-	 fPOr76x/c7i1Ga8q7hMscSTk+pEewZcKENecQ5rbGGWA8mkACnrfENTZt1hgPZU4DHgMs
-	 vvSrlLB4eNQDi+jZp3+lDGkOJsI4tetIgRD2Lr2TF80lkinCMmYw21+ehMVUYZS+N1WA4
-	 5jWo+Mrdk4LGRPlHP1z+mVWOtlkPQe08Bq3JPiZyiFJjhAHtdq/St29lh1p8ENslbbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926236;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=;
+	b=ytcy828AWVMLv9lxT+yyzs3Who4z66h6QGTVQaf5lsuSg+jA+JX0frQqp6HG/r7jsovF
+	 /eOvggBVlw3wMEJBtH/Yfx+ZisrPCzpmc0cw24ggXjG25BUo2mmGKTt/d2BDBpa3J6ek0
+	 xFVHFj3RsdrYIA2RYAI4mR0FHxrsFM9OnQGWfeMyCPOLhkpl9v96I6kOWuMb7RYzrBrUM
+	 IIyxsK75HkZzeOrFHIyvpgqwH30/hDbxCNiYA6pv/Wlmz1mkWRLGfiwjmWhhoKXjLOIyR
+	 NnUJLMMbR+7crE4Oz/PR8csIvXhB1ZyF/3yrGed54l4hIY/3I19ieFTtlhR+lzK4hKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=JohnEricson.me;
+	spf=pass smtp.mailfrom=JohnEricson.me;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b="Z8RsIu/M";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45E8606A31A;
-	Tue, 22 Dec 2026 06:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6060A606A33E
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 07:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6060A606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gq
-	MmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=; b=gX85EqeCCKfu7gG4xa
-	nAHZoFYR/HRhNxLtxd6QS+HWKV6yUBAIdcn/OGFkou1M/kMWRE8/3PJ23Hgf9hCk
-	8ei91MNL6Ue6CtZZXNM76ySr4/tAdd0SICB1ju8S21+RmxUg76JS/rvt36Y/8swX
-	l1SB+HW6Fi2seN0gH8Pgegg9U=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnj4TfGCprSwB_Lw--.1941S2;
-	Tue, 22 Dec 2026 14:29:51 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf] bpf: check token permissions for attachment commands
-Date: Tue, 22 Dec 2026 06:29:51 +0000
-Message-Id: <20261222062951.1681609-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Z8RsIu/M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C0CBA7A01A1
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 02:57:15 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1797926230; x=
+	1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=; b=Z
+	8RsIu/MguyCokXvcROiLxhpXEjiMjo79mxUl+M1eEgFlW0cf9TKbyjV2S47G7Wz1
+	Q/K/K9RclIMVK9X6cB2C5zjCseXyp8SoPymGqdXLA5t/29ErRY53pQXRl+1Ixunk
+	5GBxu8Kk8pG/w3ZUKjtaXnTtOYv3TxLt+1u3wza/iAxZOaBAufIGx1Fkl/2YkqXt
+	GDT4+Ey0DaQER6dtRq2GSogVvF3b5txorsOdBCuWSsgkyzuZR5302vfkKBSRwa6b
+	46E4QLOdwHmeEod36vEpHaIojrghIKBJm7lwM+QZv1TqMPoFkD5J0spns9XLrJ0j
+	U2byh3cEUY/WqJKO1Ln0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797926230; x=1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4f
+	p2lNk1kKQPW6vfk=; b=Enyzi2t6ZgfR7bEfHSn55luj8etYCG5k/CSfDc1gI6NR
+	bXRp6QLjXLnlKjQL7XQu1nwzGegv7t7yw97HPdPc0+ZJXATo4YIN6WC5cq1rj9Fs
+	LEq62bDyB0Ue7mxwqeJwltY+I61bAl83lB0m7uvkLkj1nGUnrVluERZVSnqJxQmz
+	ZInvlPihKJ/SWQvJv/Ue13dbaFliOrlo6wnVdxEC7hhIkE93IqVsI9W08jyPuInJ
+	2Ecf3rVz3G0KOI0K4hM0Wz01XAa/1aBySAtGoHZtLcCZNzEb/QzbnryNyvj4BoJ1
+	34BnHL635rE2sFqlnXz3gI3hNgM/CAmldSa0AnjU7Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=johnericson.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797926230; d=johnericson.me;
+	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:ZJqxc+lxV6rf42C1Xah0CKc74jjdjw5TVBNhYhRD6SGUfAH
+	N0xPuClMsOJ6Q/LKFiZk6WjsMTZp7Y5uCXyIADP0LVg0MoPOOr1hA2sS4Mv65u4O
+	DmbvL+QPNcwKYu+oppNMr7Ldy+gd9kkD3Ocwx57ntiZPBc6EYNmRGyZi5TdaTzKY
+	AkYh84047OEuMOnHKDKPOmiCypAymCbHi++Xdb7oT/3NNuPDZBfxAB+qi98HDhVr
+	BWST2DRYhFdUBod/UxqqUytLODKle7fONvrbR7xOGqEyOncV0LCQ2jGZWVrFa32U
+	c/kh9aG85oy0zLuSxZ/pjHEncne80N+BzQC8R8w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:z+reiCj3hcDqP2T4jbxVKDleYsCpdLXyYy59xXr5rsA=:4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+X-ME-Sender: <xms:VS0qazS6NfjA7qPHcYhDjXrNYiKCqCNzLxU5m0mwjZsbB5INFthtQQ>
+    <xme:VS0qa7llO1jeZg-ZOB4nAKvSCufVddjPaZHRmjfTbrXwHu3zc5RgKoRwlFu3S_fFC
+    p9O6LeR5uCw10eIl5uVTMyGcX6les4J-OIiK7PN_wG2M-E47pIpGKb2>
+X-ME-Received: <xmr:VS0qaxwcyAAQoIdNmPGBhvH4TVs0r5oyCpiLgeJRgqHNMyi73Sq6rtR1FJzH>
+X-ME-Proxy-Cause: dmFkZTGHRpqnx6HijZ6DswqfX+jaVAvrhlR/Op49GetiNTItU9jt6+M2OZowgBhohYV4Wf
+    wScf3MGQA7BHL/DJPGr23QMJF+VfyQF5Yjg3TpaAnZFCqXYceNpbVVeEQ73/7weu79yY2C
+    VK1Pdsw8NhGIh57oHzz2X4wivy0GPH1d3vN0cOeDEzIzmo05cTeRFj7EpQUqeZiBrI0ghK
+    dWML9HT90uxUvaAwS5zwYdXAktnULmivF4fRaiHll9M/EEzrfaugnohLHkNhIP89USfyfF
+    0vpsi5kcXfF6A1/WLxEmqiY7ioOnNSrzcYquRwrFIXQeaN3jdoutQEAnaHytsZ6wuH32ac
+    yVLwYGY9JPMdHVmjc3aFYIvm+k2YcvXORqRxrKiS1mCkXYUJNYE4VLgHE6p4H9CMA1btRq
+    BxM2Yxl6jPDehcAUtsDKIRyjT44/ZJcgiGeJFx8niRgiBT1zaAcVQcRJ1IbGMRL6o2npiF
+    zUyRnhNOLhSkkt/k+W9m6NC4gfoNk/Vn40iUdTao+MrtX/UclKRd2Ex8TMRJPmLVSfx+EW
+    INe5yZFLtQy0gfDQnSMfyM0Uy8heQrsNt/V+1BC0NfYOj652+VDJOataH/PnzfemQExSpI
+    VTCYAlIfI6e2umEi4jiXsA0lS4aoBeOFj86kAa1cuz+UtblyMfUlY6A7oeiA
+X-ME-Proxy: <xmx:VS0qa13rRmgfkK4f0z_DZE1bYkLGrjOwTcH6GHKGF5ClfJEVHjjdGQ>
+    <xmx:VS0qawxIFN2qj1ibDHJzYNVXuhihBXTHmOqY9OIss26LbTCv1CmkSA>
+    <xmx:VS0qa2LdW5CjEXKZLXFXPoULbeVQj-2fKjIOeGisYjQaKOGVD7kUPg>
+    <xmx:VS0qa2-LGx2cJ1-Kc__oi20QsOi-9ElQ-_aq1jF3nGoBVf5Y72v8Aw>
+    <xmx:Vi0qa4aoIn0rIAXdy5BvBrBTYRc5Abbduawh8fPhHM_Md_ksjMztDV2m>
+Feedback-ID: ieb4144f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 02:57:09 -0500 (EST)
+From: John Ericson <mail@JohnEricson.me>
+Subject: [PATCH RFC 0/4] Null mount namespaces
+Date: Tue, 22 Dec 2026 02:56:48 -0500
+Message-Id: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,296 +119,167 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnj4TfGCprSwB_Lw--.1941S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1kKF4UWF1rtFW3Jw4rAFb_yoWfZr48pF
-	Z5X34Utr4UJr4aqwn5t34xuryjya10q343GrWDury3ZFsrXrs2qryrKayagr13WFZ5X3Wf
-	Z34ayayDXry2vFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxyCJUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0ACjsWsqGOCLnwAA3v
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKziGCvgg/wKh6SdKsr7bZkm
+ 1Io/btRjzMws4FxEjZoqg0SL2IyagF3qCC+vD4ZpS0MVNPJERFq7nscxqwzqh/YJh8Z247CmVw
+ 4esdQ0ilxJ+tve4fb9QKPv7Qc3hzn7xD2/QNhVoLxfQAAAA==
+X-Change-ID: 20261222-null-mount-namespace-df2b921b4a1e
+To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Alexander Aring <alex.aring@gmail.com>
+Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+ "H. Peter Anvin" <hpa@zytor.com>, 
+ David Laight <david.laight.linux@gmail.com>, Li Chen <me@linux.beauty>, 
+ Farid Zakaria <farid.m.zakaria@gmail.com>, 
+ Sergei Zimmerman <sergei@zimmerman.foo>, Alejandro Colomar <alx@kernel.org>, 
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ John Ericson <mail@JohnEricson.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=6464;
+ i=mail@JohnEricson.me; h=from:subject:message-id;
+ bh=4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
+ cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QKUQnU9FHJseecQuctBGpk8dEWkrXAlN29XMtGMajonJMfRNYu8x26gFJJHqhqQH2imu0inoLyW
+ CWc1b/oYvQQI=
+X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
+ fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-bpf: check token permissions for attachment commands
+In [1] I proposed the general idea of "null namespaces", including some
+preliminary code. The feedback was that I should start with one
+namespace at a time. Now I am returning with the first such null
+namespace.
 
-BPF tokens use delegate_cmds to limit the commands available to token-backed
-programs. The command mask is checked when loading a program, but not for
-attachment operations. A program loaded through a token can therefore be
-attached or updated with commands that the token did not delegate.
+Also in that thread, I realized that before we should land any null
+mount namespace change, there would need to be some notion of null root
+and current working directories. I initially had something different in
+mind, but where that ended up was failfs [2], which is now landed.
+That's great; it suffices for this task, so now we can get back to null
+mount namespaces themselves.
 
-Check the token command mask for raw tracepoint opens, program attachment,
-link creation, and link updates. Add selftests for the denied commands.
+The code changes are pretty simple, and I will also immediately reply (b4
+I guess cannot send them together) with a man page change. The man page
+change might even be best to review first, as it lays out a "spec" for
+the code changes to implement.
 
-Fixes: 6fe01d3cbb92 ("bpf: Add BPF token delegation mount options to BPF FS")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Usage is like this:
 
+    prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); /* if lacking CAP_SYS_CHROOT */
+    setns(FD_NULL_NS, CLONE_NEWNS);
+    /* root and current working directories are now failfs */
+    /* no mount commands work, there is no ambient mount tree */
+    /* any other command authorized with the current mount namespace
+    also fails, because there is none */
+
+The original email gives a much fuller description of the null namespace
+idea, but to briefly recap:
+
+To me the purpose of a regular, non-null namespace is not just to
+isolate a process, but to convince it that everything is "normal" ---
+this is most clear perhaps with user namespaces where one process gets
+"root". That is a fine feature, but sometimes there is no need to
+virtualize anything for the process, and only increased isolation is
+needed.
+
+Null namespaces are meant to be for that case. The process is just as
+isolated as being in a namespace --- in some cases more isolated as we
+liberally make operations fail --- but there is no attempt to virtualize
+anything. The process will be quite aware it is in an "abnormal"
+environment where many things do not work.
+
+It is conceptually a lot closer to FreeBSD's Capsicum "capability mode",
+but instead of being a single toggle, it is implemented on a
+per-namespace-type basis and in a somewhat "deeper" way (we don't really
+need to worry about individual syscalls so much, the namespace
+mechanisms already handle that for us).
+
+Concretely, null mount namespaces can be compared to the recently-added
+CLONE_EMPTY_MNTNS. The initial state is somewhat similar, since
+CLONE_EMPTY_MNTNS starts out with nothing but nullfs. But whereas every
+empty mount namespace is its own separate namespace, and usually
+intended to be initialized into something richer, there are not multiple
+null mount namespaces, and there is nothing to mutate into anything
+else. The only way to mount anything from a null mount namespace is to
+leave and enter some other (non-null) mount namespace.
+
+This is a very much reworked version of what I originally linked in [1]
+for null mount namespaces before. The coding was done with an LLM. The
+actual kernel changes are quite small, and so it was easy for me to
+review them though. (The tests however, I have not yet looked at as
+closely. I am happy to review them more, but didn't want to block on
+getting broad feedback on the change itself for that.) All the new tests
+were run booting the kernel with QEMU. The first draft of the man page
+changes was done by the LLM, essentially to document what it thought I
+had done. I then heavily rewrote it, hopefully bringing the man pages
+change back in compliance with that repo's AI policy, and also made sure
+to keep the implementation and man page in sync.
+
+----
+
+A small note for context. I had mentioned in the original thread that I
+want this change for a new process spawning interface. It is far from
+ready to submit, but I have a draft of that in [3], and garbled LLM
+notes in [4] linking to a branch of Nix where process spawning is done
+using the new API. (I am a Nix developer. Our process spawning code is
+quite complex, so it is a good test case for the flexibility of such a
+feature.)
+
+None of that needs to be read by anyone or discussed in this thread (if
+and when I get those commits into a more polished shape, I will submit
+patch series for them), but I am referencing it here anyways just in
+case anyone is curious and wants a sneak peek.
+
+[1]: https://lore.kernel.org/all/a49ce818-f38d-41b0-bbf7-80b8aad998b1@app.fastmail.com/
+[2]: Documentation/filesystems/failfs.rst
+[3]: https://github.com/Ericson2314/linux/commits/spawn-exec-split
+[4]: https://github.com/Ericson2314/linux/blob/meta/PLAN.md
+
+Signed-off-by: John Ericson <mail@JohnEricson.me>
 ---
-Tested: Baseline and patched x86-64 QEMU tests for BPF_PROG_ATTACH,
-        BPF_LINK_CREATE, BPF_LINK_UPDATE, and BPF_RAW_TRACEPOINT_OPEN;
-        positive controls for delegated commands; BPF token selftest object
-        build; git apply --check; strict checkpatch.pl.
-Reproducer: A deterministic reproducer, kernel configuration, and
-        baseline/patched logs are available to maintainers on request.
-Patch summary:
-https://gist.github.com/shaos26/8db2138686dae492ac41f48a9888138b
+John Ericson (4):
+      fs/namespace: tolerate tasks with a NULL mount namespace
+      lsm,landlock: add a hook for leaving a namespace without joining another
+      nsproxy: let setns() enter the null mount namespace
+      selftests: add null mount namespace tests
 
- kernel/bpf/syscall.c                           |   20 +++
- tools/testing/selftests/bpf/prog_tests/token.c |  187 ++++++++++++++++++++++++
- 2 files changed, 207 insertions(+)
+ Documentation/admin-guide/LSM/landlock.rst         |   3 +-
+ Documentation/filesystems/failfs.rst               |  28 +-
+ Documentation/userspace-api/landlock.rst           |   3 +-
+ fs/autofs/dev-ioctl.c                              |   8 +
+ fs/fsopen.c                                        |  14 +
+ fs/namei.c                                         |   7 +
+ fs/namespace.c                                     | 117 +++-
+ fs/pidfs.c                                         |   3 +
+ include/linux/lsm_hook_defs.h                      |   1 +
+ include/linux/mnt_namespace.h                      |   2 +
+ include/linux/security.h                           |   7 +
+ include/uapi/linux/fcntl.h                         |   1 +
+ kernel/nsproxy.c                                   |  51 +-
+ security/landlock/ns.c                             |  34 +-
+ security/security.c                                |  16 +
+ tools/testing/selftests/Makefile                   |   1 +
+ .../selftests/filesystems/null_mntns/.gitignore    |   2 +
+ .../selftests/filesystems/null_mntns/Makefile      |   5 +
+ .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c         |  73 +++
+ 20 files changed, 1075 insertions(+), 20 deletions(-)
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-null-mount-namespace-df2b921b4a1e
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078bb13d2d..ebb4bb81a5aca 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -4462,6 +4462,11 @@ static int bpf_raw_tracepoint_open(const union bpf_attr *attr)
- 	prog = bpf_prog_get(attr->raw_tracepoint.prog_fd);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_RAW_TRACEPOINT_OPEN)) {
-+		bpf_prog_put(prog);
-+		return -EPERM;
-+	}
- 
- 	tp_name = u64_to_user_ptr(attr->raw_tracepoint.name);
- 	cookie = attr->raw_tracepoint.cookie;
-@@ -4682,6 +4687,11 @@ static int bpf_prog_attach(const union bpf_attr *attr)
- 	prog = bpf_prog_get_type(attr->attach_bpf_fd, ptype);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_PROG_ATTACH)) {
-+		ret = -EPERM;
-+		goto out;
-+	}
- 
- 	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
- 		bpf_prog_put(prog);
-@@ -5895,6 +5905,11 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr)
- 	prog = bpf_prog_get(attr->link_create.prog_fd);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_LINK_CREATE)) {
-+		ret = -EPERM;
-+		goto out;
-+	}
- 
- 	ret = bpf_prog_attach_check_attach_type(prog,
- 						attr->link_create.attach_type);
-@@ -6046,6 +6061,11 @@ static int link_update(union bpf_attr *attr)
- 		ret = PTR_ERR(new_prog);
- 		goto out_put_link;
- 	}
-+	if (new_prog->aux->token &&
-+	    !bpf_token_allow_cmd(new_prog->aux->token, BPF_LINK_UPDATE)) {
-+		ret = -EPERM;
-+		goto out_put_progs;
-+	}
- 
- 	if (flags & BPF_F_REPLACE) {
- 		old_prog = bpf_prog_get(attr->link_update.old_prog_fd);
-diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
-index f2f5d36ae00a4..7860c797bc598 100644
---- a/tools/testing/selftests/bpf/prog_tests/token.c
-+++ b/tools/testing/selftests/bpf/prog_tests/token.c
-@@ -719,6 +719,152 @@ static int userns_prog_load(int mnt_fd, struct token_lsm *lsm_skel)
- 	return err;
- }
- 
-+static int token_test_cgroup_fd = -1;
-+
-+static int userns_raw_tp_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 0),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,
-+				"token_raw_tp", "GPL", insns,
-+				ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_raw_tracepoint_open("sched_process_exec", prog_fd);
-+	if (!ASSERT_EQ(link_fd, -EPERM, "raw_tp_command_denied")) {
-+		zclose(link_fd);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
-+static int userns_prog_attach_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 1),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = bpf_prog_attach(prog_fd, token_test_cgroup_fd,
-+			      BPF_CGROUP_INET_INGRESS, 0);
-+	if (!ASSERT_EQ(err, -EPERM, "prog_attach_command_denied")) {
-+		if (!err)
-+			bpf_prog_detach2(prog_fd, token_test_cgroup_fd,
-+					 BPF_CGROUP_INET_INGRESS);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
-+				  BPF_CGROUP_INET_INGRESS, NULL);
-+	if (!ASSERT_EQ(link_fd, -EPERM, "link_create_command_denied")) {
-+		zclose(link_fd);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
-+static int userns_link_update_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 1),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, new_prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+	new_prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				    "GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(new_prog_fd, 0, "new_prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
-+				  BPF_CGROUP_INET_INGRESS, NULL);
-+	if (!ASSERT_GT(link_fd, 0, "link_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = bpf_link_update(link_fd, new_prog_fd, NULL);
-+	if (!ASSERT_EQ(err, -EPERM, "link_update_command_denied")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(new_prog_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
- static int userns_obj_priv_map(int mnt_fd, struct token_lsm *lsm_skel)
- {
- 	LIBBPF_OPTS(bpf_object_open_opts, opts);
-@@ -1142,6 +1288,47 @@ static int userns_bpf_token_info(int mnt_fd, struct token_lsm *lsm_skel)
- 
- void serial_test_token(void)
- {
-+	if (test__start_subtest("raw_tp_cmd_denied")) {
-+		if (libbpf_probe_bpf_prog_type(BPF_PROG_TYPE_RAW_TRACEPOINT, NULL) != 1) {
-+			test__skip();
-+		} else {
-+			struct bpffs_opts opts = {
-+				.cmds = bit(BPF_PROG_LOAD),
-+				.progs = bit(BPF_PROG_TYPE_RAW_TRACEPOINT),
-+				.attachs = ~0ULL,
-+			};
-+
-+			subtest_userns(&opts, userns_raw_tp_cmd_denied);
-+		}
-+	}
-+	if (test__start_subtest("prog_attach_cmd_denied")) {
-+		struct bpffs_opts opts = {
-+			.cmds = bit(BPF_PROG_LOAD),
-+			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
-+			.attachs = bit(BPF_CGROUP_INET_INGRESS),
-+		};
-+
-+		token_test_cgroup_fd = test__join_cgroup("/token_prog_attach_cmd_denied");
-+		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
-+			subtest_userns(&opts, userns_prog_attach_cmd_denied);
-+			close(token_test_cgroup_fd);
-+			token_test_cgroup_fd = -1;
-+		}
-+	}
-+	if (test__start_subtest("link_update_cmd_denied")) {
-+		struct bpffs_opts opts = {
-+			.cmds = bit(BPF_PROG_LOAD) | bit(BPF_LINK_CREATE),
-+			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
-+			.attachs = bit(BPF_CGROUP_INET_INGRESS),
-+		};
-+
-+		token_test_cgroup_fd = test__join_cgroup("/token_link_update_cmd_denied");
-+		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
-+			subtest_userns(&opts, userns_link_update_cmd_denied);
-+			close(token_test_cgroup_fd);
-+			token_test_cgroup_fd = -1;
-+		}
-+	}
- 	if (test__start_subtest("map_token")) {
- 		struct bpffs_opts opts = {
- 			.cmds_str = "map_create",
+Best regards,
+--  
+John Ericson <John.Ericson@Obsidian.Systems>
 
