@@ -1,98 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957052;
-	b=ebcUNMq5wFI12iMsXrdhy+VtE9a3zzvVAeDo8VEDE1FF/Z/KtEdApct/Fe8BN6Di55Ri
-	 mBsUq1PmlBqOa8AAe3NkKGyJLTfdudLNEFwIr1JQI6YAcaR/ldu6LWXbiBhAGYngE+ere
-	 LI6vwcGppp28o/3CL8X5eR1IuKvnFj9tOkbWo47JbgKdtq1WorUbTKnxx0FOIwFwZ99Xn
-	 LRNMbWDKocJwoRrbjsrNX/iJBUEeviXoXN8WkNOLYLkRKjyxnct+hdtudyXhAXIkPwf47
-	 iyb5JFD9zVHd1wxiiQxVWbE4vPYZASmigaMxyjXwTwT5E7ky201Okm8txjRn+A0k09w==
+	t=1797959318;
+	b=YV8uINq4xtVh6FTpf14Gni3UaBTlk0E9B4z8T9HKFZ6SisN8Ll2dBlQKQdg7CqucQDQh
+	 gpScjkM4LdAGkNxiqmR3weRSA4pfPjSxKK5WDg9+6BaJwarTVlhMNqbtmIzVrwEJYmwGY
+	 UNw52issfBNF7lie07U3yOJOGXRfabldpWXmgYI2CWqD53YGX0C9ZqbutYPU7KmwryDyy
+	 5GxhKQ7Lp9Lta/RemLmfjd9Pu1SiVJkpE+UT1cY4DKFab4HCZSyVchpVL78gNkRLWpFJg
+	 K/yzKSsdIEj8CJfFdx7h+DnApNzQ1OVmnFkoRgF7xONhIWWicRRp3l9EclC50lN0GXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
-	b=AqsqlvlVRqNvss+Fx5Nw4qGJnXJP54InQmbU9Fy0V/QVZsPT+iptlBvRH+E7X540Z/Cn
-	 cSGs2P9IlOr6ua+i6uOpqILY9VobmlAxwV9bTgeJybuEKnT/7K1sqAWiBxwp3ohNdXcTh
-	 Jn6oYE0cjpONUtqpGdTld2QCEtp6g2FPAaxOgnCoCucc05JCKI8v2kM66e1zbToHjiBrY
-	 KJ+g3APecwk12VMCOxke2f28GZnQY1ETfErUnP0jn42bcOclr1swssFH1N9qC9jYp7Bbm
-	 Ny2+lOCIzbxSyoABjywZFec/BOESKOdH0yradAB6juDu6bRLvsCO99PcjDLOIJHQTiw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=fgulhRmH7Sh1LAs4xxEUp2dJDmY+yO8LSWRQcPwXejI=;
+	b=WAksB19eBuCnJPlNhYe/oRUHnnYXnUQ4OvFmXdLx/rCpfdF/1cG2Jdox0ld91C7qn1KW
+	 T8wcv98uovHaWYRrJKpQArqy25CpCC4Am92eWkgfWn8z6oWVNfuHRCz9zNLNwjDCHjAj1
+	 gsi/IUlSjUnQbfU7lXz8GQcKxWpsQT+H4+bgsk5OjNjiGzpM+YcOIEq323MkztAngAXZw
+	 5X56aGJNYrexkwJS71joGYHJ9qHR3AE5bvP10MVXUIbbqpyfh4zgH8IS+ln5I7/+WMPho
+	 STHMsBQyQVrRAGcJJNmwpKqPwOKc7a6kOYIguWsngY28H+dTr301AhDW7G8R5CFbtsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAkD9kIP;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXov8sxH;
 	arc=none smtp.remote-ip=209.85.128.53
 Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F9C606A681
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 16:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F9C606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0D1606A334
+	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 17:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA0D1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAkD9kIP
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso9694445e9.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 08:30:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXov8sxH
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so7795315e9.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 09:08:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797957049; x=1798561849; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
-        b=TAkD9kIPQIYLbTNxL+KuhWDWUSm2/fhAovj+Mag3LxcYTnYeY7UTz1btgtAIO6zT8O
-         BoE4cOifCw5Q1XyS02mmT1MCbP6q0hwUk9KkMbPLC28NdjhLB2+JIuUJDwCDFseZlmj0
-         kamo8ZdJ2mOF+wfwEdVnZhSzQmrF48dYeVBMp7H2W4p32CgVXldQNB1kQ5Phy+8dXv5u
-         F8f00hB+y48Ts0xmCuJUK64ShUQLGJJL4ru0Rh6NWx2XKytVckLNxA0HFi3PSyb/OUex
-         LXgPw5ldZYKie1C7cQwFpUHcjTp7suOrRjje4Kis+fh15ZVrdwT9YC3+CV/O3qkx4NgF
-         hUhg==
+        d=gmail.com; s=20260707; t=1797959316; x=1798564116; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fgulhRmH7Sh1LAs4xxEUp2dJDmY+yO8LSWRQcPwXejI=;
+        b=GXov8sxHUImM3n8TZFVagFQCudUr82bEH3v9R8siGHTPzcFeFx9AJ9CuQrkctIgiTJ
+         qIfAEFwHZClSDQohTwiLdIeQxc4uHHrq0omYjWH894/2nvaXg5VFOeKJ8g9EUw4jK4Vk
+         0aBTDSd7+lifD4NEBIgizLEgav3qnBDn3xvo3AIe03DJ34cdOVzkA72BPkZJL4dVUOHt
+         1BceIQSyIY+dokWSPnwxE5uA9NY2/nErv6drnk/REGBZnEKiPMgnECU1Klt7/iO7WVDw
+         HoqgRyxlcz5ASrsaVvPdvmSb5wfahA3iXwE4tRN84jxIpRyCYtyovkECtH75n6WmwTm/
+         CGYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957049; x=1798561849;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=988jDt9U9cceV09vcnuedQxvjhyo08sr90L1lu4I8Ek=;
-        b=rUxJOKGBuPcEpIOamKkLILecCF9HetJtQrGZV2eHaISAmTn4BwrzsHPV/UCg4pZdYo
-         uCRCp/7gak5ONylQd58BnqIzT8r6ausQcxYZUiGvL9mNo4rvocRortDn/bRTa3mXI1b/
-         6Yvb7QURUDTdZDNgBv4oy/O1Q017itDjvarBV1v7E0yvvYFtDRtx919sdAcJR6J2runE
-         gCRj6usu+E3Z4yB9Q5FgeRonXVq9+Vl3T9upCOTMdsrXLDcq6+NpMQNMU/v2/zHl6MFS
-         ob2Yx4IUksRqRnrskgjRFTXgwfMS0PvSArxytFWd89st2shz0JPhpDcTt3G+jj+Uim4X
-         PcTw==
-X-Forwarded-Encrypted: i=1; AL+hErGPOIYmsewMMhO3R4qBd3pHf5p8kvWlixSd43S6/eX5KDKClIe9H7t9A9FRdjZbwtvmRrSSajdWALbpJ/gPxl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7w9UP4Ub4swFgZw0Ip7kcFC4GBVvclzaxpxYwrxHWsDj7ITtR
-	viA9tCwRtQVrGwwvo7Ghj/OmkL+iDDNdLPPXIm0JsMzrb088aAzIkmvV
-X-Gm-Gg: AZFdTZeX4na5tVp6WNVQd7QD1nRMeu791o/eTR1MtkatPZD1W7AYfAR0KAejVdPi7Ji
-	5mh27AJhmx+9rvLBrvKZmFtdyKbUv6UmeEAgiFQwQXo2stMcbGUET5EnMD0wKFjYqFv7I/cjw1p
-	qAQyJjRzP4OgsXlDpTbB8tVgAt7juQEKicVgL7DTD3oX9xme/PcJ5ZLrPr4on7k3TlamfzEQONL
-	cg5XtJSw8WbRi9aSom32yD9Oyz7Tv+UPnNqWAajr1354foNTEvP7EPj75DxL8TXu2BMVCvAAhcx
-	8L+TH+P20bLtQValj1j1IDznI0qASfgMPUBjGmGatCtaXmJNeqA6CpnoZXugHkUSFoPBjjMMmQS
-	HwSQ3rrqzrHSCMEOoyY+5pyk3VfLfLNdmANsRzvQ/JvDgegj0re+JDUVIOGcNWE8CiQg6mwg+iF
-	jGPl9pcF7RHAB9rHekEOlooy4mV1nsoGyE7RbUnT5Q0YW3Uf3+XJSq7RbgmmliAmUx7SSfqv3AL
-	AS5bZ6a/rDEAk2qGP2KLAAtjwQ8REwoMs0qvDadbOeyXElEMz7C1mF00+HtKFYngR0VwtpiGuJ0
-	5VfjI+tfRjU/TAdgFcMTYcdQJ7jhohHr91TdCEYJcLMxjKu3oOz4x76/ha/c/uQ+sXhkC1uJGuk
-	B8WPy2j/qAYMdtHA57TRJa7xVNBm0asYJ
-X-Received: by 2002:a05:600c:4688:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdcf8b94ecmr52149015e9.5.1797957049369;
-        Tue, 22 Dec 2026 08:30:49 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm134541585e9.13.2026.12.22.08.30.47
+        d=1e100.net; s=20260707; t=1797959316; x=1798564116;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fgulhRmH7Sh1LAs4xxEUp2dJDmY+yO8LSWRQcPwXejI=;
+        b=df534OcHBTpmZ3Aw+5jGLVknYOISfXPZAiDjAcgBICDPuFD6GXPTyKZzY5owZdOU/T
+         9aDNc1BFy+x2jQSiBNAAbfpcXNGl6L8UFph+S0eREOzUZhrGyPzkyc8m31TyOIOLnkw4
+         JjGrv5LZx43qSL9B/S0YOJ4j2NvObQE7qMdAXrLtW1+LBsXu3q4IMW1AYmQZ/skXe6CA
+         OjTnyBNdjsvDBlJHWyjVMGJw+PnOhaTk0nrGcUdIRGOs3UGyhEW1y8+iUIdLDtWTxGk0
+         YPSkRwP5rIiBTXwo7HiRdWzwk3bZNjQ9c8s12dIuDvOyOwDo/AZrbOMTTaQDAto/36t+
+         7AdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaGtUeMjIAw223gpwlMS+vjyAWXadIICO/dsyzZ3eSc1NDfvmEHOgE6P/6Kitbw3lrlDz0Al7amd5EF0Rv+kg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ27Met1whmEoyeXFWwjQOOmLGrWuKkX7v3idu/UdoBerH1J/V
+	bNutZmClIsSYYzIFLLnCyBqBBbZ8gk87lV/ey6YhRq6LrUdZh1S4rWC3
+X-Gm-Gg: AZFdTZdz0mxUPZLcHAHk9wtXkhIJN7bWJghz8XkyFcNV6wnfGE8AqAUzPTY6jE05TeI
+	PofeiF8u0vy9baMXV3aO3pwssg2a/8gggtL5YjmZfQQIQX2zG47GAfveJ3m/W/YeqA3TMAeYSsj
+	0rLNYtoNdUZnWqLXLDADrdkkrVia0PD4EUPw2t7s10zoXsj5VOLJAmZs1vQIqvt+gGqK1TD2IfP
+	f2/2su0hNQK/kc4yFzK7gg9tM+RjDyO3GCgVEI+ZS6VeqiZIvTYkQSGeJa59HoHAkkTYi5UkqT2
+	/0GYaX/AOZz3nPGWF4zjhIhfEA1dkGsJM5hBfRYp934S10ljXwohPXFqQg7/dJ0uPynByZcfV4i
+	p4Kuf8auDqiG/HuRM9XUE21JCNMCF+PpewRuDAOTV4b2Mg+kppA1vztweHH7+UAhTZvKBW3/BIC
+	wu54lp6DdapKX/Ca6LQEalMORSZ60A8WqUil5nu4z8f2NKyuMmfE9qfz69GOy2J68H3Q0jSfvD9
+	8/u6x11cldRYXul4GfSK1lsUUScNRJ1t5i91Wq4mRxKtuQZKYpKGbm4ZuHYr0aSEHhkN1wRrviJ
+	pI2TDsie9rIgmGOW+HrwT3cceY2abOA1sr7g3u7FGCZ7O0ZdvItlzeZJYn8Mp0tdYsluNGrgivo
+	=
+X-Received: by 2002:a05:600c:8708:b0:4bd:ac38:3db8 with SMTP id 5b1f17b1804b1-4bdcf8d62e6mr54170025e9.24.1797959315783;
+        Tue, 22 Dec 2026 09:08:35 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm21385087f8f.19.2026.12.22.09.08.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:30:48 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: "Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] selftests/mm: cow: check malloc() return values and fix memory leaks
-Date: Tue, 22 Dec 2026 17:30:41 +0100
-Message-ID: <20261222163041.67416-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Tue, 22 Dec 2026 09:08:35 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:08:30 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 25/27] selftests/landlock: Assert WIFEXITED() before
+ checking the exit status
+Message-ID: <20261222.00f1859034a1@gnoack.org>
+References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+ <20261104-selftests-refactor-v2-25-c52f23f7ce33@gmail.com>
+ <20261204.do2Xi4yee5ah@digikod.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,146 +103,24 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204.do2Xi4yee5ah@digikod.net>
 
-Check for NULL return values from malloc() in child_memcmp_fn(),
+On Fri, Dec 04, 2026 at 06:08:04PM +0100, Mickaël Salaün wrote:
+> Could you also check that waitpid() returned the child PID before
+> looking at status? In cred_transfer and several FS and network tests,
+> the wait check is still an EXPECT. If the wait fails, WIFEXITED() can
+> read an uninitialized or stale status. Retry the wait on EINTR where
+> needed.
 
-child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
+Done, added ASSERT check.
 
-test_cow(), and free allocated buffers on all exit paths.
+I left the EINTR retry out for now, that seems like it would convolute
+the code?  EINTR can technically happen on a lot of other syscalls as
+well here, and we don't usually have signals sent to the parent that
+would cause it I think?  (I've never seen failures due to it in the
+tests?)
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- tools/testing/selftests/mm/cow.c | 64 ++++++++++++++++++++++++++------
- 1 file changed, 52 insertions(+), 12 deletions(-)
-
-diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
-index 3264a82857..2c0df7f625 100644
---- a/tools/testing/selftests/mm/cow.c
-+++ b/tools/testing/selftests/mm/cow.c
-@@ -120,7 +120,10 @@ static int child_memcmp_fn(char *mem, size_t size,
- {
- 	char *old = malloc(size);
- 	char buf;
-+	int ret;
- 
-+	if (!old)
-+		return -ENOMEM;
- 	/* Backup the original content. */
- 	memcpy(old, mem, size);
- 
-@@ -130,7 +133,9 @@ static int child_memcmp_fn(char *mem, size_t size,
- 		;
- 
- 	/* See if we still read the old values. */
--	return memcmp(old, mem, size);
-+	ret = memcmp(old, mem, size);
-+	free(old);
-+	return ret;
- }
- 
- static int child_vmsplice_memcmp_fn(char *mem, size_t size,
-@@ -144,26 +149,39 @@ static int child_vmsplice_memcmp_fn(char *mem, size_t size,
- 	char *old, *new;
- 	int fds[2];
- 	char buf;
-+	int ret;
- 
- 	old = malloc(size);
- 	new = malloc(size);
-+	if (!old || !new) {
-+		ret = -ENOMEM;
-+		goto out_free;
-+	}
- 
- 	/* Backup the original content. */
- 	memcpy(old, mem, size);
- 
--	if (pipe(fds) < 0)
--		return -errno;
-+	if (pipe(fds) < 0) {
-+		ret = -errno;
-+		goto out_free;
-+	}
- 
- 	/* Trigger a read-only pin. */
- 	transferred = vmsplice(fds[1], &iov, 1, 0);
--	if (transferred < 0)
--		return -errno;
--	if (transferred == 0)
--		return -EINVAL;
-+	if (transferred < 0) {
-+		ret = -errno;
-+		goto out_close;
-+	}
-+	if (transferred == 0) {
-+		ret = -EINVAL;
-+		goto out_close;
-+	}
- 
- 	/* Unmap it from our page tables. */
--	if (munmap(mem, size) < 0)
--		return -errno;
-+	if (munmap(mem, size) < 0) {
-+		ret = -errno;
-+		goto out_close;
-+	}
- 
- 	/* Wait until the parent modified it. */
- 	write(comm_pipes->child_ready[1], "0", 1);
-@@ -173,13 +191,23 @@ static int child_vmsplice_memcmp_fn(char *mem, size_t size,
- 	/* See if we still read the old values via the pipe. */
- 	for (total = 0; total < transferred; total += cur) {
- 		cur = read(fds[0], new + total, transferred - total);
--		if (cur < 0)
--			return -errno;
-+		if (cur < 0) {
-+			ret = -errno;
-+			goto out_close;
-+		}
- 	}
- 
--	return memcmp(old, new, transferred);
-+	ret = memcmp(old, new, transferred);
-+out_close:
-+	close(fds[0]);
-+	close(fds[1]);
-+out_free:
-+	free(old);
-+	free(new);
-+	return ret;
- }
- 
-+
- typedef int (*child_fn)(char *mem, size_t size, struct comm_pipes *comm_pipes);
- 
- static void do_test_cow_in_parent(char *mem, size_t size, bool do_mprotect,
-@@ -298,6 +326,12 @@ static void do_test_vmsplice_in_parent(char *mem, size_t size,
- 	old = malloc(size);
- 	new = malloc(size);
- 
-+	if (!old || !new) {
-+		ksft_perror("malloc() failed");
-+		log_test_result(KSFT_FAIL);
-+		goto free;
-+	}
-+
- 	memcpy(old, mem, size);
- 
- 	ret = setup_comm_pipes(&comm_pipes);
-@@ -1512,6 +1546,12 @@ static void test_cow(char *mem, const char *smem, size_t size)
- {
- 	char *old = malloc(size);
- 
-+	if (!old) {
-+		ksft_perror("malloc() failed");
-+		log_test_result(KSFT_FAIL);
-+		return;
-+	}
-+
- 	/* Backup the original content. */
- 	memcpy(old, smem, size);
- 
--- 
-2.53.0
-
+–Günther
