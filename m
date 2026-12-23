@@ -1,118 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997417;
-	b=5LAEDozgHdeXIpNFSrYhEY//ta3zuXqCq3InLtnTMpkDoZx/5XThBZZgupaZCb39A9SJ
-	 JWUYh4lNDxSsou+4mISoLDmEL7s7xZkfHgsXJpEmaqwjyvTd0/5PhHt9NTP5C0WlMOBuV
-	 LDlq64KqZX4AU2QYO29JTAnc+0vaZStW99RZOJVeFrjYdANKeX/6SPfZ63NUU8xl8pFZq
-	 e6JJ7GFJB2V/7C5ayzLedwYjmMQ275e8Mroqud2vfJQ21ai+CbsH/nn2Rh/Wvn9QbOR/T
-	 f1CHmkMZJfqN4k2m+VXPc1uH1puBZ+tqAXrA1rF6nJFNTVeERS/dsIMg4318FgUeAlg==
+	t=1797998202;
+	b=utfOOk6tSmIRUveJU2DPP7YMl8gMUCIc+TVpdencMkKdsTVYnJI8mZRa6TpaXRcyv2ty
+	 m5ydzfmPXt/KEb6hzikFoBClbV31v/x2x5WDhtoxLoq63/CHonKvyMbzB462BrtZcUhh6
+	 /yFNNPhHvOJxsV0HeV5mcFmZsaKsYKP++H8RYVOi0HILMJSd8BqbSeo+Y0tAuhW1e/FRS
+	 /atlNpWlqEqIwmnd4nMoh08+Z2DpWusK7AW8Qs6gBdH2wgAHAQiEDUWlAj0JjTTJX5+Ej
+	 uln84tg5bX9vV4QKbzV6xrRRnXueJylX+O/tXu3QAuCxs7VlQgQfsYgCuQkhbrA5hMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZOe/2CaQZ1SVsL9PPbsq3ltfGafiwsm3W4dv8+bzwdQ=;
-	b=iWQP+ePMI2ABvuOvV4EwkvAtYugw4Sw3e+1Psc8mn6Nfj+Ll18Lu0ds6SeF9AyokAaXS
-	 kYD/pInvTSNS0Jk5Px6yZGX7YDNWUq9k5siRqd8MnL7nLrY+gkozPu/Ovj+dS5gEX23hs
-	 IWYgilLutEvx6CGDUEhux1WFR67U9TMVXDSLSFG0aNExtQENx5d9kTstGmEFMaQSv52qD
-	 a+SxaoS2qoZwfQjzAbRVsazmwMKzCo6IchctVIdvyJbprWQ3rYqOFLnYcV6C2QuYxV4Sn
-	 UEhv4VHdX56jxD/xi3pvSTn2rEXGUW3PDagJ6ZGV3SN4Jdqzpjt6Vxb3IZ+DcD12uvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998202;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=6Pl7bgtAbTnzOz6+TcPfpFDRTf3hdD5uWhzbhKY4XbM=;
+	b=ZhlVHv/cJv4qZMN4J5AcyZARSDUZJAT6MVQUwSBftBgkQaSf6Z8j+kP51hhxyn1BpDa7
+	 ZfExGazQTN9ONG1JwjUAklRlnRnnIajhNAgy400+qu1/cqT2b5KkcHZfuuqQREahMTNbD
+	 d4QaGjnLXtOfr4IXtNf2GQ/+Dq6zODH5aCN5Srpzf22h4BU3ZAuERuwqRZTSIopYTHdma
+	 HEZ3/ZjajkXIumh58AvTCJ/DC+RZZ153SWwB5lJKYc2Mv8MTqpLJzIXWRvO6HdjDqUIb2
+	 238UpqBn53YfGLDHZDV3LVNXM3UqsVUfN25yerKpLx1VsSohhm2qo+PgzMimp5N0pCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UOBwSjCk;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pgf6hUr3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D800C606A336
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 03:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D800C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DCB606A336;
+	Wed, 23 Dec 2026 03:56:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UOBwSjCk
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso947036b3a.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 19:43:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997415; x=1798602215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZOe/2CaQZ1SVsL9PPbsq3ltfGafiwsm3W4dv8+bzwdQ=;
-        b=UOBwSjCkXnlHLO4lpb+usqgFok+T5+wHwvwKMxYfPo99N8hPuYoCR0v3v8fqu0+N7G
-         ZWsrzRiIKBcJG+5juvthlr6ge61qi0oZZi79ajaVfDOfChFQcv+NZXE2g9IH5GS6PfDq
-         qDKfaKWpyE+5S0MaUHi1unkpCQop1P/qp7EmB6hZFfwBRe9zXlu4UG8sNXuk8C8B+Pdq
-         15dIGQzljL1igA3qde9yIEZBJ4c0QMp8txI2j0NyWuFlqaoLjegFIvg4GjvprJXnU5wB
-         /qi6Fx7kd+iO5pHoPotKV9/SUUr1kPycWo2TeG21740iQ8EE4aGGKUoVY/HKLw3NiBBx
-         /GcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997415; x=1798602215;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZOe/2CaQZ1SVsL9PPbsq3ltfGafiwsm3W4dv8+bzwdQ=;
-        b=tcyrNf4swqS2wznDZPViPwDZyocAlvsYy5RdP7/acBeBi3pyKUCnhyWbc4/ErLjGWE
-         5NyOC6v/lCCRZBywBJQpxSCnrOehBHT24OuNm8gudY5KlB7dxWa/D7hepQcCcXiMtoxi
-         1KSYI2M6SAKCY9vZu68Rz2lxBCTwG9HNEYmTHmGnMg3fCqwn7vKpuwTqkZGfjaDRgZLx
-         qkG86A0uE36rJ0yNJU+Hiuql+I0qNCqGl25YLHrMOgfMtIrDrnJpEvcvRUU35p77g9Mq
-         Wq4DFgt07nrVNe18uCadZTsCEDVQoXZaGOFPhuvAAKdke6w438q5+ECkuYHfOGXum7kp
-         9Z7g==
-X-Forwarded-Encrypted: i=1; AL+hErFsWysry0VdZiNE0AkxcqVJ112VT9gGSfR7PkL/eaokORMTtUwdyWQpFXodiKy5dlreBajYexSCGRm2lTJSNLc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNalAs2iEullaomovOYSc4sU7TdlZcC4083HKcbsY+FRH3ETtX
-	2uoV7Ih68Z1DBCLFFZ6s0GKjHQpLMQptFN/TfrK/RceykNRj9M+esZHG/LkTSFekZN8=
-X-Gm-Gg: AZFdTZdjgR24/AD0knHLMN74BQyEgub16sDY746HFs0BEoe0CVGBq5wKKYV8ityOxJ0
-	M/EKYSVt2KFLwYEsD6XUqVWlPxhAmKGjAOgKIjutibGVoLCxFLkbqJD+ZZaPe3XuYJSYJrAO7yN
-	A8cXFj30D3vVkoPzKWQZFiZbtAN+PCXyefEohUFM+PNIWC7PC8HfIPr5Lvz8Qj4JLRMZTtpu0qS
-	/HArMd/LdC6WuuJSpbpc8DeeIIKVO/57nfIGkW6XG4iVSDQLOAHkU/B6bWMuwwx08TwsHX/nU6w
-	1aL4JORuyZkAwwTNUwmRLgdbsqrXTssEtv/imlEr+n8rWpyzHIxognE8mWJf1In0w/piyzxmERp
-	Y19W8U+xlswwpsV8ixwAi13gDY+j/n7Uw8tCSkuWAv4d9x0FdsPiIYuvXDo91WdMhArJRBMfxDO
-	3lOI+ZVk0fRBxrzm9+CN9QI7fzEHK71fL6CSA0RpM/6e7A0iElaHD34t0iu6p88hiBaCwtTw6Ld
-	UpKdDe62/kf7nL4rq9yLSzUUOCFJYcwpIDCPE8BCsKH2vD0OfZYVP+TSdZIIdkptMt4scJQIyKd
-	yRkbT0MrUnLJ2GcrwVxJKf/Uf3xnOKrq1N9L8RRsN+6eU35KfpIiHxKFQ0Un6wVgg3EMwNQll7k
-	X0b5FabPihG5F
-X-Received: by 2002:a05:6a00:338d:b0:8b5:f0e3:afa3 with SMTP id d2e1a72fcca58-8f26fc28d5bmr3065368b3a.26.1797997415099;
-        Tue, 22 Dec 2026 19:43:35 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.43.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:43:34 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	james.morse@arm.com
-Cc: Dave.Martin@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	skhan@linuxfoundation.org,
-	corbet@lwn.net,
-	rdunlap@infradead.org,
-	brendan.higgins@linux.dev,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 25/25] arm_mpam: Add KUnit tests for policy entries and PARTID mappings
-Date: Wed, 23 Dec 2026 11:39:20 +0800
-Message-Id: <20261223033920.69380-26-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pgf6hUr3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84A81F000D9;
+	Wed, 23 Dec 2026 03:56:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797998201;
+	bh=6Pl7bgtAbTnzOz6+TcPfpFDRTf3hdD5uWhzbhKY4XbM=;
+	h=Date:Cc:Subject:From:To:References:In-Reply-To;
+	b=Pgf6hUr3SnMEx6/ekmFO3Wfoi9T9F8e8cJ/xTSGs6XrB3yqWEs9AHVsMa+7zDGtUX
+	 jUgTwRbso/VBPmKl/hoBO29IV2XSTUfWcJPrYbhHM0lgSxivL0L4QIXg0rUmf71i6X
+	 oYmIVXD1V1H87PzWEwkQ2uVkI+IdbOm7inQpSZbyW01j4VSbkTvAq7AnSyNfL4szuQ
+	 bwTazvQ7RJ9gAdRI0syjMT8Q60wuPJbE+g/TPWA93TGuXXTi42mVnEXBizldXGGqU1
+	 IKP36V6nmtOzWf5/UvDhwLn69ZRZE3+fu+/2al0riee5pRvIdVrcEOHdq/tiZOySQB
+	 XH0kNpkRQoh5Q==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -121,991 +48,530 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 22:56:40 -0500
+Message-Id: <DNRT62A2PECO.21CKBWACFOTRN@kernel.org>
+Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
+ <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
+ <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
+ <linux-api@vger.kernel.org>, <dmatlack@google.com>,
+ <kexec@lists.infradead.org>, <pratyush@kernel.org>,
+ <rdunlap@infradead.org>, <graf@amazon.com>
+Subject: Re: [PATCH v6 5/7] liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl
+ to freeze sessions early
+From: "Pasha Tatashin" <tatashin@kernel.org>
+To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>
+X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
+References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
+ <20261118212845.2855249-6-pasha.tatashin@soleen.com>
+ <179508622989.425130.16923155682094971634.b4-review@b4>
+In-Reply-To: <179508622989.425130.16923155682094971634.b4-review@b4>
 
-Cover entry sharing, failed mapping updates and MSC replay in KUnit.
-Enable the MPAM test suites in the resctrl KUnit configuration.
+On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
+> Hi,
+>
+>> Add the LIVEUPDATE_SESSION_FREEZE ioctl on outgoing session FDs. Once
+>> frozen, no additional files can be preserved in the session and
+>> repeated freeze calls return -EBUSY.
+>>=20
+>> Currently, LUO freezes sessions only during reboot(LINUX_REBOOT_CMD_KEXE=
+C),
+>> serially under global write locks. On hosts running multiple workloads
+>> such as VMs, freezing sessions early under their per-session mutexes
+>> lets workloads freeze in parallel as they pause ahead of kexec,
+>> reducing blackout time.
+>>=20
+>> By default, session lifetime remains tied to the session FD: closing
+>> the FD before reboot unfreezes and unpreserves the session, while
+>> keeping it open skips late auto-freeze at kexec.
+>>=20
+>> Add optional flag LIVEUPDATE_SESSION_FREEZE_COMMIT to serialize the
+>> frozen session and its FLBs immediately and transfer ownership to LUO
+>> until reboot. Committed sessions survive closing the session FD,
+>> allowing processes to hand off preserved state and exit prior to kexec.
+>>=20
+>> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+>> ---
+>>  Documentation/userspace-api/liveupdate.rst | 20 ++++++
+>>  include/linux/liveupdate.h                 |  2 +-
+>>  include/uapi/linux/liveupdate.h            | 38 ++++++++++++
+>>  kernel/liveupdate/luo_file.c               | 37 +++++------
+>>  kernel/liveupdate/luo_internal.h           |  3 +
+>>  kernel/liveupdate/luo_session.c            | 71 ++++++++++++++++++++--
+>>  6 files changed, 146 insertions(+), 25 deletions(-)
+>>
+>> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/=
+userspace-api/liveupdate.rst
+>> index cdd74627ab75b..c298b5d0dfe75 100644
+>> --- a/Documentation/userspace-api/liveupdate.rst
+>> +++ b/Documentation/userspace-api/liveupdate.rst
+>> @@ -22,6 +22,26 @@ change, so compatibility is not guaranteed when kexec=
+ rebooting between
+>>  different kernel versions. This is expected to change and stabilize in =
+a future
+>>  version.
+>> =20
+>> +Session Freeze
+>> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>> +
+>> +By default, LUO freezes active sessions during reboot, and an outgoing =
+session
+>> +stays alive only while its session fd remains open. Closing the fd befo=
+re
+>> +reboot aborts preservation and releases the session's resources.
+>> +
+>> +Userspace can freeze an outgoing session earlier with LIVEUPDATE_SESSIO=
+N_FREEZE
+>> +once it is done preserving and modifying the session's files:
+>> +
+>> +- Freeze: freezes the session's preserved files, allowing sessions to f=
+reeze
+>> +  concurrently ahead of reboot. The session remains tied to its fd, so =
+closing
+>> +  the fd before reboot rolls back and releases the session.
+>> +
+>> +- Freeze and commit: userspace can optionally set
+>> +  LIVEUPDATE_SESSION_FREEZE_COMMIT in flags to commit the frozen sessio=
+n. This
+>> +  serializes the session and its FLBs into the outgoing KHO state immed=
+iately
+>> +  and hands ownership to LUO. Once committed, the session survives clos=
+ing its
+>> +  fd until reboot, allowing processes to exit before kexec.
+>> +
+>>  Userspace Integration
+>>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>> =20
+>> diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
+>> index 6051abc0612ce..ead033c59c22d 100644
+>> --- a/include/linux/liveupdate.h
+>> +++ b/include/linux/liveupdate.h
+>> @@ -59,7 +59,7 @@ struct liveupdate_file_op_args {
+>>   *                compatible with the given file.
+>>   * @preserve:     Required. Performs state-saving for the file.
+>>   * @unpreserve:   Required. Cleans up any resources allocated by @prese=
+rve.
+>> - * @freeze:       Optional. Final actions just before kernel transition=
+.
+>> + * @freeze:       Optional. Final actions on session freeze or reboot.
+>>   * @unfreeze:     Optional. Undo freeze operations.
+>>   * @retrieve:     Required. Restores the file in the new kernel.
+>>   * @can_finish:   Optional. Check if this FD can finish, i.e. all resto=
+ration
+>> diff --git a/include/uapi/linux/liveupdate.h b/include/uapi/linux/liveup=
+date.h
+>> index 4043d40387125..ac456f4014c5d 100644
+>> --- a/include/uapi/linux/liveupdate.h
+>> +++ b/include/uapi/linux/liveupdate.h
+>> @@ -60,6 +60,7 @@ enum {
+>>  	LIVEUPDATE_CMD_SESSION_RETRIEVE_FD =3D 0x41,
+>>  	LIVEUPDATE_CMD_SESSION_FINISH =3D 0x42,
+>>  	LIVEUPDATE_CMD_SESSION_GET_NAME =3D 0x43,
+>> +	LIVEUPDATE_CMD_SESSION_FREEZE =3D 0x44,
+>>  };
+>> =20
+>>  /**
+>> @@ -236,4 +237,41 @@ struct liveupdate_session_get_name {
+>>  #define LIVEUPDATE_SESSION_GET_NAME					\
+>>  	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_GET_NAME)
+>> =20
+>> +/**
+>> + * enum liveupdate_session_freeze_flags - Flags for LIVEUPDATE_SESSION_=
+FREEZE
+>> + * @LIVEUPDATE_SESSION_FREEZE_COMMIT: Commit the frozen session so it i=
+s
+>> + *                                    serialized immediately and surviv=
+es
+>> + *                                    closing the session FD until rebo=
+ot.
+>> + */
+>> +enum liveupdate_session_freeze_flags {
+>> +	LIVEUPDATE_SESSION_FREEZE_COMMIT =3D 1 << 0,
+>> +};
+>> +
+>> +/**
+>> + * struct liveupdate_session_freeze - ioctl(LIVEUPDATE_SESSION_FREEZE)
+>> + * @size:  Input; sizeof(struct liveupdate_session_freeze)
+>> + * @flags: Input; Bitmask of enum liveupdate_session_freeze_flags.
+>> + *
+>> + * Freezes an outgoing session before kexec reboot. Once frozen, no fur=
+ther
+>> + * files can be preserved in the session and repeated freeze calls retu=
+rn
+>> + * -EBUSY. Calling this on an incoming session returns -EINVAL.
+>> + *
+>> + * With @flags set to 0, session lifetime stays tied to the session FD:
+>> + * closing the FD before reboot unfreezes and unpreserves the session.
+>> + *
+>> + * With %LIVEUPDATE_SESSION_FREEZE_COMMIT set, the frozen session is
+>> + * serialized immediately and ownership transfers to LUO until reboot.
+>> + * Closing the FD or another session failing to freeze during reboot wi=
+ll
+>> + * not unfreeze or unpreserve a committed session.
+>
+> Once a session is committed and its fd is closed, there's no way back. Th=
+e
+> memory stays preserved, the name returns -EEXIST, and if the update is
+> aborted the session will be handed over on whatever next kexec happens.
+>
+> How is userspace expected to recover from an aborted live update after it
+> committed some sessions? Should there be a way to reclaim or discard a
+> committed session, e.g. by reopening it by name or by a separate command?
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- drivers/resctrl/mpam_devices.c      |   9 +
- drivers/resctrl/test_mpam_devices.c | 898 ++++++++++++++++++++++++++++
- fs/resctrl/.kunitconfig             |   1 +
- 3 files changed, 908 insertions(+)
+COMMIT is specifically one-way trip, and meant as the point of no
+return. If an update is still aborted after committing, recovery
+requires a reboot. I'll document this explicitly in
+include/uapi/linux/liveupdate.h and
+Documentation/userspace-api/liveupdate.rst in v7.
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index b703b81d5..51d70f0f2 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -33,6 +33,7 @@
- 
- #include <acpi/pcc.h>
- #include <acpi/acpi_io.h>
-+#include <kunit/static_stub.h>
- 
- #include "mpam_internal.h"
- 
-@@ -3238,6 +3239,9 @@ static int mpam_access_policy_map(struct mpam_msc *msc, u16 reqpartid,
- 	};
- 	int ret;
- 
-+	KUNIT_STATIC_STUB_REDIRECT(mpam_access_policy_map, msc, reqpartid,
-+				   intpartid, write);
-+
- 	guard(mutex)(&msc->cfg_lock);
- 	ret = mpam_touch_msc(msc, __mpam_access_policy_map, &access);
- 	if (!ret && write && msc->partid_ris)
-@@ -3258,6 +3262,7 @@ struct mpam_map_update {
- 
- static u16 mpam_legacy_partid_max(void)
- {
-+	KUNIT_STATIC_STUB_REDIRECT(mpam_legacy_partid_max);
- 	return READ_ONCE(mpam_partid_max);
- }
- 
-@@ -4159,6 +4164,7 @@ static int mpam_write_ris_policy(struct mpam_msc_ris *ris, u16 intpartid,
- 	int ret;
- 
- 	lockdep_assert_held(&msc->cfg_lock);
-+	KUNIT_STATIC_STUB_REDIRECT(mpam_write_ris_policy, ris, intpartid, cfg);
- 	ret = mpam_touch_msc(msc, __mpam_write_policy_config, &write);
- 	if (!ret)
- 		ris->in_reset_state = false;
-@@ -4173,6 +4179,9 @@ static int mpam_write_policy_config(struct mpam_component *comp, u16 intpartid,
- 	struct mpam_vmsc *vmsc;
- 	int ret;
- 
-+	KUNIT_STATIC_STUB_REDIRECT(mpam_write_policy_config, comp, intpartid,
-+				   cfg);
-+
- 	list_for_each_entry_srcu(vmsc, &comp->vmsc, comp_list,
- 				 srcu_read_lock_held(&mpam_srcu)) {
- 		struct mpam_msc *msc = vmsc->msc;
-diff --git a/drivers/resctrl/test_mpam_devices.c b/drivers/resctrl/test_mpam_devices.c
-index 31871f519..3c9082c16 100644
---- a/drivers/resctrl/test_mpam_devices.c
-+++ b/drivers/resctrl/test_mpam_devices.c
-@@ -382,10 +382,908 @@ static void test_mpam_reset_msc_bitmap(struct kunit *test)
- 	mutex_unlock(&fake_msc.part_sel_lock);
- }
- 
-+struct mpam_scope_test {
-+	struct list_head classes;
-+	struct list_head mscs;
-+	struct mpam_class class;
-+	struct mpam_component components[3];
-+	struct mpam_config defaults[3];
-+	struct mpam_msc msc[2];
-+	struct mpam_vmsc vmsc[4];
-+	struct mpam_msc_ris ris[4];
-+};
-+
-+static void mpam_scope_test_finish(void *data)
-+{
-+	struct mpam_scope_test *topology = data;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(topology->components); i++)
-+		mpam_destroy_policies(&topology->components[i]);
-+	for (i = 0; i < ARRAY_SIZE(topology->msc); i++)
-+		mutex_destroy(&topology->msc[i].cfg_lock);
-+}
-+
-+static struct mpam_scope_test *mpam_scope_test_init(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology;
-+	int i;
-+
-+	topology = kunit_kzalloc(test, sizeof(*topology), GFP_KERNEL);
-+	if (!topology)
-+		return NULL;
-+
-+	INIT_LIST_HEAD(&topology->classes);
-+	INIT_LIST_HEAD(&topology->mscs);
-+	INIT_LIST_HEAD(&topology->class.components);
-+	list_add_tail(&topology->class.classes_list, &topology->classes);
-+
-+	for (i = 0; i < ARRAY_SIZE(topology->components); i++) {
-+		struct mpam_component *comp = &topology->components[i];
-+
-+		INIT_LIST_HEAD(&comp->vmsc);
-+		mpam_init_policies(comp);
-+		comp->class = &topology->class;
-+		comp->cfg = &topology->defaults[i];
-+		list_add_tail(&comp->class_list, &topology->class.components);
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(topology->msc); i++) {
-+		topology->msc[i].id = i;
-+		topology->msc[i].partid_max = 7;
-+		INIT_LIST_HEAD(&topology->msc[i].ris);
-+		mutex_init(&topology->msc[i].cfg_lock);
-+		list_add_tail(&topology->msc[i].all_msc_list, &topology->mscs);
-+	}
-+
-+	if (kunit_add_action_or_reset(test, mpam_scope_test_finish, topology))
-+		return NULL;
-+
-+	return topology;
-+}
-+
-+static void mpam_scope_test_add_ris(struct mpam_scope_test *topology, int id,
-+				    int component, int msc_id, u32 nr_intpartids)
-+{
-+	struct mpam_component *comp = &topology->components[component];
-+	struct mpam_msc_ris *ris = &topology->ris[id];
-+	struct mpam_vmsc *vmsc = &topology->vmsc[id];
-+	struct mpam_msc *msc = &topology->msc[msc_id];
-+
-+	INIT_LIST_HEAD(&vmsc->ris);
-+	vmsc->msc = msc;
-+	vmsc->comp = comp;
-+	list_add_tail(&vmsc->comp_list, &comp->vmsc);
-+
-+	ris->vmsc = vmsc;
-+	ris->nr_intpartids = nr_intpartids;
-+	if (nr_intpartids)
-+		ris->idr = MPAMF_IDR_HAS_PARTID_NRW;
-+	list_add_tail(&ris->msc_list, &msc->ris);
-+	list_add_tail(&ris->vmsc_list, &vmsc->ris);
-+}
-+
-+static void test_mpam_partid_scopes_share_msc(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 32);
-+	mpam_scope_test_add_ris(topology, 1, 1, 0, 32);
-+
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_EXPECT_NOT_NULL(test, components[0].partid_scope);
-+	KUNIT_EXPECT_PTR_EQ(test, components[0].partid_scope,
-+			    components[1].partid_scope);
-+}
-+
-+static void test_mpam_partid_scopes_independent_mscs(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 65536);
-+	mpam_scope_test_add_ris(topology, 1, 1, 1, 8);
-+
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_EXPECT_PTR_EQ(test, components[0].partid_scope, &components[0]);
-+	KUNIT_EXPECT_PTR_EQ(test, components[1].partid_scope, &components[1]);
-+	KUNIT_EXPECT_EQ(test, components[0].scope_nr_intpartids, 65536);
-+	KUNIT_EXPECT_EQ(test, components[1].scope_nr_intpartids, 8);
-+}
-+
-+static void test_mpam_partid_scopes_join_through_component(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 32);
-+	mpam_scope_test_add_ris(topology, 1, 1, 0, 32);
-+	mpam_scope_test_add_ris(topology, 2, 1, 1, 8);
-+	mpam_scope_test_add_ris(topology, 3, 2, 1, 8);
-+
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, components[1].partid_scope);
-+	KUNIT_EXPECT_PTR_EQ(test, components[0].partid_scope,
-+			    components[1].partid_scope);
-+	KUNIT_EXPECT_PTR_EQ(test, components[1].partid_scope,
-+			    components[2].partid_scope);
-+	KUNIT_EXPECT_EQ(test, components[1].partid_scope->scope_nr_intpartids, 8);
-+}
-+
-+static void test_mpam_partid_scope_excludes_direct_ris(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 32);
-+	mpam_scope_test_add_ris(topology, 1, 1, 0, 0);
-+
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_EXPECT_PTR_EQ(test, components[0].partid_scope, &components[0]);
-+	KUNIT_EXPECT_PTR_EQ(test, components[1].partid_scope, &components[1]);
-+	KUNIT_EXPECT_EQ(test, components[0].scope_nr_intpartids, 32);
-+	KUNIT_EXPECT_EQ(test, components[1].scope_nr_intpartids, 0);
-+}
-+
-+static void test_mpam_partid_scope_requires_narrowing(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 32);
-+	mpam_scope_test_add_ris(topology, 1, 1, 0, 32);
-+	mpam_scope_test_add_ris(topology, 2, 1, 1, 0);
-+
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, components[0].partid_scope);
-+	KUNIT_EXPECT_PTR_EQ(test, components[0].partid_scope,
-+			    components[1].partid_scope);
-+	KUNIT_EXPECT_EQ(test, components[0].partid_scope->scope_nr_intpartids, 0);
-+}
-+
-+static void test_mpam_policy_exhausts_shared_scope(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_policy *first, *second, *replacement;
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 3);
-+	mpam_scope_test_add_ris(topology, 1, 1, 0, 3);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	first = mpam_alloc_policy(&components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+	second = mpam_alloc_policy(&components[1]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, second);
-+
-+	KUNIT_EXPECT_EQ(test, first->intpartid, 1);
-+	KUNIT_EXPECT_EQ(test, second->intpartid, 2);
-+	KUNIT_EXPECT_EQ(test, PTR_ERR(mpam_alloc_policy(&components[0])),
-+			-ENOSPC);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_free_policy(first), 0);
-+	replacement = mpam_alloc_policy(&components[1]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, replacement);
-+	KUNIT_EXPECT_EQ(test, replacement->intpartid, 1);
-+}
-+
-+static void test_mpam_policies_use_independent_pools(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_policy *first, *second;
-+	struct mpam_component *components;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	components = topology->components;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 2);
-+	mpam_scope_test_add_ris(topology, 1, 1, 1, 2);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	first = mpam_alloc_policy(&components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+	second = mpam_alloc_policy(&components[1]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, second);
-+
-+	KUNIT_EXPECT_EQ(test, first->intpartid, 1);
-+	KUNIT_EXPECT_EQ(test, second->intpartid, 1);
-+	KUNIT_EXPECT_PTR_NE(test, first->scope, second->scope);
-+}
-+
-+static void test_mpam_policy_reserves_default_entry(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 1);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	KUNIT_EXPECT_EQ(test, PTR_ERR(mpam_alloc_policy(&topology->components[0])),
-+			-ENOSPC);
-+}
-+
-+struct mpam_map_test {
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *fail_config_comp;
-+	u16 mappings[2][8];
-+	u32 cpbm[3][4];
-+	u32 replay_cpbm[2][5];
-+	u16 mbw_max[3][4];
-+	u16 fail_reqpartid;
-+	bool fail_write;
-+	bool fail_restore;
-+	bool restoring;
-+};
-+
-+static int mpam_test_access_policy_map(struct mpam_msc *msc, u16 reqpartid,
-+				       u16 *intpartid, bool write)
-+{
-+	struct mpam_map_test *test = kunit_get_current_test()->priv;
-+	u16 *mapping;
-+
-+	if (reqpartid >= ARRAY_SIZE(test->mappings[0]))
-+		return -EINVAL;
-+	mapping = &test->mappings[msc->id][reqpartid];
-+
-+	if (!write) {
-+		*intpartid = *mapping;
-+		return 0;
-+	}
-+
-+	if (msc->id == 1 && test->restoring && test->fail_restore)
-+		return -ETIMEDOUT;
-+	*mapping = *intpartid;
-+	if (msc->id == 1 && !test->restoring && test->fail_write &&
-+	    (!test->fail_reqpartid || reqpartid == test->fail_reqpartid)) {
-+		test->restoring = true;
-+		return -ETIMEDOUT;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mpam_test_write_policy_config(struct mpam_component *comp,
-+					 u16 intpartid, struct mpam_config *cfg)
-+{
-+	struct mpam_map_test *test = kunit_get_current_test()->priv;
-+	unsigned int index = comp - test->topology->components;
-+
-+	if (intpartid >= ARRAY_SIZE(test->cpbm[0]))
-+		return -EINVAL;
-+
-+	test->cpbm[index][intpartid] = cfg->cpbm;
-+	test->mbw_max[index][intpartid] = cfg->mbw_max;
-+	if (comp == test->fail_config_comp) {
-+		test->fail_config_comp = NULL;
-+		return -ETIMEDOUT;
-+	}
-+
-+	return 0;
-+}
-+
-+static u16 mpam_test_legacy_partid_max(void)
-+{
-+	return 3;
-+}
-+
-+static struct mpam_map_test *mpam_map_test_init(struct kunit *test, bool shared)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	struct mpam_map_test *maps;
-+
-+	if (!topology)
-+		return NULL;
-+	maps = kunit_kzalloc(test, sizeof(*maps), GFP_KERNEL);
-+	if (!maps)
-+		return NULL;
-+
-+	maps->topology = topology;
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 4);
-+	mpam_scope_test_add_ris(topology, 1, shared ? 0 : 1, 1, 4);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	test->priv = maps;
-+	kunit_activate_static_stub(test, mpam_legacy_partid_max,
-+				   mpam_test_legacy_partid_max);
-+	kunit_activate_static_stub(test, mpam_access_policy_map,
-+				   mpam_test_access_policy_map);
-+	kunit_activate_static_stub(test, mpam_write_policy_config,
-+				   mpam_test_write_policy_config);
-+	return maps;
-+}
-+
-+static int mpam_map_test_bind(struct mpam_map_test *maps, u16 reqpartid,
-+			      struct mpam_policy *policy)
-+{
-+	struct mpam_scope_test *topology = maps->topology;
-+	struct mpam_policy_selection selection = {
-+		.comp = &topology->components[0],
-+		.policy = policy,
-+	};
-+
-+	return mpam_change_policy_scopes(reqpartid, &selection, 1, false,
-+					 &topology->mscs);
-+}
-+
-+static int mpam_map_test_configure(struct mpam_map_test *maps,
-+				   struct mpam_policy *policy, u32 cpbm)
-+{
-+	struct mpam_scope_test *topology = maps->topology;
-+	struct mpam_config cfg = { .cpbm = cpbm };
-+
-+	mpam_set_feature(mpam_feat_cpor_part, &cfg);
-+	return mpam_configure_policy_scope(policy, policy->scope, &cfg,
-+					   &topology->classes);
-+}
-+
-+static void test_mpam_bindings_share_policy_entry(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *comp;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	comp = &topology->components[0];
-+	policy = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 2, policy), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, policy), 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][2], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][2], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 1);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), -EBUSY);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 2, NULL), 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][2], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 1);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), -EBUSY);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, NULL), 0);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), 0);
-+}
-+
-+static void test_mpam_failed_map_restores_previous_targets(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *comp;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	comp = &topology->components[0];
-+	policy = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	maps->mappings[0][5] = 2;
-+	maps->mappings[1][5] = 3;
-+	maps->fail_write = true;
-+
-+	KUNIT_EXPECT_EQ(test, mpam_map_test_bind(maps, 5, policy), -ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 2);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 3);
-+	KUNIT_EXPECT_NULL(test, xa_load(&comp->partid_scope->policy_bindings, 5));
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), 0);
-+}
-+
-+static void test_mpam_failed_restore_prevents_entry_reuse(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *comp;
-+	struct mpam_policy *old, *new;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	comp = &topology->components[0];
-+	old = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, old);
-+	new = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, old, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, new, 7), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, old), 0);
-+	maps->fail_write = true;
-+	maps->fail_restore = true;
-+
-+	KUNIT_EXPECT_EQ(test, mpam_map_test_bind(maps, 5, new), -EIO);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 2);
-+	KUNIT_EXPECT_PTR_EQ(test, xa_load(&comp->partid_scope->policy_bindings, 5),
-+			    old);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(old), -EIO);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(new), -EIO);
-+	KUNIT_EXPECT_EQ(test, PTR_ERR(mpam_alloc_policy(comp)), -EIO);
-+}
-+
-+static void test_mpam_policy_initializes_all_scope_controls(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	mpam_scope_test_add_ris(topology, 2, 1, 0, 4);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	topology->defaults[1].cpbm = 31;
-+	mpam_set_feature(mpam_feat_cpor_part, &topology->defaults[1]);
-+	maps->mappings[0][5] = 2;
-+
-+	policy = mpam_alloc_policy(&topology->components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	KUNIT_EXPECT_EQ(test, maps->cpbm[0][1], 3);
-+	KUNIT_EXPECT_EQ(test, maps->cpbm[1][1], 31);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 2);
-+}
-+
-+static void test_mpam_failed_configuration_prevents_binding(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	policy = mpam_alloc_policy(&maps->topology->components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	maps->fail_config_comp = &maps->topology->components[0];
-+
-+	KUNIT_EXPECT_EQ(test, mpam_map_test_configure(maps, policy, 3),
-+			-ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, mpam_map_test_bind(maps, 5, policy), -EINVAL);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 0);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), 0);
-+}
-+
-+static void test_mpam_failed_policy_update_restores_controls(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_policy_config *config;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	policy = mpam_alloc_policy(&maps->topology->components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, policy), 0);
-+	maps->fail_config_comp = &maps->topology->components[0];
-+
-+	KUNIT_EXPECT_EQ(test, mpam_map_test_configure(maps, policy, 7),
-+			-ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, maps->cpbm[0][1], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 1);
-+	config = list_first_entry(&policy->configs, struct mpam_policy_config, list);
-+	KUNIT_EXPECT_EQ(test, config->cfg.cpbm, 3);
-+}
-+
-+static void test_mpam_configure_explicit_zero(struct kunit *test)
-+{
-+	struct mpam_config new = {};
-+	struct mpam_config old = {};
-+
-+	mpam_set_feature(mpam_feat_mbw_max, &new);
-+	KUNIT_EXPECT_TRUE(test, mpam_update_config(&old, &new));
-+	KUNIT_EXPECT_TRUE(test, mpam_has_feature(mpam_feat_mbw_max, &old));
-+	KUNIT_EXPECT_EQ(test, old.mbw_max, 0);
-+}
-+
-+static void test_mpam_policy_retirement_keeps_entry_on_error(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *comp;
-+	struct mpam_policy_selection selection;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	comp = &topology->components[0];
-+	selection = (struct mpam_policy_selection) { .comp = comp };
-+	policy = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, policy), 0);
-+
-+	maps->fail_write = true;
-+	KUNIT_EXPECT_EQ(test, mpam_change_policy_scopes(5, &selection, 1, true,
-+							&topology->mscs), -ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 1);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), -EBUSY);
-+
-+	maps->fail_write = false;
-+	KUNIT_ASSERT_EQ(test, mpam_change_policy_scopes(5, &selection, 1, true,
-+							&topology->mscs), 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 0);
-+	KUNIT_EXPECT_NULL(test, xa_load(&comp->partid_scope->policy_bindings, 5));
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), 0);
-+}
-+
-+static void test_mpam_retirement_restores_legacy_mapping(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_policy_selection selection;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	selection = (struct mpam_policy_selection) { .comp = &topology->components[0] };
-+	maps->mappings[0][3] = 3;
-+	maps->mappings[1][3] = 3;
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 3, NULL), 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][3], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][3], 0);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_change_policy_scopes(3, &selection, 1, true,
-+							&topology->mscs), 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][3], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][3], 3);
-+	KUNIT_EXPECT_NULL(test, xa_load(&selection.comp->partid_scope->policy_bindings, 3));
-+}
-+
-+static int mpam_test_replay_ris_policy(struct mpam_msc_ris *ris, u16 intpartid,
-+				       struct mpam_config *cfg)
-+{
-+	struct mpam_map_test *maps = kunit_get_current_test()->priv;
-+
-+	if (intpartid >= ARRAY_SIZE(maps->replay_cpbm[0]))
-+		return -EINVAL;
-+
-+	maps->replay_cpbm[ris->vmsc->msc->id][intpartid] = cfg->cpbm;
-+	return 0;
-+}
-+
-+static int mpam_test_replay(struct mpam_map_test *maps)
-+{
-+	struct mpam_msc_ris *ris = &maps->topology->ris[0];
-+	struct mpam_component *scope = ris->vmsc->comp->partid_scope;
-+	struct mpam_msc *msc = ris->vmsc->msc;
-+	int ret;
-+
-+	guard(mutex)(&mpam_policy_lock);
-+	scoped_guard(mutex, &msc->cfg_lock)
-+		ret = mpam_replay_policy_controls(ris);
-+	if (ret)
-+		return ret;
-+
-+	return mpam_replay_policy_bindings(msc, scope, msc->partid_max);
-+}
-+
-+static void test_mpam_replay_initializes_empty_policy_scope(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_scope_test *topology;
-+	struct mpam_config *legacy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	legacy = kunit_kcalloc(test, 4, sizeof(*legacy), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, legacy);
-+	topology->components[0].cfg = legacy;
-+	legacy[3].cpbm = 7;
-+	mpam_set_feature(mpam_feat_cpor_part, &legacy[3]);
-+	topology->ris[0].nr_intpartids = 5;
-+	topology->msc[0].partid_max = 7;
-+	maps->replay_cpbm[0][4] = 9;
-+	maps->mappings[0][7] = 3;
-+	kunit_activate_static_stub(test, mpam_write_ris_policy,
-+				   mpam_test_replay_ris_policy);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_test_replay(maps), 0);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][3], 7);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][4], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][3], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][7], 0);
-+}
-+
-+static void test_mpam_replay_preserves_default_and_named_groups(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_config *legacy;
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *comp;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	comp = &topology->components[0];
-+	legacy = kunit_kcalloc(test, 4, sizeof(*legacy), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, legacy);
-+	comp->cfg = legacy;
-+	legacy[0].cpbm = 15;
-+	mpam_set_feature(mpam_feat_cpor_part, &legacy[0]);
-+	legacy[3].cpbm = 7;
-+	mpam_set_feature(mpam_feat_cpor_part, &legacy[3]);
-+
-+	policy = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 2, NULL), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, policy), 0);
-+
-+	topology->ris[0].nr_intpartids = 5;
-+	topology->msc[0].partid_max = 7;
-+	maps->replay_cpbm[0][4] = 9;
-+	maps->mappings[0][2] = 2;
-+	maps->mappings[0][3] = 0;
-+	maps->mappings[0][5] = 3;
-+	maps->mappings[0][7] = 2;
-+	kunit_activate_static_stub(test, mpam_write_ris_policy,
-+				   mpam_test_replay_ris_policy);
-+
-+	KUNIT_ASSERT_EQ(test, mpam_test_replay(maps), 0);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][0], 15);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][1], 3);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][3], 7);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[0][4], 0);
-+	KUNIT_EXPECT_EQ(test, maps->replay_cpbm[1][1], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][2], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][3], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 1);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][7], 0);
-+}
-+
-+static void test_mpam_batch_bind_rolls_back_other_scopes(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, false);
-+	struct mpam_policy_selection selection[2];
-+	struct mpam_scope_test *topology;
-+	struct mpam_policy *first, *second;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	first = mpam_alloc_policy(&topology->components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+	second = mpam_alloc_policy(&topology->components[1]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, second);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, first, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, second, 7), 0);
-+	selection[0] = (struct mpam_policy_selection) { .comp = first->scope,
-+							.policy = first };
-+	selection[1] = (struct mpam_policy_selection) { .comp = second->scope,
-+							.policy = second };
-+	maps->mappings[0][5] = 2;
-+	maps->mappings[1][5] = 3;
-+	maps->fail_write = true;
-+
-+	KUNIT_EXPECT_EQ(test, mpam_change_policy_scopes(5, selection,
-+							ARRAY_SIZE(selection),
-+							false, &topology->mscs),
-+			-ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 2);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 3);
-+	KUNIT_EXPECT_NULL(test, xa_load(&first->scope->policy_bindings, 5));
-+	KUNIT_EXPECT_NULL(test, xa_load(&second->scope->policy_bindings, 5));
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(first), 0);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(second), 0);
-+}
-+
-+static void test_mpam_batch_rejects_conflicting_scope_targets(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_policy_selection selection[2];
-+	struct mpam_scope_test *topology;
-+	struct mpam_policy *policy;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	policy = mpam_alloc_policy(&topology->components[0]);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, policy);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, policy, 3), 0);
-+	selection[0] = (struct mpam_policy_selection) { .comp = policy->scope,
-+							.policy = policy };
-+	selection[1] = (struct mpam_policy_selection) { .comp = policy->scope };
-+
-+	KUNIT_EXPECT_EQ(test, mpam_change_policy_scopes(5, selection,
-+							ARRAY_SIZE(selection),
-+							false, &topology->mscs),
-+			-EINVAL);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], 0);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], 0);
-+	KUNIT_EXPECT_EQ(test, mpam_free_policy(policy), 0);
-+}
-+
-+static void test_mpam_policy_partid_limit_accepts_direct_index_ris(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	u16 limit;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 8);
-+	mpam_scope_test_add_ris(topology, 1, 1, 1, 0);
-+	topology->msc[0].partid_max = 255;
-+	topology->msc[1].partid_max = 63;
-+	scoped_guard(mutex, &mpam_list_lock) {
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+		limit = mpam_limit_policy_partids(&topology->mscs, 7);
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, limit, 63);
-+}
-+
-+static void test_mpam_policy_partid_limit_respects_identity_narrowing(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	u16 limit;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 8);
-+	mpam_scope_test_add_ris(topology, 1, 1, 1, 16);
-+	mpam_scope_test_add_ris(topology, 2, 1, 0, 0);
-+	topology->msc[0].partid_max = 255;
-+	topology->msc[1].partid_max = 255;
-+	scoped_guard(mutex, &mpam_list_lock) {
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+		limit = mpam_limit_policy_partids(&topology->mscs, 7);
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, limit, 15);
-+}
-+
-+static void test_mpam_unknown_narrowing_preserves_legacy_bound(struct kunit *test)
-+{
-+	struct mpam_scope_test *topology = mpam_scope_test_init(test);
-+	u16 limit;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, topology);
-+	mpam_scope_test_add_ris(topology, 0, 0, 0, 8);
-+	mpam_scope_test_add_ris(topology, 1, 1, 1, 0);
-+	topology->ris[1].idr |= MPAMF_IDR_HAS_PARTID_NRW;
-+	topology->msc[0].partid_max = 255;
-+	topology->msc[1].partid_max = 255;
-+	scoped_guard(mutex, &mpam_list_lock) {
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+		limit = mpam_limit_policy_partids(&topology->mscs, 7);
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, limit, 7);
-+}
-+
-+static void test_mpam_batch_bind_restores_other_requests(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_policy_selection selection;
-+	struct mpam_policy_binding bindings[2];
-+	struct mpam_component *comp;
-+	struct mpam_policy *old, *next;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	comp = &maps->topology->components[0];
-+	old = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, old);
-+	next = mpam_alloc_policy(comp);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, next);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, old, 3), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_configure(maps, next, 7), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 5, old), 0);
-+	KUNIT_ASSERT_EQ(test, mpam_map_test_bind(maps, 6, old), 0);
-+
-+	selection = (struct mpam_policy_selection) { .comp = comp, .policy = next };
-+	bindings[0] = (struct mpam_policy_binding) {
-+		.reqpartid = 5, .selection = &selection, .count = 1,
-+	};
-+	bindings[1] = bindings[0];
-+	bindings[1].reqpartid = 6;
-+	maps->fail_write = true;
-+	maps->fail_reqpartid = 6;
-+
-+	ret = mpam_change_policy_sets(bindings, ARRAY_SIZE(bindings), &maps->topology->mscs);
-+	KUNIT_EXPECT_EQ(test, ret, -ETIMEDOUT);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][5], old->intpartid);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][5], old->intpartid);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[0][6], old->intpartid);
-+	KUNIT_EXPECT_EQ(test, maps->mappings[1][6], old->intpartid);
-+	KUNIT_EXPECT_EQ(test, old->nr_bindings, 2);
-+	KUNIT_EXPECT_EQ(test, next->nr_bindings, 0);
-+}
-+
-+static void test_mpam_compose_controls_in_shared_entry(struct kunit *test)
-+{
-+	struct mpam_map_test *maps = mpam_map_test_init(test, true);
-+	struct mpam_policy_control controls[2] = {};
-+	struct mpam_policy *first, *same, *different;
-+	struct mpam_scope_test *topology;
-+	struct mpam_component *policy_scope;
-+	unsigned int count = ARRAY_SIZE(controls);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, maps);
-+	topology = maps->topology;
-+	mpam_scope_test_add_ris(topology, 2, 1, 0, 4);
-+	scoped_guard(mutex, &mpam_list_lock)
-+		mpam_build_partid_scopes(&topology->classes, &topology->mscs);
-+
-+	policy_scope = topology->components[0].partid_scope;
-+	controls[0].comp = &topology->components[0];
-+	controls[0].cfg.cpbm = 3;
-+	mpam_set_feature(mpam_feat_cpor_part, &controls[0].cfg);
-+	controls[1].comp = &topology->components[1];
-+	controls[1].cfg.mbw_max = 60;
-+	mpam_set_feature(mpam_feat_mbw_max, &controls[1].cfg);
-+
-+	scoped_guard(mutex, &mpam_policy_lock) {
-+		first = mpam_get_shared_policy_locked(policy_scope, controls, count,
-+						      &topology->classes);
-+		same = mpam_get_shared_policy_locked(policy_scope, controls, count,
-+						     &topology->classes);
-+		controls[1].cfg.mbw_max = 30;
-+		different = mpam_get_shared_policy_locked(policy_scope, controls, count,
-+							  &topology->classes);
-+	}
-+
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, different);
-+	KUNIT_EXPECT_PTR_EQ(test, first, same);
-+	KUNIT_EXPECT_NE(test, first->intpartid, different->intpartid);
-+	KUNIT_EXPECT_EQ(test, maps->cpbm[0][first->intpartid], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mbw_max[1][first->intpartid], 60);
-+	KUNIT_EXPECT_EQ(test, maps->cpbm[0][different->intpartid], 3);
-+	KUNIT_EXPECT_EQ(test, maps->mbw_max[1][different->intpartid], 30);
-+}
-+
- static struct kunit_case mpam_devices_test_cases[] = {
- 	KUNIT_CASE(test_mpam_reset_msc_bitmap),
- 	KUNIT_CASE(test_mpam_enable_merge_features),
- 	KUNIT_CASE(test__props_mismatch),
-+	KUNIT_CASE(test_mpam_partid_scopes_share_msc),
-+	KUNIT_CASE(test_mpam_partid_scopes_independent_mscs),
-+	KUNIT_CASE(test_mpam_partid_scopes_join_through_component),
-+	KUNIT_CASE(test_mpam_partid_scope_excludes_direct_ris),
-+	KUNIT_CASE(test_mpam_partid_scope_requires_narrowing),
-+	KUNIT_CASE(test_mpam_policy_exhausts_shared_scope),
-+	KUNIT_CASE(test_mpam_policies_use_independent_pools),
-+	KUNIT_CASE(test_mpam_policy_reserves_default_entry),
-+	KUNIT_CASE(test_mpam_bindings_share_policy_entry),
-+	KUNIT_CASE(test_mpam_failed_map_restores_previous_targets),
-+	KUNIT_CASE(test_mpam_failed_restore_prevents_entry_reuse),
-+	KUNIT_CASE(test_mpam_policy_initializes_all_scope_controls),
-+	KUNIT_CASE(test_mpam_failed_configuration_prevents_binding),
-+	KUNIT_CASE(test_mpam_failed_policy_update_restores_controls),
-+	KUNIT_CASE(test_mpam_configure_explicit_zero),
-+	KUNIT_CASE(test_mpam_policy_retirement_keeps_entry_on_error),
-+	KUNIT_CASE(test_mpam_retirement_restores_legacy_mapping),
-+	KUNIT_CASE(test_mpam_replay_initializes_empty_policy_scope),
-+	KUNIT_CASE(test_mpam_replay_preserves_default_and_named_groups),
-+	KUNIT_CASE(test_mpam_batch_bind_rolls_back_other_scopes),
-+	KUNIT_CASE(test_mpam_batch_bind_restores_other_requests),
-+	KUNIT_CASE(test_mpam_compose_controls_in_shared_entry),
-+	KUNIT_CASE(test_mpam_batch_rejects_conflicting_scope_targets),
-+	KUNIT_CASE(test_mpam_policy_partid_limit_accepts_direct_index_ris),
-+	KUNIT_CASE(test_mpam_policy_partid_limit_respects_identity_narrowing),
-+	KUNIT_CASE(test_mpam_unknown_narrowing_preserves_legacy_bound),
- 	{}
- };
- 
-diff --git a/fs/resctrl/.kunitconfig b/fs/resctrl/.kunitconfig
-index e3340f3a8..f17a73297 100644
---- a/fs/resctrl/.kunitconfig
-+++ b/fs/resctrl/.kunitconfig
-@@ -2,5 +2,6 @@ CONFIG_KUNIT=y
- CONFIG_ARM64_MPAM=y
- CONFIG_ARM64_MPAM_DRIVER=y
- CONFIG_ARM64_MPAM_RESCTRL_FS=y
-+CONFIG_MPAM_KUNIT_TEST=y
- CONFIG_RESCTRL_FS=y
- CONFIG_RESCTRL_FS_KUNIT_TEST=y
--- 
-2.39.2 (Apple Git-143)
+>
+>> + *
+>> + * Return: 0 on success, negative error code on failure.
+>> + */
+>> +struct liveupdate_session_freeze {
+>> +	__u32		size;
+>> +	__u32		flags;
+>> +};
+>> +
+>> +#define LIVEUPDATE_SESSION_FREEZE					\
+>> +	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_FREEZE)
+>> +
+>>  #endif /* _UAPI_LIVEUPDATE_H */
+>> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+>> index cdd3c466e5ac3..2cbac44d37cce 100644
+>> --- a/kernel/liveupdate/luo_file.c
+>> +++ b/kernel/liveupdate/luo_file.c
+>> @@ -31,9 +31,8 @@
+>>   *   - unpreserve(): Cleans up any resources allocated by .preserve(), =
+called
+>>   *     if the preservation process is aborted before the reboot (i.e. s=
+ession is
+>>   *     closed).
+>> - *   - freeze(): A final pre-reboot opportunity to prepare the state fo=
+r kexec.
+>> - *     We are already in reboot syscall, and therefore userspace cannot=
+ mutate
+>> - *     the file anymore.
+>> + *   - freeze(): Prepares the final state for kexec, invoked either on =
+an
+>
+> GitHub Copilot <copilot@localhost>:
+>
+> The removed sentence was the only place documenting what .freeze() may
+> assume. With early freeze userspace still has the files and can keep usin=
+g
+> them after freeze returns. For example, memfd_luo_freeze() snapshots f_po=
+s,
+> and the memfd documentation says the current file position is preserved,
+> which is no longer true if the file is used after the freeze.
+>
+> memfd is fine otherwise because size and folios are pinned at preserve ti=
+me,
+> but please spell out in the liveupdate_file_ops kernel-doc that a file ma=
+y
+> be accessed after .freeze() and that handlers must not rely on it being
+> quiescent.
 
+Good catch. Even today kernel_kexec() calls liveupdate_reboot() without
+freezing userspace, so f_pos can already change during or after
+.freeze() if userspace is not quiesced before kexec. In v7 I'll update
+struct liveupdate_file_ops and luo_file.c to state that files may be
+accessed concurrently with or after .freeze() and that handlers must not
+rely on them being quiescent, and clarify in mm/memfd_luo.c that the
+file position is captured at freeze time.
+
+>> + *     explicit session freeze or during the reboot() syscall.
+>>   *   - unfreeze(): Undoes the actions of .freeze(), called if the live =
+update
+>>   *     is aborted after the freeze phase.
+>>   *   - retrieve(): Reconstructs the file in the new kernel from the pre=
+served
+>> @@ -48,7 +47,7 @@
+>>   *    handler, calls its .preserve() operation, and creates an internal=
+ &struct
+>>   *    luo_file to track the live state.
+>>   *
+>> - * 2. Freeze (Pre-Reboot): Just before the kexec, luo_file_freeze() is =
+called.
+>> + * 2. Freeze (Pre-Reboot): When a session freezes, luo_file_freeze() is=
+ called.
+>>   *    It iterates through all preserved files, calls their respective .=
+freeze()
+>>   *    operation, and serializes their final metadata (compatible string=
+, token,
+>>   *    and data handle) into a contiguous memory block for KHO.
+>> @@ -77,12 +76,15 @@
+>>   *    descriptor), the session's release handler calls
+>>   *    luo_file_unpreserve_files(). This invokes the .unpreserve() callb=
+ack on
+>>   *    all preserved files, ensuring all allocated resources are cleaned=
+ up and
+>> - *    returning the system to a clean state.
+>> + *    returning the system to a clean state. If the session was frozen =
+early
+>> + *    without committing, its files are unfrozen first. Committed sessi=
+ons stay
+>> + *    preserved until reboot even after the session FD is closed.
+>>   *
+>>   * 2. Freeze Failure: During the reboot() syscall, if any handler's .fr=
+eeze()
+>>   *    op fails, the .unfreeze() op is invoked on all previously *succes=
+sful*
+>>   *    freezes to roll back their state. The reboot() syscall then retur=
+ns an
+>> - *    error to userspace, canceling the live update.
+>> + *    error to userspace, canceling the live update. On an explicit ses=
+sion
+>> + *    freeze, only that session's frozen files are rolled back via .unf=
+reeze().
+>>   *
+>>   * 3. Finish Failure: In the new kernel, if a handler's .finish() op fa=
+ils,
+>>   *    the luo_file_finish() operation is aborted. LUO retains ownership=
+ of
+>> @@ -457,9 +459,9 @@ static void __luo_file_unfreeze(struct luo_file_set =
+*file_set,
+>>   * luo_file_freeze - Freezes all preserved files and serializes their m=
+etadata.
+>>   * @file_set: The file_set whose files are to be frozen.
+>>   *
+>> - * This function is called from the reboot() syscall path, just before =
+the
+>> - * kernel transitions to the new image via kexec. Its purpose is to per=
+form the
+>> - * final preparation and serialization of all preserved files in the fi=
+le_set.
+>> + * This function is called on explicit session freeze or from the reboo=
+t()
+>> + * syscall path to perform final preparation and serialization of all
+>> + * preserved files in the file_set.
+>>   *
+>>   * It iterates through each preserved file in FIFO order (the order of
+>>   * preservation) and performs two main actions:
+>> @@ -476,13 +478,12 @@ static void __luo_file_unfreeze(struct luo_file_se=
+t *file_set,
+>>   *
+>>   * Error Handling (Rollback):
+>>   * This function is atomic. If any handler's .freeze() operation fails,=
+ the
+>> - * entire live update is aborted. The __luo_file_unfreeze() helper is
+>> - * immediately called to invoke the .unfreeze() op on all files that we=
+re
+>> - * successfully frozen before the point of failure, rolling them back t=
+o a
+>> - * running state. The function then returns an error, causing the reboo=
+t()
+>> - * syscall to fail.
+>> + * __luo_file_unfreeze() helper is immediately called to invoke the .un=
+freeze()
+>> + * op on all files that were successfully frozen before the point of fa=
+ilure,
+>> + * rolling them back to an unfrozen state, and an error is returned to =
+the
+>> + * caller, canceling the live update if called from the reboot() path.
+>>   *
+>> - * Context: Called only from the liveupdate_reboot() path.
+>> + * Context: Called on explicit session freeze or from liveupdate_reboot=
+().
+>>   * Return: 0 on success, or a negative errno on failure.
+>>   */
+>>  int luo_file_freeze(struct luo_file_set *file_set)
+>> @@ -532,15 +533,15 @@ int luo_file_freeze(struct luo_file_set *file_set)
+>>   * @file_set: The file_set whose files are to be unfrozen.
+>>   *
+>>   * This function rolls back the state of all files in a file_set after =
+the
+>> - * freeze phase has begun but must be aborted. It is the counterpart to
+>> - * luo_file_freeze().
+>> + * freeze phase has begun. It is the counterpart to luo_file_freeze().
+>>   *
+>>   * It invokes the __luo_file_unfreeze() helper with a NULL argument, wh=
+ich
+>>   * signals the helper to iterate through all files in the file_set, cal=
+l their
+>>   * respective .unfreeze() handler callbacks, and clear the serialized b=
+locks.
+>>   *
+>>   * Context: This is called when the live update is aborted during
+>> - *          the reboot() syscall, after luo_file_freeze() has been call=
+ed.
+>> + *          the reboot() syscall, after luo_file_freeze() has been call=
+ed,
+>> + *          or when a frozen uncommitted session is released before kex=
+ec.
+>>   */
+>>  void luo_file_unfreeze(struct luo_file_set *file_set)
+>>  {
+>> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_in=
+ternal.h
+>> index 3d948279f018c..bd3f0d1926218 100644
+>> --- a/kernel/liveupdate/luo_internal.h
+>> +++ b/kernel/liveupdate/luo_internal.h
+>> @@ -66,6 +66,8 @@ struct luo_file_set {
+>>   *              retrieved by a consumer in the new kernel.
+>>   * @serialized: A boolean flag indicating whether this outgoing session=
+ has
+>>   *              been serialized into KHO.
+>> + * @user_frozen: A boolean flag indicating whether this session has bee=
+n
+>> + *               frozen explicitly from userspace.
+>>   * @file_set:   A set of files that belong to this session.
+>>   * @mutex:      protects fields in the luo_session.
+>>   */
+>> @@ -74,6 +76,7 @@ struct luo_session {
+>>  	struct list_head list;
+>>  	bool retrieved;
+>>  	bool serialized;
+>> +	bool user_frozen;
+>>  	struct luo_file_set file_set;
+>>  	struct mutex mutex;
+>>  };
+>> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_ses=
+sion.c
+>> index 013386534b698..bf58718fa61ba 100644
+>> --- a/kernel/liveupdate/luo_session.c
+>> +++ b/kernel/liveupdate/luo_session.c
+>> @@ -34,10 +34,11 @@
+>>   * 1.  Creation: A userspace agent calls `luo_session_create()` to crea=
+te a
+>>   *     new, empty session and receives a file descriptor for it.
+>>   *
+>> - * 2.  Serialization: When the `reboot(LINUX_REBOOT_CMD_KEXEC)` syscall=
+ is
+>> - *     made, `luo_session_serialize()` is called. It iterates through a=
+ll
+>> - *     active sessions and writes their metadata into a memory area pre=
+served
+>> - *     by KHO.
+>> + * 2.  Serialization: Sessions may be frozen ahead of reboot via
+>> + *     `LIVEUPDATE_SESSION_FREEZE`, and optionally committed to seriali=
+ze
+>> + *     their metadata into KHO immediately so they survive closing the =
+FD.
+>> + *     When `reboot(LINUX_REBOOT_CMD_KEXEC)` is called,
+>> + *     `luo_session_serialize()` freezes and serializes any remaining s=
+essions.
+>>   *
+>>   * 3.  Deserialization (in new kernel): After kexec, `luo_session_deser=
+ialize()`
+>>   *     runs, reading the serialized data and creating a list of `struct
+>> @@ -254,12 +255,21 @@ static int luo_session_finish_one(struct luo_sessi=
+on *session)
+>>  static void luo_session_unfreeze_one(struct luo_session *session)
+>>  {
+>>  	guard(mutex)(&session->mutex);
+>> -	luo_file_unfreeze(&session->file_set);
+>> +	/*
+>> +	 * Only unfreeze sessions that were auto-frozen by
+>> +	 * luo_session_freeze_one(); sessions frozen explicitly by
+>> +	 * userspace stay frozen until the session FD is closed.
+>> +	 */
+>> +	if (!session->user_frozen)
+>> +		luo_file_unfreeze(&session->file_set);
+>>  }
+>> =20
+>>  static int luo_session_freeze_one(struct luo_session *session)
+>>  {
+>>  	guard(mutex)(&session->mutex);
+>> +	if (session->user_frozen)
+>> +		return 0;
+>> +
+>>  	return luo_file_freeze(&session->file_set);
+>>  }
+>> =20
+>> @@ -280,8 +290,13 @@ static int luo_session_release(struct inode *inodep=
+, struct file *filep)
+>>  		}
+>>  		sh =3D &luo_session_global.incoming;
+>>  	} else {
+>> -		scoped_guard(mutex, &session->mutex)
+>> +		scoped_guard(mutex, &session->mutex) {
+>> +			if (session->serialized)
+>> +				return 0;
+>> +			if (session->user_frozen)
+>> +				luo_file_unfreeze(&session->file_set);
+>>  			luo_file_unpreserve_files(&session->file_set);
+>> +		}
+>>  		sh =3D &luo_session_global.outgoing;
+>>  	}
+>> =20
+>> @@ -298,6 +313,9 @@ static int luo_session_preserve_fd(struct luo_sessio=
+n *session,
+>>  	int err;
+>> =20
+>>  	guard(mutex)(&session->mutex);
+>> +	if (session->user_frozen)
+>> +		return -EBUSY;
+>> +
+>>  	err =3D luo_preserve_file(&session->file_set, argp->token, argp->fd);
+>>  	if (err)
+>>  		return err;
+>> @@ -371,11 +389,50 @@ static int luo_session_get_name(struct luo_session=
+ *session,
+>>  	return luo_ucmd_respond(ucmd, sizeof(*argp));
+>>  }
+>> =20
+>> +static int luo_session_freeze(struct luo_session *session,
+>> +			      struct luo_ucmd *ucmd)
+>> +{
+>> +	struct liveupdate_session_freeze *argp =3D ucmd->cmd;
+>> +	int err;
+>> +
+>> +	if (argp->flags & ~LIVEUPDATE_SESSION_FREEZE_COMMIT)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	scoped_guard(mutex, &session->mutex) {
+>> +		if (session->user_frozen)
+>> +			return -EBUSY;
+>
+> This means that a session frozen without COMMIT can never be committed. A
+> VMM that freezes early to shorten the blackout time has to decide right
+> then whether the session is handed off.
+>
+> Can we allow COMMIT on a session that is user_frozen but not yet
+> serialized? That would let userspace freeze early and commit later, which
+> looks like a more natural flow.
+
+In v7 I'll allow LIVEUPDATE_SESSION_FREEZE_COMMIT on a session that is
+user_frozen and not yet serialized, and return -EBUSY only for repeated
+flags =3D=3D 0 calls or already-committed sessions. I'll cover the two-step
+flow in the selftests as well.
+
+>> +
+>> +		err =3D luo_file_freeze(&session->file_set);
+>> +		if (err)
+>> +			return err;
+>> +
+>> +		err =3D luo_ucmd_respond(ucmd, sizeof(*argp));
+>> +		if (err) {
+>> +			luo_file_unfreeze(&session->file_set);
+>> +			return err;
+>> +		}
+>> +
+>> +		session->user_frozen =3D true;
+>> +	}
+>> +
+>> +	if (argp->flags & LIVEUPDATE_SESSION_FREEZE_COMMIT) {
+>> +		struct luo_session_header *sh =3D &luo_session_global.outgoing;
+>> +
+>> +		guard(rwsem_write)(&sh->rwsem);
+>> +		guard(mutex)(&session->mutex);
+>> +
+>> +		luo_session_serialize_one(session);
+>
+> The response is already copied to userspace above and
+> luo_session_serialize_one() returns void, so if it fails the ioctl still
+> reports success.=20
+>
+> AFAIU the failure there is a WARN that shouldn't happen because the
+> capacity is reserved in sh->count, so this is minor, but having
+> luo_session_serialize_one() return an error and responding after the
+> commit would be cleaner.
+
+Agreed. I will address this in v7.
+
+--=20
+Pasha
