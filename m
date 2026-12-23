@@ -1,74 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.8.197.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035198;
-	b=t1tiLJqwvRcZKpfyIqQkBiZC9kXvRx0bZE+2CoABPLzdzyPgck4svVE2qM/UvsjH5nD5
-	 T8cem2JN13YnWqwbcmAv74eQYIhs5ZlYpw4thNqqs5GZPu6AqVis8Wd1BwFmsIxD/UZEt
-	 hsecHtVpz4Pzk4K9Qes6uGAe8JMLsIA2oY2yG5wKaQsmOiBp6G7YubP4HjgdZaPctTQt7
-	 AjoqZMoDyMHellvTGNVkL0a/5wC6sl956z5dZJeYzbokHLw8NDbM7GOMw4RpBgWny7f2y
-	 ZwnSrKKpUUhVk8DFMTKMca1uureePwe6wozYq9lRdbHwihk5jEgfXLelJWUoupj3Yvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035198;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Spamd-Bar;
-	bh=cHycn71u/b3IcyP2WIyHyzHhoIy3l56qd/d6YYQlDKA=;
-	b=kAkajRV/axxBi6XL6Ay/444Wcm5f0EirVOsgsXNrWcmrwWQiz1V7lPOxr5igRIL8dk5G
-	 JBb3skGVQ8jQQteiG6ye7DIGG8BPYYJFkqtwshrZMYrn6rGCslfmwW6kEnGTDNyuKoTIK
-	 wrF536+BkgAQt3yG4V8xXS/eADDt0jcP7l3JX+S7n16mtlluoomBkLw5UIQ7HpSkwqQHT
-	 7hn28uHa1epIcdlNanxXx37sfh6MbqUzUbYhX/FSvj/Y6x0ju2UwDQcdn6L33BUMkMvQ2
-	 c/cvHVJYZWw5TEw4jzsQpLax2QOysZrQKsTsWpGCJht0Cevw0VJI4Rth6nIFL4IsB3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=polit.no;
-	spf=pass smtp.mailfrom=polit.no;
-	dkim=pass header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=YAwCiVVm;
-	arc=none smtp.remote-ip=185.8.197.176
-Received: from mx.antonionapolitano.net (unknown [185.8.197.176])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798036615;
+	b=3NmltVBNYuIVOtUAKeGqFNqPf/44qt5yhuZpbwsXSQuP7c5LrhdN0UZKcI8KLVtnu0OI
+	 2Q3x7sD0zZ4+fOQ5EiXD1ND5i72942cmytY0V0JzepgT8x7zZL4U6xR0UppW3X5to18Q2
+	 O4bUPiTUPwSa6bpFm+eCjQqJdalLzoIpaPrz8V6z7zo0CCk9uraJV0SbdTsoEN84luvzq
+	 bmH+HUi+yZA/H1stuWIk2j1UbkQ+exTgiDgehshmFhUmHVCRHInN8JIiJRLGwM4jlK9qI
+	 Lz4oeIlqHXSTOb1eRZ92P6IhIUnBpnWcKAILiVEaV9l2nJQHMdxoSlKif/A5B3nC5aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036615;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	b=2QEuO3CeDHUPp2YeebSj9BF4UDZvuIIgmZ3iS/kX51TO9FSEHWkmnpoYruJQ380SSNtw
+	 cSPnml+CpEDglPOomDiS/bHz8hMa99MRznAbiAsisAvmb0UNewHqSWgXYrbWiQHjHFcnq
+	 /kUWzJQXj+6UCmhG7uTe3OUL24nH4opNVJgKxf4ePFGKCtee9gcVLUIaWzft6IqoKs6PD
+	 CSmBrNStZ8FhDOzfmsjEImqnQRrCdMaI2wgST7kS04vNwdf2orj7tqaRkATizdem+CQaE
+	 wpmmKo2A+YZQMqDUK66mvOXaYYbdB8/X0ua/tR2W5scDkHwrgM1+1nONv05t1GdcoiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UatSgcpd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44098606A337;
+	Wed, 23 Dec 2026 14:36:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UatSgcpd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798036615;
+	b=icTeihBAFIf/5BOG7KEweydEctYOEHlNIM2miOpFe1hQgmFvs48z7C0QfD7VEFf1CxQO
+	 O9Qs9ox6Kz9ui8OyD20L/CSlxRQeDjk5ST0yF5f5c+Uzc4WF2aNh/1InekCFysnXpQYCN
+	 eqaqZCO3+wnOK74de1EWQq5N3vLe1D2gVy3uVikIVECX8LW+W4xTU3+3ht+4ana5G0LgS
+	 R4qm04BhBq9Qu/ceA0m2T+s9XsR+NHnNuUk7bSX/ff68yHvZ8qLEiBL6nT6ZvBY6vsuhr
+	 Pe43C5tKDDhFmwS4sWaC2E34AoVnRo4mhseRf3qmvW/QeaVsWNZjOiq+NZa+pccGqOQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798036615;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	b=xF6s9m7hyfS9Z0vyICQ/GnrSu3dhIQuYBDhhziulHcSnTAEkK63b1LRQvOrZCk6W65hp
+	 miz1978Gnxz7vgZTBKugvb8EgL+d2BDP5Z9bZjdyAoJk7Ai3GLO6ToKuZ6/HokyN8jtmK
+	 E+uundg8K0Alky5xP/GrDsALxKLhGPpk+tXdC2Dffb5fUhXPtckSTIFYGqFYXV37meBdS
+	 UxnU79xV/TvF16BqvGTUSopHH3w/NZgvse4t5vTsSudpfnAdYqEUP6adOP+nw68zbwETa
+	 Xy30ii/RavnYIOYb5kFwc7HocLMwgVBX7CHM148kURhb8dp88LZTUqnc4DDg6npbSPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9154606A333;
-	Wed, 23 Dec 2026 14:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9154606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=polit.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polit.no
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=YAwCiVVm
-From: Antonio Napolitano <anton@polit.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polit.no; s=dkim;
-	t=1798035188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cHycn71u/b3IcyP2WIyHyzHhoIy3l56qd/d6YYQlDKA=;
-	b=YAwCiVVmvnn5eRO40N854l2PKWhF5WzzuYxGTwmaULi3Twn73yuYpxHpoiDLchtZwByWl+
-	ULijsxt0o4k2hhHYiNBEjqOLl0Q0vd724uLihlaGpC8zO8Sz4lBM/5oRWYcsVuC7IuDDNm
-	cprAFYw4X1H9OdRGWrEpI7K+PBFZryN8Pt90jRFZ4gXP60TF1olU/+feLuCoBliV4wwZ/9
-	7Cte6s875imuemfivxpp00hG72XZ3KPBsDOjTQZhHUpBoBR1cVuO5XZvM6rSQmkHtgDQ1n
-	1QxhEBbor8KaPqXEo0kxMAzvZqvX566Fx25JU3nRta+2FcL/FUkxmBlWQbFFUQ==
-Authentication-Results: mx.antonionapolitano.net;
-	auth=pass smtp.mailfrom=anton@polit.no
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	Dengjun Su <dengjun.su@mediatek.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/7] sched: Keep the exec_start of a running task in normalize_rt_tasks()
-Date: Wed, 23 Dec 2026 15:13:05 +0100
-Message-ID: <20261223141305.3980283-1-anton@polit.no>
-In-Reply-To: <20261210144311.615876-2-mathieu.desnoyers@efficios.com>
-References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com> <20261210144311.615876-2-mathieu.desnoyers@efficios.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BE131F000E7;
+	Wed, 23 Dec 2026 14:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798036615;
+	bh=q+k/PS3dHW809iNXytvm2jxCwUQSJ3SV1Pv3UpoGgsc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UatSgcpdpr2tKNf2QToDfHCDIUaF20wOe7mPH01X+RdOWwv/GRyql0SWScuOneyjN
+	 FJzY7h6JVooRMEcFRum9jG7Rx7pqY6BOkPNg3mv6GL87eKzFFTQeGwgmUfgWAyFLI6
+	 u1uYMsvDZnJ0k/04QeVTB04Wpp+fjhMyjPhNbbVBf3w4jiOQaSjzu1yJzSTqjTxQjr
+	 XtraLAMPnuvit5eO9JdfnvHaOMWOh/1rx9FovPqgYPfIj04KMKa58txZ6efhYm6q7+
+	 7+ogMnBbN7sao+Z6R9043lACz6eEEsM3U6qHicWOKSWTfBzEBYgbFOK0z5FrMXvvTM
+	 SpLQ7/hjKbTBQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DE17457006;
+	Wed, 23 Dec 2026 14:36:53 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Subject: [PATCH 0/2] mm: zswap: stop usage from growing far past
+ memory.zswap.max
+Date: Wed, 23 Dec 2026 23:36:53 +0900
+Message-Id: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,83 +84,60 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Bar: /
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIXcK2sC/x3MSwqAMAwA0atI1gZMKgpeRVzUGjWIH1rQonh3i
+ 8u3mHkgiFcJ0GQPeDk16L4lUJ6Bm+02CeqQDFxwRcwG73DZA1cb0YubxS1YjyX1RGxM5SB1h5d
+ R4/9su/f9ANY8d+djAAAA
+To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Joanne Koong <joannelkoong@gmail.com>, 
+ =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
+ Hao Jia <jiahao.kernel@gmail.com>, 
+ "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798036613; l=941;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=mPjL1/tgvbwEgj1Por37tmyG+Bf3Gi4zQtjYJf8v0e4=;
+ b=mELspb4+ssdaPH3NWReLVSuDH3buLPPvCZiYQFU7gaGzq5uRFriaK1tFvO4ry9hsQBy9eIyl5
+ W/xIWVggy7lDcQ+qBWs9bAa605pcWPfsp+Q2Vvu/6AMt7NQaQyw37UD
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 
-Hi Mathieu,
+Mostly with large folios, zswap usage can grow far past
+memory.zswap.max. Patch 1 fixes that and patch 2 adds a test.
 
-On Thu, 10 Dec 2026 09:43:04 -0500, Mathieu Desnoyers wrote:
-> A task which is not running gets a new exec_start when it is next
-> picked. A running task does not. Its next runtime update charges it the
-> time since boot.
->
-> In testing at about 60s of uptime, sysrq-n had these effects:
+In 220 runs of test_zswap per kernel, with the zswap shrinker off, the
+new test failed 219 times without patch 1 and passed 219 times with it.
+In the remaining run on each kernel, the program was OOM killed in
+test_no_invasive_cgroup_shrink, which puts the program itself under a
+memory.max of 2M.
 
-With a longer uptime the same bug panics the machine. I hit it on a
-32-CPU x86-64 desktop running 7.3.10 with PREEMPT_RT, up for 88782s,
-less than 1ms after sysrq-n:
+---
+Daejun Park (2):
+      mm: zswap: check memory.zswap.max again after writeback
+      selftests/cgroup: test memory.zswap.max with THP swapout
 
-  sysrq: Nice All RT Tasks
-  BUG: kernel NULL pointer dereference, address: 0000000000000069
-  RIP: 0010:pick_task_fair+0x43/0xd0
-  Call Trace:
-   __pick_next_task
-   __schedule
-   schedule_rtlock
-   rtlock_slowlock_locked
-   rt_spin_lock
-   lru_gen_rotate_memcg
+ mm/zswap.c                                  |   2 +-
+ tools/testing/selftests/cgroup/test_zswap.c | 134 ++++++++++++++++++++++++++++
+ 2 files changed, 135 insertions(+), 1 deletion(-)
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-zswap-max-recheck-7f41b112336c
 
-pick_eevdf() returned NULL, and pick_next_entity() read
-se->sched_delayed. That kernel was tainted, so I reproduced it in a VM
-with untainted vanilla kernels.
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
 
-avg_vruntime() and vruntime_eligible() multiply the key of curr by its
-weight. After sysrq-n that product is about delta_exec << 20, whatever
-the nice level. When delta_exec is the time since boot, it overflows
-s64 after 2^43 ns, about 2h26m. The weighted sum is then wrong, and it
-can happen that no entity is eligible.
 
-The guests have 2 or 4 CPUs, with three tasks pinned to each: two spin,
-and one spins and sleeps in short turns. The tasks are in two cgroups
-with the cpu controller enabled, and the kernels use a minimal config.
-The guest runs "echo n > /proc/sysrq-trigger" once without the patch,
-and three times with it. I did not wait for a real uptime: the host
-adds it to __sched_clock_offset through the gdb stub before the tasks
-start. The kernel image is not modified.
-
-                                  guests that panicked
-  uptime                          unpatched   patch 1/7
-  5s to 8705s                     0 of 5      0 of 2
-  8905s to 88787s                 26 of 26    0 of 24
-  13005s, no sysrq-n              0 of 4      -
-
-That fits the limit of 8796s: on 7.3.10 and on mainline, the guest
-survived at 8705s and panicked at 8905s. At 8005s and 8705s, the
-WARN_ON_ONCE() in __sum_w_vruntime_add() fired instead.
-
-The panic is not certain. In two earlier unpatched runs with 2 CPUs,
-the guest at 88782s survived, and the one at 20000s got stuck instead.
-
-The kernels were 7.3.10 and 7.4, each with and without PREEMPT_RT, and
-mainline at 204d9a62039b with PREEMPT_RT. PREEMPT_RT is not needed. 7.4
-with PREEMPT_RT was also tested with lockdep: it panics without the
-patch, and prints no warning with it. I tested only patch 1, not the
-rest of the series.
-
-By reading only: the weights in these sums are not scaled down since
-commit 4823725d9d1d ("sched/fair: Increase weight bits for
-avg_vruntime"), in v7.1. Before it, the overflow should need 1024 times
-the uptime, about 104 days.
-
-It may be worth mentioning the panic in the changelog. Patch 1 applies
-and fixes the panic on its own, so I would be glad to see it go in
-without waiting for the rest of the series.
-
-An LLM helped with the analysis and the test setup. I have gone
-through both myself.
-
-Tested-by: Antonio Napolitano <anton@polit.no>
-
-Thanks,
-Antonio Napolitano
