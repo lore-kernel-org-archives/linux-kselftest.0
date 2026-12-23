@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017008;
-	b=q+n9+6TfPd/bz1/bm8izO52Z87c0G8q0HEY8FAEkJFku4Pu1vuP1xIkk7Z8GqboflKeY
-	 5ynjLlNrWsfG5pmkWAbkyVRa859yECMldO6tPfFpyWU943NVjJTxtPaopmtGy1dAtHFE5
-	 yBNBKWHE6sTUP0MVHjQLzN+iJpdYwfXCQUoIYzVSXzHU2txtYdRk7SsN16esYnxxs8GZE
-	 5cy20BvZSyvkpxmF4My1Jr6EoElx7SkiUzY332vg8D7yHk5qWucDVSCdqUxEqpbC/jlPf
-	 xBEHU2ZIwSEaZGMSEkMltTCzRVXwlWanrEoRvCcrXpl8SlbtS8WYT15XWpLJRXq4n8Q==
+	t=1798026019;
+	b=WE8+CQKCOypDANJtUJX2dguSyb/mGimeI7lHxyfBBWuwl8CaDLQ59Q9CaUw1e+351SdU
+	 ZcOU+C/vHd4RWOqwQzZ0KI5waH8clupYP2eptI7g/lsskEI71sqj8kwnwOKLJE7jBQmv2
+	 DRXctI41IRlN9MjwwoBlnGZ5YKkmVdPT4+yE4Ing88QmZydgelBVi0ULLPW3YitRHeqao
+	 Pc8gX5mg4l5WB71YmNRcQ7Ye2PGE5ySEoEvgmaVkB6FSFwaKLkoXGMkNXVs956io6BryG
+	 o5OSZkaPnvkSYwEq/7KoaREKk12My2zE60v+jnZUiX8hMclGu4xGEkK5vBuwgvByutQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017008;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=i7Tp45DsYPhRQ5QxONG168NSojXVZP0r5gkJgehTO7o=;
-	b=e2IFZqfWMNLjledJ1oNLb/qP683TGGXkPSSQ87YuGG4CU8C6TvQ8+d1my4BNKvCtDMfR
-	 RYqSQzCFcjCP36adzmI0IZKFMmBD3T0MfTOKVIa4A7CfvsIumAQ93mJAu3khAvfk10NGX
-	 cLIyQiaPtgG1zHfS4rVnw8Jz54qcZyj66izzMOTTV1hiDOovwzXTL4s/RjZV4at8PRCS1
-	 xXWxe8QneqIPuAArJXhocWpBsyZvWvsZeI7O/VglRBsyWAu5qLviHN0aVX1axTAUP8DPK
-	 WRrte6g7PZ5rbhHMLiWy4d+4oBLRqOwwL05YBoaDsQxIJIcg0OcXtt0tdm3oBsFakeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026019;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer;
+	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
+	b=K2AwwV9guz+AC69Vdn2d78wO710AqhpFRiquEhztPfR3uXQtIuAH5c/Y9hGwl60jxFfo
+	 YkGzUuD0mj4Abzl46jDbeiD4xDLXNRm5F+tALRIyMi18t+BRedbgd4u1OChsGC3qEt6Q8
+	 wkl0XP3aurNjF/pAUrOKaLdCuw6tx/Wf4ohuB+H0/UWRioO+S1kcfXjjM2xDEwvovlJnR
+	 qVv47XHciN55NCmcNPuu1OE83NSJj3M32FK9VHFf/nMjI2DFTIg+9fXbUKnTR7LXyr22Q
+	 q+5WImVyEJkUEQrxxCb7rzVw4/xDXgUUvQpbwrIUgHbQMeGc1wbvA3Dqhvr+bbRxTJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8oep4A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO;
+	arc=none smtp.remote-ip=195.121.94.167
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF94606A681;
-	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75539606A337
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 11:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75539606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8oep4A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B581F000DD;
-	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017007;
-	bh=i7Tp45DsYPhRQ5QxONG168NSojXVZP0r5gkJgehTO7o=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jf8oep4AawcZsPwIFY9hrsJU7v28NrUiLdCph1NAnhI5MS7l5Gc9gHNSEsXLxfKU3
-	 5TjlNcY869Hb39gWl/TVcig3iFX8nqzNRvANRjE84ANO0InvVrQ/0MiwExpp9ccL5l
-	 NKIhpZzKQDA8tf+W7KNpXSmqApA0EZPYSogoXH4DcHHjgrvmfI32dJxju8t68kw4hK
-	 u9oOkP7tQPM7crBw6eDU6qJmyvVTQqmXD/1d3fkn32Y6ZhOZq2K4k3+Cv03I0YL/XA
-	 zd+ZI6lrGr+3H5gc9sya6lqYqUBtnFXOHdALpqJzbjgyx90rmRYdPBtqAFpNbFpDIa
-	 cGU7KVwM0tG5w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBCE3808236;
-	Wed, 23 Dec 2026 09:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO
+X-KPN-MessageId: 9b7a9a81-fec5-11f1-a69b-005056abbe64
+Received: from smtp.kpnmail.nl (unknown [10.31.155.40])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 9b7a9a81-fec5-11f1-a69b-005056abbe64;
+	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=message-id:date:to:from:subject:content-type:mime-version;
+	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
+	b=eSdDRNFOYT8R7WosBeNlcjaeNTnRy++YZOj0U/qyiC3GmHHOp/8yYLdCXqr8Fu0ydjLq2qBUBzJFh
+	 Lzte3jHlXxdNf9CFknWx9xxYMTDAjGwgf/W3NotBnx+V0z0N7gGa7TrbHgB3HYikAKGju5429b+Uyc
+	 ifWphc9SRKfA0AXjy5+iOStwmKiUGBnT8vBr9CfVqAkdkw0GjPMBcjZz9xK1noaHIrV18RzO2AMw+2
+	 xCMWbMtn8JLrLAsi4lH3WQAQHg37TRsi5ldskorj3HVNMB22EV1bNXIAxToHlaoaAGWgEpTnbbqR/4
+	 nX+nNL5+VnT5mfC/DnFweiuiXHxydkg==
+X-KPN-MID: 33|bZE7sYNDuaX8di/NmAEaz0h9gv21N9ld3LqaL40PNbxBN4rY/TR+3hvWMht9bu7
+ yoxuonIac4rwWYX7KIEoA+MfSSHcJKsK9eYR93ikK/+8=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|PR1+gNZn9a1nPZ0wF/BEXyxdz6QMg+jCQF8huCQ2cOmek5JIx7GhOCMPND6SzH/
+ hiJDgT4FLE2WkOwxi6C2zfg==
+Received: from [192.168.122.1] (unknown [178.226.154.85])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 98ae0fe2-fec5-11f1-be44-005056ab7584;
+	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,61 +66,53 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
- big
- checks
-From: patchwork-bot+ipsec@kernel.org
-Message-Id: 
- <179801700651.1594347.11432746502906400769.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 09:10:06 +0000
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-To: Rustam Mustafin <rmustafin@cloudlinux.com>
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
+From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+To: Taiqi Ding <yinshibai114@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+In-Reply-To: <179790647555.33736.13837188157915614869@gmail.com>
+References: <179790647555.33736.13837188157915614869@gmail.com>
+Date: Wed, 23 Dec 2026 12:40:02 +0100
+Message-Id: <179802600280.3646083.1912140611308737449.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-Hello:
-
-This series was applied to klassert/ipsec.git (master)
-by Steffen Klassert <steffen.klassert@secunet.com>:
-
-On Tue, 15 Dec 2026 20:42:55 +0700 you wrote:
-> When a frame is too big for an IPv6 tunnel mode bundle, __xfrm6_output()
-> checks sk, but xfrm_local_error() then dereferences skb->sk. A UDP tunnel
-> such as vxlan passes its own socket as sk, while a frame it forwards has
-> no skb->sk:
+> If cd fails, run_kselftest.sh skips run_many() for the collection.
+> None of its tests record a failure, so the runner can return success
+> without running a single test.
 > 
->   Oops: general protection fault, probably for non-canonical address
->   0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
->   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
->   RIP: 0010:xfrm_local_error+0x92/0x190
->   Call Trace:
->    <IRQ>
->    xfrm6_output+0x599/0xae0
->    udp_tunnel6_xmit_skb+0x713/0xd90
->    vxlan_xmit_one+0x1ebc/0x3490
->    vxlan_xmit+0x1369/0x6540
->    dev_hard_start_xmit+0xe3/0x5b0
->    __dev_queue_xmit+0x18e7/0x3550
->    ip6_output+0x360/0xec0
->    ip6_forward+0x1573/0x35c0
+> For example, run ./run_kselftest.sh -c size as an unprivileged user
+> in a readable installation owned by root. With mode 0755 on the size
+> directory, get_size passes. Change just that directory to 0700 and
+> repeat the command. Without removing any files, cd now fails but the
+> runner prints a plan of 1..1, reports no results and exits with status 0.
+
+This feels really theoretical, the umask would normally be set so that
+the directory is readable for others, even if it was created as root.
+How did you run into this? Otherwise, no need to complicate the script
+for theoretical situations.
+
 > 
-> [...]
+> Report a failure for each selected test, as runner.sh does for a
+> missing test file. Distinguish a missing directory from one that cannot
+> be entered and continue with the next collection. This keeps the KTAP
+> results in sync with the plan and honors --no-error-on-fail.
+> 
+> Tested with dash and bash, including dry runs, filters, mixed
+> collections and the installed kselftest_harness and size tests.
+> 
+> OpenAI Codex helped investigate this runner failure, implement the
+> fix, draft the changelog and verify the revision against review feedback.
 
-Here is the summary with links:
-  - [v4,1/2] xfrm: use the frame's own socket in the too big checks
-    https://git.kernel.org/klassert/ipsec/c/455207216aba
-  - [v4,2/2] selftests: net: add vxlan over xfrm tunnel MTU exceeded test
-    https://git.kernel.org/klassert/ipsec/c/e17f3082156d
+This is part of a cover letter, don't inline this into a commit message.
 
-You are awesome, thank you!
+Thanks,
+Jori.
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
