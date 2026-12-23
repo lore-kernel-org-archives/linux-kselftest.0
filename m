@@ -1,82 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065949;
-	b=ThARYrDMkn0A9rDOARfjwhKLSDxvUZS4D7sloo9udvhRPmNSzjxubkjozxA9GwF2Ks7h
-	 GAB71iU92mrcMZjdXoLxjnnSD8JDCkLrwVLxJX2i5XFv6er6/0TfhFdXnXCMNzNmZUz25
-	 oI2bcHmbkT2lPtn325SnOUJRAO88NOK4zS7jShzEvlqY4V6gYjl/O95EgzoJnmq4u5n3u
-	 JLwfsewiBmfI7W6JkU7SJIRfzUwa/0+fqDL0kf5IQrAisE4/tIUQpYTP/do2Upx6sy7P5
-	 7CehqcfP9dtVeiy1p8/GorQHuHjxjrPtHWfZuAoP4Usc1wtnmKUpa8iCG8ghcugoWjA==
+	t=1798066841;
+	b=whpXtbroOldTDqvTEfHqJupzp/fQKeVMZHeKc2qKKTVxb/Hs7G/kGcF+ncLq+/FDMIrf
+	 rn41hvcrVJvYe9xqPNCyqqdCLoXq9kl/A9//zTyX9gQPkTEetAE8buCweP3v9FdEkElDB
+	 xvNr+SWts1F2SKRMa63jioxGi0fxeGm6dSNCKV8+yg3kfyeEC278Irjuhb8hSh5GZb6Z9
+	 R0NIp6RasSuHjS+t1nuHUsmGj/19VvxoqTc9mpYl9o0DGPa1D8Pr8hWvw+K+9BIxlMz/s
+	 /a04069D08H/7jH/Q5Gkm4jj3ahcvR2WvygSIdPS8V+h+f+sxBh4xs2MCI8Wwognuxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065949;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=38YVsJA33jtIuGdYM12XOwfyTiKJmkEz3m0rKDnaMxQ=;
-	b=AMKaCdlY36wKL0S1ETKSLwgkuBsc1knIlG99vJmc1v+4R6AmxBvu0huN0HxjYRVde1dW
-	 XKEGDBbG2cdKKu0hBHycJDodHEoYaAV5Ao2epBRknSnG24i5utxvmKJn0uX7UABjj66uD
-	 Ep1yjXxOMJd2We5q2QK8cWf2KxTkS+vL6dwHsgskAxhy0CL7XKC0bIjeVRspBk6neao8A
-	 uPanBPs7+AAEWEdjektRw6TMV7/V5jJ6yphBY2AhoTD89OdtF1axx/EK3RaERN3ic2pO5
-	 bElZ59wcGJJCWsb+Mxu4YqHOLFz6xXHHCBKNaugJs6KCLuNGEaZ5moak1ThmV2ft+6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066841;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
+	b=KgOJyS0Dnqsp9IMiNOKd+7uq+DdIgOkuC3GpVTOyp96SLiY6vYrvRsei6vTYdpQgjAqe
+	 J4kKrOqWQisQEiL2qUysG+NpSBeevitzzoaJypeuedWX32pUA4asRHUcRtH1JkerhII5w
+	 Fl2eDHXAVbsrAnwFuLNlm8lPLqHSohdLV4P0dApyaVAM2DOyJ+AaSEU4yWTHGzOzG/E+Q
+	 ljkfiQQUfi3CctwHIQsulBMsAWemEvaKzgnSsTWUjFzc3/IUvbrRsqh6lg31Fo+sRfTil
+	 X3zfev9tSz4rWvDkGM0zOSLKBKg/67zWEuBgSMW+NVu+GplAFwCOPllYXc6b2fsW3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TokWhAg1;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83CE606A334;
-	Wed, 23 Dec 2026 22:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83CE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0C5606A31A;
+	Wed, 23 Dec 2026 23:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TokWhAg1
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNasj1704800;
-	Wed, 23 Dec 2026 14:45:39 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=38YVsJA33jt
-	IuGdYM12XOwfyTiKJmkEz3m0rKDnaMxQ=; b=TokWhAg1bf2/gJ7mjjvvQnpSIqe
-	8jJx3RpshybD/fgFf7FSww52+dLtMPw/fVNGbXMhh1Rn49d4HWQiQ6bOx8Q2cGYp
-	fCkMH0wwxK2LvSTohffImIASa768tSs4NQvj0ikgHWs3sgE317T+5yUIMvxdlK1S
-	8R/Ld0wATC1cXb9zQ5+e2cqBqyX+KmZPw7ldOcFsKEk3yWKByUQTFRBFaMjtQ0ES
-	DLQB/SI00KYGe/FY4tPvISj6M2kzF+L68O2k7l2WEAAxlQB0yrIiczNnDCmSIIDf
-	QU6BpYfDoyvZ8hcOOtDoPCZus7v8QcVeqMHMJq+N7dQEn952sLaf+MBn48A==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jqxchyjfc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 23 Dec 2026 14:45:38 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::847a) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
- 2026 22:45:37 +0000
-Date: Wed, 23 Dec 2026 14:45:36 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net v2 3/5] selftests/vsock: parametrize
- __test_loopback_two_netns()
-Message-ID: <ayxPECv8/NoHuucB@devvm29614.prn0.facebook.com>
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
- <20261217-vsock-ns-loopback-seqpack-v2-3-27b740ab40e6@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3291F000D9;
+	Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798066841;
+	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=ZR7YZ3obcGJJyNRsAL+yogfklkBbIaC5CJFnkdYqu4jewMbih7NDIe7XVHbp9a28G
+	 22dHXyOpV9u52Tu4ypiSfyGSPgR9ARH9rzPwYOBQLexhMWljULuRhhgVTrGZKuCigk
+	 VvIY9AS/nh9AyQgkgbD2/wrTmmeRoWFhYMKPKr5wqnlO57eeYL5SUAIF7DNwi1xjDq
+	 YDUTIcNNh/8u/JrS99V4Yi9JRLoeIrPRNDJeHHPy9k2wZdM9pM8/ckPxyT5KV5QpTa
+	 KQHgAf3XGSZsDNJeRPmFpYhPdVcupJ67JC6OmdO6U35eXUV1W6VneWgVxjlLCtkZ3v
+	 aOrZk1w2KD0nw==
+Content-Type: multipart/mixed; boundary="===============4643288916857509828=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,101 +49,66 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-Id: <f19ea32217f36ff4d4f4d9f28368a94528bca03855684daefcc5b9832a5e2c2b@mail.kernel.org>
+In-Reply-To: <20261223221635.551202-2-vineet.gupta@linux.dev>
+References: <20261223221635.551202-2-vineet.gupta@linux.dev>
+Subject: Re: [PATCH bpf v2 1/2] selftests/bpf: Stop the arena_htab inserts when the arena is full
+From: bot+bpf-ci@kernel.org
+To: vineet.gupta@linux.dev,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,emil@etsalapatis.com,puranjay@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
+
+--===============4643288916857509828==
 Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-3-27b740ab40e6@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4OCBTYWx0ZWRfX3MEl1haZWCag
- Fmr6RqL2VV60cTCYS+7ihyeOPfjuPiaZ7nwVzJXRuSomVs+4rAeEjhGJFOGrqqUdJVsQTfxRx1o
- p75PLYvnlmr3aHBJeq5dMn0QkBgGTOU=
-X-Proofpoint-ORIG-GUID: kKioVj5NsO4_XWly42Xpvcz4RrbVlXmD
-X-Authority-Analysis: v=2.4 cv=IOOXmQvG c=1 sm=1 tr=0 ts=6b2c4f12 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VabnemYjAAAA:8
- a=YcBzFf2PrrcuxUjc3EsA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: kKioVj5NsO4_XWly42Xpvcz4RrbVlXmD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4OCBTYWx0ZWRfX84sFLv2gOtCM
- 4kcUZc6OkgJbpTZndD9CfUWf821O5jTFDdhAeFs5rr0Mrj8IEpyWT0NX7v4bZVMMdBWgK6TJOup
- +MQDDj2mN/+OLVQnXFQ2alj4NaeUdWneiaXk2biefnlW+r1803slE02IzIed5f7/ZyNp5oQY4GA
- i96o/AniAsgHi5/HXn2jX0jo3ZFBIccZOkPFRSV5yOvCPNrInhM/Oj6sF6U4DqBfTUDjQl+46gF
- 9yob/vbDcsiMbRB2oJkW47QYXImuu2imY12jjQQpUa1xeKLauNrxH2zK5fEPWdyjHYj4hWBgOVi
- oQQo+tdZ2cQd1Q3IoX5HhIUEwb1Xvz5/6JJ9Cg30NY+6p4TSmBVc5vI9Sgf9SfsvEZgFfv1D3ZQ
- saPgD3CMyMfPu4NdICNvUEie2DTBtZqucYHXLuw0PbrCjzd0Ks6Lq2p4nTbAlYU9BNpBD1avuX3
- vxCzo0YFKFEwM/vHI1g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:33:47PM +0100, Michal Luczaj wrote:
-> Let socat run with a caller-supplied socket type specifier.
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 23 ++++++++++++++++++++---
->  1 file changed, 20 insertions(+), 3 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index 48440ca32e9e..656cba242414 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1118,9 +1118,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
->  	return "${KSFT_FAIL}"
->  }
->  
-> -__test_loopback_two_netns() {
-> +__test_loopback_two_netns_sotype() {
->  	local ns0=$1
->  	local ns1=$2
-> +	local socktype_arg=$3
->  	local port=12345
->  	local result
->  	local pid
-> @@ -1130,12 +1131,16 @@ __test_loopback_two_netns() {
->  	log_host "Launching socat in ns ${ns1}"
->  	outfile=$(mktemp)
->  
-> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-> +	ip netns exec "${ns1}" \
-> +		socat VSOCK-LISTEN:"${port},${socktype_arg}" STDOUT \
-> +		> "${outfile}" 2>/dev/null &
->  	pid=$!
->  	host_wait_for_listener "${ns1}" "${port}" "vsock"
->  
->  	log_host "Launching socat in ns ${ns0}"
-> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
-> +	echo TEST | ip netns exec "${ns0}" \
-> +		socat STDIN VSOCK-CONNECT:1:"${port},${socktype_arg}" \
-> +		2>/dev/null
+> selftests/bpf: Stop the arena_htab inserts when the arena is full
 
-I'm surprised to learn socat will accept the trailing comma.
+TL;DR: Commit message only: it blames 16a4ef70ff73 for the plain_c_arena_htab
+failure, but that test has no program-written may_goto, so 782f1b24ba78 may be
+the cause and may need its own Fixes: tag.
 
->  	terminate_pids "${pid}"
->  
->  	result=$(cat "${outfile}")
-> @@ -1148,6 +1153,18 @@ __test_loopback_two_netns() {
->  	return 1
->  }
->  
-> +__test_loopback_two_netns() {
-> +	local rc0
-> +
-> +	# SOCK_STREAM
-> +	# socat takes socktype as an integer, but its value for STREAM varies by
-> +	# arch (1 on most, 2 on MIPS). Omit it: that's socat's default anyway.
-> +	__test_loopback_two_netns_sotype "$@" ""
-> +	rc0=$?
-> +
-> +	return "$rc0"
-> +}
-> +
->  test_ns_diff_global_to_local_loopback_local_fails() {
->  	init_namespaces
->  
-> 
-> -- 
-> 2.56.1
-> 
+>     selftests/bpf: Stop the arena_htab inserts when the arena is full
+>
+>     arena_htab fails intermittently in BPF CI:
+>       test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95)
+>     plain_c_arena_htab has the same loop and fails the same way.
+>     Since commit 16a4ef70ff73 ("bpf: Cancel the program when the time of its
+>     own may_goto is up"), the kernel cancels a program when its may_goto
+>     runs out of time. may_goto reads the clock once every 65,535
+>     executions. The first read records the start time, and a later read
+>     cancels the program after about 256ms. A cancelled syscall program
+>     returns -ECANCELED, the 4294967171 above.
+>     [ ... ]
+>     Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
+>     Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 
-Thanks!
+The changelog says plain_c_arena_htab "has the same loop and fails the same
+way" because of 16a4ef70ff73, and carries only that Fixes: tag.  But
+16a4ef70ff73 changes the handling of a may_goto written by the program
+itself (can_loop, cond_break), and plain_c_arena_htab.c has none of those.
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Its only may_goto is the one the verifier adds to the list_for_each_entry()
+walk in lookup_elem_raw(), which is called from the global htab_update_elem().
+The 16a4ef70ff73 changelog says "A may_goto of the verifier jumps to a
+landing pad, and the kernel cancels the program.  Do the same for a may_goto
+of the program."
+
+Cancellation from a global subprog came from 782f1b24ba78 ("bpf: Let the
+kernel cancel a program in a global subprog"), which is 33 commits earlier.
+Both commits are in the same unreleased series, so backports are not
+affected.
+
+Should the changelog describe this for plain_c_arena_htab, and should the
+commit also carry:
+
+  Fixes: 782f1b24ba78 ("bpf: Let the kernel cancel a program in a global subprog")
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51452883580
+--===============4643288916857509828==--
