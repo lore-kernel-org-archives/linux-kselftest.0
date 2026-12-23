@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006706;
-	b=pwJ7aTkXISVixewQTmj9k4fm/5gPmL+iaezkzxdYw7YMwPfqLKDQH811IStMtYwufYM6
-	 H2Xk+UVyKqbkm1HNR2H5/x4xnXd+F+VM628+dhVO82K/GGe9WvaBJ9PYs7TyA6M7/piDi
-	 QND2J7ip886MrebWfTnisUASbZj9x21qroK7g+Fg/aapbg/LCZNmBfD0MmgB1s2jzqEt+
-	 vHcTePqUoO5EQ3xb5LQdD9j3fEYzh64NE/c8KjlHZjCYIdyUXpHRH9iTSOJGss2nEZJhn
-	 QoIuFM7lZIjVkd4n3xJixxuuEX6kZrgQQYwTtDSrYxfqZvRlubbaolqwrRLh/XTf1sw==
+	t=1798007032;
+	b=RXmpjEiFRgR4Q/NwWJunPYGvSlHAneGp9fSUPOXw57wMfC8z7AEaIpM/eoJKSys8gWWs
+	 BeKgckKF0xYEuhikj8R+nAYm8/Qp2W762/y1sMmYPoSYUkn//eowoIRkdGKbbbUU3D2c4
+	 R0aiV6mt7UcMOH00fnDrEggCoeC4jkFjB2MKEGoLIkwiWBBjtFNGQVp6zY3TOprNV6Q8q
+	 cDCB+UmZNASQEaEshxCxe6oFVLGiOWSx8v4AXgCgQUTt1h7s1Y+jFHv2uDF/secTeqBVb
+	 t2p9KBDTOMzGbxIu0ypXafhiu6ZafbXu9fdiCzulMoyOcXyr6H6EFXVns9jTBvWlMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007032;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=C4sGXxye8LaSqLp2yzsXCNU2ZAweHV/JLEEpFdyjrEk=;
-	b=mGxnqk+dnq+IQjgc20NKIqSyGd5mvpBX02FJuHyn8bgvU7UhrHpvcT4mBeCLd2EaFMtL
-	 tSqFk1I36D0x+dFDTNeewIzVADl6nH4w+UpKn2VQz8qVp3tl8qfNPQvX5AxXys44A/nGj
-	 z8xyasZrpKGCUSUfpTrH7gvao+VlRglFTKxy7jLTROZNoYESWlDw3NOvqwHGevta4nOUQ
-	 VNQZdJRmm0iurqYTEfyCJO0DCij+K6pIffcbmfSrnDPtRA+g8efjcCR5mSsXF6w+90fxc
-	 7+QNKLUFmb9pV+2yUJOIdz1Gea3qDRGAGlZ2vv3dZ84V53VvnCmyNQlbXT7lBQ6M/4Q==
+	bh=Gm/qCucEYVCbOdG0nJ1evhuf9cY2M6f/po+lzYqctCM=;
+	b=3e2cOXKiA/QRrhNw+MFg4mt4RbKT/lTu+oXM5szsTE7EF+Ccg/LTj04wnwZzcWaUCQKD
+	 M6dLDH3mTnc5EpOekiFdL5/e5nL05tIERLnqkSw4efIx0Pk2/vT62j/UcvCijwv6VTaSE
+	 J6mtBxFD6MMTFpf0ReDgKk8FxGS44AtZNVuMQPi+s6vDJf1jqS+sd1Ol6pDlcArnq+JiB
+	 SyWFUHe0XYgorjmwsDODdspKcbdq+LbxE8Z9BG82GCXp6oQjJEH+SQFMzTKfuyLQAtVA9
+	 VXPVvo59hdtFUIeA/hGlGE8b2HzZTUCYxl3TE95VcXILOn6p6NZ0xAbOIgzUQ71Ia4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MxWRyl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TToliQr6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334B8606A334
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 06:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB68E606A31A;
+	Wed, 23 Dec 2026 06:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MxWRyl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89741F000D9;
-	Wed, 23 Dec 2026 06:18:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TToliQr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5771F000D9;
+	Wed, 23 Dec 2026 06:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006705;
-	bh=C4sGXxye8LaSqLp2yzsXCNU2ZAweHV/JLEEpFdyjrEk=;
+	s=k20260515; t=1798007032;
+	bh=Gm/qCucEYVCbOdG0nJ1evhuf9cY2M6f/po+lzYqctCM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j1MxWRylZtqQR+6T9/yxmV85bwhtf/CJYUChdPGwgQdcQXkq4gO9awP/bHnzlVnWD
-	 m6/Fpu3qWLbpJOX9buVcq3CGt9zsG9mChIeVNGoG3BdAmN3spVZ7+ycS7GTuKhXteX
-	 7mPGtnom9oy4PEhUlAbFENPlWSsBNLX5QlPATjkNYcHIVu2mqmVFJyD0YJchsz0vGV
-	 4Qklx6ZH1n/YwY4IGKS2CmIOI6yK2MEW15t9YBqtm4iV0/Bulip0RkZ0z7mDeNhxU9
-	 9hmWjsVrOeerKDLnGl6ieaUW6JFrlIf7YqLHK3IwTcqMg3Ia51/N1Lj/BG5qmGMRyD
-	 H5chHvw14y6Rw==
-Message-ID: <eb774f10-e148-4102-9d2a-466c2a04a79f@kernel.org>
-Date: Wed, 23 Dec 2026 07:18:19 +0100
+	b=TToliQr64KPoaK40RQA7pCxhhI7gOQEeq5V+rUmTwEyEyWv5dK17uY1io2IlGR7tU
+	 8JIQZ2x1Y7b0MTKdMJH+Fq5LKdz1wo3WQ7NlJEogg5+c9Op7sK/ouMfME9wUDgWqZF
+	 b9A4G7UqHVkaUby3KriYxld1dNttFOlIV1uYo18eF3//LETUibxZ69h1LbmW0ICoex
+	 CSkuqgnOrVJOmCN28Tq2SKIPPxOn5D+4+cY1ET731oC93mz2oz0u+IoNR486xa2/nf
+	 XU7gKX6j9J62mJW2FWndly6LpmimTI9GiQXo28oGP5IwCtCXzoLyGZcIXOhente6NV
+	 jnu1FCjACs3SQ==
+Message-ID: <25469452-a77f-4850-88c5-abecd0aa8ca1@kernel.org>
+Date: Wed, 23 Dec 2026 07:23:45 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,15 +52,15 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix
- memory leaks
-To: SJ Park <sj@kernel.org>, Lorenz Barta <lorenz.b.barta@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-References: <20261223020430.95602-1-sj@kernel.org>
+Subject: Re: [PATCH 0/2] hugetlb: fix UFFDIO_COPY vs mmap() reservation race
+To: tom <tom.fw8687@gmail.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ Andy Whitcroft <apw@shadowen.org>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222143648.13115-1-tom.fw8687@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -107,45 +107,27 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261223020430.95602-1-sj@kernel.org>
+In-Reply-To: <20261222143648.13115-1-tom.fw8687@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/23/26 03:04, SJ Park wrote:
-> On Tue, 22 Dec 2026 17:30:41 +0100 Lorenz Barta <lorenz.b.barta@gmail.com> wrote:
+On 12/22/26 15:36, tom wrote:
+> This series fixes a reservation loss bug in hugetlb when a failing
+> UFFDIO_COPY into a shared VM_NORESERVE mapping races with a concurrent
+> mmap(MAP_SHARED) on the same file, and adds a selftest reproducer.
 > 
->> Check for NULL return values from malloc() in child_memcmp_fn(),
->>
->> child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
->>
->> test_cow(), and free allocated buffers on all exit paths.
->>
->> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
->> ---
->>  tools/testing/selftests/mm/cow.c | 64 ++++++++++++++++++++++++++------
->>  1 file changed, 52 insertions(+), 12 deletions(-)
->>
->> diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
->> index 3264a82857..2c0df7f625 100644
->> --- a/tools/testing/selftests/mm/cow.c
->> +++ b/tools/testing/selftests/mm/cow.c
-> [...]
->>  
->> +
->>  typedef int (*child_fn)(char *mem, size_t size, struct comm_pipes *comm_pipes);
+> Patch 1 skips the initial real folio allocation for shared VM_NORESERVE
+> mappings on the UFFDIO_COPY missing-page path so resv_map is not mutated
+> and later rolled back under fault/inode locks. Patch 2 adds
+> hugetlb_uffd_resv_race under selftests/mm.
 > 
-> Seems the above new empty line is unnecessary.
-> 
-> Other than this, looks correct to me.
-> 
-> Reviewed-by: SJ Park <sj@kernel.org>
+> Tested on aarch64 with 2 free hugepages over 200000 iterations.
 
-Yet it will be ignored during the holiday season:
+Hi,
+
+please note that anything non-urgent during the holiday season will be ignored:
 
 https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
-
-And so should you, because we don't want to encourage flooding us now with
-non-urgent stuff (and this one here has priority < 0 ) :)
 
 -- 
 Cheers,
