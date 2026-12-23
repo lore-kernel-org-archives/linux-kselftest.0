@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798043541;
-	b=A5FTrtZxAA2FYeHA6LwcLPhpITyuvVczWkiYxoaU6Bu/fnmOvOW1DITrNUfdkrlS68pw
-	 qneiUCuLNg+yxfN0eYJlgulVIFmTc6XbaM9YlzvCti0Goxj61e8QjzAP7649aFv7etyOu
-	 V97r82lK725WODUY5vd1GZDr8Qn9abAMl/qDxo7GqzLn4C9KoYvRaKDuVGZQRbHqGYj9x
-	 NiIFalUEhPNe3kW0NT9jaU+5/YgQWdewhbIDUDSOtD8u4U0LryLa4wCItMPETgLwQwl1y
-	 AT6fX32PSumrIzwzIoXOcF5dWvueWX6nrMbrIHpzgvicSr0HpNEszsX94wIqf9uAcAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043541;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
-	b=ozX5PuzvG3eeyufs70LS15vrmsKaFdS4A0ThS7z1UOqhz+IxrdBomy2SvquKo4AEocfC
-	 X/J6gN+xfJcWxX20bVu8kfDDQfbv9fAEGdsWuUwxpdHucAqY5KR/MEQyS5kmHXRhFsMgE
-	 JkVySFgPMIVPEBDIuJeA3dud/gc0ZojdogMfZmDmsSeYPQDkJKjZW4i/A/dKyk6pbyVYk
-	 dH8RLTt+M4YacRJAAji3RyxPaFGOoVLFeZ8xmzbekeZFMW6cncTrWFl70zjc2tBn94vWJ
-	 faIl9hp8yZYQi1P/KbSRs2+YokKuecz/0rg+SzTBPbrg9GzvIcX4KC/ExUKvBJNjR/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+fKNgc5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798046057;
+	b=SwAgThQglEd+QmlqzO2hb1/vN0C3w21maLd6KFrKf/jFNPVqR6EKYgN2xZw5yceiyXzM
+	 80BTE+CFT60XCSIOstJsBsXC6AjldNgAyO5yw3gBhGYlpk22wU0sdHDIsfaejvKcJemON
+	 WtAoCbRkpauY4gdzPXb2Onue26IsCQ11HLx//CpYMKepXKLzd174Vx5B3dsliAYOiLntn
+	 QcQp0FITVX6cE/S6DTD9jQWNBOB7Q+uA1lGSy8+B2vcox/N4UlUFtWGNSXprB4NgzuMdW
+	 IAFgbtzn9JgUb3BOnvZsgDHCKBBV0+XPpSdYx4L6XqgoelPvkEuaLTRi08n4LGf8IIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046057;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=61JtZi2NoanzeoBPqAMhAAdw59ycLK0Q3+F1oEaEe48=;
+	b=Jx/ilh428kDQ2OKKNeXZ7aPgBMZ4nZu3BLdafUgkZ60brKXn//jO9Vjc1HkiLhcisreX
+	 UZ10SQGd9+mz4anNGKdKYMFhDd6grKE1QSvOO6xTaGhPX2Y+Qh5QFKk9hvLg5d1mYJ0He
+	 vcbG1lyfA/nkt6zOnSKdkNOPpO4M4ZhJmj/AUm1lBfbbAzhq1XV4G4luauhs9smXdRc+E
+	 0OIXRMiDdO0yejNmKVl2suzrZXIWn8+2XWC4d4jOJe7F1hu+dwhzYAI13cXQlZwGy2dFh
+	 JW6aXRt9rbflwGcFf/fZ4M66e84k3fRxAMWTyizBY5pfjUBLxkEbU37tJ6VjiTj2Exw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn3FIuLM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1DA606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 16:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1DA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7167E606A31A;
+	Wed, 23 Dec 2026 17:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+fKNgc5
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8f37c79b2so20933947b3.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 08:32:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798043540; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ce82fIttKFwncYHMn5XoxllaQZ2/91pdTr/YAd426w0tZXAna8pxMDE0MN9W8xqM0h
-         9p2peb9wr6+3eLd5HovaZ4sqyBprThH6V8A/HVOq62XsAthXumLqn7GdlKgs7ffZ3k+m
-         M2IV9rYF09op/xXhJ28P1/RQrQcm9hZjODGfBn4f8bfeiLH6b4uNTOaYXyyPONTB0EYJ
-         +fKLCfhZpb4Ji5mL7COsE6ju3wry7kOF4jR+2jXpIGWm/+ue8RkU6M4ia991X+8lruMS
-         1urdmFC+RPoW6+jOljENe3RWO3XoSaovsRbzayaVUhxD8oJVQ3esmP2gSRukTY6rCEiJ
-         xlUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
-        fh=045iCGMWYzP0xG5MsPovxS/42xH8HpN65ItumVU+bXs=;
-        b=PEoIVJvplEes8BTgf2bC7sZWsBRWdsdFoYQiyO616ZccJoFnNuwmfka29j6s73Ss/r
-         ZJK95P7oRwjPweIX/bLEDZtdZxCvF7wty8T9P2NNlnNseflTZDTYym5cv55FH2W7TWg2
-         gz0xR7XnEwBUsFjqUa9XQx5bFQPWzPkb2I8BPpO1ZtNhJPUQ1I2v20sexkN5S/x3o2gN
-         uB6jFkORSbvmDfwwsqp+2bSujpTvqlg8xfHl6QqcnfdMF2nAcTF6VsvQw15tXCk5d2WI
-         vj75f4BKPNQ8/9j1VXZM0hmhYzeZ8527xvO4OUl0h4XhfUJNMcWa58tdJGxOa5xv/XKS
-         jX5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798043540; x=1798648340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
-        b=v+fKNgc5lWtJFHAQmDBfwNS1VY0+ZNwiqLz8FN8fQkIk0C0eYfgdNZ1gBieauAjZF1
-         T8nw8XSiYz9cGKO6f13/fEyshXeA4oINPiQ7/PoWQEDjPgP6B+hWMfWKGt0n0EK58gAV
-         ejWkOSilyXBnsF8g5a9tFMHFZXklhXjpyzxIOBruCe8iSrhKZzOAp9k48HdzfHRoIBNf
-         MAvFelTU9z/2tZkhZ6DaUXJmNXsT6nba8GPJ4wUOKP4FeM+qGZdUpNBxYlteP2fouAZU
-         BDq6ScAopIrsfgVn/Jx8KwrQh+vlmh+7R5SvlY1/zvbmQTTNh9MBytYnGg73OA3YnJjs
-         O9ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798043540; x=1798648340;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D/5VHr4izHRqiTBFRK58x4UTpFMd/jKBHR/kHos7Z68=;
-        b=2ll9BeDI6mI1l9rvCTJzHp1exmdM/zIKvf1UrqeMn7NUOSh3LKucnaeuTYuYQLDkKy
-         MAA2lunojdMUbNHN4DozXA4iqxC9m937DzkqFf2YHv4RMLgJbiYhRS2ze1/E9rLkpPje
-         nJWmkR2r6UahYL5uhEh4na992ik5zxG+sDq/khcIv2gh/Wo3OKUSgi37CwyTFaepODRg
-         oNXmcop0i7ry2S0GYaQxCzaQ2BaZaz5RU8Msc/HUQ/Kgs50UVWL30dTH9vmfj0bjRpf8
-         HOsC3HG4g5c/qUTmoWDTdGFIDD6cXhRFvDv7MAp9+oPdwxLXjvGytQPb57Ur818whcQZ
-         6s0A==
-X-Forwarded-Encrypted: i=1; AL+hErHoJVyhHDZfuKww16zIKljo1Wpaor8+HbOxmygiOuRO2Ru8pfulkTMmKYLcwuuZ47e80xAT2ZpLl6Uy/ADp7F0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKbnWxNCFPDXUmN4SOuTq8wvqNrmTIeZNnZ18RPMomFyOy4qdq
-	pdMICqks7lSVI4NMe7manWJt48XsqSCsFqbjxRo15G2sxde1zP4VsZHq3hBNk7zODK+6CljxfVY
-	k+Ix6IQ57kKozHQq4u1JOUxjgVJ4L+LE=
-X-Gm-Gg: AZFdTZfydbXgitN/zH8RU/7nKQebgLfdlt7YzYWt6qY0azA/qG9BjF4fMWxDEUonOA+
-	gb3HWqTDiZhMiTALhGkwrb/mN31JavyueEvOKp7gUjCw9QtXfet49NNxP0yR4UTXh6g2kIsVIeE
-	wBV0dIlWKJOq8VQ/c6LjWZOgtHNwtstSey9SvCttbmStkEBuG3oZDj7n9ZaiVsug1ZItPxeztma
-	SORjppw9Ei3V4XiBFSGHZ62t8P/SbwotsYAfjPwixAggIkIgzyFdyVG5vTrx9NTh6m3FE3r1ve8
-	zwMHbT2e3lrJISPVWvH6u54rQwKZ34b5C4h2nSTQzIKHIC4iD8LvwEfFE2cIegsAquAw0s3KXkE
-	CbaFp2/m+vJhWFH5dsjXoRtE4l+26ARR3dhgpMNcM8p83HhgDGXlgA2/it5+xXtsHXhOwv7Abwo
-	XHDsg=
-X-Received: by 2002:a05:690c:450e:b0:8b3:b779:fb2c with SMTP id
- 00721157ae682-8b911a78552mr25678557b3.29.1798043539935; Wed, 23 Dec 2026
- 08:32:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn3FIuLM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53AEE1F000D9;
+	Wed, 23 Dec 2026 17:14:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798046057;
+	bh=61JtZi2NoanzeoBPqAMhAAdw59ycLK0Q3+F1oEaEe48=;
+	h=From:To:Cc:Subject:Date;
+	b=Rn3FIuLMs/bHx82lYHbxAIOxrFmWMKeDlimOQ+J5MR+Fl0yrawBz423aaHPY1XAbA
+	 U2CeUbcPQNyFySyYURatvMvIrUgcZqgoha73PICsEAgITuh2rK9rLfHMeuY8oCuTOg
+	 5N4XOiKX29TIumPILcVqG/0OymJJ3ms33389b36bLuxysBhnHioefmAWbDJljK7C6T
+	 LwDRaQ4ltvfYKD2bXkw/rRYH08DA3/WEgL7qYWkfYQqN9IhQo5Sza43LPzPBJqj/nB
+	 qZWTdq9Fg6ygUGdwSo+vzE4X3/xXNCx0X7ZpzTmyekKFH9HYX5RXJQOr1boksZtUpX
+	 M6g/w3nGw7X7A==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	corbet@lwn.net,
+	linux-api@vger.kernel.org,
+	pratyush@kernel.org,
+	rppt@kernel.org,
+	tatashin@kernel.org
+Cc: graf@amazon.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	liveupdate@lists.linux.dev,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org
+Subject: [PATCH v7 0/6] liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl
+Date: Wed, 23 Dec 2026 12:13:54 -0500
+Message-ID: <20261223171414.2923988-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,61 +67,67 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179790647555.33736.13837188157915614869@gmail.com>
- <179802600280.3646083.1912140611308737449.b4-review@b4> <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
- <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
-In-Reply-To: <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
-From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
-Date: Thu, 24 Dec 2026 00:32:04 +0800
-X-Gm-Features: Aa3M54pwn7O7XFf2YcdvFb1H475dcjebexubWimYuEQ-ynxZ21UJu5FtIfCqUg0
-Message-ID: <CAOhL8pYXekE4=h32FkqR8dzdQimTXu+GNh2JZM6AudGUaQiwQg@mail.gmail.com>
-Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
- missing collections
-To: Jori Koolstra <jkoolstra@xs4all.nl>
-Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Jori,
+LUO freezes sessions serially during kexec. This series adds
+LIVEUPDATE_SESSION_FREEZE so workloads can freeze their sessions in
+parallel as they pause before reboot, reducing blackout time.
 
-Sounds good, I'll drop this patch.
+By default, a frozen session remains tied to its FD. Closing the last
+FD rolls back the freeze and releases the preserved files. Keeping it
+open lets LUO skip the freeze callbacks at kexec.
 
-On Wed, Dec 23, 2026, Jori Koolstra wrote:
-> Is there a reason you're interested in run_kselftest.sh specifically?
+Userspace can set LIVEUPDATE_SESSION_FREEZE_COMMIT on the initial freeze
+or on a later call. LUO then serializes the session and its FLB
+dependencies immediately, allowing the owner to close the FD and exit.
 
-Nothing specific -- I'm new to kernel contributions and started looking
-at KUnit and kselftest because they are easy to build and run locally in
-a small VM/container without needing special hardware. I happened to
-read through the runner scripts while getting familiar with the setup.
+Commit is irreversible. If the update is aborted, LUO retains committed
+sessions for the next KHO-enabled kexec. To allow rollback, freeze all
+sessions before committing any of them.
 
-Thanks again for the feedback, and happy holidays!
+Changelog:
+v7:
+- Defer lazy kho_block linking to kho-ro (Mike).
+- Reuse the outgoing session rwsem for FLB serialization (Mike).
+  Cache each FLB slot and take the registration lock once per session.
+- Allow COMMIT after freeze and propagate serialization errors (Mike).
+- Drop the unnecessary copyout to avoid -EFAULT after commit.
+- At kexec, reserve slots and freeze files before committing any more
+  sessions. Restore the iterator and block counts on failure.
+- Clarify commit lifetime, rollback and concurrent file access (Mike).
+- Test both COMMIT paths only in VMs and report actual return values.
+- Verify that COMMIT preserves the memfd position captured by FREEZE.
 
-Best,
-Taiqi
+Link: https://lore.kernel.org/all/20261118212845.2855249-1-pasha.tatashin@soleen.com/ # v6
 
-On Thu, Dec 24, 2026 at 12:07=E2=80=AFAM Jori Koolstra <jkoolstra@xs4all.nl=
-> wrote:
->
-> Hi Taiqi,
->
-> > Op 23-12-2026 16:17 CET schreef =E4=B8=81=E6=B3=B0=E6=A3=8B <yinshibai1=
-14@gmail.com>:
-> >
-> > Fair point -- I spotted this by inspecting run_kselftest.sh alongside
-> > runner.sh (which already checks for missing test files) rather than
-> > hitting it in a real deployment.
-> >
->
-> Then I would suggest dropping it for now, until this happens for someone
-> for real.
->
-> > If maintainers feel this case is too unlikely to warrant the extra
-> > logic in run_kselftest.sh, I'm happy to drop the patch.
-> >
->
-> Is there a reason you're interested in run_kselftest.sh specifically?
->
-> Best,
-> Jori.
+Pasha Tatashin (6):
+  liveupdate: Move file_set_ser handling to luo_session_serialize()
+  liveupdate: luo_session: support incremental session serialization
+  liveupdate: luo_flb: serialize outgoing FLBs incrementally
+  liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl to freeze sessions
+    early
+  selftests: liveupdate: Add unit tests for LIVEUPDATE_SESSION_FREEZE
+  selftests: liveupdate: Test LIVEUPDATE_SESSION_FREEZE across kexec
+
+ Documentation/userspace-api/liveupdate.rst    |   9 +
+ include/linux/kho/block.h                     |   2 +-
+ include/linux/liveupdate.h                    |   6 +-
+ include/uapi/linux/liveupdate.h               |  47 +++-
+ kernel/liveupdate/kho_block.c                 |  27 +--
+ kernel/liveupdate/luo_core.c                  |  21 +-
+ kernel/liveupdate/luo_file.c                  | 121 +++++-----
+ kernel/liveupdate/luo_flb.c                   |  91 ++++----
+ kernel/liveupdate/luo_internal.h              |  21 +-
+ kernel/liveupdate/luo_session.c               | 207 ++++++++++++++----
+ mm/memfd_luo.c                                |   5 +-
+ .../liveupdate/lib/include/libliveupdate.h    |   1 +
+ .../selftests/liveupdate/lib/lu_utils.c       |  13 ++
+ .../testing/selftests/liveupdate/liveupdate.c |  48 ++++
+ .../selftests/liveupdate/luo_multi_session.c  | 150 ++++++++++++-
+ 15 files changed, 571 insertions(+), 198 deletions(-)
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
