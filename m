@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985326;
-	b=u0Xce4f72dhlZEMe7o//sHCuJshoz8hVQXlJBpg7E8bC9dIepDgKEPhKIan5Dy8idAVC
-	 HK5SgxiHNap99g0YbZQS7WkE94IC3Gr8cwDtCSTz1RXuEMZCj9+ku0myhAI7mZLygJhaa
-	 wTEY0lH/r9Bd2P74S9FoXk8OsT+iH/Qoce91HnHSSBaO2Rs39q2S9EUZTEJ62d0iHbCvC
-	 Rkow7f+ylk/BBSb8lkwgX6ygrsZs7SehtC8CIM4hgzuGcR5W752W+IkUGMAi/sOzS5z2K
-	 r2AnDKpDgJhhPSqZLLpHX9iBW4ZRt+rXxP4tU/n9Bb7g6WA7qixIm0EE489X986PCwQ==
+	t=1797985571;
+	b=HnzY3sCbPq/dUQvJRs7z9pwpOq7oZvFwQ2HGxbCwbb+xevPuizdKqYxwnTCmKAkEOB6m
+	 SFDdRxFD81FSvH1rSkxryWpXgt8n31OpieQRZ4fFn6cSdX7css3NwXt8ecWzie4myV9V2
+	 v52CZ9z/+2Kn+q56fnIqqI7AwcKJV1nODPZmMJkXHqqAz+UeCksmVqLHaCIBCwjSTCTJ3
+	 mCtkpMRxthHpHyQMpQIVtmbSP+OwycI4u0Ogx3HlRosMNv9vKlgPwfAvVs46LhR9NT5WR
+	 Cr3vzCc+Vj7L7mnR91VJZ5QRdRz3raQPHF5O8RCMjpHqx54FTW3PW/4LameLFtuQMrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985571;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=9qNzkO2AOzB3pPW4qtlvTI38vjBn7j2zRcv8LfKxgXc=;
-	b=IRnJ34PS6vDAkF1QEa1cEKaDKInO9ZILqARwDXb6c6WyEJRDIJQs6eldEcRHFRXx/hkp
-	 D2j8HBZICBOqxVf+CXyZkX8Iamzvb4M6M804E/PHDYUp9CEb/X96Iam69CelQ1fTSf24p
-	 H2UKNuVHrghHFiTmCRYq0TXgunnG8fTT70DkeImybzg8jZGtCIF1Qxc379VMHahlkc3eg
-	 qCzJddyvCddUvHJCCIF7jlEXD0Zv8cjP8iz5nzt/MtBxhox2/zGLPlpXYwf+082I8W0JH
-	 8AhlgHLXOg0A69yw7y7jde7D8XheuQzEb0TnGbGrpY9CmW9KxBty5pfsDIKAAk1Olsg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j0e3dkuplRuNSVB75fUEgOIqUGiuiPv+cUb3auIVR7k=;
+	b=YlI9SIZWEicKQ9w1+SlMjFRE44kMH7UAamXJ5J1nTHEesVJ9XSfqJZ70duRuMNmCp2tG
+	 CReqtWkzWABSdZ1ltkC5wJUqNbc8Wlb04rMR2F5dQxEq+HTPlo3Hg++E4eX4UAO/LgZmx
+	 pWE9x6xcfBKv4zH1xTm5kYr1/Tt0w9hfhFBRDvyJA7IZDgmmRntxQ+hSQmvAhSUgw7kO2
+	 w86242CGmIo2+irqCayceNLPNbWewGVqMBNuKUYDAoinUHW9BEdp6vANJDD7SBFqhOK7y
+	 MuvJbmSjHt5VYuScXYvKB995D7lv+GamQQs9W0aJBmmxjghw/vEqMHJC6xuGN93sphw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LirPjXa6;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1ufotwy;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C99360A2605
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 00:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C99360A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD17606A31A
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 00:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LirPjXa6
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-45eb9967696so1149494fac.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 16:22:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1ufotwy
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a0b1c35eso543878d50.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 16:26:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797985324; x=1798590124; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9qNzkO2AOzB3pPW4qtlvTI38vjBn7j2zRcv8LfKxgXc=;
-        b=LirPjXa6ArRzqEMPcMBPjEQRnEH7KziaGNx0kR6vEQvzVIlaEEASRcaWs6rkARQcYW
-         DIVsl/Ve3F8ivKVEGpxtKRDXhfkPuq+RCO1CCe5gJhBAGmW1k3dXopVpeR0+Y2YRklZu
-         8GsqUZXKmWJjPD0VWH9gdyIKl/T2p6J+sbY475qQ6PLe5ZVWo+EUWNNdqdqGJAM9kFKI
-         urwxZIprCzOTt26kvSTVw0xtWqR0qTjOOHnFDG0vrOUy78hDb+UJPOLrlo9qcO4I8TqC
-         HQQwGIQO/Sxr7kqDRxnzfOkG0DzCmeZirOi1lSd9ZuYpIWz3WepMIY1pFkXwv/xmoX+X
-         owtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985324; x=1798590124;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797985570; x=1798590370; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9qNzkO2AOzB3pPW4qtlvTI38vjBn7j2zRcv8LfKxgXc=;
-        b=WRKbDTnzsO4g6Kc8oH/Vbaf860fBD9wqQtSUrumvGNsSnQ+pYAZ170LZr0CY1zkhed
-         7LhyXPBa2gxrHXz8lshDkxJjD/e58bjvdf4mX93KdMna4+lbt9MgKcPssh0ovOVjE2Rg
-         anowUe3WFvdShxlnwloEve48Vljb5oLYZ7nbcdFJfSAm+EoQlC9gdHhX8BuzfzI+YwUS
-         3S3IiW7rwg4oEj56oZDjEF9bqLXv1nZZFLBX+5fuMBK8GfieAkZrVd5CzwI6Vk0WRwTK
-         et+WMJS06qziqLI8p7R1SBZvHQVWsLeAubqTaCDDQM5mH+dax6i+S7kn3zcEoQomzgkV
-         B35g==
-X-Forwarded-Encrypted: i=1; AL+hErG4y1gjHsxpvLdoyBG2rq8WeRjIry2fahk+GgKOe7j5eN1kGh6vDSghP5Rivk1uxa2n9DVPo0+gz2seP6rk0VM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKUAEnTx0GiZHJAuEUfN1P8feGA8uKbl5pAod+zjJZHVrkKzYc
-	dc3ZHZkzK4rl/9UJF7oeL5bQZVOmmrRQqiMx9kHZzqMHvtJloMAyTIcDC7BN8ofHez7rVsxBe1i
-	tbE27kEaI73QDP7Cbkm1ZNiQtrg==
-X-Received: from oasx11-n2.prod.google.com ([2002:a05:6871:cfcb:20b0:51b:bc04:bbe2])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:4412:b0:4c8:cf91:e606 with SMTP id 586e51a60fabf-51980e15a9emr3353889fac.9.1797985324310;
- Tue, 22 Dec 2026 16:22:04 -0800 (PST)
-Date: Wed, 23 Dec 2026 00:21:59 +0000
-In-Reply-To: <20261223002159.724622-1-almasrymina@google.com>
+        bh=j0e3dkuplRuNSVB75fUEgOIqUGiuiPv+cUb3auIVR7k=;
+        b=D1ufotwym3U/caoj/0x03aVc19x6icMbGf0TTZBxtwk+Af1tjMOzwQQ5jkTLuFn/Gq
+         wsDG2esmN2nhmPqMOmEFx+D/YXYidNTG7mbejPMwLWBHTo/BS9URk/P9fS9aPbFtx+4B
+         z/pCeQUFAwMyjnAESVZgtd/u98yMK/2QsayqkiWNkr+KOqaZEa9svRlCdj5Mf87SEw1m
+         LW/lvUSPhV6xIhmBtpPdJCRRyANr++geEjukf1ssILJLCi2VSVm6RKTb6aEOjXnYnbQD
+         yMP5+rQH9b6+M5M68nqqogpdboB3owAAoUrmDQZFseLQ21fALaoS7euxyNq3nD74i9cy
+         5bRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797985570; x=1798590370;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j0e3dkuplRuNSVB75fUEgOIqUGiuiPv+cUb3auIVR7k=;
+        b=tGcFDNhOxAxhnFfsWXCE/07vakp9X9oHraeOQJEs7gjbBV5WxYUnKC93YVHuvHOYU4
+         qmBlMF2MbsXdE1/EfuvGFdmnFOOjzxklzVWSfCcat05q9tne1d8qIaxgxXYE99FWLeoO
+         E94+cJqXMHx4iSKkHncF6kjcx/4Ok4ckvNoXTh2Hp2CqMwP8d6US1+9gwgl1HWTwskGO
+         q+5KSHpspco2mnG3KnDPhBQaqql1lF4Iq8826CUQ3cDDanRUD8qisvqZBuITMVsDHMTK
+         I2mcuiSTYUkLeulXH+XGH5Iv1hIG5eqc37Czl+kJwHFfvpElNfjV43nHflHctl1T1w4q
+         CnWw==
+X-Forwarded-Encrypted: i=1; AL+hErG3RLKnqz9C89OniBVh9/BPi/riE5ZAhywJ6+VW5exAEQQsUFSsMj3Tac2yk5SM6ojwyrNazl/hdpVT2M/IO9g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1tdJplm38Ic4VRw0MpMXQPIayJDi8lXNvtP+P6rQRc0Fv9XAL
+	IuUmkEeGwIDxV8a4+qNf1x+KJmG7SASwXKPWDHr7gvCxEX5GE8aTiIDK5qqvuFMUIw==
+X-Gm-Gg: AZFdTZdpxNzpzjrzUbJwCmfo451fcQn71GohY6OqFF1v4H3trwJUCIb8Rzdg+YGdpxr
+	3rQJyNmuE7zKDzPRjVer4MdcSq7dO9T33UHI0jfXRA5erGzoupegI/CKL3iZ+6EATj+HNetYaL0
+	P1UHGFRK7hNVKZNkjVAfqg5fFmcMCu6KnRbDfCqI35zw2NmnZoKO+HKZpI9BlJYnKXzp2n405Dn
+	xR0vRxx0F6ExG78IrcNyxwSXDUd5gVKEiQChVSwAyzS+oHD1XYnLZvwGrF1sINJhdZV92lBl2KR
+	9pcWp/DFVCDlLrjOws8m3OQXnMns8Iittg1WH5Ks/J6sPANP5VvdKASF9OXtE95ZEfGiiXldhDS
+	++atiYMaTlgFw2kqFNlgOCzu+H4p+P0E/bKW1MevuJ5rUuAZ1eLpG8eM+d/yFWybM5uOUaznacg
+	UYQz6KpXIxEDxyRPumxww86w9xp1p5ufbrDcHv+AJgFzECZF8bpas9OoJeDChFiiTDSVrcBLc4W
+	adHSvbVF8bn0J61jFsFAh4LFD3cZgm3lIaSRJ0x4UrKj2EsZL7EYMBdHbLrAgvjyMrvpRdF/iuV
+	/QFX7GEJPNYOU+gv4fRKDrUcSwZAVogNi/NgUlIKftmjnFDTvxGS21gGHVKkhMK+oM2jhoEeCyf
+	aKZv3fvhu6OMr1neysw==
+X-Received: by 2002:a05:690c:800e:20b0:8b5:7f53:4beb with SMTP id 00721157ae682-8b91931426cmr8515477b3.34.1797985570461;
+        Tue, 22 Dec 2026 16:26:10 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:f035:d760:a593:1c71])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2eb2838sm55297667b3.23.2026.12.22.16.26.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 16:26:09 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: SJ Park <sj@kernel.org>
+Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] mm/damon: factor report queue helpers and tests
+Date: Tue, 22 Dec 2026 16:26:07 -0800
+Message-ID: <20261223002607.99164-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261220220459.111681-1-sj@kernel.org>
+References: <20261220193713.65239-1-ravis.opensrc@gmail.com> <20261220220459.111681-1-sj@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,145 +100,23 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223002159.724622-1-almasrymina@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261223002159.724622-5-almasrymina@google.com>
-Subject: [PATCH v5 4/4] vfio: selftests: Test BAR write faults after clear_refs
-From: Mina Almasry <almasrymina@google.com>
-To: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, David Matlack <dmatlack@google.com>, 
-	Vipin Sharma <vipinsh@google.com>, Shuah Khan <shuah@kernel.org>, Matt Evans <matt@ozlabs.org>, 
-	Raghavendra Rao Ananta <rananta@google.com>, Samiullah Khawaja <skhawaja@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Add a regression test in vfio_pci_device_test to verify that huge_fault
-on writable MAP_SHARED VFIO PCI BAR mappings handles write faults after
-soft-dirty tracking clears VM_SOFTDIRTY and downgrades vma->vm_page_prot
-to read-only via /proc/self/clear_refs ("4").
+On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
 
-Use sysfs_hpage_pmd_size_get() to read the runtime PMD hugepage size,
-vfio_pci_find_ram_bar() to locate a verified RAM-backed BAR of at least
-PMD size, and procfs_smaps_info_get() to confirm both huge-fault
-eligibility (THPeligible: 1) and active soft-dirty tracking (VmFlags
-contains "sd" before procfs_clear_soft_dirty() and is cleared afterward)
-so unsupported configurations skip cleanly instead of false-passing.
+> From the next time, please don't bump version number based on something that
+> not posted.  Also don't mention unposted things at all.
+>
+> From the next time, please do following, too.
+>
+> - Post a new version as a new thread, instead of a reply to the previous
+>   version thread.
+> - Add full changelog for whole versions.
 
-Zap existing BAR mappings via PCI_COMMAND_MEMORY before each sub-test to
-verify both:
+Thanks, SJ. Sorry for the versioning and threading mistakes. I'll
+follow the posting process you outlined and verify both patches on
+mm-new before reposting.
 
-1. Read-then-write fault sequence after clear_refs, exercising in-place
-   huge PMD/PUD write-protection upgrade via wp_huge_pmd()/wp_huge_pud().
-2. Direct initial write fault on an unpopulated BAR VMA while
-   VM_SOFTDIRTY remains cleared, exercising
-   vmf_insert_pfn_pmd()/vmf_insert_pfn_pud() with FAULT_FLAG_WRITE set.
-
-Suggested-by: Alex Williamson <alex@shazbot.org>
-Cc: David Matlack <dmatlack@google.com>
-Cc: Matt Evans <matt@ozlabs.org>
-Cc: Vipin Sharma <vipinsh@google.com>
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
-v4 -> v5:
-- Switch to vfio_pci_find_ram_bar() (returning 0 / -ENOENT),
-  sysfs_hpage_pmd_size_get(), procfs_smaps_info_get(), and
-  procfs_clear_soft_dirty() library helpers, per David Matlack and Vipin
-  Sharma.
-- Use readl()/writel() instead of READ_ONCE()/WRITE_ONCE(), per David
-  Matlack.
-- Reword test comments to describe behavior without referencing internal
-  kernel functions or struct fields, per David Matlack.
-
----
- .../selftests/vfio/vfio_pci_device_test.c     | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
-
-diff --git a/tools/testing/selftests/vfio/vfio_pci_device_test.c b/tools/testing/selftests/vfio/vfio_pci_device_test.c
-index 1b1baa1e1c854..e5254ffcb9187 100644
---- a/tools/testing/selftests/vfio/vfio_pci_device_test.c
-+++ b/tools/testing/selftests/vfio/vfio_pci_device_test.c
-@@ -1,10 +1,12 @@
- // SPDX-License-Identifier: GPL-2.0-only
-+#include <errno.h>
- #include <fcntl.h>
- #include <stdlib.h>
- 
- #include <sys/ioctl.h>
- #include <sys/mman.h>
- 
-+#include <linux/io.h>
- #include <linux/limits.h>
- #include <linux/pci_regs.h>
- #include <linux/sizes.h>
-@@ -104,6 +106,67 @@ TEST_F(vfio_pci_device_test, validate_bars)
- 	}
- }
- 
-+static void zap_bar_mappings(struct vfio_pci_device *device)
-+{
-+	vfio_pci_cmd_clear(device, PCI_COMMAND_MEMORY);
-+	vfio_pci_cmd_set(device, PCI_COMMAND_MEMORY);
-+}
-+
-+TEST_F(vfio_pci_device_test, bar_write_fault_after_clear_refs)
-+{
-+	struct procfs_smaps_info smaps;
-+	struct vfio_pci_ram_bar ram_bar;
-+	u64 pmd_size;
-+	u32 orig;
-+	int ret;
-+
-+	ret = sysfs_hpage_pmd_size_get(&pmd_size);
-+	if (ret == -ENOENT)
-+		SKIP(return, "Transparent huge pages unsupported\n");
-+	ASSERT_EQ(0, ret);
-+
-+	ret = vfio_pci_find_ram_bar(self->device, pmd_size, &ram_bar);
-+	if (ret == -ENOENT)
-+		SKIP(return, "No RAM-backed BAR >= 0x%llx on %s\n",
-+		     (unsigned long long)pmd_size, device_bdf);
-+	ASSERT_EQ(0, ret);
-+
-+	ret = procfs_smaps_info_get(ram_bar.vaddr, &smaps);
-+	if (ret == -ENOENT)
-+		SKIP(return, "/proc/self/smaps unsupported\n");
-+	ASSERT_EQ(0, ret);
-+
-+	if (!smaps.thp_eligible)
-+		SKIP(return, "BAR mapping not eligible for huge faults\n");
-+	if (!smaps.soft_dirty)
-+		SKIP(return, "soft-dirty tracking unsupported\n");
-+
-+	zap_bar_mappings(self->device);
-+
-+	procfs_clear_soft_dirty();
-+	ASSERT_EQ(0, procfs_smaps_info_get(ram_bar.vaddr, &smaps));
-+	ASSERT_FALSE(smaps.soft_dirty);
-+
-+	/*
-+	 * Clearing soft-dirty write-protects the BAR mapping. Read from the
-+	 * BAR first to fault in a read-only huge mapping, then write to it to
-+	 * exercise upgrading that mapping to writable.
-+	 */
-+	orig = readl(ram_bar.vaddr);
-+	writel(~orig, ram_bar.vaddr);
-+	ASSERT_EQ(~orig, readl(ram_bar.vaddr));
-+
-+	/*
-+	 * Zap the BAR mappings while soft-dirty remains cleared and issue an
-+	 * immediate write to exercise faulting in a writable huge mapping on
-+	 * an initial store.
-+	 */
-+	zap_bar_mappings(self->device);
-+
-+	writel(orig, ram_bar.vaddr);
-+	ASSERT_EQ(orig, readl(ram_bar.vaddr));
-+}
-+
- FIXTURE(vfio_pci_irq_test) {
- 	struct iommu *iommu;
- 	struct vfio_pci_device *device;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Best,
+Ravi
