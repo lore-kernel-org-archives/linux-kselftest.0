@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998839;
-	b=LfOXMHJovy/kcRH3ekM0c4HKI41o3xEGPzuPOMUvIRRJP634gdhqR80NTYAQqwwz8XXy
-	 ceY54sJiePeQcFVBzxQP2jPxXTFFvKENNSMNh36XjlNEs6FpqsmhFIVrxoQVu+5Jyb84b
-	 ZBuy0eSHx9BOH+bi6ual6VVaWZxJudELeTj5USmKp6bpEccumo1NV1r1p1jiLZyq8scIp
-	 51h4qG8jkYkpT/T3NzQo54x4BtD9vlOtFYTY3SYQXDVTk63/6wnqn6Pyu37L3eV6+0kF7
-	 jV/m/nuYyWb3XtlrDfXrtxbSwSn4UQkyRr9Tdz35WT8GvuT8fvogJECRRpYDykMHczQ==
+	t=1797998846;
+	b=Su9gCVIm5TwWF6UQtWtR9BMFfZsmrFIW6fraIpxNaGcYIMsm4c9/+Us2bxkMO+H2HOzI
+	 OcJk2RvJaGEDXQYemuLs9s5wl4Z7Zr778gU4MUhnbkOWfVTxZth9xpmEOlnCb6g5ynAnR
+	 0r6LJHiIbSkmxNE/cOP1A4GpgptPZl+5Bgrnyt23HVHmh8btub44e9n0xlQ4adClE+4rN
+	 tJCugxwaWwD3GMySlCnKb1yCMd0XzLZ0013v5NyC3Cm/o7fc0m1Az5BwaFUARZKXUNUub
+	 4dNLeOU1c7asnpzxFLbOvT2j5URUwghUFD9+VEDfbKcOB3rD53NTXyPWjmZfGiWwPzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998846;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QggbrREWnKdOGwYDAlJZqj7soldV3+e/bs2chvFSExo=;
-	b=Vreo3dfJCRUgOmLp+7Tym88T4vD9rT+stlAuv625vP/5Miw4MKdH/6lvebIv/Mo6V767
-	 GF+rFRTV6IZ/mM7DBGjTBlBk61YvW/DV9Qf+46tM1E2eXyjw0XEyWrDUymhcI7+LeNZHH
-	 wRs4r6NKvgipMAIilTpmPdkomCKVa7wwFTm3gfQ8vfsjZGsEWyLsjUElgyKaCYbUnNJbG
-	 ImZR1iAmJ41ahjJhQ/hepF+DLNU2n0GrzImvl5m2LWhrqtEjGEc+0P1VWmxGRtvKS7W9T
-	 Wy93JJqpJmS83a45CIcRKGvnEgEQMGbWGhZTZWJfuuOCTVDQWlTdmBeIuWTix92nQkA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ljm2uOSGjONfA8RRZd8kA7CJIE3MIVmFWRTXlC2XOoE=;
+	b=ZHqZXxrBWjz4CQc1SzgNGjh84Kdnz0mtdrPvtzWLuchgaPw6gTpQiYAFMdZHEplgaINw
+	 oxgVc6W1zIO/Y9EC134k8K/uUbTb1Avw1dXsyL7N/zoA3QI4T8jNBUO/GjSKZVXIaWHT3
+	 WO8ceWe1FdxLuwS1E6x+AEeEbuaVCxhLH5wDw0GraBZuFgi7ltvpbD9934DaFIj6+2M40
+	 evKXRQ6ikpDtGlxVz6kjLITroEMHOqukPt3Q/twqrOtX0y0wxz0vnxtIR6ZwPmMGu2t0T
+	 DpLvpVsmEB9hPBtklhHQFjXpuvRuhksxI/9B7HeGl4WBJckr0WEAUareLr3IgHtIdrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vda44qQs;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO2A1agC;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1FA606A333
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 04:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1FA606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9528B606A680
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 04:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9528B606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vda44qQs
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab58f2d41so3355911eec.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 20:07:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO2A1agC
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa42d64daso2458982eec.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 20:07:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998838; x=1798603638; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QggbrREWnKdOGwYDAlJZqj7soldV3+e/bs2chvFSExo=;
-        b=Vda44qQsg7hoX7EyT+y7EMksoMRWYcDpiGaG2x/YSae1SjvMd5xLr/fIJpw59J2eVZ
-         W3MjeRTJ65ennWVLdbltr99DAgZLluhl36BZZ4B/MehqQTKCGKd8mXG5SYj18gUW0oEv
-         xdOeqVsBJBbkflsLp34VZPRrUp0ndzVDUR8qARP2mxBILp0Ig7H9i6Giz/xINWjM2d+f
-         QHTV/pTErLmgdjcV7YNKq5xsRkvw+wUhsi0YQXs9qFfFUJJtNbGlldyhNJS5r+0+9YXa
-         ovSGE2QU3yeCBtbemMElyIJSlAD0EFt6qgyQP0lVDoAtU8N6kFg8u9cYm7gAJgtrwMvW
-         /6rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998838; x=1798603638;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797998845; x=1798603645; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QggbrREWnKdOGwYDAlJZqj7soldV3+e/bs2chvFSExo=;
-        b=tUGMm79vWqCwNnlVykucnnIzKvdwVyuBMTp5HWaaqHc8/tAYTfxDlC5EixdHzfrqoC
-         DGSIqV7n6VeUytiDGsUVcWoEVWbu5mQbDRkskD2V/xHE3+B1uL4DtXQTxyTidCF8KWCM
-         xA375leV2cilrSlhLPn1mshQh548YC34COOFMTjsxnwan2VRXTmaLA1nJ5svBjU/PLqO
-         f/Scw8spffsZ7MsIlgSEPssIp/P/SU8vbb4FQs3kpr/x+p0mNVbvrqT2C9aOxxxNGhMF
-         v5ubY1z5NEVZAsd3EzQABTrpKWU4HpmAeAm+fs2Unc4V+4qh+GmE7FXlW1U5XE0J/BgH
-         8Oyg==
-X-Forwarded-Encrypted: i=1; AL+hErEidf0EsHwPGqvDUst08EoEZBIV5wY1jjagQCnR85EuXyRbui8fklLlGPaow5hcp+/3Yn3/3IkIE3tdj/jexco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0FQ7FUb+c+UfIHFWpkp34kCxGbIf4sV4Z2wC6DVxAZN8Ui/to
-	/gjdwSaAatJiNySe53osd6UDmZRI4F/sIIlftSc1zWr2Ubl823x/GGm8
-X-Gm-Gg: AZFdTZcYysOylFJTi4Zio7bJcl7JxUO4izcDM594il3DqHynzaTBIxiCYXMNksAB+E4
-	RJBvdLyO9EQA5FFCkc0bEqEHAoho6su+ACdmc3p9n7V8fIorZ4wonTZMOsbcf4OodCAYSl4wRgC
-	GuHlkPBDPdoyna8WkYRM5jw7wafrvOC8z8klWk/6nlf4BUAo+4uCgBjhNIN5lQ8PgdiprFnrYNq
-	LyJCKdbIPGigdpJbHciLL29YL2KEvyldJo9dR7youTb3biNGG2/iTn6mZXSEh5+so/6CDgGrvQ5
-	Qxfh7j+MI8VRn1rGqg5wT5PLlnhdqR/yk1V6FvP+ZjihT/8onobdrcXF5X7kmm9QdN6un7Y4WU6
-	kqfTJnE5oA5FmeFM+Efe/vbk06d0VdIXL6sGF7ci30CcsJCSPiERiRtXEklD1UO8d7HbW+szwzB
-	s3PSdweE8iBR1SzkZQ9H22kMGJ1yHEzx051Q1ddReLoLRv6xRJp+ZrdrPm18l4dBvyImFKaJPL6
-	/fQU6KNrlVXyYGDeh2Srw2JlEUaO8AeEe1MgEfVWFE9w5Va+Ig1+GNh0tQIyhHdNcTQipjURn+Y
-	h/i8xUAGIPW4o1Veltc5yJQUTBySL+Qol3x8n6kVZHFVhmOYfGjUK8E17uvUxQBJrAWx/CcRvPz
-	OvaCmbM3y1eVU6g5rYZ4eUm2/iYzYQ/F0
-X-Received: by 2002:a05:693c:a8c9:10b0:387:2e08:8085 with SMTP id 5a478bee46e88-38b27972180mr3843175eec.31.1797998837754;
-        Tue, 22 Dec 2026 20:07:17 -0800 (PST)
+        bh=Ljm2uOSGjONfA8RRZd8kA7CJIE3MIVmFWRTXlC2XOoE=;
+        b=nO2A1agCxHD8qgOg0iWBjcQXbjdV5KBHdHRtt939otEBZLzjS6ibH6YhYNhO/PPvE3
+         SjzVBTFB/UMMWxj337YJw+4sc9xasnxBcedV8qe8fuM817cg2D1ksmpALOZsx48j6q9e
+         DkNOsZxLIAUtYT6d0ysTdb2aJ4+sm6lwPSADB18WidBcCItGKEUjGVqVmhw3xc4oQ4xN
+         M3t5fJsmTFcYrku1+L+0blhbk+ooXHnHXkNhsQAvsLf0FzyAwPg5Y+M7Lpnd/I3Zi1nG
+         BLqU3gz9lWCJYvqpIbDAHVgEvdeYZQXaEXOedJDN50LjhA7yytrYReZQv4aUIANiziPp
+         IS7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797998845; x=1798603645;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ljm2uOSGjONfA8RRZd8kA7CJIE3MIVmFWRTXlC2XOoE=;
+        b=ZOSByDiCNLlcXHbDC0dZSrWS6lbucXuWjKbwrr5K1K6n+cW5t2paDux5jK9+eN4Iyu
+         UlrBYYRSfBFbUJJFcM4uV7cekxRhRdm0bvLO1Dzc4QdlZLdwuIXRuTzJmd9PGT+ziRui
+         daTUHCRsQfIRGzuEyRwuWOYivGD4W+jfO2DXX1cQtxlBuNcoPraoFQwURKWo745PyPHd
+         rGmd3ebCVRyfUZb5qRnQRdY6vIooNk6gjd3WZfRMMhVue1RCJQ62S84xqqw/ZM90xo/3
+         7O3lOdJsMUyYcjsLB6Q7vR5/e8DbHTzJjw7+Yb1MbmcyRha/X0iGuwUW3QmmkT3tPz1w
+         aVbg==
+X-Forwarded-Encrypted: i=1; AL+hErHUIGFKWJwFTRfUo/nb0Yaf1JowjD7fpB1J5DFlWSj7swW2sbhkFL/aU5/64KCJitDnH7B6O4YGD3ghDr83DBY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzWz54twPmy3PnqdWIsRzkvc6GMKdT2DTvfNADKH2dlz9yzHDA
+	WEzHm6FKV7EoCtNV1KUIGEjbyv8D3TBGhbn364pO5LlpzGAQVs0vEORX
+X-Gm-Gg: AZFdTZdWHkgPo6xMkbRIKk1aKQO5KQFfoOUM8uBnsQFFPC9/0hJ3ngE1gN9qLMmiQcq
+	QR8MX91631McbZut45QwELISVg5IpTcPR9DZyeBMjJy6AAxH6J5pyu1JEXhJhge8CDTXkeFwoOc
+	CzQqSTC1qCjvRRQsbjohOQuVn3/sCe3DqPlYwYtLRh+xga0CwEee6fBfbG6UWm7arAn7P34NSkx
+	PX4nHlycQMIhDrEI3f8KAc5CYvMcbNNqNHSiexwnE4oA+QUxeJTZtNWNzLNaueTWh6KDzA2yEDB
+	Oz0rFqap51Ty+nO0bHQPv3Kj720VGncvwx/m+F00euD/uPFtP6p6e41nKHQA7lHX2Juw7hZ8cJF
+	rYl6hGCFZCvNUDXuLy4VUoC/0r5l+UebnAujnpr5ktL/ldjj1qPyrxMMu2FJC6p/XOViozLm4vX
+	vJEDZb5gfqDSdJABbyrAXes8OG/5utnZUbdwoNdmOKgO+TW/kxro6tc8K9NUx4YBcWU3zUcNdsB
+	WAx0zlUpLLh37rM6qHU/gjURucoEUDtVHIrgLrVUDqJL10B0AigLsommJlg3ecF48BvzYLb85al
+	2aAl50OKRFwDrFn0RUZIRuw47zSziZr4qyHXybWdnvjpQisiAacoaYSduRgEEXdsobqXuEzGif5
+	CrQvYJpCP/L56Nc5nnJmu7yL77oQlKfyU
+X-Received: by 2002:a05:7300:80d6:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-38b183470famr6120667eec.13.1797998844414;
+        Tue, 22 Dec 2026 20:07:24 -0800 (PST)
 Received: from Mac.turtle-clownfish.ts.net ([117.20.155.86])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm32661911eec.4.2026.12.22.20.07.11
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm32661911eec.4.2026.12.22.20.07.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 20:07:17 -0800 (PST)
+        Tue, 22 Dec 2026 20:07:23 -0800 (PST)
 From: Zhefu Peng <ilskdw@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -93,10 +94,12 @@ Cc: andrew+netdev@lunn.ch,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	wangliang.w@bytedance.com
-Subject: [PATCH net v9 0/2] vxlan: reset the remote's dst cache when snooping moves a MAC
-Date: Wed, 23 Dec 2026 12:06:32 +0800
-Message-ID: <20261223040634.68930-1-ilskdw@gmail.com>
+Subject: [PATCH net v9 1/2] vxlan: reset the remote's dst cache when snooping moves a MAC
+Date: Wed, 23 Dec 2026 12:06:33 +0800
+Message-ID: <20261223040634.68930-2-ilskdw@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223040634.68930-1-ilskdw@gmail.com>
+References: <20261223040634.68930-1-ilskdw@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,90 +111,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a learning VXLAN device snoops a known MAC from another VTEP, it
-rewrites the remote's IP address in place but keeps the remote's
-dst_cache and remote_ifindex. Traffic to the moved MAC can then use the
-route cached for the previous remote and be blackholed. Patch 1 updates
-the remote the way vxlan_fdb_replace() does, under vxlan->hash_lock,
-and compares remote_ifindex in the early return only for link-local
-sources, so a dynamic entry keeps its "via" device and a static one no
-longer drops the traffic of its own remote. Patch 2 adds a selftest.
+vxlan_snoop() handles a known MAC that now arrives from another remote
+by rewriting the remote's IP address in place. It leaves the remote's
+dst_cache alone, so the next packet to that MAC is routed with the dst
+cached for the previous remote. When the two remotes have different
+next hops, the packet leaves the wrong way. For example, if the
+previous remote was on-link and the new one is behind a router, the
+device resolves the new remote's address on the local link, the
+neighbour stays incomplete, and traffic to the MAC is blackholed until
+the cached route is invalidated, such as by "ip route flush cache".
 
-Results on net with 1, 2 and 4 CPUs, per selftest case (move behind a
-router, move to link-local, dynamic via, static via):
-- without patch 1: 0/6, 0/6, 6/6, 0/6
-- with this version: 14/14 for each case
-- with this version and CONFIG_PROVE_LOCKING: 6/6 for each case, no
-  lockdep splats
+The same branch also leaves remote_ifindex unchanged, although the
+early return compares it and vxlan_xmit_one() uses it as the output
+interface. When a MAC moves between an IPv6 link-local and another
+address, the remote keeps the previous interface, and every later
+packet from that remote enters the migration branch again.
 
-I have no hardware that offloads VXLAN, so I tested the rejected move
-with a test-only switchdev notifier. The entry keeps the previous remote
-and stays offloaded, and it moves with the next packet once the notifier
-accepts the new remote.
+vxlan_fdb_replace(), which makes the same change through netlink,
+already resets the cache, updates remote_ifindex and clears offloaded.
+Do the same when snooping. If a switchdev driver rejects the new
+remote, put the previous one back, as the netlink path does. The driver
+then still holds the entry it offloaded, and the next packet from the
+new remote tries the move again.
 
-This conflicts with Wang Liang's "vxlan: reset destination cache on MAC
-migration", which adds the same dst_cache_reset() call:
-https://lore.kernel.org/netdev/20261217122929.38361-2-wangliang.w@bytedance.com/
+vxlan_snoop() knows the interface only for IPv6 link-local sources and
+uses 0 for all others, but the early return compares remote_ifindex for
+every source. A packet from the remote of a dynamic entry that was
+added with a "via" device therefore enters the migration branch as
+well, which would now reset the device to 0. For a static entry with a
+"via" device, the same mismatch drops every packet from the entry's own
+remote. Compare remote_ifindex only for link-local sources, which fixes
+both.
 
-v9:
-- rebase on net, where vxlan_fdb_notify() has a new portid argument
-- put the previous remote back when a switchdev driver rejects the new
-  one, as the netlink path does (Sashiko)
-- mention in the changelog that a static entry with a "via" device no
-  longer drops the traffic of its own remote, and add a selftest case
-  for it (Sashiko)
-- selftest: skip only the cached-route case when taskset is missing
-  (Sashiko)
+Two CPUs can snoop the same MAC from different remotes at the same time,
+and the plain stores to remote_ip and remote_ifindex can then mix, for
+example a global address with the interface of a link-local one. With
+the early return above, such an entry is never repaired. Update the
+remote under vxlan->hash_lock, which vxlan_fdb_replace() and the other
+writers of these fields hold, and check the entry again once the lock
+is held.
 
-v8: https://lore.kernel.org/netdev/20261218032832.26394-1-ilskdw@gmail.com/
-- print the migration message after dropping vxlan->hash_lock, as the
-  code before this series did (Sashiko)
-- selftest: read the allowed CPU from /proc/self/status instead of
-  parsing taskset output, and skip the cached-route case if it is not a
-  number (Sashiko)
+The selftest added in the next patch moves a MAC from an on-link IPv4
+remote to one behind a router, and from a global IPv6 remote to a
+link-local one, and sends traffic from the remote of a static entry
+with a "via" device. These cases fail without this patch and pass with
+it. Another case checks that the "via" device of a dynamic entry stays
+set when its remote sends traffic.
 
-v7 RESEND: https://lore.kernel.org/netdev/20261213152746.1354-1-ilskdw@gmail.com/
-v7: https://lore.kernel.org/netdev/20261126182329.91058-1-ilskdw@gmail.com/
-- share all checks between the lockless path and the locked recheck in
-  one helper, which also makes their order the same, and drop the
-  redundant lockdep assertion (Paolo Abeni)
+This was found by our AI-driven automated live migration tests. The fix
+and this changelog were written with the help of an AI coding assistant.
 
-v6: https://lore.kernel.org/netdev/20261119095256.42005-1-ilskdw@gmail.com/
-- update the remote under vxlan->hash_lock and check the entry again
-  once the lock is held, so concurrent snoops cannot mix remote_ip and
-  remote_ifindex (Sashiko)
-- selftest: pin pings to an allowed CPU instead of CPU 0, skip when
-  setup_ns fails, and drop the CPU pinning from the IPv6 case, which
-  does not test the route cache (Sashiko)
+Fixes: 0c1d70af924b ("net: use dst_cache for vxlan device")
+Fixes: 87613de95041 ("vxlan: fix snooping for link-local IPv6 addresses")
+Signed-off-by: Zhefu Peng <ilskdw@gmail.com>
+---
+ drivers/net/vxlan/vxlan_core.c | 96 ++++++++++++++++++++++++++++------
+ 1 file changed, 79 insertions(+), 17 deletions(-)
 
-v5: https://lore.kernel.org/netdev/20261115040609.61134-1-ilskdw@gmail.com/
-- compare remote_ifindex in the early return only for link-local
-  sources, so traffic from the same remote no longer resets a "via"
-  device to 0 (Sashiko)
-- selftest: add a case for the above and keep lines within 80 columns
-
-v4: https://lore.kernel.org/netdev/20261113155133.75090-1-ilskdw@gmail.com/
-- add the selftest (Nicolas Dichtel)
-
-v3: https://lore.kernel.org/netdev/20261111180001.2475-1-ilskdw@gmail.com/
-- use my real name in From: and Signed-off-by:
-
-v2: https://lore.kernel.org/netdev/20261110153020.9635-1-ilskdw@gmail.com/
-- also update remote_ifindex and clear offloaded, as vxlan_fdb_replace() does
-- add the IPv6 link-local case to the changelog and a second Fixes tag
-
-v1: https://lore.kernel.org/netdev/20261106144406.66035-1-ilskdw@gmail.com/
-
-Zhefu Peng (2):
-  vxlan: reset the remote's dst cache when snooping moves a MAC
-  selftests: net: add a test for vxlan snooping moving a MAC
-
- drivers/net/vxlan/vxlan_core.c                |  96 +++++--
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/test_vxlan_snoop_move.sh    | 244 ++++++++++++++++++
- 3 files changed, 324 insertions(+), 17 deletions(-)
- create mode 100755 tools/testing/selftests/net/test_vxlan_snoop_move.sh
-
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index 33a5fab..80472fd 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -1434,6 +1434,72 @@ errout:
+ 	return err;
+ }
+ 
++static bool vxlan_snoop_should_move(struct vxlan_fdb *f,
++				    const union vxlan_addr *src_ip,
++				    u32 ifindex,
++				    enum skb_drop_reason *reason)
++{
++	struct vxlan_rdst *rdst;
++
++	*reason = SKB_NOT_DROPPED_YET;
++
++	/* Don't override an fdb with nexthop with a learnt entry */
++	if (rcu_access_pointer(f->nh)) {
++		*reason = SKB_DROP_REASON_VXLAN_ENTRY_EXISTS;
++		return false;
++	}
++
++	rdst = first_remote_rcu(f);
++	if (likely(vxlan_addr_equal(&rdst->remote_ip, src_ip) &&
++		   (!ifindex || rdst->remote_ifindex == ifindex)))
++		return false;
++
++	/* Don't migrate static entries, drop packets */
++	if (f->state & (NUD_PERMANENT | NUD_NOARP)) {
++		*reason = SKB_DROP_REASON_VXLAN_ENTRY_EXISTS;
++		return false;
++	}
++
++	return true;
++}
++
++static enum skb_drop_reason vxlan_snoop_move(struct vxlan_dev *vxlan,
++					     struct vxlan_fdb *f,
++					     union vxlan_addr *src_ip,
++					     u32 ifindex,
++					     union vxlan_addr *old_ip)
++{
++	enum skb_drop_reason reason;
++	struct vxlan_rdst *rdst, oldrd;
++
++	/* The entry may have changed before the lock was taken */
++	if (hlist_unhashed(&f->fdb_node))
++		return SKB_NOT_DROPPED_YET;
++
++	if (!vxlan_snoop_should_move(f, src_ip, ifindex, &reason))
++		return reason;
++
++	rdst = first_remote_rcu(f);
++	oldrd = *rdst;
++	dst_cache_reset(&rdst->dst_cache);
++	rdst->remote_ip = *src_ip;
++	rdst->remote_ifindex = ifindex;
++	rdst->offloaded = false;
++
++	/* Keep the old remote if a switchdev driver rejects the new one */
++	if (vxlan_fdb_notify(vxlan, f, rdst, RTM_NEWNEIGH, 0, true, NULL)) {
++		dst_cache_reset(&rdst->dst_cache);
++		rdst->remote_ip = oldrd.remote_ip;
++		rdst->remote_ifindex = oldrd.remote_ifindex;
++		rdst->offloaded = oldrd.offloaded;
++		return SKB_NOT_DROPPED_YET;
++	}
++
++	*old_ip = oldrd.remote_ip;
++
++	return SKB_NOT_DROPPED_YET;
++}
++
+ /* Watch incoming packets to learn mapping between Ethernet address
+  * and Tunnel endpoint.
+  */
+@@ -1459,31 +1525,27 @@ static enum skb_drop_reason vxlan_snoop(struct net_device *dev,
+ 
+ 	f = vxlan_find_mac_rcu(vxlan, cfg, src_mac, vni);
+ 	if (likely(f)) {
+-		struct vxlan_rdst *rdst = first_remote_rcu(f);
++		enum skb_drop_reason reason;
+ 		unsigned long now = jiffies;
++		union vxlan_addr old_ip;
+ 
+ 		if (READ_ONCE(f->updated) != now)
+ 			WRITE_ONCE(f->updated, now);
+ 
+-		/* Don't override an fdb with nexthop with a learnt entry */
+-		if (rcu_access_pointer(f->nh))
+-			return SKB_DROP_REASON_VXLAN_ENTRY_EXISTS;
+-
+-		if (likely(vxlan_addr_equal(&rdst->remote_ip, src_ip) &&
+-			   rdst->remote_ifindex == ifindex))
+-			return SKB_NOT_DROPPED_YET;
++		if (likely(!vxlan_snoop_should_move(f, src_ip, ifindex,
++						    &reason)))
++			return reason;
+ 
+-		/* Don't migrate static entries, drop packets */
+-		if (f->state & (NUD_PERMANENT | NUD_NOARP))
+-			return SKB_DROP_REASON_VXLAN_ENTRY_EXISTS;
++		old_ip.sa.sa_family = AF_UNSPEC;
++		spin_lock(&vxlan->hash_lock);
++		reason = vxlan_snoop_move(vxlan, f, src_ip, ifindex, &old_ip);
++		spin_unlock(&vxlan->hash_lock);
+ 
+-		if (net_ratelimit())
+-			netdev_info(dev,
+-				    "%pM migrated from %pIS to %pIS\n",
+-				    src_mac, &rdst->remote_ip.sa, &src_ip->sa);
++		if (old_ip.sa.sa_family != AF_UNSPEC && net_ratelimit())
++			netdev_info(dev, "%pM migrated from %pIS to %pIS\n",
++				    src_mac, &old_ip.sa, &src_ip->sa);
+ 
+-		rdst->remote_ip = *src_ip;
+-		vxlan_fdb_notify(vxlan, f, rdst, RTM_NEWNEIGH, 0, true, NULL);
++		return reason;
+ 	} else {
+ 		/* learned new entry */
+ 		spin_lock(&vxlan->hash_lock);
 -- 
 2.54.0
 
