@@ -1,45 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066841;
-	b=whpXtbroOldTDqvTEfHqJupzp/fQKeVMZHeKc2qKKTVxb/Hs7G/kGcF+ncLq+/FDMIrf
-	 rn41hvcrVJvYe9xqPNCyqqdCLoXq9kl/A9//zTyX9gQPkTEetAE8buCweP3v9FdEkElDB
-	 xvNr+SWts1F2SKRMa63jioxGi0fxeGm6dSNCKV8+yg3kfyeEC278Irjuhb8hSh5GZb6Z9
-	 R0NIp6RasSuHjS+t1nuHUsmGj/19VvxoqTc9mpYl9o0DGPa1D8Pr8hWvw+K+9BIxlMz/s
-	 /a04069D08H/7jH/Q5Gkm4jj3ahcvR2WvygSIdPS8V+h+f+sxBh4xs2MCI8Wwognuxg==
+	t=1798068746;
+	b=QkKS0yFhpef/HsnbfOE/Gr6jwr1ncJ+32baLC3vX6C5Sq5tU2SYG0K7X5Hxr+g4PpBlc
+	 nrDQ5HKdRMr/fsQrN/vB/VHBulz170spm9vDLDOTmZ/WYgePVxa3/5x3qsgczFtqq/My/
+	 u1eGFHGOAfgMe5hM9vt/nPTwLCWdewbLypqgNn+aRrZtN655T/oN/FIfeaVhYEf1vs3Xe
+	 beIcjhxD0otGW5PIG4spIKhOyOE0AfUXaRr288ki84EpMS0brCgIvbfSMIQzG2M885xY+
+	 cVkMp0ymnqUZvxIIl8rbBLHhRhZRZBHExpXBSzRC7JmDCXeza5LzzaKUS324uLAvu1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066841;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
-	b=KgOJyS0Dnqsp9IMiNOKd+7uq+DdIgOkuC3GpVTOyp96SLiY6vYrvRsei6vTYdpQgjAqe
-	 J4kKrOqWQisQEiL2qUysG+NpSBeevitzzoaJypeuedWX32pUA4asRHUcRtH1JkerhII5w
-	 Fl2eDHXAVbsrAnwFuLNlm8lPLqHSohdLV4P0dApyaVAM2DOyJ+AaSEU4yWTHGzOzG/E+Q
-	 ljkfiQQUfi3CctwHIQsulBMsAWemEvaKzgnSsTWUjFzc3/IUvbrRsqh6lg31Fo+sRfTil
-	 X3zfev9tSz4rWvDkGM0zOSLKBKg/67zWEuBgSMW+NVu+GplAFwCOPllYXc6b2fsW3Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068746;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=2dTKPZDQ/xzpqSGFugexWwsu0JlxY0YbFvcITzANWCo=;
+	b=tAWiq5JjmBqCXGycHw1tlJm2uzFNlaX2zhX1X//7PWeYBBDdwRKrHZ7utTtWzCeiKsze
+	 NQgWvZP7uUBn9f4o20W6B5VaOBEMT8ZXctqoocZH9c9cZ3yj6uWsYeNQEtR+cigbF4yhG
+	 HsVQ6GNceBkH6V0QbpxRoY7bYxrOKsvpbCmOFlMWVHhe7LEzTzZAcQasRDV7dHvZAazCp
+	 gJK9SVxcCwf+CGvZrCWdOcgA62+7BTBJRy+gdW1Nx7FLyW/2bePWKBQBmZezXODoSzqPa
+	 MIyohk/YmyjNia4ZNGBWz0bC7NWu60cuSL4iCw1cF4g17f+xt2g6V9zTJ/O04Wc/sDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=oCEaHOBm;
+	arc=none smtp.remote-ip=195.121.94.185
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0C5606A31A;
-	Wed, 23 Dec 2026 23:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23567606A31A
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 23:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23567606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3291F000D9;
-	Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798066841;
-	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=ZR7YZ3obcGJJyNRsAL+yogfklkBbIaC5CJFnkdYqu4jewMbih7NDIe7XVHbp9a28G
-	 22dHXyOpV9u52Tu4ypiSfyGSPgR9ARH9rzPwYOBQLexhMWljULuRhhgVTrGZKuCigk
-	 VvIY9AS/nh9AyQgkgbD2/wrTmmeRoWFhYMKPKr5wqnlO57eeYL5SUAIF7DNwi1xjDq
-	 YDUTIcNNh/8u/JrS99V4Yi9JRLoeIrPRNDJeHHPy9k2wZdM9pM8/ckPxyT5KV5QpTa
-	 KQHgAf3XGSZsDNJeRPmFpYhPdVcupJ67JC6OmdO6U35eXUV1W6VneWgVxjlLCtkZ3v
-	 aOrZk1w2KD0nw==
-Content-Type: multipart/mixed; boundary="===============4643288916857509828=="
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=oCEaHOBm
+X-KPN-MessageId: 19f87f04-ff29-11f1-964f-005056999439
+Received: from mta.kpnmail.nl (unknown [10.31.161.188])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 19f87f04-ff29-11f1-964f-005056999439;
+	Thu, 24 Dec 2026 00:32:21 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 19f7a8e5-ff29-11f1-be6f-00505699693e;
+	Thu, 24 Dec 2026 00:32:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=2dTKPZDQ/xzpqSGFugexWwsu0JlxY0YbFvcITzANWCo=;
+	b=oCEaHOBmD4MXjknspkcLcKa/FNhN2v3J+8m8MO/02e3j9GbIAqNgYDQo1RRB07Arv6Why8O9VtIE2
+	 jK38eSps2b4E8lpw0j17GujnwRfx3zcdQ6u+qHe4Eoa/6cW2m+Rk/0YtMuUWLovgo9WdOysqfZjsqk
+	 fkRM8ssMZ5J5/27ie0vPOvvzuAWz90NjAsXgz3wMdD4vKuU8KeAqKt5ru5GNhJO+T0jbH7OHfPkTn8
+	 GJcUPgjJDrdBxVrYBS69TUpcOHP0zTjVC9L00CmZWwrXg+1ORkQKiR/d1DODQm7tNBKqj+uL79epxX
+	 Q5N0xIH1EZ1+5ZBx6KR6nPJ2cwg+S6A==
+X-KPN-MID: 33|7IOP7SN18CYxRrhesW/BdBtqKo1M5C861xHHIb6XQGNvWBE3FeXMc7fAMaeYMdE
+ vIsmL6SAnxW/c/U9N8aLtH7MlmZ8xefMeYsYusVxt4rI=
+X-CMASSUN: 33|v5da3LQA8bVAswjmslKgma9qQciodBu4uoc1XKN8cLtOCJgY7SOYG2rFibzy5wE
+ YvX0GgSJu8QWITdRKbuuXeQ==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh02 (cpxoxapps-mh02.personalcloud.so.kpn.org [10.128.135.208])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 19ecd99d-ff29-11f1-acfd-00505699eff2;
+	Thu, 24 Dec 2026 00:32:21 +0100 (CET)
+Date: Thu, 24 Dec 2026 00:32:21 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <115606149.2103591.1798068741885@kpc.webmail.kpnmail.nl>
+In-Reply-To: <CAOhL8pYXekE4=h32FkqR8dzdQimTXu+GNh2JZM6AudGUaQiwQg@mail.gmail.com>
+References: <179790647555.33736.13837188157915614869@gmail.com>
+ <179802600280.3646083.1912140611308737449.b4-review@b4>
+ <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
+ <896628182.2064896.1798042031581@kpc.webmail.kpnmail.nl>
+ <CAOhL8pYXekE4=h32FkqR8dzdQimTXu+GNh2JZM6AudGUaQiwQg@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,66 +85,36 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <f19ea32217f36ff4d4f4d9f28368a94528bca03855684daefcc5b9832a5e2c2b@mail.kernel.org>
-In-Reply-To: <20261223221635.551202-2-vineet.gupta@linux.dev>
-References: <20261223221635.551202-2-vineet.gupta@linux.dev>
-Subject: Re: [PATCH bpf v2 1/2] selftests/bpf: Stop the arena_htab inserts when the arena is full
-From: bot+bpf-ci@kernel.org
-To: vineet.gupta@linux.dev,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,emil@etsalapatis.com,puranjay@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
-
---===============4643288916857509828==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> selftests/bpf: Stop the arena_htab inserts when the arena is full
-
-TL;DR: Commit message only: it blames 16a4ef70ff73 for the plain_c_arena_htab
-failure, but that test has no program-written may_goto, so 782f1b24ba78 may be
-the cause and may need its own Fixes: tag.
-
->     selftests/bpf: Stop the arena_htab inserts when the arena is full
->
->     arena_htab fails intermittently in BPF CI:
->       test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95)
->     plain_c_arena_htab has the same loop and fails the same way.
->     Since commit 16a4ef70ff73 ("bpf: Cancel the program when the time of its
->     own may_goto is up"), the kernel cancels a program when its may_goto
->     runs out of time. may_goto reads the clock once every 65,535
->     executions. The first read records the start time, and a later read
->     cancels the program after about 256ms. A cancelled syscall program
->     returns -ECANCELED, the 4294967171 above.
->     [ ... ]
->     Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
->     Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
-
-The changelog says plain_c_arena_htab "has the same loop and fails the same
-way" because of 16a4ef70ff73, and carries only that Fixes: tag.  But
-16a4ef70ff73 changes the handling of a may_goto written by the program
-itself (can_loop, cond_break), and plain_c_arena_htab.c has none of those.
-
-Its only may_goto is the one the verifier adds to the list_for_each_entry()
-walk in lookup_elem_raw(), which is called from the global htab_update_elem().
-The 16a4ef70ff73 changelog says "A may_goto of the verifier jumps to a
-landing pad, and the kernel cancels the program.  Do the same for a may_goto
-of the program."
-
-Cancellation from a global subprog came from 782f1b24ba78 ("bpf: Let the
-kernel cancel a program in a global subprog"), which is 33 commits earlier.
-Both commits are in the same unreleased series, so backports are not
-affected.
-
-Should the changelog describe this for plain_c_arena_htab, and should the
-commit also carry:
-
-  Fixes: 782f1b24ba78 ("bpf: Let the kernel cancel a program in a global subprog")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3
+Importance: Normal
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+> Op 23-12-2026 17:32 CET schreef =E4=B8=81=E6=B3=B0=E6=A3=8B <yinshibai114=
+@gmail.com>:
+>=20
+> =20
+> Hi Jori,
+>=20
+> Sounds good, I'll drop this patch.
+>=20
+> On Wed, Dec 23, 2026, Jori Koolstra wrote:
+> > Is there a reason you're interested in run_kselftest.sh specifically?
+>=20
+> Nothing specific -- I'm new to kernel contributions and started looking
+> at KUnit and kselftest because they are easy to build and run locally in
+> a small VM/container without needing special hardware. I happened to
+> read through the runner scripts while getting familiar with the setup.
+>=20
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51452883580
---===============4643288916857509828==--
+That's great! If you don't know, there's also the Linux Kernel Mentorship
+Program. It's a great starting point to learn :)
+
+> Thanks again for the feedback, and happy holidays!
+>=20
+
+Happy holidays!
+
+Best,
+Jori.
