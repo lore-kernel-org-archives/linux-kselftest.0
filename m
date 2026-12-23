@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047412;
-	b=ibbXa9fyhW0334fha6gprfZ2zUIMAMcJIbtBwuBxNiExjx161so9wgx/MLeyzfF4nljX
-	 4tOcBz9jAkzQyas00yyyYvhXGndnrep5+aXaJL/UGi/+dtdAA8nIquMUcazJApr3+W+0G
-	 3cHKybiy40DElNxwBTv+No9ZSvbnj1UJSEv693EQ/3yfbasn4DhuDBtt8w6OBFy/9wbqv
-	 Svddd8SMby0CZvc+lfN45H/EPKIoodqfz3mapd0y1iHEA9mRyq2zirWAiE2lkBlUlo0hP
-	 BLgZCSOZkuuRyxKq/GDJPlOiFTb3Nko1F/s3eIU1VFo4KEFUkUR+8zSZZVoTdr+vPIg==
+	t=1798048830;
+	b=3sp1V/cZ+eAv/HRuhImyZSIAX6u80IdGXPyRUL54ni0r5F7Wd6cuEEfvvKgfRpL6ZSux
+	 aAZ/U0zPchtQc8BrJ2LUd5F+MA6IkRl6OOzMTBxNLKg704eYoFHroaQoALkFdIFMJr88w
+	 iBiwRqm1/t+BbzS9ZQzrdtQr6HBRHjzKYNDFDSx9bAGl+SlQUWPmaoOdB1+E5j1sURBge
+	 5zrdzokgWXVBiFzc3Ddz4fGZeRRf31oMmMM6BlUtby8yTWz0BJJofB4fivsV0Ab5n4j1p
+	 6Wd9fgQ4drqSz2OqWp3lF/7qmFl9k24yB+g2RjdlKomjRYPpQDZg2W5AGzrsY1vvaLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047412;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IphrknYYIvyqXv90Ue15k4Jk3zDS6/VfCb8GW93DS1s=;
-	b=rEB4xDEyfP6C+RqAEBkA3vk//MHfWcEyJQ962bjkSPtxEYQEJ7wkYJm+YhECaBlmA6VM
-	 z7pU4BiJuOxXEi7tFGyNsu2Zi+PVFqexkre3bP8UBGqPVNbbAPnbfY3t0/iD3daUm8ark
-	 znU/ASVHfFs08mwsP/t0l4++GHP21IRkN/07UhKX9UWzWl4zoPSpAQcR7IsInutyfTmnO
-	 FPy0tINSfVJcQDYcuIp/dwS0sNLAssv+GcCTE0/Abjye6/zcHYerf/fG0pz9IPHNnIA7W
-	 vB+lJFQtrDjMKvUcpbAaU1H17a7C3H/69tLSHvHcIb/bW4GOry1lm466nJjh5KTcaew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048830;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
+	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
+	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
+	bh=k+6zlbCkZmp/7C4PG4lel1JxrGMZJUvx9V5fSzl4LTA=;
+	b=RFlDzCl5GP0a+3v37mDGzaQD/82PuznIgL+CvPXcXP0vPftWupQ8F1n8Slq5nYwzEHC0
+	 1gLrMzVLae2v+BF8rtbHP8innWX3P1me4y64UIV9hrARtscwaYTyDToeyhGOhy3MxtzYZ
+	 E6tDpyRXMcfvXmSIRlJZOb8y3bFVWA7ipgfmFk2qasN7gtVBsSp1/Jv+ZfBznzqEqdI5n
+	 U/sUzd/ZezPsbUpQH1XvclfOKQjyhQi9ZNBYBXJqZQcZ6dLevjOGuavLdd7Bk7ZoMOVLD
+	 C1QvgvU9JC485wOfJUMw1e0u4dha1gFf53vEg2pElwaNy5bKv3ZZZQx+aPAzhv0q7pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJEIviKU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=morkel.me;
+	spf=pass smtp.mailfrom=mail.morkel.me;
+	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm;
+	arc=none smtp.remote-ip=54.240.27.234
+Received: from a27-234.smtp-out.us-west-2.amazonses.com (a27-234.smtp-out.us-west-2.amazonses.com [54.240.27.234])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3158606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 17:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E27606A333;
+	Wed, 23 Dec 2026 18:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E27606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJEIviKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74F881F008B5
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 17:36:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047412;
-	bh=IphrknYYIvyqXv90Ue15k4Jk3zDS6/VfCb8GW93DS1s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CJEIviKUZuYMp0Da99R5apEaAqRqqRDkUoij766ga2QHmzNUBl1SFFofJlhOEeSOF
-	 WO5cZXyKjav/jvSP3+gCq6BFz+QfFqOxDNFQe9KSz6N+9xkK90PNx8t9GXdfg4MwA2
-	 aCOdfALs0jyPyU3aGUfOzLiSFbBKDMqW1KX7HT7ykk70CJMtmO/qW1cAP2anyvmWrC
-	 Gcrxe4wj8iTGaM7UBzB5pO0wywZJL/LNqfh4W0Y+cOgGHtuvn6GSd4dFTOjfPOktM1
-	 46+lVMAXKaruPzmwNcnIIVSl7S8bFsEoHTt+h3oNzT7PSmldeJrMo3fZEm5zve2rM5
-	 lBJlsjez51/Kw==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5235be7be9so265533366b.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 09:36:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEgB7d1jD+zZTsNUI9bIHa3I1OrckDWQnxZtYPQrjuV1XfsdWYVFJ6QMKMXCuX32R7aNbv/xjNJPFGQXutH+Cg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcVX5k6HqBMcTOc8x96a30FMK7vDiTDJ9UsMDZdrDFqyrSWJOy
-	b7/qPcN9/BwYX5+pA2Mk91Ojaqm3N1rNTYy4EGC2d/jGSjeOsGUQOpfplhnBZ0p2nZPr5wjKtSu
-	2Pgs+FmG9II0VJ7lsHEmWuYeghWWUlEM=
-X-Received: by 2002:a17:907:d312:b0:c51:8c15:7eba with SMTP id
- a640c23a62f3a-c59ea801d97mr431211666b.16.1798047411328; Wed, 23 Dec 2026
- 09:36:51 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798041897;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
+	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
+	b=zuzuqRi1MIeYV+vT8/uhVW9uqzxXgNzM9ikok90K8INa/yJpa0X4aNSk6yNOyh9W
+	7WpZ5j0pinb5zpUc/5X3pKNk4RS5Ahy/XqhvSoW3Ca3WQahQR1ThLBX3pJisdOBN3YR
+	ZnfDUAqIksI/0tY3SGPbMB1ptcQVmrVM2HQy6VEk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798041897;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
+	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
+	b=A8tpBhdmz5aace28zAIq0/gmg0ss6MebKrzBbTN/3pO3AF6cB3O6SMhL52yZ2cQY
+	GhUGaKyoR/ChxdrADfO8+ZlFhUNMb8MsNWfz5/NBP/CNmCm0ceTEJt/IAfQVsTiaqIn
+	6UyJOrYDKi61JUAbwEjTIDHd34w8voValjH0sGTQ=
+Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
+To: =?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo.bianconi@oss.qualcomm.com>
+Cc: =?UTF-8?Q?Pablo_Neira_Ayuso?= <pablo@netfilter.org>, 
+	=?UTF-8?Q?Florian_Westphal?= <fw@strlen.de>, 
+	=?UTF-8?Q?Phil_Sutter?= <phil@nwl.cc>, 
+	=?UTF-8?Q?JohnsonRan?= <johnsonrano@gmail.com>, 
+	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
+	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
+	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
+	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
+	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
+	=?UTF-8?Q?David_Ahern?= <dsahern@kernel.org>, 
+	=?UTF-8?Q?Ido_Schimmel?= <idosch@nvidia.com>, 
+	=?UTF-8?Q?Shuah_Khan?= <shuah@kernel.org>, 
+	=?UTF-8?Q?netfilter-devel=40vg?= =?UTF-8?Q?er=2Ekernel=2Eorg?= <netfilter-devel@vger.kernel.org>, 
+	=?UTF-8?Q?coreteam=40netfilter=2Eorg?= <coreteam@netfilter.org>, 
+	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
+	=?UTF-8?Q?linux-kselftest=40vger=2Ekernel=2Eorg?= <linux-kselftest@vger.kernel.org>
+Date: Wed, 23 Dec 2026 16:04:57 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,239 +79,62 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-2-4303ee403756@samsung.com>
-In-Reply-To: <20261223-zswap-max-recheck-v1-2-4303ee403756@samsung.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 23 Dec 2026 09:36:38 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zO1yE_P8qTEngHMz4TnJm_sqyYhxFGsKG7xR0tmcMWK_g@mail.gmail.com>
-X-Gm-Features: Aa3M54qQKBUcvjZ8a2zDLgqYVBRMOcD8IhKuyWIYJg3TAJ4xy01vg91H3T4DW24
-Message-ID: <CAO9r8zO1yE_P8qTEngHMz4TnJm_sqyYhxFGsKG7xR0tmcMWK_g@mail.gmail.com>
-Subject: Re: [PATCH 2/2] selftests/cgroup: test memory.zswap.max with THP swapout
-To: daejun7.park@samsung.com, Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
-	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
-	Hao Jia <jiahao.kernel@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+In-Reply-To: 
+ <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
+References: 
+ <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com> 
+ <20261223160438.24867-1-john@morkel.me>
+X-Mailer: Amazon WorkMail
+Thread-Index: AQHdkvdZP80XY0QMQGqk/Lk9Gfkh8Q==
+Thread-Topic: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+X-Original-Mailer: git-send-email 2.54.0
+X-Wm-Sent-Timestamp: 1798041895
+Message-ID: <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
+Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
+X-SES-Outgoing: 2026.12.23-54.240.27.234
 
-On Wed, Dec 23, 2026 at 6:36=E2=80=AFAM Daejun Park via B4 Relay
-<devnull+daejun7.park.samsung.com@kernel.org> wrote:
->
-> From: Daejun Park <daejun7.park@samsung.com>
->
-> Swap out 64 THPs from a cgroup with memory.zswap.max set to 1M. Fail if
-> memory.zswap.current ends more than four THPs above the limit. One is
-> for a store that starts below the limit, the others are for concurrent
-> reclaimers such as kswapd.
-
-I love more tests but I am not sure if this is a good one to have, it
-seems a bit arbitrary. Zswap limit enforcing has never been super
-strict, and it seems like we are setting an arbitrary acceptable range
-here (four THPs). There might be a better way to do it, I didn't look
-too closely.
-
-That being said, I haven't been keeping up with zswap selftests, I
-will happily leave that to Nhat :P
-
->
-> Without "mm: zswap: check memory.zswap.max again after writeback", usage
-> reaches 17.3M with 2M THPs.
->
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-> ---
->  tools/testing/selftests/cgroup/test_zswap.c | 134 ++++++++++++++++++++++=
-++++++
->  1 file changed, 134 insertions(+)
->
-> diff --git a/tools/testing/selftests/cgroup/test_zswap.c b/tools/testing/=
-selftests/cgroup/test_zswap.c
-> index 751cb2286610..b123928ae0a7 100644
-> --- a/tools/testing/selftests/cgroup/test_zswap.c
-> +++ b/tools/testing/selftests/cgroup/test_zswap.c
-> @@ -22,6 +22,7 @@ static int page_size;
->  #define PATH_ZSWAP_ENABLED "/sys/module/zswap/parameters/enabled"
->  #define PATH_ZSWAP_SHRINKER_ENABLED "/sys/module/zswap/parameters/shrink=
-er_enabled"
->  #define PATH_ZSWAP_STORED_PAGES "/sys/kernel/debug/zswap/stored_pages"
-> +#define PATH_THP_PMD_SIZE "/sys/kernel/mm/transparent_hugepage/hpage_pmd=
-_size"
->
->  static int read_int(const char *path, size_t *value)
->  {
-> @@ -559,6 +560,138 @@ static int test_no_invasive_cgroup_shrink(const cha=
-r *root)
->         return ret;
->  }
->
-> +#define ZSWAP_MAX_NR_THPS 64
-> +#define ZSWAP_MAX_LIMIT MB(1)
-> +
-> +static int zswap_max_thp_child(const char *cgroup, void *arg)
-> +{
-> +       size_t pmd_size =3D *(size_t *)arg;
-> +       size_t size =3D pmd_size * ZSWAP_MAX_NR_THPS;
-> +       s64 usage, zswpout, swapped, split, limit =3D ZSWAP_MAX_LIMIT;
-> +       char buf[BUF_SIZE], *map, *mem, *p;
-> +       size_t thp =3D 0;
-> +
-> +       map =3D mmap(NULL, size + pmd_size, PROT_READ | PROT_WRITE,
-> +                  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> +       if (map =3D=3D MAP_FAILED)
-> +               return KSFT_FAIL;
-> +       mem =3D (char *)(((uintptr_t)map + pmd_size - 1) & ~(pmd_size - 1=
-));
-> +       if (madvise(mem, size, MADV_HUGEPAGE)) {
-> +               ksft_print_msg("MADV_HUGEPAGE failed\n");
-> +               return KSFT_SKIP;
-> +       }
-> +
-> +       /* Half of each page is random, so that it takes space in zswap *=
-/
-> +       for (size_t off =3D 0; off < size; off +=3D page_size)
-> +               for (int i =3D 0; i < page_size / 2; i +=3D 256)
-> +                       if (getrandom(&mem[off + i], 256, 0) !=3D 256)
-> +                               return KSFT_FAIL;
-> +
-> +       /*
-> +        * Small pages can write back the whole excess, so all of the mem=
-ory has
-> +        * to be THPs. Read smaps_rollup, because memory.stat can lag beh=
-ind.
-> +        */
-> +       if (proc_read_text(0, false, "smaps_rollup", buf, sizeof(buf)) < =
-0) {
-> +               ksft_print_msg("cannot read smaps_rollup\n");
-> +               return KSFT_SKIP;
-> +       }
-> +       p =3D strstr(buf, "AnonHugePages:");
-> +       if (p)
-> +               thp =3D strtoul(p + strlen("AnonHugePages:"), NULL, 10) *=
- 1024;
-> +       if (thp < size) {
-> +               ksft_print_msg("not all of the memory is in THPs\n");
-> +               return KSFT_SKIP;
-> +       }
-> +
-> +       /* Reclaim may stop early while writeback is in flight, so try ag=
-ain */
-> +       for (int i =3D 0; i < 10; i++)
-> +               if (cg_write_numeric(cgroup, "memory.reclaim", size) !=3D=
- -EAGAIN)
-> +                       break;
-> +
-> +       zswpout =3D get_zswpout(cgroup);
-> +       if (zswpout < 0)
-> +               return KSFT_FAIL;
-> +       if (!zswpout) {
-> +               ksft_print_msg("nothing was stored in zswap, is there fre=
-e swap?\n");
-> +               return KSFT_SKIP;
-> +       }
-> +
-> +       /*
-> +        * A store that starts below the limit can exceed it by one THP. =
-Allow
-> +        * three more for concurrent reclaimers such as kswapd.
-> +        */
-> +       usage =3D cg_read_s64(cgroup, "memory.zswap.current");
-> +       if (usage < 0 || usage > limit + 4 * (s64)pmd_size) {
-> +               ksft_print_msg("zswap usage is %" PRId64 " with a limit o=
-f %" PRId64 "\n",
-> +                              usage, limit);
-> +               return KSFT_FAIL;
-> +       }
-> +
-> +       /* The excess adds up over many THPs, so a few of them prove noth=
-ing */
-> +       swapped =3D cg_read_s64(cgroup, "memory.swap.current");
-> +       if (swapped < 0)
-> +               return KSFT_FAIL;
-> +       if (swapped < (s64)size / 2) {
-> +               ksft_print_msg("not enough memory was swapped out\n");
-> +               return KSFT_SKIP;
-> +       }
-> +
-> +       /*
-> +        * The pages of even one split THP can write back the whole exces=
-s,
-> +        * so a pass proves nothing.
-> +        */
-> +       split =3D cg_read_key_s64(cgroup, "memory.stat", "thp_swpout_fall=
-back");
-> +       if (split < 0)
-> +               return KSFT_FAIL;
-> +       if (split) {
-> +               ksft_print_msg("THPs were split on swapout\n");
-> +               return KSFT_SKIP;
-> +       }
-> +       if (zswap_shrinker_enabled()) {
-> +               ksft_print_msg("the zswap shrinker can hide a limit overr=
-un\n");
-> +               return KSFT_SKIP;
-> +       }
-> +       return KSFT_PASS;
-> +}
-> +
-> +/*
-> + * Check that zswap usage stays near memory.zswap.max when THPs are swap=
-ped out.
-> + * Each THP adds more entries than one round of writeback can remove, wh=
-ich is
-> + * SWAP_CLUSTER_MAX (32) per node.
-> + */
-> +static int test_zswap_max_thp(const char *root)
-> +{
-> +       int ret =3D KSFT_FAIL;
-> +       char *test_group;
-> +       size_t pmd_size;
-> +
-> +       /* Larger THPs would need gigabytes of memory and swap */
-> +       if (read_int(PATH_THP_PMD_SIZE, &pmd_size) || pmd_size > MB(2) ||
-> +           pmd_size / page_size <=3D 32) {
-> +               ksft_print_msg("no THPs of a suitable size\n");
-> +               return KSFT_SKIP;
-> +       }
-> +       if (cg_read_strcmp(root, "memory.zswap.writeback", "1")) {
-> +               ksft_print_msg("zswap writeback is disabled\n");
-> +               return KSFT_SKIP;
-> +       }
-> +
-> +       test_group =3D cg_name(root, "zswap_max_thp_test");
-> +       if (!test_group)
-> +               return KSFT_FAIL;
-> +       if (cg_create(test_group))
-> +               goto out;
-> +       /* Reclaim can start while the child fills its memory */
-> +       if (cg_write_numeric(test_group, "memory.zswap.max", ZSWAP_MAX_LI=
-MIT))
-> +               goto out;
-> +
-> +       ret =3D cg_run(test_group, zswap_max_thp_child, &pmd_size);
-> +out:
-> +       cg_destroy(test_group);
-> +       free(test_group);
-> +       return ret;
-> +}
-> +
->  struct no_kmem_bypass_child_args {
->         size_t target_alloc_bytes;
->         size_t child_allocated;
-> @@ -837,6 +970,7 @@ struct zswap_test {
->         T(test_no_kmem_bypass),
->         T(test_no_invasive_cgroup_shrink),
->         T(test_zswap_incompressible),
-> +       T(test_zswap_max_thp),
->  };
->  #undef T
->
->
-> --
-> 2.43.0
->
->
+Hi Lorenzo,=0D=0A=0D=0AThanks for working on this. My ISP provides IPv6 o=
+nly through 6rd, and=0D=0AI'm working on tunnel offload for the Airoha AN=
+7581, so I'm keen to see=0D=0ASIT support go in. I tested v4 in QEMU (arm=
+64, KASAN and lockdep), as=0D=0Aposted and rebased onto Pablo's v15 [1]. =
+nft_flowtable.sh passes on v4=0D=0Aas posted.=0D=0A=0D=0AI ran into two p=
+roblems.=0D=0A=0D=0A1) SIT and 4in6 lose data with "flags offload".=0D=0A=
+=0D=0AI tried a 20 MB TCP transfer over each tunnel. With v4 as posted,=0D=
+=0Athe receiver got no data over SIT and only 2,816 bytes over 4in6.=0D=0A=
+Without v4 both transfers completed.=0D=0A=0D=0AJohnsonRan reported the s=
+ame data loss on 4in6 [2]. With v4, h_dest=0D=0Astays zero for both tunne=
+ls.=0D=0A=0D=0APablo's v15 3/4 fixes this for 4in6. SIT still fails becau=
+se 7/8=0D=0Anever fills in h_dest. With 3/4 applied, SIT loses data witho=
+ut the=0D=0Aflag too.=0D=0A=0D=0AThere's another problem when the flag is=
+ off. The gc check in 3/4=0D=0Atakes the address family from the inner pa=
+cket, but the cached dst=0D=0Ais the outer route. As JohnsonRan reported =
+[3], 4in6 flows get torn=0D=0Adown every 30 s. On SIT, KASAN reports an o=
+ut-of-bounds read in=0D=0Anf_flow_dst_check_neigh().=0D=0A=0D=0AI applied=
+ JohnsonRan's gc fix [3] and copied the next hop lookup from=0D=0Aipip_fi=
+ll_forward_path() into ipip6_tunnel_fill_forward_path().=0D=0AWith both c=
+hanges on top of 3/4, all these tests passed.=0D=0A=0D=0AIf 3/4 goes in f=
+irst, could you include both changes in v5=3F=0D=0A=0D=0A2) 7/8 breaks so=
+ftware offload for some sit devices.=0D=0A=0D=0AOn nf-next, a flow into a=
+ sit device listed in the flowtable is=0D=0Aoffloaded, and the device bui=
+lds the outer header. 7/8 returns=0D=0A-EOPNOTSUPP for "tos inherit", 6rd=
+, 6to4 and ISATAP, so those flows go=0D=0Aback to the slow path. OpenWrt'=
+s firewall lists these devices, so its=0D=0A6rd users would lose offload.=
+=0D=0A=0D=0ACould ipip6_tunnel_fill_forward_path() just end the path on t=
+he sit=0D=0Adevice in these cases=3F=0D=0A=0D=0A        path->type =3D DE=
+V_PATH_ETHERNET;=0D=0A        path->dev =3D ctx->dev;=0D=0A        ctx->d=
+ev =3D NULL;=0D=0A        return 0;=0D=0A=0D=0AI tried this on top of the=
+ changes in 1) without "flags offload".=0D=0AAll four were offloaded agai=
+n and nft_flowtable.sh passed.=0D=0A=0D=0AI can send patches for both iss=
+ues. I'm happy to test v5 too.=0D=0A=0D=0AI'd also like to add 6rd and 6t=
+o4 support to the tunnel path once=0D=0Ayour series is in.=0D=0A=0D=0ADis=
+claimer: An AI coding assistant wrote and ran the tests and helped=0D=0Aw=
+ith drafting this mail, but I reviewed all the output.=0D=0A=0D=0AThanks=0D=
+=0AJohn=0D=0A=0D=0A[1] https://lore.kernel.org/netfilter-devel/2026121700=
+4214.3393410-1-pablo@netfilter.org/=0D=0A[2] https://lore.kernel.org/netf=
+ilter-devel/179751081706.6107.14132563313416466562@gmail.com/=0D=0A[3] ht=
+tps://lore.kernel.org/netfilter-devel/CAJobxikNqyuP36uH3BbmY_984JTURwxO6S=
+3255q3j_QQ2he-8w@mail.gmail.com/=0D=0A
