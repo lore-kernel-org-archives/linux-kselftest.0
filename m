@@ -1,108 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980886;
-	b=2hr5l8da8sAeyJIqQztQyoKoa3JsSbWMH4o26dhs3x6muq7zGWhxro7Gn/O+61+q7lzM
-	 bGGg8YLFk0NKspYQRlDV1gmudQVu0lqpunt6wAPxn9BlL0Gu9wK++bdz8Y5sOak9WdCmg
-	 dJdkxZK2AhRsUi0dRcNMWZER/Tn8sxf+xagkt5o7FKVjT/PrRDUZG46LzWlpKetafH/yH
-	 IICwEofvPhF9sm483KN2klOsXsg2kJCOQyGUe17fS0QqUOZq6VMmqsN17EBEQc/63u5Wb
-	 klwH825RiTWHYmhtXpZLVSh+6O4VfQDkWOVyVGtmxhAoQx8PKyVeqp5VT6gEC/QaGCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-	b=I3qacULWqBcW5qDB+QZzRWQdH5vBEVtezhqjGUYh88EIKW5qGOCp9JrOU4Ej955MhLQj
-	 0h1RAX4HkDu2Plhx8ouoyQ3F0EKIdgeYVdJwr2oB5y6EWVGVD2dDLj11ffx2R3tN9dlt9
-	 69UHJodjxeLU8AlYaCsjFIoFzE9sLjMf8LceLl265CBAcJ4iqBnL3HAv7IIKRO1oCTce7
-	 AgdAl/7775/wuHKFvdx8HNimN/5EtI/v/3PNP51LnfyxaUGahDjaJibhlWqe7G3aptf87
-	 8uQYDMzbR+DMmV9MW5Zl4X8KuF5997upeaildM/jOA7aoPq2U2SdvlU8hovl8ASk8Iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4CIL7J0;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797984995;
+	b=hz+CdbdIm5OxqIVEjMji9/UW++x5HA+LNGdmXAROFt9LwaxDqVsWutQT/5W/obVNxqKa
+	 AFrdpo/UhR7zHnisnVMCVa9twJXCE76qihkowohc2Yjj/4I1f5FAdG+hrW7orxwhfwWwK
+	 DHoU6+C/CxF2aVEP3L6lem1ur3tZZGI6rXwaJItGY7t0jThf1EBvBXNQt6dnavKgFte+Y
+	 JVE8G7hye0zdDIwA2IoUAN8rytEockhWDCOJmXrC/hTDWoSuCGwFBhveIXNhbFaICWTuh
+	 1aq+N23zXvx4+fSJrrmsb78PTrUMNq75MMmxMQU/I2BwS9prQ62cAW3mt2e8Yr1EQ7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984995;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=;
+	b=pTqewRivBB01xSRd6GNO91jSJXkkIhLwKfp1CO95DLmijER/Lixr3lWZu1HWCi6PgWFn
+	 1K/Z9TC8bYFpYB0B+1ZMLPu1Lq8nHyig+Tmi4BufzXEoc7IN0zA9EButCh4XnLn3oclw4
+	 WAzQg/bt/9Bo+0/KIlSUac9FsrwJrr/L0C3CC7Sk+G1X8zgZni3v1+ZbneFHlReTF6vQY
+	 qwyYKQYwR8VPsZp39m/RjrsZed3coF5f9JPQvouvsaTIHCfhv2LK+yWvO0F/DFlzOGRFM
+	 WyCEH4GTvVy9ynSfrr0EbxhUniskg6gGRAUwFsFRO1ksStwKFkQ3loU8L+x7ZuLZjbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=biBhiEX0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+Received: from sender6-pp-g120.zoho.com (sender6-pp-g120.zoho.com [165.173.180.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CF8606A33D
-	for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 23:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42CF8606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E23A606A31A;
+	Wed, 23 Dec 2026 00:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E23A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4CIL7J0
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7763c26e0so4775635ad.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 15:08:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797980886; x=1798585686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-        b=O4CIL7J0gNBizxtkegaW4WCEEZ3pabKQfpr+AEhbKl980GToZV3c7R/dme31BrHYR6
-         YfoGUSvQ1FNl3LsL9ol4bX124AzbQlIl0qLVeiigOamdpaOj01jy74EUv+gKAaSPFhG7
-         V7K3z2Mqei//UvbGvVN3F7KzfVvuLUMLYk2tXvZpCMNrwiWJ56ZCGwsrmdPWqM/fgE5D
-         9SZCIe+rYxTbGva7NQLBxo8tDTNkg5fMlY7mTtPa4akxPtSS39xA/yY0TS3nmvrw2EWb
-         yQ8/u6QUMAUMpY0hZc/9ViIk2xj+o6ZkZa618phiyUezsDcVCCd73FIOy03NA+y9R0SB
-         Bqew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980886; x=1798585686;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-        b=Tpm6wd49b1zw9AtKJ0xi+zd4SG8FERCXWDYQmiRjShUzLul5QlmGzdtOHeMa6FY2jM
-         U8rgaUwFsOoAwWpLFKRy+ehI6EZ+swBv4JBy0Crhhk/WEXlv8sf3EOP4QMEStV4EPMDe
-         2vmZjVVXJm8Lr1ndN/A8ev0hHLKS3pQi6KXLIFencxBqNRrqdYhYlRUJhecK1kfL+bYI
-         WcYpxjhT8WrgZdBU1SQTv/san6IELz8G9/yFEWuOgLafvjwSuHXGiDqti9l2cNf55dT9
-         zIdaSGkFVhRFDR/iNnaatGqFE9EnZPUl7KIir6VQbEUSQlSO/sXOFpkClzZ0asZ76tDx
-         A5Gg==
-X-Forwarded-Encrypted: i=1; AL+hErGcNuNefuXIf9b7rLGUUShhVqKKrjMxt1r1rJnyCALLyyfn1gj36TapVNmtjOWby/u/dBwywbsIJyHl3DdTrw4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCTtFh5aPDuOH9mg7hsJC2TwODKeA0be5vX02l4knXc/hHRuSX
-	8yFTTuwLxFVMlRN4y/6oeFFdT67k0A92x/ex3sRB2V/0YK/Ku9pjntfW
-X-Gm-Gg: AZFdTZfTSxrTdnFzaYf6b0ASVsZMucjm+uXBBznwKUyhwO6nFMeJLTHzhccDmFI6RNt
-	GPFPR1u7ccJg+IsNzhLStyyVXd3JPFrAkiMazqg6Euj9o6XsNTJjGMBrD7uqOHEIuhqzhG7jL0q
-	PkZIrW0mpWVHdNYPCdpDelRytEeCPALx9FOuDr2rrTUu9qmaq6nnAefc3Do9K+tfR+B4jY4Y1I4
-	XrbLmNI3HnEn+beXoIUzhT+XoarlTWxEjWmIdkhtIldlZy37YWByylcYUqKSiE3IQsZ3WefUn3T
-	V2x4wYGrins7jiUUsDYCdvrfqWZGrzq4XXLwRT5P6nbhWrbSQqDE28fShUYGs1PDSqg52Fsal61
-	JTE8saxoDHbMaPNQxQUTwmxphsyLuwMPgTUSt6O4nbrBhNMtPeaNqbghjc97i/QRYIbdW13bo0e
-	6MriyFh+D1hrQAUDlX82RbSSdA+XW9WAVltBEOVuDVeakRKCM3/pt5ZaVa5z1Q8en8rebf2xOUh
-	chVToLSG1OqSi2JnAmFtiuNWk+gh+71rmw2iMUTDILL8EqKNA1tPVeUcwVRcBWI9mOrrWzsn/7p
-	sCY3raZGD4G2iybwlqLNOwFL8drawAiW/YC/19CehNr9C5bF/RQyaeK/I9vfBmwjhQpF3hTYYMY
-	oFC1FtckzkYHwqHwkfdHtwEMAaWAHSLrc5OkYR/TfwUqteFEa1EH2lvVbNA==
-X-Received: by 2002:a17:902:f651:b0:2f5:3bfb:320 with SMTP id d9443c01a7336-2f772339366mr29375205ad.41.1797980885590;
-        Tue, 22 Dec 2026 15:08:05 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm77729995ad.59.2026.12.22.15.08.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:08:04 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test stack writes at a variable offset over spilled scalars
-Date: Tue, 22 Dec 2026 15:07:43 -0800
-Message-ID: <20261222230743.19188-3-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222230743.19188-1-priya13swarn@gmail.com>
-References: <20261222230743.19188-1-priya13swarn@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=biBhiEX0
+ARC-Seal: i=1; a=rsa-sha256; t=1797984990; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Dqd4ugFKx7Ayv+uE6KZs95b681uevkdWhnkna25vNxvb7S5DqcVzI4MSMHL3w3mYLFPtVbpjBpBSXqh0bfqJcUqIHoEudTP4qMXflt0oPa7PEdNeerDbket94pO7CdBXas/QAHHsP2rudrP+eTr9nOaxWwCLoNvWznVDga0dU2Q=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797984990; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=; 
+	b=hDDSgHPKFZ1Hp0GNgb7fCOxnUWxDVbzHaipOmSRic8NbgxhsIibq002nq0RgPDEyhnwS/TzmESyuy5QNfbWquQxvT/DKK/hyckIFMuE64JCXVdArmrccH+a8xKnT9hAjq8MNW/alA7XDB+8Gl8SAzx6jOb0dj29s1YgIwmNlzL0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=biBhiEX0ioZ7GTPvAzAhyY+xRzpZnHFLsuolaSFz+09IWpTEZOFdw69LiyuOYgBq0/CeMfh4Xe09bI8dAiQwLgihZALkzla1NG/4racrKtaxwBp+xlpCuFvQXZIHaU6MUESx75fWKP3uQKWyaqQiPodvwDEfOTC24wP/w8XPyrI=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=Us/V7vOqz+7cGUImr9/Gf7Um6K9Q8iCbm/8c/rSntbU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797984989434430.4678518322469;
+	Tue, 22 Dec 2026 16:16:29 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH] selftests/coredump: Use small stacks for the threads that crash
+Date: Tue, 22 Dec 2026 16:16:03 -0800
+Message-ID: <20261223001603.730761-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,318 +68,88 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-An 8-byte store of a number below 8 at a variable offset into four slots
-that hold spilled zeros: right after the stores of 0, after two paths
-meet (where the slots that are not read again are cleaned), into four
-slots of 4-byte zero stores (a spill of 0 and four zero bytes each), and
-at an offset with holes that skips a slot the store could not keep (a
-one-byte spill); each is followed by a table read with the value of one
-slot. Unprivileged, they stay rejected, for the variable stack access.
+crashing_child() and crashing_child_thread() start 128 threads with the
+default stack size, usually 8 MB. A socket gets the holes of the stacks as
+zeros, so each coredump has more than 1 GB.
 
-Near variants that must stay rejected: a number that may be 15; a slot
-that held 8 before the store, so that its value is 0 to 8 after it; an
-unknown number, where the slot must be STACK_MISC as before; a read of a
-slot of data bytes that the store may reach.
+This makes the tests slow, and socket_coredump_signal_sigsegv and
+socket_coredump_thread fail with ENOSPC if the machine has 2 GB of memory,
+because they write the coredump to tmpfs.
 
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
+Use stacks of 256 KB. In a VM with KASAN, coredump_socket_test takes 1 s
+instead of 12 s, and coredump_socket_protocol_test 5 s instead of 42 s.
+
+Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- .../selftests/bpf/progs/verifier_var_off.c    | 284 ++++++++++++++++++
- 1 file changed, 284 insertions(+)
+ .../coredump/coredump_test_helpers.c          | 23 ++++++++++++++-----
+ .../coredump/coredump_test_helpers.h          |  1 +
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_var_off.c b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-index bc45adafca3..caf178edbc3 100644
---- a/tools/testing/selftests/bpf/progs/verifier_var_off.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-@@ -805,4 +805,288 @@ __naked void stack_ptr_var_off_in_loop(void)
- "	::: __clobber_all);
+diff --git a/tools/testing/selftests/coredump/coredump_test_helpers.c b/tools/testing/selftests/coredump/coredump_test_helpers.c
+index 85bf5cdf4c4a..ad26d658e8fa 100644
+--- a/tools/testing/selftests/coredump/coredump_test_helpers.c
++++ b/tools/testing/selftests/coredump/coredump_test_helpers.c
+@@ -54,16 +54,29 @@ void *do_nothing(void *arg)
+ 	return NULL;
  }
  
-+__u8 var_write_table[8] SEC(".data.var_write_table");
-+
-+SEC("socket")
-+__description("variable-offset stack write of a bounded number keeps spills bounded")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_spills(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
+-void crashing_child(void)
++static void spawn_threads(void)
+ {
++	pthread_attr_t attr;
+ 	pthread_t thread;
+ 	int i;
+ 
++	/*
++	 * The default stack size of 8 MB is quite large when spawning a ton of
++	 * threads. Use a smaller value.
++	 */
++	pthread_attr_init(&attr);
++	pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
+ 	for (i = 0; i < NUM_THREAD_SPAWN; ++i)
+-		pthread_create(&thread, NULL, do_nothing, NULL);
++		pthread_create(&thread, &attr, do_nothing, NULL);
++	pthread_attr_destroy(&attr);
 +}
 +
-+SEC("socket")
-+__description("variable-offset stack write of a bounded number into 4-byte zero stores")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_zeros(void)
++void crashing_child(void)
 +{
-+	asm volatile ("					\
-+	*(u32 *)(r10 - 8) = 0;				\
-+	*(u32 *)(r10 - 4) = 0;				\
-+	*(u32 *)(r10 - 16) = 0;				\
-+	*(u32 *)(r10 - 12) = 0;				\
-+	*(u32 *)(r10 - 24) = 0;				\
-+	*(u32 *)(r10 - 20) = 0;				\
-+	*(u32 *)(r10 - 32) = 0;				\
-+	*(u32 *)(r10 - 28) = 0;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write after two paths meet keeps spills bounded")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_after_branch(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	/* a block starts at l0: unread slots may be cleaned there */	\
-+	if r0 == 0 goto l0_%=;				\
-+	r6 += 0;					\
-+l0_%=:	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write keeps the value it may not overwrite")
-+__failure __msg("invalid access to map value, value_size=8 off=8 size=1")
-+__naked void stack_var_write_keeps_old(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	/* fp-32 holds 8, one past the table */		\
-+	r1 = 8;						\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	/* 0..7 if the store went to fp-32, else still 8 */	\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write of a number that may be 15")
-+__failure __msg("invalid access to map value, value_size=8 off=15 size=1")
-+__naked void stack_var_write_large(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 15;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write of an unknown number")
-+__failure __log_level(2)
-+__msg("*(u64 *)(r2 +0) = r6 {{.*}} fp-32=mmmmmmmm")
-+__msg("math between map_value pointer and register with unbounded min value")
-+__naked void stack_var_write_unknown(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 <<= 32;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 |= r0;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write that skips a slot it could not keep")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_holes(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u8 *)(r10 - 24) = 1;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	/* fp-32 or fp-16, never fp-24 */		\
-+	r0 &= 16;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 16);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write leaves a slot of data bytes unknown")
-+__failure __log_level(2)
-+__msg("fp-16=mmmmmmmm fp-24=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,")
-+__msg("math between map_value pointer and register with unbounded min value")
-+__naked void stack_var_write_over_data(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	*(u8 *)(r10 - 9) = 1;				\
-+	*(u8 *)(r10 - 10) = 1;				\
-+	*(u8 *)(r10 - 11) = 1;				\
-+	*(u8 *)(r10 - 12) = 1;				\
-+	*(u8 *)(r10 - 13) = 1;				\
-+	*(u8 *)(r10 - 14) = 1;				\
-+	*(u8 *)(r10 - 15) = 1;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	/* the slot of data bytes stays unknown */	\
-+	r6 = *(u64 *)(r10 - 16);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
- char _license[] SEC("license") = "GPL";
++	spawn_threads();
+ 
+ 	/* crash on purpose */
+-	i = *(volatile int *)NULL;
++	(void)*(volatile int *)NULL;
+ }
+ 
+ void crashing_child_sparse(size_t size)
+@@ -1273,10 +1286,8 @@ static void *crashing_thread(void *arg)
+ void crashing_child_thread(void)
+ {
+ 	pthread_t thread;
+-	int i;
+ 
+-	for (i = 0; i < NUM_THREAD_SPAWN; ++i)
+-		pthread_create(&thread, NULL, do_nothing, NULL);
++	spawn_threads();
+ 
+ 	/* crash from a non-leader thread */
+ 	pthread_create(&thread, NULL, crashing_thread, NULL);
+diff --git a/tools/testing/selftests/coredump/coredump_test_helpers.h b/tools/testing/selftests/coredump/coredump_test_helpers.h
+index e7f0998347ca..c8612829c242 100644
+--- a/tools/testing/selftests/coredump/coredump_test_helpers.h
++++ b/tools/testing/selftests/coredump/coredump_test_helpers.h
+@@ -15,6 +15,7 @@
+ #endif
+ 
+ #define NUM_THREAD_SPAWN 128
++#define THREAD_STACK_SIZE (256 * 1024)
+ 
+ /* Size of the mostly unpopulated mapping the sparse coredump test maps. */
+ #define SPARSE_MAPPING_SIZE (256 * 1024 * 1024)
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.53.0
+2.56.1
 
