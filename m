@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038337;
-	b=RM4XMH4rF572O1jxGFLyGMmkuOtpo3OUzAnn1CFl2povWSy+aTOf+1JCqdmQDWt+2Le2
-	 Tg2muhiOpG1Wz0OGZ2YkbdRtETxTCqV7Xdo+jm5joQA/TaouFrMLPtm1cLr3jxx7rrIsa
-	 PnUuQuLEpoa8W0fN5V0UCVakx20z4h18aUOpu8QvI2hgHCktGI3pKRZM9E1SevWEI1x5/
-	 J3E4eUR9pYQ9HsHNuBlEAdvc/dswh0pWJAgf0GpTxG5Nl+39nXeKrrbaotN93AX0gacme
-	 utSujHCbVOkvX80YrBxKOpETuHsncH3lVhccuok2NbqaBu8p/0HjnT8YsyxGipIRf0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038337;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	b=25dqN6KrxPYtqCSyoZlNGgN/tbfGjnFPe1iDEbbJ3VxqYcPyLu7cKEAtgJWhtRj/gnup
-	 zOSx7Pb3lC2jsNBkDsLk1IHi/LVIAlDbEW+NMk/ilCiyedpCizp+BKR9Vq3VTRgcWujdN
-	 ZamJX2IJXAXvrJS91T3XflXnQMauebKp2HS78DggYP9zHs/2itPS+q2CAxhiVeY2OHzkD
-	 XQwM5cq4ueA1Tw/m4WIYdCthJO7QtBhRouwbT26qZb3Y1VYq+3aaaxWGKcVWDE0P9ss9+
-	 ZOeJz/vOOVAssBSXcNJg3IxNsdytmQ2lLWRiaLXd2OcEUIq1LIYh5q3gO20LPGTimZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798039079;
+	b=xYTRzi1TZ9tN67RdgYoST/kCDGq3uuGsPqrmo6W0ch3Q0CNESxnzcrGTgRxyD+iRppxh
+	 Jxi472mZAbgYO3t7gz7yeyyRGak1EiBqiUDRQNAPmorekdCGbe7Pnq/sfcz2ZSOt9QbJk
+	 qg2EVgO2Le469AMzqQyRz9mV+6ZSxjGuR2H0pAn3Cdr46iYQoXrBU6HziabobBX3bg/bb
+	 ZMTjzX4PRQAG6mnFiJiyCQjHprbXJBSYTWFuEVEMcPxz4Z4Rhpdx9mwwSeAOaGExip3u5
+	 9ctGwF5JEyTn+xi1vUzQF2C9X7AOF7IM7fQue9NSwrq+ZclXhonkC/PO4pXq18ZTldQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=f2bAKkitKcuLvWKjTIO4bW3UTL4OdIgfhPWNrvMVl8Y=;
+	b=pFyL8zOU2UCofpIJKg8Vzyqpe92hdMZSuvPN0bpM/URUp4WX9aAvs0kgjjvyNJOaUIU2
+	 E2h4kv2JNXzRfpczTxt1GQk6qX2HJ7nUQJrblaeP/HmSd6RFF9pOVxR0I6VwkOVq2n1H5
+	 iDXPtyK6ES3OHmJ7UNzsCrtztEF+5vzWJDSMdHk81L9rVZ2foEbGsif9tIPjAO2XJ96zd
+	 g/N1OpAOMuLMS6LfknBoJ0QBisHfdV7n/LLJyZvDFWZ33FspKS+syodikunJvVIStawxd
+	 8lufiBBMRsE/0f+75H+tYB7RFFuSPXgOK/3fXajXS/rD4T1tvmZCuJIYP2r//vPRyUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5wHzrQ1;
+	arc=fail smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC429606A31A;
-	Wed, 23 Dec 2026 15:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC429606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F40D606A31F
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 15:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F40D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	t=1798038336; x=2113398336; b=AW8QOEQuKeyl8rmpOcxgQBhtVJMEznSjyKqDA9Do5pLPKAd
-	icYHkVHBAOpexrZapNiqOJsi2aXD9XyaeBHzYzce4fBMkALV5PSt8F7e0CjES/C1GWzsRCHW44wDS
-	N1LHbLNMedDrv6BlN8Une2pvu4A8RwKFNiEToC2FZkuR+rKPjj3ES7AWIkQlO+sZT+dAE3g1olqNw
-	qIw3lTUtF2V6W4/mV8Xzdp8Fs2K9cHaLVUxojMCIKhEWFfjNOiAA4SFgB1fKR0PhpoC5DkIjOb2OD
-	tstit168lUpSRvNxpHeZjG3+V/76Vz//C9KtpvdAjw9G8qLQnEdCG/Bs90T794DQ==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xgNuG-00000009WFK-1Soo;
-	Wed, 23 Dec 2026 16:05:33 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	changwoo@igalia.com,
-	kernel-dev@igalia.com
-Subject: [PATCH bpf-next v4 3/3] selftests/bpf: libarena: Cache the rbtree's leftmost node and count
-Date: Thu, 24 Dec 2026 00:05:06 +0900
-Message-ID: <20261223150506.447388-4-changwoo@igalia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
-References: <20261223150506.447388-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5wHzrQ1
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b91030a189so17256017b3.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 07:17:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798039078; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EgqGySmfGcP5Qb99RsvnnwbRgQUJQRsF3ilBefQ9XB/IBXbWGopKifa5NFXj5A5QiZ
+         alM8DfHnbblKcoKuetLcZjs4JpsWZKrH3RCf+G25+CByZrKZ6VhxYzOgOMnUrwsjSwFv
+         KxELqtphVdEPIFLxh+8G2e8On+nkagcJik6GgiaZFZwq0egwwQr3PBxE5V+eu2bgD9FB
+         2FLaNArXgdibE4sm2aeMutyPWSS1Zt/9wMiUhYfbXL+jsM/WS58CcHqbXBFmrNjdTk0y
+         9+XQLzx6yHGokfDNacMcMD+OvSFCSJVTCMJy2sR41e5pdN7h/bclzzVYd8eiXyGB07x5
+         eZ/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=f2bAKkitKcuLvWKjTIO4bW3UTL4OdIgfhPWNrvMVl8Y=;
+        fh=OzsmUvE2aflGBYcpFnDtGnIOgppI2ROYstgZ38HpGxY=;
+        b=EOkK9OWYMFGmE1cjpoNb5+OOnZInybrse9BlgFF9TFbnkR99UIp08orwHEkEPQlFCj
+         zeJ4woAnuHzp5+hNCBp1DApvM9EoK/h6xXfhsPt25VoalR9uRsEwwbwLKbWVQboW5zbT
+         A9AdEZEOAUibcqLWcaHrUe9samFsdC8uylZghrsCfzegfCvVvQ+qk0X7nOMta1wHf6Xr
+         uB9Vskb1c5PdkjcXWTBHvs6yoOao6WanK3BL0wDW0kl8jIj5fOt/E8SWMfO+QQ731eNX
+         A8FNurLCUZ1McT9HYwDwPQEaIYZGJMLJQQBpF3xBcY9KI9l0cCXMsNQBYeCz+ZkPg2UE
+         H2Eg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798039078; x=1798643878; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=f2bAKkitKcuLvWKjTIO4bW3UTL4OdIgfhPWNrvMVl8Y=;
+        b=T5wHzrQ1WsfUkRe0PpoacWOcjLtkyLbdAz+1xE+PKY1OVNEMcFiM3+5P1K+RmIGv6i
+         36VazX6w6IZTn2VJ/ZCpQsxYmPLALzFzlOs7vtYcI7Mp4lhy4VWwt5rSVTd3ZKHLPt5C
+         AFPdKAyHgCSTjEACc10s6Xn0f36SniUvopKVb9jhWTVnSVucyALp/oITTrBbuoA77V7D
+         SyNlEVF9dHMBiZKz6qlZGq4byr5zI9uvBKxjBruIFnpHJRBqOQAWdzUFJZ2Wco7FTC4K
+         FAqbeZigatK5wxVV99/PgLeWwmJjE45sp8SZRrFP6U+jcv8BXBO0LuaFw9Q8e++B7cS6
+         7M8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798039078; x=1798643878;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f2bAKkitKcuLvWKjTIO4bW3UTL4OdIgfhPWNrvMVl8Y=;
+        b=Dh14kGQ+xyiFlyC9arbNGtJOSTryz5KTvHMXcuJnogMbH0vA+3YbGTPBqeRPM4HO7I
+         FUt/cJPyPITdhWTwmcLtn7pUOWOzyjdURqZ36jiNGE3bXsuoltXJ5WZBnamos9jdv//y
+         sbMlCE2qDx8eA/dRqk+1qNWRFZdYSf50XLgaJtTeIgr5OZsjOPXKb+HRMGltu5+gdTHR
+         BFGE+81+jG4aQ3Vjqy20rfmKm9k63ntzv/nBDquxOJNnmhMm7fi8LRJJtFAYzin0odHF
+         6B6jnsb8Pdxg9OfZSyjFqmuAkdKDZMjggKz/Og8p2mFv6RZy/S+NOTIy59Xl+/6XsvnL
+         g60A==
+X-Forwarded-Encrypted: i=1; AL+hErHs5+N77vKtMP4Es79eBYxP1OrATdYeuB1lxuPqZMSnizuT7wrK8OtfwqnApZre3dKHBnvyw34167iHEmuUwO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHamFJnv9BbJLeYmR4F1xrJUxFBVud4kq+ZXHJDI4S9VZ6Oe3QK
+	nkjlcUQMHjt2hZEs61uKEmCBokJODGSc9dH1xtAWHDoGAGrOrspWleYSHyvdISPVbAQK2HUNu+j
+	WE2yWRDuZh9wc4RsKPJ731J6C3fy5ab4=
+X-Gm-Gg: AZFdTZe4lAwpCG3pYNGM2xSUpwglR7aHpobOkq0jQyfukZOSlPO3SKfv28/j3Hq8APP
+	zqX2NPUUK8d/58q+0oYji5U9YcvrKUanhlP6Uyx2joOW+9D/mYmnlz8SRs6KTi2q1/Cc/yqBk//
+	0KZ1CJexK9LcbGEINqeK2IW2U8Kz09dQshURZWecVNtHy7naOPCHmMAHhieqtTbTi7XMnFGe9Uo
+	MQIPsc1PEiBNdlfUiG2xpiBlPrOUH5abrCELrB0Hj8gcqukQfJvbApCJp4wyjOYJXucSaGUijsH
+	gu+Ml4D0MO/P1XZqbrKI5DoRvNO9PasxzQRM4nrSBepcgf8mFzAnw4mv/A22QR7oMbgpgmafaMN
+	QfCjILyAGdacq6mu3Zru/M4ySpnqzB+Ll49JGTNs6ZjNKL9n4vm+73EyL1A==
+X-Received: by 2002:a05:690c:c191:b0:8b9:14bb:fc2f with SMTP id
+ 00721157ae682-8b919261bffmr18033307b3.32.1798039078037; Wed, 23 Dec 2026
+ 07:17:58 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,518 +104,88 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <179790647555.33736.13837188157915614869@gmail.com> <179802600280.3646083.1912140611308737449.b4-review@b4>
+In-Reply-To: <179802600280.3646083.1912140611308737449.b4-review@b4>
+From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Date: Wed, 23 Dec 2026 23:17:42 +0800
+X-Gm-Features: Aa3M54oybC_YUvo9aqxD0ozDDLldQAThmq4HUTcG5q75XsBw5PG8fq40WlOBLMY
+Message-ID: <CAOhL8pZjPQ1Pq8xSnGOYuH67aHo2ODwNsOBXdMVgYvcbvYtskg@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
+ missing collections
+To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A run queue built on the tree needs lockless peeks at its head and
-length, like scx_bpf_dsq_peek() and scx_bpf_dsq_nr_queued() for
-sched_ext DSQs.
+Hi Jori,
 
-Keep the leftmost node and the node count in struct rbtree. An insert
-changes the head only when it links left of it, and removing the head
-hands it to its in-order successor before the tree changes. rb_least()
-and rb_pop() use the cached head. rb_first_lockless(),
-rb_first_key_lockless() and rb_nr_nodes_lockless() read them without
-the lock. The head pointer, published with release ordering, decides
-emptiness, and the key is read through it.
+Thanks for the review.
 
-Add rb_init() for a tree embedded in another object, such as a queue
-that keeps its lock next to the tree, and rb_fini() to empty it, since
-rb_destroy() also frees the tree's memory.
+On Wed, Dec 23, 2026, Jori Koolstra wrote:
+> This feels really theoretical, the umask would normally be set so that
+> the directory is readable for others, even if it was created as root.
+> How did you run into this? Otherwise, no need to complicate the script
+> for theoretical situations.
 
-Add selftests for the head and count across inserts, removals and
-updates, and for an embedded tree.
+Fair point -- I spotted this by inspecting run_kselftest.sh alongside
+runner.sh (which already checks for missing test files) rather than
+hitting it in a real deployment.
 
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
-Reviewed-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
----
- .../bpf/libarena/include/libarena/rbtree.h    |  50 +++++
- .../bpf/libarena/selftests/test_rbtree.bpf.c  | 209 ++++++++++++++++++
- .../selftests/bpf/libarena/src/rbtree.bpf.c   |  94 ++++++--
- 3 files changed, 336 insertions(+), 17 deletions(-)
+If maintainers feel this case is too unlikely to warrant the extra
+logic in run_kselftest.sh, I'm happy to drop the patch.
 
-diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-index 788e25fcd7fd..7b8afa38474b 100644
---- a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-+++ b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-@@ -59,11 +59,28 @@ struct rbtree {
- 	struct rbnode __arena *root;
- 	enum rbtree_alloc alloc;
- 	enum rbtree_insert_mode insert;
-+
-+	/*
-+	 * The leftmost node and the node count. The writer keeps them current,
-+	 * and readers may read them without the writer's lock (see
-+	 * rb_first_lockless() and friends).
-+	 */
-+	struct rbnode __arena *first;
-+	uint64_t nr;
- };
- 
- #ifdef __BPF__
- struct rbtree __arena *rb_create(enum rbtree_alloc alloc, enum rbtree_insert_mode insert);
- 
-+/*
-+ * Initialize and finalize a tree embedded in another arena object.
-+ * rb_fini() frees the nodes of an RB_ALLOC tree and fails with -EBUSY on a
-+ * non-empty RB_NOALLOC tree. It leaves the tree's memory to its owner.
-+ */
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert);
-+int rb_fini(struct rbtree __arena *rbtree);
-+
- int rb_destroy(struct rbtree __arena *rbtree);
- int rb_insert(struct rbtree __arena *rbtree, u64 key, u64 value);
- int rb_remove(struct rbtree __arena *rbtree, u64 key);
-@@ -81,4 +98,37 @@ void rb_node_free(struct rbnode __arena *rbnode);
- 
- int rb_integrity_check(struct rbtree __arena *rbtree);
- 
-+/*
-+ * Lockless reads of the head and the node count. They need not be called
-+ * under the writer's lock, so they are advisory: the tree may change before
-+ * the caller acts on the result. The node rb_first_lockless() returns may
-+ * have left the tree, or been freed in an RB_ALLOC tree, by the time the
-+ * caller reads it. A caller that dereferences it must keep the node's memory
-+ * valid itself, for example by embedding the node in an object that is freed
-+ * only after an RCU grace period and reading it inside an RCU read-side
-+ * critical section. The count is a separate read and need not agree with the
-+ * head.
-+ */
-+static inline struct rbnode __arena *rb_first_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->first);
-+}
-+
-+/* -ENOENT if the tree is empty, 0 with the leftmost key in @key otherwise. */
-+static inline int rb_first_key_lockless(struct rbtree __arena *rbtree, u64 *key)
-+{
-+	struct rbnode __arena *first = READ_ONCE(rbtree->first);
-+
-+	if (!first)
-+		return -ENOENT;
-+
-+	*key = READ_ONCE(first->key);
-+	return 0;
-+}
-+
-+static inline u64 rb_nr_nodes_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->nr);
-+}
-+
- #endif /* __BPF__ */
-diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-index a92b00f799f8..4da6f293e286 100644
---- a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-@@ -285,6 +285,146 @@ __weak int test_rbtree_duplicate_fifo(void)
- 	return rb_destroy(rbtree);
- }
- 
-+/*
-+ * Check the lockless head and count against a walk to the leftmost node,
-+ * which does not use the cached head.
-+ */
-+__weak int rbtree_check_first(struct rbtree __arena *rbtree, u64 nr)
-+{
-+	struct rbnode __arena *least = rbtree->root;
-+	u64 key;
-+
-+	while (least && least->left && can_loop)
-+		least = least->left;
-+
-+	if (rb_first_lockless(rbtree) != least)
-+		return 1;
-+
-+	if (rb_nr_nodes_lockless(rbtree) != nr)
-+		return 2;
-+
-+	if (!least)
-+		return rb_first_key_lockless(rbtree, &key) == -ENOENT ? 0 : 3;
-+
-+	if (rb_first_key_lockless(rbtree, &key) || key != least->key)
-+		return 4;
-+
-+	return 0;
-+}
-+
-+#define FIRST_NR_NODES	64
-+
-+static struct rbnode __arena *first_nodes[FIRST_NR_NODES];
-+
-+SEC("syscall")
-+__weak int test_rbtree_first(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	u64 seed = 12345, nr = 0;
-+	int ret, i;
-+
-+	rbtree = rb_create(RB_NOALLOC, RB_DUPLICATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	/* Pseudo-random keys with repeats, so the head moves and gets ties. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i++) {
-+		seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
-+		node = rb_node_alloc((seed >> 33) % 32, i);
-+		if (!node)
-+			return 2;
-+
-+		first_nodes[i] = node;
-+
-+		ret = rb_insert_node(rbtree, node);
-+		if (ret)
-+			return 3;
-+
-+		ret = rbtree_check_first(rbtree, ++nr);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	/* Remove every other node in insertion order, head or not. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i += 2) {
-+		ret = rb_remove_node(rbtree, first_nodes[i]);
-+		if (ret)
-+			return 4;
-+
-+		rb_node_free(first_nodes[i]);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	/* Remove the head of the remaining half, emptying the tree. */
-+	for (i = 0; i < FIRST_NR_NODES / 2 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node)
-+			return 5;
-+
-+		ret = rb_remove_node(rbtree, node);
-+		if (ret)
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 40 + ret;
-+	}
-+
-+	return rb_destroy(rbtree);
-+}
-+
-+SEC("syscall")
-+__weak int test_rbtree_first_update(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret;
-+
-+	rbtree = rb_create(RB_ALLOC, RB_UPDATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	if (rb_insert(rbtree, 5, 1))
-+		return 2;
-+
-+	if (rb_insert(rbtree, 5, 2))
-+		return 3;
-+
-+	node = rb_first_lockless(rbtree);
-+	if (!node || node->key != 5 || node->value != 2)
-+		return 4;
-+
-+	ret = rbtree_check_first(rbtree, 1);
-+	if (ret)
-+		return 10 + ret;
-+
-+	if (rb_insert(rbtree, 3, 3))
-+		return 5;
-+
-+	ret = rbtree_check_first(rbtree, 2);
-+	if (ret)
-+		return 20 + ret;
-+
-+	if (rb_remove(rbtree, 3) || rb_remove(rbtree, 5))
-+		return 6;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 30 + ret;
-+
-+	return rb_destroy(rbtree);
-+}
-+
- #define NEXT_NR_NODES	64
- 
- static struct rbnode __arena *next_nodes[NEXT_NR_NODES];
-@@ -342,6 +482,75 @@ __weak int test_rbtree_next(void)
- 	return rb_destroy(rbtree);
- }
- 
-+struct rb_embed {
-+	u64 pad;
-+	struct rbtree tree;
-+};
-+
-+SEC("syscall")
-+__weak int test_rbtree_embedded(void)
-+{
-+	struct rb_embed __arena *embed;
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret, i;
-+
-+	embed = arena_malloc(sizeof(*embed));
-+	if (!embed)
-+		return 1;
-+
-+	rbtree = &embed->tree;
-+
-+	/* Poison the fields rb_init() must set. */
-+	WRITE_ONCE(rbtree->root, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->first, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->nr, ~0ULL);
-+
-+	if (rb_init(rbtree, RB_NOALLOC, RB_DUPLICATE))
-+		return 2;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_node_alloc(4 - i, i);
-+		if (!node)
-+			return 3;
-+
-+		if (rb_insert_node(rbtree, node))
-+			return 4;
-+
-+		ret = rbtree_check_first(rbtree, i + 1);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	if (rb_fini(rbtree) != -EBUSY)
-+		return 7;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node || node->key != i + 1)
-+			return 5;
-+
-+		if (rb_remove_node(rbtree, node))
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, 3 - i);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	if (rb_fini(rbtree))
-+		return 8;
-+
-+	arena_free(embed);
-+	return 0;
-+}
-+
- static inline int
- clean_up_noalloc_tree(struct rbtree __arena *rbtree)
- {
-diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-index bf39cb2aa751..90fa0036e9d2 100644
---- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-@@ -15,14 +15,12 @@ static int rbnode_replace(struct rbtree __arena *rbtree,
- 			  struct rbnode __arena *existing,
- 			  struct rbnode __arena *replacement);
- 
--struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
--				 enum rbtree_insert_mode insert)
-+__weak
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert)
- {
--	struct rbtree __arena *rbtree;
--
--	rbtree = arena_malloc(sizeof(*rbtree));
- 	if (unlikely(!rbtree))
--		return NULL;
-+		return -EINVAL;
- 
- 	/*
- 	 * RB_UPDATE overwrites existing values in the nodes, but RB_NOALLOC
-@@ -32,19 +30,47 @@ struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
- 	 */
- 	if (alloc == RB_NOALLOC && insert == RB_UPDATE) {
- 		arena_stderr("WARNING: Cannot combine RB_NOALLOC and RB_UPDATE");
-+		return -EINVAL;
-+	}
-+
-+	WRITE_ONCE(rbtree->root, NULL);
-+	WRITE_ONCE(rbtree->alloc, alloc);
-+	WRITE_ONCE(rbtree->insert, insert);
-+	WRITE_ONCE(rbtree->first, NULL);
-+	WRITE_ONCE(rbtree->nr, 0);
-+
-+	return 0;
-+}
-+
-+struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
-+				 enum rbtree_insert_mode insert)
-+{
-+	struct rbtree __arena *rbtree;
-+
-+	rbtree = arena_malloc(sizeof(*rbtree));
-+	if (unlikely(!rbtree))
-+		return NULL;
-+
-+	if (rb_init(rbtree, alloc, insert)) {
- 		arena_free(rbtree);
- 		return NULL;
- 	}
- 
--	rbtree->alloc = alloc;
--	rbtree->insert = insert;
--	rbtree->root = NULL;
--
- 	return rbtree;
- }
- 
-+static void rb_set_first(struct rbtree __arena *rbtree,
-+			 struct rbnode __arena *node)
-+{
-+	/*
-+	 * Publish the new leftmost node with release ordering, so a lockless
-+	 * reader that sees it also sees the node's fields.
-+	 */
-+	smp_store_release(&rbtree->first, node);
-+}
-+
- __weak
--int rb_destroy(struct rbtree __arena *rbtree)
-+int rb_fini(struct rbtree __arena *rbtree)
- {
- 	int ret = 0;
- 
-@@ -63,11 +89,11 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 		 * the now freed nodes. Throw an error instead.
- 		 */
- 		if (rbtree->root) {
--			arena_stderr("WARNING: Destroying RB_NOALLOC tree with > 0 nodes");
-+			arena_stderr("WARNING: Finalizing RB_NOALLOC tree with > 0 nodes");
- 			return -EBUSY;
- 		}
- 
--		goto out;
-+		return 0;
- 	}
- 
- 	while (rbtree->root && can_loop) {
-@@ -76,11 +102,22 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 			break;
- 	}
- 
--out:
--	arena_free(rbtree);
- 	return ret;
- }
- 
-+__weak
-+int rb_destroy(struct rbtree __arena *rbtree)
-+{
-+	int ret;
-+
-+	ret = rb_fini(rbtree);
-+	if (ret)
-+		return ret;
-+
-+	arena_free(rbtree);
-+	return 0;
-+}
-+
- static inline int rbnode_dir(struct rbnode __arena *node)
- {
- 	/* Arbitrarily choose a direction for the root. */
-@@ -249,6 +286,8 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 
- 	if (!parent) {
- 		rbtree->root = node;
-+		rb_set_first(rbtree, node);
-+		WRITE_ONCE(rbtree->nr, 1);
- 		return 0;
- 	}
- 
-@@ -267,6 +306,10 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 			if (ret)
- 				return ret;
- 
-+			/* Same key and place, so only the head's identity changes. */
-+			if (rbtree->first == parent)
-+				rb_set_first(rbtree, node);
-+
- 			if (rbtree->alloc == RB_ALLOC)
- 				rb_node_free(parent);
- 
-@@ -284,6 +327,14 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 	else
- 		parent->right = node;
- 
-+	/*
-+	 * The node is the new head only if it went left of the old one. The
-+	 * rotations below never change which node is leftmost.
-+	 */
-+	if (parent == rbtree->first && parent->left == node)
-+		rb_set_first(rbtree, node);
-+	WRITE_ONCE(rbtree->nr, rbtree->nr + 1);
-+
- 	while (can_loop) {
- 		parent = node->parent;
- 		if (!parent)
-@@ -404,7 +455,7 @@ __weak int rb_least(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (!rbtree->root)
- 		return -ENOENT;
- 
--	least = rbnode_least(rbtree->root);
-+	least = rbtree->first;
- 	if (key)
- 		*key = least->key;
- 	if (value)
-@@ -601,6 +652,15 @@ int rb_node_remove(struct rbtree __arena *rbtree,
- 	bool is_red;
- 	int dir;
- 
-+	/*
-+	 * Hand the head to its successor before the tree changes. The removal
-+	 * frees @node in an RB_ALLOC tree, so the head must not point to it
-+	 * by then.
-+	 */
-+	if (rbtree->first == node)
-+		rb_set_first(rbtree, rb_next(node));
-+	WRITE_ONCE(rbtree->nr, rbtree->nr - 1);
-+
- 	/* Both children present, replace with next largest key. */
- 	if (node->left && node->right) {
- 		/*
-@@ -827,7 +887,7 @@ int rb_pop(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (rbtree->alloc != RB_ALLOC)
- 		return -EINVAL;
- 
--	node = rbnode_least(rbtree->root);
-+	node = rbtree->first;
- 	if (unlikely(!node))
- 		return -ENOENT;
- 
--- 
-2.56.1
+> > OpenAI Codex helped investigate this runner failure, implement the
+> > fix, draft the changelog and verify the revision against review feedbac=
+k.
+>
+> This is part of a cover letter, don't inline this into a commit message.
 
+Understood, thanks for pointing that out. If a v3 is wanted, I'll move
+that note below the --- line (and keep it out of commit messages in
+future patches).
+
+Thanks,
+Taiqi
+
+
+On Wed, Dec 23, 2026 at 7:40=E2=80=AFPM Jori Koolstra (CIQ) <jkoolstra@xs4a=
+ll.nl> wrote:
+>
+> > If cd fails, run_kselftest.sh skips run_many() for the collection.
+> > None of its tests record a failure, so the runner can return success
+> > without running a single test.
+> >
+> > For example, run ./run_kselftest.sh -c size as an unprivileged user
+> > in a readable installation owned by root. With mode 0755 on the size
+> > directory, get_size passes. Change just that directory to 0700 and
+> > repeat the command. Without removing any files, cd now fails but the
+> > runner prints a plan of 1..1, reports no results and exits with status =
+0.
+>
+> This feels really theoretical, the umask would normally be set so that
+> the directory is readable for others, even if it was created as root.
+> How did you run into this? Otherwise, no need to complicate the script
+> for theoretical situations.
+>
+> >
+> > Report a failure for each selected test, as runner.sh does for a
+> > missing test file. Distinguish a missing directory from one that cannot
+> > be entered and continue with the next collection. This keeps the KTAP
+> > results in sync with the plan and honors --no-error-on-fail.
+> >
+> > Tested with dash and bash, including dry runs, filters, mixed
+> > collections and the installed kselftest_harness and size tests.
+> >
+> > OpenAI Codex helped investigate this runner failure, implement the
+> > fix, draft the changelog and verify the revision against review feedbac=
+k.
+>
+> This is part of a cover letter, don't inline this into a commit message.
+>
+> Thanks,
+> Jori.
+>
+> --
+> Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
