@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026019;
-	b=WE8+CQKCOypDANJtUJX2dguSyb/mGimeI7lHxyfBBWuwl8CaDLQ59Q9CaUw1e+351SdU
-	 ZcOU+C/vHd4RWOqwQzZ0KI5waH8clupYP2eptI7g/lsskEI71sqj8kwnwOKLJE7jBQmv2
-	 DRXctI41IRlN9MjwwoBlnGZ5YKkmVdPT4+yE4Ing88QmZydgelBVi0ULLPW3YitRHeqao
-	 Pc8gX5mg4l5WB71YmNRcQ7Ye2PGE5ySEoEvgmaVkB6FSFwaKLkoXGMkNXVs956io6BryG
-	 o5OSZkaPnvkSYwEq/7KoaREKk12My2zE60v+jnZUiX8hMclGu4xGEkK5vBuwgvByutQ==
+	t=1798026147;
+	b=JV+1sqgtuR2a2oaLgdn+8UjjUyeTT7H5Nx88OEwsM4qB6powgSsqWnD8l33MR+tRd3Mv
+	 cbaRcmqsQiqecSYf8H+ViuM5yJkZ+8MmzZrzDBPl1xrFR2PH2O876y2+VXSCLQORVOyTv
+	 by8FjQ1Y7XePf5PT1JJHi9jZG4pgZzQXAfmbciVM+/Uq78nCeumenmGNwBDm/OVAKwA/U
+	 qVHZX+ZpM4NRUlO+IB0w4vdM87L+7YL83ppIZe5FAnNuDG5FyzZP+kTXZUUuWQWTqvDHg
+	 gREcmWuD8Xw9MdzZOpcGzhkblXedRCUO6M49cBAniPUDnH1jx7rwQAB161lZXjf5OMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026019;
-	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
-	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer;
-	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
-	b=K2AwwV9guz+AC69Vdn2d78wO710AqhpFRiquEhztPfR3uXQtIuAH5c/Y9hGwl60jxFfo
-	 YkGzUuD0mj4Abzl46jDbeiD4xDLXNRm5F+tALRIyMi18t+BRedbgd4u1OChsGC3qEt6Q8
-	 wkl0XP3aurNjF/pAUrOKaLdCuw6tx/Wf4ohuB+H0/UWRioO+S1kcfXjjM2xDEwvovlJnR
-	 qVv47XHciN55NCmcNPuu1OE83NSJj3M32FK9VHFf/nMjI2DFTIg+9fXbUKnTR7LXyr22Q
-	 q+5WImVyEJkUEQrxxCb7rzVw4/xDXgUUvQpbwrIUgHbQMeGc1wbvA3Dqhvr+bbRxTJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+	b=prcZNdPrwp9T0G1rJrcOqAczafTH7o4kLED8oOw/RnIqmWe8W7jrI+E7o3X3tdoTJWMJ
+	 n0yA+PzgN35qGGzUt8Ojwjp8OzL5JdvTosHLm97zSZ8z0pGN1uTLqIDcFqKCGkDrP8B1q
+	 TQqjzCrkdgjuuBOVjlQF6C/cROIgcOKKmZKg5NdNXbjo951etPJ4EnMjrk8EXhToxUOQ6
+	 pi2Jt64s8fblUdzDf9bD0dJrQFRZO5kz+B8nJ6KR1G+o4mx96nRM5aCCfJuX9byzgafH+
+	 RMSUEArcRNdcgDRj8ywYwe0zQCd0+uTNWEIeP5TAejHydNTxoYkI13l10NeOVinOKLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO;
-	arc=none smtp.remote-ip=195.121.94.167
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlZswdCJ;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75539606A337
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 11:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75539606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66AC606A31F
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 11:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66AC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eSdDRNFO
-X-KPN-MessageId: 9b7a9a81-fec5-11f1-a69b-005056abbe64
-Received: from smtp.kpnmail.nl (unknown [10.31.155.40])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 9b7a9a81-fec5-11f1-a69b-005056abbe64;
-	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlZswdCJ
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so840824b3a.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 03:42:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=message-id:date:to:from:subject:content-type:mime-version;
-	bh=saP9lCpks0lv1iw/OqOKcpaC6jtXTw/ml7PBQKqMugE=;
-	b=eSdDRNFOYT8R7WosBeNlcjaeNTnRy++YZOj0U/qyiC3GmHHOp/8yYLdCXqr8Fu0ydjLq2qBUBzJFh
-	 Lzte3jHlXxdNf9CFknWx9xxYMTDAjGwgf/W3NotBnx+V0z0N7gGa7TrbHgB3HYikAKGju5429b+Uyc
-	 ifWphc9SRKfA0AXjy5+iOStwmKiUGBnT8vBr9CfVqAkdkw0GjPMBcjZz9xK1noaHIrV18RzO2AMw+2
-	 xCMWbMtn8JLrLAsi4lH3WQAQHg37TRsi5ldskorj3HVNMB22EV1bNXIAxToHlaoaAGWgEpTnbbqR/4
-	 nX+nNL5+VnT5mfC/DnFweiuiXHxydkg==
-X-KPN-MID: 33|bZE7sYNDuaX8di/NmAEaz0h9gv21N9ld3LqaL40PNbxBN4rY/TR+3hvWMht9bu7
- yoxuonIac4rwWYX7KIEoA+MfSSHcJKsK9eYR93ikK/+8=
-X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|PR1+gNZn9a1nPZ0wF/BEXyxdz6QMg+jCQF8huCQ2cOmek5JIx7GhOCMPND6SzH/
- hiJDgT4FLE2WkOwxi6C2zfg==
-Received: from [192.168.122.1] (unknown [178.226.154.85])
-	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id 98ae0fe2-fec5-11f1-be44-005056ab7584;
-	Wed, 23 Dec 2026 12:40:09 +0100 (CET)
+        d=gmail.com; s=20260707; t=1798026146; x=1798630946; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+        b=qlZswdCJEkQAPYnelqAMVAitahm99aN4EkBmTLWv1e+uPbGLygYdTMe8WCnC2u0mDI
+         J2046VrMaxRW4r2MvFcycJpiUtqo5USFXg14UiqUpdO8HuKoUUT8PifpAAbPFw8YxHlr
+         JnxW3yj7Li1JsIHcFlcucCLWluvDuPdHqJKO8OTPj3co5ooLAsnwBnrRYNVo4wRVWlNA
+         TkcJiIeqc9/oYGVZrVMJwx5fVrFVRyaOwjsi51xf71XZm05wWuvfuXyuyZ808P/QaFcM
+         GkoFzk4eRewKAA/3S+xT+noIIA5tIXkL4qDIzTE07mc+aWbQcZV2owyx8bsqxSqJc6WT
+         oBGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798026146; x=1798630946;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+        b=A6sNlQQSSFp97UXuCj787rgAUvSgp04oKFYOa/BiUMECeoLkgRZK+KcfYDPv8q0ukO
+         tgHEc4jqKo/TQR74qI0anhy85sOjs8cx1WKui+yHhMbJ7CtsulI/LoovrWjIdJdJttLS
+         NDIirkARlmLm4GIvklFW69Aeb00zYVCXhdyc3vK0kMo+EYwJ+qudFYWdMTtLI7rZ+fLI
+         mIk5Bj1gQg0S15RZ59KB4+toZ+0bT7aX+P8mTKmQi4TygikcJWG+l0J3cFLYMnvt+rU7
+         jvfrjooK8Bo1lQgwkR2hefaSGWB7e6zLN4YuFVZJbPsAqs5E3Jq8FYuun1MUWHfvYASO
+         282A==
+X-Forwarded-Encrypted: i=1; AL+hErHQGWjCXh3SRGoidKFZrz1fJ4dGjdbrw1TyF7W4xR3bGLWiPHLBcFbixopEirru2TxU09k3xW40b3qwYvjqupY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnzuSqj56I40tiDRA2QfdwY8E9BArcnlPUZQwkovBHcsZFZ2sT
+	IFDYYXvpZyFAJGXS9hoDwQEX04jM1Tj6/xLSJMjRmf6n8IKVTIq9vGQ5
+X-Gm-Gg: AZFdTZcyWl7d8Pn4yN/IAocaj+MlCLqx2C28njJ70DNzs+NzHMiGjuRSy84PotKfAKI
+	g59xkpgZ7Utkso65MX+wDs4B7Fdd1Wje0zWyW6DtThtF6YoGTmhhUPdwNXAZjXm1RJYwXR/WT9I
+	NrT0vhut7NCnStMvFmZ75vta5ckrOhTAjy1uUuIMoDCajG4pICyGe8eSEVEc42eEu/1AaNvHlRN
+	ogD3KO1aoW8z6RZC1NmnnnEudKg6b6cftxXR4DfGX4PqhGAwvH8Ukf1LtALESHqM+D0xhqfn2Uq
+	mn5y0S1/rmkw9UuNkBjXJniGX5hjyWXxoRxHJ8V/xo22Zx9bxy2bNKn9lK50ZAJJ5RmfbveRiYC
+	Gq2Ybkw3JPHxaszAeazH64UhM7/WWgTAWASHd0OKNia/Lc6Gptv6kE4Uf/c2j93JiVb3XA8kp2b
+	XTDLUpDbaV9ng55e12tRCiM58prkyn1qKwoQMk+Tw2oSqbRzQgMw1bbsP+mrfXdT7XqVGl5Cfmp
+	Ck1AGqA2QwdkI4rvwwurUGnAjL5h+I7H5bZknbC8zbu6xejmXR4XwrerhO7pXM40dkvJtAJWSZI
+	Q47dCKM7z1mQpHPFiJaiLir/Zd8iMSBAkAhSyYuGL8vxznU9PJVA5r8=
+X-Received: by 2002:a17:90b:48c1:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3bbbb46ef5cmr3783862a91.31.1798026146012;
+        Wed, 23 Dec 2026 03:42:26 -0800 (PST)
+Received: from dreamer-R7000P ([52.141.46.75])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm20172254a91.10.2026.12.23.03.42.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:42:25 -0800 (PST)
+From: Haowen Deng <denghaowen59@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next 0/2] libbpf: Allow clearing program log buffers after object load
+Date: Wed, 23 Dec 2026 19:42:08 +0800
+Message-ID: <20261223114210.675-1-denghaowen59@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,53 +105,38 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] selftests/run_kselftest.sh: Report failures for
- missing collections
-From: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-To: Taiqi Ding <yinshibai114@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
-In-Reply-To: <179790647555.33736.13837188157915614869@gmail.com>
-References: <179790647555.33736.13837188157915614869@gmail.com>
-Date: Wed, 23 Dec 2026 12:40:02 +0100
-Message-Id: <179802600280.3646083.1912140611308737449.b4-review@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-> If cd fails, run_kselftest.sh skips run_many() for the collection.
-> None of its tests record a failure, so the runner can return success
-> without running a single test.
-> 
-> For example, run ./run_kselftest.sh -c size as an unprivileged user
-> in a readable installation owned by root. With mode 0755 on the size
-> directory, get_size passes. Change just that directory to 0700 and
-> repeat the command. Without removing any files, cd now fails but the
-> runner prints a plan of 1..1, reports no results and exits with status 0.
+Applications can free a per-program verifier log buffer after loading
+the object, but bpf_program__log_buf() still reports the original
+pointer and size. Allow callers to clear that reference with
+bpf_program__set_log_buf(prog, NULL, 0) before freeing the buffer.
 
-This feels really theoretical, the umask would normally be set so that
-the directory is readable for others, even if it was created as root.
-How did you run into this? Otherwise, no need to complicate the script
-for theoretical situations.
+The first patch updates libbpf and its API documentation. The second
+checks that clearing the buffer resets both the pointer and the size
+and that setting a new buffer still fails for an automatically loaded
+program.
 
-> 
-> Report a failure for each selected test, as runner.sh does for a
-> missing test file. Distinguish a missing directory from one that cannot
-> be entered and continue with the next collection. This keeps the KTAP
-> results in sync with the plan and honors --no-error-on-fail.
-> 
-> Tested with dash and bash, including dry runs, filters, mixed
-> collections and the installed kselftest_harness and size tests.
-> 
-> OpenAI Codex helped investigate this runner failure, implement the
-> fix, draft the changelog and verify the revision against review feedback.
+Tested in an x86-64 QEMU guest with Clang/LLVM 20 and pahole 1.32:
 
-This is part of a cover letter, don't inline this into a commit message.
+  ./test_progs -t log_buf,manual_load
 
-Thanks,
-Jori.
+With only the test patch, log_buf/clear_prog_log_buf failed with
+-EBUSY and the getter returned the old pointer and size. With both
+patches, all 10 subtests passed with no skips.
 
--- 
-Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+Codex assisted with implementation and regression testing.
+
+Link: https://github.com/libbpf/libbpf/issues/750
+
+Haowen Deng (2):
+  libbpf: Allow clearing a program's log buffer after object load
+  selftests/bpf: Test clearing a program log buffer after object load
+
+ tools/lib/bpf/libbpf.c                        |  2 +-
+ tools/lib/bpf/libbpf.h                        |  8 +++--
+ .../selftests/bpf/prog_tests/log_buf.c        | 33 +++++++++++++++++++
+ 3 files changed, 39 insertions(+), 4 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
