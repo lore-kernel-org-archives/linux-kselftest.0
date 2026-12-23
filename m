@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046064;
-	b=CwoNbxzYScbL33kYduflCpHWK54i5H7mDNRDEv3F3a/xBeCUeNgDeZf2twNVRFLxW0ST
-	 vwdgoglwaZlPAmUDiHNfX4XB/ide/CvnV9sZ7rSGMS5BKDluLEuDaDKz4Czbibc9D+kme
-	 0qxNTA2rAcXonbdnJZtQ5nLdodc5jKO5D2FxIGFVUbr8LL0enksdP1/sMUCp1ivxLaOc4
-	 HUI9yDBb/kc2Ukaumpolq0gx7rJRHyJhFjHEtgUwOuCgJK3q8kWb/hOrOGWSviZfnO6Dp
-	 rQYhq3ZcXexktsRk0heD4avasKijFSLgz8ASdJAYyVCrfOdZURYmAkSZjKkCbari7bQ==
+	t=1798047264;
+	b=vK+p/L4Z1XiRl//0zjDKl60/7brUSlwNcrGyZaMvgX3OlF3ludFnl9vnaCP3yfGpnCgg
+	 Bpi61ZPlYVbx4HSkpahlVBDbIA7kkr2OghwSVG4ZF39QD3W2sHIzA1VSiHyHxKMrZEmO5
+	 XlBPbyKriwc9z85RjO3CshGKhpOTqRfWalt0l9wa6Y3p/iYydMP0xfOMLB+7XjezwJzv9
+	 3vvs65+qSHhC6hQ/aFRVnPU4Ct/jtJtSvhazMr5qC97o/GBmeCEul+XnaWnQnuq8EA0Pk
+	 cKxVTTWME2FJ7wZbFpn8kSofDjYrzLIVH0blE5clO0AxwM9YlW3Yx3attAmg5ucdBEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
-	b=lGXbxHnko2sbsbdFEx2B4L6vOavPQmnXFTllLaA49HqPDXWO7Pv/iMK83meEvsdEAzV4
-	 XJSmMCPamsKFR+RE8wMFkNdcpKRPtA0JbVsM2OE1btXtNrYdY7UZ9aphF0UMR6AgNYjcL
-	 VmMEp+7fGpNHzq+yaKspP6kIt2q4TUMPIZkMZjQzOg69MSkWerhSUVegSgubXtveshYMT
-	 2AM2ln0QgJZM5/JWjszqhl4em97XOVaQoMUp3E6eFN/ATtIOiH/fROyNKBcCltgpfPblE
-	 27cIpX43sOfLlba+u9fp9709PNCPeJOZrEdBbDNriCX+pkBirpHIu/zzD48rLP/laBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047264;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
+	b=dOnlppMLaqMtpC2FYCLUpL2eMblHx62eeGBk9oMjyvyjVXOU+CTo75NMiXMsDC39wzsy
+	 L58d5GCW6XqGdEF0net+hEJT3EXXrGMVsymwf3XQ/UOC91TFdb1umnvUFD1ojyS9Zpywr
+	 UOwo403eKZR3vN0CGMx82S47oU9UIrMtJ2CByPh97RjXo8ltifiKOeRM26OY/sqyjhRjO
+	 +Fm7LzFDN/gKxDYUPClnoU6WaFvL+RWK6Ri3FMZSUKoxHxqtLedL0DA64Ys3NFqm4e9jp
+	 acM/gp3Pi8UCDTq5jMRKLUj7NxlVBPuXDTR2fv3N8vQaqx6HLdpUs5dfSgfVrOmitTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knSrpJ47;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQPdcvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4CC606A687;
-	Wed, 23 Dec 2026 17:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3214606A31A
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 17:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knSrpJ47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899891F00AE7;
-	Wed, 23 Dec 2026 17:14:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyQPdcvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04761F000E4
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 17:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046064;
-	bh=AtXrN4E8NjhvRSVC5z1O6d0vUSEYsfct57MMXjKQRNw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knSrpJ4761vK5mVGa/fXvM0ZeIOL/FGY7X2vFfv9Mxsom/acEebco/clqrpiCGiYp
-	 eBCHZheosnw6Mg9uph394M0+oEe6li0maZEygE9b89YGzcBCdnAs5LVe+S1DYN9gfi
-	 FzKuVHElQ5TG2UU+uIfl48HZ6wVLAu9mIq7Dct1ATHyM1GsrsSaLqzqn+KjIruRJLl
-	 1lt/yk96jzQrsaJxD+tutAzJ1I+p/NmsU++SyIGOdraAeD/0MX/F1om15I/JzGr2+r
-	 hb7cwe9FxkEq/7e0FUJ61bbx+aDwnl7L+KuS9B/5yR8P5lp+5ol2voVgAbFtRXjR+B
-	 Ehu+mdjucSghQ==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	corbet@lwn.net,
-	linux-api@vger.kernel.org,
-	pratyush@kernel.org,
-	rppt@kernel.org,
-	tatashin@kernel.org
-Cc: graf@amazon.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	liveupdate@lists.linux.dev,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: [PATCH v7 6/6] selftests: liveupdate: Test LIVEUPDATE_SESSION_FREEZE across kexec
-Date: Wed, 23 Dec 2026 12:14:00 -0500
-Message-ID: <20261223171414.2923988-7-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223171414.2923988-1-tatashin@kernel.org>
-References: <20261223171414.2923988-1-tatashin@kernel.org>
+	s=k20260515; t=1798047264;
+	bh=Ja2JXIY/ZSmBWwzf2SUBf3PFlq5Uovz6slwpxJfJXmY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OyQPdcvUWj3sM4jP8/mfPLWw3o90BNMxh5NkMpNBFrHnFqXM0xJlRnD8Cy2zSS6Xm
+	 nBmoySUGoFnVYSgjXRoP1+7b/RRe82ZmT4ZaG4ssPLhsve+DQt3345ryFGmudRsJ+M
+	 KGXQ0SGyBgaqYviv1FgzJj3uhpfw/AuVcZ1JytXzDAV3sku0HGCSX9Qs3r1nlcQP1S
+	 zsKLj9aMKLQFSaRJiiM4HYvKhfCmVE21dgyXkAG8UvZL+TmApmjcR6jDXuVo5W5BT6
+	 JQvMHQBuHfaPIi+rqhUg+wg+iyO3Ht16jqCIc0VJUi8YooR+qC+/WxVl80LFSXG9pQ
+	 +z9goSKqJYk6w==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55e785b41fso328721866b.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 09:34:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFfnyHR2bVtlMtptqGwFIsTcoofTHF0C8yu3nHQ1+pFp2fWC0k9oXgue3F38v8AhGKIBozT61nvlNArukk7878=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+3C69eIyAwhbjZmxq+dneDKPutxnY9hs84ou37E/O/n0Kbpkw
+	4vrYP7y0MyHCeOP/UC4GMTCPHH6e9ahTKdhgSjM2bxzCywEJdXIYMzW2AtoKR4B6EHaUDvMzuy3
+	V8QHqWUqFqYF87zvy23IpqCGluH6mYtU=
+X-Received: by 2002:a17:907:94cd:b0:c59:9aac:59e9 with SMTP id
+ a640c23a62f3a-c59ea5d8262mr487284666b.2.1798047263582; Wed, 23 Dec 2026
+ 09:34:23 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,258 +59,127 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+In-Reply-To: <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 23 Dec 2026 09:34:11 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
+X-Gm-Features: Aa3M54qjXWt7No4z_zW3CEC4gs2kZ8Ew17mbrl3gYjwubW1__-T8sWmnfUHZsO0
+Message-ID: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
+To: daejun7.park@samsung.com
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
+	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
+	Hao Jia <jiahao.kernel@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, pdaejun@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Exercise both one-step and two-step commit in the multi-session VM
-test. Check that a committed session rejects further freezes and new
-files, and that closing it releases neither its name nor its memfds.
+On Wed, Dec 23, 2026 at 6:36=E2=80=AFAM Daejun Park via B4 Relay
+<devnull+daejun7.park.samsung.com@kernel.org> wrote:
+>
+> From: Daejun Park <daejun7.park@samsung.com>
+>
+> memory.zswap.max is documented as a hard limit. But when a cgroup is at
+> the limit, zswap_store() stores the folio if shrink_memcg() wrote back
+> at least one entry. With single pages the number of entries then does
+> not grow. A large folio adds one entry per page, so usage can keep
+> growing: with a limit of 16M, reclaiming 2G of 2M folios took it to
+> 260M.
+>
+> Check the limit again after the writeback. Do it for all sizes, because
+> single pages can exceed the limit too, when they compress worse than the
+> entries they replace. That case is older than large folio support.
+>
+> More folios now skip zswap at the limit: 96% of those 2M folios instead
+> of 75%, and single pages while a 2M folio keeps usage above the limit.
+>
+> Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+> ---
+> Limit 16M, one node, lzo, zswap shrinker off. In all rows but the third,
+> half of each page is random and 2G are reclaimed.
+>
+>                                                     base   patched
+>   2M folios, peak usage                             260M     17.1M
+>   128K folios, peak usage                           186M     16.1M
+>   4K pages, later ones compress worse, peak          34M     16.0M
+>   2M folios stored in zswap                          25%        4%
+>   256K folios stored in zswap                        46%       26%
+>   4K pages stored, 32 next to each 2M folio          66%       34%
+>   4K pages stored, 8 next to each 2M folio           40%        8%
+>
+> In the thread about a zero limit, Nhat expected the excess to be bounded
+> and self-correcting, because the number of entries does not grow. That
+> does not hold for large folios. It does for 4K pages: in the third row
+> the base is back at the limit within the next 64M of swapout. There this
+> patch is stricter than what Nhat described. Checking only large folios
+> again would leave that peak as it is and give 66% and 52% in the last
+> two rows. I can send that instead.
+>
+> Yosry named this second check as the simple way in that thread, but was
+> not sure it is worth fixing there.
+> https://lore.kernel.org/CAO9r8zOeR-t6PC2DutwuciVn5S4DYppEEo4Vquqt8gR4SaJ=
+=3Dxg@mail.gmail.com
+>
+> At the limit, the second check flushes the stats again for 3 to 7% of
+> the 4K stores and for about half of the 128K, 256K and 2M stores. With
+> one reclaimer, swapping out 1.5G of 4K pages took no longer (5 runs per
+> kernel). I have not measured many CPUs. For the flush that is already
+> there, Joanne saw 0.6 ms of CPU time per store with 20 processes on 80
+> CPUs.
+>
+> Scanning one entry per page of the folio instead of 32 would keep half
+> of the 2M folios in zswap. But with a limit of 64M, swapping out 1.5G of
+> them then takes 504 ms instead of 121 ms. That can be a separate patch.
+>
+> Not changed: each concurrent store can still exceed the limit by one
+> folio. And after lowering the limit from 256M to 64M, usage was still
+> 256M when another 484M of 2M folios had been swapped out.
+>
+> No Cc: stable. Before commit 6f34b4126b8b ("mm/zswap: support batch
+> writeback in shrink_memcg()") in v7.3, one call wrote back a single
+> entry per node, so this check would reject most large folios at the
+> limit there.
+> ---
+>  mm/zswap.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index cbaf928f869a..033f72840879 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -1636,7 +1636,7 @@ bool zswap_store(struct folio *folio)
+>         objcg =3D get_obj_cgroup_from_folio(folio);
+>         if (objcg && !obj_cgroup_may_zswap(objcg)) {
+>                 memcg =3D get_mem_cgroup_from_objcg(objcg);
+> -               if (shrink_memcg(memcg)) {
+> +               if (shrink_memcg(memcg) || !obj_cgroup_may_zswap(objcg)) =
+{
 
-Change a memfd's position between FREEZE and COMMIT and check that
-kexec restores the position captured by FREEZE, not the later one.
+What if shrink_memcg() just returned the number of freed entries? We
+can compare that to the number of pages in the folio to that, and only
+proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
+than checking the limit again. WDYT?
 
-Verify across kexec that committed sessions and frozen sessions left
-open are restored alongside automatically frozen sessions, while a
-closed uncommitted session is not. Check that freezing an incoming
-session returns -EINVAL.
+It is possible that the written back pages were more compressible than
+the incoming folio, but that was also the case with order-0 folios
+before. We can revisit if large folios exacerbate that problem. We can
+also try to shrink more than what shrink_memcg() does by default, but
+that would add synchronous work to this path which I am also skeptical
+about. So let's just do the simple thing for now.
 
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- .../selftests/liveupdate/luo_multi_session.c  | 150 +++++++++++++++++-
- 1 file changed, 148 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/liveupdate/luo_multi_session.c b/tools/testing/selftests/liveupdate/luo_multi_session.c
-index aac24a5f5ce3..9fb16d2d456b 100644
---- a/tools/testing/selftests/liveupdate/luo_multi_session.c
-+++ b/tools/testing/selftests/liveupdate/luo_multi_session.c
-@@ -9,28 +9,103 @@
-  * files.
-  */
- 
-+#include <errno.h>
-+#include <stdbool.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
- #include <libliveupdate.h>
- 
- #define SESSION_EMPTY_1 "multi-test-empty-1"
- #define SESSION_EMPTY_2 "multi-test-empty-2"
- #define SESSION_FILES_1 "multi-test-files-1"
- #define SESSION_FILES_2 "multi-test-files-2"
-+#define SESSION_FROZEN_COMMIT "multi-test-frozen-commit"
-+#define SESSION_CLOSED "multi-test-closed"
- 
- #define MFD1_TOKEN 0x1001
- #define MFD2_TOKEN 0x2002
- #define MFD3_TOKEN 0x3003
-+#define MFD_CLOSED_TOKEN 0x4004
-+#define MFD_FROZEN_COMMIT_TOKEN 0x5005
-+#define MFD_CHECK_TOKEN 0x6006
-+#define MFD_EXTRA_TOKEN 0x7007
-+
-+#define MFD_FREEZE_POS 111
-+#define MFD_COMMIT_POS 222
- 
- #define MFD1_DATA "Data for session files 1"
- #define MFD2_DATA "First file for session files 2"
- #define MFD3_DATA "Second file for session files 2"
-+#define MFD_CLOSED_DATA "Closed session data"
-+#define MFD_FROZEN_COMMIT_DATA "Two-step frozen then committed data"
- 
- #define STATE_SESSION_NAME "kexec_multi_state"
- #define STATE_MEMFD_TOKEN 998
- 
-+static void expect_error(int ret, int expected, const char *op, const char *name)
-+{
-+	if (ret != expected)
-+		ksft_exit_fail_msg("%s '%s': expected %d, got %d\n",
-+				   op, name, expected, ret);
-+}
-+
-+/* COMMIT retains the session until reboot, so only test it in the VM. */
-+static void commit_and_check(int luo_fd, int session_fd, const char *name,
-+			     bool freeze_first)
-+{
-+	int mfd, extra_fd, check_fd;
-+
-+	/* Keep this memfd open to check ownership after closing the session. */
-+	mfd = memfd_create("commit-check", 0);
-+	if (mfd < 0 || luo_session_preserve_fd(session_fd, mfd, MFD_CHECK_TOKEN))
-+		fail_exit("Failed to preserve check memfd for '%s'", name);
-+
-+	if (freeze_first) {
-+		if (lseek(mfd, MFD_FREEZE_POS, SEEK_SET) != MFD_FREEZE_POS)
-+			fail_exit("Set position before freezing '%s'", name);
-+		if (luo_session_freeze(session_fd, 0))
-+			fail_exit("Failed to freeze '%s'", name);
-+		expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+			     "repeat freeze on", name);
-+
-+		/* COMMIT must not take a second snapshot. */
-+		if (lseek(mfd, MFD_COMMIT_POS, SEEK_SET) != MFD_COMMIT_POS)
-+			fail_exit("Change position after freezing '%s'", name);
-+	}
-+
-+	if (luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT))
-+		fail_exit("Failed to commit '%s'", name);
-+	expect_error(luo_session_freeze(session_fd, 0), -EBUSY,
-+		     "freeze committed session", name);
-+	expect_error(luo_session_freeze(session_fd, LIVEUPDATE_SESSION_FREEZE_COMMIT),
-+		     -EBUSY, "repeat commit on", name);
-+
-+	extra_fd = memfd_create("extra", 0);
-+	if (extra_fd < 0)
-+		fail_exit("Failed to create extra memfd for '%s'", name);
-+	expect_error(luo_session_preserve_fd(session_fd, extra_fd, MFD_EXTRA_TOKEN),
-+		     -EBUSY, "add file to committed session", name);
-+	close(extra_fd);
-+	if (close(session_fd))
-+		fail_exit("Failed to close committed session '%s'", name);
-+
-+	expect_error(luo_create_session(luo_fd, name), -EEXIST,
-+		     "reuse session name", name);
-+	check_fd = luo_create_session(luo_fd, "commit-check");
-+	if (check_fd < 0)
-+		fail_exit("Failed to create check session for '%s'", name);
-+	expect_error(luo_session_preserve_fd(check_fd, mfd, MFD_CHECK_TOKEN),
-+		     -EBUSY, "reuse memfd from committed session", name);
-+	close(check_fd);
-+	close(mfd);
-+}
-+
- /* Stage 1: Executed before the kexec reboot. */
- static void run_stage_1(int luo_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
-+	int s_frozen_commit_fd, s_closed_fd;
- 
- 	ksft_print_msg("[STAGE 1] Starting pre-kexec setup for multi-session test...\n");
- 
-@@ -57,8 +132,10 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD1_TOKEN);
- 	}
-+	if (luo_session_freeze(s_files1_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_FILES_1);
- 
--	ksft_print_msg("[STAGE 1] Creating session '%s' with two memfds...\n",
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for single-step commit...\n",
- 		       SESSION_FILES_2);
- 
- 	s_files2_fd = luo_create_session(luo_fd, SESSION_FILES_2);
-@@ -72,6 +149,34 @@ static void run_stage_1(int luo_fd)
- 		fail_exit("create_and_preserve_memfd for token %#x",
- 			  MFD3_TOKEN);
- 	}
-+	commit_and_check(luo_fd, s_files2_fd, SESSION_FILES_2, false);
-+
-+	ksft_print_msg("[STAGE 1] Creating session '%s' for two-step freeze and commit...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	s_frozen_commit_fd = luo_create_session(luo_fd, SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_FROZEN_COMMIT);
-+	if (create_and_preserve_memfd(s_frozen_commit_fd,
-+				      MFD_FROZEN_COMMIT_TOKEN,
-+				      MFD_FROZEN_COMMIT_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	}
-+	commit_and_check(luo_fd, s_frozen_commit_fd, SESSION_FROZEN_COMMIT, true);
-+
-+	ksft_print_msg("[STAGE 1] Creating frozen uncommitted session '%s' and closing FD...\n",
-+		       SESSION_CLOSED);
-+	s_closed_fd = luo_create_session(luo_fd, SESSION_CLOSED);
-+	if (s_closed_fd < 0)
-+		fail_exit("luo_create_session for '%s'", SESSION_CLOSED);
-+	if (create_and_preserve_memfd(s_closed_fd, MFD_CLOSED_TOKEN,
-+				      MFD_CLOSED_DATA) < 0) {
-+		fail_exit("create_and_preserve_memfd for token %#x",
-+			  MFD_CLOSED_TOKEN);
-+	}
-+	if (luo_session_freeze(s_closed_fd, 0) < 0)
-+		fail_exit("luo_session_freeze for '%s'", SESSION_CLOSED);
-+	close(s_closed_fd);
- 
- 	close(luo_fd);
- 	daemonize_and_wait();
-@@ -81,7 +186,9 @@ static void run_stage_1(int luo_fd)
- static void run_stage_2(int luo_fd, int state_session_fd)
- {
- 	int s_empty1_fd, s_empty2_fd, s_files1_fd, s_files2_fd;
--	int mfd1, mfd2, mfd3, stage;
-+	int s_frozen_commit_fd;
-+	int mfd1, mfd2, mfd3, mfd_fc, stage;
-+	off_t pos;
- 
- 	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
- 
-@@ -91,6 +198,11 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 			  stage);
- 	}
- 
-+	ksft_print_msg("[STAGE 2] Verifying closed uncommitted session '%s' was not preserved...\n",
-+		       SESSION_CLOSED);
-+	expect_error(luo_retrieve_session(luo_fd, SESSION_CLOSED), -ENOENT,
-+		     "retrieve closed uncommitted session", SESSION_CLOSED);
-+
- 	ksft_print_msg("[STAGE 2] Retrieving all sessions...\n");
- 	s_empty1_fd = luo_retrieve_session(luo_fd, SESSION_EMPTY_1);
- 	if (s_empty1_fd < 0)
-@@ -108,6 +220,15 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 	if (s_files2_fd < 0)
- 		fail_exit("luo_retrieve_session for '%s'", SESSION_FILES_2);
- 
-+	s_frozen_commit_fd = luo_retrieve_session(luo_fd,
-+						  SESSION_FROZEN_COMMIT);
-+	if (s_frozen_commit_fd < 0)
-+		fail_exit("luo_retrieve_session for '%s'",
-+			  SESSION_FROZEN_COMMIT);
-+
-+	expect_error(luo_session_freeze(s_files2_fd, 0), -EINVAL,
-+		     "freeze incoming session", SESSION_FILES_2);
-+
- 	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
- 		       SESSION_FILES_1);
- 	mfd1 = restore_and_verify_memfd(s_files1_fd, MFD1_TOKEN, MFD1_DATA);
-@@ -128,6 +249,27 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("restore_and_verify_memfd for token %#x", MFD3_TOKEN);
- 	close(mfd3);
- 
-+	ksft_print_msg("[STAGE 2] Verifying contents of session '%s'...\n",
-+		       SESSION_FROZEN_COMMIT);
-+	mfd_fc = restore_and_verify_memfd(s_frozen_commit_fd,
-+					  MFD_FROZEN_COMMIT_TOKEN,
-+					  MFD_FROZEN_COMMIT_DATA);
-+	if (mfd_fc < 0)
-+		fail_exit("restore_and_verify_memfd for token %#x",
-+			  MFD_FROZEN_COMMIT_TOKEN);
-+	close(mfd_fc);
-+
-+	mfd_fc = luo_session_retrieve_fd(s_frozen_commit_fd, MFD_CHECK_TOKEN);
-+	if (mfd_fc < 0)
-+		fail_exit("Retrieve check memfd for '%s'", SESSION_FROZEN_COMMIT);
-+	pos = lseek(mfd_fc, 0, SEEK_CUR);
-+	if (pos < 0)
-+		fail_exit("Read restored position");
-+	if (pos != MFD_FREEZE_POS)
-+		ksft_exit_fail_msg("Expected freeze position %d, got %lld\n",
-+				   MFD_FREEZE_POS, (long long)pos);
-+	close(mfd_fc);
-+
- 	ksft_print_msg("[STAGE 2] Test data verified successfully.\n");
- 
- 	ksft_print_msg("[STAGE 2] Finalizing all test sessions...\n");
-@@ -147,6 +289,10 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 		fail_exit("luo_session_finish for '%s'", SESSION_FILES_2);
- 	close(s_files2_fd);
- 
-+	if (luo_session_finish(s_frozen_commit_fd) < 0)
-+		fail_exit("luo_session_finish for '%s'", SESSION_FROZEN_COMMIT);
-+	close(s_frozen_commit_fd);
-+
- 	ksft_print_msg("[STAGE 2] Finalizing state session...\n");
- 	if (luo_session_finish(state_session_fd) < 0)
- 		fail_exit("luo_session_finish for state session");
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+>                         mem_cgroup_put(memcg);
+>                         goto put_objcg;
+>                 }
+>
+> --
+> 2.43.0
+>
+>
