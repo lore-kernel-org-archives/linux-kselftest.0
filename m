@@ -1,106 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011738;
-	b=Fa9uOshYGWgq24+Mc/02Y2RT26DgXGdOwRj6CF2K1ZymfhSf49XBKvN0r7DtF3k8JmNz
-	 fEds5mRel3iNd2Tb5ZB6SC6qnvwYH91U9ABDNhoNDEi4lkeE3eKLaqzmDuUXKlfZj07PJ
-	 Ax8WI0oFbykssrUSqXTBu3WFh5r9M9WHBbOItKTU8cAaKL+H6J2ft1cF6IjSsDB7i1jry
-	 2k+H3kmUuY7h88EXVLo59ge7P/Ae/kJW7OJsieUVS8RC9Cbbz/s3kfCrWN8CCcMqu6G8E
-	 TAVLm/R0IJ3lwlJjFH66oojh/iQmkET6QgQvjMWjEA9MO8JlTBzhf8WSG5K/P4pSJKQ==
+	t=1798012425;
+	b=3kkVYTfUDdX5ldClx4aa+5A0VJf5etmgs5OMEcc90Cc/3GgcktkaFitVDPRMax93rFz0
+	 EE+rHZ/qqKQIo97oZYXMl37VuBXE+cnWLCh2wp9Gdb3lm7Rcru7tSElAGERPQuJWIiB34
+	 ZZxJWw3emPYH9yVrQyokAJqVl2jD+akAPNJuUi0qf4NCuuTGc1hmO5oVsaETwSvgGHnYA
+	 XRbcFwIai8bF5ezyZay+j4hYhOMT/PB81FbjyFQWW/fWa/2lvBfJt5d2mBq8/hsJuHbmi
+	 1gdEHwl2tkFvUuO21tLrWEijfejhfu2goFtBTnXbUlxAJMUhdxql9qW4GDRiYMWyq7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011738;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ze9wKb2VKas6ffmcjmYUq6OL+RLrs22VEGaCYWaRW3w=;
-	b=PXGT/n8kTPUJFKdmffJce/KMA87qGvgG7cs90SG7AHAxqahw5tI+iQzfnXHLOrRcodEd
-	 RaTxaLqQYR4aQcLwaUA+SiWicPkLsdHcf5x5aYxIP05t11R6e8wMeJdC6XwFUbSdYh141
-	 qXkJZqEYuVELL+QcTH/eM/jX6qrwQoHIr/NfF/6xVdj81inIqht0W8QhAvVRyNPSvBEqi
-	 ElpNqS0kKfLbGHEZFGJO46UD7oTdTkbG/SZcyzP7rmNUbIBxYJRJ/n+7eIWVRUGPUFBt1
-	 TpkA1pzn3Teqe1Aq7o7B1aN+8okTeQuNqoqFKH+phXMoijM4xEWE4B6LFzuQFaFCFRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012425;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=c3oykpVxhkNr58yPmTEIGwQquTOLTpcCXMEw7cIrQgo=;
+	b=4fAIvObH9wxHgdG50fEm2QtDObczC2eQJbGmY3ds6i6+W85u+tmgECnmEU4clO1KqID9
+	 b9MIRum0Wt9bZLLXubfPoW2vW2EdHMORI6ol6K2d4SlBK9Atb5Q7iH7h8HGlXakfK2uFq
+	 9s6DJ1vejdIzsYfCPGBNKTRaTZVwoeDGn63F4nYKsmRy/O7nRK3VMsvoQkpbu14vbafaW
+	 URs4MXdtt7qy7vT0D3a86QubYId+wBxM0ADQEAXbwV1uWy6wc1kPbe+1wyF0HFLCEXHhz
+	 wnCT22czYCuB+QiLbwclrUpBUXQPNGkflJkpXv+aaJ4H3CZuFJ3bZY0UzEsGUtmBwFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PDB/NBCN";
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZWcq9r6h;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C79D606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 07:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C79D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB02606A33C
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 07:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB02606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PDB/NBCN
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so1899509c88.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 22 Dec 2026 23:42:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798011738; x=1798616538; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ze9wKb2VKas6ffmcjmYUq6OL+RLrs22VEGaCYWaRW3w=;
-        b=PDB/NBCNbcEYDISa0d+Inq4sMPjNSmMqcPCGWuhwG8Jsryf0OlUyf7Oxf8zWBLZ/qM
-         +St90haX4lS0Cx5oN/cm9xJyZIDlPQMqTgtj+xoK5n5EClz5prJ5mjcyFZcnPp8GrzrI
-         LB2sBmSml5Fuk3+xfJ5ftR0cgIIfjEd1TeoPVtqEWko2lNASlfrtiW0bnpM7zui/1Ssc
-         H3hcXlU779VyHNlMgJgMG/5KyB+tCqx+mh4Fqdr1Vl24cDsYZvXFoPElxbms2BoYMgj9
-         jbcxQJEFU2OiXEca57znE+cWYwKfiJmJdMA/3xWlKadYbG6d09mYTS4efeka6HjKxTza
-         5HAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798011738; x=1798616538;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ze9wKb2VKas6ffmcjmYUq6OL+RLrs22VEGaCYWaRW3w=;
-        b=rroQ2QzhaDB920h3xRe2QPQE0LIDZTzTlIHnbueeKlLIkPALKJTfrIglGyO7OaGwIb
-         ZxbhhmEfOOyre8Gq9zT7OaZvnPRkEg3ea+XDaTRKQPARkS0FzXm/Kynf6qke/dtc0enI
-         mncnF0IsiyoJCq0WHJLa9SbBqytj2u0Yq/rJR3Tuwz9PIiFp8vbAOcT+w7JGriisyBul
-         fZrpW3u49Me7jI2s47Ir7H1rNsRfVExgfsegaKMzj7UZ1pDmdlKYg6uGPaWRrFUJoEb+
-         DE8731PBuG10FwsGi+bdDA1DhoCtDOoiX+989lz9PrhPq4AdqASJIwuhDCx9KjysVlx+
-         a+PA==
-X-Forwarded-Encrypted: i=1; AL+hErEnb2GiuSHEvLiJ10L+7eezR3+Z5sEuYMDENfOZpuC9BITFtqBEfAEuW2A1GEs4hlHZajW7Og1W5bZB/DoTu88=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3SLnoEMtW72MrqJ58raeTDNO1fZYHXNSPCpTLO4sdiiYv2Qus
-	eA10SgPg7sAA80YusHYoCaKYxxg0if6UNJEUkBL1qw671BV63k3LDxCM
-X-Gm-Gg: AZFdTZcZ/FZtkF0k7jiGVThGydDVl7NCQoF7ue2Ab6LQQ3fpmiko55oJKNiPo5wXX3N
-	DF3/zuI7l7uTr/vIDd8QCpVl+s11SRAjfwKfBiCquuYy9UyJCnoAeRdKeWT8flkAorMS+pVlrDF
-	GQeo5jP4JLBIQS9zHGyGicv6SGKuBfyXlc2Bui503c8G++u+QDdFnCY2ZJ4d1C8voGfdyeFCkLJ
-	QzX22BIG0729TtAtiGiOqICFTTllcnz73Mkaw0f8oyYPj8mkQerMcLJv+6eLPhfg8hTAzVsxfgw
-	LE3ArptmDHjhgxi48fpjqiycbXCJO4S+Z8HvqEW1DclyJAlvOIp9m+VXTfbexwrez6grvNESjFp
-	LcUx5MT9geOT5aOhUtXSsPGlBPEbdHWKqsXM5e6iSXsrvDmhmOwhbW1IRnbSfn6q1yLfOKQdPRh
-	qpqwMmt4EH2Xpeh+fcDj1ixQcdk1bb5wKESyoAEpD1ePH/VDwHh/XebmB6ZnEj8NIIlaEEOvJb3
-	WQ+x+kdsgg/uIPu4ZX1YLSSh038UoRzVdmZcnPhxH7RzWZ4TCRTkT5I7m0whlbcP5/sf0DWfivl
-	scS+c9L7FLi/k0IAMLrjqpy4iHeKWKhpavHYOktXd3DJOBGbGk7iW692GA2YiwOoJkp37al+ScZ
-	8RlSOaRz2dWhILJ+iqkiq+QDWFDQ9ogCa
-X-Received: by 2002:a05:7022:281:20b0:1c3:4d6e:973f with SMTP id a92af1059eb24-1c9b5ed8760mr4071998c88.10.1798011737446;
-        Tue, 22 Dec 2026 23:42:17 -0800 (PST)
-Received: from Mac.turtle-clownfish.ts.net ([117.20.155.86])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm39509514c88.7.2026.12.22.23.42.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 23:42:16 -0800 (PST)
-From: Zhefu Peng <ilskdw@gmail.com>
-To: wangliang.w@bytedance.com
-Cc: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	kuniyu@google.com,
-	mschiffer@universe-factory.net,
-	nicolas.dichtel@6wind.com,
-	willemb@google.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	idosch@nvidia.com
-Subject: Re: [PATCH net v9 0/2] vxlan: reset the remote's dst cache when snooping moves a MAC
-Date: Wed, 23 Dec 2026 15:42:01 +0800
-Message-ID: <20261223074201.24400-1-ilskdw@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223073441.95146-1-wangliang.w@bytedance.com>
-References: <20261223040634.68930-1-ilskdw@gmail.com> <20261223073441.95146-1-wangliang.w@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZWcq9r6h
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7qTkA1631299;
+	Wed, 23 Dec 2026 07:53:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=c3oykpVxhkN
+	r58yPmTEIGwQquTOLTpcCXMEw7cIrQgo=; b=ZWcq9r6h98Q6WewDKvsD+9lO3u+
+	4FfDuaJ9QF6CMVtTXt5JCb+rOH8ZK9CRRV2WhF8Tfzy6qHt6Elg8fKpCPp2RlHHV
+	C45SjxAJK/7GUuc8SQWj6tFBW+6i5Rd2MbtWm0LFOnHSCPoFoCnoHSi2nSTpMfx1
+	M8ZLCDXsWETFWY807d5idcYsSuYVACxC7Bs9+smkajJcy9/tty5+KgUSHj+Eplh4
+	qCwJq+/Rrw2GHEe05t71naZpRUtNhyyiUZUQec3T8AGD03n9hzFPXaZVfVkusamp
+	WospJaq34NQcGxnC0+Z7NylWBvmjhr8xMvcOCHaxcbHl63cJTRIpNsHVVXg==
+Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb33x4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 07:53:34 +0000 (GMT)
+Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7rVSF2473518;
+	Wed, 23 Dec 2026 07:53:31 GMT
+Received: from le-cd01-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTP id 6BN7rUIT2473509;
+	Wed, 23 Dec 2026 07:53:31 +0000 (GMT)
+From: Jianguo Tang <jianguo.tang@oss.qualcomm.com>
+To: zong.li@sifive.com
+Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, linux-kselftest@vger.kernel.org,
+        linux-riscv@lists.infradead.org, palmer@dabbelt.com, pjw@kernel.org,
+        shuah@kernel.org, Jianguo Tang <jianguo.tang@oss.qualcomm.com>
+Subject: Re: [PATCH] selftests/riscv: cfi: fix $(OUTPUT)/cfitests build rule ordering
+Date: Wed, 23 Dec 2026 15:51:49 +0800
+Message-ID: <20261223075149.413330-1-jianguo.tang@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204090228.3304832-1-zong.li@sifive.com>
+References: <20261204090228.3304832-1-zong.li@sifive.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,39 +80,67 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: czHk3aBRNHL9ElwS6MJ53FlhgreB1v72
+X-Proofpoint-ORIG-GUID: czHk3aBRNHL9ElwS6MJ53FlhgreB1v72
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyOSBTYWx0ZWRfXwwjCCPSzE8qU
+ ZtGjq346XobKrkPGMCc1f+aTYwBRUzVj8/dWURjymqd7TIhAg+4al9TQWQCT1sPcooPllKxayis
+ eC8gn7CdUPON8LLk2xDTK3H7hqSS/kk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyOSBTYWx0ZWRfX4njtCUrwS1F1
+ OhoC/bIfDtWF38FqnC19tWQsFuBVePIGsd//L/l8jWFXV/Kunkh3/A0VNG+V7G825HCbglOxXbd
+ tATw2ftVtq2U08j+ZaFfqcN4FRt1c9bimsrTimTgNZpLQA0LLsmhE3s32qkT/PnL408JeIMDMvQ
+ Y8RYnNs3IquZqg/R2sA5UdvpDQCx1xMxkVwcpIGHYUhYEDeTcOnE5XGUyaZ738k0WJp4DF+y7gK
+ SsompY2gjB22z//CKk2IcgvwK/CDfaf5YhuNq53dpOuBOrl855RTpOPDlaNGMcfTI8DHFnLObab
+ FgEJxz+Gl5efNzP4Bd9ID0fwhFevrcBfigGxvsi/Ijeih0uNqjrYEmgkeDdxLwyNHTfGbZARYn/
+ gFUbXPsvg1oaWvuygKe0k/ir7128nIBU5oBTtCsMxVC4ka52MSEhdfb+HpMuJLsTm9LBLQW2xYd
+ K4X0bNIpEAaI5Je2sXQ==
+X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b7dff cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=wYPYptQFPQetAnVeGTMA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 clxscore=1011 malwarescore=0 suspectscore=0
+ impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230029
 
-Hi Wang Liang,
+On Fri, Dec 04, 2026 at 01:02:28AM -0800, Zong Li wrote:
+> The cfitests build rule referenced $(OUTPUT) before lib.mk (which
+> defines it) was included, so $(OUTPUT) expanded to empty and the
+> target literally became "/cfitests". Linking then failed with
+> "ld: cannot open output file /cfitests: Permission denied" since a
+> non-root user can't write to the filesystem root.
+>
+> Move the build rule to after "include ../../lib.mk", matching the
+> convention used by other kselftest Makefiles, and capture the
+> toolchain CFI-support check into CFI_SUPPORTED so it only needs to
+> run once across both sides of the include.
 
-Thanks for testing the via cases and for holding v3. One series works
-for me.
+Tested on v7.4-rc6 as a non-root user.
 
-> We should validate the refill window and agree with the
-> maintainers whether to address cache lifetime in this series or as a
-> focused follow-up to the narrower migration fix.
+Without this patch, the target becomes "/cfitests" and linking fails:
 
-You are right that v9 does not close that window: a transmit that copied
-the old address before the reset can still cache the old route in a
-later jiffy. vxlan_fdb_replace() has the same window, so it is not
-specific to snooping. I would do it as a follow-up:
+  $ make -C tools/testing/selftests/riscv/cfi
+  riscv64-linux-gnu-gcc -o /cfitests ... cfitests.c shadowstack.c
+  riscv64-linux-gnu-ld.bfd: cannot open output file /cfitests: Permission denied
 
-- v9 goes to net. It fixes the case where every move keeps the stale
-  route, and it adds no allocation to the receive path.
-- Your RCU replacement goes to net-next on top of it, once net-next is
-  open, and covers vxlan_snoop() and vxlan_fdb_replace() together. A
-  test that forces the interleaving would fit there. I am happy to
-  review and test it.
+With this patch applied, cfitests is built in the cfi directory:
 
-> I can contribute the scoped
-> interface migration, settled-notification, CPU/SKIP/DAD, and concurrent
-> traffic checks.
+  $ make -C tools/testing/selftests/riscv/cfi
+  riscv64-linux-gnu-gcc -o .../tools/testing/selftests/riscv/cfi/cfitests ... cfitests.c shadowstack.c
 
-Please do. My selftest already disables DAD and skips when the setup
-fails, but it does not cover the other checks. Could you send them as a
-patch on top of test_vxlan_snoop_move.sh? If v9 needs another version, I
-can carry that patch in the series with you as the author.
+The CFI_SUPPORTED check also works on both sides of the include: with
+GCC 16.2 cfitests is built as above, and with GCC 14.2, which lacks
+Zicfilp/Zicfiss, the test is skipped:
 
-If v9 looks right to you, a Reviewed-by or Tested-by would help.
+  Toolchain doesn't support CFI, skipping CFI kselftest.
 
-Paolo, Jakub, does this split work for you?
+Building through the top-level selftests Makefile is not affected.
 
-(Adding Ido, whom I missed on Cc.)
+Tested-by: Jianguo Tang <jianguo.tang@oss.qualcomm.com>
