@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988738;
-	b=q7UyRKzWIak4tgdkaJp5nFKXpSRA2In5CskWGBNORh2fFB9EwedstNX7hF/Msm/7rT7t
-	 6BzZjjEYB/IVXnNXsOkuMANiTb7ddjnscxI70X7NuuRWe4P7amEieyt6peu5V94yoGVq2
-	 YEmM4bDtsoCwtZV6UIiJLehdfCOGuNXoyCDgHO+E4kcywDkFz0QTJkr7Of5hMoFg8ng0s
-	 pWhHPlqqvHehRmsjkEyHZbuMnFwQg4KC95U0nBBBqMm7VMqa3298TT5d/6TRx6o1Szxk9
-	 aUgeBK97tSsWQlPAGZ8/9vR0TR3Mg2BlbrBd8yJZk+DslLHt+CZWFOcZSC5voQCOkWQ==
+	t=1797991478;
+	b=JEi9DKB3I4UBjYrLVqkKaiuYtB0yVirXuBJgAwKIxGPjt0RW/ex9uNPBXDFm8iANPznE
+	 0soHWYNtYtOuXlcOgTfLNC91oGDarDehgQGNKA2+2XulfVgPP9bX24/0c+qKa5KBfRI/7
+	 18GsBcxuwS0wTXpDxeEkWPv3vHY++2RBezTOK9oN2Ug7Zn8RkZPr37KAZMOoqIKagmXcu
+	 B489bGa3YaoaOH5kirUDKacFtTuKgAp7pH+VSuAL4rnoeTcqJWeol1sXtGjVBVDL8hFP7
+	 lPylfzrq4i4yZ6BHWu1jmvzzwyHT0jcGS7lD2CJacyUiF9zGmAZlpHTeNv8I/bhHt9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vuNzqaLK7L8hfqgAiC8W7skuguTaKyYEswST8AInlbA=;
-	b=DuGyaTizRh6xyoaROV2jZu++3Q0lo2ydKJvIrsUUwWb1R+Z0RMYRCmHQCyRBm93sA8NN
-	 kqst8GvMnZVWCRsY9datpkuhwXdbfccQQXizCLiH7Qr0rQK2o61jvj9E4H+p/G30RrAtf
-	 5mDdah63kmboVsQEtga8E9fGXs4WzFhtganZH9fDDPANjMA1G49S5YI4iFsrGbQgomr0h
-	 m0OIeACgSrXUxQ+IMLDCVcotYHTehSJpcBU/bggpDkcrQXHvK21UZ136HT5aOj5Ea7FL9
-	 LFS7paDeBJcPI6DO4heO23iOx+TacLgT6SFkQv70fLIdnAw7VqkOpCT10Yb08ZVNNrA==
+	bh=JVamTfVtkmzQE/SYdTHKUnUoaR6Ff/iRG2dlDDhYpKc=;
+	b=CGGKWnZfXiV48zwhs9PBP2DFYG5iUXfNMRv8xZa5MwIFglr148Xqo1sJ4Dfs+/VBUXfE
+	 +TxzhwACuM6AlAhWQHpwdU1tLKpR0SUSTAYoUX332/jE9sSj0YnDcmJpNZdsSVu/HaCew
+	 wD2oCqgH4JqHjCpUfRAzrIc5h5LYgPHEfnN9Q90M+LREwxy3aoKrW0a7Rtslu0UUWGKeb
+	 hdzNonao6tqrhIszM3RSRyoRQMmM4naBQgyIpIRxyKB8vumT+YdixFFZJNcDg++A5brkO
+	 BHxBLm/crACtsTWdYvlRIGItlMqTPFxbfGrnEjrsLBNqMwUk5lvcL85tVO5n9or3uOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIgOhDIM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRWpFJyn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A607606A31A;
-	Wed, 23 Dec 2026 01:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0B0606A31A
+	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 02:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIgOhDIM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07651F000D9;
-	Wed, 23 Dec 2026 01:18:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRWpFJyn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90AF91F000D9;
+	Wed, 23 Dec 2026 02:04:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988738;
-	bh=vuNzqaLK7L8hfqgAiC8W7skuguTaKyYEswST8AInlbA=;
+	s=k20260515; t=1797991478;
+	bh=JVamTfVtkmzQE/SYdTHKUnUoaR6Ff/iRG2dlDDhYpKc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NIgOhDIManVbC1VY9nC5f0GFzbCSPYJUEonxxz6PAzCF1fHK/ZrTWOUo2/NNejzzh
-	 LtvcIyR4bcdtlpNMYRr5XBAfIBkHa1/9iVX2Pap9Kqwdf0YicOtHG+piMf39C7hneN
-	 SNZyrMrVuVDjgxAnfa+ByEez0Iz31Iy+Pj+bLzX97YQn4RLTZ6Z5xgWQe3V3fHrmHw
-	 TpC9lMVR1w1WV9eVXuRlWoQ/VxIHZ5+16fL8fasIgYuVqiiHH319F0YXB1NU729yAm
-	 YkhCkdbc4raEHIhxmJ4Ic2GUixTlV0gVM5LWnTzcrViYbaz9J3m0jcIWGnOD8F/6yW
-	 REhnyd6rYa0OA==
+	b=IRWpFJynuvqVNkuEg8A5pQrRid1MKloBUnHJPLyicWIhgiqKp4FNazN5VV+xJB4X4
+	 tAchYMUyiTNjewU1K2o4NQnueW/wMQe3XP/43s4085X3khgO00+ItSchcZ3uloUKkE
+	 RHBompniozXkrgErhkk2sQ4AX2pdKRzytQHLAtS9i+ti8uzII4UaR8M24kBq9UQTE2
+	 BYGQp3Equm/KSiZ/eEcUfg7xwLLsyFhWoNtaatUkKKoci0GvB6MYN011l46ruO1Zyn
+	 AD7O9V0ldr2Fg1PpIzIybjjS7K5eIaRUmpFZW0brFHMtowCMa/InpCm3y4ZoKwcvjR
+	 oLWBz2R4RJWpA==
 From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: Lorenz Barta <lorenz.b.barta@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] mm/damon: factor report queue helpers and tests
-Date: Tue, 22 Dec 2026 17:18:35 -0800
-Message-ID: <20261223011835.49497-1-sj@kernel.org>
+Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix memory leaks
+Date: Tue, 22 Dec 2026 18:04:30 -0800
+Message-ID: <20261223020430.95602-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223002607.99164-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261222163041.67416-1-lorenz.b.barta@gmail.com>
 References: 
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -63,26 +68,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 16:26:07 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Tue, 22 Dec 2026 17:30:41 +0100 Lorenz Barta <lorenz.b.barta@gmail.com> wrote:
 
-> On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
+> Check for NULL return values from malloc() in child_memcmp_fn(),
 > 
-> > From the next time, please don't bump version number based on something that
-> > not posted.  Also don't mention unposted things at all.
-> >
-> > From the next time, please do following, too.
-> >
-> > - Post a new version as a new thread, instead of a reply to the previous
-> >   version thread.
-> > - Add full changelog for whole versions.
+> child_vmsplice_memcmp_fn(), do_test_vmsplice_in_parent(), and
 > 
-> Thanks, SJ. Sorry for the versioning and threading mistakes. I'll
-> follow the posting process you outlined and verify both patches on
-> mm-new before reposting.
+> test_cow(), and free allocated buffers on all exit paths.
+> 
+> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+> ---
+>  tools/testing/selftests/mm/cow.c | 64 ++++++++++++++++++++++++++------
+>  1 file changed, 52 insertions(+), 12 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/mm/cow.c b/tools/testing/selftests/mm/cow.c
+> index 3264a82857..2c0df7f625 100644
+> --- a/tools/testing/selftests/mm/cow.c
+> +++ b/tools/testing/selftests/mm/cow.c
+[...]
+>  
+> +
+>  typedef int (*child_fn)(char *mem, size_t size, struct comm_pipes *comm_pipes);
 
-No worries, I understand it can be confusing sometimes, since some subsystems
-like DAMON has their own rules.  Thank you for accepting my humble suggestions.
-I will also try to make this more clearly documented.
+Seems the above new empty line is unnecessary.
+
+Other than this, looks correct to me.
+
+Reviewed-by: SJ Park <sj@kernel.org>
 
 
 Thanks,
