@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064219;
-	b=FXknMSDjYJECrQcLfV1zL4jvFqK9WwUBg3JCu7DwkhPvxX0Nzlo4PZsLeoe/wnlxA28P
-	 AmH95i5BE3k6MMiht+Cs7SId1cAT3rrGXnwu39mEm1vdZ9ouxBgZy/bFGgLL6021IJWTq
-	 ej6Qxi2G7YnLAwBrOa9rj68S1JeiMkjIKQZN588SiJEW6H5d2LD9i++9lF87L+aLLhCEP
-	 /fI94lu1DyFRpI7bRLbFb9fsE4T4vu4MMB9NqK+KblzDy09/jutzmihqRqmpEX7tuJukD
-	 qF9RREtarUqZhp32UDq6S0CtwTvGEe9WCaMcDHW0hneeBX9BOc99pDKh9rpn1lE3gcA==
+	t=1798064548;
+	b=zxwZ4PdROoeiFBx4kLx7yISe/l+iWjtZhWoYj71IRazZug4Fx2d8zehjzejJaa9id6wL
+	 ZyYfv7RFYUIdKnCOu0cI70W/MeDFzw6kxdhaiGuNgSskXv5GijaEe1ywJZ7El/VFQY7w+
+	 Gfc92qgN4kC3LQ3CjBYvamJPwvHmckd/IJc2ZMellBfIcf7gFinx8sJt/J9ACR0M6C2FD
+	 hgsrL2EtjyPQN4ysBNvBwBCuZe2lD5G4HvCOK+c6Ye8xLFaMwSfPbor5J5+XPsiDmDO+J
+	 7W+PiKTCnCNliA2kW/6Sp25iUhx5oPkn9dYaDPKhlB+yBA75tgCkW23Fs7EtHMFxftw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064219;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m2mWBC0zmSmDQHE2XJhZ1T0G+sp8vZ/2vfK2l4tjiQE=;
-	b=ucwZIRZ3eVyp1Lv+WmXpk0Hwp0t0nqt2A1uZxZHsYBC+/Q4qDyTPS58S7au45ZorSooP
-	 ews7hDKOqNnlOGs7Q8DbCHjqngB/eAQrzw1wIvjhrYm4eKi2iuUOjzF/Gw73TW2Hx7p+W
-	 fiyMsTNPNAyrpPzlidFYxxBPIvi4MGBB4gqG6W3gTUq8Kfp1yA2s2FSTDmAo45zuFz1Y1
-	 zEadhxvoDbvABXISuIN8zq3oDRtwNbdohSVf4GjvkW+fI4qpGVoE8Dve01xQlE1+9bGWl
-	 nSrB3inXyfwRMu/Mx+/yf+nuhMo5+uYI90+gaNfoAw6WrL9OeJMg2DmE+6D/2Ura6PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064548;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=Q2jQzlNNzz30NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=;
+	b=DXgvk1JsCUuD43mFw9BuApalVASE2DNiiB5dZHSaegP0cEVSP4tyHRTivrqDF6/2jee+
+	 erTCciylsrMlyTpo7gcB1TwxIysExWHeDBrtBDBELIuknjFtSD9EtYfpXdGwilKuQyOt2
+	 ZCEDMHFQiYvEsy7/wXhhXk0Dsv2Bm+3YkS1tmgbLJzVmDqdq6az5ifnozN9gY/I2kHbvD
+	 YHkKYc/4taNSIuJF1gZpUxZaf6jdMk+bJ/nSK9Kgv/ejg/2V9ak04HeRWKWDIu3CdgSBD
+	 zUnDwlaDBLeyg/af1FHqlKAK3Q79E6Ri5iZ+2eQAuJfKJLICFSt4EJSaJaADmeXAazA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCKYtXh1;
-	arc=none smtp.remote-ip=91.218.175.104
-Received: from out-104.mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBB1606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 22:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFBB1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10F606A31A;
+	Wed, 23 Dec 2026 22:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A10F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCKYtXh1
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uqIBoQj90/XbuD3H/n4UGjPLmsMPgGH9NJE6rep/hCE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798064217; v=1; x=1798669017;
- b=xCKYtXh1AtYA3bJXHnk8mwF9rnmzdC9cQEyujA9OymTWszw504hg8tSAl/Edyc+/kB9UGzAx
- k8Ql3IVVsuEWPn1EAf3c9kRlCXzpbV+s6FBlyTMBp9pQ6huPeiopYIyLofZw1bCtNZhvYqbLJaZ
- vvMt8or24SJkgWFqaoGMW39c=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bab43c06f0a48665;
-	Wed, 23 Dec 2026 22:16:56 +0000
-X-Mizu-Trace-ID: bab43c06f0a48665
-X-Migadu-Flow: FLOW_OUT
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Vineet Gupta <vineet.gupta@linux.dev>
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Avoid an int overflow in verifier_arena_large with 64K pages
-Date: Wed, 23 Dec 2026 14:16:35 -0800
-Message-ID: <20261223221635.551202-3-vineet.gupta@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223221635.551202-1-vineet.gupta@linux.dev>
-References: <20261223221635.551202-1-vineet.gupta@linux.dev>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Qg3mcnJh
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJNM9G1752539;
+	Wed, 23 Dec 2026 14:19:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Q2jQzlNNzz3
+	0NJlS9hbkHYnPPhHZdlQHU0M0LgvyVcU=; b=Qg3mcnJhXXUGzR4uZ7hu7gG1aHR
+	B7dX8JoAbvzgD12wBz0FAklmGC1v3O9Ek/9/CPmDVclEFo62y5usoohxTYT7Aiyq
+	TOQYXHF2xB5IJtZ9UHiQMUmO9aIrUnrGmUBEK+HBfTmlnD2JAgldelJ6wP5Bnqaf
+	kUQczRMEkLfPnt8T5n/5FE5yvC7Ln7HjKg4kCggKr4ogxb5XJDzw3mgomukUsh8h
+	EeOsxb7rLrK25JcelzUNEsndh6lpZSRmpoFk2QdIu4HRH2UW1ITT7F1UFAro6KSB
+	gHAtWQf4XEbivzrS9Amd9edtmEbZk+YGwP4tN/DYGeMvn3I5To57gs3hZTg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jr0sh6f3y-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 23 Dec 2026 14:19:59 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::3696) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 23 Dec
+ 2026 22:19:47 +0000
+Date: Wed, 23 Dec 2026 14:19:46 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <ayxJAmcVYg3itwEs@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+ <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,47 +104,71 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <829bfd20-df4b-408f-a3bb-24f9a04ebc64@rbox.co>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfX+IQ8+COvFRES
+ tAVlvr0598cs9VG2mhLyg8tUZiuj6OaDcOYpgMbAQWOinKk2J0o9VTpg1hg6AHHyrGA/EQZ+Kyj
+ TU3oG+rLl9rwjpC3lKYI4drAnaF2sC/eMqM+uv9WK99UkEHVtjV/iUeBum898Ys9fnV0yJpZbUs
+ 4+H0HE26HlZsGWtOt3iPHmoqTIcAn8jlP82fitLOT6WoH8nQ31oDcb/mLERTUfdtZr8tvBCMo7K
+ 02HOzzAtIrzo0Tcp7VGr0j1KU+n0DUNHK+9yz6qLP99KIHqsMdlTv3tOnYKSBmukik6TSGuRsIu
+ zZ/0zJPqzw/14jXQOqtxLzNhfaCDiMwpqQwk8ej69idvhUVqVpmHcqcNR5D8DyjlGuijtNzDzpo
+ ZM3r0p4xoVqNsA9INMAgV2WemEabbSOkNbgXUlaog+UQyzyFma6CidYkCL3HnaoZ197/NKx+rSN
+ V6tJDQVkChis1i3LOFQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NiBTYWx0ZWRfXzsV90VR5Vs5x
+ XQ2ADNckUCtFtu2HZfWPhvW6e9OxfHipb4JogADSj3In5nGIvwfBham2CJokFfB4wBPtHyJDrT8
+ R80XRvoZcjj+sefnGB2l7ZsM8HXFYms=
+X-Authority-Analysis: v=2.4 cv=fcI4WEQF c=1 sm=1 tr=0 ts=6b2c490f cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=Wf_MI_uXo9WJ8zO1AckA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-GUID: zEgzCzxGw14IOJ2yttuJLBbhgQhsL1BK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
 
-With 64K pages, the bpf_gcc flavour of the selftests does not build:
+On Mon, 21 Dec 2026 01:19:37 +0100, Michal Luczaj wrote:
+> On 12/15/26 04:20, Bobby Eshleman wrote:
+>
+> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> > +				struct genl_info *info)
+> > +{
+> > ...
+> > +	ret = -ENODEV;
+> > +	if (!transport_g2h) {
+> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EOPNOTSUPP;
+> > +	if (!vsock_net_assignable(transport_g2h)) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded guest-to-host transport does not support namespace assignment");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded host-to-guest transport cannot check the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EADDRINUSE;
+> > +	if (transport_h2g &&
+> > +	    transport_h2g->has_remote_cid(net,
+> > +					  transport_g2h->get_local_cid())) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "a guest in the target namespace already uses the device's CID");
+> > +		goto unlock;
+> > +	}
+>
+> I know this is stylistic, but I have to ask: is it worth pre-assigning ret
+> to -ERR before the actual check like that?
 
-  progs/verifier_arena_large.c:113:43: error: integer overflow in expression of type 'int' results in '-2147483648' [-Werror=overflow]
-    113 |         addr = arena_base(&arena) + 32768 * __PAGE_SIZE;
+Nah thats a good point. Assigning within the block is definitely more
+standard. I'll change this in the next rev.
 
-__PAGE_SIZE is an enum constant from vmlinux.h, so its type is int, and
-32768 * 65536 is 2^31. clang compiles the line without a warning and
-wraps the product to -2^31, so free_reserved() uses an address 2GB
-below the arena base. The test passes because the kernel uses only the
-low 32 bits of the address to find the page, and both addresses give
-page 32768.
-
-Make the constant unsigned long. The product is then 2^31, and the
-address is 2GB above the base, inside the 4GB arena. With 4K and 16K
-pages the product fits in int, and nothing changes.
-
-On arm64 with 64K pages, test_progs-bpf_gcc now builds, and
-verifier_arena_large passes in test_progs, test_progs-no_alu32 and
-test_progs-cpuv4.
-
-Fixes: 9f9559f0acc4 ("selftests/bpf: add selftests for bpf_arena_reserve_pages")
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
----
- tools/testing/selftests/bpf/progs/verifier_arena_large.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/bpf/progs/verifier_arena_large.c b/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-index 67c16993227b..f8a6f8209f1b 100644
---- a/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-@@ -110,7 +110,7 @@ int free_reserved(void *ctx)
- 	int ret;
- 
- 	/* Add an arbitrary page offset. */
--	addr = arena_base(&arena) + 32768 * __PAGE_SIZE;
-+	addr = arena_base(&arena) + 32768UL * __PAGE_SIZE;
- 
- 	page = bpf_arena_alloc_pages(&arena, addr, 2, NUMA_NO_NODE, 0);
- 	if (!page)
--- 
-2.53.1-Meta
-
+Best,
+Bobby
