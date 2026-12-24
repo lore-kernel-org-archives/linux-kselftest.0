@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076466;
-	b=K93kKx6kije8bJin56D3YCgfOnDzlruu5/XsJDfrIiLePaKbTMsHEUjCvp5zICHa4qYD
-	 i8ly0nYbOqE+LbTRpRCBWoOUZvzwzEWjmQ4bBqZzxzaBUr2s8GF47R43HfdYAhwIfawW3
-	 VNn5k2GCNzcBu/+anGGADx4XX7H1F/gF0wSTgh0qfTv0J5tTWT6jjWKUg1bhb7AgnsmwB
-	 V4bjNcwFAgP7xK3Yk1BjjQt32B0OpEQ2IOdFQ46+n9oH82UClFwkRcv340vl7koaOWas/
-	 gwT8fyrKFgcOeJSxL5d6kzEQ2i+QCLI8LUUhQjqPIvnFwIJj4aflS8DB2Qlu27pWS+Q==
+	t=1798077807;
+	b=S4MaH5v1Oix8rn7T6RpzHVV3Yib5I9ac69q96lcixlqOVROrFEys+MXs94h0iBOybo2M
+	 hU0DVsWEjs7KqCULJ/UtRrPtFrtkqSefhza0h9qSG40U9C86Fll7N7TCFtULpCQJ1O6g1
+	 1euvm8NxQcQE797BTCQFqjj7Mkkf98/cZCdv2wrieQWq4O3MLqAaLQLXT04KtP/xhcti4
+	 K9TCjb8/mx28TeI0AsmnOAIKeUsI/iDlfpVZwpT4xuW9xVmli5ylNa6S4dPKg24RDliEt
+	 e/O6vyJ/PPBO3WfodAh97u8P3gyoS1iIQYoVLhyQCzHh3tKr21Y+YwpEyTWcg8eeBWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076466;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gY6ZFCwahklQxvY+3m5yKrKJKiEpmyYWDLU/1DP88/g=;
-	b=q+LYkunJFDtbhFgE8ySk2fph5FGlOYrQLisijwEn0m4eI9qA5BfXllG4lt5zTh36W/ul
-	 3yaJlkKb1MnPcIMP3cNMJxjhfVEca6Xu+tpLhdEDXp/UfFEOXoA/Eu3+FVXQf34Ucxv8L
-	 YJsJtYsZKufxsE7J8ioSWJNVJ/6kgwcvRff2P/q7kt4gWBB1KiuJWp1ixfUfDLIoDEFfl
-	 EaqnunwUkVrSdlNiHoiAYHLqrS068N/BE3pC9GJW/X0IccwKF2EulBEgYjOcw43+ujXiG
-	 N8xmEzXtx1fZuJdmGb1qP2xPNh84gxCPDGLY3jmkVh1OXIDeDgwNY6nsyx+JJuJlZpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077807;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OYhE7YKXUQbmW2dOA6HYgdkGMCi2G57V3r1y1su+w+I=;
+	b=l9Y8JfCKRvyn7v7cm1ofPQW4LrTJq6cr58GAmUbEcB8vbJnAbeKwNO/n+7PcToTlVeet
+	 9T/vRVDzwyDw63dIPu62a14YwKD3PeMcqrgRDGShdnh+CVyAQqdgB57vJ6FiBQqO7QyP9
+	 pJ19KAeE+ItZqnLBDKeEamrxicBpBbqeA3oLFObuB+N5TdEiHuIoeDjCDJkapBXrJPmkL
+	 JprgAXxz+FrJm85x6rF7Lopzag84d7xkfCPgbd3bVri1vrpM3hXN7qnwGJMHfgLR4NYjn
+	 uEru6S2SM3tkCAL4mJDze+4hsXq5xRbXfQyKYgAHJNxB0l30chZNnUeJ5deBosRun5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z/BwkAhi";
+	arc=none smtp.remote-ip=95.215.58.163
+Received: from out-163.mta1.migadu.com (out-163.mta1.migadu.com [95.215.58.163])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C46A606A336;
-	Thu, 24 Dec 2026 01:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C46A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 10c0e1a6ff3b11f19a56ed5b684f684d-20261224
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:a7a22cc4-12e4-4e0e-9232-d07abbbe1625,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:9bd533dfc7bd1160edb49e0154d614a1,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|123|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 10c0e1a6ff3b11f19a56ed5b684f684d-20261224
-X-User: zhaoguohan@kylinos.cn
-Received: from ubuntu.. [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zhaoguohan@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1802012493; Thu, 24 Dec 2026 09:40:57 +0800
-From: zhaoguohan@kylinos.cn
-To: Alex Williamson <alex@shazbot.org>,
-	David Matlack <dmatlack@google.com>
-Cc: Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Khan Zhao <zhaoguohan@kylinos.cn>
-Subject: [PATCH 1/2] vfio: selftests: Test binding a second cdev fd
-Date: Thu, 24 Dec 2026 09:40:46 +0800
-Message-ID: <20261224014047.29315-2-zhaoguohan@kylinos.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261224014047.29315-1-zhaoguohan@kylinos.cn>
-References: <20261224014047.29315-1-zhaoguohan@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451D9606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 02:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z/BwkAhi
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tCktFQOQ8Y9nOuIuwdR4Ec7BXYwB8rteGrsuH5Px4Hc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798077803; v=1; x=1798682603;
+ b=Z/BwkAhi5VXrZAnps6aS1Gp3eor/j0mKRNRd1Vz8mPTA8V/mwzaQRZVG5yfyah4O/2/9KeTv
+ 4XmmXyAdQQFzMQolwyhWBUcG6b2UuwVCEHv5dljiFL/FlSnwxEkDSrUGyIDiouw5a+kUrIcz6vS
+ m7GISsg2+8kHpHeelWUcdIH0=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 60a5d37f56358006;
+	Thu, 24 Dec 2026 02:03:23 +0000
+X-Mizu-Trace-ID: 60a5d37f56358006
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 24 Dec 2026 10:03:10 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net] selftests: net: propagate arp/ndisc test failures
+Message-ID: <ayx9Xleg8a1r-CaI@fedora>
+References: <20261223020359.543-1-goodmandqp@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,61 +65,90 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223020359.543-1-goodmandqp@gmail.com>
 
-From: Khan Zhao <zhaoguohan@kylinos.cn>
+Hi Qipeng,
+On Wed, Dec 23, 2026 at 10:03:56AM +0800, Qipeng Ding wrote:
+> arp_test_gratuitous() and ndisc_test_untracked_advertisements()
+> print [FAIL] when their verifier rejects a result. Neither records
+> the failure in EXIT_STATUS. Both functions then clean up and return
+> success, so the script may return zero despite failed tests. The
+> kselftest runner consequently reports the script as passing.
+> 
+> Set EXIT_STATUS to ksft_fail on either failure path and return the
+> aggregate exit status after running all requested tests. A later
+> successful case must not erase an earlier failure.
 
-Verify that VFIO_DEVICE_BIND_IOMMUFD on a second open of a bound cdev
-fails with -EBUSY without granting access, and succeeds once the first
-fd is closed.
+This is a clear change and the commit description is enough from here.
+Please shorten the following text to cover only how the issue was found
+and how to test it (to satisfy the ai checking), then place it under the
+`---` separator.
 
-vfio_pci_sriov_uapi_test checks that a rejected second bind preserves a
-PF's vf_token, but non-SR-IOV devices have no coverage for this path or
-for re-binding after close.
-
-Signed-off-by: Khan Zhao <zhaoguohan@kylinos.cn>
----
- .../selftests/vfio/vfio_iommufd_setup_test.c  | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/tools/testing/selftests/vfio/vfio_iommufd_setup_test.c b/tools/testing/selftests/vfio/vfio_iommufd_setup_test.c
-index f4792899fd79..7d99bcb3f2fc 100644
---- a/tools/testing/selftests/vfio/vfio_iommufd_setup_test.c
-+++ b/tools/testing/selftests/vfio/vfio_iommufd_setup_test.c
-@@ -4,6 +4,7 @@
- #include <linux/vfio.h>
- #include <linux/iommufd.h>
- 
-+#include <errno.h>
- #include <stdint.h>
- #include <stdio.h>
- #include <sys/ioctl.h>
-@@ -101,6 +102,25 @@ TEST_F(vfio_cdev, repeated_bind_fails)
- 	ASSERT_NE(0, vfio_device_bind_iommufd_ioctl(self->cdev_fd, self->iommufd));
- }
- 
-+TEST_F(vfio_cdev, second_open_bind_ebusy)
-+{
-+	int cdev_fd2;
-+
-+	ASSERT_EQ(0, vfio_device_bind_iommufd_ioctl(self->cdev_fd, self->iommufd));
-+
-+	ASSERT_LE(0, (cdev_fd2 = open(cdev_path, O_RDWR, 0)));
-+	EXPECT_EQ(-1, vfio_device_bind_iommufd_ioctl(cdev_fd2, self->iommufd));
-+	EXPECT_EQ(EBUSY, errno);
-+	ASSERT_NE(0, vfio_device_get_info_ioctl(cdev_fd2));
-+	ASSERT_EQ(0, vfio_device_get_info_ioctl(self->cdev_fd));
-+
-+	ASSERT_EQ(0, close(self->cdev_fd));
-+	self->cdev_fd = cdev_fd2;
-+
-+	ASSERT_EQ(0, vfio_device_bind_iommufd_ioctl(self->cdev_fd, self->iommufd));
-+	ASSERT_EQ(0, vfio_device_get_info_ioctl(self->cdev_fd));
-+}
-+
- TEST_F(vfio_cdev, attach_detatch_pt)
- {
- 	struct iommu_ioas_alloc alloc_args;
--- 
-2.43.0
-
+Thanks
+Hangbin
+> 
+> An offline Bash fixture replacing network operations with controlled
+> test doubles exercised the eight cases individually with an injected
+> failure, all-pass, all-fail, ARP-only, NDISC-only, and non-root skip.
+> The original script returned 0 on every verifier-failure scenario;
+> the patched script returned 1, retaining all expected case results.
+> Both scripts passed bash -n. Live network namespace tests were not
+> performed.
+> 
+> The issue was discovered by AI-assisted source review. The following
+> offline reproducer uses an isolated temporary directory and replaces
+> all network commands and namespace helpers with test doubles. Run it
+> from tools/testing/selftests/net/ once before and once after applying
+> the patch (no real network operations or kernel changes):
+> 
+> d=$(mktemp -d) || exit 1
+> cp arp_ndisc_untracked_subnets.sh "$d/test.sh" || exit 1
+> cd "$d" || exit 1
+> printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
+>     'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
+>     'slowwait_for_counter(){ :; }' >lib.sh
+> printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
+> chmod +x mock
+> for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
+> PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
+> 
+> Both versions print four FAIL results; the original exits 0 and the
+> patched script exits 1. Running both under the unmodified kselftest
+> runner with the same doubles also yielded `ok` before the fix and
+> `not ok` after it. ChatGPT Dot assisted in preparing the fix, test
+> fixtures and changelog. Live network namespace tests were not run.
+> 
+> Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+> ---
+>  tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> index eef5cbf..f8f0202 100755
+> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  	cleanup
+>  	set +e
+> @@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  
+>  	cleanup_v6
+> @@ -281,3 +283,5 @@ do
+>  	help) echo "Test names: $TESTS"; exit 0;;
+>  esac
+>  done
+> +
+> +exit $EXIT_STATUS
