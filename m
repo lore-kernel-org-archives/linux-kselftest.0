@@ -1,102 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095101;
-	b=25aiBXY+O4JiahznJYabATmao3if2nZ1Wwhw3Umfu1SDM9bpmcnRzyafxDi2TbyoFOtt
-	 tbSh7V446SoY6iBAG00W3HipgQ431KPVTBSoc3xiHI7jdwnluNzmFlVBikojr7eeR8d6p
-	 xI2QzsaZe7ftk1j6AqoAmnaP7o6atYckLvUKJshyZkLCBmbKK7zpmePu4MNaNhSJn9Mi0
-	 khKR65y3Y+Rrsyr+Gj48+1KSui57S9QU+Zi3WM0oKb90dGNNKBE9Vc86Je9pJyab6vvMl
-	 mFgV1/IzZpkxJ+yKsxFS8GwWL4wp6Oy8EDZhnTV2U65uCUEEn0a7CRBIuESmZgoa8ww==
+	t=1798095184;
+	b=SWHaKhmen/PscCNBK43Ohfu3rkFmMiFmxoi3qf3lGQB18Qa5aDeNTE25OQdlmGMSe6mr
+	 b5RRCgSvxNn5pUKHIpjtjX5iCt/KXJaDJsWP+M7uhNtb85VIW7LTUXdS3p4REuaXr94XS
+	 MTlhhwhmVqgUhloEfedCrL/pThyEtihNaP2ZOOsrCjgtAejrdfj5OvzRWVcUspKg6amDA
+	 ZcTRaDMBb93+tDUzUO+nMtrKhJ7SNkRX7Ek8U6oFFdP7bQ++9LEJrKNu28r9Qo7ZnnS5+
+	 bJVnvet1GtPWMjEQSc721dTkdno9e2aAjy0No2td5P5APzDr7d8JyUCvtX+Vw2htM4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095184;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
-	b=EGbi65ebUEBK0iLLvnbGH9PCKPWFgodUqEGJ6rzd4vFzuhe7q8OLtBnnHhQlA5MhdtT7
-	 yjJ3cu6lJbqV1jME21a5NCaxlpjb8yB29NJBcvCxt1P/Zz1SlFBq+Yqkrn02BK7glpGpH
-	 UC7u4GMIfhaEpTa48r31Aqg+WEaBsTy407J911W/7u9v39AwGy0zBH6Oao58OQyjbrkjl
-	 iy+cq4xGD2uoLq7AyrK1Ob3Z9r9x0rOZqrEAsClZadjTnGJJiVuHDjsWTk0b5XC2W8WzW
-	 yishEhN2Xbkfe7e1djFP8s8JfIzFE3ISJAbkh62ECZWjgzrXcqVXPdlwkcdO6PfVtXw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sNVbEoowdATwcHDEImLU3oW+HPOdtBPETwg4XsKXq+8=;
+	b=PBn+fptiiclQFBdThkmms6Bahoxbh2e7rtBy0kjRgfZEZkMv+2P7QweOMV7/eEOf1Js3
+	 O+/S8iITzV3cWqhMlYoCxYIq2aN1/qdltubOMj5v2INHQ7eeK0OiTNgTyPx/VuB6dYG93
+	 dwwQFF88W7K5sxlvqBbJjoRsxWBKNCzRIM4Osgz+4Zjvpm4qxz6sYtMIjBXEq7SroHAOP
+	 phc8/P9fuqzVrrKLWt0IB8D94j33MGQHg2TtYpkT8vfrcWz4suoOXP+qVGzMmudKp3yHe
+	 Pg/yyazCBTCpNQ9C+800AQ74i1PU1Rr7VhKuoDJLyMFFqbdwXp8yIWhmYLK4J6gDCUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6a6ji6u;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heRo0KDN;
+	arc=none smtp.remote-ip=209.85.217.44
+Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06140606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 06:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06140606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97491606A333
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 06:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97491606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6a6ji6u
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd69954c755so2359322a12.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 22:51:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heRo0KDN
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dd8fd40c89so742386137.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 22:53:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798095100; x=1798699900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
-        b=k6a6ji6ufLKJPgqcMj44qMKnQf2zYBkcXvYruA07wwJcZFmV3yOHBNcKPKFlr9RBdx
-         ylYEeY+nitjej0xo+KERB+R0XV24Ti4hF4P09BoM2LsTry7WgAGxXOAfTSBMCH2q6vOs
-         7banCWpVRGstMbHcghSU1AvM59KVIegy4oT+QsxuN7MO5j2eCeOFCeBWoTgXv/yNeTY/
-         XzmfFz+MGusfyRH7JnHR1xy/c22/I6TUUGVCD1uhr2nRmfXfoOSQ8p+APwsLNAZ7xerX
-         Or0lcNE41aTFcKPoWC6QQXvPfC/nJ2EOevwF9rbm6oB17ZfhvKDtP5+3vmRybX3wpDgJ
-         f4Sw==
+        d=gmail.com; s=20260707; t=1798095182; x=1798699982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sNVbEoowdATwcHDEImLU3oW+HPOdtBPETwg4XsKXq+8=;
+        b=heRo0KDNorC37wN3D1rpyzYJeKsOcxyUK5/wouvuSWN1vELt1z1Uy/LNo/lgCyddmy
+         4cGk3uqUj50WCMa61QmP3ofyVfl/Os3bj79ZwULIZZEVvcm5cOTUSwFdw0WFIpquMPsz
+         8mtvLPXOUpe3ARW1rKGF+gP3SDb4A+Byp9A59PzlEJa+QwHZHoo71LNOZjO6eEuY3K7B
+         peSkZ+iUm7M5lFYgTm98fFlqY1bpGWXljMQb2Mbu62CpAK9yZTaNJeopX/Ck1h59l3FN
+         zCBCuf7Nmrn1DpC9NHVySlBLjiGia7wbKHm/myrI5Ux7CMSGvRz/qz5OcrJ1SsRF5fA1
+         GXDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798095100; x=1798699900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aDgdFNsJREY3NOjMZWF12/orjhVnPGzJ/bWwlGhfd0A=;
-        b=CCf1btYhOIe8Rsn+jMvuJ7Gdf19cs7MiBxdF47TOdRtrD8WwxNu8txw4jy+Sr9Ql4y
-         vV1zUjVlbjicxiL2iOxOArDn70bdfa4t1l+qaTuQ3AHvZaWpw0LSci4btxejT8AA4mGu
-         Qxyl2ZH0VknLiGwWTbq+0L2DsX1IhpTRkL8qT+d6PE4UjDCTCXo13lEVp4GflXU14bSm
-         oQnZdQnWlN3tkgfIZEXCHILmGbjjrMEVx6lYo1+Wt8V4opbcXXKraxQK8g9qe2XUUrFv
-         u1/asNKVV/kptfNrPCqeAsbh1MQqCtZfaQN6mLbrcFHhD7UojtUxSI3yYdb3C6QkbXDq
-         rdyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZKaF2gn4H+dDa/oJBOFELr78BLyeAdQ06GGkkYll6+LTFgRlzMGrmENjnkXuM9fbG84ik/sJVSgKhQFVM9NM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyOQjVBlBaSFPIn9J9kSjgfDth+DNXyec0eNdCYfuRj66CzbSl
-	vUUkCIoo9JsAhu3eIRejzc6BIJ/2ooKB8I57oy8E+qt0ycczsRQyymw4
-X-Gm-Gg: AZFdTZdb+vWlDy5Cq47f/3H14cKaFCcRyYYSIjExG9aFZdDEtI8lTWF+L8zn7QUxDWS
-	w2Mosro4STp5CDP7StYKnhYoR47v/8CTkloKI0cAhqdYCwL8MVjRzBXfAFomviQtfZYGO2idc0T
-	D6gKg2efXQcUsaeiyZhxP/Q+nfSUGN7SUPBfiCWiVWOu2oUP48JO5iKmh8sObMm5RGE92+dm7qq
-	d79mIu6SfQnmiWdsSLp9q1KOGvinvSKKAayvvNbn0U0Qfttzc9oK+Uvmo1AfbDw/ULQhfdb6wnV
-	Hur3arIDlg3Molf0WI0epKFBHJ/0bm6FQepKpizfkFcv9ikk2rJlXOpOORq0+/zK5MwNze2sade
-	v8P3lCzLpcyx244uU/YkmBnjt/umyPzxgDZq2MOu7fYiutlmAXJGBGWifgeZsDRnlPLJ/3L44+M
-	Jd+ynSKy+LWg9KFkExgNlsnFkrtv1oilQ46zu73pmtkwAVDBEnh0AhuE7Upy10Hv49mQeSEgl2h
-	UFGUW9GSpmql/PGQe/fUUaN6PhzoKFb/oqM95Ve9GxaQiu6ZlNOK73lg8dzQ8yXCo8AFiQKsLis
-	lidOre81DrqpEAaJQqjbNSf10uYQ6beH7rZLmYzXSSDELXWzDIvTfeX79bqJskNX2Ry715OTGDM
-	saESfmXw/IPdti6ECt1jDWlLbYhLu/B7MWEe9PTq3xBBkhc/zfs0RESznS51XZDuBMRfic8U55Z
-	EEDgiXQog=
-X-Received: by 2002:a17:90b:51c3:b0:3b9:ba83:1545 with SMTP id 98e67ed59e1d1-3bbbb44e525mr6643992a91.22.1798095100333;
-        Wed, 23 Dec 2026 22:51:40 -0800 (PST)
-Received: from DESKTOP-4GB49L2 ([124.70.231.58])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535besm12949507a12.17.2026.12.23.22.51.32
+        d=1e100.net; s=20260707; t=1798095182; x=1798699982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sNVbEoowdATwcHDEImLU3oW+HPOdtBPETwg4XsKXq+8=;
+        b=jHHDHa3J29NKuRTAu8KTPB+IYb8LBWBWKg3ozg9OunTt3dkp/5nBlfGt+t6bYi1GwP
+         RpCZXaK8usfu4zcu6O9S9zyQmbp1Nd3ndJf5kUI/jHGVgLQumrL4yStUsVvJRvPtkVsi
+         xBRVmTP2IcqkLv/Di9Cx9+FlIty9CD3/sSjub1uoC7+E4BV1EyTSvztE1Zs71SlN4eMP
+         X33xfN/UrbUxhc2RPaNLsFEoWceLir+edTce7QkU4R38/2bsHtcceaG0qnzSN+bo2u1U
+         78AEVTgD5IPu66OodJwtLjM2IRCzZPdy/OM+73qSSzrkdVhdNJnPG51h0Ow22FadzvaE
+         C0kw==
+X-Forwarded-Encrypted: i=1; AL+hErFJEq9jzWkkjhfBwvg44ATgWLdUBklFDIohvmdrl+3o8ESi0zw8WdbHC6UsUzVUM8cPUEHTL3tSOKdj2h2KpEM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcDgwkKIpUT6vKvYZ/UpsOJyDSw0Iw/nY1LeN4Oh8mRotF2EFC
+	PUbBF6CzNjqhQDCU66wLssPGhyXT64uhci4Qji1N3tY8EgJnrPCM+y2Z
+X-Gm-Gg: AZFdTZfUcpXHuSYGcZaTM3ey3UqKAnLiRFld3x3z925b8gWWfRaUGTCaC49Q1qc3MRF
+	D8uiE1lsBiAlUpRvyOGqZZSWOmVujmrOHAQ2NVih/QeJz9FED32m0leeAc5GYzCq1y/PHL+Z/NK
+	6Q+cV4/RuVQpyB1qt5zP1WipDW87LPgl+fhg04EVgJyM0/kjaNBXIdIkTLDKQKPrlQqO3jrNjb+
+	wGQP6Urjtn3EwNcomUmiNqwOB+3FNKNBAKJAfPR37dWJL4B4sbOwFh+6/QDQtx2THkJMPwYoi8I
+	mvCA5p91n+K/xjP1Maf2glehXL5Y9PboAFI02fE3yvVzxFwuU5suUEDjN3SEK7EuoN9vSmNss/1
+	qGxwGealEwgg7BYWnCKwnOrpJOEs3emXQgUJVmdDHJpwuj9t/SxSmnljZWpSVnwAux4hOHqPtkq
+	WiR+y9qOuGMR9IdQbfWXQsvERMw8PTI4hP2a5I8tbJm3KFbuVgODzfTv3g7DGFry/ZLbX0DIF3r
+	XV/VuaXN0uDqNzPM3FqZ7SHZA/aXe8RR2ZFc1I1PYPDS1x9NDbzT1sTIs5cOPGk66Z1nbgGbWXV
+	mcC+OTgEAh8/pAuU5UA91VrhmkrpxbNvskpC56gTdBPxGB9RtiCqBVyszcwZZD+ItYKJkGF53xf
+	r5pKWZQ==
+X-Received: by 2002:a05:6102:441e:b0:7db:2856:2dc3 with SMTP id ada2fe7eead31-7ddc005bf57mr2887877137.29.1798095182356;
+        Wed, 23 Dec 2026 22:53:02 -0800 (PST)
+Received: from houminxi ([61.170.225.237])
+        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.52.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:51:39 -0800 (PST)
-From: Qipeng Ding <goodmandqp@gmail.com>
+        Wed, 23 Dec 2026 22:53:01 -0800 (PST)
+From: Minxi Hou <houminxi@gmail.com>
 To: netdev@vger.kernel.org
-Cc: Hangbin Liu <hangbin.liu@linux.dev>,
-	linux-kselftest@vger.kernel.org,
+Cc: aconole@ovn.org,
 	davem@davemloft.net,
+	dev@openvswitch.org,
+	echaudron@ovn.org,
 	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
 	horms@kernel.org,
-	shuah@kernel.org
-Subject: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
-Date: Thu, 24 Dec 2026 14:49:52 +0800
-Message-ID: <20261224065001.652-1-goodmandqp@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
-In-Reply-To: <ayx9Xleg8a1r-CaI@fedora>
-References: <ayx9Xleg8a1r-CaI@fedora>
+	i.maximets@ovn.org,
+	i.maximets@redhat.com,
+	jesse@nicira.com,
+	jhs@mojatatu.com,
+	kuba@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	matttbe@kernel.org,
+	pabeni@redhat.com,
+	paulb@nvidia.com,
+	shuah@kernel.org,
+	stable@vger.kernel.org,
+	tgraf@suug.ch,
+	willemb@google.com,
+	zoltan.kiss@citrix.com
+Subject: [PATCH net v9 0/4] net: openvswitch: fix a feature leak on a failed change
+Date: Thu, 24 Dec 2026 01:52:42 -0500
+Message-ID: <20261224065246.3615325-1-houminxi@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,75 +115,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arp_test_gratuitous() and ndisc_test_untracked_advertisements()
-print [FAIL] when their verifier rejects a result. Neither records
-the failure in EXIT_STATUS. Both functions then clean up and return
-success, so the script may return zero despite failed tests. The
-kselftest runner consequently reports the script as passing.
+A failed OVS_DP_CMD_SET can still record user features without taking
+the tc skb extension reference that OVS_DP_F_TC_RECIRC_SHARING holds.
+Separately, an upcall can pad a non-linear skb if two reads of
+user_features disagree on OVS_DP_F_UNALIGNED.
 
-Set EXIT_STATUS to ksft_fail on either failure path and return the
-aggregate exit status after running all requested tests. A later
-successful case must not erase an earlier failure.
+Patch 1 reads user_features once for the upcall. Patch 2 updates user
+features only after the fallible per-CPU port-ID update and keeps the
+recirc bit and its reference in sync through one setter, including the
+new_vport() failure and old-version OVS_DP_CMD_NEW paths. Patch 3 moves
+the remaining three lockless reads to READ_ONCE() and updates the
+locking comments, split out as its own patch. Patch 4 adds set-dp and
+the regression tests.
 
-Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
-Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+Paolo's v8 2/3 review asked for a separate _ONCE() patch, plain loads
+under ovs_mutex with WRITE_ONCE() on writes, and reverse Christmas tree
+locals. The setter and clear helper in patch 2 already use plain loads
+and sorted locals. Patch 3 is a separate patch in this series rather
+than a standalone cherry-pick, since it relies on patch 2's helper and
+datapath.h text.
+
+Link: https://lore.kernel.org/r/ec046c91-279b-410c-8bdc-1a08869fea38@redhat.com
+
+The failed SET was reproduced on the unfixed kernel. The upcall race
+was not triggered on a running kernel. Readback tests check
+user_features, not the internal static-key counter. The kernel and
+modules were built and tested in a virtme-ng guest on net main
+c7e9456f54e0: all 22 selftests passed, including dp_features,
+dp_features_recirc and runner_helpers. bash -n, py_compile, shellcheck
+(no new warnings or errors) and checkpatch.pl (--strict
+--max-line-length=80, 0 errors and 0 warnings) also passed.
+
+Sashiko's Low review items on v8 and Paolo's review mail were the inputs
+for this version. An LLM coding assistant helped draft and review the
+code, selftests and messages, and ran the build and selftests. Review of
+the final patches and DCO sign-off are by the human submitter.
+
+Signed-off-by: Minxi Hou <houminxi@gmail.com>
 ---
-Changes in v2:
-- Move the shortened discovery and test notes below the separator,
-  as requested by Hangbin Liu. No code changes.
+v9:
+- Split the _ONCE() and locking-comment changes out of patch 2 into a
+  separate patch 3/4 (Paolo Abeni). Series grows from 3 to 4 patches by
+  adding that new patch; the series name and the other three subjects
+  are unchanged.
+- In patch 2, use plain loads under ovs_mutex and sort setter locals in
+  reverse Christmas tree order. Use READ_ONCE() only on lockless
+  readers.
+- In test_dp_features_recirc(), test rejected 0xc sets with recirc clear
+  and set instead of setting dispatch only with recirc set.
+- Do not register datapath deletion when add-dp fails, and propagate
+  cleanup-registration errors. Run SKIP cleanup for all sandboxes via
+  ovs_cleanup_sandbox(), failing the test if cleanup fails, and drop the
+  per-test manual ovs_exit_sig() calls on skip paths. Keep suite exit
+  status as SKIP when only the helper test can run.
+- Add the host-only runner_helpers test for the runner changes.
+- Rebase on net main c7e9456f54e0.
 
-Found during data-driven white-box semantic reconciliation of
-structured protocol data reconstructed from standards with open-source
-implementation and test code, using AI to perform the comparison.
-In this case, tracing both [FAIL] paths showed that neither updated
-EXIT_STATUS and the aggregate status was not returned. An isolated
-reproducer confirmed a false pass in the kselftest runner.
+v8: https://lore.kernel.org/netdev/20261216104013.2701388-1-houminxi@gmail.com/
+- Shorten the comments and commit messages following Aaron Conole's
+  review. Use ovs_fail() for test diagnostics and fold the feature
+  lookup into the check.
 
-Offline reproducer (from tools/testing/selftests/net/, before and
-after the patch):
+v7: https://lore.kernel.org/netdev/20261127173039.ovs-features-v7-1-houminxi@gmail.com/
+- Clarify the upcall and reference counting comments. Propagate the
+  add-dp exit status in ovs_add_dp().
 
-  d=$(mktemp -d) || exit 1
-  cp arp_ndisc_untracked_subnets.sh "$d/test.sh" && cd "$d" || exit 1
-  printf '%s\n' 'ksft_skip=4' 'ksft_fail=1' 'EXIT_STATUS=0' \
-      'setup_ns(){ :; }' 'cleanup_ns(){ :; }' \
-      'slowwait_for_counter(){ :; }' >lib.sh
-  printf '#!/bin/bash\n[ "${0##*/}" = id ] && echo 0; exit 0\n' >mock
-  chmod +x mock
-  for cmd in id ip arping tcpdump tc; do ln -s mock "$cmd"; done
-  PATH="$PWD" /bin/bash test.sh; echo "rc=$?"
+v6: https://lore.kernel.org/netdev/20261124145033.627044-1-houminxi@gmail.com/
+- Split the upcall fix into a separate patch with its own Fixes tag.
 
-Four [FAIL] results, rc=0 before and rc=1 after; kselftest runner:
-ok -> not ok. Both pass bash -n. No live namespace tests. ChatGPT Dot
-assisted source review, the patch and the offline fixture.
+v5: https://lore.kernel.org/netdev/20261118065435.2367014-1-houminxi@gmail.com/
+- Use an empty per-cpu-pids attribute to test a rejected SET.
 
-v1: https://lore.kernel.org/netdev/20261223020359.543-1-goodmandqp@gmail.com/
+v4: https://lore.kernel.org/netdev/20261115163134.3202677-1-houminxi@gmail.com/
+- Report test failures outside the sandbox log.
 
- tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 4 ++++
- 1 file changed, 4 insertions(+)
+v3: https://lore.kernel.org/netdev/20261110174651.972936-1-houminxi@gmail.com/
+- Use one setter for the feature bits and split out the recirc test.
 
-diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-index eef5cbf..f8f0202 100755
---- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-+++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-@@ -151,6 +151,7 @@ arp_test_gratuitous() {
- 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
- 	else
- 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-+		EXIT_STATUS=$ksft_fail
- 	fi
- 	cleanup
- 	set +e
-@@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
- 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
- 	else
- 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-+		EXIT_STATUS=$ksft_fail
- 	fi
- 
- 	cleanup_v6
-@@ -281,3 +283,5 @@ do
- 	help) echo "Test names: $TESTS"; exit 0;;
- esac
- done
-+
-+exit $EXIT_STATUS
+v2: https://lore.kernel.org/netdev/20261108123424.2825403-1-houminxi@gmail.com/
+- Skip the recirc check only on EOPNOTSUPP and update the test config.
+
+v1: https://lore.kernel.org/netdev/20261107113403.797779-1-houminxi@gmail.com/
+- Initial version: failed SET feature update fix and selftests.
+
+Minxi Hou (4):
+  net: openvswitch: read the datapath features once when sending an
+    upcall
+  net: openvswitch: do not record user features when the change fails
+  net: openvswitch: annotate lockless user feature readers
+  selftests/net/openvswitch: check that a failed set keeps the features
+
+ net/openvswitch/actions.c                     |   2 +-
+ net/openvswitch/datapath.c                    |  66 ++-
+ net/openvswitch/datapath.h                    |   6 +-
+ net/openvswitch/vport.c                       |   2 +-
+ .../testing/selftests/net/openvswitch/config  |   3 +
+ .../selftests/net/openvswitch/openvswitch.sh  | 497 ++++++++++++++++--
+ .../selftests/net/openvswitch/ovs-dpctl.py    |  67 +++
+ 7 files changed, 592 insertions(+), 51 deletions(-)
+
+
+base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+-- 
+2.56.1
+
