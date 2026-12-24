@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099743;
-	b=gJBrzT/CjYBZ+P6Ilqdp8AqPAyw7xOPoDEynZH09nWo5U71nsexM1T2jNg89hL19Uguo
-	 ldIgOMc16F678WqrRsGu8oBVXQD69TCAUgc7a3teX4L/85a6j2jYFU6Eof1tvSJ+qZK+i
-	 QtkO6u+pJWciA1ieJYgeo+rDijKApKWBRk2eTDEZaRZuNjjAQpl3juAGi0MljUcyGpfzG
-	 repD3FUrknBrLDXX5X1FimXyezNSOFb+XqhsSyBUTs7FVjAN6MUvpS50HcmMrO1s7YFT1
-	 J36yKGUSPaUf1f1qPWt7IqOedMyx3Yab8S5Pm4Z2bADo1TytBTIlm8rDRhUMzXkVR1g==
+	t=1798102731;
+	b=PHrAaUqQl98O+CVICZ4UBZ8SOCMoClNtebYsWIf9Rn0b88NAfjO1BVIkfHqMSepI0Kgi
+	 XTan68X8jEA6c0fcVNPNM02aeI74ZzB6fW5sCNhWQMkgnwMojUVmfVNW/2QYGcMxgCt0A
+	 9FGr9wBpszHDzC1C2Kekim8GOqUf4o7Wq13cG/HXZku/woDGrwjE9wGexy4D7Dd2UkvrD
+	 NprJY4zjBr1fZ3eFLotNY1ExCHK4KegLTVu0aZDbgIwkjTXR4bWEGukHiQxFJk/avsZyt
+	 Fc63Lw1SLDYIvOWWRZc0WgZuvnhL4W2ODKwKebiylYNH1Wz2Be6l1cmmhELzQVkRMoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099743;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YlU4CDD4qDwy1WrDxuZi3185mht/muEJMRslsRgsN4E=;
-	b=mcCm17zlteVEtSwnt321CO7vV9AiesLIo3uAp25S5kpVsrzvypgu249cWq2x6cgmD/8j
-	 GJVJ/CkEE8tUgAcndPGMidaCT86sXf3AXFo5IQQ6ixCC/daRd1IrU7Shsfd+Rs+0IK6/D
-	 AKLiLYOapCaCLQT1uWONbAuattpUnPqLa5mgaMCt0RyxzDmJ9ZFCqnpw1jczL/mJoVIQc
-	 Gt/50RAdSk2IX9j4aIrboODVhifofkhzBLBIBV5DoKEDZcx4rFO2/DQSKVtBv25xG9m9x
-	 q6nKWs3vDyP48+uypG1PmVnJdwMSEuVbgCf4zoW9VODxAnO6JR2zTYh0Z2IZxj0sNRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+	b=0yLSd6wlZHPBHqqXkqOMS2fGqn/qNffSqM+xUqClSmqeQyDHgkIPMrMkYwfLUhKAzgKv
+	 hvUlak+sc2fEfjYOQJASWwQsSzYgIYYPk/0doCQOupsYBMoo/R2CyNEdbIWOyn+vyomva
+	 sQxtvguJjAeOwfTInU4gMgpPaeyhc/5doNO27SdyugEilakmwGwhcRV1lC3CImf9ORhKe
+	 FK3nxpkklifLkAVJrElWO7autQCoeRJBhnhd7gTtBDJ0irb/IlCxit6G07PV/CLHbQPf1
+	 lxK6Gf82ilG478/9vOqSvIHrVW1etGUsyQ8Mo/dPKjoYAPEHwhAv4w9ugYreKJssvzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="f/S+TDfB";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D0A1606A31A;
-	Thu, 24 Dec 2026 08:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lsEX68xX;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FCF606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 08:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FCF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f/S+TDfB
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6E2C81476;
-	Thu, 24 Dec 2026 00:08:59 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 75EAB3F85F;
-	Thu, 24 Dec 2026 00:08:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798099742; bh=k9kioY5UKk8lwdeedsuhxmPuvTgGnWrqpXc/8ExzjWI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=f/S+TDfBlCm2e/iAPZnnkBXUxW//wuMIccuklyGoct9DDQx+p/OUV2/vspCa3M6fW
-	 RkX1hSbQzsOF3uP6E+JWs1PXz0fGFxsz8o3jLLYTPXyidwPJ2Z9BgmwZEefp95UC6R
-	 FMQQEXBYViJboQ4tyTGXA/qkZ/BfBM9fk7c331R0=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-Date: Thu, 24 Dec 2026 08:08:32 +0000
-Message-Id: <20261224080832.2582690-3-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224080832.2582690-1-justin.he@arm.com>
-References: <20261224080832.2582690-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lsEX68xX
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3359585eec.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 00:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798102730; x=1798707530; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+        b=lsEX68xX8iZFjxEbDbWaNxF/2P06c3zSo/JgIBRa4bbgSYzMI63E8ToZWS25qc0ARq
+         EfEGHL1+2zDaehlJcN9JJ6LDYIV1pfD6XRN2oF+jEiLRE4/T16yxDgLldn7YXhfhhA03
+         q3A2KC7z3rTJmfkjOzPZ3wYAcSCRouzcBpFRZQlSb++FYesc7/9159oRyYVeMT0urQK3
+         MfrMwApRTGRJM7p22I1fCGQpovmrg9GFiJpKZJ4ysZB549pvZwaGK/kv+I0BttNql5Sm
+         /r3Ixztkk51/9P6pPo/iGEMemngb0Dq8+y4/BcMJx8PcaLSqU9qJ8COKTqaXpV5+2hkA
+         p79w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798102730; x=1798707530;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+        b=qg7+6BprtBsvh+Hi3W83fTb9+eRdw4jHBmG2EzefnXw78+qh2/FaJsOUxgnaLZtLcp
+         BkqdzQg9wEQyEO8S9EZrFxJ+SMaSm66gJ9/fsr30D/+4q5lOpqZ14cQqQIZyoX+OcvFr
+         OPRs2dQeJ4WA5RppbDkbzNjAgS+DBNYXXEAdtbhtwDp2lsycZgdsvC/bD4zEIw0nn7XE
+         LTEbJpAImtiADNrU3XSFQs9PP/cef7XmBf1oTEimga3JyfBpeQIX74JyJ/+qtguE26kz
+         psJKQsAAxXUG5IhU+56lTre1cAAYo6kF52U7AkOVsheqMZo3B56okvUG9AFTrLpjUZOv
+         q67Q==
+X-Forwarded-Encrypted: i=1; AL+hErEJGlbf7Sn6GeBHSxTQFR4CdCpYajET3flaamc8/SslNYjOEWymLzj1PuQYPxZMzdscoDjVypPReb6wzG41OUo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWdWtUdJPGUXOJWoMD0Sf1phVaASgThARwUqSStjCMSyDZyEk0
+	kkmqltwjEnlVTlwbwB+FIVQWZxbMSmz32usSYVDR1XCTONciBA/+5/2todVLQYZyxBI=
+X-Gm-Gg: AZFdTZfE4f4BwULOWqDUCIe1J9FObob2DJMXWOQ11+U7M5fm/c77TBFpuE+z9QQThX2
+	r+9c3/UANqISlE4CWlkM1VlSHyYu2rLFEmAUuCFqxyjXy5YLqHxK+EHNAnD1WllNlyhxIOjKIVG
+	OXIMjqg6Ael1GSShqKjZieAXnq/paxW+PbN+cubxuYPe5xcsThAAf25Mj72/dpF3cXadwYfc4+r
+	cA+cHZ2TeOgexMPB2N+aBYoRuI/jFLb7QLNUULSvYhct/sMF2g6Q5FJDy4GuND8qz00B0L9UHHb
+	T/lkjLmwmrj2Lj9GY7h43oQpC/r1iQyX9HrcHRWT4mvIvcNdOW3f8QrkLCbVy8ZzN8flMoYjUyi
+	dgbD6cp/JKvfax9VFod4b7CxHTzAX2cJhn20b57Z+4kgbIbhKL2BKk2znQqsVtM0Ph3QbpBpFc1
+	1yuoSOdSO1Zt3axk/V00iDIDT5TehVTxuFb2swbKPb/GfgbWoYvNI/8Ttk/j5pdN2JOSiIIwOtq
+	5Gu0MD7CFyRW1QfVWYrXv7OLXuCtFdIisTH+BtkC6RsW8RIj53sfHHyVA9eWX0aCuMKbeH/tRk5
+	5wXxSxGshwnezQAwfp8yf37VDaByUFrsJ+PP3NoSiIhMolCWn1CfsAQwj2/8E+yJJ3iKN8JDglZ
+	laeyXh8L0RVAG
+X-Received: by 2002:a05:7300:5b83:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38b2787add3mr11142547eec.26.1798102729752;
+        Thu, 24 Dec 2026 00:58:49 -0800 (PST)
+Received: from sw07.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:58:49 -0800 (PST)
+From: Nylon Chen <nylon.chen@sifive.com>
+Subject: [PATCH v3 0/3] riscv: Add support for vector misaligned load/store
+Date: Thu, 24 Dec 2026 00:58:44 -0800
+Message-Id: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,292 +93,116 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMTeLGsC/3XNTQ6CMBCG4auQrq3pDxRx5T2MC2gHGKNgOtpoC
+ He3RRe6YPklM887MQKPQGyfTcxDQMJxiENvMmb7euiAo4ubKaGMlKLiHskGHsDeR8+vSPUFuwE
+ cL/Ky1O1O2No0LH7fPLT4XOTj6bPp0ZzjX+LSRY8UjdeSDjLdfSvSrFaC5IIbm7vYqUTRlAfCF
+ gNs7XhlKRPUL1SuQypCQhrtqlxHTP5B8zy/AWj83CQaAQAA
+X-Change-ID: 20261109-riscv-vector-misaligned-54773f80ca6b
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Nylon Chen <nylon.chen@sifive.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=4254;
+ i=nylon.chen@sifive.com; s=20260310; h=from:subject:message-id;
+ bh=BSuv1yHNY0kT6oEQr07I0gQSCpRqKm8nfo5fA4PJ/Rc=;
+ b=IZgzm/WW9qfhBTPXUCb71J82shCIEoeLnGNAmbNStaEtITBRRfvoC4rfaGshWE6ir7Tj47ywV
+ Bcr4CVDXyAqBOs0X3j8S0cAKwozSdBDAcQPYTPZFPI1mhtkE7fnhnw4
+X-Developer-Key: i=nylon.chen@sifive.com; a=ed25519;
+ pk=+xtFLLbXfGd50d5UhR9oBzLTh+JLft7T60t3u7YMZPI=
 
-Test how KVM reports invalid LRs with a pending EOI. They must appear
-in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
-valid interrupts for underflow.
+If the hardware does not support misaligned vector accesses and the
+firmware delegates the exception to S-mode instead of emulating the
+access, Linux has no fallback and the task receives SIGBUS. This series
+adds an opt-in emulation of misaligned vector loads and stores issued by
+userspace.
 
-Give each LR a distinct vINTID. Configure 576 interrupts so that LR
-bit 41 can also be tested as pINTID[9] when HW is set.
+Patch 1 adds the emulation behind a new Kconfig option, which is disabled
+by default and separate from the speed probing. Misaligned vector accesses
+issued by the kernel itself are not emulated.
 
-Signed-off-by: Jia He <justin.he@arm.com>
+Patch 2 lets hwprobe report that the accesses are emulated, so that
+userspace can find out why they are slow and avoid them. It adds a new
+UAPI value and can be dropped without affecting the emulation, but then
+patch 3 skips its tests on systems relying on the emulation.
+
+Patch 3 adds a kselftest.
+
+Known limitations:
+- PR_SET_UNALIGN is available only if scalar misaligned accesses are
+  emulated on all CPUs. PR_UNALIGN_SIGBUS is honored for vector accesses
+  in that case. Should its availability be generalized?
+- Documentation/arch/riscv/uabi.rst still states that misaligned vector
+  accesses are only supported with Zicclsm.
+- M-mode/no-MMU kernels have only been build tested.
+
+Tested on QEMU only, not on real hardware: with Zicclsm disabled, so that
+misaligned vector accesses trap, and enabled; with VLEN 128, 256 and 1024;
+with and without RISCV_ISA_V_PREEMPTIVE; and with KASAN.
+
+Signed-off-by: Nylon Chen <nylon.chen@sifive.com>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
- 2 files changed, 253 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+Changes in v3:
+- Only emulate accesses from userspace, drop the kernel mode emulation
+  (David).
+- Add RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS, disabled by default and
+  separate from the speed probing.
+- Honor PR_UNALIGN_SIGBUS and the unaligned-trap sysctl, and count
+  alignment faults for perf.
+- Report the emulation through hwprobe (new patch).
+- Decode the instruction fields instead of matching every encoding. This
+  fixes indexed accesses with 8-bit indexes.
+- Fix strided accesses using x0 as stride.
+- Reset vstart after emulating an instruction, and update vl when a
+  fault-only-first load is trimmed.
+- Fix out-of-bounds accesses to the saved vector registers if the
+  instruction is modified after the trap.
+- Do not access user memory in atomic context, which caused spurious
+  SIGBUS without RISCV_ISA_V_PREEMPTIVE.
+- selftests: Skip if misaligned accesses do not work, survive unexpected
+  signals, and cover the issues above.
+- Link to v2: https://patch.msgid.link/20261117-riscv-vector-misaligned-v2-0-0163d9430ca1@sifive.com
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..194c31363cc9 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
- TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
- TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-+TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
- TEST_GEN_PROGS_arm64 += arm64/vgic_v5
- TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
- TEST_GEN_PROGS_arm64 += arm64/no-vgic
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-new file mode 100644
-index 000000000000..fa1dea8018d2
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-@@ -0,0 +1,252 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Check nested GICv3 list register and maintenance interrupt status. */
-+#include "kvm_util.h"
-+#include "gic.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+#include "vgic.h"
-+
-+#include <asm/sysreg.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+
-+#define MAX_LRS		16
-+#define HCR_IE_MASK	GENMASK_ULL(7, 1)
-+#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-+#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
-+
-+struct lr_case {
-+	u8 state;
-+	bool hw;
-+	bool bit41;
-+};
-+
-+/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
-+static const struct lr_case lr_cases[] = {
-+	{ 0, false, false },
-+	{ 0, false, true  },
-+	{ 1, false, false },
-+	{ 1, false, true  },
-+	{ 2, false, false },
-+	{ 2, false, true  },
-+	{ 3, false, false },
-+	{ 3, false, true  },
-+	{ 0, true,  false },
-+	{ 0, true,  true  },
-+	{ 1, true,  false },
-+	{ 1, true,  true  },
-+	{ 2, true,  false },
-+	{ 2, true,  true  },
-+};
-+
-+static u64 make_lr(unsigned int slot, const struct lr_case *c)
-+{
-+	u32 intid = MIN_SPI + slot;
-+	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
-+
-+	if (c->hw) {
-+		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
-+
-+		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
-+	} else if (c->bit41) {
-+		lr |= ICH_LR_EOI;
-+	}
-+
-+	return lr;
-+}
-+
-+static void program_lrs(const u64 *lrs, unsigned int nr_lr)
-+{
-+#define WRITE_LR(n)							\
-+	do {								\
-+		if (nr_lr > (n))					\
-+			write_sysreg_s(lrs[n], SYS_ICH_LR##n##_EL2);	\
-+	} while (0)
-+
-+	WRITE_LR(0);
-+	WRITE_LR(1);
-+	WRITE_LR(2);
-+	WRITE_LR(3);
-+	WRITE_LR(4);
-+	WRITE_LR(5);
-+	WRITE_LR(6);
-+	WRITE_LR(7);
-+	WRITE_LR(8);
-+	WRITE_LR(9);
-+	WRITE_LR(10);
-+	WRITE_LR(11);
-+	WRITE_LR(12);
-+	WRITE_LR(13);
-+	WRITE_LR(14);
-+	WRITE_LR(15);
-+#undef WRITE_LR
-+	isb();
-+}
-+
-+static void check_state(const u64 *lrs, unsigned int nr_lr, u64 hcr, u64 vmcr)
-+{
-+	u64 eisr = 0, elrsr = 0, misr = 0;
-+	u64 actual_eisr, actual_elrsr, actual_misr;
-+	unsigned int valid = 0;
-+	bool pending = false;
-+
-+	write_sysreg_s(vmcr, SYS_ICH_VMCR_EL2);
-+	write_sysreg_s(hcr, SYS_ICH_HCR_EL2);
-+	isb();
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		u64 lr = lrs[i];
-+
-+		if (lr & ICH_LR_STATE) {
-+			valid++;
-+			pending |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
-+			continue;
-+		}
-+		if (!(lr & ICH_LR_HW) && (lr & ICH_LR_EOI))
-+			eisr |= BIT_ULL(i);
-+		if ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI))
-+			elrsr |= BIT_ULL(i);
-+	}
-+
-+	if (eisr)
-+		misr |= ICH_MISR_EL2_EOI;
-+	if ((hcr & ICH_HCR_EL2_UIE) && valid <= 1)
-+		misr |= ICH_MISR_EL2_U;
-+	if ((hcr & ICH_HCR_EL2_LRENPIE) &&
-+	    FIELD_GET(ICH_HCR_EL2_EOIcount_MASK, hcr))
-+		misr |= ICH_MISR_EL2_LRENP;
-+	if ((hcr & ICH_HCR_EL2_NPIE) && !pending)
-+		misr |= ICH_MISR_EL2_NP;
-+	if ((hcr & ICH_HCR_EL2_VGrp0EIE) && (vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0E;
-+	if ((hcr & ICH_HCR_EL2_VGrp0DIE) && !(vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0D;
-+	if ((hcr & ICH_HCR_EL2_VGrp1EIE) && (vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1E;
-+	if ((hcr & ICH_HCR_EL2_VGrp1DIE) && !(vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1D;
-+
-+	actual_eisr = read_sysreg_s(SYS_ICH_EISR_EL2);
-+	actual_elrsr = read_sysreg_s(SYS_ICH_ELRSR_EL2);
-+	actual_misr = read_sysreg_s(SYS_ICH_MISR_EL2);
-+
-+	GUEST_ASSERT_EQ(actual_eisr, eisr);
-+	GUEST_ASSERT_EQ(actual_elrsr, elrsr);
-+	GUEST_ASSERT_EQ(actual_misr, misr);
-+}
-+
-+static void test_matrix(const u64 *lrs, unsigned int nr_lr)
-+{
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int vmcr = 0; vmcr <= VMCR_GROUPS; vmcr++) {
-+		for (unsigned int count = 0; count < 2; count++) {
-+			for (unsigned int en = 0; en < 2; en++) {
-+				u64 base = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count) |
-+					   (en ? ICH_HCR_EL2_En : 0);
-+
-+				for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+					check_state(lrs, nr_lr,
-+						    base | FIELD_PREP(HCR_IE_MASK, ie),
-+						    vmcr);
-+			}
-+		}
-+	}
-+}
-+
-+static void guest_code(void)
-+{
-+	static const struct lr_case eoi_invalid = { 0, false, true };
-+	static const struct lr_case valid_cases[] = {
-+		{ 1, false, false },
-+		{ 2, false, false },
-+		{ 3, false, false },
-+	};
-+	u64 lrs[MAX_LRS] = {};
-+	unsigned int nr_lr;
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 2);
-+	asm volatile("msr daifset, #0x3" ::: "memory");
-+	nr_lr = FIELD_GET(ICH_VTR_EL2_ListRegs_MASK, read_sysreg_s(SYS_ICH_VTR_EL2)) + 1;
-+	GUEST_ASSERT(nr_lr <= MAX_LRS);
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		for (unsigned int c = 0; c < ARRAY_SIZE(lr_cases); c++) {
-+			lrs[i] = make_lr(i, &lr_cases[c]);
-+			program_lrs(lrs, nr_lr);
-+			check_state(lrs, nr_lr, 0, 0);
-+			check_state(lrs, nr_lr, HCR_IE_MASK | ICH_HCR_EL2_En, VMCR_GROUPS);
-+		}
-+		lrs[i] = 0;
-+	}
-+
-+	/* All LRs clear, then no empty LR with zero, one and two valid LRs. */
-+	test_matrix(lrs, nr_lr);
-+	for (unsigned int i = 0; i < nr_lr; i++)
-+		lrs[i] = make_lr(i, &eoi_invalid);
-+	test_matrix(lrs, nr_lr);
-+	for (unsigned int s = 0; s < ARRAY_SIZE(valid_cases); s++) {
-+		lrs[0] = make_lr(0, &valid_cases[s]);
-+		test_matrix(lrs, nr_lr);
-+	}
-+	if (nr_lr >= 2) {
-+		static const struct lr_case hw_pending = { 1, true, false };
-+
-+		lrs[0] = make_lr(0, &valid_cases[1]);
-+		lrs[nr_lr - 1] = make_lr(nr_lr - 1, &hw_pending);
-+		test_matrix(lrs, nr_lr);
-+	}
-+
-+	/* With three or more LRs, split invalid entries between EISR and ELRSR. */
-+	lrs[nr_lr - 1] = 0;
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int count = 0; count <= FIELD_MAX(ICH_HCR_EL2_EOIcount_MASK); count++)
-+		check_state(lrs, nr_lr, ICH_HCR_EL2_UIE | ICH_HCR_EL2_LRENPIE |
-+			    FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count), 0);
-+
-+	/* Rotate the encodings across the LRs. */
-+	for (unsigned int base = 0; base < ARRAY_SIZE(lr_cases); base++) {
-+		u64 count = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, base & 1);
-+		u64 vmcr = (base >> 1) & VMCR_GROUPS;
-+
-+		for (unsigned int i = 0; i < nr_lr; i++)
-+			lrs[i] = make_lr(i, &lr_cases[(base + i) % ARRAY_SIZE(lr_cases)]);
-+		program_lrs(lrs, nr_lr);
-+		for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+			check_state(lrs, nr_lr, count | FIELD_PREP(HCR_IE_MASK, ie), vmcr);
-+	}
-+
-+	write_sysreg_s(0, SYS_ICH_HCR_EL2);
-+	isb();
-+	GUEST_DONE();
-+}
-+
-+int main(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	u64 cmd;
-+
-+	ksft_print_header();
-+	TEST_REQUIRE(test_supports_el2());
-+	test_disable_default_vgic();
-+	vm = vm_create(1);
-+	vm->arch.gic_fd = __vgic_v3_setup(vm, 1, NR_IRQS);
-+	TEST_ASSERT(vm->arch.gic_fd >= 0, "Failed to create VGICv3");
-+	vm->arch.has_gic = true;
-+	vcpu = vm_vcpu_add(vm, 0, guest_code);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	ksft_set_plan(1);
-+
-+	vcpu_run(vcpu);
-+	cmd = get_ucall(vcpu, &uc);
-+	if (cmd == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(cmd, UCALL_DONE);
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("Nested GICv3 ELRSR, EISR and MISR\n");
-+	ksft_finished();
-+}
+Changes in v2:
+- Fix riscv-allnoconfig build failure reported by the kernel test
+  robot: build traps_v_misaligned.o under CONFIG_RISCV_VECTOR_MISALIGNED
+  instead of CONFIG_RISCV_MISALIGNED, since the former already depends
+  on CONFIG_RISCV_ISA_V, which declares the kernel_vector_begin()/
+  kernel_vector_end()/riscv_v_enable()/riscv_v_disable() helpers the
+  file uses.
+- Link to v1: https://patch.msgid.link/20261116-riscv-vector-misaligned-v1-0-6c4d0ca905b7@sifive.com
+
+---
+Nylon Chen (3):
+      riscv: traps: Add support for vector misalignment handler
+      riscv: hwprobe: Report emulated misaligned vector accesses
+      selftests/riscv: Add vector misaligned load/store tests
+
+ Documentation/arch/riscv/hwprobe.rst               |   4 +
+ arch/riscv/Kconfig                                 |  29 +-
+ arch/riscv/include/asm/vector.h                    |   2 +
+ arch/riscv/include/uapi/asm/hwprobe.h              |   1 +
+ arch/riscv/kernel/Makefile                         |   1 +
+ arch/riscv/kernel/sys_hwprobe.c                    |  30 +-
+ arch/riscv/kernel/traps_misaligned.c               |  75 ++-
+ arch/riscv/kernel/traps_v_misaligned.c             | 318 ++++++++++++
+ tools/testing/selftests/riscv/vector/.gitignore    |   1 +
+ tools/testing/selftests/riscv/vector/Makefile      |   5 +-
+ .../testing/selftests/riscv/vector/v_misaligned.c  | 424 ++++++++++++++++
+ .../testing/selftests/riscv/vector/v_misaligned.h  | 550 +++++++++++++++++++++
+ 12 files changed, 1411 insertions(+), 29 deletions(-)
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261109-riscv-vector-misaligned-54773f80ca6b
+
+Best regards,
 -- 
-2.34.1
+Nylon Chen <nylon.chen@sifive.com>
 
