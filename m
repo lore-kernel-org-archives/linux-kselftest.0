@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082211;
-	b=y+0mA0StVzvQyB7Bj0puZHG5t/gukPkz5lml+TpcUGsL5uk4JM/1uYGD2dsV6sTiwHvw
-	 SeeqPa3SN7Nun0NvMJ0KFXq33e1q/KOIguSkUIhY3CKeZ22KYGVKrsy8DfrzoEq8b1f/Q
-	 POjitZ+6XJLMEPEtMQW7nCVURlv/Wyon0RhzrJI7LOrI6a7QHWPnLiu56QPpei0eZ1zhM
-	 HsnKBnfKHZX75vviMmHNVDxKSDBr3mB4WWJ0FiWCTo+/0HatJ98HCY9/tVM2/LR+6x2rf
-	 BAfYM0NgcgF1US9ZLx/tnq2oArwdCgEgiDDGY3hMeWTZRUSMsxmPjTDmyXH/F1i0kjA==
+	t=1798082212;
+	b=xXjhNfvLPGwXhcdSHLUcna/awL+5rl+qFyUYoEJecO4xyC68Ry95x5kzMTlpjX+qoSsS
+	 9KskiESh3ZVcgFM524wurbtVz75Poug93xmauS15VPQAaXVEFZdEeix31pjiypUat9L0O
+	 qVHwLy02L52gsW0lW6oD5nvLejpMEoFgdcQ8JVI1duPv6gutPVIHHZHvr9FOnoPLW0TWQ
+	 L7uOTt7MP5wN50v1I9tGTSpz3u3NAH5L4zGz0FXmXi21zXjmeQ+GFrrWF98YH0887+/CF
+	 k8leaOgklHdWsLkQ77Gu3iXsE17aUImYgefBIs2KQuprNX4dqpMBx5ySMME1U4MBPlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082212;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8xlhdHQu2FRkekJpXSE7QxonjFjzy21A9m+/QtaDiR4=;
-	b=FwVkmskyFv8C+l+7oTTUFumBmVasW+/mfFRx/6uxShYNeHiFnKvaY+R9H/Xdr/DMaNYf
-	 djZVVYCZT6OFkT2LvTGemKPr6RfjELVw1QuO3F/SKjtTKKPy3L3KgA3eDaHHkAAnAGLk/
-	 vaziZ3MDBmrSkgJ9uJly1J5z1AqOPmkzhLBXH4q5D0MBj0ydXOhZOYx6R20Rgaw/cjjDI
-	 zDC976cSfUX8dH4/xetuaMoJ4RcB0c3/G0YpayGk/ar8Ca1ZtZZkOXUZjt7ODn/gVwr2V
-	 ZSMVQuqc7Bj72AwZWlN1iWda3IU+ellO3MBFxn7LLBll9SMUOvr03zmA8k/A9qiiP9A==
+	bh=oqcKQv2MVem06UgB9ORmkhvG82YGXO5Yi2g0HL4XE64=;
+	b=kQRjHb68G8TdbaPwEElbGZ1gM6jUnKa/CsPQvwd+8CR5qpLt/GmT6F0w1OXYQ8YRWN6c
+	 SliL1TijsKb4dMjIOpyxLFCfzlrsdaYe7b0ud4JNa2guYhgUuNS2pxUAYeYa8RxZ0kmM9
+	 ernkn94TVctiT3PI1OSxKESsakaVhKgpTW7CoEA3RfjFjHiZxQvCIAXW7x7c/0Tb4vNQ6
+	 PVi1eJg7TsX9yh6D/D/GITPuwOfnXEAYlnsW45nr02Nx+BU6ol7MKgW8ozuJxZWocTlQx
+	 7VJTYTqQRA8IBgZRhx2B+ZTLPE2XXKBO90c7Px0qd17M9eVq/YWHjqvzKHXDiip9AmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYfLu8dZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViKU7uNY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6558B606A338;
-	Thu, 24 Dec 2026 03:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD05606A691;
+	Thu, 24 Dec 2026 03:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYfLu8dZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC2E1F000DA;
-	Thu, 24 Dec 2026 03:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViKU7uNY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C251F000DD;
+	Thu, 24 Dec 2026 03:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082211;
-	bh=8xlhdHQu2FRkekJpXSE7QxonjFjzy21A9m+/QtaDiR4=;
+	s=k20260515; t=1798082212;
+	bh=oqcKQv2MVem06UgB9ORmkhvG82YGXO5Yi2g0HL4XE64=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LYfLu8dZ1ECo1XjmzI5c8hG3f6csV/nj2HpzkQIVp7+vbnmXWWv4A3HtfG8+uDMWJ
-	 mR0gLJMqwuDdULboCyh8j3pRQ64Kwi2IgwnwFHnkvLcE1Zw8EBiQ26TH9iYzZS0qe7
-	 I47jRPMkyPgB9Lsbyo25y62wlkR3OTzqHgoVcSH2TQmsT1e/2sRfcCLri/JXKGVLf9
-	 wQ8GWrcv6agCZKZGzWjnTSPq5YLoNMsYT9hWqwm2XYJiSFWQx3E0fY8R4bwdNi465W
-	 0vn6nIMVArGOoOG9UUW+7OLPO7tUBkt5dAcLvtgkLhFaHgSI8DXYF7rGJo+e96z64T
-	 IX5cqldmC3zlw==
-Subject: Re: [PATCH net v2 6/9] sctp: only abort the partial delivery a
- FORWARD TSN skips
+	b=ViKU7uNYvM4akP2hhEai3es0Z39n20nsbR3hj5RipvTmuz4KOfhagoYFhdPagaodo
+	 z2mDlRtQaFVQ9VE3Nhaq/B7DjbfoXSOWXdv+mrogKaqlxzFWjpYHnBB44+enkaxY2G
+	 /PXz86QIA/5Tbo6v2xPG09jhmrcmcCrwMeu0otBkm0ZF249DiBifJzTefIkbhKwOMW
+	 qNHlj+x/C6Av0ViUfiHFH7WiWmFFKWZ126iZIrzQ+Pq+yZxPPLU80mZA+qesrupHSj
+	 QDOBxZY6rbOdRSTj21+QlDSV2Ymy1HDLflppYnbbcVIX0fgwNr5xNUC7GFaqyh03rw
+	 yopE74R6qIjWw==
+Subject: Re: [PATCH net v2 9/9] selftests: net: sctp: feed the receiver exact
+ chunk sequences
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,11 +49,11 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 03:16:49 +0000
-Message-ID: <179808220993.179043.14694238359773748466@kernel.org>
-In-Reply-To: <20261221001551.3139473-7-austin.linux@gmail.com>
-References: <20261221001551.3139473-7-austin.linux@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 24 Dec 2026 03:16:51 +0000
+Message-ID: <179808221122.179043.17737226205161822249@kernel.org>
+In-Reply-To: <20261221001551.3139473-10-austin.linux@gmail.com>
+References: <20261221001551.3139473-10-austin.linux@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,109 +66,85 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Association restart leaves a stale partial delivery in place,
-  and this patch removes the FORWARD TSN path that used to clear it.
+- [Low] The fwdtsn_names_ordered_pd case
+  (tools/testing/selftests/net/sctp_inject.c, around lines 206-213) does…
 
 --
 
-sctp: only abort the partial delivery a FORWARD TSN skips
+selftests: net: sctp: feed the receiver exact chunk sequences
 
-The patch records which message partial delivery is working on: the TSN
-of its first fragment, plus its stream, SSN and unordered flag.
-sctp_report_fwdtsn() then aborts partial delivery only when the FORWARD
-TSN reaches that first TSN, and sctp_ulpq_skip() covers an ordered
-message that the FORWARD TSN names. While partial delivery is active,
-whole messages reassembled from fragments now go to the partial
-delivery lobby.
+This adds sctp_inject, a scripted SCTP peer that sends exact chunk
+sequences at the kernel's SCTP receiver over AF_PACKET on a veth. It adds
+cases covering late and early fragments of skipped messages, FORWARD TSNs
+next to or skipping a partial delivery, and partial delivery ordering. It
+also adds CONFIG_PACKET to the net selftest config.
 
-> diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
-> index 762a8bdeecac9..b05ef8f894ed3 100644
-> --- a/net/sctp/stream_interleave.c
-> +++ b/net/sctp/stream_interleave.c
-> @@ -1254,8 +1254,14 @@ static void sctp_report_fwdtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
->  	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
->  	/* purge the fragmentation queue */
->  	sctp_ulpq_reasm_flushtsn(ulpq, ftsn);
-> -	/* Abort any in progress partial delivery. */
-> -	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
-> +	/* Only if this skips the message in partial delivery.  ftsn only
-> +	 * moves over TSNs that were acked or abandoned, and the fragments
-> +	 * of a message have consecutive TSNs, so reaching its first one is
-> +	 * enough: a sender may have freed the rest without TSNs.
-> +	 * sctp_ulpq_skip() catches the message being named past ftsn.
+> diff --git a/tools/testing/selftests/net/sctp_inject.c b/tools/testing/selftests/net/sctp_inject.c
+> new file mode 100644
+> index 0000000000000..0da6d0f1faa7b
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/sctp_inject.c
+
+[ ... ]
+
+> +	/* An RTX policy can abandon the first fragments of a message before
+> +	 * the rest, so a FORWARD TSN can name it while its cumulative TSN
+> +	 * is below fragments already handed over.
 > +	 */
-> +	if (TSN_lte(ulpq->pd_first_tsn, ftsn))
-> +		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
->  }
+> +	{ .name = "fwdtsn_names_ordered_pd",
+> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_DATA(1, 0, 1, 0, FRAG),
+> +		     S_FWD(0, 1, 0), S_DATA(2, F_B | F_E, 1, 1, LAST) },
+> +	  .reads = { FRAG, FRAG, -LAST }, .pd_aborts = 1 },
 
-[Severity: Medium]
-What happens to a partial delivery that is in progress when the peer
-restarts the association?
+[Severity: Low]
+Does this case reach the naming path that its comment describes?
 
-The restart path is sctp_sf_do_dupcook_a() -> sctp_sf_do_assoc_update()
--> sctp_assoc_update(). In the asoc->state >= ESTABLISHED branch, it
-resets the TSN map and the streams and flushes the ulpq:
+S_FWD(0, 1, 0) sends a cumulative TSN of PEER_TSN + 0. That is the TSN of
+the first fragment handed over. TSN 0 starts partial delivery, and
+sctp_ulpq_pd_track() stores it in ulpq->pd_first_tsn. So the cumulative
+TSN is not below the fragments handed over. It reaches the first one.
 
-net/sctp/associola.c:sctp_assoc_update() {
+sctp_sf_eat_fwd_tsn() queues SCTP_CMD_REPORT_FWDTSN before
+SCTP_CMD_PROCESS_FWDTSN, so sctp_report_fwdtsn() runs first:
+
+net/sctp/stream_interleave.c:sctp_report_fwdtsn() {
     ...
-	if (!sctp_tsnmap_init(&asoc->peer.tsn_map, SCTP_TSN_MAP_INITIAL,
-			      asoc->peer.i.initial_tsn, GFP_ATOMIC))
-		return -ENOMEM;
+	if (TSN_lte(ulpq->pd_first_tsn, ftsn))
+		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+}
+
+Since ftsn equals pd_first_tsn, this aborts partial delivery and clears
+pd_mode. When sctp_handle_fwdtsn()->sctp_ulpq_skip() runs afterwards, the
+naming check can no longer fire:
+
+net/sctp/ulpqueue.c:sctp_ulpq_skip() {
     ...
-		sctp_stream_clear(&asoc->stream);
-    ...
-		sctp_ulpq_flush(&asoc->ulpq);
+	if (ulpq->pd_mode && !ulpq->pd_unordered && ulpq->pd_sid == sid &&
+	    !SSN_lt(ssn, ulpq->pd_ssn))
+		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
     ...
 }
 
-sctp_ulpq_flush() frees lobby, reasm and reasm_uo, including the
-remaining fragments of the message in partial delivery. It does not
-touch ulpq->pd_mode or sp->pd_mode, and nothing on this path calls
-abort_pd. The new pd_first_tsn, pd_sid and pd_ssn fields also keep
-their old values.
+As a result, this looks like an ordered copy of fwdtsn_reaches_pd_start.
+It would still pass if the naming abort in sctp_ulpq_skip() were removed.
+Only fwdtsn_names_pd_only, where the cumulative TSN is below pd_first_tsn,
+seems to exercise that path.
 
-Before this patch, any FORWARD TSN from the restarted peer called
-sctp_ulpq_abort_pd() unconditionally and released that state. Now the
-check compares pd_first_tsn, from the old TSN space, with an ftsn from
-the new random initial TSN space. Can that check stay false for a long
-time, up to about 2^31 TSNs?
+The description for test_fwdtsn_names_ordered_pd() in sctp_inject.sh makes
+the same claim:
 
-The fallback in sctp_ulpq_skip() compares against the stale pd_ssn,
-while sctp_stream_clear() has reset the inbound SSNs to 0, so it seems
-unlikely to fire either.
+    # The same when the FORWARD TSN names the message but stops below the
+    # fragments handed over.
 
-If neither path fires, the association looks stuck in partial delivery
-for a message whose fragments are gone:
-
-  - sctp_ulpq_tail_event() sends every whole message to sp->pd_lobby.
-    With frag_interleave off, messages from the other associations on
-    the socket go there too, because sp->pd_mode is still incremented.
-
-  - sctp_ulpq_partial_delivery() returns early because ulpq->pd_mode
-    is set.
-
-  - New fragmented messages pile up in reasm.
-
-Would the queued data then stay charged to receive memory until rwnd
-reaches zero, stalling this association and, on a one-to-many socket,
-its siblings?
-
-Could the restart branch of sctp_assoc_update() abort or clear partial
-delivery? Alternatively, could it at least invalidate the pd_* tracking
-state, so that the new TSN gate cannot block recovery?
-
-[ ... ]
+Could these comments be reworded to match what the sequence does? The
+other option is to change the sequence so the cumulative TSN really stops
+below pd_first_tsn.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221001551.3139473-1-austin.linux%40gmail.com
