@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110499;
-	b=FLVxY2z6IFnPi2c+dc9MH22qij6j/MDrQAojauxquHW2kCgZ6LXw1jR2mJhr6/hYamaZ
-	 jplG6f7KHHpNLpoxXvNhcfob4oiu7l31UBvcNAngLrrUsesRMK1YWMhYEr4jzXhEfcrXy
-	 yH54guQzAVvBl3QDHxyddhKeopr3UKdGMlxyVejzX44u7WmstaKlJ7jh/o/FCOzOy0xc2
-	 VVGMO11Z1lYCauuLi3cNpI6fykswsCV1Ko97s81y/9M7IU7gmHUeggyzQFXPbBVkAcuib
-	 7LCug3MrYciiXgtJloJnjhSl3IrtMEKwVI1G15AEPOfaladFrLLyvv3vTHvbG0r9hDQ==
+	t=1798111269;
+	b=lHBZ/vJTPfZ0r2wL2uZkd7u05qZxDq83vVStupX8bsjrN/Xhc9u0ZufaCAmB7YVJ80ZL
+	 vZT1I6MDsc7H+NXy+cHktSVvwpFDbDhggK11L1MGKdHKlSNTeGL1eGADVm+iliL6pYyTL
+	 CMyAIt46GT5E1aepIfetqH+iwV0AkGDTWp3EYSw0UGBN7KT5ZQcUu93ROMK+UDVFj0P0Q
+	 A/pm4r8Gd9q+hnTBsulL093296iPTtLx0Grjjo/9lKhg/HZs0CVqJsvmqID4WsJSHejnm
+	 XIV0ikFEsih0JnS1yZGMZl9jDBfJp7CnMXI4WhS+S5vSR73sEIVQblp6+8txlGe7t8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
-	b=sZHSbvRiWIOunaFrY20Oao86WvbnGDLoxnv08ZpzeyUaThI1H6ktHvnUlg1gsZDe7Nwl
-	 48Bqb/Sp/l8Cblfb3yCCr4UVLMyI6Ag7Ra7ekI7jXr6Hops28AKq4WyKkopsOQsqgh+da
-	 yh+T90XxeHGhkZE94AdD5hGg8mJfdagjyoR520SxPpOjlnDPkApvolvThv/ktAJs9JJA9
-	 G5wLIsbI1tvmmPj/gaR7InqC2C50sEbfL8hP7IkF3Elr5bv6xyedUP7hMyZYLxEKRmvot
-	 myykJVFGf6uirI0GN/HIFgyLINwTMx4PA+vC9vl50LG+I7nKgsC5F/L3GpDOSTZKY6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111269;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
+	b=NW72BEu+ib0NCzNMJofyMDCTjI4leVElUkRvNwK6y8aexRI/I6orFjVKBbkVBLX4tomc
+	 FpAjN9yZvpl7Id2HLckb4FdSs/6esoc8tsPv6ScAZP5IMNoIjy9HNl08a24snM6BbEz5q
+	 DEVtpAbmUMZH5erbE49ITnjLNXT2R6jFSq6hJiNho6y7Lh2KOWARr+qu/rrC6QSikVxoV
+	 2eD4pN2Vw9ZAsFv6wDJipO2OLUWJW0oPvpJmGW3HBYf1K6yRsCgF7Kcavac0zlIvf/GOh
+	 RUurlCgZugSxGn4xIVT3/SGyJIEkMut5SDcxLxPRrNxOwTEBYDY0lfZNDT90lFOqySw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D12606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 11:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E206C606A31A;
+	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so1541470f8f.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 03:08:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798110497; x=1798715297; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
-        b=x01+PIxyRhMs329AJYmRhbsXazIm7U565BD2A46IcGybo/DTfjOu65waEaDAQvbSfk
-         ce5MF0ymhqmqBzozbr2M2+aOhoAwqF9nXrNbWdzrq3OKsendTIJDHhCEyF4QzbZWRjKA
-         7bZngPlbDI1fpRMCYeR77RdvyYavJCYIUHYT9lez3Px8TQUn/ScgBWhqfYIEjPbgq8Nv
-         x5U22Wu3DIQiZ3bIdl8WkNuEIOlLf5Q+5EHUVVORdmzWnO0MzU0vZnXWMjRVrmfXzPKj
-         XN5pHtVqLwkvV3fC9UZbkY4JRIxwMH9WlLdNWUpqkBbZDHkumFCchOvBKZM1FBzWCDUv
-         sysg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798110497; x=1798715297;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
-        b=kErOYw1Ng8fJGwtI9x9Yr74cSp+2tlsCpPT95JC95pVMuEEP9n/qizqKDW8OS0Jwca
-         4KQRq04SDX4imZhzI1uTm479Jr4FGKsvpaj/XFOMG6Wb7xqP8dFSGXDLf2QvgcXxyPVb
-         ikYMybJ0Lw7te5gcPqhOaOGzmCiTCnZV6vwcaAG+LVLJR8z7hlzgOahqNmnQs00DakYe
-         pr6WXPkU66SLzE8jFxEZCqi/d4EP4Ahj7BURLXXSUZNt6AOwjoxYhMBMEq3RWPhFeBDv
-         S6ZzsN5mjAg+PRIZVEIIrxArW95BJQ38lnWmsm3XXovutHDZuTWn2Q3v0i7PxbkSAapK
-         rmGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFgcTYmCrWcFuZZjiyYxvqpEa34bxbbfydzU4VcUcZGVN3viONhy1SaGj8LeiFYJOn7VID7/WGreTMSk/M6nWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlF2UWLa+ZHyuTcnMooPda0Ap48BUNavBxgNlttJMZMKVW7pK1
-	OdVqaZt7wuB4xU73XFt1Td6k38Hsmnib6gOY+nz3qiS7tRAH3ArdygG0
-X-Gm-Gg: AZFdTZenmWOkZ1SZt5KBHe7TxXPBw9O7pvwoZk8uPk40sDp7o2or4Y8Im7TKAMx/rc9
-	kC17O9wYacbvRLHioJeUTV0mTomZiNnCm+amp1BG7nslxAO/Q2MEGA4F8zgX9a+vZlL6xIiMbmm
-	W3xxaeFWKWDstYflcc0Cg3SZ6G4/lA8+Ml8X3avdt+SguRJWL6P0HRTwQ8xQbKlpyT6q35N8vjb
-	owPeKHr/YWybVdRmc7BCwqs59xQY/JHsf/B9bKv21o1fS8EYcdTyoqKGW4vktxx87cJfMghR3ld
-	mmghZnj9nBNcyBx/gGfd73EDLEKfrJElMZmC9lxmn5gwlVnJ5Dnrt/wdrnK6YbX9pi7CKd6ryQA
-	b4pJ8NMA3b7zBhtj1MI6olkL+DxdyFl0o1dOxYaPalgzz5WvKGnwuU3j0rizpUhZe889k3Ihz8L
-	uCeC6UX8FGJOBk3Kx8JMLk0ZbfsCu6mQL6wVi2N0b/z0S9uOR/FmQZurV/TR+eMnL7gl+H2xIDb
-	ntFLFM18BWt3y3uC/08FlyAQMLrjT9uD8lTp/ZxMkXDnRmQmJDlP5r1gbtTE5GGpW7AU0qq9ob/
-	Mai3mnmwXV9rtJ7reRll0dKLRWdEQ9Sn3k3hLpcNw6C4AQ/AvQW3MWfA8FYQvmmK8qrqxLegvHm
-	eBTTBsQ==
-X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr13885109f8f.26.1798110497465;
-        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
-Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm34817189f8f.49.2026.12.24.03.08.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
-Date: Thu, 24 Dec 2026 11:08:15 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
- digits
-Message-ID: <20261224110815.3d13a9fa@pumpkin>
-In-Reply-To: <20261224072826.255416-1-danishkhateeb03@gmail.com>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A1F1F000D9;
+	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798111268;
+	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=e808F8r8J41fxHxYmD41VL8rl5YQmsPjQ25uVuoDdrTYDkgL5gZohfFmcvqGlFtkw
+	 3gX6PjeCVjbaG1G22cJtiJ8NS1UtXxdo5YZ1+MctwNzTOzEzTOppEfYd+jSbiK7bX4
+	 PiwECjQDyrz1mrx9zO4rXSH/JWBQf58J5HWfBkdSKGpYjC4Ws9WYSwqeV6iDAwOp1R
+	 o8BMB2wWgPi22o2nPZOAqZQa6sjmuqFfJmFNwEHJ6Cp2w2P6ccyt3UFk88MLVZ2v06
+	 ambGt9YqhOp1TeL43ylOTEO5yHNPaJh8HhacV5BJ8/pkDvnBCsFGDQssfz4gdC71gx
+	 5eD87JcSw7tQA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xggsc-0000000FAco-0ZyX;
+	Thu, 24 Dec 2026 11:21:06 +0000
+Date: Thu, 24 Dec 2026 11:21:05 +0000
+Message-ID: <86tsk23owu.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <20261224080832.2582690-2-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
+	<20261224080832.2582690-2-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -100,113 +85,37 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 24 Dec 2026 12:58:25 +0530
-Danish Khateeb <danishkhateeb03@gmail.com> wrote:
-
-> If there is nothing to convert, strtol() has to set endptr to the start
-> of the string, but nolibc leaves it after any whitespace and sign. A
-> caller that compares the two to detect this gets it wrong.
+On Thu, 24 Dec 2026 08:08:31 +0000,
+Jia He <justin.he@arm.com> wrote:
 > 
-> A "0x" without a hex digit after it is also skipped completely, although
-> only the "0" is part of the number.
+> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+> KVM reports all invalid LRs as empty, including LRs that have the EOI
+> bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
+> the EOI indication for the previous interrupt.
 > 
-> Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
+> Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
+> State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
+> ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
+> valid state (State != 00).
 > 
-> Notes:
->     Tested with nolibc-test under qemu-user on x86_64, i386, arm64, arm,
->     ppc64, s390x, riscv32 and m68k with GCC, and on x86_64 and arm64 with
->     clang. The new tests also pass with glibc.
->     
->     This applies cleanly together with Thomas' pending overflow fix:
->     https://lore.kernel.org/all/20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net/
->     
->     An LLM was used to help with this patch.
+> Check the empty condition explicitly for ICH_ELRSR_EL2, and track
+> invalid LRs separately in struct mi_state so underflow detection does
+> not depend on ICH_ELRSR_EL2.
 > 
->  tools/include/nolibc/stdlib.h                | 8 ++++++--
->  tools/testing/selftests/nolibc/nolibc-test.c | 3 +++
->  2 files changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
-> index cccb8922bde7..c9785ad9fe84 100644
-> --- a/tools/include/nolibc/stdlib.h
-> +++ b/tools/include/nolibc/stdlib.h
-> @@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
->  static __attribute__((unused))
->  uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
->  {
-> +	const char *start = nptr, *digits = nptr;
->  	const char signed_ = lower_limit != 0;
->  	unsigned char neg = 0, overflow = 0;
->  	uintmax_t val = 0, limit, old_val;
-> @@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
->  		limit = upper_limit;
->  
->  	if ((base == 0 || base == 16) &&
-> -	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
-> +	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
-> +	    isxdigit(nptr[2])) {
->  		base = 16;
->  		nptr += 2;
->  	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
+> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
 
-Not this patch, but do all these strncmp() get inlined and reduced to
-simple comparisons?
-Otherwise the code might be better something like:
-	if (nptr[0] == '0') {
-		if ((base == 0 || base == 16) && nptr[1] == 'x' && isxdigit(nptr[2])) {
-			base = 16;
-			nptr += 2;
-		} else if (base == 0) {
-			base = 8;
-			nptr++;
-		}
-	}
-	if (base == 0)
-		base = 10;
+Reviewed-by: Marc Zyngier <maz@kernel.org>
 
-(Untested because I'm on holiday with only email access)
+	M.
 
-David
-
->  		base = 8;
-> -		nptr += 1;
->  	} else if (base == 0) {
->  		base = 10;
->  	}
->  
-> +	digits = nptr;
->  	while (*nptr) {
->  		c = *nptr;
->  
-> @@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
->  		SET_ERRNO(ERANGE);
->  		val = limit;
->  	}
-> +	if (nptr == digits)
-> +		nptr = start;
->  	if (endptr)
->  		*endptr = (char *)nptr;
->  	return neg ? -val : val;
-> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> index a924d53260fd..da008684de3d 100644
-> --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> @@ -2115,6 +2115,9 @@ int run_stdlib(int min, int max)
->  		CASE_TEST(strtol_hex_ff);           EXPECT_STRTOX(1, strtol, "ff", 16, 255, -1, 0); break;
->  		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
->  		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
-> +		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(1, strtol, " -foo", 10, 0, 0, 0); break;
-> +		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
-> +		CASE_TEST(strtol_zero_auto);        EXPECT_STRTOX(1, strtol, "0", 0, 0, -1, 0); break;
->  		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
->  		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
->  		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
-> 
-> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-
+-- 
+Without deviation from the norm, progress is not possible.
