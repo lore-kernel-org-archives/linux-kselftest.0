@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105415;
-	b=S+JoEBwoDli7dlORZQvC+L4eLNZeZ8C/RQ0I0WBNoG7q7LEUuEZJD2oxEEm/pfQZMug+
-	 SLcuk97bDSY+3xxu2Hm+ojNsRqOtLtqobZ7GbFQtpV3CnllgRjfxXMnP6/1Fma0J4rwal
-	 /BCK+0hnzMSK11UJeckUrmpxUtrH0iKf6+KSsp+u5SHf6g4DDIRKVtOeoBBsepidI+54o
-	 tesMge3wgr7hGWmUxxgfwdKB2BwhgrCggYa3rkdMhBRYNq4F0IMShfUsO+mx71/EkCspP
-	 i/ITy/XksKpcQ3cwISxXk/pJQkJOJgtWZHjlyNul1sZymkBIHEtFEQx3BdctfGuJB5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105415;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798105944;
+	b=c6Lekq4sqfCe5+dP1kuB4TNJprTbgR6fKq8rpgxuhnlDedP2k2KnK6HwgNLK0rMzcxoJ
+	 WdamKDoAMv7Hv0lU7iyRU1PXnoyeMGThzmSKs40ENatfzgHp+ZBpjXgB/PzrWs/C3Qs3n
+	 oD0u6uxZ2u6i2AqqHq3+rLtlCCe7BiaN4zxlrz0meaml5swFyupOeW4K/1Q0p02fUn8u1
+	 qno8PnR6eT7UhShy2qt4Oz5f0Po20HxlLjH6H8ANXI0ZQ0tBZMMUMZjkUILRja/73wqHV
+	 TXXwzOv98faaKefFDDY57wNdvQ9PYsPt3x5xFJPGpOFwhZTzklkZhzHHadShhua0SSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105944;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rR1V7mP+Ew4RYcf6pU9S1rVDjwUInKqMRTXp38FoEJA=;
-	b=AHLoc7hFuK/ZORFFetNKfdkCluIJ0Aj0hOuAdF/c6iRo7MpdTC9hvrgn1kr5WPNq+6tO
-	 8kIfyLtYwTl6okFdjoD40jRCXYdaiID0xNxHm2vKac/XcqjOlY8axjJfdUOmF3MfGwGvz
-	 McjrmPAEMxEDddBC+Oeh3K82F+h/x8nRrkrHX+QezsI1ryiDt5APv8YnBGFOx173JRtDx
-	 IJqmHz8Zi5NZ+guxCOV5UuVUz8BajHOK9sDlX2zGq21NPzGkMmLIfRvqiBhJOLqm3m++O
-	 Q/e3t4jJCPxR7HEQHr5MZ32y4jSvRCCDUYF8zS2qAu0cKdBOco1PhT55A4+7DCkxC6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Mhz0kNGjlnqTATyLyZYmzAI6KinYTl4AzNcao2kAz68=;
+	b=mtF+Hhw3DcSOGyFikLBePC3aN5HdQB9h9WYAf5brICkdF/J4u/4tjOLJeqKlHF5JdECh
+	 2MWqXcyWUBrhREASe5J9d4wLYs1W2RClfYGFsJTKkvG0hasdXctD5koz/a7MKQoW4+rYo
+	 D5Xm7I3UGrxaiYKMYdBBaPPj5GbpQJmqXZ2fFpRWuDPDBBcsmr0NmD3e8Tqf3JGEZtlAC
+	 XTqCUhgG7Ec5wTab40yO8+bumTuQDIt6R67OLIrvG2EyCApA0KpFqRNbaNRdBgnSIXKW9
+	 5sXnM8++R2ouuYbHhCT2VlpEMuNgvK5f+Bl7Uf+UFnKZv1cRsdsRol08xm691NT+s0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDXZVsRX;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtewLjIY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0E7606A31F
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 09:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0E7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E48606A31F
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 09:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E48606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDXZVsRX
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f76f7542edso19241365ad.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 01:43:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dtewLjIY
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6820cdfc8dcso2540245d50.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 01:52:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798105943; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KsQERRRgh0aUj4K/Be6YIc8wO7fsYUxJIpaasJkpF1DqcEaHXq2RHvj5M3/qOrD4SD
+         7qsVpKJHTPKcWY8pZIxFJjkRB6ubY9atx08YgvZfD0lciYmavjFgHIcs+dKPIlZPA+wd
+         cnVA01ofTkvE4IyUZZ0PT8t5jvJJ9XDMlDDXSPjhGPO9QkFBXOufKkyAAluz6IJ/rUJ2
+         wmhHELrM8R/iTF2Me5+x974EinUz745S1W5xRAtp1G+THaAdqYaH2caxHBdGzelPHdPf
+         gky4+5S4Cg0kiQlxP4BMhxEkPnY4LnZuCLuZRZdmyHY3Avh6RJdJr3Z/auyMHZhouHtz
+         N44g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Mhz0kNGjlnqTATyLyZYmzAI6KinYTl4AzNcao2kAz68=;
+        fh=lQvMpgGnws7kT7dk6ypX+oRzOeTgosegRNkIjAsEpuw=;
+        b=j/H+gqWis9CEoRmgtK+sRd47icT92a/fVXwKyZdzrKS6MATLe2rPA/ad7ahX+2TOio
+         NNsPcwmPj+t23eUsnIHs1oa2qDjJiOgsDuJJNTDuT8A1V+qyoMCtkDHofyQu1y1oHEbm
+         WfiMbV+pKIi4r0D1LSQnseWOm1xXlYevmzdsexbM54OpY3teHT+id7wE93jXZNS53yhs
+         h77fhPHd88EYxoonq9cIS0l6cWgAcpG5rvUzCL15AIkXquMr3T6OYvRMyC/6zKz7PBDh
+         PkbYvvw7ObCFvLBShsavURPj1BCKRFahVrfwg94UPr1DsTegoorSs+sTsQbVtw568tg+
+         bWjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798105413; x=1798710213; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rR1V7mP+Ew4RYcf6pU9S1rVDjwUInKqMRTXp38FoEJA=;
-        b=nDXZVsRXE7J4y7+PMxodhfFaw1SFUTi6Mn6eMFSSLKlK6OiUTRHlIYTqGoAnvW48iL
-         BKXY1xy9eYa+0sWQ2Lq1ji8gD6N/COpGjd7ByV4tMtxp+im/fz5J1XqXrLbO5M0ZxVT7
-         /Jpn4O4GSrMf+TUYFrCoysoetMqElChVWj5Pw/NRZlVtq58W1AGWNRdDFI4uN9VIfHSa
-         Ut2hpFVbUbv44ef2i6dCudN31T6SSQ19/yinB//M5MIa1B664KJX9SjQf9GCMteFISF8
-         g/Y355AwiZnesVZ5cht97eMlRYxKASUiELfAkq4Yay5UuB6LD9MFaDr5tf3pzh4xujlZ
-         0U0w==
+        d=gmail.com; s=20260707; t=1798105943; x=1798710743; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mhz0kNGjlnqTATyLyZYmzAI6KinYTl4AzNcao2kAz68=;
+        b=dtewLjIYdr2ptCvKX1/h3q8vdCYkXBRLyaCVg7v63gVakPzVqJzNGj8Cw8zKtpbmR9
+         lIoRmb64tKxIekncZsG6aYAu15iGRBaVb3HGddoHTyEaC3LYbWdIbYPMdM6Az4OFxiDH
+         NtGQDb686XZFiTgdybqnjSJa/uaW428KH9qkuAGh6e4bOgi+pyir9mSKuMUefIhduzV3
+         36OX2luVyAOeC6gyR4JMkwHrpYjMul263KMcEK1ohNA7LrWWK2EKUSfF2uhv3ekG9W0w
+         VVmtlC5uIOuaBipj3wiotmjhL8L5qn9zEYWnDHUFgH+xCTdg5Uxq24as3m4YnLLitdVW
+         KF2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798105413; x=1798710213;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rR1V7mP+Ew4RYcf6pU9S1rVDjwUInKqMRTXp38FoEJA=;
-        b=BjnG07zwDBY/K9nPcapjk6i6BRPW826kfMLGeLadG1DmeQu2Mmh7S+SUPHHSUwb07A
-         6BakxKF4zT64tltr2qen8VMW9c8m9jHWNC03/YCDzaqLw6+rfgrxuZdmwYM/nMoIGM21
-         BCaAHYctTQI2+0sa0ExJ3lBKOT9Kq//J8shuLdYuCMBNdB7KOVfXuSimRhtpWJqy1iM4
-         Rdl2qqTFpmrrWHbtO+V8QdTkuyGnGUSU1vyJiEc4ltGo4IsZOIbBQ2aruNkWPQ3jGoku
-         1RwVtQ07B2HAPZPZZVv9wx0Zfav409nNKiZZ7eNNSjN+bF+ZsMMd62Grg/YyD2GQr8m/
-         FQwQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/CFZoCukeiA7yruy+zDIt6Tnlqh4OUbVXNQph3NoWmE+5lrSRjBeos7D5jjpVltotyBI4zpaJHjIcbs9RPE0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUdAy+cbL35jznyeBBLcty2XwMcD7KkiPl6DfUHX9d2GS9cFJu
-	ElmiYExEuSs4dmcVILLs4SHH2HvxNG7TBNjI27+n2Z5YdMy1HwOVefrv
-X-Gm-Gg: AZFdTZclpzpqzAZugZJ2+EpFCTzVAlZYJs57YSy6nDmqqO1wm1R8Ko/1QxKczaoJ9dX
-	Jzbmlq+t+bnelT8+jZd3zE2jfwslctOUJqnL9hTvJHZTjHjzNX1BBT6ILPTflXKdeBWpbdalzPU
-	gvp+uhkWyah65ISZWZyL0Je8clP16EvEi9X5p7QgDvhHMe59YtiXF9ksi9XEvLrIeSz7hjpNkoT
-	bM6Hvm22dpanIAKqHnaFXwKZqiVU21r5/Hp118pVfFnpMSKeD5DrsttRVQa6vHVflsjiLzoH9Gf
-	5pek0E1Al3u9z0nw27+OMnDGZ8Sm/vGW7XLUc7zHl2LDUcCk7DPqMHGv9Hsh3pJydBOYKRSq1lx
-	mOMQcVK6VEU7zp9lXJSnVh+jJ23Nitse1+MHInutC1GtBU3sJSMCDoG0XYPqacPQqzbmJstdjm6
-	PMgw8+qrRVHkYE6XXlNyK/boJi7s1UrLYipp24IxUtwfrJpF55nretWUaIe9tXDo2Og7GyPnLdb
-	AsqoPvSW4P0WdkfISLvaqIMSkWLx5JROldk15fEu5Ha9mRpwDf4l+0hSotOqpcd86V78XEbL6++
-	3UIYox6oFEj7Z5AUzzF/wcqs7fmT2jxvHY/V65a4JgO68CnZYuCUHRLyhL6rycMpuQZsmaih2Mb
-	P2x1xABXvTj+vzbVnjUkATDowofPq9g==
-X-Received: by 2002:a17:902:f688:b0:2ef:f37c:723 with SMTP id d9443c01a7336-2f7722f8414mr78741425ad.9.1798105413340;
-        Thu, 24 Dec 2026 01:43:33 -0800 (PST)
-Received: from a-virtual-machine.localdomain ([218.194.32.161])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm78859135ad.34.2026.12.24.01.43.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:43:33 -0800 (PST)
-From: "Yuhang.chen" <yhchen312@gmail.com>
-To: anup@brainfault.org
-Cc: atish.patra@linux.dev,
-	palmer@dabbelt.com,
-	pjw@kernel.org,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	pbonzini@redhat.com,
-	shuah@kernel.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	zhouquan@iscas.ac.cn,
-	"Yuhang.chen" <yhchen312@gmail.com>
-Subject: [PATCH v3 2/2] RISC-V: KVM: selftests: Add PMU event filter test
-Date: Thu, 24 Dec 2026 17:43:11 +0800
-Message-Id: <20261224094311.1032167-3-yhchen312@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224094311.1032167-1-yhchen312@gmail.com>
-References: <20261224094311.1032167-1-yhchen312@gmail.com>
+        d=1e100.net; s=20260707; t=1798105943; x=1798710743;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Mhz0kNGjlnqTATyLyZYmzAI6KinYTl4AzNcao2kAz68=;
+        b=ouMQtBxfMALcTVYCNSrvzn3fuKPRlZnpji1frS2leP6JRj9msdCHJkEZ5LJRjMn0Oa
+         uBD//oPvIheAVUGglaUxiX3+nhnpQ6UUq/qI9wZEEJAXXNn3dV+FVEwlOH2Ksffe1fAJ
+         n+f5MRAclD+S/s34mx/rWIOqqQQyRtPYH0yXbr95/+ZoylQsaBpUMTeP4rg7FSdOyQ6Y
+         ncoi2mstxVqAHQKbBwN3MhMzty6uGo2PpoZ5KtbfX6RBbjY+Fp3mW6A6Da98JupdR//J
+         b8TtWyW+pD1DCOaG9Y0KTb20fktOMeMMMxPYeziq3IwL+pYLXQreqg2oFTnODp6MYi0I
+         qWpg==
+X-Forwarded-Encrypted: i=1; AL+hErEgSnobuVn/RGM+zPGKTOlByahnGYEbyRtV0Ps5q50uHt8+fff4BYA685hQFez8JN0ttLpbllaCD+6Vga6mRrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsBOAnYPqQZEMZzatTU+ob6l/4gmDrIQz38L/2fpDUTwx0JB+c
+	kkcWtuT9yxjnQXYBCUZLscj/+Jnj2wvn31ok4JUa30cmM4G3h9NT18z12wJ8p3Y+bcpNMKJNtIa
+	U/Uu9QF0W2vdu+eSjo1lfq7QKH7YXUm4=
+X-Gm-Gg: AZFdTZc7Xs5chyJLikRRPGeuteHNWbPFJEO0PBIxICYqR9U4W9a+U7Yb6CBgns/3hlG
+	9e0Ou/LWmjdlQrG2M1pNRwwYYK3vxSodKLyzkcjU+gaCAmcX9RGMOlRtVQGee5ZG51vvWo5vYM4
+	x07NSF8HVN9slDlnmBZrX9jZemq/RdWzQMutQGaygLKbXzL+Cz//Hce7ApXP+8X6aM/j2W6zHfF
+	2/ALhlYdJPMb4DFBat91Q6vpz62pEQTLSvdqKoJDFI5FeN1Jgyz7S/ELu7HMYhb4/xQ1zeAUPht
+	ZqAp+u0yxU+wy8b1UV8M+MPHvP11qx7e3acP0LrCq4IMTGaOQ8kS5jJiKRBzEOyT+KGhlH7316c
+	SPBkodG3i28u3VHfE9qty4mRmnxRXjgDimWMiM3LdDH+O7aZq2tFg+i5GBeqdBqfRHb3sTepanw
+	CznvJuGmrGtcyP5W1/zbmpmQaCyFF+krB4JT9QX6eki+ksnfUm8qILqNodB288wu8RYvkeMJwY6
+	LkvPDXisgdKa1vPw/YtahjwrcVqskZiOVHjlAhf8f3VbKDfTdppd4J2AzaS1ZaMI7zM24He5w==
+X-Received: by 2002:a05:690e:b88:b0:680:a868:925c with SMTP id
+ 956f58d0204a3-6820e999253mr2970464d50.6.1798105943137; Thu, 24 Dec 2026
+ 01:52:23 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,633 +105,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <ayx9Xleg8a1r-CaI@fedora> <20261224065001.652-1-goodmandqp@gmail.com>
+ <ayzgm8O3v1Dr4KZn@fedora>
+In-Reply-To: <ayzgm8O3v1Dr4KZn@fedora>
+From: qipeng ding <goodmandqp@gmail.com>
+Date: Thu, 24 Dec 2026 18:52:11 +0900
+X-Gm-Features: Aa3M54qUXxRM_9YoSjAVtmgNEEWuYBmIAeNVaxJSIv-dGfk0hJK8e8PEuiawDRw
+Message-ID: <CABgadCsBr0j7agu0NhYUuxBubp2uioK9xDffN-goWhhqSPLJuQ@mail.gmail.com>
+Subject: Re: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
+To: hangbin.liu@linux.dev
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Test the RISC-V KVM PMU event filter for hardware, Instructions, RAW,
-RAWv2, and firmware event encodings.
+On Thu, Dec 24, 2026 at 05:06:35PM +0800, Hangbin Liu wrote:
+> Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Synchronize each test stage into Guest memory. Instructions uses fixed
-Counter 2, while RAW and RAWv2 discover a programmable counter through SBI
-PMU counter queries. Successful configurations are explicitly started and
-stopped with RESET, with each SBI result checked.
+Thank you for the review, Hangbin.
 
-Cover equal RAW/RAWv2 indexes with different event_data, ALLOW/DENY
-behavior, firmware code ranges, invalid Guest SBI requests and ioctl
-arguments, and filter replacement state preservation. Unsupported events
-skip only the corresponding runtime case.
+I also looked into the two medium-severity findings in Sashiko's
+review of v1. I reproduced both on v2 using the actual test script
+with mocked namespace setup and external commands:
 
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Yuhang.chen <yhchen312@gmail.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../kvm/riscv/pmu_event_filter_test.c         | 588 ++++++++++++++++++
- 2 files changed, 589 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
+- With -t 'arp help', the script can return 0 after a verifier failure.
+- A later setup abort returning 4 (SKIP) or 2 (XFAIL) can mask an
+  earlier failure.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d76..84e167247 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -235,6 +235,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- 
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
-+TEST_GEN_PROGS_riscv += riscv/pmu_event_filter_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
-diff --git a/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c b/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
-new file mode 100644
-index 000000000..c40dc4f56
---- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
-@@ -0,0 +1,588 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test KVM_SET_PMU_EVENT_FILTER for SBI PMU events on RISC-V.
-+ */
-+#include <errno.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <linux/perf_event.h>
-+
-+#include "kvm_util.h"
-+#include "test_util.h"
-+#include "processor.h"
-+#include "ucall_common.h"
-+#include "sbi.h"
-+
-+#define EV_CYCLES SBI_PMU_HW_CPU_CYCLES
-+#define EV_INSTR SBI_PMU_HW_INSTRUCTIONS
-+#define EV_RAW 0x20000
-+#define EV_RAWV2 0x30000
-+#define MAX_EVENTS 256
-+
-+static_assert(sizeof(struct kvm_pmu_event) == 16);
-+static_assert(offsetof(struct kvm_pmu_event_filter, events) == 16);
-+
-+enum test_stage {
-+	STAGE_CYCLES,
-+	STAGE_INSTRUCTIONS,
-+	STAGE_RAW_A,
-+	STAGE_RAW_B,
-+	STAGE_RAWV2_A,
-+	STAGE_RAWV2_B,
-+	STAGE_BAD_ZERO,
-+	STAGE_BAD_RAW_CODE,
-+	STAGE_BAD_RAWV2_CODE,
-+	STAGE_BAD_INDEX_HIGH,
-+	STAGE_BAD_HW_DATA,
-+	STAGE_BAD_CACHE_DATA,
-+	STAGE_BAD_CACHE_ID,
-+	STAGE_BAD_CACHE_OP,
-+	STAGE_BAD_FW_DATA,
-+	STAGE_BAD_FW_RESERVED,
-+	STAGE_BAD_FW_RESERVED_LAST,
-+	STAGE_FW_IMPL_UNSUPPORTED,
-+	STAGE_FW_IMPL_LAST_UNSUPPORTED,
-+	STAGE_FW_PLATFORM_UNSUPPORTED,
-+	STAGE_FW_STANDARD,
-+	STAGE_BAD_FW_IMPL_DATA,
-+	STAGE_BAD_FW_IMPL_LAST_DATA,
-+	STAGE_BAD_FW_PLATFORM_DATA,
-+	STAGE_BAD_RAW_DATA,
-+	STAGE_BAD_RAWV2_DATA,
-+};
-+
-+static unsigned int guest_stage;
-+
-+static int guest_find_programmable_counter(void)
-+{
-+	struct sbiret ret;
-+	union sbi_pmu_ctr_info info;
-+	unsigned long count, i;
-+
-+	ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_NUM_COUNTERS,
-+			0, 0, 0, 0, 0, 0);
-+	GUEST_ASSERT_EQ(ret.error, SBI_SUCCESS);
-+	count = ret.value;
-+
-+	for (i = 3; i < count; i++) {
-+		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO,
-+				i, 0, 0, 0, 0, 0);
-+		if (ret.error || ret.value == -1)
-+			continue;
-+		info.value = ret.value;
-+		if (info.type == SBI_PMU_CTR_TYPE_HW)
-+			return i;
-+	}
-+
-+	return -1;
-+}
-+
-+static int guest_find_firmware_counter(void)
-+{
-+	struct sbiret ret;
-+	union sbi_pmu_ctr_info info;
-+	unsigned long count, i;
-+
-+	ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_NUM_COUNTERS,
-+			0, 0, 0, 0, 0, 0);
-+	if (ret.error)
-+		return -1;
-+	count = ret.value;
-+	for (i = 0; i < count; i++) {
-+		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO,
-+				i, 0, 0, 0, 0, 0);
-+		if (ret.error)
-+			continue;
-+		info.value = ret.value;
-+		if (info.type == SBI_PMU_CTR_TYPE_FW)
-+			return i;
-+	}
-+	return -1;
-+}
-+
-+static void guest_code(void)
-+{
-+	for (;;) {
-+		struct sbiret ret, start, stop;
-+		unsigned long event_idx = EV_CYCLES;
-+		unsigned long event_data = 0;
-+		unsigned long ctr_base = 0, ctr_mask = 1, flags = 0;
-+		int programmable_ctr;
-+
-+		switch (READ_ONCE(guest_stage)) {
-+		case STAGE_INSTRUCTIONS:
-+			event_idx = EV_INSTR;
-+			ctr_base = 2;
-+			ctr_mask = 1;
-+			break;
-+		case STAGE_FW_STANDARD:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
-+				SBI_PMU_FW_MISALIGNED_LOAD;
-+			programmable_ctr = guest_find_firmware_counter();
-+			if (programmable_ctr < 0) {
-+				GUEST_SYNC1(SBI_ERR_NOT_SUPPORTED);
-+				continue;
-+			}
-+			ctr_base = programmable_ctr;
-+			ctr_mask = 1;
-+			break;
-+		case STAGE_RAW_A:
-+			event_idx = EV_RAW;
-+			event_data = 1;
-+			goto raw_event;
-+		case STAGE_RAW_B:
-+			event_idx = EV_RAW;
-+			event_data = 2;
-+			goto raw_event;
-+		case STAGE_RAWV2_A:
-+			event_idx = EV_RAWV2;
-+			event_data = 1;
-+			goto raw_event;
-+		case STAGE_RAWV2_B:
-+			event_idx = EV_RAWV2;
-+			event_data = 2;
-+raw_event:
-+			programmable_ctr = guest_find_programmable_counter();
-+			if (programmable_ctr < 0) {
-+				GUEST_SYNC1(SBI_ERR_NOT_SUPPORTED);
-+				continue;
-+			}
-+			ctr_base = programmable_ctr;
-+			ctr_mask = 1;
-+			break;
-+		case STAGE_BAD_ZERO:
-+			event_idx = 0;
-+			break;
-+		case STAGE_BAD_RAW_CODE:
-+			event_idx = EV_RAW | 1;
-+			event_data = 2;
-+			break;
-+		case STAGE_BAD_RAWV2_CODE:
-+			event_idx = EV_RAWV2 | 1;
-+			event_data = 2;
-+			break;
-+		case STAGE_BAD_INDEX_HIGH:
-+			event_idx = EV_CYCLES | BIT(20);
-+			break;
-+		case STAGE_BAD_HW_DATA:
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_CACHE_DATA:
-+			event_idx = SBI_PMU_EVENT_TYPE_CACHE << 16;
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_CACHE_ID:
-+			event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
-+				(PERF_COUNT_HW_CACHE_MAX << 3);
-+			break;
-+		case STAGE_BAD_CACHE_OP:
-+			event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
-+				(PERF_COUNT_HW_CACHE_OP_MAX << 1);
-+			break;
-+		case STAGE_BAD_FW_DATA:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
-+				SBI_PMU_FW_MISALIGNED_LOAD;
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_FW_RESERVED:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 22;
-+			break;
-+		case STAGE_BAD_FW_RESERVED_LAST:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 255;
-+			break;
-+		case STAGE_FW_IMPL_UNSUPPORTED:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256;
-+			break;
-+		case STAGE_FW_IMPL_LAST_UNSUPPORTED:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534;
-+			break;
-+		case STAGE_FW_PLATFORM_UNSUPPORTED:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535;
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_FW_IMPL_DATA:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256;
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_FW_IMPL_LAST_DATA:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534;
-+			event_data = 1;
-+			break;
-+		case STAGE_BAD_FW_PLATFORM_DATA:
-+			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535;
-+			event_data = 1ULL << 62;
-+			break;
-+		case STAGE_BAD_RAW_DATA:
-+			event_idx = EV_RAW;
-+			event_data = 1ULL << 48;
-+			break;
-+		case STAGE_BAD_RAWV2_DATA:
-+			event_idx = EV_RAWV2;
-+			event_data = 1ULL << 56;
-+			break;
-+		default:
-+			break;
-+		}
-+
-+		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_CFG_MATCH,
-+				ctr_base, ctr_mask, flags, event_idx,
-+				event_data, 0);
-+		if (ret.error) {
-+			GUEST_SYNC1(ret.error);
-+			continue;
-+		}
-+
-+		start = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START,
-+				  ret.value, 1, 0, 0, 0, 0);
-+		GUEST_ASSERT_EQ(start.error, SBI_SUCCESS);
-+		stop = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
-+				 ret.value, 1, SBI_PMU_STOP_FLAG_RESET,
-+				 0, 0, 0);
-+		GUEST_ASSERT_EQ(stop.error, SBI_SUCCESS);
-+		GUEST_SYNC1(SBI_SUCCESS);
-+	}
-+}
-+
-+static struct kvm_pmu_event_filter *
-+build_filter(__u32 action, const struct kvm_pmu_event *events, __u32 nevents)
-+{
-+	struct kvm_pmu_event_filter *filter;
-+	size_t size = sizeof(*filter) + (size_t)nevents * sizeof(*events);
-+
-+	filter = calloc(1, size);
-+	TEST_ASSERT(filter, "calloc(pmu_event_filter)");
-+	filter->action = action;
-+	filter->nevents = nevents;
-+	if (nevents && events)
-+		memcpy(filter->events, events, nevents * sizeof(*events));
-+	return filter;
-+}
-+
-+static int try_set_filter(struct kvm_vm *vm, __u32 action,
-+			  const struct kvm_pmu_event *events, __u32 nevents)
-+{
-+	struct kvm_pmu_event_filter *filter = build_filter(action, events, nevents);
-+	int ret;
-+
-+	errno = 0;
-+	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
-+
-+	free(filter);
-+	return ret;
-+}
-+
-+static void set_filter(struct kvm_vm *vm, __u32 action,
-+		       const struct kvm_pmu_event *events, __u32 nevents)
-+{
-+	int ret;
-+
-+	errno = 0;
-+	ret = try_set_filter(vm, action, events, nevents);
-+	TEST_ASSERT_EQ(ret, 0);
-+}
-+
-+static long run_stage(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
-+		      enum test_stage stage)
-+{
-+	struct ucall uc;
-+
-+	write_guest_global(vm, guest_stage, stage);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-+	return (long)uc.args[0];
-+}
-+
-+static void test_filter_case(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
-+			     enum test_stage stage, __u32 action,
-+			     const struct kvm_pmu_event *events, __u32 nevents,
-+			     long expected, const char *name)
-+{
-+	long actual;
-+
-+	set_filter(vm, action, events, nevents);
-+	actual = run_stage(vm, vcpu, stage);
-+	TEST_ASSERT_EQ(actual, expected);
-+	pr_info("%s: result=%ld\n", name, actual);
-+}
-+
-+static void test_invalid_guest_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	static const enum test_stage invalid_stages[] = {
-+		STAGE_BAD_ZERO,
-+		STAGE_BAD_RAW_CODE,
-+		STAGE_BAD_RAWV2_CODE,
-+		STAGE_BAD_INDEX_HIGH,
-+		STAGE_BAD_HW_DATA,
-+		STAGE_BAD_CACHE_DATA,
-+		STAGE_BAD_CACHE_ID,
-+		STAGE_BAD_CACHE_OP,
-+		STAGE_BAD_FW_DATA,
-+		STAGE_BAD_FW_RESERVED,
-+		STAGE_BAD_FW_RESERVED_LAST,
-+		STAGE_BAD_FW_IMPL_DATA,
-+		STAGE_BAD_FW_IMPL_LAST_DATA,
-+		STAGE_BAD_FW_PLATFORM_DATA,
-+		STAGE_BAD_RAW_DATA,
-+		STAGE_BAD_RAWV2_DATA,
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(invalid_stages); i++)
-+		TEST_ASSERT_EQ(run_stage(vm, vcpu, invalid_stages[i]),
-+			       SBI_ERR_INVALID_PARAM);
-+	pr_info("invalid guest event_idx/event_data requests rejected\n");
-+}
-+
-+static void test_invalid_filters(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	const struct kvm_pmu_event cycles = { .event_idx = EV_CYCLES };
-+	struct kvm_pmu_event invalid = { 0 };
-+	struct kvm_pmu_event_filter *filter;
-+	static const struct kvm_pmu_event invalid_events[] = {
-+		{ .event_idx = 0 },
-+		{ .event_idx = EV_RAW | 1 },
-+		{ .event_idx = EV_RAWV2 | 1 },
-+		{ .event_idx = EV_CYCLES | BIT(20) },
-+		{ .event_idx = EV_RAW, .event_data = 1ULL << 48 },
-+		{ .event_idx = EV_RAWV2, .event_data = 1ULL << 56 },
-+		{ .event_idx = EV_CYCLES, .event_data = 1 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16), .event_data = 1 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
-+			SBI_PMU_FW_MISALIGNED_LOAD, .event_data = 1 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 22 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 255 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256,
-+			.event_data = 1 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534,
-+			.event_data = 1 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
-+			.event_data = 1ULL << 62 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
-+			(PERF_COUNT_HW_CACHE_MAX << 3) },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
-+			(PERF_COUNT_HW_CACHE_OP_MAX << 1) },
-+	};
-+	unsigned int i;
-+	int ret;
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, &cycles, 1);
-+
-+	ret = try_set_filter(vm, 2, &cycles, 1);
-+	TEST_ASSERT(ret < 0 && errno == EINVAL, "invalid action accepted");
-+
-+	filter = build_filter(KVM_PMU_EVENT_ACTION_ALLOW, &cycles, 1);
-+	filter->pad[0] = 1;
-+	errno = 0;
-+	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
-+	free(filter);
-+	TEST_ASSERT(ret < 0 && errno == EINVAL, "filter padding accepted");
-+	filter = build_filter(KVM_PMU_EVENT_ACTION_ALLOW, &cycles, 1);
-+	filter->pad[1] = 1;
-+	errno = 0;
-+	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
-+	free(filter);
-+	TEST_ASSERT(ret < 0 && errno == EINVAL, "filter pad[1] accepted");
-+
-+	invalid = cycles;
-+	invalid.pad = 1;
-+	ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &invalid, 1);
-+	TEST_ASSERT(ret < 0 && errno == EINVAL, "event padding accepted");
-+
-+	for (i = 0; i < ARRAY_SIZE(invalid_events); i++) {
-+		errno = 0;
-+		ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW,
-+				     &invalid_events[i], 1);
-+		TEST_ASSERT(ret < 0 && errno == EINVAL,
-+			    "invalid event %u accepted, ret=%d errno=%d",
-+			    i, ret, errno);
-+		TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_CYCLES),
-+			       SBI_ERR_NOT_SUPPORTED);
-+	}
-+
-+	errno = 0;
-+	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER,
-+			 (struct kvm_pmu_event_filter *)-1UL);
-+	TEST_ASSERT(ret < 0 && errno == EFAULT, "invalid user pointer accepted");
-+
-+	errno = 0;
-+	ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, MAX_EVENTS + 1);
-+	TEST_ASSERT(ret < 0 && errno == E2BIG, "oversized filter accepted");
-+
-+	/* Rejected replacements leave the previously installed DENY active. */
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_CYCLES), SBI_ERR_NOT_SUPPORTED);
-+	pr_info("invalid ioctl filters rejected and previous filter retained\n");
-+}
-+
-+static void test_instructions(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
-+			      const struct kvm_pmu_event *instructions)
-+{
-+	long probe;
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
-+	probe = run_stage(vm, vcpu, STAGE_INSTRUCTIONS);
-+	if (probe) {
-+		pr_info("Instructions probe failed (%ld), SKIP positive case\n",
-+			probe);
-+		test_filter_case(vm, vcpu, STAGE_CYCLES,
-+				 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
-+				 SBI_ERR_NOT_SUPPORTED,
-+				 "ALLOW instructions rejects cycles");
-+		return;
-+	}
-+
-+	test_filter_case(vm, vcpu, STAGE_INSTRUCTIONS,
-+			 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
-+			 SBI_SUCCESS, "ALLOW instructions");
-+	test_filter_case(vm, vcpu, STAGE_CYCLES,
-+			 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
-+			 SBI_ERR_NOT_SUPPORTED, "ALLOW instructions rejects cycles");
-+	test_filter_case(vm, vcpu, STAGE_INSTRUCTIONS,
-+			 KVM_PMU_EVENT_ACTION_DENY, instructions, 1,
-+			 SBI_ERR_NOT_SUPPORTED, "DENY instructions");
-+	test_filter_case(vm, vcpu, STAGE_CYCLES,
-+			 KVM_PMU_EVENT_ACTION_DENY, instructions, 1,
-+			 SBI_SUCCESS, "DENY instructions permits cycles");
-+}
-+
-+static void test_firmware_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	const struct kvm_pmu_event impl = {
-+		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256,
-+	};
-+	const struct kvm_pmu_event impl_last = {
-+		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534,
-+	};
-+	const struct kvm_pmu_event platform = {
-+		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
-+		.event_data = 1,
-+	};
-+	const struct kvm_pmu_event standard = {
-+		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
-+			SBI_PMU_FW_MISALIGNED_LOAD,
-+	};
-+	const struct kvm_pmu_event valid_firmware[] = {
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534 },
-+		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
-+		  .event_data = 1 },
-+	};
-+	long result;
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(valid_firmware); i++) {
-+		errno = 0;
-+		ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW,
-+				     &valid_firmware[i], 1);
-+		TEST_ASSERT_EQ(ret, 0);
-+	}
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_RESERVED),
-+		       SBI_ERR_INVALID_PARAM);
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_RESERVED_LAST),
-+		       SBI_ERR_INVALID_PARAM);
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_IMPL_DATA),
-+		       SBI_ERR_INVALID_PARAM);
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_IMPL_LAST_DATA),
-+		       SBI_ERR_INVALID_PARAM);
-+	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_PLATFORM_DATA),
-+		       SBI_ERR_INVALID_PARAM);
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &impl, 1);
-+	result = run_stage(vm, vcpu, STAGE_FW_IMPL_UNSUPPORTED);
-+	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &impl_last, 1);
-+	result = run_stage(vm, vcpu, STAGE_FW_IMPL_LAST_UNSUPPORTED);
-+	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &platform, 1);
-+	result = run_stage(vm, vcpu, STAGE_FW_PLATFORM_UNSUPPORTED);
-+	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &standard, 1);
-+	result = run_stage(vm, vcpu, STAGE_FW_STANDARD);
-+	if (!result) {
-+		test_filter_case(vm, vcpu, STAGE_FW_STANDARD,
-+				 KVM_PMU_EVENT_ACTION_DENY, &standard, 1,
-+				 SBI_ERR_NOT_SUPPORTED, "DENY standard firmware event");
-+		pr_info("standard firmware event ALLOW/DENY executed\n");
-+	} else {
-+		pr_info("standard firmware runtime returned %ld, SKIP\n", result);
-+	}
-+	pr_info("Firmware encoding boundaries and unsupported Guest requests tested\n");
-+}
-+
-+static void test_raw_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
-+			    bool rawv2)
-+{
-+	struct kvm_pmu_event event_a = {
-+		.event_idx = rawv2 ? EV_RAWV2 : EV_RAW,
-+		.event_data = 1,
-+	};
-+	struct kvm_pmu_event event_b = {
-+		.event_idx = rawv2 ? EV_RAWV2 : EV_RAW,
-+		.event_data = 2,
-+	};
-+	enum test_stage stage_b = rawv2 ? STAGE_RAWV2_B : STAGE_RAW_B;
-+	const char *kind = rawv2 ? "RAWv2" : "RAW";
-+	long probe;
-+
-+	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
-+	probe = run_stage(vm, vcpu, stage_b);
-+	if (probe) {
-+		pr_info("%s event_data=2 probe returned SBI error %ld, SKIP\n",
-+			kind, probe);
-+		return;
-+	}
-+
-+	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_ALLOW,
-+			 &event_a, 1, SBI_ERR_NOT_SUPPORTED,
-+			 rawv2 ? "RAWv2 ALLOW A denies B" : "RAW ALLOW A denies B");
-+	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_DENY,
-+			 &event_a, 1, SBI_SUCCESS,
-+			 rawv2 ? "RAWv2 DENY A allows B" : "RAW DENY A allows B");
-+	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_ALLOW,
-+			 &event_b, 1, SBI_SUCCESS,
-+			 rawv2 ? "RAWv2 ALLOW B" : "RAW ALLOW B");
-+	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_DENY,
-+			 &event_b, 1, SBI_ERR_NOT_SUPPORTED,
-+			 rawv2 ? "RAWv2 DENY B" : "RAW DENY B");
-+	pr_info("%s event_data distinction executed using event_data 1 and 2\n", kind);
-+}
-+
-+int main(void)
-+{
-+	const struct kvm_pmu_event cycles = { .event_idx = EV_CYCLES };
-+	const struct kvm_pmu_event instructions = { .event_idx = EV_INSTR };
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PMU_EVENT_FILTER));
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+
-+	if (run_stage(vm, vcpu, STAGE_CYCLES)) {
-+		pr_info("baseline cycle event unavailable, SKIP PMU runtime cases\n");
-+		test_invalid_filters(vm, vcpu);
-+		kvm_vm_free(vm);
-+		exit(KSFT_SKIP);
-+	}
-+
-+	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_DENY,
-+			 &cycles, 1, SBI_ERR_NOT_SUPPORTED, "DENY cycles");
-+	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_ALLOW,
-+			 &cycles, 1, SBI_SUCCESS, "ALLOW cycles");
-+	test_instructions(vm, vcpu, &instructions);
-+	test_firmware_events(vm, vcpu);
-+	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_ALLOW,
-+			 NULL, 0, SBI_ERR_NOT_SUPPORTED, "empty ALLOW");
-+	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_DENY,
-+			 NULL, 0, SBI_SUCCESS, "empty DENY clears restriction");
-+
-+	test_raw_events(vm, vcpu, false);
-+	test_raw_events(vm, vcpu, true);
-+	test_invalid_filters(vm, vcpu);
-+	test_invalid_guest_events(vm, vcpu);
-+
-+	kvm_vm_free(vm);
-+	return 0;
-+}
+v2 fixes the original false pass when the test cases complete
+normally. A candidate EXIT trap preserving an already-recorded
+ksft_fail produced the expected exit statuses in seven isolated
+checks. I have not run live namespace tests.
+
+I also checked the v6.1 and v6.6 release tags. Their versions of the
+script lack the lib.sh prerequisites, so a backport would need
+adaptation.
+
+Since v2 already has your Reviewed-by, I would prefer to address
+these remaining exit-status edge cases in a separate follow-up,
+unless you would prefer a v3.
+
+Thanks,
+Qipeng Ding
