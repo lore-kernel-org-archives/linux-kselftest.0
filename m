@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119341;
-	b=VVojT32N02BFbjyKvO9H8bSmD1nUF4eeq6rsYmEXqdKaTQvdo6vICQU6YJk2tRNuXkBV
-	 o1EIgYJCyU1Bn52rHC/wnWnf6EzZPGZGf0MzfdNd9bbnnyJ+jENbrDmKEH2ySIvmT8XWg
-	 +Aaa1uWtg/v03TaR6WoDObL+OPp+wtYRqm4tSO/ucZ7ykw2G2W5Gk9/HlIUFqmmXfdT3d
-	 lTdOXWxzbNj3hQx8LpFsoSYIkbNEfiDkoSTqAEDGWL7doa2UWpP7hn1/0DmLKuIHguMIS
-	 g8omu4BS4RFN7ipyeFSr6tLT1KYzlSrIBNMzt5y6U/bARKhqto6CPC/54FaDEUFtB8g==
+	t=1798120463;
+	b=XkvYR38mD/jPNihj58sBWVBzWMIDutVWDU1QzHb9XHNJxyK/7Sm0F1BmpKVBut76eOsb
+	 5tUgh7fLDvQKXaVQBkC7sPWCzja/3Nli30jSUCVeTmiPrZ4UaMsAPQl1p60yywj///DW7
+	 aa+macwGWa7EoPgs2z/VpGWhHcJ6Y1kT9iKV7SK95cV1hrSHYurNtkWlJ/OY/CyaNmO7L
+	 /6ULI4kalNj5dtcZddeTsJeKizKxCuYvzQTrzy7K/hlNLw+bTM1u6ncAmKJsgLpjs5AHK
+	 XTiTCM6r6NPeiasStJaU44ZR3tON1WlndojtsFj+X2Ew+BEhxTxzvWAi55tU89S2mbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-	b=5ShlhZf/q0tQyuBpkUDic5EYFNemkIODBGDrus3QJY/o5VpwII0aNfYkaF/1KWpYkIcS
-	 Myv2MebOfYqlX1dRCA3IXwAUK7LxFjymVeCgHZS97nxLYZacGUTl91imdBBjT9DNJSRMV
-	 ukcIg6KN5oMu4Tr8+9hvkaMcX83ofX0JMiQje48V7qLSQKfjqEphQboYHprCDuakuvoOT
-	 0sZVFeLxhwlksdNmoW6fyeUfCalHsOeAY/PmNn6Hd9VD38SJbjrpHcHrghUYI1xqaRRv4
-	 uY1bSglHfLVzGRKiMzsfXw8zedsxABljcsE2LmBndVJ/iat5qtu+1iC7XL0wQuWBACg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120463;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A7HGRQhxg7e/bYCdjwKbUa9q9Y24QPPjaKic1dHNeUc=;
+	b=cULMX675Zt8g1cjr1j67zjcXrcGfMfqxcaPQ/ZIPfVFckQc6OaBSlCuvFg4ppXPYlR0H
+	 6+GaPS503xgOPbVakTtB8EsCAy/m8B91d2W88dV7bekaa5EjQpbNRo//83PKpBnZC+zi1
+	 MZwBphp6tx0KuA3W31MtdEmhP84QiC8koPRZTgFO3/g+jXruknK+L7xQHe+1/acb2PQW9
+	 AEPRHWJ6c9C97kHIB3YwXNSr7S3JVwfopcslX++0SEPWd7CUafQ5KSPrFnlInEgm3NDIA
+	 WAlvN9i+UMjUuIy4Tx4ObYJ7mrfM7sQ1U4b3y5qdMDDSDagQxZcpOKrBNwRGy9FoEow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="00/SCY++";
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcgK0Yae;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F5D606A322
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 13:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F5D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B39606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 13:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00/SCY++
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1801241c88.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 05:35:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119340; x=1798724140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-        b=00/SCY++PtGk3pbhwDSBHrFEVpINJFQFKnatVDgonJf9zwjpkwuG8uCQxoGP9yWn39
-         Tq/gafmdHr0bxxxUj1DXgGqaho6qUCRohURPhw+BaKvZqudBVRajMWC+r2HsImFa2cqC
-         +/XRw5ffx03CLMDSiP6fvElzmi59RxlcUyHY9oHvdJRtV99nqlUQJfNs9m+LQ+ZdKnl1
-         nO5B7tqbz3OUdPWnwzs+1Fe3D8pEXFQdYxYOfVqpKcUVRxSpHJD8TDfucY4s5RRsOUm6
-         knDu9fLzxpkkjdlhr2nOaIZupgqZ9aSjcp17Y+i8eIaQJ28fhUVu2OvmAWFX8CXrbD9V
-         mTyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119340; x=1798724140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-        b=d0fvu+kzzTlXr7pwaJSjeqhn5epAsV74kkbYfQo58x5FqvJgAbq0powiihldthtHzg
-         c6fFjkY+6/+XoeC9mSPFQbNH9m3QmtS2Iz3unfTqgg6IuTxYVN5+kstIJ77Oj98F6wOC
-         vPMXoAddomFsAyYnezDxcF+51QUdEGukiS6ny7MzPjlSBp7DRQSkXVvVIexrvxFKdiXZ
-         klRPehTIBBqF4UBH1dqGcj2Ub8zaZ6PcmCgh+SZwtO60szkzVX4fBL88l8ebSPxrO1GQ
-         GZjamMTBy0ef3dRbrCAEioPWm7K7zJoQtMcWjup2IvQK+RwrTnny1/v4BCy3+FFhLCf0
-         rPtA==
-X-Forwarded-Encrypted: i=1; AL+hErFPaOXaER3tKHX48a6Ut/eW34as2QANIeeihhUvPwd1+FwrgWIR2hAlTSsWVye3KPfs7YoW/VzpMWbtJxrF6RE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuFqtCxuETI2YLrGcY1uBXyOCcxwqbEXK3dvuG+e3m3PmZc5cH
-	lO7dnzEBhe6ZY/rYIJPuwrrSI+OUxFZSLSR8g8Kp3IZXZPJjoFjHUygC
-X-Gm-Gg: AZFdTZdptAe4GPy6aFUWVhyPP0HKIPu3casPGQtmKykz1YkE1QniOd8DTQ4mvrPvSCl
-	jfQcfE05l8agBmLjMtPKPy9dcq5DaKMWJv1nVLjrmC01y1hl3tOGc3kO8XQGE0+PToR2xZ1LhYG
-	jrG5097DfYRvRd6fWr1QVnn6l31jV3F1BmtRTtYWi0dRplYUZfPTHacdMwbnj2UY4N+5JB6J3t2
-	tvErV5GctCXx8qQN3EsF25iuXfgufToX5oKtFo+ztGgC1enSWtHFg0wleOZxFNPKQnKZNBr5p/W
-	BRUKOflu9psPXAxoCAn3hL9f98gQzaONJZAZAz3CGNjQN2b8Mpd+8018jsvtRvyl6qMCuxNr0Lf
-	mjrr9svhP2DpBwY6n/auHKm2r9UQo9iQ2+Kigiwx7PIhRmLyx8hQXQQybB+fd2L38D63zOqNuny
-	TQrf0XMql1b+Dik8Xs97mFL0oyzjevqXA0rEIP+7j+/n5VjCy/ZiloXVih5IXUGeGNLirYM5MYW
-	KsN2olIFapejkq02smblITHG043WpgY8LFiMd0YrG4LPix9KP9KSRchQCFcnDZZCfAN94qH6W/c
-	MFHsnLUZkLgQi9jGbW1xsE8XVpgj1/eXSRFdxxoAp3rrhA==
-X-Received: by 2002:a05:701a:cb94:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1c9b7f9cef6mr8404271c88.12.1798119339877;
-        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm48603738c88.12.2026.12.24.05.35.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] tracing/kprobe: Remove stale TODO about module init functions
-Date: Thu, 24 Dec 2026 20:35:30 +0700
-Message-Id: <20261224133530.1386156-2-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261224133530.1386156-1-congnt264@gmail.com>
-References: <20261224133530.1386156-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcgK0Yae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53641F000D9;
+	Thu, 24 Dec 2026 13:54:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798120462;
+	bh=A7HGRQhxg7e/bYCdjwKbUa9q9Y24QPPjaKic1dHNeUc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DcgK0YaeqDEkE8W4uksVZsSU53JJcFkgI/1LrzHGnqG4O5CriS7Z5PcD0vw0mConr
+	 RR7Va5PZmA25SsqDFwnTBoaXDrw1FyE9bmI2aCeP60I7EXd9PpnrYBdZDarlR5asSt
+	 ZAAB8OqNHb9uDYi/00LhObhxeBT+wsfPCjLqpKLSgJSlCYk/BLLDi76O4ElrmhM3L/
+	 BjW69EKb4pcCAUFgn6D+J1FVcvLYUieQjfRNlkXRMPkxXMDsZ++lqBvmHmr7vzPKtK
+	 3ow1JMiaPF5tQnuqFeRjU2x63Ho6e69xMOh5DxURzez9gRWgvB5kDyYMhfxjiX9lwz
+	 B65N+SmU8zj8w==
+Message-ID: <34eca7ac-c965-4287-9e3f-eda03b9b45d8@kernel.org>
+Date: Thu, 24 Dec 2026 14:54:16 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,30 +51,92 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/mm: cow: check malloc() return values and fix
+ memory leaks
+To: SJ Park <sj@kernel.org>
+Cc: Lorenz Barta <lorenz.b.barta@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org
+References: <20261223072347.65676-1-sj@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261223072347.65676-1-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-A kprobe event on a module __init function already works. The module
-notifier registers the probe at MODULE_STATE_COMING, when
-check_kprobe_address_safe() still accepts the init text. The previous
-patch adds a selftest for it. Remove the TODO.
+On 12/23/26 08:23, SJ Park wrote:
+> On Wed, 23 Dec 2026 07:18:19 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+> 
+>> On 12/23/26 03:04, SJ Park wrote:
+> [...]
+>>> Reviewed-by: SJ Park <sj@kernel.org>
+>>
+>> Yet it will be ignored during the holiday season:
+>>
+>> https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+>>
+>> And so should you, because we don't want to encourage flooding us now with
+>> non-urgent stuff (and this one here has priority < 0 ) :)
+> 
+> Ack.  I will pause reviewing non-urgent patches until the end of the holiday
+> season.  Thank you for encouraging calm holidays for everyone, David.
 
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- kernel/trace/trace_kprobe.c | 1 -
- 1 file changed, 1 deletion(-)
+Yes, we all deserve it :)
 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index da80ccd0182a..708082050b15 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
- 			}
- 		}
- 
--		/* TODO: support .init module functions */
- 		ret = traceprobe_split_symbol_offset(symbol, &offset);
- 		if (ret || offset < 0 || offset > UINT_MAX) {
- 			trace_probe_log_err(0, BAD_PROBE_ADDR);
+> 
+> Happy holidays!
+
+To you, too, SJ!
+
 -- 
-2.25.1
+Cheers,
 
+David
