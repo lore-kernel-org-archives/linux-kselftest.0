@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087665;
-	b=wID0gaEdr0KGpyygm+IoGyAFMbim4MNdEVJiNdC0XiCgoXOnaKEq+hEvjddSV4yojvu7
-	 7MuwmTcMjGnFkWluWeQkLW5ej0GeYcdPbL8IBxGfwxs7kCjFheVDrwtiKdVlqQiUJfJoI
-	 ljwvPL5ebGAJuQaqBoZ6WbNiuTv9tYBO9bN6MddieM1YhvQWgSyeNwz1XinP5UwR4PX8R
-	 5O6VoEprT9sTjZOA6LOJO3dc5Gz84cSTCF/7sbBxPUrkKQ1+f4ResTBRNiJ62Dm+/Jsd1
-	 3SsKfMysi1eB/Lj/P8ZAhGOP1yoXpbAA3uC6cfwXZT4ZczK9xLgbB7sfWmdsCEhP06Q==
+	t=1798089047;
+	b=e5nLmee+P2uyjAp8OZPrnPf7hmK0WWhgytoHjA3VsHHWVy7fmewrEGnD0+Vc/IxS8yOg
+	 0KTbOvPok2s7CbxdNLziryeOngicCW21ni0p6urivEyB+fQp2/a+J0c/mBL8H7yjxab2V
+	 Ry5PKLhb1BFttQnwKkyfIJ9qwJlwWoPEUi8OqEQHhv8PPq0ze8PrvdCUGBz9slBK1zbxn
+	 PhYcCYqpi3Jws+Gh0TbdSve6RnQk0YUbi0NU2EhTtpMbTHUFhyt+EKkjMDhB8RQSPD4wt
+	 +l4RGT4y3uzm/dAhIJxtu1J0C0jt/R2nqzd3saCSt9aGT+DRgfsCDWuM+HVJ9d5l5Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089047;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pGPigXTzwkiLKGYz4VwH8JCmZ2UAeRplxu7GyWxhgT4=;
-	b=Z2h2PGsliobpf6VO8d9oi8+cyo16nua6qSIT6ZirFJLs/Zu/DHgL9svTu+rvlGlrbccV
-	 bzrh3SCVGHahZiLoCkwAwMjlcsJM0B672uvBZtiaog3mozOkwYteobf7w1Fa7bzX6/+AN
-	 vqYdz3MbvBgs3lOKmQhF14G7ktG2K4yo5MeNI2p8dKXmURUz6c2ITc3IqCqchXu5ViP43
-	 MSgt4eak/0MMIyN6qfuEyhTf0twNKy9+0+Am5juH2lc+bavE23LGWuQu+8bRCmpv+7Wl3
-	 TzA8TVcdv0QdiMLx8KhclFv6IYBoARbc5ypDNZZOLqaJJxGN/MTrxG6Qqn5JP3s2r8g==
+	bh=BUzuRdBJ7P3T5RNTh+4TmQNCgYtlsJChQIW7QX9yVGE=;
+	b=n2j7ZYg2yiRIyEnHZgmaKIc4g3IE7XSwAfXEAdf1mH/G+fVYXQg+OXFgTpAVaT27eiF2
+	 AK/FoPAN0zcn1k+8aJU9HIBcGHTgBrm4VzgKpqbaRJWolaQlf2prz8/FZHSQuvmuGiRIG
+	 4y1pK+2XHSi/gYHekxOCc8s2aOIHM17BnSRYwe9ddrHr1NGotM3ef82e/hbAj0oLDSwas
+	 pYt7BeVwtFWBTlJF/Lg8J18407ZIb/7tM6BZkmLd7yPrBsXyxBWgmyQ9EQ1PfISd2opZc
+	 VBHGxenaX2vCV+7XNqdGNYAu6BOFFUVllZ1neDGOGNwJSMke8d3UusYZqGDJtrgKUzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HEk8+Tk8;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JArtgKFk;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9ED606A333
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 04:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9ED606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B79606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 05:10:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B79606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HEk8+Tk8
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f761231c6cso157515ad.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 20:47:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JArtgKFk
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f75a56b914so180355ad.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 21:10:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798087664; x=1798692464; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798089046; x=1798693846; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pGPigXTzwkiLKGYz4VwH8JCmZ2UAeRplxu7GyWxhgT4=;
-        b=HEk8+Tk8Dm9Cf2MOh3ur0cX/xbe8kFFt9qCXMx1Op8SvzlnesaFV1wc6FvMJsLEe4R
-         L6WdJva3i9zAIRCC92n07za37vVjSN/9WQxPgwqQEkrwIGSNb/mm7hScFpg607duXE36
-         F9yciLyGHdUtw/3C/9f8ZnFKmwLkTG6qDSPp9NFWnPGpOhzR0ji+9+bRg7/WVUAixiO1
-         T4tHD7WffysUpxRtHswdM+x4wkSupNJj9UHbCKKGC6Afaw8RtNv1Vlf3/WOGUpJn13Iw
-         Fsv1fnhQLGvTVcD7KLpr0XcSB2/3bEtFJ4lrL4uUhwJ47IHV2dEjE+kwWk2i+mvFQNZh
-         i3FA==
+        bh=BUzuRdBJ7P3T5RNTh+4TmQNCgYtlsJChQIW7QX9yVGE=;
+        b=JArtgKFk0FS3eb/VbyXH2wr8zgn7oEqyJTBrF6mW7Bb369bFdXTUfOvMFZcBKSUM6Q
+         F0I9VWh6Z2mNOTyA02Dpv5tWvb+bDP3CmRu5bJp3gaVYj4yBp9F561FK8Epplx+z78L/
+         maLUjDzPhZhkYt+/6kDIV7ORqpx1viPY6zQ3DwUkMAPsPGJqH+w8Cyyc50rtRveqOQ72
+         +S9XIfeVsQEK5iJ+FmQs9gfTVKzgYJLntWhWPqqu0k8IeXJVgdm8Gdu9S+c7xsD2YYGr
+         2xUjXoDzlK2ta1/Cp//5s3k2sBWBcTxUTqAuC/HWD88WUsOqxgdB5pG9h+UbiZ1BU37s
+         bR3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798087664; x=1798692464;
+        d=1e100.net; s=20260707; t=1798089046; x=1798693846;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pGPigXTzwkiLKGYz4VwH8JCmZ2UAeRplxu7GyWxhgT4=;
-        b=1zJvFURoQRqC2JK5BBh8agxfF0nv2QqcIr/ABWUArD7zP6nEGCou0va81/V6r8dWhk
-         jg68xs+9/hJxZZvtHIRB7FRb1gvmwaz55Yx4ryS7fT2DliSrQLuFNwsYTI0IcyQz7+ld
-         aT+SfyDUCw0SDn34G6zc3qNvXj9E3ucvQhYlWNYYSNqp+XEy9YZqtbq0lQwDOFb0slYc
-         SlUCtNBlYa8O9Xt6c23HGdyPfGii/bSqU8hL+xjvNn1b/xFxzB1xD0VQj/oo3jP0C8Aw
-         PNuARBG+2PuQD7HcafwDH31xG+WWXkSva1torLIAnuadxKG8NpDNnLppT3FUZZBmyNoL
-         ebVA==
-X-Forwarded-Encrypted: i=1; AL+hErFFOP3EOfCp//XitdXMI0DXfBrnDpDsDx2vxIWZkh4pqd5A5IWmkmLFXvpfg4DUGAI4n/o1Un736m0Sp6FsZTg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7R0af4z7vBkGUMnDMH1OZ+KkSXRBYo1rKrf6cGUvc/C8o5Xx1
-	rySA8G8mypsqPXW0PG80xG9KEYQ5nL45KszWBw3iu7e7g8f9SYDrEjnxOGba5l7fmg==
-X-Gm-Gg: AZFdTZekydRXAGhGYsgomBmIDH7OBhwGg7KIRU09MmlrDWSXwNtdxu7aWTSjRzf45hL
-	Vdg4TURApz+ciVnA1PiTkueqSJku8IwnGhz9Rn0JXNxXZnpO10yPmhED1xr6Gc1lJCv+RxGsUZm
-	620+4/7VaS/GoWLZeI2UZrPIWBpyT4M/jMGiVkMEJn33CZoDRd6Ya/jADentaGwnuMeH7fLKAhy
-	aY/ZZqPCvMhqYygMx5dVY8F5h8Qcc7nEzghahPSzT6YAOhLfW8Qe4vJ2T0Wr+OeHm+wwR8hlLwe
-	4yJbutvjC3rwhTTMR5hjbHWb9BhBRE5wa0iK1pTPaxX477NO8CN7ciGmscCokF9XqNpfQm5306Y
-	FBDFvO12/7dtHDv3T699ZyZs240FP9jPAnLqWQjjIKBoNYeZrI7ECGRZCle8e8R4UW0C8YhRE7N
-	ULV9o5EmHFf64D2QDTPozNNz372ghg8XxVFqfOdwz/JNAlI4vxhZGHWRiQIdNSE3p7i7OvaLqGH
-	KTE3eaE6ZK5PpmIpairhzd4jt4GtJEmMqr9TlyyX7GFJRb/VWhxTH/IipLNpxLBNBAkxOU/96JV
-	YG7lmX9v9eEdXw3pIz/uwsudN6hDqlvGMxwuAe03PKgqguIM3Gaqs34rplri+hZNjetYav6ZlLa
-	G1D6QZNzce+zHNA==
-X-Received: by 2002:a17:903:46cb:b0:2f5:96ef:d10 with SMTP id d9443c01a7336-2f767ed84d5mr7258405ad.9.1798087663881;
-        Wed, 23 Dec 2026 20:47:43 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm20999536a91.1.2026.12.23.20.47.41
+        bh=BUzuRdBJ7P3T5RNTh+4TmQNCgYtlsJChQIW7QX9yVGE=;
+        b=115mhS8OqO/HDeKJa+DGxVByvKAzVnJrriwCXx269tSyP/unTZU6tFLgr/RO9WUa66
+         GWU1HHQ1ijIPyBL6/LY7Eeeicny/mKFM9uRi+PmKDdWIzggpcnl7MncPk8foOROteU7Y
+         5jQtMjjmTim5/Unx5KTBvi3KOP7z+Cj3D3P3e2GM/ZQtIPCePewa/Buwk5HxKGJ3hYHl
+         SNpv7h+/GGHrLLLhypnwweU2gGyzVHCakxtbgRO7N7ylDq5plFlG/vY8xSSnXg8jG306
+         o34hCoOgRIXcHRfvqBgtQuDBwibOh0+WBzqD6wi7eCI8VLBHfEQYLbhWKLQqyXEc9LWR
+         Bi6g==
+X-Forwarded-Encrypted: i=1; AL+hErEnRGG9b0IokeoR3w8bOn6g21PZjmtch44HeoGUlq8sYpiiQgAtwuR7cK0SjeOw6o361hO6jXUJuPvZZa2ZIlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGslEoYASqh/3D2G2yyyUCT3RbSz/D3TKhxcz8cHhSH7ngLK1Go
+	xdXLgOM6dQSmxbvqdIsQMZy3sPeiCRMerrWqav91vdOu44cWRNpj03ZddRbhaJrFXQ==
+X-Gm-Gg: AZFdTZd3MxdzNAI9cPvE0A+3P5XhzaAI0aDFk3o+WXmGHMCNDicoUCmgC1i5gsvwXf4
+	QS5N8q5Ic4QGjZMFIkQSglegCCG3A8laiDfX/kQ3wBQ1ywBx85fKSkkzC90wH40mjdqfAZIsMvA
+	hTwhb+kmZLk0rNh9v4f1NeXe8K/HDdTdTVMfxYV9WiweNThrj8fxW2zoPWb5yXcPB7rrU8C4OU4
+	gdjZv+DKq+0PvtvDEMBmCyGJFYIfQcaW0M/45U2IE+DPeZe989aIH701QtAmqTYYjDczfWZBO6P
+	V58/iGCcDrvNRsVwKBLatqjBJvSYC0eALRFJpLb4qMcqZ/k7n9xXdY30jyxMMoBKvvVsb5mL5YC
+	MUiaMb6YCQ4bGlkrooxC8MD7oymlYjKNMe+wou08o+sH5++jzPAf25Ogv2ujAk1YoaCqMg8gtQ+
+	2oZwMGyofbL6Fi549sJyYj/WZUdM/x6+qj0q6nPVem7ozPwjA6agdqZ4v8HMSwGGdeqeGvFT5xJ
+	k0dqKAkxFzr3vjCzBSi9WAB79kt/XKHJvSkrpijU44A/dk/6jPsJO5ZiHlKmZ/IuMe/lqnlY3UJ
+	RG6eMTtQynJgxArAKbhGUGqMokIT1Fe8u5T1n/1dRvJ9vjzde/4Jyu2XhGgXNnH/ecNGkhY4AkX
+	SifuG2zPuc0Suju0YP3Mqga1btNMoIIA=
+X-Received: by 2002:a17:903:3504:b0:2f7:6729:f4a9 with SMTP id d9443c01a7336-2f767eecc0emr6533505ad.10.1798089045645;
+        Wed, 23 Dec 2026 21:10:45 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm103573775ad.46.2026.12.23.21.10.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:47:41 -0800 (PST)
-Date: Wed, 23 Dec 2026 20:47:39 -0800
+        Wed, 23 Dec 2026 21:10:44 -0800 (PST)
+Date: Wed, 23 Dec 2026 21:10:41 -0800
 From: Vipin Sharma <vipinsh@google.com>
 To: Mina Almasry <almasrymina@google.com>
 Cc: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Matt Evans <matt@ozlabs.org>, 
 	Raghavendra Rao Ananta <rananta@google.com>, Samiullah Khawaja <skhawaja@google.com>
-Subject: Re: [PATCH v5 3/4] vfio: selftests: Add procfs helpers for smaps and
- soft-dirty
-Message-ID: <20261224044609.GA2503368.vipinsh@google.com>
+Subject: Re: [PATCH v5 4/4] vfio: selftests: Test BAR write faults after
+ clear_refs
+Message-ID: <20261224051033.GA2545543.vipinsh@google.com>
 References: <20261223002159.724622-1-almasrymina@google.com>
- <20261223002159.724622-4-almasrymina@google.com>
+ <20261223002159.724622-5-almasrymina@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,24 +103,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223002159.724622-4-almasrymina@google.com>
+In-Reply-To: <20261223002159.724622-5-almasrymina@google.com>
 
-On Wed, 23 Dec 2026 00:21:58 +0000, Mina Almasry wrote:
-> +		if (sscanf(line, "THPeligible: %u", &eligible) == 1) {
-> +			info->thp_eligible = !!eligible;
-> +			continue;
-> +		}
-> +		if (!strncmp(line, "VmFlags:", 8)) {
-> [...]
-> +			ret = 0;
-> +			break;
+On Wed, 23 Dec 2026 00:21:59 +0000, Mina Almasry wrote:
+> Add a regression test in vfio_pci_device_test to verify that huge_fault
+> on writable MAP_SHARED VFIO PCI BAR mappings handles write faults after
+> soft-dirty tracking clears VM_SOFTDIRTY and downgrades vma->vm_page_prot
+> to read-only via /proc/self/clear_refs ("4").
 
-A missing VmFlags line returns -EINVAL and fails the test, but a missing
-THPeligible line is reported as "not eligible" and the test skips. The
-kernel always prints both, so can we assert in this function that both
-were found? Then the only error left to return is failing to open the
-file.
+Can you also say what the bug was? Without commit f920bde87fe6 ("vfio/pci:
+pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()") the write never
+completes, because the task keeps taking the same page fault, and this test
+fails by timeout. That will help anyone who sees the timeout later.
+
+> 2. Direct initial write fault on an unpopulated BAR VMA while
+>    VM_SOFTDIRTY remains cleared, exercising
+>    vmf_insert_pfn_pmd()/vmf_insert_pfn_pud() with FAULT_FLAG_WRITE set.
+
+Please also mention that one run covers only one mapping size. The test
+only accesses offset 0, so on x86 a BAR of 1G or more exercises the PUD path
+and a smaller one the PMD path.
+
+> +static void zap_bar_mappings(struct vfio_pci_device *device)
+> +{
+> +	vfio_pci_cmd_clear(device, PCI_COMMAND_MEMORY);
+> +	vfio_pci_cmd_set(device, PCI_COMMAND_MEMORY);
+> +}
+
+It isn't obvious that toggling PCI_COMMAND_MEMORY zaps the BAR mappings. Can
+you add a comment, e.g.:
+
+/* Disabling memory decode zaps the BAR mappings, so the next access faults. */
 
 Other than that,
 
 Reviewed-by: Vipin Sharma <vipinsh@google.com>
+Tested-by: Vipin Sharma <vipinsh@google.com>
