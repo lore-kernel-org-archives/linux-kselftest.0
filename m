@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124557;
-	b=u2KIB+Z6xcZxIUbDXLwXE/hHbZ0JXRAbhtclbgbWZjOzA4c+7Mld+0rorpeQvI8ASPbr
-	 iyd/JPmkj2bUdoFihv5s/5Gg/UJsmd7NAg1dSKAi7mzRl/72LfegKtve27PZMbVFYM2gi
-	 YLqbWXotnjSk1Uakw81VnCeTYzRf6K7/n19kySYzp3AU1QIlhdbFfyvX4/CNqZMBlZ+7O
-	 rMI8Y3soEGYOqQ9iSm2tO2sFHUWb9hFBrJZnecLrZfm1AeMRBJRjLDmHlJ1B/dvDbkTur
-	 AAMaqewi5P6DRrl+O7MUW0hGfsu1zIOV4igWvdMQcE5PqaNrYukbLOFUfC2bprL7G4w==
+	t=1798131005;
+	b=MxcWGGXFdAA43C89xFTiB9bc+X2ac6lzJFinjDIgFsuzLTwlqf/h97yFmhTNugrvYR5P
+	 SOkBfdZsbv6g5bNYfWNPD+STtSLSOk+VCZPEIUizQ5y/j/qZui56pVITp1Z+pCA6h4iCh
+	 QefmuVP0010L6UjyDrMDzoYdR0/3kyeRnA6sAOowkA60m4gzmpK5tJN9fJ5s7Utu5CG2h
+	 k3qvUultL4aeVrCl4CrmPlBJBrSyOeGEX6Sqso5qcmu1qnCQYSPsjqiRsdPV5m+6TfVHQ
+	 UTs48GMCgeiyEN9JUpmJ74Dnlg6DXZBhJhIsPo0VWExLRi9VDjQI8J3IVQX46LX2reA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131005;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2/lytaX8WgwX/txEZbTskbUZp87PY2JedXYPrVDW/Bs=;
-	b=10fo1TjdTSIGv16Jr5p3B9DvKVHhU9wVV3hEcn0HEA34NpNdrzZO4JXgGavHGrH7ryyC
-	 Vplze0Z4NoqSTwftrra+J4BaByIP0T1zxzFSAkfsa+9GUAynBAx9AY+7HgP8/7vPoV55b
-	 wwJptNWwwe4A5MeG28hF53XEbDL5dmPnX0h3ffvS6Q3/37XexT1tYcgVJvfiNEjL8F6LX
-	 BGfoOQt9eWwuq+OATwLxCHNx/8TE560ye2cwzUS9qlkBcHTIwI8W/iDebRSMfsFG/l4J0
-	 meYkRBC9dfdUalLo6WepGO0nG/5jKJt/2QtzCxGnYA4g4cU+9hWXzCqDA6XYwA5hL6g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=LmhoNFehrsoOn9rr461BINkz0qKY0IJ44OTj9Q8LuHQ=;
+	b=AjoPq+8k+oxIjdy5rM+cyQqu5Bac3qRqtZdGLem4+e/Qm0oXnBdeZSGhBENkHfTixx5c
+	 Na1lzvWpSrlrjguhTw2Vsrs32a2Xm0HIAl7/4HYg2+4qz7sFBGqeFuvAfZXu7dUSIQ44a
+	 zwY9/Ml60eVR9/q7yd3XPnLcYlMPt7bIUfRe+DduzS4nBI4TaLAmiiSaMzMCFnuwt3pQU
+	 kd+E0AWVpTBGe01jMima0mUVavPsEGeDqm91UYjHUplq4zQgPcFRA0+U21XnqQFsnmPzm
+	 KOjd24UvGayMi20hRbVFBrcdlWP/PYxBWZWh+j+YIXcXBpBO1AQXyRbrpuZkE1YvVCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKoZB6j4;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="gBx/laSN";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B46606A31F
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 15:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B46606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE54606A320
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 16:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE54606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKoZB6j4
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso320100f8f.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 07:02:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gBx/laSN
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so20608685e9.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 08:50:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124555; x=1798729355; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2/lytaX8WgwX/txEZbTskbUZp87PY2JedXYPrVDW/Bs=;
-        b=bKoZB6j4wVvkzsqE4/MGSjVa+b72n71kghQIqsf9evyRDcaNsoiJ0kcGiQOCrBlF34
-         ykp1aUO0sHuK6dMA1t1lKu5uha3CsHjdKr+Uqwin/7D9MNW8gDsFGZlb05g7zZEt+6H0
-         IV5/ggs/FICtvs9KOf+OwpaGmHoAyOS4Nc+SrISoJt+EsniZcU0EI6sV+2tFu+ZQnZj4
-         6+IrCfLAF9A6p5yDf+L4bWnHNdGk6zzjWIvbc3GsdIbq28tN7EEdMI+wQEZBa/422DT6
-         fdl8sShKMjUKYvv5L1DsF8md0qqmtCkGHFtz5Gj0KmketoRyiBJIwrvoScQwYFwgMRrZ
-         OE7g==
+        d=chrisdown.name; s=google; t=1798131003; x=1798735803; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LmhoNFehrsoOn9rr461BINkz0qKY0IJ44OTj9Q8LuHQ=;
+        b=gBx/laSNGImS/l0JMLm2V1qWxuFHnS+42qChXXjNw0FmLNM3ULH3BnxAAZUZCg8LNW
+         NGYzUm2d6mRvpluuNkp6y43TVaHQY8xyLmOAdEsGytWlHxKgN9wcD4RhtyJpbNX4rCw7
+         ZqJ9gJSIK7d+GBQXN8RdgizCiVXtEUWE9fzfY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124555; x=1798729355;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798131003; x=1798735803;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2/lytaX8WgwX/txEZbTskbUZp87PY2JedXYPrVDW/Bs=;
-        b=tAuacTJp2OpneKov9AFEscPaoE0YHkzZbbohYCbFPeQIKgtaHvdXyyoG/p/fVZdHDX
-         4dFqvXGI7iEtjZKvgpRfqYdqnEl9vbZrNv3NdeKoJvRA4H2N9DrFDsjHc9Xs8Mj+/Wh/
-         nge9QWNwgrq/0nm1rAuvaugMIsUkzQILgt5P8ZUlUl2KcB532302IdeB07RfA5QUzwIt
-         NP8++y7eWbn4Xx+4ntNjAbZNJ1EsQSIov0H6DhCnbZrmDMzeuHkexUhIYuRolheYLthU
-         irxBr1edDlD++DpAVRJqCff6p4YsAwJFYHLexurt9gM2pB/dIy4w+I7ru4rifJ1auPyq
-         6gWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4tQ/RahsdZhb2UVmbx4liqMgiZgHA65C/LpkUTKzc56uufxQE7hTFBBK+pHZyJunUkRa0cE/Uei6maUBHkOc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkwM6D51s8AKOsAEMk5aYU2NXWgrT5CbXDl2f9553DYEjI+TX+
-	zEwihXC64NJXg8jLysbwsZgfFbVx8GIzF6vT65Qoml2oTXZWJdlRYY9Q
-X-Gm-Gg: AZFdTZdPomzWFoYRfER/a9nnQqMokFNJygM447rJiPtYRKYF9XOxdWI1SVTZ+XGhdW0
-	1cbi/WweBDgJ8gjIB6/TbqK0mSg4RB69FJCYDBiuGvqb2V45VFV6hsqU+HC1r8RvjHqiTAAbaYs
-	yLuKo+kO1JrAMYFAX5kbFzaySOPX1cbfUEVBaDgYW4rD4Qu9v0NGK8OaTkyofWtkyU+AMw6dRRA
-	aCT7gwdqCGZOpZRzElHO1DdC4xeTW4Xu7aoWjS+yxII1Srgc8y7xw4++gTz1dN/oifsk7ryYph1
-	rVc5GYRWZQfbthUdMW8nbi2wCEyTk7KPgwyu0d1N5G7UwaCyvFj+1gHDwx1LzJf0wya/wjvlK2R
-	wty55cebYItdBeQqzQ8lfqzlZKxi7V2j8Rsz53xShS6n2lexmUozWwtNYzHsmuYlPbK+YPypK9M
-	4Qut3Pp2kwxlFaq9/rDL6MzrwsN0HeS7ev7IBXXqYPeBkw0UdsDWnNFOE1w87yPNIG7btsVPcEE
-	KP//ggnTBfF+NpSj8zDrTVLQ7h0ItfQilMPY8wqi4eHTJC48TpqcXVNdbubZllCMSygnBQzALIA
-	XffXbH6R9SQV59+hbhK5X/ut330XY4OH1we8fuWsaSOpb4BTIb+RTxHqs5sotohTkv3E1vk5DgS
-	PvGZy
-X-Received: by 2002:adf:e00d:0:10b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4effb7a611dmr12110795f8f.5.1798124555422;
-        Thu, 24 Dec 2026 07:02:35 -0800 (PST)
-Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm34463511f8f.12.2026.12.24.07.02.34
+        bh=LmhoNFehrsoOn9rr461BINkz0qKY0IJ44OTj9Q8LuHQ=;
+        b=nJOBmJOYjdGNfoBC+51gih4YTQOqt6Zn6vW2rnUqAAki0TL0mPwaShKBJN2Jl9Z3jw
+         +WBHtf7v6FYS0mz8vtG2el04wqQxS4eNNH3fHnidgV1EM3q29UT2hU5EUp7t3BJnd0JM
+         xChwbXgIIF42IkxDhOosgGXhmYL/7fCXHbpYLqMFiEdUikfDPkeCvFK9K83pDj6WKcqb
+         4YWmbH4aRb2wVRdeT6qBzP6J/Pp0qNvkhIzFmYjkh5REp/kVhdD6CLQGL0KScjETuUDO
+         0ebzw6DAai92021aLHzzOuP8tcSlw1s4v3Sm/17G50DD/spuHFFMFfYV6+I9b2H5fAJB
+         8ZjQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1qFwtPmKr3eRoJOty6fLWdSHn+T1yrovhEq9tq1xBPTxfdhipK/ne8VI94hiByvKswqu0m9YyJffSen5y3VI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5qdEZ6J3Xi/kADGaxNtgLABWJ5Ni7HkSIqK4VDI4Dxx9YVr7c
+	yx7z12gtTWkBNMDlmD6uoArUGo9GgqF1EWaYlxSG/HvD2oZsWZkGajEi+HRiANamZoQ=
+X-Gm-Gg: AZFdTZcYO3xh689bmlupjfJp9ew3nXo0j8Mq1mJ4PXC+8uNwj30HtEMq/sefT+DVcRt
+	5lohGGy1xG6Q5VOfBQEmfODeGs04ep403jSBejxRRoeIgs0EbAZQuDX+j621FvKvEKAnZSGS2lh
+	k/hfOh6nq3AHQfZJrodylrq6GXykfDHlxtnn+SRqw6oVT+Yb7IdlwGCNVls26K3nDIu1kThhT/V
+	DVkA6beyJLlGOxuFMJBs7/3nUHfQRVvWCu5AxF5H3SVwAlw6waFHvUBS3Bm4n2+TtC/6rAYOrVR
+	UenPEkE1cKnCH6HZ1W3xeM1JOyQ6YXfpfsCQxdz6nym0Z7J7dI9BJa7GoKnovVGR7QZhgBHK/M7
+	5m8cVLSywcOhlpgEGMLjvRHxWeREU2GtnRK+gQeuH8HEpl52qXOxU6I2Cqvr++nyIxq6QWK67vQ
+	BSGHS6It23KbnnfI+FLnGFkvlZ2ofDK/4wpuFMisXKgi1p7e5Obqe0H1XlD4uY+hw+0mBuxxjqA
+	LqIPMmraqZcsVq0dDxT0C2WMeWCwTk4Lcni+sbqf7s1fNIbQ2cJ+7yjLYdFZT5XBEk/g05MkDj7
+	4S6zbSmFlRxIgXHvQqpTDG/1gr1BxwYXCW4yyAhHWpoYbwvkB4wmwLAK6Rv9XTdTkZv90i2rWSr
+	3iG0TlAjBuQwblyWZmDvuV6ML0IiM0GoIxmk+BT0myNEqP7T7zR5n5ymYXGQyZbn3fKZOIc3LLn
+	9lOrZ2itIy1P4WjOXZblYFF1plZY6/6EeuRKb6Z1jNSywDLUJPbndKgPtJDXTunQPs1VLmXwlfo
+	dD/+TueMBAj
+X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr167994205e9.34.1798131002176;
+        Thu, 24 Dec 2026 08:50:02 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a06::c00])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm289294025e9.10.2026.12.24.08.50.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:02:35 -0800 (PST)
-Date: Thu, 24 Dec 2026 15:02:33 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
- digits
-Message-ID: <20261224150233.07b3d84d@pumpkin>
-In-Reply-To: <20261224121351.2748-1-danishkhateeb03@gmail.com>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
-	<20261224110815.3d13a9fa@pumpkin>
-	<20261224121351.2748-1-danishkhateeb03@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Thu, 24 Dec 2026 08:50:01 -0800 (PST)
+Date: Thu, 24 Dec 2026 16:49:58 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
+Message-ID: <ay1NNuagU6l4kpw3@chrisdown.name>
+References: <cover.1797802756.git.chris@chrisdown.name>
+ <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+ <ay0M5s-LZdaBjXSP@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,47 +105,21 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ay0M5s-LZdaBjXSP@kernel.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Thu, 24 Dec 2026 17:43:51 +0530
-Danish Khateeb <danishkhateeb03@gmail.com> wrote:
+Hi Mike,
 
-> On Thu, 24 Dec 2026 11:08:15 +0000, David Laight wrote:
-> > Not this patch, but do all these strncmp() get inlined and reduced to
-> > simple comparisons?
-> > Otherwise the code might be better something like:
-> > 	if (nptr[0] == '0') {  
-> 
-> With gcc -Os, which nolibc-test uses, they don't get inlined and three
-> strncmp() calls stay. gcc -O2 and clang do inline them. So your version
-> would be a bit smaller.
-> 
-> Danish
-> 
+Mike Rapoport writes:
+>Nit: in this patch the struct name reads a bit off :)
+>And even after the next patch actually adds stats, it's still somewhat
+>misleading because it mixes state and stats.
 
-I just fed it into godbolt with:
+Fair point :-) I'll rename it to struct luo_incoming in v4, so the users
+become luo_incoming.state, luo_incoming.files.failed and so on.
 
-static int strncmp(const char *a, const char *b, int len)
-{
-    if (*a != *b) return 1;
-    if (len == 1) return 0;
-    return (a[1] != b[1]);
-}
+Happy holidays!
 
-Somewhat smaller with -Os.
-A few instructions bigger with -O2 (and rather larger overall).
-
-Moving the nptr[0] == '0' check first should sill give no code
-when the base is a constant 10 (common) and minimal code for a
-constant 16 when the whole thing is inlined into the caller.
-
-I do think that some of these inline wrappers are getting a bit big.
-It might be worth compiling a nolibc.o with -ffunction-sections
-(possibly for each separate program) and getting the linker to discard
-the unused ones.
-Compiling them all isn't going to take a noticeable time on any modern
-system.
-That will also solve the problem of printf("...\n") being converted to puts().
-
-David
+Chris
