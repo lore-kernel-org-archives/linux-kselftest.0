@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109846;
-	b=O4/6DqM95CMrE61awJjdaMZtIwPQQCLssYfl/eMZo/2T7BsD6xE/HQYIoglHwNhcZfZP
-	 pn/gFvzRkd9olLTX4R2lG5rRylBME5HCJS9Vz7nAFKmd2r1mU9GvGMn9kLJ9jvDGUqOtb
-	 om3sKg6BHwIPmKsecCwWWLh++EtfSrKgMM+hDQ+AaMKFg7oxPIzYo/KUqeZnDS8c8RGtE
-	 cLGK6z3Wa3CFe+G92quJcGe8/vQk9qFBRupbhiRia+Ogwh3FsNSKXLKRG44OHX6NRegjf
-	 Uqi7iCNShF26a9I1i+Y+0yhTyxxpgeEyDb/rY490OiqviaOGqVXccMC/mGOIol1Pdqg==
+	t=1798110499;
+	b=FLVxY2z6IFnPi2c+dc9MH22qij6j/MDrQAojauxquHW2kCgZ6LXw1jR2mJhr6/hYamaZ
+	 jplG6f7KHHpNLpoxXvNhcfob4oiu7l31UBvcNAngLrrUsesRMK1YWMhYEr4jzXhEfcrXy
+	 yH54guQzAVvBl3QDHxyddhKeopr3UKdGMlxyVejzX44u7WmstaKlJ7jh/o/FCOzOy0xc2
+	 VVGMO11Z1lYCauuLi3cNpI6fykswsCV1Ko97s81y/9M7IU7gmHUeggyzQFXPbBVkAcuib
+	 7LCug3MrYciiXgtJloJnjhSl3IrtMEKwVI1G15AEPOfaladFrLLyvv3vTHvbG0r9hDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109846;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=udDz9nE2Y86Bpovq0j9KG2jDzk0VCUnJZzxaEXtZwCg=;
-	b=3yNfyCu/MF6Mv+HAgtiDivRNsGx3o7JIXfsx08hS6aJn2y4lGGA3ZbLbQiMdWtyA8nhX
-	 aWWT65+DYCulCKNW9yQuVLfDba/UJ6MbTngmW5QoB3jEPCzHGllBVnQ4Ks6MHssmLyuIN
-	 ryR7XBQ9nBgK1uGDkNo2/7mzDRmtxs2dtP/0BeLBoPJcP7aqOAyme8ZTbwyPAW5ZpPFhD
-	 360SEVuicRhfMF55gLiw2QcxfcKI/TR8Gzv4TE50kXSAHUB+1GfGBH8XYJWDLkf09+1Eg
-	 RbXRo4fFRV1a4sVM8W7cZAS72XSGkDRHJ8eDplMzegfZ/oVi4G/W1U84+nqxT/xaYgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+	b=sZHSbvRiWIOunaFrY20Oao86WvbnGDLoxnv08ZpzeyUaThI1H6ktHvnUlg1gsZDe7Nwl
+	 48Bqb/Sp/l8Cblfb3yCCr4UVLMyI6Ag7Ra7ekI7jXr6Hops28AKq4WyKkopsOQsqgh+da
+	 yh+T90XxeHGhkZE94AdD5hGg8mJfdagjyoR520SxPpOjlnDPkApvolvThv/ktAJs9JJA9
+	 G5wLIsbI1tvmmPj/gaR7InqC2C50sEbfL8hP7IkF3Elr5bv6xyedUP7hMyZYLxEKRmvot
+	 myykJVFGf6uirI0GN/HIFgyLINwTMx4PA+vC9vl50LG+I7nKgsC5F/L3GpDOSTZKY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RagAC7bG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7583606A320;
-	Thu, 24 Dec 2026 10:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D12606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 11:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RagAC7bG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC4E1F000E4;
-	Thu, 24 Dec 2026 10:57:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109846;
-	bh=udDz9nE2Y86Bpovq0j9KG2jDzk0VCUnJZzxaEXtZwCg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RagAC7bGSqp78gaSFFzHo3TwU+w3XmEHW47pCjntNnb3VxLqTG4EVODgyuChhpI5M
-	 OukbuTz1scuZ9pNPC+5p95pshc85iCpfigzC2lyhkDQf0vZz4Y7fY4WFkdNay2pvC9
-	 VoJg0TfHE4qjq3nN2FuaTGPxI4TwxQIQ0qX1yj4XAmhhIOju2/Wv3ev1yuV70+0rBG
-	 PRnRTR0ezojHoTJYW1tY8zzXdS4r02ZSPoS89tzZQUcUXn4PY2u8drkEvSjLrHg5wN
-	 tGpp36gh8iZDr8/ktlXFc3bPza/FgPj7TQEC4fMr8io7thFgcEEgEFsnaXeczzs/37
-	 md80SxVSPGkkg==
-Subject: Re: [PATCH can-next v2 14/14] selftests: can: test the J1939 transmit
- session queue
-From: netdev-bot+sashiko@kernel.org
-To: o.rempel@pengutronix.de
-Cc: mkl@pengutronix.de, socketcan@hartkopp.net, robin@protonic.nl,
- shuah@kernel.org, penguin-kernel@I-love.SAKURA.ne.jp,
- linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
- kernel@pengutronix.de, kuba@kernel.org
-Date: Thu, 24 Dec 2026 10:57:25 +0000
-Message-ID: <179810984548.3130.2511105276113651623@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-14-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-14-e3a5f622780f@pengutronix.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so1541470f8f.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 03:08:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798110497; x=1798715297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+        b=x01+PIxyRhMs329AJYmRhbsXazIm7U565BD2A46IcGybo/DTfjOu65waEaDAQvbSfk
+         ce5MF0ymhqmqBzozbr2M2+aOhoAwqF9nXrNbWdzrq3OKsendTIJDHhCEyF4QzbZWRjKA
+         7bZngPlbDI1fpRMCYeR77RdvyYavJCYIUHYT9lez3Px8TQUn/ScgBWhqfYIEjPbgq8Nv
+         x5U22Wu3DIQiZ3bIdl8WkNuEIOlLf5Q+5EHUVVORdmzWnO0MzU0vZnXWMjRVrmfXzPKj
+         XN5pHtVqLwkvV3fC9UZbkY4JRIxwMH9WlLdNWUpqkBbZDHkumFCchOvBKZM1FBzWCDUv
+         sysg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798110497; x=1798715297;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+        b=kErOYw1Ng8fJGwtI9x9Yr74cSp+2tlsCpPT95JC95pVMuEEP9n/qizqKDW8OS0Jwca
+         4KQRq04SDX4imZhzI1uTm479Jr4FGKsvpaj/XFOMG6Wb7xqP8dFSGXDLf2QvgcXxyPVb
+         ikYMybJ0Lw7te5gcPqhOaOGzmCiTCnZV6vwcaAG+LVLJR8z7hlzgOahqNmnQs00DakYe
+         pr6WXPkU66SLzE8jFxEZCqi/d4EP4Ahj7BURLXXSUZNt6AOwjoxYhMBMEq3RWPhFeBDv
+         S6ZzsN5mjAg+PRIZVEIIrxArW95BJQ38lnWmsm3XXovutHDZuTWn2Q3v0i7PxbkSAapK
+         rmGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgcTYmCrWcFuZZjiyYxvqpEa34bxbbfydzU4VcUcZGVN3viONhy1SaGj8LeiFYJOn7VID7/WGreTMSk/M6nWw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlF2UWLa+ZHyuTcnMooPda0Ap48BUNavBxgNlttJMZMKVW7pK1
+	OdVqaZt7wuB4xU73XFt1Td6k38Hsmnib6gOY+nz3qiS7tRAH3ArdygG0
+X-Gm-Gg: AZFdTZenmWOkZ1SZt5KBHe7TxXPBw9O7pvwoZk8uPk40sDp7o2or4Y8Im7TKAMx/rc9
+	kC17O9wYacbvRLHioJeUTV0mTomZiNnCm+amp1BG7nslxAO/Q2MEGA4F8zgX9a+vZlL6xIiMbmm
+	W3xxaeFWKWDstYflcc0Cg3SZ6G4/lA8+Ml8X3avdt+SguRJWL6P0HRTwQ8xQbKlpyT6q35N8vjb
+	owPeKHr/YWybVdRmc7BCwqs59xQY/JHsf/B9bKv21o1fS8EYcdTyoqKGW4vktxx87cJfMghR3ld
+	mmghZnj9nBNcyBx/gGfd73EDLEKfrJElMZmC9lxmn5gwlVnJ5Dnrt/wdrnK6YbX9pi7CKd6ryQA
+	b4pJ8NMA3b7zBhtj1MI6olkL+DxdyFl0o1dOxYaPalgzz5WvKGnwuU3j0rizpUhZe889k3Ihz8L
+	uCeC6UX8FGJOBk3Kx8JMLk0ZbfsCu6mQL6wVi2N0b/z0S9uOR/FmQZurV/TR+eMnL7gl+H2xIDb
+	ntFLFM18BWt3y3uC/08FlyAQMLrjT9uD8lTp/ZxMkXDnRmQmJDlP5r1gbtTE5GGpW7AU0qq9ob/
+	Mai3mnmwXV9rtJ7reRll0dKLRWdEQ9Sn3k3hLpcNw6C4AQ/AvQW3MWfA8FYQvmmK8qrqxLegvHm
+	eBTTBsQ==
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr13885109f8f.26.1798110497465;
+        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
+Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm34817189f8f.49.2026.12.24.03.08.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
+Date: Thu, 24 Dec 2026 11:08:15 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Willy Tarreau <w@1wt.eu>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
+ <linux@weissschuh.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
+ digits
+Message-ID: <20261224110815.3d13a9fa@pumpkin>
+In-Reply-To: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,480 +101,112 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+On Thu, 24 Dec 2026 12:58:25 +0530
+Danish Khateeb <danishkhateeb03@gmail.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] tp_tx_queue_one_socket in
-  tools/testing/selftests/net/can/test_j1939_multi.c states that the…
-- [Low] The comment on recv_tx_rts_ok() in
-  tools/testing/selftests/net/can/test_j1939_multi.c says an earlier…
-- [Low] recv_tx_rts_ok() in
-  tools/testing/selftests/net/can/test_j1939_multi.c accepts a frame as…
-- [Low] tp_tx_two_sockets_parallel in
-  tools/testing/selftests/net/can/test_j1939_multi.c waits up to…
-- [Low] selftests: can: tp_tx_two_sockets_parallel() leaves SA_LOCAL2
-  session open
-- [Low] selftests: can: new TX helpers duplicate existing
-  test_j1939_multi.c helpers
-
---
-
-selftests: can: test the J1939 transmit session queue
-
-This commit adds three J1939 selftests for a message that is sent while a
-transmit session is still open. They cover two messages queued on one socket,
-two sockets with different source addresses, and two sockets with the same
-addresses, where the second send must fail with EBUSY.
-
-> diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-> index 6b2a1532e822f..c54bece1a2d35 100644
-> --- a/tools/testing/selftests/net/can/test_j1939_multi.c
-> +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
-
-[ ... ]
-
-> @@ -1380,6 +1384,207 @@ TEST_F(j1939_multi, etp_rx_dpo_offset_behind)
->  					     ABORT_REASON_BAD_EDPO_OFFSET));
->  }
->  
-
-[ ... ]
-
-> +/*
-> + * Wait up to timeout_ms for the TP.CM_RTS of a transmit session from sa to
-> + * the peer, and skip other TP control frames on the way. An earlier test
-> + * can leave a receive session behind, and its abort comes later.
-> + */
-
-[Severity: Low]
-Is skipping the late abort in recv_tx_rts_ok() (test_j1939_multi.c) enough to
-isolate these tests from a leftover receive session?
-
-The helper only hides the abort from the CAN_RAW peer. The kernel also
-receives the loopback of that frame, which goes from SA_LOCAL to SA_PEER with
-PGN_DATA. Since the new test has bound SA_LOCAL, the abort is applied to the
-new transmit session with the same addresses, type and PGN:
-
-j1939_tp_rxtimer()                      leftover receive session times out
-  j1939_session_cancel()                sends the abort
-
-j1939_tp_cmd_recv()                     loopback of the abort
-  j1939_xtp_rx_abort(priv, skb, true)
-    j1939_xtp_rx_abort_one()            matches the new transmit session
-      j1939_sk_queue_activate_next()
-
-In tp_tx_queue_one_socket this would end the first session and start the
-queued one. The first negative check would then fail with "RTS for the second
-message while the first session waits for its CTS", although the queue behaved
-correctly.
-
-In tp_tx_two_sockets_parallel and tp_tx_same_addresses_busy the first session
-would disappear, so the serve and ACK checks would fail.
-
-This needs an active TP receive session for PGN_DATA to be left over, for
-example when an earlier test stops at an ASSERT with its session open. The
-earlier tests that were checked do not leave one behind when they pass.
-
-Would a separate source address or PGN for these tests, or ending leftover
-sessions first, isolate them?
-
-> +static bool recv_tx_rts_ok(int raw, uint8_t sa, struct can_frame *frame,
-> +			   int timeout_ms)
-> +{
-
-[ ... ]
-
-> +		if (!recv_for_peer_ok(raw, J1939_PF(TP_CM), SA_PEER, sa, frame,
-> +				      left))
-> +			return false;
-> +		if (frame->data[J1939_CM_CMD_OFF] == TP_CMD_RTS)
-> +			return true;
-
-[Severity: Low]
-Should recv_tx_rts_ok() (test_j1939_multi.c) also check the frame length and
-the embedded PGN before it accepts the RTS?
-
-match_peer_dest() compares only the PF, destination and source fields of the
-CAN identifier, and this helper adds only the control byte. The existing
-recv_kernel_cm_ok() in the same file also checks:
-
-	return frame->len == CAN_MAX_DLEN &&
-	       get_le24(&frame->data[J1939_CM_PGN_OFF]) == PGN_DATA;
-
-In tp_tx_two_sockets_parallel this RTS is the only check on the second
-session, so an RTS from SA_LOCAL2 with a wrong length, PGN or size would still
-satisfy the test.
-
-tp_tx_to_raw already validates the contents of an RTS built by the same kernel
-function, so the gap is small. Could the helper keep skipping other control
-frames, but require CAN_MAX_DLEN and PGN_DATA on the RTS it accepts?
-
-> +	}
-> +}
-
-[ ... ]
-
-> +TEST_F(j1939_multi, tp_tx_queue_one_socket)
-> +{
-
-[ ... ]
-
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message before the EOMA of the first");
-> +	ASSERT_TRUE(tp_tx_send_eoma_ok(self->raw));
-> +	ASSERT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS for the second message");
-
-[Severity: Medium]
-Can tp_tx_queue_one_socket (test_j1939_multi.c) pass even if the kernel
-ignores the EOMA of the first session?
-
-The echo of the last DT frame arms a 1250 ms timer in j1939_xtp_rx_dat_one().
-After the silence check, about 950 ms of it remain when the EOMA is sent. If
-the EOMA had no effect, the timeout would start the queued session anyway:
-
-j1939_tp_rxtimer()
-  j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT)
-
-j1939_xtp_rx_abort_one()                echo of the abort
-  j1939_sk_queue_activate_next()        next session starts 10 to 25 ms later
-
-The second RTS would then arrive about one second after the EOMA, inside the
-2000 ms of J1939_RECV_TIMEOUT_MS. recv_tx_rts_ok() skips the abort frame that
-would show the failure, so the ASSERT passes.
-
-The two sibling tests prove completion with errqueue_enable_ack_ok() and
-errqueue_read_ack_ok(), but this one does not.
-
-Could this test check the TX-completion ACK of the first message, fail on an
-abort from SA_LOCAL, or bound the RTS wait below the remaining session
-timeout?
-
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, second))
-> +		TH_LOG("the second message did not go out");
-> +}
-
-[ ... ]
-
-> +TEST_F(j1939_multi, tp_tx_two_sockets_parallel)
-> +{
-
-[ ... ]
-
-> +	ASSERT_TRUE(send_all_ok(other, payload, sizeof(payload)))
-> +		TH_LOG("send on the second socket failed");
-> +	EXPECT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL2, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS from the second socket while the first session runs");
-
-[Severity: Low]
-Does tp_tx_two_sockets_parallel (test_j1939_multi.c) leave the
-SA_LOCAL2 session open when it calls close(other)?
-
-The test receives the RTS of the second session, but then serves only
-the session from SA_LOCAL. The SA_LOCAL2 session never gets a CTS or an
-abort from the peer, so it still holds a pending skb on the socket and
-close(other) has to wait for the session timeout:
-
-j1939_sk_release()                  waits until skb_pending is 0
-
-j1939_tp_rxtimer()                  1250 ms timer expires
-  netdev_alert()                    "rx timeout, send abort"
-  j1939_session_cancel()            sends the abort
-
-j1939_xtp_rx_abort_one()            loopback of the abort
-  ...
-    __j1939_session_drop()
-      j1939_sock_pending_del()      close(other) can continue
-
-So every passing run stalls in close() for the rest of the 1250 ms and
-leaves a KERN_ALERT message in dmesg. That slows down the suite and can
-trip CI runners that watch the kernel log, although nothing is wrong.
-
-Other tests in this file abort their open session before cleanup. Could
-this one do the same for SA_LOCAL2, or serve that session to the end?
-Serving it would also show that the second session can complete, but
-tp_tx_serve_ok() and peer_send_cm_ok() only target SA_LOCAL, so they
-would need the destination address as an argument.
-
-[Severity: Low]
-Can this wait in tp_tx_two_sockets_parallel (test_j1939_multi.c) outlive the
-first session?
-
-The first session is still waiting for its CTS here. Its timer is armed with
-1250 ms in j1939_session_tx_rts(), and again in j1939_xtp_rx_rts() on the RTS
-echo:
-
-	j1939_tp_set_rxtimeout(session, 1250);
-
-The wait for the second RTS can take up to 2000 ms. If that RTS is missing,
-which is the regression this test looks for, the kernel aborts the first
-session in the meantime.
-
-As the check is an EXPECT, the test continues and also reports "the first
-message did not go out" and "no TX-completion ACK after the EOMA". That
-wrongly suggests that the first session broke as well.
-
-An RTS that arrives between about 1250 ms and 2000 ms would pass this check,
-but the first session would already be aborted.
-
-Would it make sense to bound this wait below TP_T3_MS, or to stop the test
-when the RTS is missing?
-
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-
-[ ... ]
-
-> @@ -1380,6 +1384,207 @@ TEST_F(j1939_multi, etp_rx_dpo_offset_behind)
->  					     ABORT_REASON_BAD_EDPO_OFFSET));
->  }
->  
-> +/*
-> + * Ask the TP transmit session from SA_LOCAL for all packets in one CTS and
-> + * check the DT frames against payload.
-> + */
-> +static bool tp_tx_serve_data_ok(int raw, const uint8_t *payload)
-> +{
-> +	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
-> +	uint8_t dat[CAN_MAX_DLEN];
-> +	uint8_t rx_buf[TP_SIZE];
-> +
-> +	memset(rx_buf, 0, sizeof(rx_buf));
-> +
-> +	cm_dat_init(dat, TP_CMD_CTS);
-> +	dat[TP_CTS_PKTS_OFF] = num_pkts;
-> +	dat[TP_CTS_NEXT_OFF] = TP_FIRST_PKT;
-> +	if (!peer_send_cm_ok(raw, TP_CM, dat))
-> +		return false;
-> +
-> +	if (!recv_dt_block_ok(raw, TP_DT, rx_buf, sizeof(rx_buf), TP_BASE_PKT,
-> +			      num_pkts))
-> +		return false;
-> +
-> +	return memcmp(rx_buf, payload, sizeof(rx_buf)) == 0;
-> +}
-> +
-> +/* Complete the TP transmit session from SA_LOCAL with EOMA. */
-> +static bool tp_tx_send_eoma_ok(int raw)
-> +{
-> +	uint8_t dat[CAN_MAX_DLEN];
-> +
-> +	cm_dat_init(dat, TP_CMD_EOMA);
-> +	put_le16(&dat[TP_EOMA_SIZE_OFF], TP_SIZE);
-> +	dat[TP_EOMA_PKTS_OFF] = J1939_NUM_PKTS(TP_SIZE);
-> +	return peer_send_cm_ok(raw, TP_CM, dat);
-> +}
-> +
-> +/*
-> + * Serve a TP transmit session from SA_LOCAL whose RTS the peer has received:
-> + * ask for all packets in one CTS, check the DT frames against payload and
-> + * complete the session with EOMA.
-> + */
-> +static bool tp_tx_serve_ok(int raw, const uint8_t *payload)
-> +{
-> +	return tp_tx_serve_data_ok(raw, payload) && tp_tx_send_eoma_ok(raw);
-> +}
-> +
-> +/*
-> + * Open a J1939 socket bound to sa with no PGN and connect it to the peer.
-> + * Return the socket, or -1.
-> + */
-> +static int tx_open_connected(int ifindex, uint8_t sa)
-> +{
-> +	int s = j1939_open(ifindex, sa, J1939_NO_PGN);
-> +
-> +	if (s >= 0 && !j1939_connect_ok(s, ifindex, SA_PEER, PGN_DATA)) {
-> +		close(s);
-> +		return -1;
-> +	}
-> +	return s;
-> +}
-> +
-> +/*
-> + * Wait up to timeout_ms for the TP.CM_RTS of a transmit session from sa to
-> + * the peer, and skip other TP control frames on the way. An earlier test
-> + * can leave a receive session behind, and its abort comes later.
-> + */
-> +static bool recv_tx_rts_ok(int raw, uint8_t sa, struct can_frame *frame,
-> +			   int timeout_ms)
-> +{
-> +	struct timespec t0, now;
-> +	long left;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &t0);
-> +	for (;;) {
-> +		clock_gettime(CLOCK_MONOTONIC, &now);
-> +		left = timeout_ms - timespec_diff_ms(&t0, &now);
-> +		if (left <= 0)
-> +			return false;
-> +		if (!recv_for_peer_ok(raw, J1939_PF(TP_CM), SA_PEER, sa, frame,
-> +				      left))
-> +			return false;
-> +		if (frame->data[J1939_CM_CMD_OFF] == TP_CMD_RTS)
-> +			return true;
-> +	}
-> +}
-> +
-> +/*
-> + * Open the fixture's J1939 socket on SA_LOCAL, send a TP message of
-> + * payload and wait for its RTS.
-> + */
-> +static bool tp_tx_start_ok(FIXTURE_DATA(j1939_multi) *self,
-> +			   const uint8_t *payload)
-> +{
-> +	struct can_frame frame;
-> +
-> +	self->j1939 = tx_open_connected(self->ifindex, SA_LOCAL);
-> +	if (self->j1939 < 0)
-> +		return false;
-> +
-> +	if (!send_all_ok(self->j1939, payload, TP_SIZE))
-> +		return false;
-> +
-> +	return recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +			      J1939_RECV_TIMEOUT_MS);
-> +}
-> +
-> +/*
-> + * TP TX, two messages on one socket: the second one waits in the queue of
-> + * the socket. The kernel must not send its RTS while the first session
-> + * waits for its CTS or its EOMA, and must start it when the first session
-> + * is complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_queue_one_socket)
-> +{
-> +	uint8_t first[TP_SIZE], second[TP_SIZE];
-> +	struct can_frame frame;
-> +	size_t i;
-> +
-> +	fill_pattern(first, sizeof(first));
-> +	for (i = 0; i < sizeof(second); i++)
-> +		second[i] = ~first[i];
-> +
-> +	ASSERT_TRUE(tp_tx_start_ok(self, first));
-> +	ASSERT_TRUE(send_all_ok(self->j1939, second, sizeof(second)));
-> +
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message while the first session waits for its CTS");
-> +
-> +	ASSERT_TRUE(tp_tx_serve_data_ok(self->raw, first))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message before the EOMA of the first");
-> +	ASSERT_TRUE(tp_tx_send_eoma_ok(self->raw));
-> +	ASSERT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS for the second message");
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, second))
-> +		TH_LOG("the second message did not go out");
-> +}
-> +
-> +/*
-> + * TP TX, two sockets with different source addresses: while the session of
-> + * the first socket waits for its CTS, the second socket must start its own
-> + * session. The first session must then still complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_two_sockets_parallel)
-> +{
-> +	uint8_t payload[TP_SIZE];
-> +	struct can_frame frame;
-> +	int other;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tp_tx_start_ok(self, payload));
-> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
-> +
-> +	other = tx_open_connected(self->ifindex, SA_LOCAL2);
-> +	ASSERT_GE(other, 0);
-> +	ASSERT_TRUE(send_all_ok(other, payload, sizeof(payload)))
-> +		TH_LOG("send on the second socket failed");
-> +	EXPECT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL2, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS from the second socket while the first session runs");
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-> +
-> +/*
-> + * TP TX, two sockets with the same addresses: while the session of the
-> + * first socket runs, a send on the second socket must fail with EBUSY. The
-> + * first session must then still complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_same_addresses_busy)
-> +{
-> +	uint8_t payload[TP_SIZE];
-> +	ssize_t ret;
-> +	int other;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tp_tx_start_ok(self, payload));
-> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
-> +
-> +	other = tx_open_connected(self->ifindex, SA_LOCAL);
-> +	ASSERT_GE(other, 0);
-> +	ret = send(other, payload, sizeof(payload), 0);
-> +	EXPECT_EQ(ret, -1);
-> +	if (ret == -1)
-> +		EXPECT_EQ(errno, EBUSY);
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-> +
->  int main(int argc, char **argv)
+> If there is nothing to convert, strtol() has to set endptr to the start
+> of the string, but nolibc leaves it after any whitespace and sign. A
+> caller that compares the two to detect this gets it wrong.
+> 
+> A "0x" without a hex digit after it is also skipped completely, although
+> only the "0" is part of the number.
+> 
+> Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> ---
+> 
+> Notes:
+>     Tested with nolibc-test under qemu-user on x86_64, i386, arm64, arm,
+>     ppc64, s390x, riscv32 and m68k with GCC, and on x86_64 and arm64 with
+>     clang. The new tests also pass with glibc.
+>     
+>     This applies cleanly together with Thomas' pending overflow fix:
+>     https://lore.kernel.org/all/20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net/
+>     
+>     An LLM was used to help with this patch.
+> 
+>  tools/include/nolibc/stdlib.h                | 8 ++++++--
+>  tools/testing/selftests/nolibc/nolibc-test.c | 3 +++
+>  2 files changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
+> index cccb8922bde7..c9785ad9fe84 100644
+> --- a/tools/include/nolibc/stdlib.h
+> +++ b/tools/include/nolibc/stdlib.h
+> @@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
+>  static __attribute__((unused))
+>  uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
 >  {
->  	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
->
+> +	const char *start = nptr, *digits = nptr;
+>  	const char signed_ = lower_limit != 0;
+>  	unsigned char neg = 0, overflow = 0;
+>  	uintmax_t val = 0, limit, old_val;
+> @@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		limit = upper_limit;
+>  
+>  	if ((base == 0 || base == 16) &&
+> -	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
+> +	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
+> +	    isxdigit(nptr[2])) {
+>  		base = 16;
+>  		nptr += 2;
+>  	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
 
-[Severity: Low]
-Could tp_tx_start_ok() (test_j1939_multi.c) reuse the session start
-helpers that this file already has?
+Not this patch, but do all these strncmp() get inlined and reduced to
+simple comparisons?
+Otherwise the code might be better something like:
+	if (nptr[0] == '0') {
+		if ((base == 0 || base == 16) && nptr[1] == 'x' && isxdigit(nptr[2])) {
+			base = 16;
+			nptr += 2;
+		} else if (base == 0) {
+			base = 8;
+			nptr++;
+		}
+	}
+	if (base == 0)
+		base = 10;
 
-tx_start_session_ok() and its wrapper tp_tx_start_session_ok() do the
-same steps: open self->j1939 on SA_LOCAL with J1939_NO_PGN, connect it
-to SA_PEER and PGN_DATA, call send_all_ok() and wait for the RTS on the
-raw socket with J1939_RECV_TIMEOUT_MS.
+(Untested because I'm on holiday with only email access)
 
-The only functional difference seems to be that recv_tx_rts_ok() skips
-other TP control frames, while recv_kernel_cm_ok() does not. With two
-parallel paths, the older TX tests do not get this protection from a
-late abort, and the new tests lose the frame length and PGN_DATA checks
-of recv_kernel_cm_ok().
+David
 
-tp_tx_serve_data_ok() and tp_tx_send_eoma_ok() have a similar overlap.
-They repeat the CTS, recv_dt_block_ok(), memcmp() and EOMA sequence that
-is still open-coded in tp_tx_to_raw().
+>  		base = 8;
+> -		nptr += 1;
+>  	} else if (base == 0) {
+>  		base = 10;
+>  	}
+>  
+> +	digits = nptr;
+>  	while (*nptr) {
+>  		c = *nptr;
+>  
+> @@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		SET_ERRNO(ERANGE);
+>  		val = limit;
+>  	}
+> +	if (nptr == digits)
+> +		nptr = start;
+>  	if (endptr)
+>  		*endptr = (char *)nptr;
+>  	return neg ? -val : val;
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index a924d53260fd..da008684de3d 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -2115,6 +2115,9 @@ int run_stdlib(int min, int max)
+>  		CASE_TEST(strtol_hex_ff);           EXPECT_STRTOX(1, strtol, "ff", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
+> +		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(1, strtol, " -foo", 10, 0, 0, 0); break;
+> +		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
+> +		CASE_TEST(strtol_zero_auto);        EXPECT_STRTOX(1, strtol, "0", 0, 0, -1, 0); break;
+>  		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
+>  		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
+>  		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+> 
+> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 
-Would it work to extend recv_kernel_cm_ok() and tx_start_session_ok()
-with the source address and the skipping of unrelated control frames,
-and to convert tp_tx_to_raw() to the new serve helpers? Then all TX
-tests would share one set of helpers and the same checks.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f%40pengutronix.de
