@@ -1,98 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798131379;
-	b=WqW0tw0SEFSQwekSINfM1SoCzjNifmUodTQR9bn8wJ8lYyMmdrP/UAm1UFxs2zYgXOht
-	 KEKG/40aZbPFb/OOh0hAkajVmb3RtigwgIXeSiavvTqFgCX1TpvlONqzoarQFW6XXq9PI
-	 r9AYbYPZcuZeVfZOfpmzeH4knTvzGqv2ZPM05+omA/hhEguSb9hpKCZ/ly/4YJbCEWARt
-	 zNtYDjhvDSoogpdGWa7ijbhizc7lUD2YngRCrQP8vmna1W6CsOp1u7TRB6SBH13ViwpSn
-	 kpvopbymqKGoFU1ftLALGKLTPh8ZvtnC8enPG+iestdSajcjO7BQVQBezIbqBlpgwUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131379;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h3lDFi1GSpxjVSNOVjCP76sfaAG51ayvxKqNgjzC6JM=;
-	b=idZQUR2X0twGCJnrubMGlm8JQG1J+Cx5LJPxwpkWwH+OMcqLdJSDQrHa2WKP1xNXsHMN
-	 6mS1KC7o6yjGjtEYBTbxwDb2Du6s1lD/KZrsl17OKbOceAiq/tIJZhov42B4JZxPnIRUU
-	 cIWgSW739XC3sxv+0hlyBTs8//nMUySzhZQyvrsYxqHmZXcndruvUoN1h8f6vCi3/0xkW
-	 N0FtMJJEfhqParacZ8cJM9QJMqDTJGaZ+H3bujI5QfJxD9ckQkf/VUO9SoyK4CvA+B4N8
-	 7UA4qNh6PFh7XShX/jVd6SwNXEFb3VnA+oRvy1L1xh93mHrn6QDzDISSCnh9ReW/OSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Na8CUBxc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011048.outbound.protection.outlook.com [52.101.57.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798134206;
+	b=wQCYSNYrHKHNPAcyZAqDmcWDRU9XIXCBFoiIXbbLN7BxsJ0Acum8pJ60xR9iSCLQcqOj
+	 0izjOhLwg7fKltyAIDTi2GGmMlw5miINflcMVeKXajivWwxEdb4kIWQuEu8jHQAX1PH0Y
+	 S/DdWQKCgiykv28CqA3V0reHQgdFwdg83B2vzmfPLBRPOdoB4W+Gtjc4Ab+6bjCPZGLbl
+	 mrB0XqtWlt25utaI6uvdZDR1d0VJCYSx9uM9HmNlk/cxuCdvB0Q5THs7I8yOmJPUi0U9y
+	 DLZkzRkoFEOtOof6l1NT450IIGw6aYGru9byt1Tbkk0r+EYbDO2i0s/qS1n5AXXqw1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134206;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
+	b=4mWWjpxIM6xhlcrv8jdF8HA4dDpmoSFo0//1yPsg+xVoupPFgfKUU1AITdjjCAiY57U7
+	 uFNBDCpk+nhbL+YU/hYwV9WgWLcrhTMexpgoQZKLqV5EMulFyiHyBxKXovFBClk7eXFn7
+	 swL4Q53L6sCNy7/udj6KknAYMJqrEOuRZvJggxKxphCjJfvff1oDbEq8UoANWYfTBvm/Q
+	 hNgDXvJYsfz2T82m2dAZke60WT9FgribUWmqG78UiK5clkH/e1O+FLfqexQhHuQzdvpdG
+	 CJHWNlPBxC8ibChqYmnP99Wb0zOjDwIgnR5z1eTOkmTh1G5VeHoK941MOcdZZ/dJGQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=potm7evV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fsr09chT;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0342606A31A;
-	Thu, 24 Dec 2026 16:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0342606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879E2606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 17:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 879E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Na8CUBxc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O7wUIf53eRQLPRvxCJ///0p+3zkhZrZu9SpTtVEYaWGupRhDSwSkO1kLXfV66yMrZ+e1eWm+DXmtGSIpxdG4FlL5rjT7kzsVe0Odn/yRjf2dN+m5i9k/KOGcxS9rU0aK+rJzlNub//AmdD97UfRwSx1lDAsQiW9E3jU7oWB7W7+CRDf7aOuRRT2GBuos9/mWcUzQxT0Vf1UVVxC9Krnog9N81j9b9AA5/pD5RKyM526hZOSqdW13BWwq5VmLJkfg7DbYC7J/LHsQ97HlGlCNneTmL0nb0iiYap/ontXFK7tE8CRvQQVMEXVxUSdthcfAgqY3Wc6gl0tqpZGqkitpwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h3lDFi1GSpxjVSNOVjCP76sfaAG51ayvxKqNgjzC6JM=;
- b=V2Urqgf1Oh+PK6LxInY0QXxpHiQGIG5HZMPf0nIt+JQco5BLXX4IsXiLFHEm485tYQC2lWmFkItogx77LqXjscjPMrZEd6II5UnIddbjJBjkSXB0exily/Ed1EX5WJaZPrhjelmd/B9RmFc4rNYzUlN4AQT/gMnrCoFj3Jb95hdXC1Boc3xE+DMabU2k6UJ2NMIMBVyKASQHFHAuzTQqcHirZmJLkvJEwFu35KMV42QGsf0bSqv7ikIirgpYDM/Hhr798haLRci9w8elYAGqMTOxMqTpgNHyjL3LGskPAP+AbLZ5pgqb491UFCPNvLDc+W2hnYR7iGHIE58l9i7MQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h3lDFi1GSpxjVSNOVjCP76sfaAG51ayvxKqNgjzC6JM=;
- b=Na8CUBxctK0/6EaBblUxTSx4hn3HN67sd1/MtWB8F2uatZvk6Ey42/sJ+WhuAikk/prG/0D6WCzT7fhrseYbebg33z4qYu2RfekMy1wZr05kJTW7qMbOBIeUV0s6qFSrv2nSkBlYngWa56oe9ftr5p4xPJfLhXaC3S0UWSDxyb4alB/+Qh6S6MHYskM7OUsPbycF57FurMSWYQOdr8p6F5VBqP35cDKiH5u7/oKoXDOiuIIs8nWwU7cjnnziVeYLayCG3nibJEYeUzDobcsV+E1xDWB0bREkY247qRqEYi70lXVjL9g0lCBqytdrUJmxAfjLK02aeKg4VBOcXag65Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CH3PR12MB9077.namprd12.prod.outlook.com (2603:10b6:610:1a2::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 16:56:11 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 16:56:11 +0000
-Date: Thu, 24 Dec 2026 18:56:02 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: miaomingc@proton.me
-Cc: David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	David Ahern <dsahern@gmail.com>, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 2/2] selftests: net: check IPv6 prefix route
- selection in fib_tests.sh
-Message-ID: <20261224165602.GB2673981@shredder>
-References: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me>
- <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me>
-X-ClientProxiedBy: TL2P290CA0022.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::6)
- To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=potm7evV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fsr09chT
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOGQwtq915159
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 17:43:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=4mmWLz593TtwHjqSqOs1l1Qw
+	B03ZrXa4Gv756lt2rEA=; b=potm7evVKFitPoML1wjeqsTb3hVG+rxJ8uqubEP/
+	yf8mDHCIRWfTcbRTU6q6uePgeZQH5Lqac2LM1PX5aXMvTbkxISeP723JvA6EXS4Y
+	OuHFdz2ZAU8jELYF9ZEZ+TuEMk8zbVoGEDP8kkIpYhgNhxdp7EkEEVqHBbVSkdqh
+	xu+DjR/TPbD7LtkeXsHBfwi9P79XLkgJXVSKd8SvgMSKtH2iTJsvRKmeYvCGpeZf
+	ngbJzVS+pupYZgLI4W+3InsuWfLLbKApGvR5OG6b3fmJvoJWEMjc1s9C/aUX2ezP
+	uyjzKaO63U2vULND8fcoGB7Uq9Hx1SjpIKx8/TWQVBZ40Q==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1rnh67x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 17:43:24 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-953fd87160fso413097585a.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 09:43:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798134203; x=1798739003; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
+        b=Fsr09chTPHVXsNfkniVqA2nKaOUzx1MdRx/oW69hn0XGZGPSFdlwCbNPHCba9gdxhZ
+         tv0DwNDBrZ7PcFi1Q/Pss63xYFYYP+z0M2SaEs7jnpymdqRyPfeO1k1hABzrN9Ldh3V2
+         3avvx/45SOqor7Oa+/kH1oRd+20B6Andhcizs59Yrf6H/KvFytLeAy6eGcd7T3cPmGMO
+         6Bj9hiLld1t5rzpZq6xWQkIaNSHr4KcgOpH95srQdDkOWSCo1dzS58AcPuFMjajge2WW
+         sFqP5myMcmvVFrcZLQf8yLFG9ZTEKY3R1521LIsA7Z1H+kljiLrNScZ+TYsY1opIHs67
+         2pvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798134203; x=1798739003;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4mmWLz593TtwHjqSqOs1l1QwB03ZrXa4Gv756lt2rEA=;
+        b=q3aN/M/81RxWbrhqsp5Oe/x6mCNAgSLJhE4bQJFEPq320mIC4SjtlLEe2AO3mcoELS
+         BtLU+FQnhqdWErCelyNrR8YqZrRQyBxc0TQFvjMtboi18OQwJQGaF/+e7y0MF/tWTGxA
+         qJ4i56e92DpdEFMe075Kb88zAd0a57bO2OhsHLsSFlp3qA5vphMRS4xX7UirwZbFOZjk
+         xmUK26VmsILCJV3oWwI/QMM6F/qP2eS9l8aR8Ewj7r0yoH8UtmgMuAXop0l1YrJXMrwF
+         BT+xFcBUAqtREaf4YSAJnVu19dN6k0aTfUftmkA54We7IAMkhOOsr7hSuAHdGnV+pmuN
+         Th7A==
+X-Forwarded-Encrypted: i=1; AL+hErHjGKGYGgp9D/oKKcs+AHSwHGwqutsELpenNljfsnbwLwa4UoeEJpX7YqOZtSVl3Y81tcYxq6WaJ/nBtQNsW5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhn+5bpHMnx9I8f5LKFuGcMQtzvOt2RRaHlVm41gopc1Zrpzi9
+	YIQyIlcaHSuRI5DyNykdE7hfE6XogBL00gnOY/m72VVsm9BJkCRRYSfOZflmbyq+Dn11ZaJWMkt
+	0EZtoW9EMkvQ4vU+mD6ARLdGZxxJZlvIWuyJqlXtHV9NuKsTzdEMNWbf9abhOJKfm0CMAj6w=
+X-Gm-Gg: AZFdTZfL96aui+7RC2p+j06CgWpn5VwO/ToyWUrE17WAkfIg3KcBxA8HiOjL6ypqkn4
+	VSVWFZJVQg+o+PwJfLqfdV0Jhg3MOwJTWdy6Oeqe5mC5b/mBiWv+XS/yK02su/higZCnlWaMx/V
+	iB2bhiZ5OeBtZjr2RYZ0AwvjJ8zoO6n99ikBRPXIISJwnCCwxFeW59Mw7QIts2pwwDpxPTZmC/i
+	9cwnABvudEX3E/xlUfSibzXsWae8cwjJR4opJcmsOUWPV2EeACaTuzGoO2TCdVUAh7l/lKacwG2
+	XamuTq+cgdtV1yI0UBGTmZTtAPXTduptmz7d/u8zFQ7llOA/3Rlg/rRinA5utyoVxNz+wQiVGw0
+	pcv8keZv8FgcnML4wna5swfx9dcLq1XmMnmumrRKriE5JIptiCo793G2XIYAYZ3ZgxiITQuSjNJ
+	3m9DC90XlvqA3+Wc2njIAA
+X-Received: by 2002:a05:620a:4509:b0:952:7a18:6111 with SMTP id af79cd13be357-9562bb2d966mr1785818585a.42.1798134203225;
+        Thu, 24 Dec 2026 09:43:23 -0800 (PST)
+X-Received: by 2002:a05:620a:4509:b0:952:7a18:6111 with SMTP id af79cd13be357-9562bb2d966mr1785812385a.42.1798134202636;
+        Thu, 24 Dec 2026 09:43:22 -0800 (PST)
+Received: from localhost (77-32-99-124.dyn.eolo.it. [77.32.99.124])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm451787085e9.12.2026.12.24.09.43.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 09:43:21 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:40:41 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: John Morkel <john@morkel.me>
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+        Phil Sutter <phil@nwl.cc>, JohnsonRan <johnsonrano@gmail.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+        Shuah Khan <shuah@kernel.org>,
+        "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+        "coreteam@netfilter.org" <coreteam@netfilter.org>,
+        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+        "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+Message-ID: <ay1ZGQI2_qd0BVi6@lore-qca>
+References: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
+ <20261223160438.24867-1-john@morkel.me>
+ <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,182 +131,147 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CH3PR12MB9077:EE_
-X-MS-Office365-Filtering-Correlation-Id: 913a79f5-8ae9-4f01-82ac-08df61ded06a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|261223233116899003|23010399003|366016|376014|1800799024|18002099003|22082099003|261022075727099003|261026140227099003|10067099003|261026121527099003|261022105027099003|261021121427099003|261021135927099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|11063799006|4143699003|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Noj7ffYm0XjWW4rkI3idIDMo7wYw9i/DbzLbhN+huUlZY0g/9wkeDaAxB81QMrM9hQUfM3tPkxfLgPhRs86jwhokFRI3o/U3fwkiTC5mO/wrf7dLusxknDjG3ezoO4sXowaBGMZzmJjbZ8eX9iwRmj+5NihIX8of5LnJ6NjtBMeme9y2ocDKruwIhsjpwNyNbt8lYcn1oTdl6K7Puinw2Z7+vUnSNQ/q+xSQZZYYIfEEaI7we3VDwFBZp33hzeE8GZaBcjT+H4MkISYkKJRkpZFHsWndlNrYatQMgYynNBWcNHWvfC3FO5UjvP+jL9dZ+RmMVatVI/RfV+YZFzUywyv0IEyH4zsZh/vCUkMGPMj8arIarxZHNmHt47ymS3N6GaXvbpMPdxapgnQ7KYCCjbYCrTFGozV+RexpfLB52H+lg8fz5/DyGa8eqjKtUvgSoM0k8NLsmYJWCViW4QwmSb4jVAEYhN6nxVpUZshMJ3EHN4oX3vuJBskrj3Lv6m093EzNdgvAsU4WltcPwrrUuJwZn2XmUVIEMpLcyZIe5iOgbJVWTL06T3J2Ige2pQU4wY7apg/FmELyaQv8haXVJj4dhHbBMqNHkvN4J+kc45y9HbJ/wH9A++ezFwofG0kJLJE1RnWyfBvD1NGZwpPDOfxgG1rh1KlODFwSforuZg4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(18002099003)(22082099003)(261022075727099003)(261026140227099003)(10067099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021135927099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Z0Z5etkqncQOghCXgVgoVXb7jGh0h6uOhIMRZQybi8hWXVRo1X3vU9BzMHHb?=
- =?us-ascii?Q?p0/cvBPs8zCVnf8PgEv3kUCfE6cwVwOc8X9bafWqs4ZDbmFcC9N7zEbpSenF?=
- =?us-ascii?Q?vARat2s9TsX9G5lYqFoK1ZBxlGiwxQOaxKkhZVnIjHOTl1FaSXJzt2pcqLpz?=
- =?us-ascii?Q?EEXJjuOf+Kaj+CqPNGitbQf7cVpVuLzvLxgJZce5GA1l2ATQqm+f5oO6+d0O?=
- =?us-ascii?Q?Klho9mzyOyDcwVlY7Wdz9bafqiHanmbAHdjBXSwHZmn7POnaXxlIiblQzgz6?=
- =?us-ascii?Q?r41B9i+tyMkAJHDZEXLHIXL67uqOyPL99BrvtBVIKhAQMFC7ta15/NkdZnTi?=
- =?us-ascii?Q?ksDOGXzMuyYE3GsZZewMha8M9CZ7C9XGmQ/tO2mwg/zYQS+csxci+0k8XNa8?=
- =?us-ascii?Q?S3n+ZiV9SihzaEpfvb3JOYWU6tkdEuKgiqFZcC+JQWkJLadSYRpYv/jgKrw8?=
- =?us-ascii?Q?UKhIyC57KsaYJvOGYn+OU0RO7zaTIZw+N6rT2v4tz4c76PzFra0pYBGwwovz?=
- =?us-ascii?Q?dApYrz0DNqu6ad8HhATBTOBSk5xF91mn8ES8kqrYijd3R4SnaZLaLoBXDdVF?=
- =?us-ascii?Q?xFAlvGpWL2d6nBA949kdRqXhYxzqmtoABn5E9Z3nkwoKIsUy9cqTvr7rtIGy?=
- =?us-ascii?Q?i3ugYkB0IUxGIsKGDM4peootngyuS5wOfBTgoFKas3S3gY9kgCMsO8qMU6kk?=
- =?us-ascii?Q?ZMOYJ1BBvGW+oXkyTG9ExE4/r9BTPoX0QCYCve1auINMrjUd1t0Lun2rzbRm?=
- =?us-ascii?Q?EIsVUlAa9Gh0F9Q4g8VguSP7j72KYCZkoREy9DsunddxPE+C2TAD/vi3UK7u?=
- =?us-ascii?Q?J7FNH8N3D3ioV6Qptxqx+cIoQqxchGDNYtCvehvUYOyAw1g3a2j2TyE1x9eL?=
- =?us-ascii?Q?18oruGX1zDguf1bDdCzwcJzoTMl0cNxHdTCDuB3p13bYQ80pYrkZ3ix7SCYZ?=
- =?us-ascii?Q?Nn9AoAPmYTBrW24j2IYTQO2Ykwypiqy8QvHOlRrnumN8Xh+5fqF0ad0Mq+TV?=
- =?us-ascii?Q?QavHGqanhUxyf0r6Hztb3s+Viyu7VnhzEny2cRsHP21tee1YCmMhbQbBG1hV?=
- =?us-ascii?Q?hPr/Q6dzK9MOr/VyGwjEh/fKj3LRoHV9clFVJCS7SxCfztTqiA22OwHQnSUC?=
- =?us-ascii?Q?vElo5KnbLiq2lZUW7ns5F46be0b7BrqL0sbC9KvG5PZDypLAnz12fxFefIkw?=
- =?us-ascii?Q?hx1Rmv8hj+DStx2Nry8Do6+YEyJwT8Ga8dQDYT37Xnm4bMWiXHgCMnQYbAcO?=
- =?us-ascii?Q?b1mmUfggX6Vil35YMwozoq/GQr7znwOmjRFidRQPYkinJ9PPEIv4qqpPqTPP?=
- =?us-ascii?Q?jKE8lAXIkM2AVujACSi2TtxcrLWcUkznpwrl3MLzESZxmE8mOLL602soOi2J?=
- =?us-ascii?Q?+zqXeskQbUPFinR7C+xqJJpvy2HmzifVjNNNmWTJBXbkITb4EhQ0aaWW8FkD?=
- =?us-ascii?Q?kJXjxEJLrzwzX9GvrU5jrIqdb8ikAUHVBE2TuyIse6kl8MXESLZLNrbdUvTm?=
- =?us-ascii?Q?LQOkVMZQevs+iu601wLtF+j1mnxarztH+x92awkv+gzfck47AxSSvrCB2Eb6?=
- =?us-ascii?Q?wxlrTBlaSBw+rWUfxJosDlk/1OVKHk8WTWnsal6jRHuk1tjwQUnvTVfEgRdf?=
- =?us-ascii?Q?W1KSHrLYHRIZIaJheUd7ahXjCYgcc+PUdHrgIhSOJLSh/MSxPTtpKx3Ugoou?=
- =?us-ascii?Q?d01cHZiOjCeDQ11rmkKrtpfvkfnWrqQhuiiCDv+bhNSeSZVg?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 913a79f5-8ae9-4f01-82ac-08df61ded06a
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 16:56:11.7888
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Xp5Vi/Azv8e5Yhto32b65NkARGWh2/tf+G52x9DA5OWlyNy8x89FpCwhtxunctu6xKAX+kFwiFQSib25P+8zyg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9077
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QZaJQ4Q/RfQecnOL"
+Content-Disposition: inline
+In-Reply-To: <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MCBTYWx0ZWRfX4ZXnIwlH4Z9u
+ q8kelolwHdrg+ziEyf9kwQZxtt1/nIXoDJvY9afN6qZx+sMfcATM/emIwDX4SLaS1nRY44GKV9/
+ 1MYTf3F15Bgpg3/+PYKxMS2HEaFMqyhmTAwRgcBXJTUtdheOCtlxUkhAPMSR6WIPwVPD4JGDyKY
+ ONnB9ca0HLf5S6g/sX+RCJQNcjIzaKCE90wyVnenfjdBoQLkFXjWXSB3D3VGL5k7kZ2eGLJllc6
+ 3JmxpCXC1hpKa1La+gL0NCKH5tSCBUm8zDfVzAzat/+83RpoXmEpA5HBbGTMHodXH27a5E6TTJa
+ fnZ2XFOCUpsfIMD92Wr98MRttRp86fKukUVTXrHSTxNiMPlPXhUl3xUl5kG8cKSINxm9Bb2++d+
+ 5oTbPRodtrRbIb0Oxll1ktNBMt4wSFjyGMDgu7qd9z3XKT3b8wPTPgCBt7GXTiqRtAymCBPH/nT
+ BN5ZVJ1pYNEz7NjkK0w==
+X-Proofpoint-GUID: fmeyq76Dk0OojcEo7kBlmPTamUxs2ipa
+X-Proofpoint-ORIG-GUID: fmeyq76Dk0OojcEo7kBlmPTamUxs2ipa
+X-Authority-Analysis: v=2.4 cv=FPiOVOos c=1 sm=1 tr=0 ts=6b2d59bc cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=oN7owVyBLNHHe3W6XE6vpg==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=3HDBlxybAAAA:8 a=NEAV23lmAAAA:8 a=pGLkceISAAAA:8 a=ovVHey4pqetARpND428A:9
+ a=CjuIK1q_8ugA:10 a=4VhADEBeMaep48YDcesA:9 a=IoWCM6iH3mJn3m4BftBB:22
+ a=laEoCiVfU_Unz3mSdgXN:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MCBTYWx0ZWRfX7xdW1FC/f6HJ
+ ixOKNvHviBTVO3UaDgjkclueNqlBqoipDJabP6S3lwf+cbPSRZyzZaUh0Cie+A/hBu9z2ifUma5
+ u4QYNiMdolkE+0ZuzSwgfuBfH2rogT4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1011 priorityscore=1501 adultscore=0
+ lowpriorityscore=0 phishscore=0 suspectscore=0 impostorscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240070
 
-On Thu, Dec 17, 2026 at 01:36:35AM +0800, MiaoMing Chen via B4 Relay wrote:
-> From: MiaoMing Chen <miaomingc@proton.me>
-> 
-> Check that replacing a /128 preserves local delivery and that setting
-> noprefixroute removes only the unicast route. Also delete a peer
-> whose address matches a subnet-router anycast address and check that
-> the anycast route survives while the peer route disappears.
-> 
-> Run on a dummy device and, when available, a device in a VRF so the
-> routes share a table even on kernels with multiple IPv6 tables.
+--QZaJQ4Q/RfQecnOL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The test is expected to run on a kernel configured with
-tools/testing/selftests/net/config, which has CONFIG_NET_VRF=y. So, you
-don't need to check for VRF support and there's no point in testing w/o
-a VRF since CONFIG_IPV6_MULTIPLE_TABLES is enabled.
+> Hi Lorenzo,
+>=20
+> Thanks for working on this. My ISP provides IPv6 only through 6rd, and
+> I'm working on tunnel offload for the Airoha AN7581, so I'm keen to see
+> SIT support go in. I tested v4 in QEMU (arm64, KASAN and lockdep), as
+> posted and rebased onto Pablo's v15 [1]. nft_flowtable.sh passes on v4
+> as posted.
+>=20
+> I ran into two problems.
+>=20
+> 1) SIT and 4in6 lose data with "flags offload".
+>=20
+> I tried a 20 MB TCP transfer over each tunnel. With v4 as posted,
+> the receiver got no data over SIT and only 2,816 bytes over 4in6.
+> Without v4 both transfers completed.
+>=20
+> JohnsonRan reported the same data loss on 4in6 [2]. With v4, h_dest
+> stays zero for both tunnels.
+>=20
+> Pablo's v15 3/4 fixes this for 4in6. SIT still fails because 7/8
+> never fills in h_dest. With 3/4 applied, SIT loses data without the
+> flag too.
+>=20
+> There's another problem when the flag is off. The gc check in 3/4
+> takes the address family from the inner packet, but the cached dst
+> is the outer route. As JohnsonRan reported [3], 4in6 flows get torn
+> down every 30 s. On SIT, KASAN reports an out-of-bounds read in
+> nf_flow_dst_check_neigh().
+>=20
+> I applied JohnsonRan's gc fix [3] and copied the next hop lookup from
+> ipip_fill_forward_path() into ipip6_tunnel_fill_forward_path().
+> With both changes on top of 3/4, all these tests passed.
+>=20
+> If 3/4 goes in first, could you include both changes in v5?
+>=20
+> 2) 7/8 breaks software offload for some sit devices.
+>=20
+> On nf-next, a flow into a sit device listed in the flowtable is
+> offloaded, and the device builds the outer header. 7/8 returns
+> -EOPNOTSUPP for "tos inherit", 6rd, 6to4 and ISATAP, so those flows go
+> back to the slow path. OpenWrt's firewall lists these devices, so its
+> 6rd users would lose offload.
+>=20
+> Could ipip6_tunnel_fill_forward_path() just end the path on the sit
+> device in these cases?
+>=20
+>         path->type =3D DEV_PATH_ETHERNET;
+>         path->dev =3D ctx->dev;
+>         ctx->dev =3D NULL;
+>         return 0;
+>=20
+> I tried this on top of the changes in 1) without "flags offload".
+> All four were offloaded again and nft_flowtable.sh passed.
+>=20
+> I can send patches for both issues. I'm happy to test v5 too.
+>=20
+> I'd also like to add 6rd and 6to4 support to the tunnel path once
+> your series is in.
+>=20
+> Disclaimer: An AI coding assistant wrote and ran the tests and helped
+> with drafting this mail, but I reviewed all the output.
+>=20
+> Thanks
+> John
 
-> 
-> Before the fix, five checks failed on both the single-table kernel
-> and the VRF device. All six checks passed in each of the three
-> setups after the fix. Codex assisted with writing and running the test.
-> 
-> Signed-off-by: MiaoMing Chen <miaomingc@proton.me>
-> ---
->  tools/testing/selftests/net/fib_tests.sh | 77 ++++++++++++++++++++++++++++++--
->  1 file changed, 74 insertions(+), 3 deletions(-)
+Hi John,
 
-[...]
+Thanks for testing :)
+I rebased this series on top of nf-next main branch where I added Pablo's p=
+atch
+available at [0]. The code is available at [1]. I tested the codebase runni=
+ng
+the evironment with veth and namespaces. The system seems stable to me. Can=
+ you
+please test this series on your setup? Thanks.
 
-> +ipv6_prefix_route_check()
+Regards,
+Lorenzo
 
-Given we're only going to test with VRF, fold this function into
-ipv6_prefix_route_test().
+[0] https://lore.kernel.org/netfilter-devel/20261217004214.3393410-3-pablo@=
+netfilter.org/
+[1] https://github.com/LorenzoBianconi/net-next/tree/flowtable-sw-accel-ip6=
+ip-sit-devel
 
-> +{
-> +	local dev=$1
-> +	local addr=2001:db8:101::1
-> +	local peer=2001:db8:102::
-> +	local routes="$IP -6 route show table all dev $dev"
-> +	local out
-> +
-> +	set -e
-> +	$IP -6 addr add $addr/128 dev $dev nodad
-> +	$routes type local exact $addr/128 | grep -q .
+>=20
+> [1] https://lore.kernel.org/netfilter-devel/20261217004214.3393410-1-pabl=
+o@netfilter.org/
+> [2] https://lore.kernel.org/netfilter-devel/179751081706.6107.14132563313=
+416466562@gmail.com/
+> [3] https://lore.kernel.org/netfilter-devel/CAJobxikNqyuP36uH3BbmY_984JTU=
+RwxO6S3255q3j_QQ2he-8w@mail.gmail.com/
+>=20
 
-Please use busywait + log_test for the route checks here and below, like
-Sashiko suggests (you're expected to reply to AI review yourself).
-'set -e / set +e' should only cover the setup commands.
+--QZaJQ4Q/RfQecnOL
+Content-Type: application/pgp-signature; name=signature.asc
 
-pw-bot: cr
+-----BEGIN PGP SIGNATURE-----
 
-> +	$routes type unicast exact $addr/128 | grep -q .
-> +	$IP -6 addr replace $addr/128 dev $dev nodad
-> +	set +e
-> +
-> +	$routes type local exact $addr/128 | grep -q .
-> +	log_test $? 0 "$dev: replace preserves the local route"
-> +	$routes type unicast exact $addr/128 | grep -q .
-> +	log_test $? 0 "$dev: replace preserves the prefix route"
-> +
-> +	addr=2001:db8:101::2
-> +	set -e
-> +	$IP -6 addr add $addr/128 dev $dev nodad
-> +	$routes type local exact $addr/128 | grep -q .
-> +	$routes type unicast exact $addr/128 | grep -q .
-> +	$IP -6 addr replace $addr/128 dev $dev nodad noprefixroute
-> +	set +e
-> +
-> +	$routes type local exact $addr/128 | grep -q .
-> +	log_test $? 0 "$dev: noprefixroute preserves the local route"
-> +	out=$($routes type unicast exact $addr/128) && [ -z "$out" ]
-> +	log_test $? 0 "$dev: noprefixroute removes the prefix route"
-> +
-> +	# Forwarding is enabled by setup(). Adding a /64 creates a
-> +	# subnet-router anycast route that can coincide with a peer route.
-> +	set -e
-> +	$IP -6 addr add 2001:db8:102::1/64 dev $dev nodad
-> +	$IP -6 addr add 2001:db8:103::1 peer $peer/128 dev $dev nodad
-> +	$routes type anycast exact $peer/128 | grep -q .
-> +	$routes type unicast exact $peer/128 | grep -q .
-> +	$IP -6 addr del 2001:db8:103::1 peer $peer/128 dev $dev
-> +	set +e
-> +
-> +	$routes type anycast exact $peer/128 | grep -q .
-> +	log_test $? 0 "$dev: deleting a peer preserves the anycast route"
-> +	out=$($routes type unicast exact $peer/128) && [ -z "$out" ]
-> +	log_test $? 0 "$dev: deleting a peer removes the unicast route"
-> +}
-> +
-> +ipv6_prefix_route_test()
-> +{
-> +	echo
-> +	echo "IPv6 prefix route type tests"
-> +
-> +	setup
-> +	ipv6_prefix_route_check dummy0
-> +
-> +	# A VRF puts host and prefix routes in the same table even with
-> +	# CONFIG_IPV6_MULTIPLE_TABLES enabled.
-> +	if $IP link add red up type vrf table 101 2>/dev/null; then
-> +		set -e
-> +		$IP link add dummy1 up master red type dummy
-> +		set +e
-> +		ipv6_prefix_route_check dummy1
-> +	else
-> +		echo "SKIP: Could not add a VRF device."
-> +	fi
-> +	cleanup
-> +}
-> +
->  ipv6_route_metrics_test()
->  {
->  	local rc
-> @@ -3343,6 +3413,7 @@ do
->  	ipv6_route_test|ipv6_rt)	ipv6_route_test;;
->  	ipv4_route_test|ipv4_rt)	ipv4_route_test;;
->  	ipv6_addr_metric)		ipv6_addr_metric_test;;
-> +	ipv6_prefix_route)		ipv6_prefix_route_test;;
->  	ipv4_addr_metric)		ipv4_addr_metric_test;;
->  	ipv4_del_addr)			ipv4_del_addr_test;;
->  	ipv6_del_addr)			ipv6_del_addr_test;;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay1ZGQAKCRA6cBh0uS2t
+rDHjAP9mUNn6MW59Cs6ZhUJzwxCnerbDS0IQrdeHEZ2z2qsOVQEAlu07jUQDbQnk
+pN5TLJH3PKmHvSLjk/hDlGzuVoHWnQY=
+=Wmpi
+-----END PGP SIGNATURE-----
+
+--QZaJQ4Q/RfQecnOL--
