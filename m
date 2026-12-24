@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095222;
-	b=rVSIeaQjdjFhccMrktfKym7uy71EZ8CoACUMDldJSiQT/ydtK5PEO/0OiTNf7D8M8nww
-	 UgaPPvjgI7At+qIJpqXDiV+nn9fVBF+bUY9qneqgdL+sx+kJHbQK9mh0qwxMApgUxKueD
-	 4OO2Ep7XMo+iqenj0CqsuiwzWiUL+7vwpd1npGX0avVlJHygIIrzTyq1QLRaTJdZPXSF0
-	 K2PsIHc0MEh2DQqKdQ5owAL82QWNKUNN3sBwCEGeKPAftfrfwVazBT7QtgR074uVEXPEK
-	 VPvSiyr1YxqkPebIV7cZKM6MU0+to7OPMICQbkkpH7ejyQJDyeQLOQyz8aHHVeArIqA==
+	t=1798095583;
+	b=CzHXPZeqlE2zDf2mWllkqeyyQereQSwE6FRlf7/yCvh3b2zPKKBW13A9rHVCOZ1QqhsJ
+	 v3Vv4pQXigQpDtNEFzxF0rvgPj39I1O7s9nVQfvXNsjfaMXqlfokcWczikMGe8cenLXlL
+	 OkxGZpL3ZJe89eHM9Sn4c7aBxfzZYVIIFCP8GOkxsV/1OwsYEXjj0n3k4wId8MBamK1Fh
+	 lCxQ+n4maP6JXYi3Cdt87uZ/4R/qNSgHaf3kT/C3fX7hr85AkHzMoB5O8tINBoogX9y4Q
+	 Vq4H/NBHAD4+wef2VD7LjBZBFWKB2/X9O0lMFcTEwd7vt67Ug3hB7sBhEfXjM17v6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
-	b=hGn/PatqcGC+bMHq3sT5gOrGy7wENqQ0flzsDCektMviBaZWVfTYYVYHX2NoBAy1t2sH
-	 bG+p8dKw2w74pg/SJXY5/C50tn32JRUzSeNg2cc5lE9gKxq5Pu+mqLsrGtxz9FByz8MKL
-	 c+Y1pKAPhuuuzZZ2BpvUtP6SnrOuvSHQh+SbKjd4OSLARwQHwyVuvLCwxnwuy7FsJN0Q6
-	 PQC9P+CFo5R6wTBaZ0kOZH4O4J7lqy4EeQN7E0iWR9QDPzxy+NmcOQ23nRItCIq7u7DTp
-	 oo5an3AfF6jpOI3FjYvVwwSv7Tb874Dvl6by16GmVeJyP/7Eah8T9dvSRrHtAft4mWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095583;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EVUUGp8C8j507JgdKp2SsP2aOFoCG6fDVPLvaKrfb1Y=;
+	b=E/pBWO5ZhAGNGFJFgXGECIjHdfzxFM94rrXUjDDTLLdbY0PK5qMe6w1mctvt6NYuK+vo
+	 q+CMt1P8oNtazXuLJ02OF3OmyTjCXP0INZrO1PeNVIC8D5OUW1Odxup9VlA9OSQXX5aUW
+	 2AyWts3HO38QOxp/jIvPck3doZsLh0JoFkYGlnaO0SAYS34oaXIvuVcXAQRyp1kvHoQIT
+	 8P7oVG/AiWHONwExGiNc3JRAkco85/KSxQjkiElRdG1sa/FUGmMdpRcPiontvfAYVuY8L
+	 ekoOzrR5rgX90dO7j3djXwl81S3WHnFb1xH9/wB0gWxjbNcH7dr2/AoTa/x5Uzk5SQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkr4mk7G;
-	arc=none smtp.remote-ip=209.85.222.49
-Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxt6zOtm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A204606A33F
-	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 06:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A204606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B49606A31A;
+	Thu, 24 Dec 2026 06:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkr4mk7G
-Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-9a0f2916d29so516296241.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 22:53:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798095220; x=1798700020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
-        b=Vkr4mk7G0ODUsVLOKYgjTpjFtCpfGryKeqXQLhNQpNhv55/lSdX10VgMt9S/5eeitM
-         jnz55ZxfSNU8lIByHOWQWWOVwK2gtC03curA9GQCIQ+mUDGVKLwlqhdp3V/wSeldkhPc
-         m9uJ4mmPbAwfjkqM1oqFI5bIJcIw9gA1Nikgks1FGCjZ4n7uORvTwq8s9nUCLJ2/os3y
-         9hvG19T94nDmkS1/2r+ugKwlYtURHAZjHARR4rmw/GLtJJOsDMMY1WFXueNtUZNo0B1j
-         OMvyb1qzfp2fs4qWjXoxooWgxB5Ov3Wdm+GVQK7c5Mg6P4FXT7cpBmC/XNNhaFtypmeu
-         WOIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798095220; x=1798700020;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G91ljsVSdMOPszRYYJDO7jB1NIxgwkEcr/IQg/W88Vk=;
-        b=iAtTB2+RyVeEsaqZzv6OxW5SA0WKc09qL0j7VHSfNjghrlfIKncvOvrrq6DpscytFt
-         Tjc/hXy8idsGD5OCONqQ4dFvIyP3l3Tkp6e6xcYr3/fPhtyyNSUfGtU+mmb5i5YKopof
-         mkpSB0NxfjTt/ZD885drNu5rglTMB76E6cGZQFIi3s8MjUev6aTFUVmSNBZdHX8uKVbX
-         8qtQQk+ykkSl9gc0Iic3hiakyeIR229V/bQQ2M1yfl43GVVpFt7xwk+wnhFK4g0gKR8L
-         NSd/4+BENNvOzjpqdZuhoOXw/XmuxheDbsUTEtPKkVYbeUv3cocybN/PUEMj4KFhYAYv
-         t6Hg==
-X-Forwarded-Encrypted: i=1; AL+hErGPipDWa580mqIQBQ92EO4LJ9jWCOsmmHclQzRXGLb2xSlVfeLdMh5Z+MRsn6GTVj8WVUjrAiovQrRU1GtNsB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzKzt9w5k3YO9TC5jl7TNVTMww4h1u8M8eR3zEWejdy5CYPD1F
-	YSMueEqvCyWeIhEJVbLoWOb8E5mWI+M3cdyzpmw47WNprTUZUL7vkIPY
-X-Gm-Gg: AZFdTZcSzfUKqnqUqBoyG4XKEYf7AG4M1mAUYLc2YgYoqe6brsKqN2WCGwmA3/QOEXD
-	WMAKLgxlo8OaaO/7xmn9BD3YIrYVkQr+NB78zrFHnvaZZnw5LukF06PJiVFJN5NXxEWXXYIu/ml
-	ShgOp354ekhGjauo8mGrGqNbIk7jXykcyIc12L1VETKadzEq0CUnxxn6AARVno2SOzm/7Vb6kTj
-	sxJVP4qzKpVpMnaxPphoXsOICejTXPjg4dc3xMtUZfAYpMRexrobplCECSNpI/9aBSNi7krGjIe
-	oPWk4JqHpNk+8hJ3iixbOkdrGuyDV/lhO+7JDn4DkQ1PTmnE+igCBWhQjiAVTYRJVkh1kSzshpc
-	wvRtfr29X0dM1mY+bo7F804tJVIg21TK8X+2yMbGIBqOKfhQWbxqq/K7BzyGnfk5ul+7KDk6oJp
-	r8qnu9lGNwS6KOppV/gYDDlTbqP+pm58c+faJX/pU48IN53f/3L+B4ytb/JvJMV+Wg9wjH2dpeV
-	tJ2WdhfEGYpvomb3vLppEDSD8W8XtyCNw3/41Vf4NKdGM9HC4pO8h5BZaLT87P07PFVUiopM23q
-	V4d39IJ7B8BbzYGuMSRyE9EDO5G0fRYwNkbdTaK8WjbAO0cADsAXFyA56xIoLcW2FGeHfvzgQLE
-	OxN3Eog==
-X-Received: by 2002:a05:6102:5126:b0:7dd:899f:20ed with SMTP id ada2fe7eead31-7ddc00c19c7mr2345916137.26.1798095220100;
-        Wed, 23 Dec 2026 22:53:40 -0800 (PST)
-Received: from houminxi ([61.170.225.237])
-        by smtp.googlemail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm4765236137.3.2026.12.23.22.53.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:53:39 -0800 (PST)
-From: Minxi Hou <houminxi@gmail.com>
-To: netdev@vger.kernel.org
-Cc: aconole@ovn.org,
-	davem@davemloft.net,
-	dev@openvswitch.org,
-	echaudron@ovn.org,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	i.maximets@ovn.org,
-	i.maximets@redhat.com,
-	jesse@nicira.com,
-	jhs@mojatatu.com,
-	kuba@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	matttbe@kernel.org,
-	pabeni@redhat.com,
-	paulb@nvidia.com,
-	shuah@kernel.org,
-	stable@vger.kernel.org,
-	tgraf@suug.ch,
-	willemb@google.com,
-	zoltan.kiss@citrix.com
-Subject: [PATCH net v9 4/4] selftests/net/openvswitch: check that a failed set keeps the features
-Date: Thu, 24 Dec 2026 01:52:46 -0500
-Message-ID: <20261224065246.3615325-5-houminxi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224065246.3615325-1-houminxi@gmail.com>
-References: <20261224065246.3615325-1-houminxi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxt6zOtm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB241F000DA;
+	Thu, 24 Dec 2026 06:59:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798095583;
+	bh=EVUUGp8C8j507JgdKp2SsP2aOFoCG6fDVPLvaKrfb1Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Cxt6zOtmzK9YkgnWuMOt+Jwk8ZyQTk1t6Q71Ed+EmpUP2J0nXZPGPSnNO4Cc+0LAb
+	 jdLgWZIn4GY0mPU5bQZj7J0ggvgxilMIeRi1Xkz9lUUraBCceqHq5fmeOM+P1/cpi8
+	 TYd5A4dJsb+S0/cn5oDDztwh9moqOQeW9Qel88n6Nxy2VVz6zywHXhE/0kwEGkt50t
+	 FCtrdCVBxEh9ud0odkoN/rFSFPzsFLdGclXHOKvHfn/KVMTHYvXXCHg+DHrC/ahD9u
+	 sbvJSOXH4t/8aqvs1JJ4ZDV9Qi7Gx7iX0wg8AglHEJrCQXIhUfAK8orbuIs+v2y+54
+	 NTcgp3CtANEow==
+Subject: Re: [PATCH net] selftests: net: propagate arp/ndisc test failures
+From: netdev-bot+sashiko@kernel.org
+To: goodmandqp@gmail.com
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org
+Date: Thu, 24 Dec 2026 06:59:42 +0000
+Message-ID: <179809558201.179043.326387534356638124@kernel.org>
+In-Reply-To: <20261223020359.543-1-goodmandqp@gmail.com>
+References: <20261223020359.543-1-goodmandqp@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -116,758 +62,235 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add a set-dp command and tests for failed feature sets. The non-recirc
-test checks that a rejected set from zero leaves features clear and that
-an outdated OVS_DP_CMD_NEW drops them. The recirc test checks rejected
-updates from zero and with an existing recirc bit, and skips on
--EOPNOTSUPP.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Enable CONFIG_NET_CLS_ACT, CONFIG_NET_SCHED, and CONFIG_NET_TC_SKB_EXT
-in the selftest config fragment so kernels built with it can exercise
-the recirc test.
+Critical: 0 · High: 0 · Medium: 2 (2) · Low: 1 (2)
 
-Propagate add-dp and cleanup-registration errors from ovs_add_dp(), and
-do not register datapath deletion when add-dp fails. When a test skips
-after creating sandboxes, clean up every sandbox and report a test
-failure instead of a skip if the cleanup script or directory removal
-returns an error. Keep the suite SKIP exit status when only the helper
-test can run. Cover these runner behaviors with a host-only helper
-test that does not need the openvswitch module.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Minxi Hou <houminxi@gmail.com>
----
- .../testing/selftests/net/openvswitch/config  |   3 +
- .../selftests/net/openvswitch/openvswitch.sh  | 497 ++++++++++++++++--
- .../selftests/net/openvswitch/ovs-dpctl.py    |  67 +++
- 3 files changed, 537 insertions(+), 30 deletions(-)
+- [Medium] A verifier failure recorded in EXIT_STATUS is lost if a later
+  setup step aborts the script.
+- [Medium] The `help` arm of the test dispatcher can still turn a
+  recorded verifier failure into a successful exit.
+- [Low] The Fixes: tag names 0ea7b0a454ca (July 2022), but the change
+  depends on $ksft_fail and EXIT_STATUS from…
 
-diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
-index 15685d242813..38fa1477b7cd 100644
---- a/tools/testing/selftests/net/openvswitch/config
-+++ b/tools/testing/selftests/net/openvswitch/config
-@@ -2,10 +2,13 @@ CONFIG_GENEVE=m
- CONFIG_INET_DIAG=y
- CONFIG_IP_SCTP=y
- CONFIG_IPV6=y
-+CONFIG_NET_CLS_ACT=y
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
- CONFIG_NET_IPGRE=m
- CONFIG_NET_IPGRE_DEMUX=m
-+CONFIG_NET_SCHED=y
-+CONFIG_NET_TC_SKB_EXT=y
- CONFIG_NF_CONNTRACK=m
- CONFIG_NF_CONNTRACK_OVS=y
- CONFIG_NF_CT_PROTO_SCTP=y
-diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-index 01f1f5660814..96cf9e72ccb2 100755
---- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
-+++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-@@ -24,6 +24,9 @@ tests="
- 	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
- 	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
- 	netlink_checks				ovsnl: validate netlink attrs and settings
-+	runner_helpers				ovs: test runner helper failures
-+	dp_features				ovsdp: failed set keeps bits
-+	dp_features_recirc			ovsdp: recirc bit survives
- 	upcall_interfaces			ovs: test the upcall interfaces
- 	tunnel_metadata				ovs: test extraction of tunnel metadata
- 	drop_reason				drop: test drop reasons are emitted
-@@ -97,22 +100,22 @@ sbx_add () {
- 
- 	# Create sandbox.
- 	local d="$ovs_base"/$1
--	if [ -e $d ]; then
-+	if [ -e "$d" ]; then
- 		info "removing $d"
--		rm -rf "$d"
-+		rm -rf -- "$d"
- 	fi
- 	mkdir "$d" || return 1
--	ovs_setenv $1
-+	ovs_setenv "$1"
- }
- 
- ovs_exit_sig() {
--	[ -e ${ovs_dir}/cleanup ] && . "$ovs_dir/cleanup"
-+	[ ! -e "${ovs_dir}/cleanup" ] || . "${ovs_dir}/cleanup"
- }
- 
- on_exit() {
--	echo "$1" > ${ovs_dir}/cleanup.tmp
--	cat ${ovs_dir}/cleanup >> ${ovs_dir}/cleanup.tmp
--	mv ${ovs_dir}/cleanup.tmp ${ovs_dir}/cleanup
-+	echo "$1" > "${ovs_dir}/cleanup.tmp"
-+	cat "${ovs_dir}/cleanup" >> "${ovs_dir}/cleanup.tmp"
-+	mv "${ovs_dir}/cleanup.tmp" "${ovs_dir}/cleanup"
- }
- 
- ovs_setenv() {
-@@ -120,7 +123,21 @@ ovs_setenv() {
- 
- 	ovs_dir=$ovs_base${1:+/$1}; export ovs_dir
- 
--	test -e ${ovs_dir}/cleanup || : > ${ovs_dir}/cleanup
-+	test -e "${ovs_dir}/cleanup" || : > "${ovs_dir}/cleanup"
-+}
-+
-+ovs_cleanup_sandbox() {
-+	local sbx rc=0
-+	local -a sandbox_names=()
-+
-+	IFS=' ' read -r -a sandbox_names <<< "$sbxs"
-+	for sbx in "${sandbox_names[@]}"; do
-+		ovs_dir="$ovs_base/$sbx"
-+		export ovs_dir
-+		ovs_exit_sig || rc=1
-+		rm -rf -- "$ovs_dir" || rc=1
-+	done
-+	return "$rc"
- }
- 
- ovs_sbx() {
-@@ -133,11 +150,21 @@ ovs_sbx() {
- }
- 
- ovs_add_dp () {
-+	local rc cleanup_rc=0
-+	local del_dp_cmd
-+
- 	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
- 	sbxname="$1"
- 	shift
- 	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
--	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
-+	rc=$?
-+	if [ "$rc" -ne 0 ]; then
-+		return "$rc"
-+	fi
-+	del_dp_cmd="ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py"
-+	del_dp_cmd="$del_dp_cmd del-dp $1;"
-+	on_exit "$del_dp_cmd" || cleanup_rc=$?
-+	return "$cleanup_rc"
- }
- 
- ovs_add_if () {
-@@ -310,7 +337,6 @@ test_dec_ttl() {
- 		'dec_ttl(le_1())' &>/dev/null
- 	if [ $? -ne 0 ]; then
- 		info "no support for dec_ttl - skipping"
--		ovs_exit_sig
- 		return $ksft_skip
- 	fi
- 
-@@ -595,7 +621,6 @@ test_icmpv6() {
- 	    '2' &>/dev/null
- 	if [ $? -ne 0 ]; then
- 		info "no support for icmpv6 key - skipping"
--		ovs_exit_sig
- 		return $ksft_skip
- 	fi
- 	ovs_del_flows "$t" icmpv6
-@@ -849,7 +874,6 @@ test_psample() {
- 	'in_port(1),eth(),eth_type(0x0806),arp()' 'psample(group=1)' &> /dev/null
- 	if [ $? == 1 ]; then
- 		info "no support for psample - skipping"
--		ovs_exit_sig
- 		return $ksft_skip
- 	fi
- 
-@@ -953,7 +977,6 @@ test_drop_reason() {
- 		'in_port(1),eth(),eth_type(0x0806),arp()' 'drop(10)' 2>/dev/null
- 	if [ $? == 1 ]; then
- 		info "no support for drop reasons - skipping"
--		ovs_exit_sig
- 		return $ksft_skip
- 	fi
- 
-@@ -1262,7 +1285,6 @@ test_sctp_nat_connect_v4 () {
- 		&> /dev/null
- 	if [ $? == 1 ]; then
- 		info "no support for ct/nat actions - skipping"
--		ovs_exit_sig
- 		return $ksft_skip
- 	fi
- 
-@@ -1429,6 +1451,399 @@ test_netlink_checks () {
- 	return 0
- }
- 
-+ovs_dp_features_set() {
-+	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
-+}
-+
-+ovs_fail() {
-+	printf '# %s\n' "$*" >&2
-+	return 1
-+}
-+
-+ovs_dp_features_expect() {
-+	local out
-+
-+	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") ||
-+		{ ovs_fail "could not read datapath $1"; return 1; }
-+	case $out in
-+	*"No DP found"*)
-+		ovs_fail "the datapath $1 does not exist"
-+		return 1
-+		;;
-+	*"features: 0x"*) ;;
-+	*)
-+		ovs_fail "the datapath $1 reports no features"
-+		return 1
-+		;;
-+	esac
-+	printf '%s\n' "$out" |
-+		grep -q "features: 0x$(printf '%X' "$2")$" || {
-+		ovs_fail "$3"
-+		return 1
-+	}
-+}
-+
-+# EOPNOTSUPP is not in the base errno list and its number differs by
-+# architecture, so ask python instead of hard-coding one.
-+ovs_errno() {
-+	local n
-+
-+	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
-+	if [ -z "$n" ]; then
-+		printf '# could not read errno.%s from python\n' "$1" >&2
-+		return 1
-+	fi
-+	printf '%s\n' "$n"
-+}
-+
-+test_dp_features() {
-+	local t="test_dp_features"
-+	local dp="dpfeat0"
-+	local einval rc
-+
-+	sbx_add "$t" || return $?
-+	ovs_add_dp "$t" "$dp" ||
-+	    { ovs_fail "the datapath was not created"; return 1; }
-+
-+	info "clear the datapath features before testing failed sets"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "features were not cleared" || return 1
-+
-+	info "a set with the dispatch bit and pids is accepted"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-+	    --per-cpu-pids 1,2 ||
-+	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-+	    "the accepted set was not applied" || return 1
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the features could not be cleared"; return 1; }
-+
-+	info "a set with an empty per-cpu-pids is rejected"
-+	einval=$(ovs_errno EINVAL) || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-+	    --per-cpu-pids "" &> /dev/null
-+	rc=$?
-+	[ "$rc" -eq "$einval" ] || {
-+		ovs_fail "the empty per-cpu-pids set failed with $rc"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the rejected set changed the features" || return 1
-+
-+	info "an outdated new request drops the features"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
-+	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
-+	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-+		ovs_fail "the outdated add request did not run"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the outdated new request did not drop the features" || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
-+		ovs_fail "the datapath stopped accepting sets"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-+	    "the reset datapath took no features" || return 1
-+
-+	return 0
-+}
-+
-+test_runner_helpers() (
-+	local tmp space_base rc out cleanup_registered registered_cmd on_exit_rc
-+	local fail_rm_target fake_cleanup_fail ovs_base
-+
-+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/ovs-runner.XXXXXX") || return 1
-+	trap 'rm -rf -- "$tmp"' EXIT
-+
-+	info() { :; }
-+	rm() {
-+		if [ -n "$fail_rm_target" ] &&
-+		   [ "$3" = "$fail_rm_target" ]; then
-+			return 1
-+		fi
-+		command rm "$@"
-+	}
-+	ovs_base="$tmp"
-+	on_exit() {
-+		cleanup_registered=1
-+		registered_cmd="$1"
-+		return "$on_exit_rc"
-+	}
-+
-+	ovs_sbx() { return 7; }
-+	cleanup_registered=0
-+	ovs_add_dp box dp
-+	rc=$?
-+	[ "$rc" -eq 7 ] && [ "$cleanup_registered" -eq 0 ] || return 1
-+
-+	ovs_sbx() { return 0; }
-+	on_exit_rc=9
-+	cleanup_registered=0
-+	ovs_add_dp box dp
-+	rc=$?
-+	[ "$rc" -eq 9 ] && [ "$cleanup_registered" -eq 1 ] || return 1
-+
-+	on_exit_rc=0
-+	cleanup_registered=0
-+	ovs_add_dp box dp
-+	rc=$?
-+	[ "$rc" -eq 0 ] && [ "$cleanup_registered" -eq 1 ] || return 1
-+	[ "$registered_cmd" = \
-+	    "ovs_sbx box python3 $tmp/ovs-dpctl.py del-dp dp;" ] || return 1
-+
-+	mkdir "$tmp/box" || return 1
-+	printf 'true\n' > "$tmp/box/cleanup" || return 1
-+	sbxs="box"
-+	ovs_cleanup_sandbox || return 1
-+	[ ! -e "$tmp/box" ] || return 1
-+
-+	mkdir "$tmp/box" || return 1
-+	ovs_cleanup_sandbox || return 1
-+	[ ! -e "$tmp/box" ] || return 1
-+
-+	mkdir "$tmp/box" || return 1
-+	printf 'true\n' > "$tmp/box/cleanup" || return 1
-+	fail_rm_target="$tmp/box"
-+	ovs_cleanup_sandbox
-+	rc=$?
-+	[ "$rc" -ne 0 ] || return 1
-+	[ -e "$tmp/box" ] || return 1
-+	fail_rm_target=
-+	command rm -rf -- "$tmp/box"
-+
-+	mkdir "$tmp/box" || return 1
-+	printf 'false\n' > "$tmp/box/cleanup" || return 1
-+	ovs_cleanup_sandbox
-+	rc=$?
-+	[ "$rc" -ne 0 ] || return 1
-+	[ ! -e "$tmp/box" ] || return 1
-+
-+	mkdir -p "$tmp/box1" "$tmp/box2" || return 1
-+	printf 'true\n' > "$tmp/box1/cleanup" || return 1
-+	printf 'true\n' > "$tmp/box2/cleanup" || return 1
-+	fail_rm_target="$tmp/box1"
-+	sbxs="box1 box2"
-+	ovs_cleanup_sandbox
-+	rc=$?
-+	[ "$rc" -ne 0 ] || return 1
-+	[ -e "$tmp/box1" ] && [ ! -e "$tmp/box2" ] || return 1
-+	fail_rm_target=
-+
-+	space_base="$tmp/space dir"
-+	mkdir -p "$space_base/box" || return 1
-+	printf 'touch "%s"\n' "$space_base/ran" > "$space_base/box/cleanup" ||
-+	    return 1
-+	ovs_base="$space_base"
-+	sbxs="box"
-+	ovs_cleanup_sandbox || return 1
-+	[ -e "$space_base/ran" ] && [ ! -e "$space_base/box" ] || return 1
-+
-+	# Exercise run_test branches with only external commands stubbed.
-+	python3() { return 0; }
-+	lsmod() { echo openvswitch; }
-+	# Invoked indirectly via eval in run_test.
-+	# shellcheck disable=SC2329
-+	test_fake_skip() {
-+		[ ! -e "$tmp/skipbox" ] || return 99
-+		mkdir "$tmp/skipbox" || return 99
-+		ovs_base="$tmp"
-+		ovs_setenv skipbox || return 99
-+		if [ "$fake_cleanup_fail" = yes ]; then
-+			printf 'false\n' > "$tmp/skipbox/cleanup" || return 99
-+		else
-+			printf 'true\n' > "$tmp/skipbox/cleanup" || return 99
-+		fi
-+		sbxs="skipbox"
-+		return "$ksft_skip"
-+	}
-+	# Invoked indirectly via eval in run_test.
-+	# shellcheck disable=SC2329
-+	test_fake_fail() {
-+		[ ! -e "$tmp/failbox" ] || return 99
-+		mkdir "$tmp/failbox" || return 99
-+		ovs_base="$tmp"
-+		ovs_setenv failbox || return 99
-+		printf 'touch "%s"\n' "$tmp/failbox-ran" \
-+		    > "$tmp/failbox/cleanup" || return 99
-+		sbxs="failbox"
-+		return 1
-+	}
-+
-+	out=$(run_test fake_skip "fake skip")
-+	rc=$?
-+	[ "$rc" -eq "$ksft_skip" ] && [ ! -e "$tmp/skipbox" ] || return 1
-+	case "$out" in
-+	*"[SKIP]"*) ;;
-+	*) return 1 ;;
-+	esac
-+	case "$out" in
-+	*"[FAIL]"*) return 1 ;;
-+	*) ;;
-+	esac
-+
-+	fake_cleanup_fail=yes
-+	out=$(run_test fake_skip "fake skip")
-+	rc=$?
-+	[ "$rc" -eq 1 ] && [ ! -e "$tmp/skipbox" ] || return 1
-+	case "$out" in
-+	*"[FAIL]"*) ;;
-+	*) return 1 ;;
-+	esac
-+	case "$out" in
-+	*"[SKIP]"*) return 1 ;;
-+	*) ;;
-+	esac
-+
-+	fake_cleanup_fail=
-+	fail_rm_target="$tmp/skipbox"
-+	out=$(run_test fake_skip "fake skip")
-+	rc=$?
-+	fail_rm_target=
-+	command rm -rf -- "$tmp/skipbox"
-+	[ "$rc" -eq 1 ] || return 1
-+	case "$out" in
-+	*"[FAIL]"*) ;;
-+	*) return 1 ;;
-+	esac
-+	case "$out" in
-+	*"[SKIP]"*) return 1 ;;
-+	*) ;;
-+	esac
-+
-+	out=$(run_test fake_fail "fake fail")
-+	rc=$?
-+	[ "$rc" -eq 1 ] && [ ! -e "$tmp/failbox" ] &&
-+		[ -e "$tmp/failbox-ran" ] || return 1
-+	case "$out" in
-+	*"[FAIL]"*) ;;
-+	*) return 1 ;;
-+	esac
-+	case "$out" in
-+	*"[SKIP]"*) return 1 ;;
-+	*) ;;
-+	esac
-+
-+	mkdir "$tmp/runnerbox" || return 1
-+	printf 'touch "%s"\n' "$tmp/runnerbox/ran" > "$tmp/runnerbox/cleanup" ||
-+	    return 1
-+	out=$(
-+		test_runner_helpers() { return 1; }
-+		ovs_dir="$tmp/runnerbox"
-+		run_test runner_helpers "fake runner fail"
-+	)
-+	rc=$?
-+	[ "$rc" -eq 1 ] && [ -d "$tmp/runnerbox" ] &&
-+		[ ! -e "$tmp/runnerbox/ran" ] || return 1
-+	case "$out" in
-+	*"[FAIL]"*) ;;
-+	*) return 1 ;;
-+	esac
-+	case "$out" in
-+	*"[SKIP]"*) return 1 ;;
-+	*) ;;
-+	esac
-+	command rm -rf -- "$tmp/runnerbox"
-+
-+	# runner_helpers must not change all-kernel-tests-skip exit aggregation.
-+	out=$(
-+		exitcode="$ksft_skip"
-+		all_skipped=true
-+		test_runner_helpers() { return 0; }
-+		run_test runner_helpers t >/dev/null
-+		echo "$exitcode $all_skipped"
-+	)
-+	[ "$out" = "$ksft_skip true" ] || return 1
-+
-+	out=$(
-+		exitcode=0
-+		all_skipped=true
-+		test_runner_helpers() { return 0; }
-+		run_test runner_helpers t >/dev/null
-+		echo "$exitcode $all_skipped"
-+	)
-+	[ "$out" = "0 true" ] || return 1
-+
-+	out=$(
-+		exitcode=0
-+		all_skipped=true
-+		test_runner_helpers() { return 1; }
-+		run_test runner_helpers t >/dev/null
-+		echo "$exitcode $all_skipped"
-+	)
-+	[ "$out" = "1 false" ] || return 1
-+)
-+
-+test_dp_features_recirc() {
-+	local t="test_dp_features_recirc"
-+	local dp="dpfeat1"
-+	local rc eopnotsupp einval
-+
-+	sbx_add "$t" || return $?
-+	ovs_add_dp "$t" "$dp" ||
-+	    { ovs_fail "the datapath was not created"; return 1; }
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
-+	rc=$?
-+	if [ "$rc" -ne 0 ]; then
-+		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
-+		if [ "$rc" -eq "$eopnotsupp" ]; then
-+			printf '# no tc skb extension, skipping recirc\n' >&2
-+			return "$ksft_skip"
-+		fi
-+		ovs_fail "the recirc set failed with $rc"
-+		return 1
-+	fi
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-+	    "the accepted recirc set was not applied" || return 1
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the recirc feature could not be cleared"; return 1; }
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the recirc feature was not cleared" || return 1
-+
-+	info "a rejected set from zero keeps recirc disabled"
-+	einval=$(ovs_errno EINVAL) || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0xc \
-+	    --per-cpu-pids "" &> /dev/null
-+	rc=$?
-+	[ "$rc" -eq "$einval" ] || {
-+		ovs_fail "the failed set from zero returned $rc"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the rejected set enabled recirc sharing" || return 1
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 ||
-+	    { ovs_fail "the recirc feature could not be enabled"; return 1; }
-+	info "a rejected set keeps an existing recirc bit"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0xc \
-+	    --per-cpu-pids "" &> /dev/null
-+	rc=$?
-+	[ "$rc" -eq "$einval" ] || {
-+		ovs_fail "the rejected set failed with $rc"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-+	    "the rejected set dropped the recirc bit" || return 1
-+
-+	info "an outdated new request drops the features"
-+	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-+		ovs_fail "the outdated add request did not run"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the outdated new request did not drop the features" || return 1
-+
-+	return 0
-+}
-+
- test_upcall_interfaces() {
- 	sbx_add "test_upcall_interfaces" || return 1
- 
-@@ -1602,18 +2017,21 @@ run_test() {
- 	tname="$1"
- 	tdesc="$2"
- 
--	if python3 ovs-dpctl.py -h 2>&1 | \
--	     grep -E "Need to (install|upgrade) the python" >/dev/null 2>&1; then
--		stdbuf -o0 printf "TEST: %-60s  [PYLIB]\n" "${tdesc}"
--		return $ksft_skip
--	fi
-+	if [ "$tname" != "runner_helpers" ]; then
-+		if python3 ovs-dpctl.py -h 2>&1 | \
-+		     grep -E "Need to (install|upgrade) the python" \
-+		     >/dev/null 2>&1; then
-+			stdbuf -o0 printf "TEST: %-60s  [PYLIB]\n" "${tdesc}"
-+			return $ksft_skip
-+		fi
- 
--	python3 ovs-dpctl.py show >/dev/null 2>&1 || \
--		echo "[DPCTL] show exception."
-+		python3 ovs-dpctl.py show >/dev/null 2>&1 || \
-+			echo "[DPCTL] show exception."
- 
--	if ! lsmod | grep openvswitch >/dev/null 2>&1; then
--		stdbuf -o0 printf "TEST: %-60s  [NOMOD]\n" "${tdesc}"
--		return $ksft_skip
-+		if ! lsmod | grep openvswitch >/dev/null 2>&1; then
-+			stdbuf -o0 printf "TEST: %-60s  [NOMOD]\n" "${tdesc}"
-+			return $ksft_skip
-+		fi
- 	fi
- 
- 	printf "TEST: %-60s  [START]\n" "${tname}"
-@@ -1625,20 +2043,32 @@ run_test() {
- 
- 	if [ $ret -eq 0 ]; then
- 		printf "TEST: %-60s  [ OK ]\n" "${tdesc}"
--		ovs_exit_sig
--		rm -rf "$ovs_dir"
-+		if [ "$tname" != "runner_helpers" ]; then
-+			ovs_exit_sig
-+			rm -rf "$ovs_dir"
-+		fi
- 	elif [ $ret -eq 1 ]; then
- 		printf "TEST: %-60s  [FAIL]\n" "${tdesc}"
--		if [ "${PAUSE_ON_FAIL}" = "yes" ]; then
-+		if [ "$tname" != "runner_helpers" ] &&
-+		    [ "${PAUSE_ON_FAIL}" = "yes" ]; then
- 			echo
- 			echo "Pausing. Logs in $ovs_dir/. Hit enter to continue"
- 			read a
- 		fi
--		ovs_exit_sig
--		[ "${PAUSE_ON_FAIL}" = "yes" ] || rm -rf "$ovs_dir"
-+		if [ "$tname" != "runner_helpers" ]; then
-+			ovs_exit_sig
-+			[ "${PAUSE_ON_FAIL}" = "yes" ] || rm -rf "$ovs_dir"
-+		fi
- 		exit 1
- 	elif [ $ret -eq $ksft_skip ]; then
--		printf "TEST: %-60s  [SKIP]\n" "${tdesc}"
-+		# Capability checks may skip after sbx_add() registered cleanup.
-+		# A non-zero cleanup status is a test failure, not a SKIP.
-+		if ovs_cleanup_sandbox; then
-+			printf "TEST: %-60s  [SKIP]\n" "${tdesc}"
-+		else
-+			printf "TEST: %-60s  [FAIL]\n" "${tdesc}"
-+			ret=1
-+		fi
- 	elif [ $ret -eq 2 ]; then
- 		rm -rf test_${tname}
- 		run_test "$1" "$2"
-@@ -1647,6 +2077,13 @@ run_test() {
- 	return $ret
- 	)
- 	ret=$?
-+	if [ "$1" = "runner_helpers" ]; then
-+		if [ $ret -ne 0 ]; then
-+			all_skipped=false
-+			exitcode=1
-+		fi
-+		return $ret
-+	fi
- 	case $ret in
- 		0)
- 			[ $all_skipped = true ] && [ $exitcode=$ksft_skip ] && exitcode=0
-diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-index 1615843c225e..338bc1c53553 100644
---- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-+++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-@@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
- 
-         return reply
- 
-+    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
-+        """ Send OVS_DP_CMD_SET for a datapath. """
-+        msg = OvsDatapath.dp_cmd_msg()
-+        msg["cmd"] = OVS_DP_CMD_SET
-+        msg["version"] = OVS_DATAPATH_VERSION
-+        msg["reserved"] = 0
-+        msg["dpifindex"] = ifindex
-+        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
-+        if features is not None:
-+            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
-+        if per_cpu_pids is not None:
-+            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
-+
-+        reply = self.nlm_request(
-+            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
-+        )
-+
-+        return reply[0]
-+
-     def create(
-         self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
-     ):
-@@ -2961,6 +2980,26 @@ def main(argv):
-     deldpcmd = subparsers.add_parser("del-dp")
-     deldpcmd.add_argument("deldp", help="Datapath Name")
- 
-+    setdpcmd = subparsers.add_parser("set-dp")
-+    setdpcmd.add_argument("setdp", help="Datapath Name")
-+    setdpcmd.add_argument(
-+        "-f",
-+        "--features",
-+        type=lambda x: int(x, 0),
-+        default=None,
-+        help="Datapath user features, defaults to the current value",
-+    )
-+    setdpcmd.add_argument(
-+        "-p",
-+        "--per-cpu-pids",
-+        type=str,
-+        default=None,
-+        help=(
-+            "Comma separated upcall pids; an empty string sends an empty "
-+            "attribute"
-+        ),
-+    )
-+
-     addifcmd = subparsers.add_parser("add-if")
-     addifcmd.add_argument("dpname", help="Datapath Name")
-     addifcmd.add_argument("addif", help="Interface name for adding")
-@@ -3057,6 +3096,34 @@ def main(argv):
-             ovspk.upcall_handler(ovsflow)
-     elif hasattr(args, "deldp"):
-         ovsdp.destroy(args.deldp)
-+    elif hasattr(args, "setdp"):
-+        rep = ovsdp.info(args.setdp, 0)
-+        if rep is None:
-+            print(f"DP '{args.setdp}' not found.")
-+            return 1
-+        pids = None
-+        if args.per_cpu_pids is not None:
-+            try:
-+                pids = [int(x) for x in args.per_cpu_pids.split(",")
-+                        if x != ""]
-+            except ValueError:
-+                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
-+                return 1
-+        features = args.features
-+        if features is None:
-+            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
-+            if features is None:
-+                print(f"DP '{args.setdp}' does not report its features")
-+                return 1
-+        try:
-+            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
-+        except NetlinkError as ne:
-+            # args is (code, message) for the errors pyroute2 raises; anything
-+            # else is still worth printing rather than raising IndexError here.
-+            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
-+            print(f"set failed: {msg}")
-+            return ne.code if ne.code > 0 else 1
-+        print(f"DP '{args.setdp}' updated")
-     elif hasattr(args, "addif"):
-         rep = ovsdp.info(args.dpname, 0)
-         if rep is None:
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the return
+  status of the stimulus commands is ignored, so cases that expect no…
+- [Medium] This problem wasn't introduced by this patch, but the
+  prerequisite checks in arp_ndisc_untracked_subnets.sh do not match the…
+- [Low] This problem wasn't introduced by this patch, but an unknown or
+  misspelled test name passed with -t runs nothing and exits 0.
+- [Low] This problem wasn't introduced by this patch, but a command
+  failure inside setup() or setup_v6() leaks the test's network…
+
+--
+
+selftests: net: propagate arp/ndisc test failures
+
+This commit sets EXIT_STATUS to $ksft_fail when the verifier in
+arp_test_gratuitous() or ndisc_test_untracked_advertisements() rejects a
+result. It also ends arp_ndisc_untracked_subnets.sh with the aggregate exit
+status, so that a printed [FAIL] is no longer reported as a pass.
+
+> Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+
+[Severity: Low]
+Should the changelog mention the lib.sh prerequisites for this Fixes: tag?
+
+The change relies on ksft_fail and EXIT_STATUS from
+tools/testing/selftests/net/lib.sh, and all of these arrived after
+0ea7b0a454ca:
+
+  3a0f3367006f ("selftests/net: convert arp_ndisc_untracked_subnets.sh to
+  run it in unique namespace") added "source lib.sh" to this script
+
+  51ccf267beb2 ("selftests: lib: Define more kselftest exit codes") added
+  ksft_fail
+
+  b219bcfcc92e ("selftests: net: lib: Move logging from forwarding/lib.sh
+  here") added EXIT_STATUS
+
+In v6.1 and v6.6 the script does not source lib.sh and never defines
+ksft_fail. If the patch is backported there unchanged, this line in
+arp_test_gratuitous() and ndisc_test_untracked_advertisements() assigns an
+empty string:
+
+	EXIT_STATUS=$ksft_fail
+
+The final "exit $EXIT_STATUS" then becomes a bare exit, which returns the
+status of the last command. With the default test list that is 0, so would
+the script still pass after printing [FAIL]?
+
+The tree this patch targets is not affected.
+
+> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> index eef5cbf6eecca..f8f020264f2a3 100755
+> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can the cases
+that expect no neighbour entry print [ OK ] here without having tested
+anything?
+
+arp_test_gratuitous() and ndisc_test_untracked_advertisements() both start
+with "set -e", but the nested setup() and setup_v6() calls end with "set +e".
+That turns errexit off for the rest of the caller, so the status of these
+commands is ignored:
+
+arp_test_gratuitous() {
+	...
+	setup ${arp_accept}
+	ip netns exec ${HOST_NS} arping -A -I ${HOST_INTF} -U ${HOST_ADDR} -c1 2>&1 >/dev/null
+
+ndisc_test_untracked_advertisements() {
+	...
+	setup_v6 $1
+	slowwait_for_counter 15 1 \
+
+If arping fails, or slowwait_for_counter times out without seeing an
+advertisement, the script carries on to the verifier. verify_arp() and
+verify_ndisc() accept empty neighbour output for:
+
+  arp_accept=0
+  arp_accept=2 with same_subnet=0
+  accept_untracked_na=0
+  accept_untracked_na=2 with same_subnet=0
+
+Could the status of these two commands be checked and recorded in EXIT_STATUS
+as well?
+
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  	cleanup
+>  	set +e
+> @@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  
+>  	cleanup_v6
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but are the network namespaces
+leaked when a command inside setup() or setup_v6() fails?
+
+Both functions run under "set -e" after setup_ns has created the two
+namespaces. For example, in setup_v6():
+
+	setup_ns HOST_NS_V6 ROUTER_NS_V6
+	...
+	tc -n ${ROUTER_NS_V6} qdisc add dev ${ROUTER_INTF} clsact
+
+If the tc command fails, the script exits at once. cleanup() and cleanup_v6()
+are not called, and no EXIT trap is installed.
+
+A later run does not reclaim the namespaces either. setup_ns() picks random
+names, and the "start clean" calls run before the namespace variables are set.
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but do the
+prerequisite checks in the main section of arp_ndisc_untracked_subnets.sh
+still match the tools the script uses?
+
+The script skips when tcpdump is missing:
+
+	if [ ! -x "$(command -v tcpdump)" ]; then
+		echo "SKIP: Could not run test without tcpdump tool"
+		exit $ksft_skip
+	fi
+
+It no longer runs tcpdump since commit ea63ac142925 ("selftests/net: use tc
+rule to filter the na packet").
+
+There is no check for tc, which setup_v6() calls under "set -e". When tc is
+missing, the script exits with 127 and is reported as a failure, not a skip.
+
+There is also no check for jq, which tc_rule_handle_stats_get() in lib.sh
+needs to read the packet counter. Without jq, each of the four ndisc cases
+waits for the full 15 second timeout, which is then ignored.
+
+> @@ -281,3 +283,5 @@ do
+>  	help) echo "Test names: $TESTS"; exit 0;;
+
+[Severity: Medium]
+Can the help arm of this case statement still turn a recorded failure into a
+successful exit?
+
+The -t option accepts a whitespace-separated list, so with -t 'arp help':
+
+  arp_test_gratuitous()
+      verify_arp rejects the result
+      prints [FAIL]
+      EXIT_STATUS=$ksft_fail
+
+  next loop iteration matches help)
+      exit 0
+
+The new "exit $EXIT_STATUS" is never reached, and the script returns 0 after
+printing [FAIL]. The default "arp ndisc" list is not affected.
+
+Would it make sense to use "exit $EXIT_STATUS" in the help arm too?
+
+>  esac
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should an unknown test name
+passed with -t be rejected?
+
+The "case $t in" statement in the main loop of arp_ndisc_untracked_subnets.sh
+handles only the arp, ndisc and help names and has no default arm. With
+-t npdisc nothing matches, EXIT_STATUS keeps its initial 0 from lib.sh, and
+the script reports success with no tests run.
+
+>  done
+> +
+> +exit $EXIT_STATUS
+
+[Severity: Medium]
+Is a failure recorded in EXIT_STATUS lost if a later setup step aborts the
+script before it gets here?
+
+setup() and setup_v6() run under "set -e", and this line is the only place
+the aggregate status is returned. Consider this sequence:
+
+  arp_test_gratuitous()
+      prints [FAIL]
+      EXIT_STATUS=$ksft_fail
+
+  a later case calls setup() or setup_v6()
+      setup_ns()
+          ip netns add fails
+          return $ksft_skip
+      errexit ends the script with status 4
+
+run_one() in tools/testing/selftests/kselftest/runner.sh maps status 4 to a
+skip, so the earlier [FAIL] is not reported as a failure.
+
+A failing tc command in setup_v6() similarly ends the script with tc's own
+status. If that status is 2, runner.sh reports an xfail.
+
+ksft_exit_status_merge() in lib.sh ranks ksft_fail above both ksft_skip and
+ksft_xfail, and the changelog says:
+
+  "A later successful case must not erase an earlier failure."
+
+Could an EXIT trap merge the abort status with EXIT_STATUS, so that an
+earlier failure is kept on these paths as well?
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223020359.543-1-goodmandqp%40gmail.com
