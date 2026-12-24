@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119236;
-	b=QOnIJz66E8FSg/+4HwSoJKcFfn9hZmReSz645dVfXIEYjCWwr3rV7vtAkrX3sCwv0bQG
-	 3kH/rzs5znsqTrU2q7lnBmyOlVbL+Dt6i8JNyOh1AlUgzOxMHTNGKiObc13wqWgRc0GdJ
-	 Q2W6+c+WbD2r52cb63zhD9e9L/R8y6vCvA9/UrjmuRK2l7eBEMgYF6erltJO02tquyJqB
-	 wAEr94j96wXWFNsdwVwM+BYgcw/JEEn988KvD7YCSK1ecG4MfJubnTF0HXITeiE1N5StP
-	 r6u7dt4+/OF4VXqpYudYUwhOGeeCZ4QhtNeqrnJNDhP+SRt6Z+yGClDN79+CDJjD2SQ==
+	t=1798119338;
+	b=5b+Ai8U2CccRmhp4XWIUB1pdNvgmBnZBAqD6aVYEC8Elm7WRyak6CotT8aDGaYk1dZlW
+	 kpFUJq5hAmBkJYL1M0OTbu6qgTA6yHqngeUCQnLeljjrpgswLrLKzFU0ovNuUXccYfL4s
+	 SfPEMTWATCcI9UC85rigr9vfWwO0AybyevYxPahbgLu/M7elyRPsDJsnbVwWVrcFRc3Bp
+	 wgByvw4jA2v9cP2w5oRbj4mL4JHB3VxiKOIzNTQoEAJcYrAwFZ17EAP5zHGwBZFquGkEe
+	 mZXBahBJkaQFeORdg9N0lGB3O4TUx6sV1v7P9hJISAt2zDw4Ov+GDp4h8WLRtHmRH9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119236;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119338;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tWPEf5K9fX6PiJhQYqM3REIp7tXu9y/qc1LgIxPUXEY=;
-	b=M91LBycqAwJkLSJk6RRvml2ElpW5pwmDmNouKs+800rmJ9ADHpm3pFTmJTnP4lxGN3r4
-	 NDxRaJOKK4BEoHgPjXu8IAqWEMsyZXW/ixOEQN7xd6v5CEX99VthBMwGSC4upUavz/g+a
-	 nseLagZ1hr4o0sNujtFuwi2wdSDHDYhRvAT+eUnd4qH+OXMZ7zyLS5euaKxhtMP/ik1M0
-	 I8oTSagIX+XPHUXX229sdWWx+uQl+FIxqXzUXltIeBUsfR/tPbx5IT3nCMfYycBcvgVDX
-	 7WCTPK+RYGBN5SG6ZVbfowJREp3yo8zhO54vqBU2kifm6dpikQNQg+gCNZp25R2HnFw==
+	bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
+	b=tZ8cKer3cFILpejn0+p/1SIs6qqSs9T/A4CP2n0WHLwpVd20F9PwLDtpx25TTBEdUQOk
+	 0uDYvVbW16xhKmuKMhNQppYLfpze93SBC3v3vr43UC7fCYIfeZziun8jzAwe9tP6TZNQJ
+	 bLoQ3APsNVDFMEfBplTP8IuV51XMDkur2YcBlr0ZKfYkEr4zbBgDfFFUquie5R79iGk87
+	 JaWaIs64FnDtVOEKEur+qpaJWQPXGYAZiT+NWhsaFyhtNnJFinVOjQS6xJM5KCLrzblGY
+	 Yni92xst9d8W3NoVjQKYJEcKzKQdzJWXQVVMfRLB2Hxqr/2CJ0psC5xz35YfDHUWW4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="NRCUwR/w";
-	arc=none smtp.remote-ip=203.205.221.247
-Received: from out203-205-221-247.mail.qq.com (out203-205-221-247.mail.qq.com [203.205.221.247])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojpdZ8EN;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817F2606A31F;
-	Thu, 24 Dec 2026 13:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 817F2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60613606A336
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 13:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60613606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=NRCUwR/w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798119232;
-	bh=tWPEf5K9fX6PiJhQYqM3REIp7tXu9y/qc1LgIxPUXEY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NRCUwR/w9iocVW2feXiO5l6dBmcyLCnYzVoRPTA7isOE9ngQFIXqVuStD+++l7NyU
-	 PITuDv2uKJWamZiKHXQRNdwoZ5xImZAA8BjUBv6qdK4TxQ53xZ1peFQDo7+q/hq7U/
-	 RJUPnycqMLp7q59mkBAdKVNHWmbZZgKp+GsY22KY=
-Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 86A0DAA8; Thu, 24 Dec 2026 21:33:42 +0800
-X-QQ-mid: xmsmtpt1798119226ten3vamc9
-Message-ID: <tencent_A2C759C88A03DCDEEED7A82AAC5E69794E0A@qq.com>
-X-QQ-XMAILINFO: Nx/PGs2VhQDGGwyf7txOBOHT9icr1Pxbf9XvTRBU8RDWaFBKcxeEchyHRWSCKw
-	 SghPJP0nLHx/b3yNTnwjl++X57uizcRxXT23XA4ST+FO7QAdY0hKa+NZlKBY7+RZaIDgWyyFQHLU
-	 jXbUaQprIxuU2U9/1UcWGbuPUzdInAXeqPYbaE3fJ2XFHzgYfFIAXaJpZba3HgMzKhOpGpodHVb5
-	 LoOZhUEp9Vz/OUQw4hA4b5VEf2qlseg5uGU2TqB9xU9scaAlxlXO5Jo6AZqon3QHjeZZnga+XWH4
-	 ICnJ5eTTSsusksVKJhpmiJWnHWh7qZUhjNkyE6GgnslZnhYx4mUCn7GM3HgsYor6LR7YiNSTbbdz
-	 +Fa1YNt0WmYhjiiaV+05W+e4FjNzni62AOnfosAOtZJuCrjZdUtZUdN/l35t0PoN++TDiv7ZwTze
-	 +4HCJzlF6b9CQIZKp4qz9xB6qVV+bOcUTupioRaZaPgnjAOv4YvAs/u58vxg5ucHazgnMRk7o3Xx
-	 uLCkvD3tLDKg/8n20MTJLjGGOH59Uo8w2vwineH9LXVTgLqHzrsTwVkIakkbWFt4FkF4eZVjljEJ
-	 fvoG/+OL84T7glASgu8zIynd8XKNetSCmZbtvce1YbdVSA9C9bgsLSXTYKdPMhYM8zpW1tN1F3uZ
-	 4s7OAV2mJPL5bS2uEb5++9QvLB/mNYLZNnhtH/cvSTup5Lnti6XGn7Z8T+eAtbolgi5PkIAgK+F4
-	 47wrwF8+P8EwDR8m0lHvl8ftca/86TLk8nrbDeRjDnZEVd/bNdFWNBLLiyMwpPNct0y76fZFGCO/
-	 dllpx3jM3P4Oz3Zwld/bwIwtMXkZETdczpgdz1rqYGvG5GxD88/mDqAXqcw51jeTgLtQSU4RI/2E
-	 gtF1DWJO1yUcQQ+BCken9Mm0ecfteTg9SE1pMBH1VT7OnhqCCprfT6Lo/cuu52D6ugKC54iZ3GY/
-	 Pr0FY9G7Yf1VY3G5jQiWFJzpXDQV9tvfcjj/X2YqOZbJAdOMJHZDj4bdgtZhyhj+b5GtXQQBipRn
-	 5/oeRCjs5BAcuswEsN5PDh0LbgCblxLESJbPyPkT8uNitfkLHs2EYlEemz16Rt1wpv6gwT1RSs23
-	 nFslQohI3BoT80CAVhds71b9u1h0VSO/KzSCxNUnayHMyj7syFfTYsiIPk5YHRnNhiM6W75bv/r3
-	 9BhxWHpaK7GFuPSMoGJROoJoaf7on9vTE56hXf8UBacQrzMeQEnT1P6/aYg5WNv/U8H6Y=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-USESPAMBG: true
-From: pikaball <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojpdZ8EN
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so3207530c88.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 05:35:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798119337; x=1798724137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
+        b=ojpdZ8ENcCeGhLK+T734WDtobeMoK/0eeiyHE7o3lRKeR5XJGst3q+HJlWpOf/v/db
+         h26CLvxZcmQw9bPxTmYPXl4B/RQojH1Q7YLJzZRrfqtSYeQ2n18toMGbSwBjZYAxNEaj
+         tgN1EUrvf9KyMVygTAm1md5VzXTqcrKdx8oV64/OmVMX3dFShEEnb4hCLyDfhXojVdEU
+         JayvBUoBdPLvwSab6lqHsJW1y1IAu2f8d6RSRBwJp1ykoryqKnDxvzpXytFuxYFkvg9o
+         8CQxz8ZDctMXqkCiFZOFiVq4QqAxLJx9Et2Ry9wcPJs49sO3ipZIYVApdBbLWw5YHAt+
+         G9ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798119337; x=1798724137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
+        b=NKaJ6Rxuf35aC4QhkcSEVvCBGeUdubHIINizuPfWM/0ncNLCc3KTks7vYAKZCCjL1J
+         T9hzGgeNF02wr4JYMzykqIenUyMRL4SK5kG6mNJX2Nf1tCbXrkTNVhnLnxXyYZQBWE0i
+         qHYjqMweMUHISs2y6vMJOSvaAG1vxc3ByHevV5t5O1Z9lalD8AEg7m+294abflm6pPV2
+         WD5mGy3JW+nqq7o2xHm/n/xAEMVt7Cd1LcW+gj4MvYo0HKyUxU91ypYY0hNrNNTGxUUX
+         odhyZ3ADHVTLNUMqgRpORofq346+CyMaUHheWV62GAagnQuRc4gabHvJSXiSbJNn7Mdx
+         zEFA==
+X-Forwarded-Encrypted: i=1; AL+hErG9/JylSV7R5lkK0gdcAsriRWYGRFojPV2gSEC9ztlwrFtU5vOtZU9YqUUIsvNO92LRmacpiMD5/56TeRozf9U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYtPuP78BxvijYeSC4ds6l0BuCjy5LBtjjTLxQUJ+3Z4k+Nz7w
+	2hipRu1uItuHBWpZfkdY+1NnTopGU5XYJVG3My7qgVvyYAh3CuUop4J5
+X-Gm-Gg: AZFdTZfxfnWO8l3EDZRkwqa8vTVXWA03oa9vyvyz9JMLWVtMjKTwV4ZMz+HZOAd1ojv
+	ORdia0yavov2zz+cB/ny3Q0JNtj+glSSPLl3MjXv0KMDFmD66CrEnTcLPLUUzVKGi1sdl4p7NoW
+	uv4/5fnAkGH6I+hvJEmyM6K23cQXxdtuMemI61cUwGkcxIxCiDXAQMFV6kQSFeHYqIZZKKqodZY
+	o+O5PeCqrRB+EPdrMa0K8ovS2ELe8hRX+jKh1rIw9ddjAR21j98WMzt9btm7BgAgcMXJvZXLqDC
+	4zs2uJjGxoks6HfNhs5f+n1yaMsM9E7XuQNUNrYjDRlXdN0vVoKexlgXKSIUtIqmO1lYJdqaUpZ
+	6VOiObUU0W4KBcDIKL7MprcOnwRdoSgpna3XRraCh4tmlEa6gYxWaAOM/IoMK2z1bp3isGHn9sd
+	j4pMBK3c4xqG6iRchDkBVobytsojYSeKFn1PWcoGkidDNiAD02dtrdwSt9XjAPLm7D+LsyTNHuT
+	ZDqyo5bI1ENtBVXYN/+hjOa0aMYDsOWjJnpLBOYe5vQMZkLSn/f1sixy8wR13w6xZmtgGI2Ln9M
+	wdS/oV+V97PlCmaYRGDaxg6d2NlmUtnBbQvxfMCEdq2JGgOyLtPKq3+VZdy0SYHEY+A=
+X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr7318971c88.1.1798119337267;
+        Thu, 24 Dec 2026 05:35:37 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm48603738c88.12.2026.12.24.05.35.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:35:36 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	pikaball <pikaball@foxmail.com>
-Subject: [PATCH net v2 2/2] selftests: tc-testing: add qfq reentrant qlen_notify tests
-Date: Thu, 24 Dec 2026 21:33:48 +0800
-X-OQ-MSGID: <20261224133348.1838ddb6-2-pikaball@foxmail.com>
-In-Reply-To: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com>
-References: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] selftests/ftrace: Add test for kprobe event on module init function
+Date: Thu, 24 Dec 2026 20:35:29 +0700
+Message-Id: <20261224133530.1386156-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,111 +98,60 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Add two tdc regression tests (7e31 and 7e32) to qfq.json covering
-synchronous reentrant qfq_qlen_notify() triggered when a child qdisc
-(netem delay feeding a zero-limit pfifo) drops its last packet during
-qfq_peek_skb():
+Add a test that defines a kprobe event on an __init function of a
+module while the module is not loaded, then loads the module and checks
+that the event is recorded. It uses trace_event_init() of the
+trace-events-sample module, like the other module tests.
 
-- 7e31: one remaining active aggregate (triggers NULL pointer
-  dereference in qfq_dequeue() on unpatched kernels).
-- 7e32: multiple remaining active aggregates (strands an unlinked
-  aggregate and triggers a LIST_POISON2 GPF in qfq_deactivate_agg()
-  when deleting the stranded class's child qdisc on unpatched kernels).
-
-Verified in QEMU (KASAN + CONFIG_DEBUG_NET) with tdc.py: both cases
-reproduce their respective panics before patch 1/2 and pass alongside
-the existing non-scapy qfq.json tests after patch 1/2.
-
-Signed-off-by: pikaball <pikaball@foxmail.com>
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- .../tc-testing/tc-tests/qdiscs/qfq.json       | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ .../test.d/kprobe/kprobe_module_init.tc       | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-index c956439..ecc34fe 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-@@ -276,5 +276,77 @@
-         "teardown": [
-             "$TC qdisc del dev $DUMMY handle 1: root qfq"
-         ]
-+    },
-+    {
-+        "id": "7e31",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-+    },
-+    {
-+        "id": "7e32",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with multiple remaining aggregates",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC class add dev $DUMMY parent 1: classid 1:3 qfq weight 1 maxpkt 2000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC qdisc add dev $DUMMY parent 1:3 handle 30: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.3/32 classid 1:3",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 10.10.11.3 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-     }
- ]
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
+new file mode 100644
+index 000000000000..f0513227cce0
+--- /dev/null
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
+@@ -0,0 +1,35 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: Kprobe dynamic event - probing module init function
++# requires: kprobe_events
++
++rmmod trace-events-sample ||:
++if ! modprobe trace-events-sample ; then
++  echo "No trace-events sample module - please make CONFIG_SAMPLE_TRACE_EVENTS=m"
++  exit_unresolved;
++fi
++if ! rmmod trace-events-sample ; then
++  echo "Failed to unload module - please enable CONFIG_MODULE_UNLOAD"
++  exit_unresolved;
++fi
++
++MOD=trace_events_sample
++FUNC=trace_event_init
++
++:;: "Add an event on a module init function while the module is not loaded" ;:
++
++echo "p:event0 $MOD:$FUNC" > kprobe_events
++test -d events/kprobes/event0 || exit_failure
++echo 1 > events/kprobes/event0/enable
++clear_trace
++
++:;: "Load the module, which means the init function should be recorded" ;:
++
++modprobe trace-events-sample
++grep "event0:" trace || exit_failure
++
++:;: "Remove the module and check the event is not locked" ;:
++
++rmmod trace-events-sample
++echo 0 > events/kprobes/event0/enable
++echo "-:kprobes/event0" >> kprobe_events
 -- 
-2.56.1
+2.25.1
 
