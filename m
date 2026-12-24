@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082212;
-	b=xXjhNfvLPGwXhcdSHLUcna/awL+5rl+qFyUYoEJecO4xyC68Ry95x5kzMTlpjX+qoSsS
-	 9KskiESh3ZVcgFM524wurbtVz75Poug93xmauS15VPQAaXVEFZdEeix31pjiypUat9L0O
-	 qVHwLy02L52gsW0lW6oD5nvLejpMEoFgdcQ8JVI1duPv6gutPVIHHZHvr9FOnoPLW0TWQ
-	 L7uOTt7MP5wN50v1I9tGTSpz3u3NAH5L4zGz0FXmXi21zXjmeQ+GFrrWF98YH0887+/CF
-	 k8leaOgklHdWsLkQ77Gu3iXsE17aUImYgefBIs2KQuprNX4dqpMBx5ySMME1U4MBPlA==
+	t=1798085634;
+	b=fzV2+jthTS105+eav8858NdYtqsYsDo7pL7AIuzKcx0wI4u9fUo5sR1mZ6Jcn04Zkjhk
+	 /aKM6pAU8tmhevp6XwxqDa2MwW491BgBN9y37d1+O7+yge+JlAAsMUUHb8MTCRU7O20Pj
+	 nfXBfwWk3/mLtaiswLp4tmM89hkQgPVLRjEdLfPokOtD/vNehwAafZuhr/1EtHg6BICRA
+	 YGxKQJOm4KsTf1nTK7TFF6A7kN0TNtUjJTy/e/iEUHkW4V01EXpZPcWa8lagw83nzHWFy
+	 FkGh8q+TbXMykBeW22n2iInbJ4OfvOweAbemU71QBnSMwKPNrF8SN65HVfBeqXk9afQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082212;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oqcKQv2MVem06UgB9ORmkhvG82YGXO5Yi2g0HL4XE64=;
-	b=kQRjHb68G8TdbaPwEElbGZ1gM6jUnKa/CsPQvwd+8CR5qpLt/GmT6F0w1OXYQ8YRWN6c
-	 SliL1TijsKb4dMjIOpyxLFCfzlrsdaYe7b0ud4JNa2guYhgUuNS2pxUAYeYa8RxZ0kmM9
-	 ernkn94TVctiT3PI1OSxKESsakaVhKgpTW7CoEA3RfjFjHiZxQvCIAXW7x7c/0Tb4vNQ6
-	 PVi1eJg7TsX9yh6D/D/GITPuwOfnXEAYlnsW45nr02Nx+BU6ol7MKgW8ozuJxZWocTlQx
-	 7VJTYTqQRA8IBgZRhx2B+ZTLPE2XXKBO90c7Px0qd17M9eVq/YWHjqvzKHXDiip9AmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085634;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=MzxWYIDa+jXdzN4LozK2jSPHsAQPHhIzeAmANQDZbCA=;
+	b=ll65OpVVU+UHbRqEqSCcyAb5V4dZUYefsGhPrPNUs8xaC7quvxHzG99GbDx52137v4Hp
+	 MLiFmwr8zqnglAdA9sOKnydKgXdz9uRyWsst83vPRyBWTlNCMgnCLlKolz5qiRM0hQnZf
+	 axHafT4NFAeFPR1AvR2psXUF1clQxIbNn7Xn3ploSXtdaP1PFwjWKDJSou8bNzQbZdA2S
+	 geb9wt8oDwXH3KkH/M6XvI3VDf1QJVnnhDRd21QXdFOUyLBJ/bpZAUPWEIJV4APlgqLZH
+	 kC69ycmc5nGQZ3SKo5NX3nMx4hdcyCM3DvAC82QxNW/vS9QR65Q1j1TYULGIGvvGerw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViKU7uNY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k2QKPJv7;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD05606A691;
-	Thu, 24 Dec 2026 03:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E453E606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 04:13:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E453E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViKU7uNY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C251F000DD;
-	Thu, 24 Dec 2026 03:16:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082212;
-	bh=oqcKQv2MVem06UgB9ORmkhvG82YGXO5Yi2g0HL4XE64=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ViKU7uNYvM4akP2hhEai3es0Z39n20nsbR3hj5RipvTmuz4KOfhagoYFhdPagaodo
-	 z2mDlRtQaFVQ9VE3Nhaq/B7DjbfoXSOWXdv+mrogKaqlxzFWjpYHnBB44+enkaxY2G
-	 /PXz86QIA/5Tbo6v2xPG09jhmrcmcCrwMeu0otBkm0ZF249DiBifJzTefIkbhKwOMW
-	 qNHlj+x/C6Av0ViUfiHFH7WiWmFFKWZ126iZIrzQ+Pq+yZxPPLU80mZA+qesrupHSj
-	 QDOBxZY6rbOdRSTj21+QlDSV2Ymy1HDLflppYnbbcVIX0fgwNr5xNUC7GFaqyh03rw
-	 yopE74R6qIjWw==
-Subject: Re: [PATCH net v2 9/9] selftests: net: sctp: feed the receiver exact
- chunk sequences
-From: netdev-bot+sashiko@kernel.org
-To: austin.linux@gmail.com
-Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 03:16:51 +0000
-Message-ID: <179808221122.179043.17737226205161822249@kernel.org>
-In-Reply-To: <20261221001551.3139473-10-austin.linux@gmail.com>
-References: <20261221001551.3139473-10-austin.linux@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k2QKPJv7
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f761231c6cso156795ad.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 23 Dec 2026 20:13:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798085633; x=1798690433; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MzxWYIDa+jXdzN4LozK2jSPHsAQPHhIzeAmANQDZbCA=;
+        b=k2QKPJv70yESfNHSkyqy5zR7fZf5tfZocDDOQ2Ksc/EAS0A7GQIOK+y8LvDoPQE68T
+         re5uve14nB8EAnrEz6kBC2zpHdOceAvnKCRCgmEkyR2icCYMAafokM/n6w6gP/8cF+84
+         EekV0mS1weLYB5An0wln7glEZTWpUh4gdi5RescrXtHQHrJfsapJdVoHLu9SCAguXqZy
+         WGuESzIcdmDqcHiPDGS4WbXvrFxbR34tjbDdpp+ibtfmqNHH8BaC5ly4oJpY+8Tllm3p
+         wRTs/mDHYW2HTCwkfsuq6g4LJjNutjS+pvCTDFIk5DzEIB46iCEEa13Q4EVSfiTzPe3h
+         v+mQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798085633; x=1798690433;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MzxWYIDa+jXdzN4LozK2jSPHsAQPHhIzeAmANQDZbCA=;
+        b=WJhkKpPdCv565uQ9FXtaHa2WaYJ1le7/iBs1t6UblBZB1vLTgfIHs0iMyCIOxVPdzu
+         5KYfh+B7++st5zqzw6a8li11e5W5QSXwOgqVEUT+ZyBEV0ZBFdjZKRZIC4Aj+iyieb42
+         0pPq/fzv4GGZGp+5lnOPWEjKz7dyX+5G3VRdIsyjCluCLd0b0R8OvDpPIoUbbxC2VOJt
+         IZNHjR/j+sxX0lHg1ASwdt/uPF8Ss9rtKgHkE6CQ4jBfWEtzPemH5cg2aRSIxroJTp/d
+         Xd7mw2eSTi+fgvNZmUJVhU1V7q0g1tNN04xpQIqlvPW5nIj3njTOrlL7hVyr9MiuT8A2
+         mtjQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+2uML9oo/OoADF6jIY0Sf/BBomPAsSOrrvQ0QNZW7I0pwvpcQh8S6PFzYIX2pN3xEirbPmA0g/9B5DMggITQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7tefC+GxWPNeP5w+hDTpfwFp4uPo+qjIwhDcyRPOWR1cpUguE
+	mREEl+Wee8XLsxr00I6r2WA1MdtyuzoblKxjanQjF30SIypN081RiOwGjWJTURpLFg==
+X-Gm-Gg: AZFdTZeqE+7nKp50EgYIHkrmfWYUS3PXjeo0yBYRaV6V5Gc/BYl0upLgU4uzFRn93s6
+	LcBDmAxz9J5v98SAEZYBxoRNzcIETbP1ox2OeUp9YpZxFTEODw5XX/AxALjisbevulrGajTqjkW
+	G7Ur2CJEIAxmHDKFGlWuXs6LoB1GWqo3wuKii/4f3mOQJoK/ClmdGo4/8eRwbK0hHpFXl8vR/Jp
+	zRkoXe9dDHwrzDWyvwGg1scHH4SEWNPARVjLRz4xB/50/U51tM3FWaa28TsuEjqKJta3Uieks8O
+	5PgFTFTKYC0xWzpLU0uuGK2Da67AzRJsUuUHNryZ5waKgtQcBXIlD21wDHLz+Yjv4vwYrGTB91w
+	/4Dy2+XHFT+ivkhO4L9xgZWb0yE7dhWfGuLFlngWSm/bQMDn/ixzTmgsoaVg3kcEfMEEKIN391V
+	ihRuDTA+/s7iRxhilmteVsY7m9aQiuPk4kmmj+2r6TSu2bKJTebAO6yPYQc7Wv9H7ylbUzXQdVX
+	EVxkhPSKLRXKDLkqCeyCYaeySqomxd0JKQ4AcHBt0ikaKt6f9QVYmSZemZRm3pzF4IIpV7ZaI5X
+	1Uhfkygw4ETnf9sySEM0fWveYh+NdS+4rBiCU3y0RbFI8ALKT90QeVm8ilhA8xLrcna8foH5Vl0
+	FjZqlGSduRg==
+X-Received: by 2002:a17:903:b06:b0:2f5:36a1:5c32 with SMTP id d9443c01a7336-2f767e4212dmr7190995ad.5.1798085632518;
+        Wed, 23 Dec 2026 20:13:52 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm11944975b3a.50.2026.12.23.20.13.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 20:13:51 -0800 (PST)
+Date: Wed, 23 Dec 2026 20:13:48 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: Mina Almasry <almasrymina@google.com>
+Cc: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Matt Evans <matt@ozlabs.org>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Samiullah Khawaja <skhawaja@google.com>
+Subject: Re: [PATCH v5 2/4] vfio: selftests: Add sysfs_hpage_pmd_size_get()
+Message-ID: <20261224041307.GA2424706.vipinsh@google.com>
+References: <20261223002159.724622-1-almasrymina@google.com>
+ <20261223002159.724622-3-almasrymina@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,86 +100,21 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223002159.724622-3-almasrymina@google.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, 23 Dec 2026 00:21:57 +0000, Mina Almasry wrote:
+> +static int sysfs_path_get_u64(const char *path, u64 *val)
 
-Low priority / nit picks for your consideration:
+Can we use the existing sysfs_path_get_int() instead of adding this? The
+PMD size fits in an int, and it already returns the value directly, or a
+negative value if the file can't be opened. sysfs_hpage_pmd_size_get() can
+then look like sysfs_kernel_warn_count_get():
 
-- [Low] The fwdtsn_names_ordered_pd case
-  (tools/testing/selftests/net/sctp_inject.c, around lines 206-213) does…
-
---
-
-selftests: net: sctp: feed the receiver exact chunk sequences
-
-This adds sctp_inject, a scripted SCTP peer that sends exact chunk
-sequences at the kernel's SCTP receiver over AF_PACKET on a veth. It adds
-cases covering late and early fragments of skipped messages, FORWARD TSNs
-next to or skipping a partial delivery, and partial delivery ordering. It
-also adds CONFIG_PACKET to the net selftest config.
-
-> diff --git a/tools/testing/selftests/net/sctp_inject.c b/tools/testing/selftests/net/sctp_inject.c
-> new file mode 100644
-> index 0000000000000..0da6d0f1faa7b
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/sctp_inject.c
-
-[ ... ]
-
-> +	/* An RTX policy can abandon the first fragments of a message before
-> +	 * the rest, so a FORWARD TSN can name it while its cumulative TSN
-> +	 * is below fragments already handed over.
-> +	 */
-> +	{ .name = "fwdtsn_names_ordered_pd",
-> +	  .steps = { S_DATA(0, F_B, 1, 0, FRAG), S_DATA(1, 0, 1, 0, FRAG),
-> +		     S_FWD(0, 1, 0), S_DATA(2, F_B | F_E, 1, 1, LAST) },
-> +	  .reads = { FRAG, FRAG, -LAST }, .pd_aborts = 1 },
-
-[Severity: Low]
-Does this case reach the naming path that its comment describes?
-
-S_FWD(0, 1, 0) sends a cumulative TSN of PEER_TSN + 0. That is the TSN of
-the first fragment handed over. TSN 0 starts partial delivery, and
-sctp_ulpq_pd_track() stores it in ulpq->pd_first_tsn. So the cumulative
-TSN is not below the fragments handed over. It reaches the first one.
-
-sctp_sf_eat_fwd_tsn() queues SCTP_CMD_REPORT_FWDTSN before
-SCTP_CMD_PROCESS_FWDTSN, so sctp_report_fwdtsn() runs first:
-
-net/sctp/stream_interleave.c:sctp_report_fwdtsn() {
-    ...
-	if (TSN_lte(ulpq->pd_first_tsn, ftsn))
-		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
+int sysfs_hpage_pmd_size_get(void)
+{
+	return sysfs_path_get_int("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size");
 }
 
-Since ftsn equals pd_first_tsn, this aborts partial delivery and clears
-pd_mode. When sctp_handle_fwdtsn()->sctp_ulpq_skip() runs afterwards, the
-naming check can no longer fire:
-
-net/sctp/ulpqueue.c:sctp_ulpq_skip() {
-    ...
-	if (ulpq->pd_mode && !ulpq->pd_unordered && ulpq->pd_sid == sid &&
-	    !SSN_lt(ssn, ulpq->pd_ssn))
-		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
-    ...
-}
-
-As a result, this looks like an ordered copy of fwdtsn_reaches_pd_start.
-It would still pass if the naming abort in sctp_ulpq_skip() were removed.
-Only fwdtsn_names_pd_only, where the cumulative TSN is below pd_first_tsn,
-seems to exercise that path.
-
-The description for test_fwdtsn_names_ordered_pd() in sctp_inject.sh makes
-the same claim:
-
-    # The same when the FORWARD TSN names the message but stops below the
-    # fragments handed over.
-
-Could these comments be reworded to match what the sequence does? The
-other option is to change the sequence so the cumulative TSN really stops
-below pd_first_tsn.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221001551.3139473-1-austin.linux%40gmail.com
+and the test can SKIP() if it returns a negative value.
