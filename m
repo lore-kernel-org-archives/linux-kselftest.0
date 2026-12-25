@@ -1,68 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192683;
-	b=g5g2WsTUn020nUJSCcwMBCioxgMkSMsYaXLNPE8cwDdDpM2mN+Z90sowTvc1XH8G61Os
-	 ZKxMGlahV+xlruPtlQA6D9G5biz3/sBx8OnJBn3nV++Uq6RBkiivLCjnohukaqpoZybak
-	 S2w/zRwKKQm1ck2/k8xXeq++87YftNHRwfLCKWNCtDfvyjxrprMjaPIHgAwVwBiPp+u90
-	 dKa/fhKB5ucb4QFL5FJTj3Ydm1KU4jVpS27HHARsGemIPu4KCGXyZixdS0A2VNYXdIeyB
-	 XY3SeCjq0W2iO5JE8d5USaV8XU6Nvo1o0v0sZhuKOUCPS40/ZQPhtOl8rW3ZZL9l/QA==
+	t=1798192697;
+	b=rdDxOovtV1PmjG9xko8uyjwLDnHAsbVGmGbUzZ57rpmgoie7+rbMCVPCisbwIgD14kTl
+	 SPssePweORyYCn1Ba/KZwZ+XaWGDB7VaZhkI5k3SRdLaOGhIY2XBbF8tOu9/8xFvjaOx2
+	 69s4TuS2Aps8nfM7/3lT/I2O8J61UCv+b+tKTHIulhQdgW/T8Bj7IR6kS1YEXR1nFSK+n
+	 +7oLOnkpQjkjjnlHnyUmXOZ6QwLHoZxRH8AC3/QlhR5jwoDUUsJx6ldevi6KmOP5X1fKZ
+	 u7X/g3mGJw7tKIAAGRTZs/5msAKzvmRSySeTOhkgGmGtxPRqodAWIejFau4WZXPhQAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192697;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=EdkFmig84NdymEuQZfMu+gm8qsTQ8NZQ4S4Kfx2lp5Q=;
-	b=4paVaZ+3YXUmfwtxJjhppAly6H2pcYql0n0hm8iCz5cUtx99f8iolH1peauKgPsGqyMb
-	 /A1Y1F14Sg0PNrCcw1POhsPrc4MNEPO3UiIY0EalGkUdEwRBWn7N4OTYZX4yNIhwyTxv/
-	 0z8FN+32wLaSW6I0Z8zzAsVH48xy2O3G3Q+3AKHKPm2Qob2icBPEFe6nar3tmWCza+iSE
-	 dr6xEIyG+FjDqmwwMtCkx3augGRkIwP5ZrqZ/Qpms8lYJEij+M6uyKJNxLVWbpq/7fkNv
-	 xF12A7iybidrctmFLigSD35/L72/0MtjpUS848cNG2u1ZGXozROwWNzV6T/rkZ6WMfA==
+	bh=dQ+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=;
+	b=mtp+Y/mXFNfAIPaUv5fCO33ZiibORtMy7q1kNJDENjwRyqfcMQwPlZaAQ7P72ZoHHQXw
+	 gGO0J/DerlIJ7vjw51bY267HKsxlcMCpjnNeRzvEuS5fX1GqPBLdob7bIHO8iwO6vITUA
+	 RdAyULZqkH5fpUGQ/PCWsB9dACTorNqYfM7DxQoRkWiLuQYZ87WF6yYvYosY4os2po1Ir
+	 fZF6VWi4ayBvont57Qou4MRTc2ueIdSQ/9nbZUaPsM4Y7NnPbK4pMTwNw1Q40Nph2IhF1
+	 0j+zRO6v30A6w6hcKCO8SKuyyWQZ69uPnYTpBQPeHrk0l+QMgrAuw+bweWiLfb8FtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=MWXHIgzl;
-	arc=none smtp.remote-ip=220.197.31.7
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7;
+	arc=none smtp.remote-ip=117.135.210.7
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF814606A31A;
-	Fri, 25 Dec 2026 09:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF814606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3185D606A31A;
+	Fri, 25 Dec 2026 09:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3185D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=MWXHIgzl
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ed
-	kFmig84NdymEuQZfMu+gm8qsTQ8NZQ4S4Kfx2lp5Q=; b=MWXHIgzlXCux5sdEVG
-	lplWODZo9C8ftRf2tUqjkb5ru5nc0KR23wKEvquCqqcn3lNeZP1q3ETp4h3iOU2F
-	wTafGZNi8HwuiynvfpEqwQj1jMYIwFi1rf8UBRGUlYGMN7/KTkwDJwQc/bKPNckM
-	F7XG2r2vgW/MsrVc5fK3FiBNY=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dQ
+	+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=; b=heyKsAE7oD6b7uZ0qk
+	9s0r9f8w1kg6t+2/9/LEhuESO5zYtwbUVZatS/BmH6UBZHq72Wu9/n4Sr653llqU
+	IMEhKBwhF4bfSJYQj3ZyM90//r9UqDhSYWecB5a7Zz0FEnF+bhKJg8x6bV3gAxs5
+	6YdBmfdgwv9c9YolyyuLmTTTM=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3_wfNPS5raWZ+Fw--.27959S2;
-	Fri, 25 Dec 2026 17:56:31 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X63ePS5rMwWxCg--.17277S5;
+	Fri, 25 Dec 2026 17:56:52 +0800 (CST)
 From: Linkui Xiao <xiaolinkui@126.com>
-To: Paolo Abeni <pabeni@redhat.com>,
-	sd@queasysnail.net
-Cc: netdev-bot+sashiko@kernel.org,
-	davem@davemloft.net,
+To: davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
-	willemb@google.com,
+	pabeni@redhat.com
+Cc: willemb@google.com,
 	shuah@kernel.org,
+	sd@queasysnail.net,
 	netdev@vger.kernel.org,
 	horms@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	xiaolinkui@kylinos.cn
-Subject: Re: [PATCH net v2 2/3] vlan: fix MTU propagation over macsec
-Date: Fri, 25 Dec 2026 17:56:27 +0800
-Message-Id: <20261225095627.186309-1-xiaolinkui@126.com>
+Subject: [PATCH net v3 3/3] selftests: net: add VLAN over macsec MTU test
+Date: Fri, 25 Dec 2026 17:56:44 +0800
+Message-Id: <20261225095644.186852-4-xiaolinkui@126.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <34e774c2-9807-4922-a569-286858575413@redhat.com>
-References: <20261214100406.2291385-3-xiaolinkui@126.com> <179752346228.3147.2240246137327129296@kernel.org> <34e774c2-9807-4922-a569-286858575413@redhat.com>
+In-Reply-To: <20261225095644.186852-1-xiaolinkui@126.com>
+References: <20261225095644.186852-1-xiaolinkui@126.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,93 +72,250 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_wfNPS5raWZ+Fw--.27959S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4xWr1DXF4kKr4UXryDAwb_yoW5KF13pa
-	s8GFy7KF4DJFWfAF1qka1xuFyFqw4DAa1rGr98G395Aay5uFyfurWUKa9xuryUCFs3Xa1j
-	qFsrXrWDGa1DCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEEfO3UUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlQ-ov2suPc+yrQAA3l
+X-CM-TRANSID:_____wD3X63ePS5rMwWxCg--.17277S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFy8Gr13Wr4rWF4rGr1rWFg_yoW3Wr1fpa
+	4vqa43KFs7GF1Sgrn2yF18uF1rWr4kXF1UtrnagF98A3W5Xr9rGrZxCFy8Gry7KwnYga1r
+	XF97uFyDGw48WaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjksgUUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBqATuxWsuPeSdgAAA3G
 
-On Tue, 22 Dec 2026 15:49:27 +0100, Paolo Abeni wrote:
-> I think the above suggestion makes sense, even just to simplify the code.
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-Agreed, v3 does exactly that: the guard is gone and vlan_dev_work()
-always clamps to vlan_max_mtu(real_dev).
+Add a test for the VLAN MTU limit and its propagation over macsec, with
+four cases:
 
-> Also I'm wondering if it would be simpler/cleaner just raise macvlan
-> min_mtu?!?
+ - mtu_shrink: shrinking the underlying device MTU must clamp the VLAN
+   MTU to macsec_mtu - 4. Without the fix the clamp target is rejected
+   by vlan_dev_change_mtu() with -ERANGE and the VLAN keeps its old
+   MTU. Fails without the propagation fix.
 
-I read this as macsec: macvlan already has min_mtu = ETH_MIN_MTU (68),
-and it is macsec that has min_mtu = 0. macvlan also does not reduce the
-VLAN MTU (netif_reduces_vlan_mtu() is true only for macsec), so it is
-not involved here.
+ - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
+   VLAN_HLEN the saturated limit is 0 and the VLAN MTU must be clamped
+   to 0, matching what a VLAN created over such a macsec device gets.
+   Fails without the propagation fix.
 
-Raising macsec's min_mtu would remove the macsec-MTU <= VLAN_HLEN corner
-case, but I don't think it can replace this fix:
+ - mtu_limit_no_wrap: with the macsec MTU below VLAN_HLEN, an oversized
+   manual VLAN MTU change must be rejected and a newly created VLAN
+   must get MTU 0 instead of a wrapped-around value. Fails without the
+   saturation fix.
 
- - It does not fix the actual bug. Propagation still has to clamp to
-   real_dev->mtu - VLAN_HLEN rather than real_dev->mtu. Even with a
-   higher macsec min_mtu, shrinking macsec from 1500 to 1400 still
-   leaves the VLAN at 1464, because the clamp target 1400 is rejected
-   by vlan_dev_change_mtu() with -ERANGE.
+ - mtu_shrink_to_zero: a non-macsec lower device reaching MTU 0 must
+   still clamp its VLANs to 0. This guards the existing behavior for
+   lower devices that do not reduce the VLAN MTU; it passes before the
+   series.
 
- - It is a user-visible change, not a fix. "ip link set macsec0 mtu 0"
-   currently succeeds; a higher min_mtu would reject it with -EINVAL.
-   MTU 0 is used to tear down the IP configuration on a link, so this
-   risks breaking existing setups and is not -net/stable material.
+The clamp runs in deferred work, so each case busywaits for its target
+value rather than using a fixed sleep. Setup commands and intermediate
+state are checked with check_err so a failed setup cannot alias the
+expected result.
 
- - It moves the same inconsistency one layer down. macsec_notify()
-   propagates a lower-device MTU shrink via dev_set_mtu(macsec,
-   real_dev->mtu - overhead), which validates against min_mtu. With a
-   raised minimum a large enough shrink would fail that call and leave
-   macsec itself with a stale MTU.
+The test reports SKIP when dummy, macsec or 8021q support is missing.
 
-Clamping the VLAN to 0 also tears down its IPv4/IPv6 configuration
-(mtu < 68 / 1280), so routes no longer point at a link that silently
-drops full-size frames. If you would still like a higher macsec min_mtu
-as a follow-up cleanup, I can send it separately for net-next.
+This test was written with the help of an AI coding assistant.
+The three bug-detecting cases were confirmed to fail on an unpatched
+kernel, and the zero-clamp case passes there.
 
-On the Sashiko review quoted above:
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+---
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../testing/selftests/net/vlan_macsec_mtu.sh  | 176 ++++++++++++++++++
+ 2 files changed, 177 insertions(+)
+ create mode 100755 tools/testing/selftests/net/vlan_macsec_mtu.sh
 
-> [Medium] Does this still leave the state the commit message says it
-> fixes [...] when the macsec lower device is set to an MTU between 0
-> and VLAN_HLEN?
-
-Confirmed. The "no meaningful clamp target" reasoning in the commit
-message was wrong: 0 is a valid VLAN MTU. vlan_setup() sets min_mtu to
-0, dev_validate_mtu() accepts 0, and vlan_dev_change_mtu() accepts
-new_mtu == 0 when vlan_max_mtu() is 0. vlan_newlink() already assigns 0
-to a VLAN created over a macsec device at MTU <= VLAN_HLEN.
-
-With the v2 guard, an existing VLAN keeps an MTU that
-vlan_dev_change_mtu() would reject with -ERANGE, and the
-macsec-at-MTU-0 case regresses from the old clamp-to-0 behavior.
-
-v3 drops the max_mtu/netif_reduces_vlan_mtu() guard and always clamps
-to vlan_max_mtu(real_dev):
-
-	if (events & VLAN_WORK_MTU) {
-		unsigned int max_mtu = vlan_max_mtu(real_dev);
-
-		if (vlandev->mtu > max_mtu)
-			netif_set_mtu(vlandev, max_mtu);
-	}
-
-Creation, manual changes and propagation now enforce the same limit,
-including 0. Lower devices that do not reduce the VLAN MTU are
-unaffected: vlan_max_mtu() returns real_dev->mtu for them, so they keep
-clamping their VLANs down to 0 as before, and the mtu_shrink_to_zero
-selftest case keeps guarding that.
-
-> [Low] Should the comment mention that exception?
-
-With the guard gone there is no exception left, so the comment "clamp
-mtu to vlan_max_mtu(real_dev)" is accurate as is.
-
-The mtu_shrink_below_vlan_hlen selftest case now expects the VLAN MTU
-to be clamped to 0 instead of staying unchanged. That also lets the
-test busywait for the target value directly and removes the
-enqueue-order synchronization through a second dummy+VLAN pair.
-
-pw-bot: cr
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 875ce0443814..ec8414a68b92 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -135,6 +135,7 @@ TEST_PROGS := \
+ 	veth.sh \
+ 	vlan_bridge_binding.sh \
+ 	vlan_hw_filter.sh \
++	vlan_macsec_mtu.sh \
+ 	vrf-xfrm-tests.sh \
+ 	vrf_route_leaking.sh \
+ 	vrf_strict_mode_test.sh \
+diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+new file mode 100755
+index 000000000000..42f83b9a84f6
+--- /dev/null
++++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+@@ -0,0 +1,176 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Test VLAN MTU propagation over macsec. macsec cannot offload the VLAN
++# header, so a VLAN over macsec may use at most macsec_mtu - 4 bytes.
++# When the underlying device MTU shrinks, the VLAN MTU must be clamped
++# to that limit as well.
++
++# shellcheck disable=SC1091,SC2034,SC2154,SC2317
++source lib.sh
++
++ALL_TESTS="
++	mtu_shrink
++	mtu_shrink_below_vlan_hlen
++	mtu_limit_no_wrap
++	mtu_shrink_to_zero
++"
++
++setup_prepare()
++{
++	setup_ns NS
++	defer cleanup_all_ns
++
++	if ! ip -n "$NS" link add name probe0 type dummy 2>/dev/null ||
++	   ! ip -n "$NS" link add link probe0 name probe1 type macsec \
++		encrypt off 2>/dev/null ||
++	   ! ip -n "$NS" link add link probe1 name probe2 type vlan id 1 \
++		2>/dev/null; then
++		log_test_skip "dummy, macsec or 8021q support is missing"
++		exit "$EXIT_STATUS"
++	fi
++	ip -n "$NS" link del dev probe0
++}
++
++create_stack()
++{
++	ip -n "$NS" link add name lower0 type dummy
++	check_err $? "failed to create lower0"
++	defer ip -n "$NS" link del dev lower0
++	ip -n "$NS" link set dev lower0 up mtu 1500
++	check_err $? "failed to bring lower0 up"
++
++	ip -n "$NS" link add link lower0 name macsec0 type macsec encrypt off
++	check_err $? "failed to create macsec0"
++	defer ip -n "$NS" link del dev macsec0
++	ip -n "$NS" link set dev macsec0 up
++	check_err $? "failed to bring macsec0 up"
++
++	ip -n "$NS" link add link macsec0 name vlan10 type vlan id 10
++	check_err $? "failed to create vlan10"
++	defer ip -n "$NS" link del dev vlan10
++	ip -n "$NS" link set dev vlan10 up
++	check_err $? "failed to bring vlan10 up"
++}
++
++mtu_get()
++{
++	ip -n "$NS" link show dev "$1" | sed -n 's/.* mtu \([0-9]*\).*/\1/p'
++}
++
++mtu_is()
++{
++	local dev=$1; shift
++	local mtu=$1; shift
++
++	[[ $(mtu_get "$dev") == "$mtu" ]]
++}
++
++mtu_shrink()
++{
++	local overhead macsec_mtu expected
++
++	RET=0
++	create_stack
++
++	overhead=$((1500 - $(mtu_get macsec0)))
++	ip -n "$NS" link set dev lower0 mtu 1400
++	check_err $? "failed to shrink lower0"
++
++	# Derive the target from the intended macsec MTU and wait for it, so
++	# a failed shrink cannot alias vlan10's initial MTU and pass trivially.
++	macsec_mtu=$((1400 - overhead))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 "$macsec_mtu"
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected $macsec_mtu"
++
++	expected=$((macsec_mtu - 4))
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 "$expected"
++	check_err $? "vlan10 mtu $(mtu_get vlan10), expected $expected"
++
++	log_test "VLAN MTU clamped on lower device MTU shrink"
++}
++
++mtu_shrink_below_vlan_hlen()
++{
++	local overhead
++
++	RET=0
++	create_stack
++
++	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
++	# the saturated limit is 0 and the VLAN MTU must follow it, matching
++	# the MTU a newly created VLAN gets over such a macsec device.
++	# Without the fix the VLAN keeps its old MTU.
++	overhead=$((1500 - $(mtu_get macsec0)))
++	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
++	check_err $? "failed to shrink lower0"
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
++
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 0
++	check_err $? "vlan10 mtu $(mtu_get vlan10), expected 0"
++
++	log_test "VLAN MTU clamped to zero when macsec MTU below VLAN header size"
++}
++
++mtu_limit_no_wrap()
++{
++	local vlan_mtu
++
++	RET=0
++	create_stack
++
++	# macsec accepts MTUs below VLAN_HLEN (min_mtu is 0). The VLAN limit
++	# must saturate at 0 instead of wrapping around, both for manual MTU
++	# changes and at creation time.
++	ip -n "$NS" link set dev macsec0 mtu 2
++	check_err $? "failed to set macsec0 mtu 2"
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
++	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
++
++	! ip -n "$NS" link set dev vlan10 mtu 9000 2>/dev/null
++	check_err $? "vlan10 mtu 9000 accepted, expected rejection"
++
++	ip -n "$NS" link add link macsec0 name vlan20 type vlan id 20
++	check_err $? "failed to create vlan20"
++	defer ip -n "$NS" link del dev vlan20
++	vlan_mtu=$(mtu_get vlan20)
++
++	((vlan_mtu == 0))
++	check_err $? "vlan20 mtu $vlan_mtu, expected 0"
++
++	log_test "VLAN MTU limit saturates when macsec MTU below VLAN header size"
++}
++
++mtu_shrink_to_zero()
++{
++	RET=0
++
++	ip -n "$NS" link add name lower1 type dummy
++	check_err $? "failed to create lower1"
++	defer ip -n "$NS" link del dev lower1
++	ip -n "$NS" link set dev lower1 up mtu 1500
++	check_err $? "failed to bring lower1 up"
++
++	ip -n "$NS" link add link lower1 name vlan30 type vlan id 30
++	check_err $? "failed to create vlan30"
++	defer ip -n "$NS" link del dev vlan30
++	ip -n "$NS" link set dev vlan30 up
++	check_err $? "failed to bring vlan30 up"
++
++	# A lower device that does not reduce the VLAN MTU can legitimately
++	# reach MTU 0; the VLAN must still follow it down to 0.
++	ip -n "$NS" link set dev lower1 mtu 0
++	check_err $? "failed to set lower1 mtu 0"
++
++	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan30 0
++	check_err $? "vlan30 mtu $(mtu_get vlan30), expected 0"
++
++	log_test "VLAN MTU clamped to zero over non-macsec lower device"
++}
++
++trap defer_scopes_cleanup EXIT
++setup_prepare
++tests_run
++
++exit "$EXIT_STATUS"
+-- 
+2.25.1
 
