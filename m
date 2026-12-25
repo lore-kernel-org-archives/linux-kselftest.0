@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197064;
-	b=wQLStKK6NQSxT/Li9UTDy8JPGf0QMh0kV56bQGdmr8U6/dOXgIwgb1lmJi5E6etjDMpe
-	 rIFT8cARQqV1Dxm6ez3UyssgGhSVHXj6+pl56guUhXvD6J5Meptg5qMm3ufq/RlIeYjds
-	 3xp+k8dUWl37IVtFKO1X/TsKxKlaWYW5ViQH1Vs9YGYdqyGa5MUUcMyhyOgUpWIKjmf4S
-	 DKn4MH6OH4j7zxvFFV2dLNJiBq0zn814oylkGoip1e71yMH2HNIpXBg1gpYYXktwLZM9U
-	 93b+QaaTlze9+8Y70xIYh7VsAqp4Wxl/CbM931tlbcigEqbkqQ3BJsKPoBdcXAepZBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197064;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=mV7qsIaTDF4EriSNLgAKrg2QHpZG9lXfEVMRszQs3xE=;
-	b=K27Pbi4tkf6qw/PwldhyZDxiGg84FoFTuwJ1gpTLSoGN6KvZxEdBklsDDZsiBfuI/Lea
-	 KByQ72vjlGGp1OHrJwX0x3Y8/fXym9v47+oj0+K1GEDETQ0qeV8sdWgKYcJlgG2XIW7Ey
-	 75LEgj6jZEx6Wo0RUzFTXT0ScfN4Ex1ranSrZqyjQ3sCjO2xNyxTh3Ml2J7y26P+EuHiK
-	 I6ncXQDiLfDXtQcCnobEZ+kLLk1MWarRM+IP2hszySYFTLVoZBAhLmNvQm4thK7yKpnYr
-	 /mOIOF6YV8ayG5v1fiHa46SPNcr81DZUyGrfcctqoX67/BwjsDiE06vHK4DrnaVGnBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=eZiZdYJp;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798201227;
+	b=iKtlqhG88aCwgr1CjCYMW9v+3tJZic3YZyaQ5ampoEv1GuoeqbeS5ru3fnye1P4Cs1j8
+	 EmCOvGOS/nhZR0XT3DXcfuZ3EkH86Jm4EM8UNTUoRpYeM4M2oHch8yyZhBB7WgOXBq8Ju
+	 j+ro5DtQAwsrJX5GEFTmx8TupE52pM0pTAxgeaTynFlzUnQo2Y50jKAJ2RSDxxjXUj57Z
+	 A7A9VI5Nm18u7TbwRlcZ9UPtiMQMv1P3O6pUuyoxkDDXhW/WH3P0JdeXd8KJTisaCf6fm
+	 CAwuqmDl3k/+nTFZj2EWRM/DrD8lFQfDEE1s8VVevnj7mE/1e43xK+G0H7gQzk4LrOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201227;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
+	b=eTewkiiercxalCeUNeOG3/7xixebgVApw20UH6JTOzwUyoNc7i6ybSvAJEmkFIbMYtm9
+	 vS16N68NIKbnc1J+qMgyUK6rcIYOS9MOUDIHQJXmWBZp9ZPzgMQNUmecCeC3jJ0ZN8URG
+	 NiAqKbGxqtHSyILCpn1HkmRl1sXVddguv9DatoZDaQ4/53HelnTozTuwMs9kh9xRjn9fs
+	 0sYZ8jWDaZ1L86PR8XeclnUOlfpUUNOAU+OcFmwa7ohaKZjx+W7QjOFSTfubZestea6ld
+	 Nu6jEb8XOHae/mU5GQsuAq33EhU3REG2g1wmjW5JBPsJZoC3Vu1+TLQpzXJWGOUIk3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QncbCKdJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012032.outbound.protection.outlook.com [40.93.195.32])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBCB606A33C;
-	Fri, 25 Dec 2026 11:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EBCB606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90EF606A31A;
+	Fri, 25 Dec 2026 12:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=eZiZdYJp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=mV7qsIaTDF4EriSNLgAKrg2QHpZG9lXfEVMRszQs3xE=; b=eZiZdYJpdBqPSUvkenMYQqLJ/Y
-	nbAZf0GBEoQcFfjsRSJhJZq6YAhg7wXBlalkxWlDB1TzHOYu717bPArmkQQ/KODF7Kj+DrZTYgQgr
-	6ZKo/19MvRhskNfj3GYc8KNqfgRVBZxI+XB9TEzUj+EgBgjhrbA/NS+d/gmAMbDF9EJWly/uVFAWK
-	q3AyYk24+TxAN8qiyUVpj0moIP1JmbbDhPMg8oJOAo077KkEbTiz7Zg3hBppEoeQPUG4o+xq9rl1F
-	NFmS19Ii5km4MsN4RdavUaHzU+BN1YqM0Y2oGID18VbYMLhRGt/XeTA7Ue0uG1BvDSYJrswrjQ3DK
-	mKoNNbFQ==;
-Received: from mailer.gwdg.de ([134.76.10.26]:45053)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh3CQ-009bVo-2U;
-	Fri, 25 Dec 2026 12:11:02 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh3CQ-000000001Zw-31OK;
-	Fri, 25 Dec 2026 12:11:02 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
- 2026 12:11:02 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>,
-	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <linux-kselftest@vger.kernel.org>,
-	<shuah@kernel.org>, <yosry@kernel.org>, <jmattson@google.com>
-Subject: [PATCH 2/2] KVM: selftests: Test the MMU after a forced nested SVM leave
-Date: Fri, 25 Dec 2026 12:10:45 +0100
-Message-ID: <20261225111101.4098522-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1798194707.git.amirmohammad.eftekhar@cispa.de>
-References: <cover.1798194707.git.amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QncbCKdJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=P8kT7T4+kse6lgsAjyjj9q49rOe1Aca6yfgniSYqmd7LJjjLh+jYpy69f3qUjNsnv0OgkDb7IWYAjnEv7m0vvtKB+Lv66K4b1BJaDKgJ/FHi3N5TV1cgfsY5+KaLfh3IVij9ZrITkqdtn+9elVLdk2aVF0J9sMgeFx7MZmOK+CMiYg8BdxWH/0Dko13LpH+0yo6sXuFhEHFG+in8UbwvTdbHn6HRRYvSmxxEj1PzJEnKPU4EUwkqrh20qnBxvrlaCJwx3hcjlvezM1MINQ7+JF15rcOWv5QQwZ+Tv/7Au8aFrdJG9oBRCtgS9yMv8SF52eauvVm3cC1RMQ6q2fv1uA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
+ b=j8PnuyixlnpL8sTj6VVyHNh+Hf6FoNTPSkCWxOixWA9lx+wF7GQyVYF60JefXVOtGUn5u3ckGjJDiZbOeaHD6LxT3EvxTvNR2oWCNEI6H60u2VACDrSWJY6Ws0bt9hDnNdfI6BWd98wx6QXjQPopUkITxdLMqF1cP48TZwzwRDqz8joNC2jwL/95ACapkYh2BOY9xqM/suUBgc8Wc9qX8txcFhsxj5CY3E2CJqfuahtm0M0RaVPP9gTqs2j5/JM9P09jlqwSFcbYWQbY9UpWGeLahCQUM1Xwr0yFAq/foZA3bvoc5cavtDdBaTlaeB/Mczcq9wiY/isV5oJc7offBw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LBpvbQ4kcOL+PvkW6CakoD43loxB3HBaFxfzPHympTg=;
+ b=QncbCKdJHtHmepout8OR1gRXZJ5/ZdvbpVvQ+hkEC31WTql5BpsyELhkVnp2qBPzcuKJxpsbTvjb4H+8FoYdsIcc2DEkAZE+pmOyZojxBjUz69ncWxe3vMLZn5mRpVgDcX7/ubo8j+1OZ+OXrrIbSre4gBg9tQslP2meE/ybpHT2hnJJPQAWnMy4Ubepz7u3CHuCglPzZSgBjcLuleHNrQXCy176CzMKvLScmmJAii1XbaM8jA52sNH/T/eq4dPROiBgqUbTWaZo9o9kJhdNhJG5ZG0thHv1y7h/hwYsFvCzEVzC8yjH36+nAerOLtl9V/gdVEtq8bPtGFZxHytCmQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by SA5PPF8ECEC29A9.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8d5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 25 Dec
+ 2026 12:20:23 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
+ 12:20:22 +0000
+Date: Fri, 25 Dec 2026 14:20:14 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	dsahern@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, shuah@kernel.org, fmancera@suse.de,
+	kuniyu@google.com, hangbin.liu@linux.dev
+Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
+ within route count groups
+Message-ID: <20261225122014.GA2963796@shredder>
+References: <20261225073156.968-1-goodmandqp@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225073156.968-1-goodmandqp@gmail.com>
+X-ClientProxiedBy: TL0P290CA0008.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::19) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,221 +98,112 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-GWD-06.um.gwdg.de (10.108.142.59) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA5PPF8ECEC29A9:EE_
+X-MS-Office365-Filtering-Correlation-Id: 275482ee-7bdc-4128-9752-08df628172de
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|23010399003|1800799024|366016|7416014|11063799006|56012099006|5023799004|22082099003|18002099003|261021130227099003|6133799003|10067099003|3023799007|261022075727099003|261022115727099003|261022113327099003|261026135527099003|261026121527099003|261021123027099003|261021135927099003|261021133027099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|261026130827099003;
+X-Microsoft-Antispam-Message-Info:
+	idPx1Y/9JviBHuwmKtXJE65+6Cf1KB+0zwXWnCW+UMJTJr7mOctI9cl/LXt4BQlYzIaInJX7Ybupeq+nuY/i4RE8Of2QWEqa/nC4cv6glBCA4ZHW5c8vXATNjswTIfZMgimNDbtx2jQRx3hUl70SYkwXmZHxrs/fwnOPHpTLR4LCFYJt9EsLJ9LI9/ed0YSx+0HEGgRAGLCMmgXWPWi3VjyF5H/fPnmwf0kAcsMvES7IdwkGf74heee9vPOtdyE0zdruUy4gRWKM+3kXtEyMDv4/QYkPjMmxmzkluDUPAIVUdiMH+Zq8QAm1T4a22XyxjzMyT0F724eNxQnNfSjuFHTiQ+ApaIvDzfcPaJvMH6bKkDKMo8Jh7Qkq5UXlY0+cJ74KWzzAqjXVk28scChIWrJErg9NLaVoodSx4Y48G8dr5jCHDCeXxmx/nV5KEeXZsOgiMbvRtigwIEcRn3P6lskemBkNm2STYrHb47+BOQdGyR+g5KR6ObCAvFO66jxx9a/P4Le3TxGbgTxU9s/BZYKFWfVVb52Zi0laYLhxgsmY78+5yleMxTTX2nM1d5cRYz3LSXdy3xSeHGFWixAKzZ9a6aXG3LZvpfMcZZeeIRKiSiJnT+0UVp3Pl5LBLAi0UTrG0OqMm3q+7XB9Ckh57/LaoQU67kLvuiKQ+l9z2E4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(23010399003)(1800799024)(366016)(7416014)(11063799006)(56012099006)(5023799004)(22082099003)(18002099003)(261021130227099003)(6133799003)(10067099003)(3023799007)(261022075727099003)(261022115727099003)(261022113327099003)(261026135527099003)(261026121527099003)(261021123027099003)(261021135927099003)(261021133027099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026130827099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yUpwtJe6qdPIszxwjqyPaGkDYAGCEeZBrX5nHBNRs99Vyo7Licba3MlNDlsc?=
+ =?us-ascii?Q?SHrO2cUVCIajXSPb7d9bqPgWNdsjKms/Hor7wYIPAEH4KTn4Dcy4pVcKlM3m?=
+ =?us-ascii?Q?FtTfemh1F9L2b4rJI7qHQdz7kOZa83d3lOpTImHipVrZU4s4wPnSw6mmg0D2?=
+ =?us-ascii?Q?t0siLxRZOuxZEIef3XzAXBfRXsOnodXUKWtFdWQnb8XtYCuM4TGGvl+Ql/2R?=
+ =?us-ascii?Q?mhU0xXvXG+MzDqZe3DljpW9MEI09YuZyAaPmJqowJzO+VmvWSfPCGYPJM0Da?=
+ =?us-ascii?Q?HsuDCOXJeBZHDLI+JKAeJp9Op/VtC/Lv+vYrTVloVQD+b/rh3Iaxo4bdEhkf?=
+ =?us-ascii?Q?Pshfd4HNX1ZzKZAAOJcdDVVia8643jGn2nhTmA/eDvbgSCASMipToNb8/55/?=
+ =?us-ascii?Q?m/+erCD6CSKLkRrDT61aAmlhwaeNTgx/p8Kyn8Kj85gVZq25eXCYBDWO9at5?=
+ =?us-ascii?Q?Y0lBQ2zWt3y/q4nn83nZRIi8p26p4lRMC+0Om94SrduJnoVwqi+2bCC5qRBi?=
+ =?us-ascii?Q?3VyP0HJBDrr5fdgY+XE5rBbAsAQCzTgrtjI9wMkhiq1MeUS176A+dSQcQznn?=
+ =?us-ascii?Q?ijWjkARqNnKf4rzD707pUXCkj747EohwgiRMMsyF9MN4N9MNBoqwtdYSwOgp?=
+ =?us-ascii?Q?UtsbYg025nOLqtiBxWzRFTjsrbUbMgQsozqP1BPsNVyUtW2jNYzGFGqBn3w2?=
+ =?us-ascii?Q?HFkuLEJYMHKo6oc/r7dMPlnQk9398AlU5vT3ht9mSpDH8uuDYR08v1IhNbw5?=
+ =?us-ascii?Q?kKYWCZCh43FUd/znWHXosXrLOdstRlayVuDpImizdp0Va9PuwHi5PK7kb7g6?=
+ =?us-ascii?Q?lJrAEtnUCaNiym7pANhlrYv+rM9ztGVRal0+suo5H0O26m544c5t0qwylYTF?=
+ =?us-ascii?Q?njg6/N9AFyk98Y1qMIXLJJafss5vI7wjmGgLpXUM6iYAeaGQMdpV1cmZKWlo?=
+ =?us-ascii?Q?HO+zALDhItAGQeofjUdTFql112dUs037TQrXBPVSQUZfD20fcQ29aNncQ9eG?=
+ =?us-ascii?Q?Wu5K8XNPESbiDXvktGDb2yqIwoCcLulVZubkZIFtNKVNI5jpeDOX3fB81KGC?=
+ =?us-ascii?Q?x1oWjxrDmZtSKCT7GiSnCjn/OPOR28JTnvpij8XKcvGYwcIQJSgq7eI0DnH2?=
+ =?us-ascii?Q?vJvDDxWaj6VRV9DWWYiMMAwVA/15c8CehtbrT8CaQnF4iOg4GQIarF2fOXMe?=
+ =?us-ascii?Q?yjgDZK+LJ1hCQzhAKpxVDWwa9sV8r8EM4MrhOpi/nOpglExA01Io6bwY2vbI?=
+ =?us-ascii?Q?KeH889tyEccawuUrTkANU4ecivu5KId/lIi17ytAWd7whWE2Y0/LXaZNuh0c?=
+ =?us-ascii?Q?9wm+l/ZdPL2mjFWUCFVfnYbCYmX+FkVOJDnqBtdhd3xRk4LXFSS0jDuapeZ1?=
+ =?us-ascii?Q?TiD5LIQFp4YydNgcc2MvsUubhkyDLZNdvcv+dI4eWn5nNBXXxSLSy2j6r5Uc?=
+ =?us-ascii?Q?ao+ZSIEnOrVEICG7Im8afZOCIUJyCOcquEdlgRjtDJ2aUqJOwIRfStDnvNNU?=
+ =?us-ascii?Q?HCkQ9GMtG6PqACtTTHO0Oi2nyJ2MtufpmUjiUXB6tZ29rFg/sOEHjUfTpLPI?=
+ =?us-ascii?Q?1goKaBChSOEU5Hu+zmogyH2PU7N6y0Q3fYCg92jWhLxcvGfh8LvcnP3J6zT7?=
+ =?us-ascii?Q?vAdMZQm1Vfq8n3GnroykZ6msPme/1nOAQqHJmvtv/PKpZyD23YcGu/6XHk2P?=
+ =?us-ascii?Q?oL+xy6NR7kY2v3936eTcp4hfiqvD7HMizDIMHehwveJuCj2xXAeXhnz+QhL8?=
+ =?us-ascii?Q?8Mud9MyZKQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 275482ee-7bdc-4128-9752-08df628172de
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 12:20:22.8580
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vHX07R9JpCSXp3F413+pbUkdmOoACwSfi1ncxtRR9+B3RCfRSzxzT05tOnXkwKjIYidVJsGOqr0M7WxfgbtT/w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF8ECEC29A9
 
-Run L2 without nested NPT, force the vCPU out of L2 from userspace, and
-then resume L1 at code that touches pages it hasn't touched before.  Do
-it with KVM_SET_NESTED_STATE, with KVM_SET_NESTED_STATE after deleting a
-memslot while L2 is active (which invalidates and frees L1's old root),
-and with KVM_SET_MSRS clearing EFER.SVME where KVM still allows that.  L1
-has to make progress in each case.  Without the previous patch it
-doesn't.
+net-next is closed:
 
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../x86/svm_nested_forced_leave_mmu_test.c    | 175 ++++++++++++++++++
- 2 files changed, 176 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c
+https://netdev.bots.linux.dev/net-next.html
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 68da5c6cdc43..1e8b84644794 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -131,6 +131,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_preemption_timer_test
- TEST_GEN_PROGS_x86 += x86/svm_vmcall_test
- TEST_GEN_PROGS_x86 += x86/svm_int_ctl_test
- TEST_GEN_PROGS_x86 += x86/svm_nested_efer_test
-+TEST_GEN_PROGS_x86 += x86/svm_nested_forced_leave_mmu_test
- TEST_GEN_PROGS_x86 += x86/svm_nested_shutdown_test
- TEST_GEN_PROGS_x86 += x86/svm_nested_soft_inject_test
- TEST_GEN_PROGS_x86 += x86/svm_nested_vmcb12_gpa
-diff --git a/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c b/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c
-new file mode 100644
-index 000000000000..b36a2517ebea
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/svm_nested_forced_leave_mmu_test.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Verify that forcefully leaving nested SVM, i.e. via svm_leave_nested()
-+ * instead of a nested VM-Exit, leaves L1 with a usable MMU.
-+ *
-+ * L1 runs L2 without nested NPT, so while L2 is active root_mmu has L2's role
-+ * and root.  The vCPU is then forced out of L2 from userspace, and L1 resumes
-+ * at code that writes pages it has never touched, i.e. that take nested page
-+ * faults in L1's context.  If the forced leave doesn't reload the MMU, vmcb01
-+ * keeps pointing at the root L1 used before VMRUN while KVM fixes faults in
-+ * L2's root, and L1 never makes forward progress.  If every root was
-+ * invalidated while L2 ran, the root vmcb01 points at has been freed.
-+ */
-+#include <signal.h>
-+#include <unistd.h>
-+
-+#include "test_util.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "svm_util.h"
-+
-+#define NR_FRESH_PAGES	16
-+#define L1_STACK_SIZE	4096
-+#define EXTRA_SLOT	10
-+#define EXTRA_GPA	0xc0000000ul
-+
-+enum leave_method {
-+	LEAVE_SET_NESTED_STATE,
-+	LEAVE_SET_NESTED_STATE_AFTER_ZAP,
-+	LEAVE_CLEAR_EFER_SVME,
-+	NR_LEAVE_METHODS,
-+};
-+
-+static const char * const leave_method_names[] = {
-+	[LEAVE_SET_NESTED_STATE]		= "KVM_SET_NESTED_STATE",
-+	[LEAVE_SET_NESTED_STATE_AFTER_ZAP]	= "KVM_SET_NESTED_STATE after a memslot deletion",
-+	[LEAVE_CLEAR_EFER_SVME]			= "KVM_SET_MSRS clearing EFER.SVME",
-+};
-+
-+/* Pages L1 doesn't touch until after the forced leave. */
-+static u8 fresh[NR_FRESH_PAGES * PAGE_SIZE] __aligned(PAGE_SIZE);
-+static u8 l1_stack[L1_STACK_SIZE] __aligned(16);
-+
-+static void l2_guest_code(void)
-+{
-+	GUEST_SYNC(1);
-+	GUEST_SYNC(2);
-+	GUEST_FAIL("L2 resumed after the forced leave");
-+}
-+
-+static void l1_guest_code(struct svm_test_data *svm)
-+{
-+	generic_svm_setup(svm, l2_guest_code);
-+	run_guest(svm->vmcb, svm->vmcb_gpa);
-+	GUEST_FAIL("Unexpected exit to L1");
-+}
-+
-+/* Where L1 resumes after the forced leave. */
-+static void l1_after_leave(void)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_FRESH_PAGES; i++)
-+		WRITE_ONCE(fresh[i * PAGE_SIZE], i + 1);
-+	GUEST_DONE();
-+}
-+
-+static void sigalrm_handler(int sig)
-+{
-+}
-+
-+static bool force_leave(struct kvm_vcpu *vcpu, enum leave_method method)
-+{
-+	struct kvm_nested_state state = {
-+		.flags = KVM_STATE_NESTED_GIF_SET,
-+		.format = KVM_STATE_NESTED_FORMAT_SVM,
-+		.size = sizeof(state),
-+	};
-+
-+	if (method == LEAVE_CLEAR_EFER_SVME) {
-+		u64 efer = vcpu_get_msr(vcpu, MSR_EFER);
-+
-+		/* Newer KVM refuses to clear EFER.SVME while L2 is active. */
-+		return _vcpu_set_msr(vcpu, MSR_EFER, efer & ~EFER_SVME) == 1;
-+	}
-+
-+	vcpu_nested_state_set(vcpu, &state);
-+	return true;
-+}
-+
-+static void test_forced_leave(enum leave_method method)
-+{
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
-+	bool zap = method == LEAVE_SET_NESTED_STATE_AFTER_ZAP;
-+	struct kvm_regs regs;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	gva_t svm_gva;
-+	struct ucall uc;
-+	int r;
-+
-+	pr_info("Forced leave via %s\n", leave_method_names[method]);
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, l1_guest_code);
-+	if (zap)
-+		vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, EXTRA_GPA,
-+					    EXTRA_SLOT, 16, 0);
-+	vcpu_alloc_svm(vm, &svm_gva);
-+	vcpu_args_set(vcpu, 1, svm_gva);
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-+	TEST_ASSERT_EQ(uc.args[1], 1);
-+
-+	if (zap) {
-+		/*
-+		 * Invalidate every root while L2 is active, and let L2 run so
-+		 * that the vCPU drops its references to them, including to the
-+		 * root L1 used before VMRUN.
-+		 */
-+		vm_mem_region_delete(vm, EXTRA_SLOT);
-+		vcpu_run(vcpu);
-+		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+		TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-+		TEST_ASSERT_EQ(uc.args[1], 2);
-+		/* Give RCU time to free the dropped roots. */
-+		usleep(100 * 1000);
-+	}
-+
-+	if (!force_leave(vcpu, method)) {
-+		pr_info("    KVM refused the forced leave, skipping\n");
-+		kvm_vm_free(vm);
-+		return;
-+	}
-+
-+	vcpu_regs_get(vcpu, &regs);
-+	regs.rip = (u64)l1_after_leave;
-+	regs.rsp = (u64)&l1_stack[L1_STACK_SIZE - 8];
-+	regs.rflags = X86_EFLAGS_FIXED;
-+	vcpu_regs_set(vcpu, &regs);
-+
-+	sigaction(SIGALRM, &sa, NULL);
-+	alarm(5);
-+	r = __vcpu_run(vcpu);
-+	alarm(0);
-+	TEST_ASSERT(!r || errno != EINTR,
-+		    "L1 made no forward progress after a forced leave via %s",
-+		    leave_method_names[method]);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	enum leave_method method;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SVM));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_NESTED_STATE));
-+
-+	for (method = 0; method < NR_LEAVE_METHODS; method++)
-+		test_forced_leave(method);
-+
-+	return 0;
-+}
--- 
-2.34.1
+Please post v2 when it reopens.
 
+On Fri, Dec 25, 2026 at 03:31:56PM +0800, Qipeng Ding wrote:
+> check_rt_num() resets RET to zero each time a count matches. Some
+> callers perform multiple checks before logging a single result. A
+> successful final check can therefore hide an earlier failure and
+> make the entire script exit successfully despite a failure message.
+> 
+> Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
+> in subtests") separated the global exit code ret from the per-test
+> status RET, but it still resets RET inside check_rt_num().
+> 
+> Initialize RET before each independently logged group of checks.
+> Do not reset it on a subsequent successful count, so that any earlier
+> failure within the same group is retained. Independent groups still
+> start with a clean per-test status.
+> 
+> The original comparison and logging helpers were run with synthetic
+> integer count fixtures covering all 38 match/mismatch combinations
+> of the eight groups. The fix corrects all 11 mistaken group verdicts.
+> An additional sequence with each of the 14 checks individually
+> failing, plus an all-pass sequence, improves the final status from
+> 9/15 to 15/15 correct. The full networking selftests were not run.
+
+What does it mean? That you didn't run the selftest? You need to run the
+selftest that you are patching and make sure that it is passing on both
+regular and debug kernels. You will need ipv6toolkit installed. There
+are docker images that you can use:
+
+https://github.com/linux-netdev/nipa/tree/main/docker
+
+> 
+> Found during data-driven white-box reconciliation of structured
+> protocol data with open-source code using AI. ChatGPT assisted with
+> source review, the minimal fix, the changelog and the offline tests.
+> 
+> Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
+> Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
+> Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
+
+These should be dropped. Not a regression.
+
+> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+> ---
+>  tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+
+I will let the authors of the test review the diff itself.
+
+pw-bot: cr
