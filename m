@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798191731;
-	b=evljn++4WNJbkNNJy33LJGGcii+1Tb1H8RKUjaCQVQ4i/cHYNorxTM75oqixUI1jO6+O
-	 CstI0eFCByh9Ew6hwfcP7KYsiY2wg/CHgy6bW7emVIAhaNioCNA3R165BArsZZrH4wOCE
-	 WygPcq1adgrFWtkNpupdTZVa/Z2BnRsqlx8OSVJbJ4dX0PW4qGweTo1WXBgy70dgvMlb1
-	 mu2tMgjItSYP5LResJWOKhrFbxcdcFs/UT58BqpxqLceqqnXIIp2xp+IZLj+f5pr0M1HZ
-	 kdELTnAmrk1QJ1FivlzLKvKOyeLY6JN/SK3oTOZwj5idpU0MW7lOn3+QG3ThivqptFQ==
+	b=b+nv0F2t+8aIUSH22AwJdDt93qPLEgM67weL42wLMs+qHTdnwgaGg9Y+6155aSe7QLjf
+	 UNydV/k6OVF7HfF2BjN3UiuzicwlflVcivx9EqmMcy11dqBR4khOeAnJe9ah713Ph28Lr
+	 wEwc2wNyjKdwsgav9xLuTS83eII/T4GUPTWIt9YrhXgT6yyjfLbj7JBRb9icl1nWCvmjA
+	 /vFbZT5Si+DtTTDRYtSu4/ClZgFe9ONUYPlmDrCm3D7YRCCI4XCrQUs7RLBj+14X2sR8J
+	 kum9mR3owvdezdmNyX48KQ+2/6XQ2Vlj+XbxCgnP4XyBDfTTyPRJCx/JotUF63xYf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798191731;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=U3l05N99FHftR4gQwuK0o1wsbK/CNOx4knhDpb013Y0=;
-	b=WHR6OCJ14GWzntpMBHDK7KrqEL/FJnJdatFYvsT36Dpp0uIn/HhEGoF+9jMH+H//3MEL
-	 Fxaerw1NWaTF30Xs58IEvbZaKT8Ehq2uprwS5nOhLrv7crAMCG6DoacivxQB5GQkgnQNR
-	 JRkz1sgbztEX95R7SBsGu6vtkydd5bSBLrXodHg2tl30yIHRHN20CB2XKvevUC6Gors9a
-	 VQyGk7RGozEQ2uiEK6GdxyAbqmyvX2dFoL81Q6j2rZNl2Je4zRVs6m7UE1EnJkJp5AkwT
-	 QwwuWqk6awG6bD+MHB0lI4KQrmIgJhrShJfaKUgjXwmjJF5YETVLA2SYHqRg8MfAvYA==
+	bh=CLY8vNjrC6g9idTwGwvvvj/3adrILISKRJ9gxqiJq3c=;
+	b=npAoKUw7ivPOtl1CTBkiiK9z3dxlu3Uqzjqt+Kj9gwLfgiT+Cyq69dlHz1LwNlfvTXiL
+	 stAgbGz/oek7qklS263I26K6CCD01dnj0o7pSvSUCNUJBPHeyNGnZp8HhCV6UCnaq93Lb
+	 Es/hVpofXPdHBjkzLXBviDRqBJg7UgtRYZSMcFUA2jYk0H8RYxfa+e7W8o3FEz1Marzbx
+	 cpwgB0ikVTzS3nBDb/iL25WDr6b4f3X4AwM5VFFuDJ8V1vdmMmP+4cUFlNUoY4F2OFuDN
+	 +09Jbf5Rzx1NHJ1tX1q4djEN6X/qL/Uz2YNNhGoaAXhHnU8sTi6Lu5U+A7PYvdIKhwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cispa.de;
 	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=ch3mtcPH;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=OTfE1deC;
 	arc=none smtp.remote-ip=134.76.10.21
 Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8914606A33D;
-	Fri, 25 Dec 2026 09:42:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8914606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DB2606A337;
+	Fri, 25 Dec 2026 09:42:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24DB2606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=ch3mtcPH
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=OTfE1deC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
-	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=U3l05N99FHftR4gQwuK0o1wsbK/CNOx4knhDpb013Y0=; b=ch3mtcPHw3NGNQqyVwGHoO8y5I
-	SuPOw1+KdG57/maYl42Cm0aSmt7jcMh4UwHYGjTaEdRZJRt5HH0xjPO2JdXJxFJwT1I11RPn/KB7N
-	hEOEGFTV3KgSD1YaMKaWyE/c55vbEBoE5apAioifZMm8PgCARXGHDVdssj+5eC3NHAB/T4r+so3SH
-	xEIWttvZfwrz78O29QvE8M4kgbzCNBLbsVEn3wPsJY/Sul9J9HG5tWlaDXH9X8TKYei6QhTDnJGUf
-	M/EMoG9irOokkKsQfsdhMMn5h1S+X81P2NAG7vzp1dqnJnlr4XBiSacZnnKyRDPM1fK7pz5ncryeY
-	2DejJ43g==;
-Received: from mailer.gwdg.de ([134.76.10.26]:53460)
+	bh=CLY8vNjrC6g9idTwGwvvvj/3adrILISKRJ9gxqiJq3c=; b=OTfE1deCbJzCxRsitQ6ZqzVz1n
+	DJMDvSY7eoyMpE/oxegWhxNkDInzNRMjLMJF0Idk313IVKMSVkjwqgWCQf/Y0+joZrMAAKoXb0/fO
+	1dYATY8poCrueOx+ZmK5tJ0jZiBjjKF6sNWs+/EV3mdM6Ofx9JIe14Ey7dQwmcuOT60UA4uZFS+P5
+	XqXl5QzDE2MAqm3K2JVbMS2afoNF1hTcrb16nDmKgELdMYOmYl+xkSgyF26GphbdXi4xJn57WxKW1
+	KJ9O1hevrN94ybWl82FQGh7KCwrfjdza0sPgH74t+9P/dLWIC2ztPhmhR+nmOPGe7Ih/cgStLR8oj
+	d07Ms3JA==;
+Received: from mailer.gwdg.de ([134.76.10.26]:58470)
 	by mailer.gwdg.de with esmtp (GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1oP-009aqD-0I;
+	id 1xh1oP-009aqN-1q;
 	Fri, 25 Dec 2026 10:42:09 +0100
 Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
 	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
 	(GWDG Mailer)
 	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1oP-00000000Lam-0DEQ;
+	id 1xh1oP-00000000Lat-2CbL;
 	Fri, 25 Dec 2026 10:42:09 +0100
 Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
  (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Fri, 25 Dec
- 2026 10:42:08 +0100
+ 2026 10:42:09 +0100
 From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
 To: <seanjc@google.com>, <pbonzini@redhat.com>
 CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
@@ -68,10 +68,12 @@ CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
 	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
 	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 0/2] KVM: x86/mmu: Fix dirty logging of L2's page tables
-Date: Fri, 25 Dec 2026 10:41:53 +0100
-Message-ID: <cover.1798169403.git.amirmohammad.eftekhar@cispa.de>
+Subject: [PATCH 1/2] KVM: x86/mmu: Mark L1's page dirty when setting A/D bits in L2's page tables
+Date: Fri, 25 Dec 2026 10:41:54 +0100
+Message-ID: <20261225094208.4018486-1-amirmohammad.eftekhar@cispa.de>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1798169403.git.amirmohammad.eftekhar@cispa.de>
+References: <cover.1798169403.git.amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,45 +90,52 @@ X-ClientProxiedBy: MBX19-SUB-06.um.gwdg.de (10.108.142.71) To
 X-Virus-Scanned: (clean) by clamav
 X-Spam-Level: -
 
-Hi,
+Record the GFN in L1, not the one in L2, for the page tables that KVM finds
+when it walks L2's page tables, so that the correct page is marked dirty if
+KVM sets an accessed or dirty bit.
 
-If KVM walks L2's page tables and sets an accessed or dirty bit there, it
-marks the wrong page dirty.  It passes the GFN that the page table has in
-L2 to kvm_vcpu_mark_page_dirty(), but the dirty log is about L1's GFNs.
-So the page that KVM wrote to is missing in the dirty log, and if the
-other GFN happens to be in a memslot, that page is reported instead.
+If L1 uses TDP, a gPTE of L2 yields an L2 GFN.  KVM does translate it to
+read and update the next gPTE, but passes the untranslated GFN to
+kvm_vcpu_mark_page_dirty().  Unless the two happen to be the same, the page
+that KVM wrote to doesn't show up in the dirty log, and an unrelated one
+might.
 
-This affects both VMX and SVM if L1 uses TDP.  It takes an instruction
-that KVM emulates for L2 and that is the first one to use a mapping, e.g.
-OUTS or INS with a buffer that L2 hasn't touched yet.  If userspace is
-live migrating L1 at that time and nothing else writes to that page table
-afterwards, the destination gets a page table without the bit.  I've only
-tested the dirty log itself, not an actual migration.
+If userspace is live migrating L1 at that point, the destination can end up
+with a stale copy of L2's page table.  E.g. if the page that KVM wrote on
+behalf of L2 isn't marked dirty there, L2 may discard its contents.
 
-Patch 1 is the fix, patch 2 a selftest.
+Shadow paging, the other user of table_gfn, isn't affected.  It walks
+tables whose GFNs are L1 GFNs to begin with.  The tracepoints for setting
+accessed and dirty bits now print the L1 GFN, i.e. the page that is being
+written.
 
-Tested on an i7-1355U, and on a Ryzen 5 PRO 8500GE in a VM, i.e. with the
-patched KVM running as a guest of another KVM.  The selftest fails 3/3
-without the fix and passes 3/3 with it on both.  The other x86 selftests
-give the same results as before, also with npt=0 on the Ryzen, and so do
-kvm-unit-tests' VMX and access tests on the i7, with and without EPT.
+Fixes: 2329d46d213d ("KVM: MMU: Make walk_addr_generic capable for two-level walking")
+Cc: stable@vger.kernel.org
+---
+ arch/x86/kvm/mmu/paging_tmpl.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Thanks,
-Amirmohammad
-
-Amirmohammad Eftekhar (2):
-  KVM: x86/mmu: Mark L1's page dirty when setting A/D bits in L2's page
-    tables
-  KVM: selftests: Test dirty logging of A/D updates in L2's page tables
-
- arch/x86/kvm/mmu/paging_tmpl.h                |   3 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../kvm/x86/nested_pt_dirty_log_test.c        | 126 ++++++++++++++++++
- 3 files changed, 129 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/kvm/x86/nested_pt_dirty_log_test.c
-
-
-base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
+index 939a10fc11107..d282050cda305 100644
+--- a/arch/x86/kvm/mmu/paging_tmpl.h
++++ b/arch/x86/kvm/mmu/paging_tmpl.h
+@@ -401,7 +401,6 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 		if (KVM_BUG_ON(walker->level < 1, vcpu->kvm))
+ 			goto error;
+ 
+-		walker->table_gfn[walker->level - 1] = table_gfn;
+ 		walker->pte_gpa[walker->level - 1] = pte_gpa;
+ 
+ 		real_gpa = kvm_translate_gpa(vcpu, w, gfn_to_gpa(table_gfn),
+@@ -411,6 +410,8 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 		if (unlikely(real_gpa == INVALID_GPA))
+ 			return 0;
+ 
++		walker->table_gfn[walker->level - 1] = gpa_to_gfn(real_gpa);
++
+ 		slot = kvm_vcpu_gfn_to_memslot(vcpu, gpa_to_gfn(real_gpa));
+ 		if (!kvm_is_visible_memslot(slot))
+ 			goto error;
 -- 
 2.34.1
 
