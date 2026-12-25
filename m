@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227974;
-	b=UUCdWlNcWPM6gey44FxSPcHsX6Lyn3MVXLFI3p/Vg+++9QpBMW0hB2ZAcafMBOPlAZv2
-	 NGd628gDJN5eyx4tKTNc1E7k59A+LlT2CSAztTOcTt+eW479XZjdu7d+O1uAeUEBx2X6B
-	 7BbZ+XNXg+4WtelsfGI5d5rqCW7eY9x3SWbmNVoFHxXEYLu7vX2C3v5BhnxDiPJJb8835
-	 5y6K977IfaPUmAlmqseFzn/vpE2gxvwp8fXVZq7DxqmjXKjDRPCHv20szXTISa0UA2WU3
-	 9qeUJ7IpV0Plynb1tD57NwHTFf006iPJWvxi2blgLsHjN2f+L5EDCimo9kXNLQXYO1w==
+	t=1798227975;
+	b=0JzMRa2ZuikxVfKvkCG7Cru57hnpJunW1fcxBUGiJFSVk1SoWrwU2iCwTUOJBV5C5pLj
+	 TtB0ZThGXoxdFgNO2mY+egaSufxD52n7TcFMPtZzj0KUXSSdogLPPZRMiAGh+ury5CWSy
+	 9Mn+VjSRM96sZrRy839sCvcQIbti3XhqOBb5sHA+zcOhBk0qDhKiI0+N7WON38BsIWrmG
+	 xTmvFqtdf5y5Ey7ZE/ZCe0XAbkOC9PKYWZSo8l1LAwsYZTl1/b2LpPSIJyLGfnGCsZfP1
+	 7rM8DJoDzSmaY8VWcKJWndZxd9SM1rNu1gomWWgoGiqcLu3FTTXTgeYxKDVPEWQZH5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mgm0rjKWRPZqc8/jWzsUMVbIwOmXoFrqSQzXhrFfvd8=;
-	b=cxKpoiEJFFVTOmrjZr8+a8/pdI+Y61YOEEu5+B/c5pACTU9K+TQWl99/t8X50FFaZH8V
-	 EzOMQkPGUKByI0yU/lFDtgqIFDDQ0t6HFWTssV7Jo2ZcaiSj4Jp346920VI0pTuSEq1hQ
-	 7FGcWXFB4wW4JGy+eCrqD5dHcczczrnQJ7xcIPvjXOZml3XvON9xhSbjEvJJorqVfp8pW
-	 ClSJo4TfHIc4QMuS8xwBIAghU9p21RdHRtEBqiEY+SPpp3p6isZRO6U2Ny1j986uRw6v2
-	 3OOFIMA2BHI2bWTgXeB+9YnxBBFqtNIwfZ2jg0cjC0uiksg5QQ83USGCXW4VvyYfxGQ==
+	bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
+	b=guIWbWFa84PY+HkGKnpE+aCAkuoONRyaz87kx+JusWXCCVqS0NzgdJ/sPj8N5Y9ACi/z
+	 soID8V7T1L0fZbij4JpyxhCgc80keETZ2izww9c+q/sw/bSbZryPXWwPG3Z6qFNn0TFWa
+	 nwv6cR+knERFlRBWwhRl2/n3I69YSW4lwVcb7g7rhSt4qJ95LcZ5u/E621MWTo7eZ9Crk
+	 MrtZGPBOcf3Azk/ReBN+lxZ9YRo0ZGI2xPHfaeU+yiMUimrKDtWPOpAcPrnz63Ikj3iKa
+	 OiPGLS+klcLvOq6i4Nuxoey0F4OzmFYe8ru9XIlAF3ChcM9eMGZj5x7gKELX46UfJKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNe0okRK;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS9JfkMQ;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D139A606A323
-	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 19:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D139A606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD09606A333
+	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 19:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD09606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNe0okRK
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so2188916a91.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 11:46:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS9JfkMQ
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f29820c39fso557323b3a.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 11:46:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227973; x=1798832773; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798227974; x=1798832774; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mgm0rjKWRPZqc8/jWzsUMVbIwOmXoFrqSQzXhrFfvd8=;
-        b=uNe0okRKyHYgYEaYEAs7XsAq4gqPv+iYxV+WPwazUqg3SjO6CoSsGAjGqSYy+sCBiX
-         SyUQWp3Zrvku3BWdsbwpgZeAKKiFPkfQ3Yrci6zFjD7ePh0IXD9omuEZSH05zfXe7mif
-         Rd9meto5N3xsRV4e4R1ui7WG4pyD/6NW+7yY/Lg+oxWPOpGv8RePxPZCRQsJFgVAoUgH
-         y3DGcJ5YI5fkP3bG/4F0ZhBNuidjiI7sCy9RDvn50n3OJRPTGxz7DAhrHZZrVE1ZQsei
-         6I5qVQGUq+efMOVFb/vGuM6xOJ02gyJuFvd7k2e5Y/B0YHeBM2FNaVmUH/rNXpceLPBe
-         0mgQ==
+        bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
+        b=aS9JfkMQ053h3nuaXaAIfK+JeQVJKSrtKO99WKR02E3HtUvFJFTjiz1NeLZFd748pX
+         nyVH44sHAp8Zc/tRufzhdR6ESqBU33LXvEnP7mvz4fIt4ssQ/2HkRgYPEZuqYQadcSID
+         05SPNMblwSTXY5CWPll69fk/v0evAlieFHQrEH65CQp8wqOYg35fQ9rUmJJaGHq6wRRL
+         WWwid314Iu/W3Nvc2wRhlZER66LVD3E3swKjA3LeTMSuihUIj9iI7Hp3jWqV8n+cYcBB
+         MEqq9fGVo522br6aeM0YJ0qktQPwjwR67uv5UDi/YTqMx05D1vkhnR9UvemZrzY542tI
+         yETA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227973; x=1798832773;
+        d=1e100.net; s=20260707; t=1798227974; x=1798832774;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mgm0rjKWRPZqc8/jWzsUMVbIwOmXoFrqSQzXhrFfvd8=;
-        b=maWxJn+q+Ot4WQ7ozgxPQ6uU7OlRp+zEubf5M1AqFzf1hfIDsXeyU5CF+T+7/O3Sez
-         NJ83+A5wB/8H4fqMDvX0o14W2XP79cFZi/NkG9v1if0ajNabHd6Fqns4meBjt8j61fdj
-         E0jdGeWzkgJxZcfmHgyvNBe4L/UmAIA+WIuO4CVGxujvQKOPXbyBL4bhAfVe6nI0s6GP
-         7nc5ul4GYru/rqRwc+SHVCrhhVHuNRcvNkxb2A9ndBCLBCEcPo5PAIONAHhh5Sw6O2Yz
-         GWqXIsNoadmFSB3x0OSH/kucLPk7s1kQx1JPitPswQy0rHhmIPNFXjF1OJ7BWMDKKhkb
-         gHZg==
-X-Forwarded-Encrypted: i=1; AL+hErH/rZLfVuY8ouvYCyVf4rbzA6XG+Be/IVC/1GdHwrbggEAW0ptQ+OGoukMVe6PyfK8dlR1b1KpNLN1hKccWXfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3r2Rw8dZE4Uod/rrjHvO3m2o7f5pecyJuwczOfSi0Z17JHkmn
-	VfUowr15+m2COaw/CIB5oIGuvLJyP5CAlkgRh8+wkG6QOYk7YW8ticlP
-X-Gm-Gg: AZFdTZcJaOFcTMFET6rD3uFLh6ZRiKGz/dBz3Zgfgl4ri19X2SSeS6J/W1Y1Rt0Ot3k
-	4ecyhbwkkh7DhFPqhuWvTpsw/6jxviFYcocShnJeAac2pNTt2leMgZacx2bVukDNAWV0NbTj25s
-	RDAAGLrBYDIEr7CKOm/M5SbjzLCOKLAYaFtpAoV8pxVAndGq3y6Z6p0k5sjFbHY1GskKsmFPJGF
-	SUGRSP7OOONzRJYDtxoa0kGUMvU2a2gjtHIR7iGrTlaPO5Ns/TYxX3OQsvHjukDpwSaSQQ2HnQ4
-	tNd7q13L8bpYI47MAdFCNkTcHEwsAiN9KXF7z+Va+LunQTOMNp2VJYBYz540y5rh2uK89j2W2kZ
-	g4fv6ZvWD3aBfSvV/LZGjrQGAaOBIX+nle8TLbE7VIgQgF0GCMnqAXb08sHcBPJL0d+3lWy9asf
-	Hob46bNvOMM1m3dpP18W4qcQmrcmD7AwRjW604fvvywCkb6BZts8H2bUcPEt/CdIFoWYcorr7bJ
-	vSzYSVHm88Q8CzucJl+MVR2M2DrUboVEIdhbS3VQT2ch9RPUiWc3xPjqrtPs6ORBspQJ8diJTHw
-	I7scQezMJgV4XAV5vJ/jQOPJxqomsffLGPwf9sSJ1sQWHsASOBg4VFKpOr/v8oMahWarrLb9EGr
-	BADNhVAolCojuX1tY5ZxyCI1YXnVGsc8UZoV3bzhQv8ZqVQF7YxPZqK24Hw==
-X-Received: by 2002:a17:90b:1fc3:b0:3b9:ba42:53a2 with SMTP id 98e67ed59e1d1-3bbbb6b97d9mr10748175a91.43.1798227973073;
-        Fri, 25 Dec 2026 11:46:13 -0800 (PST)
+        bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
+        b=lCR9ScwqV89zU+Sy/xLz6I02OdkwFSBlVo5NiKjpYotPaj4vdkatN/ETy0EMfTywtH
+         QdDKymMBFvhfL8FLWDEJSLfULQ7nSOvtXRwW5/Z/VYr3dSNP8aYfINKovtIgSGyTOCuc
+         zMfnoamn0ZC14nosSSkPca1B3KW9K4i5OWFl+C0M0424QtbWWECZS/Z99UubtHGTEW5y
+         zy6ZMIIxyu2v9gCVzb/OcZNDIvYeYnEtMOCAYEF8J1hEjIxN5tb2Gk8jK6rk9D37ngPu
+         SlrrGfZsdP/iHQKlrxiLj/Dnz9Ea56SbJV1P6H+fpsgFn7HsAdRtqmmWBisuPlfAjCdJ
+         zPHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHk5dm1ESwBYEX+P591o/nqyYdMRPR28L4H2Ao7wKIlI/FoOdRUKaEH1QrSCxJtWnbuvTIB8lsm3Uxf6r/qpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS6XFWVNjvrAiFLy/3nuN32u/g6hWouLpiz31oRG5wi7zgGLls
+	uv2tZrphREclQbh/at2K05CRHeluFPnK0pgfWjTgVJrQK8I4t3CLe/nO
+X-Gm-Gg: AZFdTZfvTSxaFyzlJ4ZmdHwDP1/e1ydyPNIOO4l3G0NdYYO2l2zhd4tLSf/o3vPnB9A
+	eko2WLb42Zb2JjOdgaIluA08k+qIDBNb8uDb9jNJviOABf70nAvG+ogoNUk4Rv8823TTDZ3Xp2J
+	EBT5HB2JuBf8OgZEz093rCn+2hdRlI9YQlWJFurHbAgsm+himsr2yOywyExNjke+pz2G+5a3TLG
+	s++KPtLkBpPbS1ukNiJSLYetFU5EUXHXiM9OeKsayIxYbFtKyruX/7XbtAEyrs3CnClH2Gov9iL
+	vOW8RfYKzb4KoFfHYWsXlT8HYfNG1bJupBmjEzX3sV3Beganfnfq0j/EwmTza97Y+QzEt5O22vA
+	7A6lY2fgmTg9r8dD5UPSEok4iQYI8QCurxLtUVbPUMnAEb76ktoROTj5eUx0VGbNHMLugoSjCqb
+	BMY1lW3JyQ9/bo3RI8+9V2B+OcIYTs5sGyVjIJIP2Enptq4EL3r4fusovJ0v7WzhBSi70tfdG/O
+	xUaVzPJISk5bpCmq33uS4XKxDrimwwiz2i1dtLv20fO73Amsc4JxDl1hOMhIRHHXUwNYrYIQ8B0
+	GNzMJqG9m5eUSEVj7A1YlhJPYvjgEJHAzNxgYybH0XP7g5iZ5di7hghyqRhxBcbmEaMbsmVC5HY
+	BLfyCP6nRVzOd00kzDaTwnL7fOu2Qyrrl+zTXY/4WFylBILw043kEEGvn9A==
+X-Received: by 2002:a17:90b:51:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3bbbb6b566dmr11713416a91.31.1798227974073;
+        Fri, 25 Dec 2026 11:46:14 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm29101618a91.14.2026.12.25.11.46.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm29101618a91.14.2026.12.25.11.46.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:46:12 -0800 (PST)
+        Fri, 25 Dec 2026 11:46:13 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: andrii@kernel.org,
@@ -96,9 +96,9 @@ Cc: andrii@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 1/2] libbpf: Adjust jump table entries when linking objects
-Date: Fri, 25 Dec 2026 11:44:31 -0800
-Message-ID: <20261225194432.406225-2-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 2/2] selftests/bpf: Test jump tables in linked objects
+Date: Fri, 25 Dec 2026 11:44:32 -0800
+Message-ID: <20261225194432.406225-3-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261225194432.406225-1-priya13swarn@gmail.com>
 References: <20261225194432.406225-1-priya13swarn@gmail.com>
@@ -113,223 +113,420 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With clang 22 and later and -mcpu=v4, a large switch becomes a jump
-table in .jumptables and an indirect jump. Each entry of the table is
-the offset of a target from the start of its code section, and clang
-writes it as a plain number, without a relocation.
+Link two files, each with a switch in a program and one in a subprogram
+in .text, and run the programs for every case of the switches. With
+clang 22 and later and -mcpu=v4 each switch becomes a jump table; without
+the previous patch the linked object fails to load with "invalid jump
+table value". When the compiler cannot emit indirect jumps the test is
+skipped.
 
-The static linker places the sections of the same name from all objects
-one after another. It moves the symbols of the jump tables, but not
-their entries, so in code that does not start at offset 0 of its output
-section the entries point into the code before it, and libbpf refuses
-to load the linked object:
-
-  libbpf: map '.jumptables': invalid jump table value 0x48 at offset 128
-
-The modern probe of falco-libs (github.com/falcosecurity/libs at
-0815626f9fe8), 176 files linked with bpftool gen object, loads none of
-its 206 programs when built with clang 23 and -mcpu=v4. With this patch
-all 206 load.
-
-For a relocation in a code section against a jump table, add the offset
-of the code section in its output section to each entry of the table,
-once per table. An entry with an R_BPF_64_ABS64 relocation against the
-code section already gets this offset from the existing code, so a table
-with such relocations is left as it is. Objects built with clang 22 and
-23 have no relocations in .jumptables.
-
-Fixes: dd3fd3c96559 ("libbpf: support llvm-generated indirect jumps")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- tools/lib/bpf/linker.c | 131 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 123 insertions(+), 8 deletions(-)
+ tools/testing/selftests/bpf/Makefile.skel     |   4 +-
+ .../selftests/bpf/prog_tests/linked_gotox.c   |  64 ++++++++
+ .../selftests/bpf/progs/linked_gotox1.c       | 153 ++++++++++++++++++
+ .../selftests/bpf/progs/linked_gotox2.c       | 138 ++++++++++++++++
+ 4 files changed, 358 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/linked_gotox.c
+ create mode 100644 tools/testing/selftests/bpf/progs/linked_gotox1.c
+ create mode 100644 tools/testing/selftests/bpf/progs/linked_gotox2.c
 
-diff --git a/tools/lib/bpf/linker.c b/tools/lib/bpf/linker.c
-index d537388d495..2505e11e92e 100644
---- a/tools/lib/bpf/linker.c
-+++ b/tools/lib/bpf/linker.c
-@@ -2209,10 +2209,110 @@ add_sym:
- 	return 0;
- }
+diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
+index 84f12e9a008..8c9ef71c1e0 100644
+--- a/tools/testing/selftests/bpf/Makefile.skel
++++ b/tools/testing/selftests/bpf/Makefile.skel
+@@ -29,7 +29,8 @@ LINKED_SKELS := test_static_linked.skel.h linked_funcs.skel.h		\
+ 		test_usdt.skel.h tracing_multi.skel.h			\
+ 		tracing_multi_module.skel.h				\
+ 		tracing_multi_intersect.skel.h				\
+-		tracing_multi_session.skel.h
++		tracing_multi_session.skel.h				\
++		linked_gotox.skel.h
  
-+static bool is_jump_table_sym(struct src_obj *obj, Elf64_Sym *sym)
+ LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
+ 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
+@@ -51,6 +52,7 @@ linked_funcs.skel.h-deps := linked_funcs1.bpf.o linked_funcs2.bpf.o
+ linked_vars.skel.h-deps := linked_vars1.bpf.o linked_vars2.bpf.o
+ linked_maps.skel.h-deps := linked_maps1.bpf.o linked_maps2.bpf.o
+ linked_arena.skel.h-deps := linked_arena1.bpf.o linked_arena2.bpf.o
++linked_gotox.skel.h-deps := linked_gotox1.bpf.o linked_gotox2.bpf.o
+ # In the subskeleton case, we want the test_subskeleton_lib.subskel.h file
+ # but that's created as a side-effect of the skel.h generation.
+ test_subskeleton.skel.h-deps := test_subskeleton_lib2.bpf.o test_subskeleton_lib.bpf.o test_subskeleton.bpf.o
+diff --git a/tools/testing/selftests/bpf/prog_tests/linked_gotox.c b/tools/testing/selftests/bpf/prog_tests/linked_gotox.c
+new file mode 100644
+index 00000000000..09f84602011
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/linked_gotox.c
+@@ -0,0 +1,64 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <test_progs.h>
++#include "linked_gotox.skel.h"
++
++struct jt_ctx {
++	__u64 x;
++	__u64 y;
++};
++
++/* What case x of switch n in progs/linked_gotox[12].c computes */
++static __u64 expected(__u64 x, __u64 y, int n)
 +{
-+	return ELF64_ST_TYPE(sym->st_info) != STT_SECTION &&
-+	       sym->st_shndx != SHN_UNDEF && sym->st_shndx < SHN_LORESERVE &&
-+	       strcmp(obj->secs[sym->st_shndx].sec_name, JUMPTABLES_SEC) == 0;
++	if (x >= 16)
++		return n;
++	switch (x % 4) {
++	case 0:
++		return y * (x + 3 + n);
++	case 1:
++		return y ^ (0x11 * x + n);
++	case 2:
++		return y + 31 * x + n;
++	default:
++		return y << (x % 5 + n);
++	}
 +}
 +
-+/*
-+ * Whether some entry of the jump table has an R_BPF_64_ABS64 relocation
-+ * against a code section. linker_append_elf_relos() adds the offset of
-+ * that section to such an entry itself.
-+ */
-+static bool jump_table_is_relocated(struct src_obj *obj, Elf64_Sym *sym)
++static void run(struct bpf_program *prog, struct jt_ctx *ctx)
 +{
-+	struct src_sec *symtab = &obj->secs[obj->symtab_sec_idx];
-+	int i, j, n;
++	LIBBPF_OPTS(bpf_test_run_opts, topts,
++		    .ctx_in = ctx,
++		    .ctx_size_in = sizeof(*ctx),
++	);
 +
-+	for (i = 1; i < obj->sec_cnt; i++) {
-+		struct src_sec *sec = &obj->secs[i];
-+		Elf64_Rel *rel;
-+
-+		if (!is_relo_sec(sec) ||
-+		    strcmp(obj->secs[sec->shdr->sh_info].sec_name, JUMPTABLES_SEC) != 0)
-+			continue;
-+		rel = sec->data->d_buf;
-+		n = sec->shdr->sh_size / sec->shdr->sh_entsize;
-+		for (j = 0; j < n; j++, rel++) {
-+			Elf64_Sym *rsym = symtab->data->d_buf +
-+					  sizeof(*rsym) * ELF64_R_SYM(rel->r_info);
-+
-+			if (rel->r_offset >= sym->st_value &&
-+			    rel->r_offset - sym->st_value < sym->st_size &&
-+			    ELF64_R_TYPE(rel->r_info) == R_BPF_64_ABS64 &&
-+			    ELF64_ST_TYPE(rsym->st_info) == STT_SECTION &&
-+			    rsym->st_shndx < SHN_LORESERVE &&
-+			    (obj->secs[rsym->st_shndx].shdr->sh_flags & SHF_EXECINSTR))
-+				return true;
-+		}
-+	}
-+	return false;
++	ASSERT_OK(bpf_prog_test_run_opts(bpf_program__fd(prog), &topts), "test_run");
 +}
 +
-+/*
-+ * A jump table holds the offsets of its targets from the start of their code
-+ * section. Once that section is placed after the code of other objects, add
-+ * its offset in the output section to each entry. A table whose entries
-+ * have R_BPF_64_ABS64 relocations against the code section gets this from
-+ * them.
-+ */
-+static int linker_fixup_jump_table(struct bpf_linker *linker, struct src_obj *obj,
-+				   struct src_sec *code_sec, Elf64_Sym *sym)
++void test_linked_gotox(void)
 +{
-+	struct src_sec *jt_sec = &obj->secs[sym->st_shndx];
-+	struct dst_sec *dst_jt_sec = &linker->secs[jt_sec->dst_id];
-+	size_t i, n = sym->st_size / sizeof(__u64);
-+	void *ent;
-+	__u64 off;
++	struct jt_ctx ctx = { .y = 0x1234 };
++	struct linked_gotox *skel;
 +
-+	if (jt_sec->shdr->sh_type != SHT_PROGBITS || sym->st_size % sizeof(__u64) ||
-+	    sym->st_size > jt_sec->shdr->sh_size ||
-+	    sym->st_value > jt_sec->shdr->sh_size - sym->st_size) {
-+		pr_warn("bad jump table at offset %zu of size %zu in '%s' in %s\n",
-+			(size_t)sym->st_value, (size_t)sym->st_size, jt_sec->sec_name,
-+			obj->filename);
-+		return -EINVAL;
++	skel = linked_gotox__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		return;
++
++	if (skel->data->skip) {
++		test__skip();
++		goto out;
 +	}
-+	if (!code_sec->dst_off || jump_table_is_relocated(obj, sym))
-+		return 0;
 +
-+	ent = dst_jt_sec->raw_data + jt_sec->dst_off + sym->st_value;
-+	for (i = 0; i < n; i++, ent += sizeof(__u64)) {
-+		memcpy(&off, ent, sizeof(off));
-+		if (linker->swapped_endian)
-+			off = bswap_64(off);
-+		off += code_sec->dst_off;
-+		if (linker->swapped_endian)
-+			off = bswap_64(off);
-+		memcpy(ent, &off, sizeof(off));
++	for (ctx.x = 0; ctx.x <= 16; ctx.x++) {
++		run(skel->progs.jt_prog1, &ctx);
++		ASSERT_EQ(skel->bss->ret1, expected(ctx.x, ctx.y, 1), "ret1");
++		run(skel->progs.jt_sub_prog1, &ctx);
++		ASSERT_EQ(skel->bss->ret2, expected(ctx.x, ctx.y, 2), "ret2");
++		run(skel->progs.jt_prog2, &ctx);
++		ASSERT_EQ(skel->bss->ret3, expected(ctx.x, ctx.y, 3), "ret3");
++		run(skel->progs.jt_sub_prog2, &ctx);
++		ASSERT_EQ(skel->bss->ret4, expected(ctx.x, ctx.y, 4), "ret4");
++	}
++out:
++	linked_gotox__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/linked_gotox1.c b/tools/testing/selftests/bpf/progs/linked_gotox1.c
+new file mode 100644
+index 00000000000..bd007b60986
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/linked_gotox1.c
+@@ -0,0 +1,153 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++
++/*
++ * Each file has a switch in a program and one in a subprogram in .text. With
++ * clang >= 22 and -mcpu=v4 each becomes a jump table. When the two files are
++ * linked, the code of the second one comes after the code of the first one,
++ * so its jump tables have to be adjusted too.
++ */
++
++#ifdef __BPF_FEATURE_GOTOX
++__u64 skip SEC(".data") = 0;
++#else
++__u64 skip = 1;
++#endif
++
++__u64 ret1;
++__u64 ret2;
++
++struct jt_ctx {
++	__u64 x;
++	__u64 y;
++};
++
++static __noinline __u64 jt_sub1(__u64 x, __u64 y)
++{
++	__u64 r;
++
++	switch (x) {
++	case 0:
++		r = y * 5;
++		break;
++	case 1:
++		r = y ^ 19;
++		break;
++	case 2:
++		r = y + 64;
++		break;
++	case 3:
++		r = y << 5;
++		break;
++	case 4:
++		r = y * 9;
++		break;
++	case 5:
++		r = y ^ 87;
++		break;
++	case 6:
++		r = y + 188;
++		break;
++	case 7:
++		r = y << 4;
++		break;
++	case 8:
++		r = y * 13;
++		break;
++	case 9:
++		r = y ^ 155;
++		break;
++	case 10:
++		r = y + 312;
++		break;
++	case 11:
++		r = y << 3;
++		break;
++	case 12:
++		r = y * 17;
++		break;
++	case 13:
++		r = y ^ 223;
++		break;
++	case 14:
++		r = y + 436;
++		break;
++	case 15:
++		r = y << 2;
++		break;
++	default:
++		r = 2;
++		break;
++	}
++	return r;
++}
++
++SEC("syscall")
++int jt_prog1(struct jt_ctx *ctx)
++{
++	switch (ctx->x) {
++	case 0:
++		ret1 = ctx->y * 4;
++		break;
++	case 1:
++		ret1 = ctx->y ^ 18;
++		break;
++	case 2:
++		ret1 = ctx->y + 63;
++		break;
++	case 3:
++		ret1 = ctx->y << 4;
++		break;
++	case 4:
++		ret1 = ctx->y * 8;
++		break;
++	case 5:
++		ret1 = ctx->y ^ 86;
++		break;
++	case 6:
++		ret1 = ctx->y + 187;
++		break;
++	case 7:
++		ret1 = ctx->y << 3;
++		break;
++	case 8:
++		ret1 = ctx->y * 12;
++		break;
++	case 9:
++		ret1 = ctx->y ^ 154;
++		break;
++	case 10:
++		ret1 = ctx->y + 311;
++		break;
++	case 11:
++		ret1 = ctx->y << 2;
++		break;
++	case 12:
++		ret1 = ctx->y * 16;
++		break;
++	case 13:
++		ret1 = ctx->y ^ 222;
++		break;
++	case 14:
++		ret1 = ctx->y + 435;
++		break;
++	case 15:
++		ret1 = ctx->y << 1;
++		break;
++	default:
++		ret1 = 1;
++		break;
 +	}
 +	return 0;
 +}
 +
-+static bool has_jump_tables(struct src_obj *obj)
++SEC("syscall")
++int jt_sub_prog1(struct jt_ctx *ctx)
 +{
-+	int i;
-+
-+	for (i = 1; i < obj->sec_cnt; i++)
-+		if (strcmp(obj->secs[i].sec_name, JUMPTABLES_SEC) == 0)
-+			return true;
-+	return false;
++	ret2 = jt_sub1(ctx->x, ctx->y);
++	return 0;
 +}
 +
- static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *obj)
- {
- 	struct src_sec *src_symtab = &obj->secs[obj->symtab_sec_idx];
--	int i, err;
-+	bool *jt_fixed = NULL;
-+	int i, err = 0;
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/linked_gotox2.c b/tools/testing/selftests/bpf/progs/linked_gotox2.c
+new file mode 100644
+index 00000000000..9846c2251ea
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/linked_gotox2.c
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+	if (has_jump_tables(obj)) {
-+		jt_fixed = calloc(src_symtab->shdr->sh_size / src_symtab->shdr->sh_entsize,
-+				  sizeof(*jt_fixed));
-+		if (!jt_fixed)
-+			return -ENOMEM;
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++
++__u64 ret3;
++__u64 ret4;
++
++struct jt_ctx {
++	__u64 x;
++	__u64 y;
++};
++
++static __noinline __u64 jt_sub2(__u64 x, __u64 y)
++{
++	__u64 r;
++
++	switch (x) {
++	case 0:
++		r = y * 7;
++		break;
++	case 1:
++		r = y ^ 21;
++		break;
++	case 2:
++		r = y + 66;
++		break;
++	case 3:
++		r = y << 7;
++		break;
++	case 4:
++		r = y * 11;
++		break;
++	case 5:
++		r = y ^ 89;
++		break;
++	case 6:
++		r = y + 190;
++		break;
++	case 7:
++		r = y << 6;
++		break;
++	case 8:
++		r = y * 15;
++		break;
++	case 9:
++		r = y ^ 157;
++		break;
++	case 10:
++		r = y + 314;
++		break;
++	case 11:
++		r = y << 5;
++		break;
++	case 12:
++		r = y * 19;
++		break;
++	case 13:
++		r = y ^ 225;
++		break;
++	case 14:
++		r = y + 438;
++		break;
++	case 15:
++		r = y << 4;
++		break;
++	default:
++		r = 4;
++		break;
 +	}
- 
- 	for (i = 1; i < obj->sec_cnt; i++) {
- 		struct src_sec *src_sec, *src_linked_sec;
-@@ -2232,16 +2332,19 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
- 		dst_sec = find_dst_sec_by_name(linker, src_sec->sec_name);
- 		if (!dst_sec) {
- 			dst_sec = add_dst_sec(linker, src_sec->sec_name);
--			if (!dst_sec)
--				return -ENOMEM;
-+			if (!dst_sec) {
-+				err = -ENOMEM;
-+				goto out;
-+			}
- 			err = init_sec(linker, dst_sec, src_sec);
- 			if (err) {
- 				pr_warn("failed to init section '%s'\n", src_sec->sec_name);
--				return err;
-+				goto out;
- 			}
- 		} else if (!secs_match(dst_sec, src_sec)) {
- 			pr_warn("sections %s are not compatible\n", src_sec->sec_name);
--			return -EINVAL;
-+			err = -EINVAL;
-+			goto out;
- 		}
- 
- 		/* shdr->sh_link points to SYMTAB */
-@@ -2254,7 +2357,7 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
- 		src_sec->dst_id = dst_sec->id;
- 		err = extend_sec(linker, dst_sec, src_sec);
- 		if (err)
--			return err;
-+			goto out;
- 
- 		src_rel = src_sec->data->d_buf;
- 		dst_rel = dst_sec->raw_data + src_sec->dst_off;
-@@ -2271,6 +2374,15 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
- 			sym_type = ELF64_R_TYPE(src_rel->r_info);
- 			dst_rel->r_info = ELF64_R_INFO(dst_sym_idx, sym_type);
- 
-+			if (jt_fixed && !jt_fixed[src_sym_idx] &&
-+			    (src_linked_sec->shdr->sh_flags & SHF_EXECINSTR) &&
-+			    is_jump_table_sym(obj, src_sym)) {
-+				err = linker_fixup_jump_table(linker, obj, src_linked_sec, src_sym);
-+				if (err)
-+					goto out;
-+				jt_fixed[src_sym_idx] = true;
-+			}
++	return r;
++}
 +
- 			if (ELF64_ST_TYPE(src_sym->st_info) == STT_SECTION) {
- 				struct src_sec *sec = &obj->secs[src_sym->st_shndx];
- 				struct bpf_insn *insn;
-@@ -2312,14 +2424,17 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
- 					memcpy(ptr, &off, sizeof(off));
- 				} else {
- 					pr_warn("relocation against STT_SECTION in non-exec section is not supported!\n");
--					return -EINVAL;
-+					err = -EINVAL;
-+					goto out;
- 				}
- 			}
- 
- 		}
- 	}
- 
--	return 0;
-+out:
-+	free(jt_fixed);
-+	return err;
- }
- 
- static Elf64_Sym *find_sym_by_name(struct src_obj *obj, size_t sec_idx,
++SEC("syscall")
++int jt_prog2(struct jt_ctx *ctx)
++{
++	switch (ctx->x) {
++	case 0:
++		ret3 = ctx->y * 6;
++		break;
++	case 1:
++		ret3 = ctx->y ^ 20;
++		break;
++	case 2:
++		ret3 = ctx->y + 65;
++		break;
++	case 3:
++		ret3 = ctx->y << 6;
++		break;
++	case 4:
++		ret3 = ctx->y * 10;
++		break;
++	case 5:
++		ret3 = ctx->y ^ 88;
++		break;
++	case 6:
++		ret3 = ctx->y + 189;
++		break;
++	case 7:
++		ret3 = ctx->y << 5;
++		break;
++	case 8:
++		ret3 = ctx->y * 14;
++		break;
++	case 9:
++		ret3 = ctx->y ^ 156;
++		break;
++	case 10:
++		ret3 = ctx->y + 313;
++		break;
++	case 11:
++		ret3 = ctx->y << 4;
++		break;
++	case 12:
++		ret3 = ctx->y * 18;
++		break;
++	case 13:
++		ret3 = ctx->y ^ 224;
++		break;
++	case 14:
++		ret3 = ctx->y + 437;
++		break;
++	case 15:
++		ret3 = ctx->y << 3;
++		break;
++	default:
++		ret3 = 3;
++		break;
++	}
++	return 0;
++}
++
++SEC("syscall")
++int jt_sub_prog2(struct jt_ctx *ctx)
++{
++	ret4 = jt_sub2(ctx->x, ctx->y);
++	return 0;
++}
 -- 
 2.53.0
 
