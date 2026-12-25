@@ -1,107 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227975;
-	b=0JzMRa2ZuikxVfKvkCG7Cru57hnpJunW1fcxBUGiJFSVk1SoWrwU2iCwTUOJBV5C5pLj
-	 TtB0ZThGXoxdFgNO2mY+egaSufxD52n7TcFMPtZzj0KUXSSdogLPPZRMiAGh+ury5CWSy
-	 9Mn+VjSRM96sZrRy839sCvcQIbti3XhqOBb5sHA+zcOhBk0qDhKiI0+N7WON38BsIWrmG
-	 xTmvFqtdf5y5Ey7ZE/ZCe0XAbkOC9PKYWZSo8l1LAwsYZTl1/b2LpPSIJyLGfnGCsZfP1
-	 7rM8DJoDzSmaY8VWcKJWndZxd9SM1rNu1gomWWgoGiqcLu3FTTXTgeYxKDVPEWQZH5Q==
+	t=1798233758;
+	b=JQ8CL90AlhqInne2OYLLHO64e3+voVC9StzDfjETtzXBusEpTs9VWY0Y6IW5ALmbPr+o
+	 9idCd1o80jicmUvQlOYefelRvUQDUgXxctCRrxxLx9KWTSytUhVyWDkSBmiejO595FgCh
+	 ijb1du+aWxakD4kSarFjotmDTERFgSlYM99V3eixR7zjbIW3Te2OwArizgiVomJ6Om+yo
+	 F9+8h11CmHThwjmnl1rm3UKzC39hgDWWXB8X1V1FSUHa+uxQxYK1vzgcBqCDdXXrBoKGR
+	 jCZ9mDGopbp/NuEF3oDGbkswXCidvv5DmKLAZr05VtQXJ0LLmC3a1vyk1iT44RNkf0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
-	b=guIWbWFa84PY+HkGKnpE+aCAkuoONRyaz87kx+JusWXCCVqS0NzgdJ/sPj8N5Y9ACi/z
-	 soID8V7T1L0fZbij4JpyxhCgc80keETZ2izww9c+q/sw/bSbZryPXWwPG3Z6qFNn0TFWa
-	 nwv6cR+knERFlRBWwhRl2/n3I69YSW4lwVcb7g7rhSt4qJ95LcZ5u/E621MWTo7eZ9Crk
-	 MrtZGPBOcf3Azk/ReBN+lxZ9YRo0ZGI2xPHfaeU+yiMUimrKDtWPOpAcPrnz63Ikj3iKa
-	 OiPGLS+klcLvOq6i4Nuxoey0F4OzmFYe8ru9XIlAF3ChcM9eMGZj5x7gKELX46UfJKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233758;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
+	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
+	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
+	 X-Report-Abuse-To:X-Complaints-To;
+	bh=K5j13mk+HfdGzwRkutcUE+OYqfXZdHivsAA2sJL+eHM=;
+	b=rtWnbTGI33AR5dOTARJEIu+Ogb2lppmZUVNwKptvO5cujgMEPX8WnIkjxr+dX7hWpgg4
+	 WbcF+PIA/mdfaaDUcf4Ph9NTSr99FZ59SGTiTatj8mX8NLxBxa4Bqcb2IR/wEsWlW6K8d
+	 GtoeIZRll/EipvIOFX8SUxcXIYm6ZGTj2y1UC4LnCTD/YsoU7dPfQOSHbwReK8e+CTwea
+	 ZoW1EmRD2uBI3ZhG7xhqZdV7I+fvU9Es5Iw6qC4XLZILiWapfU/vZRLMVWXu9ybGT+hW8
+	 9bid6cinxYweeap77tIw/l7jYwQ7t0AFfXW6D9HOjSeB1eVwkkCsQicifudv0lmjqww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS9JfkMQ;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kognetwork.ch;
+	spf=pass smtp.mailfrom=kognetwork.ch;
+	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dfcuHaYC;
+	arc=none smtp.remote-ip=46.232.182.223
+Received: from out14.tophost.ch (out14.tophost.ch [46.232.182.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD09606A333
-	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 19:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD09606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466F6606A31A;
+	Fri, 25 Dec 2026 21:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466F6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aS9JfkMQ
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f29820c39fso557323b3a.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 11:46:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227974; x=1798832774; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
-        b=aS9JfkMQ053h3nuaXaAIfK+JeQVJKSrtKO99WKR02E3HtUvFJFTjiz1NeLZFd748pX
-         nyVH44sHAp8Zc/tRufzhdR6ESqBU33LXvEnP7mvz4fIt4ssQ/2HkRgYPEZuqYQadcSID
-         05SPNMblwSTXY5CWPll69fk/v0evAlieFHQrEH65CQp8wqOYg35fQ9rUmJJaGHq6wRRL
-         WWwid314Iu/W3Nvc2wRhlZER66LVD3E3swKjA3LeTMSuihUIj9iI7Hp3jWqV8n+cYcBB
-         MEqq9fGVo522br6aeM0YJ0qktQPwjwR67uv5UDi/YTqMx05D1vkhnR9UvemZrzY542tI
-         yETA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227974; x=1798832774;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DlOP0cJIYh5waiiBOMQeNWPzRpJseSzgipVbocsjuNc=;
-        b=lCR9ScwqV89zU+Sy/xLz6I02OdkwFSBlVo5NiKjpYotPaj4vdkatN/ETy0EMfTywtH
-         QdDKymMBFvhfL8FLWDEJSLfULQ7nSOvtXRwW5/Z/VYr3dSNP8aYfINKovtIgSGyTOCuc
-         zMfnoamn0ZC14nosSSkPca1B3KW9K4i5OWFl+C0M0424QtbWWECZS/Z99UubtHGTEW5y
-         zy6ZMIIxyu2v9gCVzb/OcZNDIvYeYnEtMOCAYEF8J1hEjIxN5tb2Gk8jK6rk9D37ngPu
-         SlrrGfZsdP/iHQKlrxiLj/Dnz9Ea56SbJV1P6H+fpsgFn7HsAdRtqmmWBisuPlfAjCdJ
-         zPHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHk5dm1ESwBYEX+P591o/nqyYdMRPR28L4H2Ao7wKIlI/FoOdRUKaEH1QrSCxJtWnbuvTIB8lsm3Uxf6r/qpo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS6XFWVNjvrAiFLy/3nuN32u/g6hWouLpiz31oRG5wi7zgGLls
-	uv2tZrphREclQbh/at2K05CRHeluFPnK0pgfWjTgVJrQK8I4t3CLe/nO
-X-Gm-Gg: AZFdTZfvTSxaFyzlJ4ZmdHwDP1/e1ydyPNIOO4l3G0NdYYO2l2zhd4tLSf/o3vPnB9A
-	eko2WLb42Zb2JjOdgaIluA08k+qIDBNb8uDb9jNJviOABf70nAvG+ogoNUk4Rv8823TTDZ3Xp2J
-	EBT5HB2JuBf8OgZEz093rCn+2hdRlI9YQlWJFurHbAgsm+himsr2yOywyExNjke+pz2G+5a3TLG
-	s++KPtLkBpPbS1ukNiJSLYetFU5EUXHXiM9OeKsayIxYbFtKyruX/7XbtAEyrs3CnClH2Gov9iL
-	vOW8RfYKzb4KoFfHYWsXlT8HYfNG1bJupBmjEzX3sV3Beganfnfq0j/EwmTza97Y+QzEt5O22vA
-	7A6lY2fgmTg9r8dD5UPSEok4iQYI8QCurxLtUVbPUMnAEb76ktoROTj5eUx0VGbNHMLugoSjCqb
-	BMY1lW3JyQ9/bo3RI8+9V2B+OcIYTs5sGyVjIJIP2Enptq4EL3r4fusovJ0v7WzhBSi70tfdG/O
-	xUaVzPJISk5bpCmq33uS4XKxDrimwwiz2i1dtLv20fO73Amsc4JxDl1hOMhIRHHXUwNYrYIQ8B0
-	GNzMJqG9m5eUSEVj7A1YlhJPYvjgEJHAzNxgYybH0XP7g5iZ5di7hghyqRhxBcbmEaMbsmVC5HY
-	BLfyCP6nRVzOd00kzDaTwnL7fOu2Qyrrl+zTXY/4WFylBILw043kEEGvn9A==
-X-Received: by 2002:a17:90b:51:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3bbbb6b566dmr11713416a91.31.1798227974073;
-        Fri, 25 Dec 2026 11:46:14 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm29101618a91.14.2026.12.25.11.46.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:46:13 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: andrii@kernel.org,
-	eddyz87@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	martin.lau@linux.dev,
-	memxor@gmail.com,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	ihor.solodrai@linux.dev,
-	emil@etsalapatis.com,
-	a.s.protopopov@gmail.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test jump tables in linked objects
-Date: Fri, 25 Dec 2026 11:44:32 -0800
-Message-ID: <20261225194432.406225-3-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225194432.406225-1-priya13swarn@gmail.com>
-References: <20261225194432.406225-1-priya13swarn@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dfcuHaYC
+Received: from srv21.tophost.ch ([193.33.128.221])
+	by filter3.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.94.2)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xhCk5-0068hO-KH; Fri, 25 Dec 2026 22:22:26 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=K5j13mk+HfdGzwRkutcUE+OYqfXZdHivsAA2sJL+eHM=; b=dfcuHaYCg0Im
+	o8BaR1QMcUXrw2oyh1ErCjlZmMzquPwwelFKT0+7jzFRUMKCJKRHrXZz8GD9mEGVAC4/yeTcp1lX+
+	vB6Qy03WG/mu8j8Z9IxVlaIvgxgYFf9PzaGRweVeZyNJt0DVp0syx9u8jNsRLx1fKRFB8A/CG1bF7
+	73JhFgs6xESkz6B4bSKcrWBM54OboKqW9RqbQdK5WiTLHISseEr87lWBlbIA9Wmc1yPV4MNGXTWz5
+	wBRYwmU9T36Pol2LJ0cDaKfzQ8OEBLq6L2kA71/an2po0qAFMI2Ep+bvkpr/cH5BeNn388COCxoO2
+	3E7tM0ev2jHHBqvEhnXFlw==;
+Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:34628 helo=kognetwork.ch)
+	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xhCk6-00000002Qpd-10Sw;
+	Fri, 25 Dec 2026 22:22:25 +0100
+From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
+To: netdev-bot+sashiko@kernel.org
+Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Shuah Khan <shuah@kernel.org>,
+	Luca Niederhauser <luca.niederhauser@joluna.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-can@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH can 1/2] can: vxcan: vxcan_xmit(): set the incoming interface to the peer
+Date: Fri, 25 Dec 2026 22:22:24 +0100
+Message-ID: <20261225212224.1576163-1-benjamin.aregger@kognetwork.ch>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179818392786.3130.16072019715353638818@kernel.org>
+References: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch> <20261223182614.3041744-2-benjamin.aregger@kognetwork.ch> <179818392786.3130.16072019715353638818@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,421 +88,95 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
+X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
+X-Spampanel-Domain: smtpout.tophost.ch
+X-Spampanel-Username: 193.33.128.221
+Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
+X-Spampanel-Outgoing-Class: ham
+X-Spampanel-Outgoing-Evidence: Combined (0.04)
+X-Recommended-Action: accept
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVk339+BAcoy2jrez8cLaephbbiCSTNIml7
+ hqQ/57VDHiu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
+ +AJSVqYhC5zCcEuiAMXQzQ67IHa6SXi5MK37sIL6BMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
+ Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKC0dSPA
+ WF5lX33NAMOfDhW5x+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
+ lIP/fSXnG9UVGwwG3TVan7mvtuGUA53b3S89drsuiZrSO2EcaLmwl4QGBIEi5PMA6UtW2KfuIO9F
+ kC2RL19bjclMsn6SBqgOuYtAewjaK9Qn8iPg2FBCoIK+/9vZIA2XUK0JGiyE1kY5MPT/ZNVotRtA
+ 7G3kiHpLUaVEyN4hNgCkaWY52Lv3upO97eBJGVf3ODJkgoAFpdtrnyZrr132NVAPB55zpdC4nSX+
+ DTJRsxPz7QiZlkoln8ffCe0u/BY5nJIQ/yrg3VqHnaZx3QeqbiomYtlcGEKiSAu1rkYgqqkRp+iJ
+ 0yWEKej9CxhpOWHLLCQZjmCvUZyHZUK0Abr8SaXg7blsh+sxDEfyA6nAplzbuUBVgKJfj2P4hOaM
+ 4ZNKs5UAy6a4SYG4QmOhFelbMrwmgrDT48F9QpPSbAQariebhGI48jAHobXV08huR85mm/SgdR7i
+ 6izqMMmRe2cPvpc10tajNnGFXoA0SlNLqGCyLCgVRODvBSPKIuoOXb8PekP9ztX8N1erSFsSaKDM
+ b15Ck03w+nMbHRSg12OSAEHyDPWaARB/U5Igr0I9SQSOpz+4Y7HHdxKZinlEpvVDXWOBSCxYhEeT
+ 1oj+op1G2GpaMJqmL1d/TBO8uTa/5x/qy4pkB5hQ6nsDvccjqgmDvD9Wh1JtlA2C2gLYLnryxRe0
+ rtWOBFlupsumddn1vjrcg+U55IE7WyBl+BpLY+3NgjjaJe4sD+ydJGurGKP2DYNuPEt/1vWTYflu
+ i02Cdn863QtcfzyVfo1+plACB6kDPc+ofxpu9Rb8+LGvqA6bAQHHDAcYek2nDW4ig3yUxQ5Rfosb
+ nW+y0LGbYE6iXzvtaYweXPGM2dTl3QCYaxBp/L42XX0wN6oBkuhcUlGIkJ3Xe9QqglMmbGDjQ1hj
+ YkTYlRR9cGxWx4L2HmQMwO3Wwy7taUXuwvC58nQF+R/IYqHh4q0wp3umZdpUBw5D39h1kYrO+Io5
+ BuU9l2lk7voIR0uCxrGC/odLIwOyYggzVqHiDVVE
+X-Report-Abuse-To: spam@filter1.tophost.ch
+X-Complaints-To: abuse@filter1.tophost.ch
 
-Link two files, each with a switch in a program and one in a subprogram
-in .text, and run the programs for every case of the switches. With
-clang 22 and later and -mcpu=v4 each switch becomes a jump table; without
-the previous patch the linked object fails to load with "invalid jump
-table value". When the compiler cannot emit indirect jumps the test is
-skipped.
+On Fri, 25 Dec 2026 07:32:07 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
----
- tools/testing/selftests/bpf/Makefile.skel     |   4 +-
- .../selftests/bpf/prog_tests/linked_gotox.c   |  64 ++++++++
- .../selftests/bpf/progs/linked_gotox1.c       | 153 ++++++++++++++++++
- .../selftests/bpf/progs/linked_gotox2.c       | 138 ++++++++++++++++
- 4 files changed, 358 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/linked_gotox.c
- create mode 100644 tools/testing/selftests/bpf/progs/linked_gotox1.c
- create mode 100644 tools/testing/selftests/bpf/progs/linked_gotox2.c
+This is a review of v1. v2 is on the list:
+https://lore.kernel.org/linux-can/20261224205231.1118914-1-benjamin.aregger@kognetwork.ch/
 
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index 84f12e9a008..8c9ef71c1e0 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -29,7 +29,8 @@ LINKED_SKELS := test_static_linked.skel.h linked_funcs.skel.h		\
- 		test_usdt.skel.h tracing_multi.skel.h			\
- 		tracing_multi_module.skel.h				\
- 		tracing_multi_intersect.skel.h				\
--		tracing_multi_session.skel.h
-+		tracing_multi_session.skel.h				\
-+		linked_gotox.skel.h
- 
- LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
- 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
-@@ -51,6 +52,7 @@ linked_funcs.skel.h-deps := linked_funcs1.bpf.o linked_funcs2.bpf.o
- linked_vars.skel.h-deps := linked_vars1.bpf.o linked_vars2.bpf.o
- linked_maps.skel.h-deps := linked_maps1.bpf.o linked_maps2.bpf.o
- linked_arena.skel.h-deps := linked_arena1.bpf.o linked_arena2.bpf.o
-+linked_gotox.skel.h-deps := linked_gotox1.bpf.o linked_gotox2.bpf.o
- # In the subskeleton case, we want the test_subskeleton_lib.subskel.h file
- # but that's created as a side-effect of the skel.h generation.
- test_subskeleton.skel.h-deps := test_subskeleton_lib2.bpf.o test_subskeleton_lib.bpf.o test_subskeleton.bpf.o
-diff --git a/tools/testing/selftests/bpf/prog_tests/linked_gotox.c b/tools/testing/selftests/bpf/prog_tests/linked_gotox.c
-new file mode 100644
-index 00000000000..09f84602011
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/linked_gotox.c
-@@ -0,0 +1,64 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <test_progs.h>
-+#include "linked_gotox.skel.h"
-+
-+struct jt_ctx {
-+	__u64 x;
-+	__u64 y;
-+};
-+
-+/* What case x of switch n in progs/linked_gotox[12].c computes */
-+static __u64 expected(__u64 x, __u64 y, int n)
-+{
-+	if (x >= 16)
-+		return n;
-+	switch (x % 4) {
-+	case 0:
-+		return y * (x + 3 + n);
-+	case 1:
-+		return y ^ (0x11 * x + n);
-+	case 2:
-+		return y + 31 * x + n;
-+	default:
-+		return y << (x % 5 + n);
-+	}
-+}
-+
-+static void run(struct bpf_program *prog, struct jt_ctx *ctx)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		    .ctx_in = ctx,
-+		    .ctx_size_in = sizeof(*ctx),
-+	);
-+
-+	ASSERT_OK(bpf_prog_test_run_opts(bpf_program__fd(prog), &topts), "test_run");
-+}
-+
-+void test_linked_gotox(void)
-+{
-+	struct jt_ctx ctx = { .y = 0x1234 };
-+	struct linked_gotox *skel;
-+
-+	skel = linked_gotox__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
-+		return;
-+
-+	if (skel->data->skip) {
-+		test__skip();
-+		goto out;
-+	}
-+
-+	for (ctx.x = 0; ctx.x <= 16; ctx.x++) {
-+		run(skel->progs.jt_prog1, &ctx);
-+		ASSERT_EQ(skel->bss->ret1, expected(ctx.x, ctx.y, 1), "ret1");
-+		run(skel->progs.jt_sub_prog1, &ctx);
-+		ASSERT_EQ(skel->bss->ret2, expected(ctx.x, ctx.y, 2), "ret2");
-+		run(skel->progs.jt_prog2, &ctx);
-+		ASSERT_EQ(skel->bss->ret3, expected(ctx.x, ctx.y, 3), "ret3");
-+		run(skel->progs.jt_sub_prog2, &ctx);
-+		ASSERT_EQ(skel->bss->ret4, expected(ctx.x, ctx.y, 4), "ret4");
-+	}
-+out:
-+	linked_gotox__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/linked_gotox1.c b/tools/testing/selftests/bpf/progs/linked_gotox1.c
-new file mode 100644
-index 00000000000..bd007b60986
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/linked_gotox1.c
-@@ -0,0 +1,153 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+
-+/*
-+ * Each file has a switch in a program and one in a subprogram in .text. With
-+ * clang >= 22 and -mcpu=v4 each becomes a jump table. When the two files are
-+ * linked, the code of the second one comes after the code of the first one,
-+ * so its jump tables have to be adjusted too.
-+ */
-+
-+#ifdef __BPF_FEATURE_GOTOX
-+__u64 skip SEC(".data") = 0;
-+#else
-+__u64 skip = 1;
-+#endif
-+
-+__u64 ret1;
-+__u64 ret2;
-+
-+struct jt_ctx {
-+	__u64 x;
-+	__u64 y;
-+};
-+
-+static __noinline __u64 jt_sub1(__u64 x, __u64 y)
-+{
-+	__u64 r;
-+
-+	switch (x) {
-+	case 0:
-+		r = y * 5;
-+		break;
-+	case 1:
-+		r = y ^ 19;
-+		break;
-+	case 2:
-+		r = y + 64;
-+		break;
-+	case 3:
-+		r = y << 5;
-+		break;
-+	case 4:
-+		r = y * 9;
-+		break;
-+	case 5:
-+		r = y ^ 87;
-+		break;
-+	case 6:
-+		r = y + 188;
-+		break;
-+	case 7:
-+		r = y << 4;
-+		break;
-+	case 8:
-+		r = y * 13;
-+		break;
-+	case 9:
-+		r = y ^ 155;
-+		break;
-+	case 10:
-+		r = y + 312;
-+		break;
-+	case 11:
-+		r = y << 3;
-+		break;
-+	case 12:
-+		r = y * 17;
-+		break;
-+	case 13:
-+		r = y ^ 223;
-+		break;
-+	case 14:
-+		r = y + 436;
-+		break;
-+	case 15:
-+		r = y << 2;
-+		break;
-+	default:
-+		r = 2;
-+		break;
-+	}
-+	return r;
-+}
-+
-+SEC("syscall")
-+int jt_prog1(struct jt_ctx *ctx)
-+{
-+	switch (ctx->x) {
-+	case 0:
-+		ret1 = ctx->y * 4;
-+		break;
-+	case 1:
-+		ret1 = ctx->y ^ 18;
-+		break;
-+	case 2:
-+		ret1 = ctx->y + 63;
-+		break;
-+	case 3:
-+		ret1 = ctx->y << 4;
-+		break;
-+	case 4:
-+		ret1 = ctx->y * 8;
-+		break;
-+	case 5:
-+		ret1 = ctx->y ^ 86;
-+		break;
-+	case 6:
-+		ret1 = ctx->y + 187;
-+		break;
-+	case 7:
-+		ret1 = ctx->y << 3;
-+		break;
-+	case 8:
-+		ret1 = ctx->y * 12;
-+		break;
-+	case 9:
-+		ret1 = ctx->y ^ 154;
-+		break;
-+	case 10:
-+		ret1 = ctx->y + 311;
-+		break;
-+	case 11:
-+		ret1 = ctx->y << 2;
-+		break;
-+	case 12:
-+		ret1 = ctx->y * 16;
-+		break;
-+	case 13:
-+		ret1 = ctx->y ^ 222;
-+		break;
-+	case 14:
-+		ret1 = ctx->y + 435;
-+		break;
-+	case 15:
-+		ret1 = ctx->y << 1;
-+		break;
-+	default:
-+		ret1 = 1;
-+		break;
-+	}
-+	return 0;
-+}
-+
-+SEC("syscall")
-+int jt_sub_prog1(struct jt_ctx *ctx)
-+{
-+	ret2 = jt_sub1(ctx->x, ctx->y);
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/linked_gotox2.c b/tools/testing/selftests/bpf/progs/linked_gotox2.c
-new file mode 100644
-index 00000000000..9846c2251ea
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/linked_gotox2.c
-@@ -0,0 +1,138 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+
-+__u64 ret3;
-+__u64 ret4;
-+
-+struct jt_ctx {
-+	__u64 x;
-+	__u64 y;
-+};
-+
-+static __noinline __u64 jt_sub2(__u64 x, __u64 y)
-+{
-+	__u64 r;
-+
-+	switch (x) {
-+	case 0:
-+		r = y * 7;
-+		break;
-+	case 1:
-+		r = y ^ 21;
-+		break;
-+	case 2:
-+		r = y + 66;
-+		break;
-+	case 3:
-+		r = y << 7;
-+		break;
-+	case 4:
-+		r = y * 11;
-+		break;
-+	case 5:
-+		r = y ^ 89;
-+		break;
-+	case 6:
-+		r = y + 190;
-+		break;
-+	case 7:
-+		r = y << 6;
-+		break;
-+	case 8:
-+		r = y * 15;
-+		break;
-+	case 9:
-+		r = y ^ 157;
-+		break;
-+	case 10:
-+		r = y + 314;
-+		break;
-+	case 11:
-+		r = y << 5;
-+		break;
-+	case 12:
-+		r = y * 19;
-+		break;
-+	case 13:
-+		r = y ^ 225;
-+		break;
-+	case 14:
-+		r = y + 438;
-+		break;
-+	case 15:
-+		r = y << 4;
-+		break;
-+	default:
-+		r = 4;
-+		break;
-+	}
-+	return r;
-+}
-+
-+SEC("syscall")
-+int jt_prog2(struct jt_ctx *ctx)
-+{
-+	switch (ctx->x) {
-+	case 0:
-+		ret3 = ctx->y * 6;
-+		break;
-+	case 1:
-+		ret3 = ctx->y ^ 20;
-+		break;
-+	case 2:
-+		ret3 = ctx->y + 65;
-+		break;
-+	case 3:
-+		ret3 = ctx->y << 6;
-+		break;
-+	case 4:
-+		ret3 = ctx->y * 10;
-+		break;
-+	case 5:
-+		ret3 = ctx->y ^ 88;
-+		break;
-+	case 6:
-+		ret3 = ctx->y + 189;
-+		break;
-+	case 7:
-+		ret3 = ctx->y << 5;
-+		break;
-+	case 8:
-+		ret3 = ctx->y * 14;
-+		break;
-+	case 9:
-+		ret3 = ctx->y ^ 156;
-+		break;
-+	case 10:
-+		ret3 = ctx->y + 313;
-+		break;
-+	case 11:
-+		ret3 = ctx->y << 4;
-+		break;
-+	case 12:
-+		ret3 = ctx->y * 18;
-+		break;
-+	case 13:
-+		ret3 = ctx->y ^ 224;
-+		break;
-+	case 14:
-+		ret3 = ctx->y + 437;
-+		break;
-+	case 15:
-+		ret3 = ctx->y << 3;
-+		break;
-+	default:
-+		ret3 = 3;
-+		break;
-+	}
-+	return 0;
-+}
-+
-+SEC("syscall")
-+int jt_sub_prog2(struct jt_ctx *ctx)
-+{
-+	ret4 = jt_sub2(ctx->x, ctx->y);
-+	return 0;
-+}
--- 
-2.53.0
+> This is a pre-existing issue and was not introduced by this patch, but should
+> the can_gw_hops and can_skb_uid resets in drivers/net/can/vxcan.c:vxcan_xmit()
+> also depend on a namespace change?
+[...]
+> Would a frame first seen on vcan0 then be forwarded indefinitely, even with
+> max_hops=1?
 
+Yes, until an end of the pair goes down. I asked about this loop in the
+v1 cover letter, Oliver Hartkopp confirmed it, and v2 resets the hop
+counter only when the frame enters another namespace. With these two
+jobs the second one now handles the frame max_hops - 1 times and then
+deletes it, which the selftest of v2 checks. The skb UID still starts
+afresh on every crossing, as it is not part of the loop protection.
+
+> Can this assignment in drivers/net/can/vxcan.c:vxcan_xmit() let a frame
+> circulate forever in a ring built from two cross-namespace vxcan pairs?
+[...]
+> Before this patch, can_iif still held the ifindex of a0 at the last step, so
+> job b0->a0 returned and the frame stopped after one round.
+
+Yes. I ran this ring: without the patch the frame stops when it comes
+back to a0, with it the frame circulates. It is the same in v2, as it
+comes from setting can_iif. The commit message of v2 says so, and v3
+keeps it.
+
+Without the patch the stale index stops the ring for a frame that a
+socket sent on a0 or b1, the interfaces the two jobs route to. With a
+job from a bus in front (bus0 -> a0 in A) the frame circulated without
+the patch as well in my test, as the hop counter starts afresh in each
+namespace. Such a ring takes jobs in both namespaces, and can-gw only
+accepts a job from a process with CAP_NET_ADMIN in the initial user
+namespace.
+
+So for v3 I plan to document this and not to add a new check: the
+incoming interface, and with it the check that CGW_FLAGS_CAN_IIF_TX_OK
+turns off, is only valid within one network namespace, and routing
+loops across namespaces are not detected.
+
+> Should this read of peer->ifindex in drivers/net/can/vxcan.c:vxcan_xmit() use
+> READ_ONCE()?
+
+Yes. v2 uses READ_ONCE() and dev_net_rcu(), as in the patch that Oliver
+proposed.
+
+> This isn't a functional bug, but does the kernel-doc for struct can_skb_ext in
+> include/net/can.h need an update to match this assignment in vxcan_xmit()?
+
+It does, and v2 missed it. For v3 I plan a separate patch with the
+documentation named above. There the line becomes "ifindex of the first
+interface the CAN frame appeared on since it last entered the current
+network namespace". "In the current network namespace" alone would be
+wrong for a frame that comes back over a second pair: in that namespace
+it first appeared on another interface.
+
+Benjamin
