@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183581;
-	b=XM5wo3L6CKVnR2tC7HKLFJQdDZYP3A5G1BP/GJZ9zbuVWjO/gisBDbzCWVx1w4DB/BEC
-	 smNHQntOiOd3+m4t/ZUkzWffflV1LIs0VQDS8fbpRRo5g3LrlsYj6CmvofOZIsdjW0NZU
-	 dpIC60PHgAlSPj7oT/yk6x+eTRA92x5bDnhOWPwn0sfURkQRM1fjZP4C7kDTYNByxysre
-	 ERa89F5RKhLtMMCfbNIotAgxIrNSFg6SXSnkiVmIk0VL713nEKzMC7l+hoJsS2AEbVexk
-	 7fWZBnjmcMe1eYO7kwn5wm+RyMsuyCSHaWCjGXXkvgJYNjuFgCtYMYQWakDgiXNEzkA==
+	t=1798183929;
+	b=F9Z8sVR201vcuJr4zldsBqVtAf5WsDU/wDIpjz7P1eikj+VaLi6Bb1ZJHdCjWk/dpOdB
+	 g5kLvYUSB58/XlR4T0CddIcE95S2oUpthqa9XmC4rFxOz47IgufMXKQ5nNobik/QTXibV
+	 M0Gq1XAeIruWHArx32J6dA8/wZVBR9PrgwzTesN1S90JwwShzxXu0+ctXo08rl0GDtFhe
+	 nJ8o6OezboxMnkEk5f6/PoPLG47WCECM5Od84bASCt5uUJ+zL4Eg625esaU6aqXu7rqmd
+	 w7XdZSY1ijzFHsgsLn86p1AIDYBbJM9NCUE2Ybrhae6OImuOadiCATdGqWAXPElc6Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DX2pIQ4Xu0/yBG/rGcVSWzs7LCYDadt99RQHbP0i6H8=;
-	b=gjrnIgV5UB6RjZFsw4Q+dsdKANOKf/277vPpnzG3QWjXnCvKmlD7GRt5ABVgI40fgXFE
-	 2a3O9q3N7KwlbObphFMzPhE1Ws6IBvibo2Fy2KnOUPjTz8PTQDZx/LAe5dwErxMgC9Y/K
-	 UQW7a4F1HoZareLE/KTAQXVa04Lzx+rQ4kxL7IyTs0wxxlFbZ5MC8HXcK/i94/2DVmIB2
-	 oiF4Mh8my9ucH03SZaMyCivovAeSrrjhzivnLhoL0NG0NHJJWsG2AwDGfkx27KmAR+YXu
-	 MYA261k5inFGCiz5Qb8zY0W4hxosh8zdUq2vTnL6B39AQaBMueLPyRyig4IlZMipvrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183929;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PjFq3sN2MeoyBsAsWM3U9rsMpKNvj3S7AYoareQ1azM=;
+	b=AP3siRVJjgUXYFAACVh8bk4T5x83aAPS3tsCWQ5ZAVi4UqDpM2YnVw4lgGwZszE0yE1V
+	 8WaDnVUZ3Y/UoAwY1S7ie14jS2w5cy1SpxJ+YpJLv99PeEzrJqewSNZZnRrD1l6H9OJnU
+	 1Pjk46JaEmBWo0dCCrcVLNT4m04SE9VwM3lgvDb1jC5avB8pgZ4h4KSkrSH/XohIsym6G
+	 0u3kzlH8mezD7/o9REl0RrquYE9fMXBiqIUhFwK7HqZSsdHod7qdHX9c91idtmDM/80+3
+	 XTbpXR/WRV6Xqe/xJbR+zeASEcM4ixd9Z3fqIRx3PjU+v+js0L58kIVKtaBVmNQE7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VlHSzclX;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e4/3QdnQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50517606A326
-	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 07:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50517606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4579E606A31A;
+	Fri, 25 Dec 2026 07:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VlHSzclX
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38acbc73b74so3382965eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 24 Dec 2026 23:26:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798183579; x=1798788379; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DX2pIQ4Xu0/yBG/rGcVSWzs7LCYDadt99RQHbP0i6H8=;
-        b=VlHSzclXKXaiSz83R5yMG9Cnl3j/ORwteNd3kZD/fqjIVDCVp7+5US+8iE0mXk7f7Z
-         XvxCwEPJiU4e0YAiuKycOU6mEriK5+TRMT61sH7AyarJ9xyO4N5yzLI9olT5Czzc4Itn
-         0JpyDFIvh+xI2P1Om1sKFOXJ9R+LJajBlgeCWUbdvhrA6zjhSa5FKUcsevvLbMkmApI/
-         MpCA9aWp7HcNKIETJYrmMT/IeU6/afrxAkVZCt+5Ln6LTbjlKUJ3IJgLoBofkiDTvzf1
-         /Td+z1FS4/+qbzXbhxOujIaxt/Tt60fExHhTLZCWU/SKAxGH04b5o25xRe9zRf/61TsF
-         cIkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798183579; x=1798788379;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DX2pIQ4Xu0/yBG/rGcVSWzs7LCYDadt99RQHbP0i6H8=;
-        b=HshmVOAhvIglIwMwoaAiOvqgZ4bQb8UeJeYWbgnLVit3MCvzGtA9yp354QCl48EH6f
-         zsfpgtc/fILVQAnqgCU90V4hxEDJeiSlwCdgI5lZg/LDhMOtTlIzKHkj9DUTf73GGQtw
-         S9Z2EZi8FXayFDoEWZuv9zqL5iFfX9Vj0sHDymlmOQZEBd2XhrLNxRmTDs88ZFrqwmrW
-         Nlp+mL0bVQKMw5DPKNVn3ckXAHRj/1Li7rK+S88FLziF25W+1g/HinfzLf7FpVAlQc7c
-         BhBVoCYGare4HK8smSfle8lQANvOFnN1iUfJSjfmyIWCxQ43AF8pMv9jKNNx4r1/z6iL
-         OifQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKHMP4vyVSFVESga04NH6GJeq52v1e6rQpkgB0TIhWqO/rVyepYM231TuudavLPfU+0toaeQmZEj9eIe16otQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2x4E8JmMfUqvtY6BmEiWEvkncQrIRSMZc+ZpbU9ABHZAWhZwJ
-	hNbMBqy05Oz/A/QOKvIDct3MdDmfeZ5hcdEnSzByBRTJAxnFYQpIKvz7
-X-Gm-Gg: AZFdTZcE+aGq+J3c47uvlLB2jqtgkwChUkIFcd+AenX5ic7zJRdW+G2LpwbsRx7eLk+
-	ATt0zHeqkNb8Mtpzgwxnzb1alTIK/CkqlcExbeFUvO8xJkay5erZsbyh6MmMD8jW8n662uESinE
-	5+lf3cwH/SZXm9Q3phJJuZNxQfpHErzhArDZhhaN3POi72l9agSl0Cf5+s2XfWYrbfIa6XUqs+D
-	hcto6dVSf4jfwtZLqjm878xDICKJyXST8ITzVdczmk/ENj0JC7MxInvWrT5+WxCroDP1yR172xD
-	kJXENNoXur0KWc7X4/+ZO1H2jTLKsR/YEW4b1MLwp6UNMlb0OhJxwMLPUrnqUN6VI8Z6C9Hs0S/
-	tzUiMMVUc3Qv6VJIbGs1uos7DoTOl+2JirUCZUwqgzwd38bRUpHdA01eYCPSKzBIN489ZcGbFSS
-	Gg/136rw62Zv0nWfFBy8V99Qlue1IhV0ql6HM7AkK5M1lAy1Ankr2OG7vs7gNdZEZob+n6HlyWC
-	GIKAk8oZgjebnYo2oyttw0sEwFAzQ6vJEwrGKnD8WyYKzdHJzLexUT4cuku0hTV+5bV6bmr1FA3
-	3wjetO5u4NPj5cwEstS6QMyT6PumlauN+/dUdkV6NEW17w==
-X-Received: by 2002:a05:7300:a202:b0:38a:c2d4:6025 with SMTP id 5a478bee46e88-38ad4a71408mr12355710eec.7.1798183579336;
-        Thu, 24 Dec 2026 23:26:19 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm64490575c88.11.2026.12.24.23.26.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:26:19 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] tracing/kprobe: Remove stale TODO about module init functions
-Date: Fri, 25 Dec 2026 14:26:10 +0700
-Message-Id: <20261225072610.243810-2-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225072610.243810-1-congnt264@gmail.com>
-References: <20261225072610.243810-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4/3QdnQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4211F000D9;
+	Fri, 25 Dec 2026 07:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798183928;
+	bh=PjFq3sN2MeoyBsAsWM3U9rsMpKNvj3S7AYoareQ1azM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=e4/3QdnQhjEffQXTtdhQGwY/4f1P8Ka9xOU20vDM8MWUcu6/Lv3N/s/nTN2x5aoaD
+	 UZpXRP+fnwdmvm3tAaOdLtl/3Yir2iFY37c1ksmoPB1PRQ4YOu59HkRdE41Vt832+B
+	 76bjF5goxsym0is6JatcB3e/wSs9IB06TnrbLRMYXMVMAVikQgxv3lXGxAJElmeydJ
+	 wTAbzmvQIJv9m2zdHKXlm11HSnyZgz0PG8SS7MSUPbfVG5stK81UrLsKpr2Uv4toMa
+	 ARcw+lhyfsC7Hw/vT0QQq9/3l713yBKIRBUO483kayW8pNn8s5+RBm1cv3hNkgcszZ
+	 hXpBSaRvm7YSw==
+Subject: Re: [PATCH can 1/2] can: vxcan: vxcan_xmit(): set the incoming
+ interface to the peer
+From: netdev-bot+sashiko@kernel.org
+To: benjamin.aregger@kognetwork.ch
+Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
+ shuah@kernel.org, luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
+ linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org
+Date: Fri, 25 Dec 2026 07:32:07 +0000
+Message-ID: <179818392786.3130.16072019715353638818@kernel.org>
+In-Reply-To: <20261223182614.3041744-2-benjamin.aregger@kognetwork.ch>
+References: <20261223182614.3041744-2-benjamin.aregger@kognetwork.ch>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,30 +63,170 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A kprobe event on a module __init function already works. The module
-notifier registers the probe at MODULE_STATE_COMING, when
-check_kprobe_address_safe() still accepts the init text. The previous
-patch extends kprobe_module.tc to test it. Remove the TODO.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- kernel/trace/trace_kprobe.c | 1 -
- 1 file changed, 1 deletion(-)
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index da80ccd0182a..708082050b15 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
- 			}
- 		}
- 
--		/* TODO: support .init module functions */
- 		ret = traceprobe_split_symbol_offset(symbol, &offset);
- 		if (ret || offset < 0 || offset > UINT_MAX) {
- 			trace_probe_log_err(0, BAD_PROBE_ADDR);
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In drivers/net/can/vxcan.c, vxcan_xmit() now overwrites
+  csx->can_iif with peer->ifindex on every cross-namespace crossing, and…
+- [Low] The kernel-doc for struct can_skb_ext::can_iif in
+  include/net/can.h (line 16) says 'ifindex of the first interface the…
+- [Low] The new code in vxcan_xmit() (drivers/net/can/vxcan.c, lines
+  88-89) reads peer->ifindex with a plain load while holding only…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but vxcan_xmit()
+  in drivers/net/can/vxcan.c resets can_gw_hops (line 81) and…
+
+--
+
+can: vxcan: vxcan_xmit(): set the incoming interface to the peer
+
+This commit makes vxcan_xmit() set can_iif in the CAN skb extension to the
+peer's ifindex when a frame crosses into another network namespace. This
+prevents can_can_gw_rcv() from comparing interface indexes that belong to two
+different namespaces. When both ends are in one namespace, can_iif is left
+unchanged.
+
+> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+> index 51148a81d1d9d..7235586c8c020 100644
+> --- a/drivers/net/can/vxcan.c
+> +++ b/drivers/net/can/vxcan.c
+> @@ -82,6 +82,12 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
+>  	/* start with new CAN skb UID in the other namespace */
+>  	csx->can_skb_uid = 0;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but should
+the can_gw_hops and can_skb_uid resets in drivers/net/can/vxcan.c:vxcan_xmit()
+also depend on a namespace change?
+
+Both run unconditionally, even when the two vxcan ends share a namespace:
+
+	/* reset CAN GW hop counter */
+	csx->can_gw_hops = 0;
+	/* start with new CAN skb UID in the other namespace */
+	csx->can_skb_uid = 0;
+
+The comments and the CAN_VXCAN Kconfig help describe a clean start in each
+namespace, and the new can_iif update just below is guarded by net_eq().
+
+Within one namespace, can the hop reset defeat this check in
+net/can/gw.c:can_can_gw_rcv(), which is documented as covering circular CAN
+routes?
+
+	if (csx->can_gw_hops >= max_hops) {
+
+For example, with the pair v0<->v1 and vcan0 in one namespace, and the jobs
+vcan0->v0 and v1->v0:
+
+  job vcan0->v0
+    can_gw_hops becomes 1, frame is sent on v0
+  vxcan_xmit(v0)
+    can_gw_hops = 0, can_iif stays vcan0
+  job v1->v0
+    hop check passes, can_iif (vcan0) != v0, frame is sent on v0 again
+
+Would a frame first seen on vcan0 then be forwarded indefinitely, even with
+max_hops=1?
+
+>  
+> +	/* an ifindex is only valid in its own namespace: in another
+> +	 * namespace the peer becomes the incoming interface
+> +	 */
+> +	if (!net_eq(dev_net(dev), dev_net(peer)))
+> +		csx->can_iif = peer->ifindex;
+
+[Severity: Medium]
+Can this assignment in drivers/net/can/vxcan.c:vxcan_xmit() let a frame
+circulate forever in a ring built from two cross-namespace vxcan pairs?
+
+net/can/gw.c:can_can_gw_rcv() has two loop-termination checks:
+
+	if (csx->can_gw_hops >= max_hops) {
+	...
+	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
+	    csx->can_iif == gwj->dst.dev->ifindex)
+		return;
+
+vxcan_xmit() already clears can_gw_hops on every crossing, and can_iif is now
+replaced on every cross-namespace crossing as well.
+
+For example, take the pairs a0<->a1 and b0<->b1, with a0 and b0 in namespace A
+and a1 and b1 in namespace B. Job a1->b1 runs in B and job b0->a0 runs in A,
+both without CGW_FLAGS_CAN_IIF_TX_OK. A CAN_RAW socket in A sends one frame on
+a0:
+
+  vxcan_xmit(a0)
+    can_gw_hops = 0, can_iif = a1
+  job a1->b1
+    hop check passes, a1 != b1, frame is sent on b1
+  vxcan_xmit(b1)
+    can_gw_hops = 0, can_iif = b0
+  job b0->a0
+    hop check passes, b0 != a0, frame is sent on a0 again
+
+Before this patch, can_iif still held the ifindex of a0 at the last step, so
+job b0->a0 returned and the frame stopped after one round.
+
+The commit message describes this hazard for the single-namespace case:
+
+> As every crossing resets the hop counter, that frame would circulate forever.
+
+Does the same reasoning apply when the ring spans two namespaces?
+
+[Severity: Low]
+Should this read of peer->ifindex in drivers/net/can/vxcan.c:vxcan_xmit() use
+READ_ONCE()?
+
+vxcan_xmit() holds only rcu_read_lock() here. If the peer is moved to another
+namespace while a sender transmits on dev, the read can overlap the plain
+stores in net/core/dev.c:__dev_change_net_namespace(), which run under RTNL:
+
+	dev_net_set(dev, net);
+	netdev_unlock(dev);
+	dev->ifindex = new_ifindex;
+
+The synchronize_net() call earlier in that function waits only for existing
+readers. priv->peer stays published, so later transmissions can still get
+here.
+
+No misrouting was found as a result, but KCSAN could report the data race.
+vxcan_get_iflink() in the same file already annotates this access:
+
+	iflink = peer ? READ_ONCE(peer->ifindex) : 0;
+
+Would something like this work, with dev_net_rcu() to match the RCU context?
+
+	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer)))
+		csx->can_iif = READ_ONCE(peer->ifindex);
+
+[Severity: Low]
+This isn't a functional bug, but does the kernel-doc for struct can_skb_ext in
+include/net/can.h need an update to match this assignment in vxcan_xmit()?
+
+It currently says:
+
+ * @can_iif: ifindex of the first interface the CAN frame appeared on
+
+Once a frame has crossed a cross-namespace vxcan pair, can_iif holds the
+peer's index, although the frame appeared on dev in the source namespace
+first.
+
+Perhaps: ifindex of the first interface the CAN frame appeared on in the
+current network namespace.
+
+> +
+>  	skb->pkt_type   = PACKET_BROADCAST;
+>  	skb->dev        = peer;
+
 -- 
-2.25.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223182614.3041744-1-benjamin.aregger%40kognetwork.ch
