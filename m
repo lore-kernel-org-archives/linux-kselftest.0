@@ -1,94 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195407;
-	b=mp0PBChvUBxCCVLEtLL7ZE7UCoNIgfILyS/pCpSRGkOKp05zYWaval24bFwUMFkjsS8o
-	 UPl4E4hVsXV233POtj7JOfxOzeq6Ry5I41r0v+GZpjHq+k2ZlB0CxCJkNMZaLJUoGaGdw
-	 nnjRt3FFHsT11+jWahUsc20SMYNW846MgJq47oATN+XLFQZlUpeDpdfB2cSrcJ+UOpQDP
-	 Wv3kA9BuiBQbpSX+o1fTf+fnOo+RLMHDBrvNF+Dw7BPMppm2U/2erDJy+gdeTugonFe/G
-	 LleAhcN1OdRlnKyvB8msiiY0LeZDjY783WpIZni9YNviStufZ/3R3WcijhsdAqa06ww==
+	t=1798196769;
+	b=SzYcz8l79Va4RIf7exX+9KHLVrSPuJ8lRR3DIPGaCVTvXtyZGljo/dXKviJIY5NZ3ivc
+	 cat2SJ1+hY+Oz6GFpGTk/y3wtcZxEk+AnCakggAMQaMLEMswWVWCHis/kSmQd89C6CXvG
+	 Q6tee3U7kzvgIeXFS+fFvzqGcw7bIkqddW6m0dug0OJXhghB7t4MQhX0kqTL4EdLwC1C3
+	 skPk28PmKeuuaw9ReW6mB9c7QNc3Aeil/ZFfrplChsATDrxdqXntsZ45Z/1RGT14Vxj+k
+	 NkkQh1vNUBMOd92VqIFdYCUxQu5wR78go42WOHk3OfsCrdNW42mXx9ZheclXP3CxrTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
-	b=zrO6VHt6zqm8lM5zmaenf8TVo8rK8JT9Ev9fMqmfCyLGG7Iq/uJQ+/AzKyuEuP8fZ8FW
-	 +Czw7aOf5JB9YX12RVG3blJfDap9nVTPyGxHh8Wn7InYpIKbK+jS74YuGIEhqUNv4p5Jr
-	 8MdZDn3pj5aa/YGNygJ/L9ysetXuxepAWVNsmUSpNSYKgHWdhYnh9HdGXtAKXHg+5OQgl
-	 e97mWE1Q9wH4I0dQxqXJmTpC/0S7PYX0I0LN3fF5APvcEE2cSG9f2jndkfpxOSotxklFU
-	 GQqV4sk/5OPoQmgKZt/AeXR1ms0mj16K78hHONY5hDrMunxwZcsbBaEFsmzhpdg1ccg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196769;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	b=i9mB5/WzGhR5cYlaVqUpXPOE5OJLbTCaouWmzcBpsbAXtKb1JckUZ6diMcOMsY7v69T+
+	 h/IJhl4Scl13EWxg7pSjOBO1ye3BcFBNfEBL3lCSP5Y+IiButgTexwHmBybf2lyZvh5bv
+	 E8U35vg2ax/ZeixabroArwwEcyCGoYuqPanqzgfoisVMb7rUi1ja3XORLMA7M+xDc+/8R
+	 nh0TE9eA47jfuaoMHjYeQJc2E1b5LNji38cGMpm8HM0rYvaHa6bVAweaid/razSxKttlS
+	 dV1lRti8V1p6+0564n3/fAzCmY+LEgebb0qRltBf6phMKUWBb424PlWnphy1iHOUBTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD9j5xw7;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13559606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 10:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13559606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB305606A31A;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD9j5xw7
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso4684917a12.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 02:43:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798195405; x=1798800205; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
-        b=oD9j5xw7sE5DJ+pN9/AyWOhZxWvk9h6PBqEWtZ2pMaaauCB+UiAE/gcEreraxnWzfv
-         Cs7IcD4WtzlfueuTgxOUQdsStsgzZLS8PjCmhQON3dAmJmWJ8pseG/OG2VV0kaLGzbVH
-         2vuT/T1A5pzf4ddb8gFkfzGvOzukprXhVRL2k4M+XO+T1LHY5XbQuNLl1MMSCvG3ZJKq
-         HVRuf+20I2AwPTK7iUSMDSJHSl+yfqP/KoUqg07gJalZCKSsFN2FL/4xx5GZiLd8jtX8
-         xtuRgB+iovaMSEKfuT8EhaIfGDugRbF6PyddB9XWvGV0X6ovxCAd+lWPCJcU7qRP9FsJ
-         nImQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798195405; x=1798800205;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
-        b=p0intrjQkiiF7I2F2TYKIsbXYoYOCIPLn1CjLJIx1y85Wb8QBE1JhvaPYzoe5HQjNn
-         IS7S/ywT6MiVEauv/8OJD8giAAkf21+ormE9vMXBQ66iqfYoybbL7OBPIv2judbgT8wZ
-         +sGOHivVDY9uu21eX/VsXHt0vmoE+EaQaAgaEnRPZIXsovjY1EKo8/q3WLCggqLdnNIW
-         vNmtmo+EjGYey2dpwNSV2kIOlmEtPU18KU64EJUWOVYw0ZLsY1iX0uBBPwMGrDfKwRbQ
-         70vSP8mDbP+oJARo2JKI67wpVCPrEAyOW3TgCWRbAjBOpd87cmoQ14iVicxRgBtzcl7n
-         UYtw==
-X-Gm-Message-State: AB4q+uHaLhvX1nkJCajbPK0QJN22kXXwCgMnQv30cNtHKUsa6PQav1hY
-	KpQYwpAdO5eARlBQ9wcaKB+RnK9h1+v0zne1AKoQbPb/KCIvq45Zfog+
-X-Gm-Gg: AZFdTZepr8qRTZvPi2qKVzBWYDejc6vH5e/ZVwehe+0udZcPg2s3yOSTOm57t2yovpV
-	Oto8HC+GCewdsI/X64zwfeG5VHFiO3+OqM4jW/IVzRBRPnq9HIpnvUw/7ckhdI0Jd73BlpXDH+U
-	1kRXNf8sV+POl/dm37qVBT5W5as2GMILQ5pXANLVIpj/J66dCqKI5wUvxjPIKNuWOaboWe/Jo09
-	X+PHjdLcD96aVkOOJGEAvL2OdU2Sij1GseUyihWofACB6BbL6vS8M5U13R7RaO9ORvfiLbqheMU
-	ChWcnQ1JOG9Ar2oUpdSC3+vJRinfeZvy7sar/VxefboQDziq42LPI31jIvISMn1GCEYseiMXaHB
-	hjmQsKO5dTGbtaz4h3ad5Ui00ZQJt+K2yv++ILIBY3fNDYzlAytthlSIdjPr29w+DaFpIuY1kIH
-	HNGNNFRrUsx3Ym7Mt86fzQik8Tnxi5t3/huXAHXYrjq+QNUVJO5CMZX1pg73dCz4y69NBa3GT1O
-	g6BSPaAYvxZo5hPnqDDO4WcQSEW9uAcxMerJ/CTksPAepyQH9R/mV2HSpX8W3g0Pip1kN4cGODK
-	Fyr+SAYb4b9P/0OskWc06g9+e5IZKU5GdPzzMMRTnTeps/L2vOCkyxE1dD6WVj7WIfXPz80loMD
-	gGCWGP1lZrlZ7CZXCLE7kXgdqtUsr/az5
-X-Received: by 2002:a05:6402:1cc5:b0:6c3:5923:1e7a with SMTP id 4fb4d7f45d1cf-6d2fff907f6mr6028812a12.29.1798195405125;
-        Fri, 25 Dec 2026 02:43:25 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf86e05b8fsm5025269a12.0.2026.12.25.02.43.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:43:24 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Qijun Xie <xqjun0315@gmail.com>
-Cc: linux-kselftest@vger.kernel.org, linux-unionfs@vger.kernel.org, shuah@kernel.org, miklos@szeredi.hu
-Subject: Re: [PATCH] selftests/ovl: test RWF_NOAPPEND on an O_APPEND file
-Date: Fri, 25 Dec 2026 11:31:11 +0100
-Message-ID: <7420ea16a0e34d7eb8c99aad348fa339@gmail.com>
-In-Reply-To: <20261224122142.969434-1-xqjun0315@gmail.com>
-References: <20261224122142.969434-1-xqjun0315@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489C21F000D9;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798196769;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=U8JghCGcB56bseNEJB9zTUB0yHFC3JYVpegGtiW+GJU9IF0DodR3LWScoc746Xpd9
+	 T3faofxQSGrARQQnM0s4ppVoYBqlfpyKXW8Wlg98J5XQUODkJ0LYi11BHqM1WZcxcs
+	 jEuskV3FkYyVZDePRFIVRoFqjQLymAE9tQF9CO8ayHva5OxbxzT4vtK2E5wQa447K7
+	 UEduJlnPs/Psl//PYFpfvvIiyu/Rq1NmwwCnlLQ6N1pyDlrAiWlySdMsZnLvA+Gxzp
+	 BRFHpp1Hv/6E9EP3NzcORBuTZ1qtlj+OCc/5rVJ20BEJQHfVejNL7wI/nfsOOZPema
+	 wFVX8gv5/CX7w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xh37e-0000000FNyJ-3X3Y;
+	Fri, 25 Dec 2026 11:06:06 +0000
+Date: Fri, 25 Dec 2026 11:06:06 +0000
+Message-ID: <86sdzl39i9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
+	<20261224080832.2582690-3-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -97,17 +84,129 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, Dec 24, 2026 at 1:21 PM Qijun Xie <xqjun0315@gmail.com> wrote:
->
-> Before commit afa735786a89 ("backing-file: pass RWF_NOAPPEND to
-> synchronous writes"), overlayfs could append data even though
-> pwritev2() returned success. The synchronous write to the backing
-> file lost RWF_NOAPPEND, so O_APPEND took effect again.
-[...]
+On Thu, 24 Dec 2026 08:08:32 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
+> 
+> Give each LR a distinct vINTID. Configure 576 interrupts so that LR
+> bit 41 can also be tested as pINTID[9] when HW is set.
 
-Applied.
+It took me 10 minutes to work out what you meant by this. This test
+only deals with at most 32 interrupt, but because you want to make use
+of the HW bit, you need to program pINTID, and the EOI bit is part of
+that field and needs to be interpreted differently.
+
+So you effectively have two SPI ranges ([32,47], [544,559]), and
+that's rounded up to 576 because of the 32 SPI alignment requirement.
+
+Probably worth making explicit.
+
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+>  2 files changed, 253 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 000000000000..fa1dea8018d2
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,252 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS		16
+> +#define HCR_IE_MASK	GENMASK_ULL(7, 1)
+> +#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
+> +#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
+> +
+> +struct lr_case {
+> +	u8 state;
+> +	bool hw;
+> +	bool bit41;
+> +};
+> +
+> +/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
+> +static const struct lr_case lr_cases[] = {
+> +	{ 0, false, false },
+
+Consider writing the state as 0b00, 0b01..., visually matching the
+spec.
+
+> +	{ 0, false, true  },
+> +	{ 1, false, false },
+> +	{ 1, false, true  },
+> +	{ 2, false, false },
+> +	{ 2, false, true  },
+> +	{ 3, false, false },
+> +	{ 3, false, true  },
+> +	{ 0, true,  false },
+> +	{ 0, true,  true  },
+> +	{ 1, true,  false },
+> +	{ 1, true,  true  },
+> +	{ 2, true,  false },
+> +	{ 2, true,  true  },
+> +};
+> +
+> +static u64 make_lr(unsigned int slot, const struct lr_case *c)
+> +{
+> +	u32 intid = MIN_SPI + slot;
+> +	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
+> +
+> +	if (c->hw) {
+> +		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
+> +
+> +		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
+> +	} else if (c->bit41) {
+> +		lr |= ICH_LR_EOI;
+> +	}
+> +
+> +	return lr;
+> +}
+
+This really is over-complicated. Why can't you simply iterate over the
+two ranges independently, and simply drive the EOI bit as needed?
+Being able to reason about a test is important, and having to guess
+what this is doing doesn't strike me as a very good move.
 
 Thanks,
-Amir.
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
