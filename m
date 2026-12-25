@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192697;
-	b=rdDxOovtV1PmjG9xko8uyjwLDnHAsbVGmGbUzZ57rpmgoie7+rbMCVPCisbwIgD14kTl
-	 SPssePweORyYCn1Ba/KZwZ+XaWGDB7VaZhkI5k3SRdLaOGhIY2XBbF8tOu9/8xFvjaOx2
-	 69s4TuS2Aps8nfM7/3lT/I2O8J61UCv+b+tKTHIulhQdgW/T8Bj7IR6kS1YEXR1nFSK+n
-	 +7oLOnkpQjkjjnlHnyUmXOZ6QwLHoZxRH8AC3/QlhR5jwoDUUsJx6ldevi6KmOP5X1fKZ
-	 u7X/g3mGJw7tKIAAGRTZs/5msAKzvmRSySeTOhkgGmGtxPRqodAWIejFau4WZXPhQAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192697;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798193616;
+	b=W0zOuEXjh0UMcoLUR5PnM2xfSWJIqv0pJ/ryqNhCwsLxOBUT3G+Fv7dEtKsfRpRPnkP/
+	 tXWQNJGaWmRgOCRf/hSRQTZct30bb59WVkPBK1vnP87FivqVCjmE4a3eURkGrqeEq6OhH
+	 kGtrrnwQJSwvzA8a5JE75TfAiSGUjv8LfBbxdO85X+jvfmAFIuqaj1oe9BEhSpYwP8wdv
+	 oA1wWwm0ZL+TvSmsGYV0IepYSXjJsJ80UEuzPInoGOXG5RnYD/KZXtQYNahIBrJx8bAg4
+	 mX8ALWEdi8wkIRL8sXeQlM4Z/34okDe3AkJiILG2n+201B4yFCQ9yfZYXiIcfzye5Kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193616;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dQ+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=;
-	b=mtp+Y/mXFNfAIPaUv5fCO33ZiibORtMy7q1kNJDENjwRyqfcMQwPlZaAQ7P72ZoHHQXw
-	 gGO0J/DerlIJ7vjw51bY267HKsxlcMCpjnNeRzvEuS5fX1GqPBLdob7bIHO8iwO6vITUA
-	 RdAyULZqkH5fpUGQ/PCWsB9dACTorNqYfM7DxQoRkWiLuQYZ87WF6yYvYosY4os2po1Ir
-	 fZF6VWi4ayBvont57Qou4MRTc2ueIdSQ/9nbZUaPsM4Y7NnPbK4pMTwNw1Q40Nph2IhF1
-	 0j+zRO6v30A6w6hcKCO8SKuyyWQZ69uPnYTpBQPeHrk0l+QMgrAuw+bweWiLfb8FtLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7;
-	arc=none smtp.remote-ip=117.135.210.7
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=8gLFSmEH1EFmGb5VTdW1Ng9awEuVBmahLLdEosH9V3U=;
+	b=hh2lNRFjl23JKPaHf/KViOyYYX74pGyqcpXo+jsMNQL93wXyL3Y6cB7RUFfuyTxei+F4
+	 kKo6a23v1vKhr1aRTFck+NUMJZrQSaU9OsXoeMJHT7iLBSGZdkR2+1A283qd7iWoq6VwX
+	 3HNA8F3ZevPYaV3xCSZoDrp496tWP3C6j6Hf2jceWSF2Tl1h5EqX30zJODDYwlKY03v1b
+	 jSFYueFMOEcPoioVTlrprpAHtrsSXcvk4fjSuzkvlbh99eAcMYyqyF6xCWGqfepBLEMR9
+	 jQ7Fa1xlOI+Z5Q/7wvcH3eimuhr9aZZNN+yEjZKBM1RS/BJ6djwY7OPv6TH8LspF94w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DDFaf9QQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3185D606A31A;
-	Fri, 25 Dec 2026 09:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3185D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC8A606A31F;
+	Fri, 25 Dec 2026 10:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC8A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=heyKsAE7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dQ
-	+8+GcNDkIMhsg+Z4dk/ZNDfvbmqVQl223MBnFLVh0=; b=heyKsAE7oD6b7uZ0qk
-	9s0r9f8w1kg6t+2/9/LEhuESO5zYtwbUVZatS/BmH6UBZHq72Wu9/n4Sr653llqU
-	IMEhKBwhF4bfSJYQj3ZyM90//r9UqDhSYWecB5a7Zz0FEnF+bhKJg8x6bV3gAxs5
-	6YdBmfdgwv9c9YolyyuLmTTTM=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X63ePS5rMwWxCg--.17277S5;
-	Fri, 25 Dec 2026 17:56:52 +0800 (CST)
-From: Linkui Xiao <xiaolinkui@126.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: willemb@google.com,
-	shuah@kernel.org,
-	sd@queasysnail.net,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DDFaf9QQ
+ARC-Seal: i=1; a=rsa-sha256; t=1798193606; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UT2h2QjG9dx31Hdc+5/3G873xGog/ehq2I3tgCMyKqT8KppdGYFr/2PRD+mE7UwjpoKpK1haMVvarh2a0uB0ryWXm5hvi8Sx9OlCGCjvX2Aur0ygHUod7I9Ro3O/RLvTBJUE/MrOICH8ufZGBjnxxktIQGdL0gn37aMURgzfQvU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798193606; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8gLFSmEH1EFmGb5VTdW1Ng9awEuVBmahLLdEosH9V3U=; 
+	b=oC2BZ2kYqid1F8fWkMfsGrRS8ACKfA7yndCtlC/37nCkZrDgRYv4D379tsdkhb/x9hJHF0HLSydk1heFHKejhpvrTkKUYowgsoOZpakmoCqbaXJTbYsOkcYVFPXlf4LE6X4VczFBZ7Pa7UptKcHsCwhYcKx3A8tPzaSGsvxCkE0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=DDFaf9QQLl+TnI2xpU4mBNHTEmr8SpfP1dI2Uy+wU8JSMlHOMe2oAhdF4svqKHefgKa3A8VGJ/l1pia34SV3gRc9ngdqXtvj9aC75dRuuqoG/SHh41CpPbIZmcLabsBAdJGOPOYmXMHkLDVx2AKidt5RQSkM0+4CCLXqo0+DiGY=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=8gLFSmEH1EFmGb5VTdW1Ng9awEuVBmahLLdEosH9V3U=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798193604212939.5897281928529;
+	Fri, 25 Dec 2026 02:13:24 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Jeff Layton <jlayton@kernel.org>,
+	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	xiaolinkui@kylinos.cn
-Subject: [PATCH net v3 3/3] selftests: net: add VLAN over macsec MTU test
-Date: Fri, 25 Dec 2026 17:56:44 +0800
-Message-Id: <20261225095644.186852-4-xiaolinkui@126.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225095644.186852-1-xiaolinkui@126.com>
-References: <20261225095644.186852-1-xiaolinkui@126.com>
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 1/2] fuse: unlock OFD locks on last close
+Date: Fri, 25 Dec 2026 02:13:17 -0800
+Message-ID: <20261225101318.36967-2-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
+References: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,250 +70,219 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X63ePS5rMwWxCg--.17277S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFy8Gr13Wr4rWF4rGr1rWFg_yoW3Wr1fpa
-	4vqa43KFs7GF1Sgrn2yF18uF1rWr4kXF1UtrnagF98A3W5Xr9rGrZxCFy8Gry7KwnYga1r
-	XF97uFyDGw48WaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjksgUUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBqATuxWsuPeSdgAAA3G
+X-ZohoMailClient: External
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+An OFD lock stays held on a FUSE_POSIX_LOCKS server after the last
+close. The VFS only unlocks if it has a local record of the lock and
+FUSE keeps none.
 
-Add a test for the VLAN MTU limit and its propagation over macsec, with
-four cases:
+Unlock in ->flush() on the last close and wait for it. Otherwise unlock
+before RELEASE. An ordinary unlock needs no server change. Derive the
+OFD owner ID from ff->kh as the struct file address can be reused while
+an unlock is in flight. A server now sees different owner IDs for the
+flock and OFD locks of one file.
 
- - mtu_shrink: shrinking the underlying device MTU must clamp the VLAN
-   MTU to macsec_mtu - 4. Without the fix the clamp target is rejected
-   by vlan_dev_change_mtu() with -ERANGE and the VLAN keeps its old
-   MTU. Fails without the propagation fix.
-
- - mtu_shrink_below_vlan_hlen: when the macsec MTU drops below
-   VLAN_HLEN the saturated limit is 0 and the VLAN MTU must be clamped
-   to 0, matching what a VLAN created over such a macsec device gets.
-   Fails without the propagation fix.
-
- - mtu_limit_no_wrap: with the macsec MTU below VLAN_HLEN, an oversized
-   manual VLAN MTU change must be rejected and a newly created VLAN
-   must get MTU 0 instead of a wrapped-around value. Fails without the
-   saturation fix.
-
- - mtu_shrink_to_zero: a non-macsec lower device reaching MTU 0 must
-   still clamp its VLANs to 0. This guards the existing behavior for
-   lower devices that do not reduce the VLAN MTU; it passes before the
-   series.
-
-The clamp runs in deferred work, so each case busywaits for its target
-value rather than using a fixed sleep. Setup commands and intermediate
-state are checked with check_err so a failed setup cannot alias the
-expected result.
-
-The test reports SKIP when dummy, macsec or 8021q support is missing.
-
-This test was written with the help of an AI coding assistant.
-The three bug-detecting cases were confirmed to fail on an unpatched
-kernel, and the zero-clamp case passes there.
-
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Fixes: 5d50ffd7c31d ("locks: add new fcntl cmd values for handling file private locks")
+Cc: stable@vger.kernel.org # 3.15+
+Link: https://github.com/seaweedfs/seaweedfs/issues/12116
+Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
 ---
- tools/testing/selftests/net/Makefile          |   1 +
- .../testing/selftests/net/vlan_macsec_mtu.sh  | 176 ++++++++++++++++++
- 2 files changed, 177 insertions(+)
- create mode 100755 tools/testing/selftests/net/vlan_macsec_mtu.sh
+Notes:
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..ec8414a68b92 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -135,6 +135,7 @@ TEST_PROGS := \
- 	veth.sh \
- 	vlan_bridge_binding.sh \
- 	vlan_hw_filter.sh \
-+	vlan_macsec_mtu.sh \
- 	vrf-xfrm-tests.sh \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
-diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-new file mode 100755
-index 000000000000..42f83b9a84f6
---- /dev/null
-+++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-@@ -0,0 +1,176 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test VLAN MTU propagation over macsec. macsec cannot offload the VLAN
-+# header, so a VLAN over macsec may use at most macsec_mtu - 4 bytes.
-+# When the underlying device MTU shrinks, the VLAN MTU must be clamped
-+# to that limit as well.
+I fixed this in FUSE as ->flush() can wait for the server. In fs/locks.c
+the unlock would run from the final fput() which can leave the FUSE
+server waiting on itself. I use file_count() to find the last close as
+fget() rechecks the descriptor.
+
+I tested on arm64 and x86_64 with KASAN and lockdep using my own small
+/dev/fuse server. It fails without the patch and passes with it. When I
+used the file address as the owner a late unlock dropped the new lock in
+20 of 20 tries.
+
+ fs/fuse/file.c   | 102 ++++++++++++++++++++++++++++++++++++++++++++---
+ fs/fuse/fuse_i.h |   3 ++
+ 2 files changed, 99 insertions(+), 6 deletions(-)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index f20982e2aa379..97c2175b31613 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -358,6 +358,63 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+ 	ra->inode = sync ? NULL : igrab(&fi->inode);
+ }
+ 
++static u64 fuse_scramble_id(struct fuse_conn *fc, u64 v);
 +
-+# shellcheck disable=SC1091,SC2034,SC2154,SC2317
-+source lib.sh
-+
-+ALL_TESTS="
-+	mtu_shrink
-+	mtu_shrink_below_vlan_hlen
-+	mtu_limit_no_wrap
-+	mtu_shrink_to_zero
-+"
-+
-+setup_prepare()
++/*
++ * Unlike the struct file address, ff->kh is never reused.  Bit 62 set with
++ * bit 63 clear keeps it apart from pointer based owners.
++ */
++static u64 fuse_ofd_owner_id(struct fuse_file *ff)
 +{
-+	setup_ns NS
-+	defer cleanup_all_ns
-+
-+	if ! ip -n "$NS" link add name probe0 type dummy 2>/dev/null ||
-+	   ! ip -n "$NS" link add link probe0 name probe1 type macsec \
-+		encrypt off 2>/dev/null ||
-+	   ! ip -n "$NS" link add link probe1 name probe2 type vlan id 1 \
-+		2>/dev/null; then
-+		log_test_skip "dummy, macsec or 8021q support is missing"
-+		exit "$EXIT_STATUS"
-+	fi
-+	ip -n "$NS" link del dev probe0
++	return fuse_scramble_id(ff->fm->fc, BIT_ULL(62) | ff->kh);
 +}
 +
-+create_stack()
++struct fuse_unlock_args {
++	struct fuse_args args;
++	struct fuse_lk_in inarg;
++	struct fuse_file *ff;
++};
++
++static void fuse_unlock_end(struct fuse_args *args, int error)
 +{
-+	ip -n "$NS" link add name lower0 type dummy
-+	check_err $? "failed to create lower0"
-+	defer ip -n "$NS" link del dev lower0
-+	ip -n "$NS" link set dev lower0 up mtu 1500
-+	check_err $? "failed to bring lower0 up"
++	struct fuse_unlock_args *ua = container_of(args, typeof(*ua), args);
 +
-+	ip -n "$NS" link add link lower0 name macsec0 type macsec encrypt off
-+	check_err $? "failed to create macsec0"
-+	defer ip -n "$NS" link del dev macsec0
-+	ip -n "$NS" link set dev macsec0 up
-+	check_err $? "failed to bring macsec0 up"
-+
-+	ip -n "$NS" link add link macsec0 name vlan10 type vlan id 10
-+	check_err $? "failed to create vlan10"
-+	defer ip -n "$NS" link del dev vlan10
-+	ip -n "$NS" link set dev vlan10 up
-+	check_err $? "failed to bring vlan10 up"
++	fuse_file_put(ua->ff, false);
++	kfree(ua);
 +}
 +
-+mtu_get()
++/* The reference on @ff delays RELEASE until the unlock is done. */
++static int fuse_unlock_ofd(struct fuse_file *ff, bool sync)
 +{
-+	ip -n "$NS" link show dev "$1" | sed -n 's/.* mtu \([0-9]*\).*/\1/p'
++	struct fuse_unlock_args *ua;
++	int err = 0;
++
++	ua = kzalloc_obj(*ua, GFP_KERNEL | __GFP_NOFAIL);
++	ua->ff = fuse_file_get(ff);
++	ua->inarg.fh = ff->fh;
++	ua->inarg.owner = fuse_ofd_owner_id(ff);
++	ua->inarg.lk.type = F_UNLCK;
++	ua->inarg.lk.end = OFFSET_MAX;
++	ua->args.opcode = FUSE_SETLK;
++	ua->args.nodeid = ff->nodeid;
++	ua->args.in_numargs = 1;
++	ua->args.in_args[0].size = sizeof(ua->inarg);
++	ua->args.in_args[0].value = &ua->inarg;
++	ua->args.force = true;
++	ua->args.nocreds = true;
++
++	if (sync) {
++		err = fuse_simple_request(ff->fm, &ua->args);
++		fuse_unlock_end(&ua->args, err);
++	} else {
++		ua->args.end = fuse_unlock_end;
++		if (fuse_simple_background(ff->fm, &ua->args,
++					   GFP_KERNEL | __GFP_NOFAIL))
++			fuse_unlock_end(&ua->args, -ENOTCONN);
++	}
++	return err;
 +}
 +
-+mtu_is()
-+{
-+	local dev=$1; shift
-+	local mtu=$1; shift
+ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+ 		       unsigned int open_flags, fl_owner_t id, bool isdir)
+ {
+@@ -372,6 +429,9 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+ 		ra->inarg.lock_owner = fuse_lock_owner_id(ff->fm->fc, id);
+ 	}
+ 
++	if (ff->ofd_lock)
++		fuse_unlock_ofd(ff, ff->fm->fc->auto_submounts);
 +
-+	[[ $(mtu_get "$dev") == "$mtu" ]]
+ 	/*
+ 	 * Normally this will send the RELEASE request, however if
+ 	 * some asynchronous READ or WRITE requests are outstanding,
+@@ -432,10 +492,9 @@ EXPORT_SYMBOL_GPL(fuse_sync_release);
+  * Scramble the ID space with XTEA, so that the value of the files_struct
+  * pointer is not exposed to userspace.
+  */
+-u64 fuse_lock_owner_id(struct fuse_conn *fc, fl_owner_t id)
++static u64 fuse_scramble_id(struct fuse_conn *fc, u64 v)
+ {
+ 	u32 *k = fc->scramble_key;
+-	u64 v = (unsigned long) id;
+ 	u32 v0 = v;
+ 	u32 v1 = v >> 32;
+ 	u32 sum = 0;
+@@ -450,6 +509,11 @@ u64 fuse_lock_owner_id(struct fuse_conn *fc, fl_owner_t id)
+ 	return (u64) v0 + ((u64) v1 << 32);
+ }
+ 
++u64 fuse_lock_owner_id(struct fuse_conn *fc, fl_owner_t id)
++{
++	return fuse_scramble_id(fc, (unsigned long)id);
 +}
 +
-+mtu_shrink()
+ struct fuse_writepage_args {
+ 	struct fuse_io_args ia;
+ 	struct list_head queue_entry;
+@@ -472,7 +536,7 @@ static void fuse_sync_writes(struct inode *inode)
+ 	fuse_release_nowrite(inode);
+ }
+ 
+-static int fuse_flush(struct file *file, fl_owner_t id)
++static int fuse_do_flush(struct file *file, fl_owner_t id)
+ {
+ 	struct inode *inode = file_inode(file);
+ 	struct fuse_mount *fm = get_fuse_mount(inode);
+@@ -525,6 +589,24 @@ static int fuse_flush(struct file *file, fl_owner_t id)
+ 	return err;
+ }
+ 
++static int fuse_flush(struct file *file, fl_owner_t id)
 +{
-+	local overhead macsec_mtu expected
++	struct fuse_file *ff = file->private_data;
++	int err = fuse_do_flush(file, id);
 +
-+	RET=0
-+	create_stack
-+
-+	overhead=$((1500 - $(mtu_get macsec0)))
-+	ip -n "$NS" link set dev lower0 mtu 1400
-+	check_err $? "failed to shrink lower0"
-+
-+	# Derive the target from the intended macsec MTU and wait for it, so
-+	# a failed shrink cannot alias vlan10's initial MTU and pass trivially.
-+	macsec_mtu=$((1400 - overhead))
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 "$macsec_mtu"
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected $macsec_mtu"
-+
-+	expected=$((macsec_mtu - 4))
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 "$expected"
-+	check_err $? "vlan10 mtu $(mtu_get vlan10), expected $expected"
-+
-+	log_test "VLAN MTU clamped on lower device MTU shrink"
++	/*
++	 * If this was the last descriptor then unlock before close() returns.
++	 * fuse_file_release() covers files which are dropped some other way.
++	 */
++	if (ff->ofd_lock && file_count(file) == 1) {
++		ff->ofd_lock = false;
++		/* if this fails then fuse_file_release() tries again */
++		if (fuse_unlock_ofd(ff, true))
++			ff->ofd_lock = true;
++	}
++	return err;
 +}
 +
-+mtu_shrink_below_vlan_hlen()
-+{
-+	local overhead
+ int fuse_fsync_common(struct file *file, loff_t start, loff_t end,
+ 		      int datasync, int opcode)
+ {
+@@ -2576,7 +2658,10 @@ static void fuse_lk_fill(struct fuse_args *args, struct file *file,
+ 
+ 	memset(inarg, 0, sizeof(*inarg));
+ 	inarg->fh = ff->fh;
+-	inarg->owner = fuse_lock_owner_id(fc, fl->c.flc_owner);
++	if (fl->c.flc_flags & FL_OFDLCK)
++		inarg->owner = fuse_ofd_owner_id(ff);
++	else
++		inarg->owner = fuse_lock_owner_id(fc, fl->c.flc_owner);
+ 	inarg->lk.start = fl->fl_start;
+ 	inarg->lk.end = fl->fl_end;
+ 	inarg->lk.type = fl->c.flc_type;
+@@ -2651,10 +2736,15 @@ static int fuse_file_lock(struct file *file, int cmd, struct file_lock *fl)
+ 		} else
+ 			err = fuse_getlk(file, fl);
+ 	} else {
+-		if (fc->no_lock)
++		if (fc->no_lock) {
+ 			err = posix_lock_file(file, fl, NULL);
+-		else
++		} else {
++			struct fuse_file *ff = file->private_data;
 +
-+	RET=0
-+	create_stack
+ 			err = fuse_setlk(file, fl, 0);
++			if (!err && (fl->c.flc_flags & FL_OFDLCK))
++				ff->ofd_lock = true;
++		}
+ 	}
+ 	return err;
+ }
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index f741c31ea56e5..1cacb6bb28d4d 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -350,6 +350,9 @@ struct fuse_file {
+ 
+ 	/** @flock: Has flock been performed on this file? */
+ 	bool flock:1;
 +
-+	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
-+	# the saturated limit is 0 and the VLAN MTU must follow it, matching
-+	# the MTU a newly created VLAN gets over such a macsec device.
-+	# Without the fix the VLAN keeps its old MTU.
-+	overhead=$((1500 - $(mtu_get macsec0)))
-+	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
-+	check_err $? "failed to shrink lower0"
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
-+
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan10 0
-+	check_err $? "vlan10 mtu $(mtu_get vlan10), expected 0"
-+
-+	log_test "VLAN MTU clamped to zero when macsec MTU below VLAN header size"
-+}
-+
-+mtu_limit_no_wrap()
-+{
-+	local vlan_mtu
-+
-+	RET=0
-+	create_stack
-+
-+	# macsec accepts MTUs below VLAN_HLEN (min_mtu is 0). The VLAN limit
-+	# must saturate at 0 instead of wrapping around, both for manual MTU
-+	# changes and at creation time.
-+	ip -n "$NS" link set dev macsec0 mtu 2
-+	check_err $? "failed to set macsec0 mtu 2"
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-+	check_err $? "macsec0 mtu $(mtu_get macsec0), expected 2"
-+
-+	! ip -n "$NS" link set dev vlan10 mtu 9000 2>/dev/null
-+	check_err $? "vlan10 mtu 9000 accepted, expected rejection"
-+
-+	ip -n "$NS" link add link macsec0 name vlan20 type vlan id 20
-+	check_err $? "failed to create vlan20"
-+	defer ip -n "$NS" link del dev vlan20
-+	vlan_mtu=$(mtu_get vlan20)
-+
-+	((vlan_mtu == 0))
-+	check_err $? "vlan20 mtu $vlan_mtu, expected 0"
-+
-+	log_test "VLAN MTU limit saturates when macsec MTU below VLAN header size"
-+}
-+
-+mtu_shrink_to_zero()
-+{
-+	RET=0
-+
-+	ip -n "$NS" link add name lower1 type dummy
-+	check_err $? "failed to create lower1"
-+	defer ip -n "$NS" link del dev lower1
-+	ip -n "$NS" link set dev lower1 up mtu 1500
-+	check_err $? "failed to bring lower1 up"
-+
-+	ip -n "$NS" link add link lower1 name vlan30 type vlan id 30
-+	check_err $? "failed to create vlan30"
-+	defer ip -n "$NS" link del dev vlan30
-+	ip -n "$NS" link set dev vlan30 up
-+	check_err $? "failed to bring vlan30 up"
-+
-+	# A lower device that does not reduce the VLAN MTU can legitimately
-+	# reach MTU 0; the VLAN must still follow it down to 0.
-+	ip -n "$NS" link set dev lower1 mtu 0
-+	check_err $? "failed to set lower1 mtu 0"
-+
-+	busywait "$BUSYWAIT_TIMEOUT" mtu_is vlan30 0
-+	check_err $? "vlan30 mtu $(mtu_get vlan30), expected 0"
-+
-+	log_test "VLAN MTU clamped to zero over non-macsec lower device"
-+}
-+
-+trap defer_scopes_cleanup EXIT
-+setup_prepare
-+tests_run
-+
-+exit "$EXIT_STATUS"
++	/** @ofd_lock: Has an OFD lock been taken on this file? */
++	bool ofd_lock;
+ };
+ 
+ struct fuse_release_args {
 -- 
-2.25.1
+2.43.0
 
