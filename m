@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189774;
-	b=RkooJFYGZIm3DYb2aMnHKqKn06rgyAKctTpC+UNrTs5MxHWx/7CfMvmwsjj+iZY4DIH/
-	 8E5Wfw+8flKIMJ4jpG94taJzPiruFQpL1Zdoj7/j6nzwo2FRmNnJHKZcS7iKXh8gInBxp
-	 cmp5j2ZlC/4t5/tSQRxcsHLWpsoAT7/I7/HXQy49T5jum8zxsbOi3EuqycRc3uJzk08VA
-	 Vv8ek2ebz+SiXT8lcma5YgXOuIcI7R6fnrGlCSQM4l+P8KLujd6xw6IBRHld75mVQWGPs
-	 CIq08tRCJFe6ULZ6/lAYIG8AXj2vWYurnPsyWeCi3M8cAEUnoaeqoWmINTCZ7sb4BAg==
+	t=1798191597;
+	b=pElK3JKzOTv/+nmdcvte2FrQu+Izt2bSNsQ67Y5NVerLL7VPr3HsKGNPpo8x5GDzNp/n
+	 nfUSb3wz6a/kBtqECY4YRH349CkxSXX7Fp0/a/m/16KMLx99XonUgw1sYJIWLbLE0LUuY
+	 nNLrX1AOoc3os7MmMmXv231rsv6tdXkRa2Fk9IbvoH0BRdfCf9o1KdoSft50MPygVw9WH
+	 uaUCTFA3aVlE4/xet7pG+VzncEfwy8ghm5ak5jhOWl6OUYvn5ph0KLaC5svKaXqACen/0
+	 AZMZ2Jzykys4DGmsklUHlMNirvXbxIiSlfOuc6X6KpWRfFh7JlsjUG0YnK8Q9oJKbKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189774;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=adT38MLNmcNj9PwZrdfDS+vuReQU3AxatGhp4UsKcUM=;
-	b=CfB0+FghEXrY3d8nF8WUyzwlzLyMvYHoQODynx12ERPuvfpX9BX14+1MpOyeovfs2+hx
-	 iyuNKMhn496ZDGW6AzxxISpXPNr2uxYEBQF61FEYaFsfOnXsz0RVPfntA/5E/ytB6BLpz
-	 KfLMM9b0xA3bDTq/ylzn0pfU8qfVBmTCedKfRsJgq7VAb8DREnROQ0SFIcx+6UbxIEIp5
-	 el15VzL/mhHztS0KfvphwMSH2q7dXionZOQkzLo0Oi4ftLdzn+zSA3ZUtSh3v+ytzOJ2Q
-	 vf5vbYhxuffASYa2YxqpDPJaaX/sBUWEL7kDIRwZQ1T3mo5X1ab38ph6x0TeSEJbKrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798191597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZNii6OojchNs4Vwu2IFXQ0H4z3OnuR6GNmkSE1eUB+M=;
+	b=zh+N4CFcrRp2Om7CfFwgo47FRPNMdNOwvALtVJTZ5l2B7U/uGt+f8Zn4NHtOus4gH7di
+	 2hBZ43koJWZsGqr4N3u6cah8J8w7GZdMvx/1MlJ33004Kn6c/D88UvwtxuwZdZapviuVe
+	 VvbJuiuDJyOeqtaTt2z0LQ2pFSh0UmEF8SvbhBB67iL/X3485j8eUzReuGwSTOXs6Dc8O
+	 ahi9kSfM7Apmj6zZsF8XDmjV7MKcm59WKTVMxt9nu26EZ4wfmpaghVBBBzMuYXUvKGCAB
+	 czDlnS3gyMn76A4zo/AGwdhGDJJrIzbmRelywxVabfsKdaN9qasJ9aWs8PvlnascI3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L627XNxT;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C36606A31A;
-	Fri, 25 Dec 2026 09:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C36606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: e1302894004211f29a56ed5b684f684d-20261225
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:10477075-83ab-493b-b0fb-31e95d353dd9,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:016b162ba35fa381c7756a414d09e7d6,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e1302894004211f29a56ed5b684f684d-20261225
-X-User: lilinmao@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lilinmao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1741714503; Fri, 25 Dec 2026 17:09:24 +0800
-From: Linmao Li <lilinmao@kylinos.cn>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Chris Hyser <chris.hyser@oracle.com>,
-	Fernand Sieber <sieberf@amazon.com>,
-	Ibrahim Elshahed <lshahed@amazon.de>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linmao Li <lilinmao@kylinos.cn>
-Subject: [PATCH] selftests/sched: Fix install with a separate output directory
-Date: Fri, 25 Dec 2026 17:09:20 +0800
-Message-Id: <20261225090920.1873294-1-lilinmao@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D784F606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 09:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D784F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L627XNxT
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso2010950b3a.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 01:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798191596; x=1798796396; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZNii6OojchNs4Vwu2IFXQ0H4z3OnuR6GNmkSE1eUB+M=;
+        b=L627XNxTH+OUCe1kP2A/+BOR4OZHfvVNNfcocrT9Pkm2NeVSeH5793tLH9OYioBEK8
+         oYQgH8B1IGMPmhb+mAcqkeYAvR1Rs9afM+CBmGMSotqCfA/rnoQl3hD+rZ9HupBZohrX
+         cl+ee2W0rGfKQAthK0TJ6s2aNzMQuIbSx8T6rDvsw5Sucmig/LhpJRrkOSp934o8cO1N
+         8uIqozIUTc+ApUFOA4CHdcxbmnsrPt5x00kmxxJ5G1Krn01MLOcuXSrqnWPr5SHtwqwX
+         9JynUYtSZnMXwrciXAK/ii0jUAtZS/baxeWfYYlzHCsX28B6uYWEDeqztUy/XUIIRuym
+         X57w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798191596; x=1798796396;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZNii6OojchNs4Vwu2IFXQ0H4z3OnuR6GNmkSE1eUB+M=;
+        b=D8q9VWtbP/7Ww8ox9OJJurhsWA/G7wPevJObQZzvjAJxZ7l34P9Oj85ljAmmmlKcmG
+         TKqj6YzPToEMdeJSnexEB2bcGS9kYqN9uPjgXQs6p4fOvMgrfaMiJPPcut8etU0hJRtw
+         UQsyFnAQGHeLhGn32O0l8A8yT0y/Klrm/sbdFzalteSj5iygAxxV2YZFODYd0OcqVOEY
+         vLs7Y9rr5rc97/JPhYHWbtnkiIW3Hlnps3Zb2VcUnKRiZhX7d5J1IS2gpqLkLe/3WNQe
+         pIXBMfRwlDIqxb8xs0El72M2MKiQAND25NVFEH0FxqrULHoWB75NYg92wWBgaKFKhNVZ
+         wS8Q==
+X-Gm-Message-State: AB4q+uHVoE1wxGgeHQGywi9raCnMaUpE1xKlLltIkPn3fDsflRMEjjN+
+	Jlx3Qx8K0zMGLCyJgyOdodUzz/W/N+OkAV750oxHi7TwMIpJwcnyaXCP
+X-Gm-Gg: AZFdTZf61yMSTskNuZw9Pui+AoSFHJvW6AvaKdTzbyrk039ieGwABjosxVkIRch9yi7
+	sdMtul4Ux84idfkH5+a67Dv/fpoot7aCpWuCYiMnc8RYTYuEL0nLeFLSlY0zTDXERonV8NQR3cg
+	8lJHxzJSwPwZppG2Q4TlS3RP6F3Y+m/O9X83vQns1uZLaHEddgAdW/0DA+diDqGrp/Bqk6dmhZ8
+	iCDeWVXFbCVEOfNPrPvMWeJf3VALro3XNv/qK6GTVROYzGoaxFYpUZ3ln4WAjjVaFtZQ+OPrir2
+	I525iHLxEqiZgbuW/4Fu00GXD47NXY9TeK/S5A2o5+mkcp9JejLzYoaPDO6XsVDhsUu51SEtJyt
+	3p+TBNXbwZPz/pM2oiobAiKIkeP+TwUxtN/QU0WjUZOaKuX1eidFc/EUuQ1RWYhuLgtHv1705i8
+	EKeKAQ9nl6LfG8BStDNhB+GtalZGSkVHx+2y97pgsNo5bDI4pMZqIOKJAyHrc90TbwfjlepNe5L
+	dJAFcrWovSwCh9C7XsABDpChx0cZVEUaGxvzXiRBfnXnEL70xDrmtjg+Ezht5VNAQB4GTP/w0Hz
+	EgT/SkKndzk8w/O5XCtZlDifkjBg4/wk4681Rj0qxSy69mVZfwgR4ZUwUsOAOne6H1AzHvgEGn+
+	Rs3LN7y7JnWauVgY+bFmzJGbdaaTvRVjfdQuVfszvZQRlIUFSWSt5nwPg4N+MtKI+oaR2B1+JmH
+	AK/u09kckxA+o9vNwmyK7lrReCGA+KYdrSLldU5HlBBXs=
+X-Received: by 2002:a17:90b:4d05:b0:3a4:7195:ecba with SMTP id 98e67ed59e1d1-3bbbb4892f7mr5440611a91.20.1798191596107;
+        Fri, 25 Dec 2026 01:39:56 -0800 (PST)
+Received: from DESKTOP-4GB49L2 ([124.70.231.58])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm29682041a91.10.2026.12.25.01.39.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 01:39:55 -0800 (PST)
+From: Qipeng Ding <goodmandqp@gmail.com>
+To: netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org
+Subject: [PATCH net] selftests: net: udpgro_bench: use IPv6 arguments for TCP
+Date: Fri, 25 Dec 2026 17:39:24 +0800
+Message-ID: <20261225093925.1144-1-goodmandqp@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,45 +102,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cs_prctl_test and cs_dl_server_test are compiled programs, but they are
-listed in TEST_PROGS, which lib.mk installs from the source directory.
-TEST_GEN_FILES builds them in the output directory instead, so the
-install rule does not find them when the two directories differ. With a
-clean source tree,
+udpgro_bench.sh runs TCP, UDP GSO and UDP GSO with GRO benchmarks for
+each address family. The IPv6 block passes ipv4_args to run_tcp(),
+repeating the IPv4 TCP run and omitting the IPv6 TCP baseline.
 
-  make -C tools/testing/selftests O=/tmp/kselftest TARGETS=sched \
-       INSTALL_PATH=/tmp/kselftest-install install
+Pass ipv6_args to run_tcp() in the IPv6 block.
 
-builds all the tests and then fails with rsync error 23. Building in the
-source tree hides the problem because both directories are the same.
+Run the original and fixed zero-argument scripts with a stubbed
+namespace driver recording the arguments. Only the fourth of the six
+calls changes, from the IPv4 to the IPv6 TCP command. The other five
+calls are unchanged. This checks dispatch, not benchmark performance;
+the actual network benchmark was not run.
 
-List both programs in TEST_GEN_PROGS, next to cs_forceidle_test, so that
-lib.mk builds, runs and installs them from the output directory. The
-order in which the tests run does not change.
+The issue was identified during data-driven white-box reconciliation
+of structured protocol data with open-source code using AI. ChatGPT
+assisted with source review, the fix, the changelog and the isolated
+dispatch test.
 
-Fixes: 9f2699007493 ("kselftest: Add test for core sched prctl interface")
-Fixes: 6d6fca38f51f ("selftests/sched: Add a core-sched forced-idle DL server test")
-Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
+Fixes: e87f53b4fab7 ("selftests: add some benchmark for UDP GRO")
+Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
 ---
- tools/testing/selftests/sched/Makefile | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ tools/testing/selftests/net/udpgro_bench.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/sched/Makefile b/tools/testing/selftests/sched/Makefile
-index 7d3e9cce1e03..8651e6fc91aa 100644
---- a/tools/testing/selftests/sched/Makefile
-+++ b/tools/testing/selftests/sched/Makefile
-@@ -8,8 +8,6 @@ CFLAGS += -O2 -Wall -g -I./ $(KHDR_INCLUDES) -Wl,-rpath=./ \
- 	  $(CLANG_FLAGS)
- LDLIBS += -lpthread
+diff --git a/tools/testing/selftests/net/udpgro_bench.sh b/tools/testing/selftests/net/udpgro_bench.sh
+index 54fa482..2efc1cd 100755
+--- a/tools/testing/selftests/net/udpgro_bench.sh
++++ b/tools/testing/selftests/net/udpgro_bench.sh
+@@ -79,7 +79,7 @@ run_all() {
+ 	run_udp "${ipv4_args}"
  
--TEST_GEN_FILES := cs_prctl_test cs_dl_server_test
--TEST_PROGS := cs_prctl_test cs_dl_server_test
--TEST_GEN_PROGS := cs_forceidle_test
-+TEST_GEN_PROGS := cs_forceidle_test cs_prctl_test cs_dl_server_test
+ 	echo "ipv6"
+-	run_tcp "${ipv4_args}"
++	run_tcp "${ipv6_args}"
+ 	run_udp "${ipv6_args}"
+ }
  
- include ../lib.mk
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-2.25.1
+2.55.0.windows.3
 
