@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798176367;
-	b=1o9dwJ9+LQ2KR034c5rfoLCtGpQ6yh15/Hn4svL0xNn62rupqxeEkbBU3j28o2PzX6bZ
-	 Enw7/XJj7Csvq4HB6pVKNeEdwR2772rmsPEcOmQOlEBBSxHPBjCoy0+Mj7dO8o/78n5Im
-	 CtJVegTUU8BoV6GIaSCd+bsH+pvECcz1gDjqkfXmU6OKdknC7PIuibeYh74yaV7STDM8T
-	 12/XurplHmOIYdbxkrNFgIoL8Bm9n/Q2K30SlRVs6Wx1VcBFflBYhSsGTnV5AQMXP/35V
-	 TxSmdt/zh5hjugBxAvq3ocKZKOqvsZiWsGyiEmSC6XMtRRjy5T8Dgri1TODL59dJoCw==
+	b=h8MmR/PMg8EcWoYDvmZ77A5UaORBTSnVmK46mC1a4wxzH+VT9cbuxwYVCOEwZ0ViFYMd
+	 Dk4V/whHd0N8eMTLDZnKliKtkLkB7vHilBP7/ZyjmNujT0jDqWyuytFRGb0BHstPNaMCp
+	 OrbX3UXDbke84Q0eKyHQIr3eIlbBSMsj9U+z5MAJKn6dso9aG2fd3eSgMfxjn1OQ3YDxq
+	 fK1UxxddP+pLpYlxJO343sMVG8jQ5egG563RqvSUrjhrdkWcHDlHI/JAevWqHlj2OB+zi
+	 Nx3RnmaQrmaBAYsHFCK24fminG6fRUZxyABLEHDSN6RvVsN720KagxXwRKTNSEJoapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798176367;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,58 +13,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=t5LdNUuuwiorJRkW8qxfQPiMG8SjtGK59xhAiVxkgcU=;
-	b=kUosJ+H6+1wJ/GHR1+/emhZJofDaWK5ENm6yRSBo+0IeIfgW00nZUTucbccVOTX9hxDp
-	 8ZfCgVrCF3jQQIjw5n3NbYb0lQDGDelU76DzNxzw+sbVw6XltCXqwJz1Eblei0oYCTSXg
-	 z8JtwaAp8euQteFek1Ixbgg6SvDfJ9DSvNJ1KHvoCaRHJEphhkxva1i2WzIADRX+VaipR
-	 Q6a1NgY3pwKoVgciGNV2visEgQKpzulRy+nTQgAUTOHvmyIo+VVgY+CScIL+NclBN1Q2l
-	 LooURTy2n+gKhydNPFHcmBL9dDmMIUbADVNnSJZ6eEck4vRrgUQXkOoq+9bhwTfZXNA==
+	bh=MGiVQ5zuz5lKlwrRQoJsDpeTnCfZgPi2U0mdEPLxbQA=;
+	b=d98RcV8ZTOtc7AdvYMAitLmX1/brjuFyPzYZ3StHo9CB+RFZ2HgORgfK23JYcA5timOU
+	 92HSjBHBKbOD4g68HadQZ/+a3m0CHCzd7cofRQF6xJg/JLhDv12LEzU7TExi6UKpmlVf8
+	 itwrAGXS4xOKedpbRcXqmDms5spxAs9WUinAnmSRqE/eAW2mT8czlOHOmSC80Fh+6u1t5
+	 tkQ9dcxq6nkFkOthBWqwdpHAOL/W0J3ufZK0DGCSApG78n4nHcLbz1SJC3ckRAF4wmdWj
+	 2iwVa+g40B8V/AJInkWejE/r3iE+2z+oQtHR8YSvCjuv0o1AhEcvYdyDTKCGEFvg6aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PyV1oVI0;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdI1mo43;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB1B606A321;
-	Fri, 25 Dec 2026 05:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB1B606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B34E606A327;
+	Fri, 25 Dec 2026 05:26:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B34E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PyV1oVI0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdI1mo43
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1798176368; x=1829712368;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=t5LdNUuuwiorJRkW8qxfQPiMG8SjtGK59xhAiVxkgcU=;
-  b=PyV1oVI0MxCj7/6G2BrGCiF/MfNiyMj/bdXZx4DpY+DVyFhWV/mD6qsS
-   PMoEYewZlP8yeeL6Om1jz8WFZNNT+vwmsCs3YXqKy9jgRkYPLbxKmAfQx
-   Nqn33siWuRS8ZqkKmpL1vNCW8LbGeLyTov/x2psox1ZCd4Hh5Kfpks0gZ
-   0iBnalTMnwG5+f3mJrE3vtByxO9Yr5GouLokw0xR4yVB00fAzgPpXS4uR
-   d9xHq7Q3t0cEyaW88L1ecyfLsgbvnR5g/FEqKF62VQjonLl50OWPjDnlz
-   ZoWf53TQEp2yuUcIiZ6saT+R+8nXfdCuuNjC9RHRPMMV4r5A8lZrtyWw9
+  bh=MGiVQ5zuz5lKlwrRQoJsDpeTnCfZgPi2U0mdEPLxbQA=;
+  b=LdI1mo43TElSdqpo7CLfYx/mpSq+l41bwzmtyoFwHIyvlJNCEN2p2ucD
+   49YjbsVmCp0ucA4ZE9hoyEJMVkbX9wPNBEfG3jvmcGpQc2R5hIsBkeh/+
+   61kafO6EAj5wkr7GzkabA1kvCC1ZLdxS0HOwEa5Dapiayqq1T3IAWU6g/
+   0zEu+xOhcFKL/rUV+gOl8P7rYGAm3qiFYecxYMhAd1Mk3T97fD7ILOQc5
+   omGwKqspmFkOrgdFF+7SwiIapXp3eHB9UUGc1hUWZF3nQcjRA/mjL7MJg
+   eWAPl8o4UcUMfsRYIFDZACUFNMKgAgjljkgorAdj6fXRj4hxAqUPdaEsP
    w==;
-X-CSE-ConnectionGUID: 3ajixNJrRrm16ZDTXshk1w==
-X-CSE-MsgGUID: z2KSNbxxQAyZwK1iq3X0hQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133975"
+X-CSE-ConnectionGUID: 2erfsiVESPerTbuXXiSNRA==
+X-CSE-MsgGUID: yyyuZ4XHQv+PkBiBpCm98g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133986"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7133975"
+   d="scan'208";a="7133986"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
   by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:07 -0800
-X-CSE-ConnectionGUID: +FU9Yn+fSnGxgV76rkB7IQ==
-X-CSE-MsgGUID: hF876SjiRv2/WL28WSSElA==
+X-CSE-ConnectionGUID: ++NGt6rnSfu/NXHjUDsBRw==
+X-CSE-MsgGUID: Bo9EaeirR4Cdf6YOMj6ONA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324278"
+   d="scan'208";a="21324286"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:05 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:06 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:30 +0000
-Subject: [PATCH RFC net-next 01/10] net: skbuff: Check skb_clone() result
- in __skb_tstamp_tx()
+Date: Fri, 25 Dec 2026 05:12:31 +0000
+Subject: [PATCH RFC net-next 02/10] timekeeping: Add
+ ktime_get_system_counterval()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-1-c90526c21bd4@intel.com>
+Message-Id: <20261225-auxclock_v3_netnext-v1-2-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -97,34 +97,75 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-In __skb_tstamp_tx(), skb_clone(orig_skb, GFP_ATOMIC) can return NULL
-under memory pressure. Commit 50749f2dd685 ("tcp/udp: Fix memleaks of
-sk and zerocopy skbs with TX timestamp.") added a call to
-skb_orphan_frags_rx() immediately after skb_clone(), ahead of the
-existing NULL check. Because skb_orphan_frags_rx() dereferences skb via
-skb_zcopy(), a failed clone triggers a NULL pointer dereference.
+Add and export ktime_get_system_counterval() to read the active
+timekeeper clocksource's raw cycle counter and clocksource ID into a
+struct system_counterval_t.
 
-Check that skb is non-NULL before calling skb_orphan_frags_rx().
+This allows the networking stack to perform a lightweight capture of
+the current clocksource value (struct system_counterval_t) on packet
+ingress. Later on enqueue to a socket, the clocksource is converted to
+a socket's bound clock (CLOCK_REALTIME or CLOCK_AUX) via
+get_device_system_crosststamp(). Add note in struct
+system_counterval_t kernel-doc that @use_nsecs is only set by network
+device drivers primarily to support PCIe PTM.
 
-Fixes: 50749f2dd685 ("tcp/udp: Fix memleaks of sk and zerocopy skbs with TX timestamp.")
 Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
 ---
- net/core/skbuff.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/timekeeping.h |  5 ++++-
+ kernel/time/timekeeping.c   | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5562950060c8..d1fb82f80bc1 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6200,7 +6200,7 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
- 	} else {
- 		skb = skb_clone(orig_skb, GFP_ATOMIC);
+diff --git a/include/linux/timekeeping.h b/include/linux/timekeeping.h
+index efa9442aaeef..2531a46af2bd 100644
+--- a/include/linux/timekeeping.h
++++ b/include/linux/timekeeping.h
+@@ -316,7 +316,8 @@ struct system_time_snapshot {
+  *		timekeeping code to verify comparability of two cycle values.
+  *		The default ID, CSID_GENERIC, does not identify a specific
+  *		clocksource.
+- * @use_nsecs:	@cycles is in nanoseconds.
++ * @use_nsecs:	@cycles is in nanoseconds. This field should only be set by
++ *		drivers.
+  */
+ struct system_counterval_t {
+ 	u64			cycles;
+@@ -324,6 +325,8 @@ struct system_counterval_t {
+ 	bool			use_nsecs;
+ };
  
--		if (skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
-+		if (skb && skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
- 			kfree_skb(skb);
- 			return;
- 		}
++void ktime_get_system_counterval(struct system_counterval_t *counterval);
++
+ /**
+  * struct system_device_crosststamp - system/device cross-timestamp
+  *				      (synchronized capture)
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index be72cfd2b1ca..0b9a0d25f56b 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -1127,6 +1127,23 @@ ktime_t ktime_get_raw(void)
+ }
+ EXPORT_SYMBOL_GPL(ktime_get_raw);
+ 
++/**
++ * ktime_get_system_counterval - Read the current system clocksource counter
++ * @counterval:	Pointer to struct receiving the cycle count and clocksource ID
++ *
++ * Reads the active timekeeper clocksource counter and records its clocksource
++ * ID. @counterval->use_nsecs is not initialized by this helper and should only
++ * be set by drivers.
++ */
++void ktime_get_system_counterval(struct system_counterval_t *counterval)
++{
++	struct clocksource *clock = READ_ONCE(tk_core.timekeeper.tkr_mono.clock);
++
++	counterval->cycles = clock->read(clock);
++	counterval->cs_id = clock->id;
++}
++EXPORT_SYMBOL_GPL(ktime_get_system_counterval);
++
+ /**
+  * ktime_get_ts64 - get the monotonic clock in timespec64 format
+  * @ts:		pointer to timespec variable
 
 -- 
 2.34.1
