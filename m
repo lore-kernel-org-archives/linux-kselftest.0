@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192087;
-	b=Gas/k08TrGn9DzwSNIw05BaDFGg8PXcx2rsbTKfhGJyTzSnTFgSAZX28q0ufzIcuHc21
-	 6PfYQq87YH64gGzloRUB/2zXVtVhmBtKQUgnjVHmJ9ZdII8TenUbbkVcWYsRACeqTVIFD
-	 4JquXTD4CrT2Yc55E5kvBEOn39BfOhGyuhUCwW6Q4oo3t8X29B6H/vgxYHleiTTw46CyV
-	 wM3xgX6KvxzbrCFRxVe7DJvu2U9bZWdjwY1mCoZ4Xc2hPZjN7ZFtT5saqe1XCWVUGRlQR
-	 8W2VyTUs8J4E7a5EDBpgB0q5WDi9zESv2PAoyG+JZdrYsCB7iOWV67WsRa/6YOEjNJQ==
+	t=1798192652;
+	b=uF5drh/SB8LWYfbjIdboyv1MY+K8PridCPhFBAJ8h568+tEqrdFAL2bBX2RzGUFNYzh5
+	 sgVuhy7XNnQylok0A7xbGbE3cnUYix7m42qvLcvLp7D/f6bNwZhTA3tCauO94F9GqCBr2
+	 BFQrpjO7gpzTW8JXduegcInahzh3/ES9k64qBKLk7M1Rc9PF5oPqgn7dU/CrEbseFQz5K
+	 LBISxUjTpTKxEyymt/uiGNnPdXzpiug4W1cklMxkd6vOXsRfNiMmwLiJ9s+Ldlls0IE+v
+	 iEirgwqC0Q/zhLN59/4lEv3GXd54UOwFmoqyOm2OCptqfbnTqvlmCg0ePInrk4HrZmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192087;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=8uN489WPgvBxL8xg+AnPnf5aVlNypIm5aBPoQVY27Pg=;
-	b=zdZRu4HI6rr/O6nlGLJLB7cKajxgOLGjhTZOYrUIt6U2tqOlONsa9WWMRdHoOFRC3piP
-	 F04A2BXq/+2IiXUYlwZbxmsXZ4FYP685eaVuHh4ys0yFAoUwTq7DVZzsZ6bqvHZsNq2b2
-	 uyBLaYDArqBqcKon4lzh3FHajWSAZApwuoL1dNoI6gq5l0xBTjMwghqKgL75OVfjoGqIT
-	 hmhal5X4GnqpmCTRDNGp4ct2P5oZRZLrr2Db2W+OJveG8l3Q5W525N+GhzUsfwnlbd4kS
-	 jsHDw8PIIFietTS+kAepSk5cobeiESaqu/FJUwuYEQg+RwE6nfdQCqRdf/TYwcy6KgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192652;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=94UGm1dV8IT/RWlbj+3v0Lez+h28x6/AbWr55LofHEE=;
+	b=rVvZv89TLSHzzQvzeZoAbDfHsww1FD9ZMnAY53qRn4el6ZltnpHv1ZdLJuioCzs9ghDP
+	 G/MpPxfs5nwEmAsr54xPMHeS+CrPKaAKAwXBXEYbBhEATiTvYNxmTBcw0+o/VEtT7nnmy
+	 y6JDWM8BfY0LwbjREzq75kdHMsZLEkNRkyikVkLrY732oIV2aLtrmUm93nL9bQMXM0Ble
+	 bqgHw79CBsbjZOT9Yph/T0c52vdtgqCW/2OV/r7fuCk50wjT1KvJbth4kw4MTN9EHo8HX
+	 fejAMV8ZgLoZ9lDjC/rYgPO6gu5ewzqMgiYzE49HAjHRXnYl0ZZvcEAx9OSPzrRj1tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=mxadZuki;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=RbJvO5C9;
+	arc=none smtp.remote-ip=117.135.210.9
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500AF606A320;
-	Fri, 25 Dec 2026 09:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 500AF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E97A606A31A;
+	Fri, 25 Dec 2026 09:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E97A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=mxadZuki
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=8uN489WPgvBxL8xg+AnPnf5aVlNypIm5aBPoQVY27Pg=; b=mxadZukiAQTM7ZDJ6pPauvyIA3
-	um/LufWUlCSEJJ8qsyUqnpblhoHBHOJgJzrJvrmS4OXXshPeNCC34nM91HTSJW8Lu0TpgGp19JSuW
-	kZnOAor3WzrddlpF7L3K+WL5KyDpUZFpNKaIzQ6o/YSbGFGaWjbkVnkh/uD3zD4R2BCcT3wJ/80Nw
-	FmlCTMI2Ilh9EW0GQmlwmkj5KNhemjFh+DZnlciKNXDMD804RAbUSI5lWsQq15+0Tz+AfjeOT9L3m
-	lZwncFL40I8wo1ncQHz4j0tG4/46/Irm1lONrULfUztDOFlp1W8Mwt4YtKuBPxAcajpR8fbnAAXWn
-	n5mM1gOA==;
-Received: from mailer.gwdg.de ([134.76.10.26]:48942)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-009asm-2a;
-	Fri, 25 Dec 2026 10:48:03 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh1u7-00000000MMQ-37iy;
-	Fri, 25 Dec 2026 10:48:03 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Fri, 25 Dec
- 2026 10:48:03 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <shuah@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 2/3] KVM: nVMX: Track a full PML buffer in the page fault, not in the vCPU
-Date: Fri, 25 Dec 2026 10:47:50 +0100
-Message-ID: <20261225094751.4022948-3-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=RbJvO5C9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=94
+	UGm1dV8IT/RWlbj+3v0Lez+h28x6/AbWr55LofHEE=; b=RbJvO5C9sYLsD5hr7m
+	FuCuS4mWi85m9JlM+RdTufzwnUDJmyBBpacm9Iv9wLA37WgDC5+DDNnlbnOuILR3
+	QvImz31o/0PzhmalijPxaxmUkh1N33f5sAZf3APt2A8D85ZKTJwArbxrXFlGv9eq
+	71pq9KsqafIVbmUyEiPno9tlA=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X63ePS5rMwWxCg--.17277S3;
+	Fri, 25 Dec 2026 17:56:49 +0800 (CST)
+From: Linkui Xiao <xiaolinkui@126.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: willemb@google.com,
+	shuah@kernel.org,
+	sd@queasysnail.net,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	xiaolinkui@kylinos.cn
+Subject: [PATCH net v3 1/3] vlan: saturate VLAN_HLEN subtraction in the MTU limit
+Date: Fri, 25 Dec 2026 17:56:42 +0800
+Message-Id: <20261225095644.186852-2-xiaolinkui@126.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261225095644.186852-1-xiaolinkui@126.com>
+References: <20261225095644.186852-1-xiaolinkui@126.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,129 +72,104 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-FMZ-05.um.gwdg.de (10.108.142.64) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+X-CM-TRANSID:_____wD3X63ePS5rMwWxCg--.17277S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr17Zw4DXw4fJr4kZF1xAFb_yoW5KF4kpr
+	yDAF47XrWktF9Yvw1v9an5WF4SqF4kt3y0yrn0y3WFyw4UXFySqFW8Ka9xGr1jvFWkWFy3
+	tFsrZr4jkF4DKF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uyc_-UUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBqQHtxGsuPeGdUwAA3W
 
-Pass the information that L1's PML buffer is full along with the rest of
-the page fault, instead of storing it in the vCPU.  The flag in the vCPU is
-reset only when the fault is injected into L1, but not all users of the
-page walker do that:
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
- - emulator_cmpxchg_emulated() ignores the fault and falls back to a plain
-   write, which translates the address again.  The second walk finds the
-   flag still set, and the WARN in nested_vmx_write_pml_buffer() fires.  L2
-   can trigger it with a locked instruction on emulated MMIO.
+vlan_dev_change_mtu() and vlan_newlink() compute the largest MTU a VLAN
+may use over its lower device as real_dev->mtu - VLAN_HLEN when the
+lower device cannot offload the VLAN header (macsec). The subtraction
+is unsigned and does not saturate.
 
- - load_pdptrs() and KVM_TRANSLATE drop the fault for good, i.e. leave the
-   flag set.  The next EPT Violation that KVM reflects to L1 is then
-   reported as PML-full, even if L1 has stopped using PML by then.
+macsec sets min_mtu to 0 and macsec_change_mtu() only checks the upper
+bound, so the lower MTU can legitimately end up at or below VLAN_HLEN:
 
-Remove the WARN along with the flag, there's nothing left to go stale.
+  ip link set macsec0 mtu 2
+  ip link add link macsec0 name v type vlan id 10
 
-Fixes: c5f983f6e845 ("nVMX: Implement emulated Page Modification Logging")
-Cc: stable@vger.kernel.org
+v then gets MTU 4294967294 (0xfffffffe), above its own max_mtu of
+ETH_MAX_MTU, and "ip link set v mtu 9000" passes the -ERANGE check as
+well. Both values were confirmed on an unpatched kernel.
+
+Add a vlan_max_mtu() helper in vlan.h that performs the
+netif_reduces_vlan_mtu() check and saturates the subtraction at 0, and
+use it in both places. A VLAN created over such a macsec device now
+gets MTU 0, and oversized manual MTU changes are rejected with
+-ERANGE. The two propagation paths are converted to the helper by the
+next patch, so all four sites compute the limit the same way.
+
+The wrap was confirmed with the reproducer above. The fix was
+developed with the help of an AI coding assistant (Codex CLI). Build
+tested; the selftest in patch 3 covers this case and fails on an
+unpatched kernel.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+Fixes: 18d3df3eab23 ("vlan: use a valid default mtu value for vlan over macsec")
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
 ---
- arch/x86/kvm/kvm_emulate.h     |  1 +
- arch/x86/kvm/mmu/paging_tmpl.h |  6 +++++-
- arch/x86/kvm/vmx/nested.c      | 11 ++---------
- arch/x86/kvm/vmx/vmx.h         |  1 -
- 4 files changed, 8 insertions(+), 11 deletions(-)
+ net/8021q/vlan.h         | 10 ++++++++++
+ net/8021q/vlan_dev.c     |  5 +----
+ net/8021q/vlan_netlink.c |  3 +--
+ 3 files changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/arch/x86/kvm/kvm_emulate.h b/arch/x86/kvm/kvm_emulate.h
-index c4bd50a28e8a7..ba1e913f24750 100644
---- a/arch/x86/kvm/kvm_emulate.h
-+++ b/arch/x86/kvm/kvm_emulate.h
-@@ -24,6 +24,7 @@ struct x86_exception {
- 	bool error_code_valid;
- 	u64 error_code;
- 	bool nested_page_fault;
-+	bool nested_pml_full;
- 	union {
- 		u64 address; /* cr2 or nested page fault gpa */
- 		unsigned long dr6;
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 939a10fc11107..1afe048da6521 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -235,8 +235,10 @@ static int FNAME(update_accessed_dirty_bits)(struct kvm_vcpu *vcpu,
- 				!(pte & PT_GUEST_DIRTY_MASK)) {
- 			trace_kvm_mmu_set_dirty_bit(table_gfn, index, sizeof(pte));
- #if PTTYPE == PTTYPE_EPT
--			if (kvm_nested_call(write_log_dirty)(vcpu, addr))
-+			if (kvm_nested_call(write_log_dirty)(vcpu, addr)) {
-+				walker->fault.nested_pml_full = true;
- 				return -EINVAL;
-+			}
- #endif
- 			pte |= PT_GUEST_DIRTY_MASK;
- 		}
-@@ -347,6 +349,8 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 	might_sleep();
+diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+index 4930e6e86109..c23704e2a04b 100644
+--- a/net/8021q/vlan.h
++++ b/net/8021q/vlan.h
+@@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
+ 	return 0;
+ }
  
- 	trace_kvm_mmu_pagetable_walk(addr, access);
++static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
++{
++	unsigned int max_mtu = real_dev->mtu;
 +
-+	walker->fault.nested_pml_full = false;
- retry_walk:
- 	walker->level = w->cpu_role.base.level;
- 	pte           = kvm_mmu_get_guest_pgd(vcpu, w);
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 05a2272ebc523..49fdf3a018d88 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -432,9 +432,8 @@ static void nested_ept_inject_page_fault(struct kvm_vcpu *vcpu,
- 	unsigned long exit_qualification;
- 	u32 vm_exit_reason;
- 
--	if (vmx->nested.pml_full) {
-+	if (fault->nested_pml_full) {
- 		vm_exit_reason = EXIT_REASON_PML_FULL;
--		vmx->nested.pml_full = false;
- 
- 		/*
- 		 * If the fault came from hardware, the VM-Exit from L2 must
-@@ -3509,15 +3508,11 @@ static bool vmx_get_nested_state_pages(struct kvm_vcpu *vcpu)
- static int nested_vmx_write_pml_buffer(struct kvm_vcpu *vcpu, gpa_t gpa)
++	if (netif_reduces_vlan_mtu(real_dev))
++		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
++
++	return max_mtu;
++}
++
+ #define vlan_group_for_each_dev(grp, i, dev) \
+ 	for ((i) = 0; i < VLAN_PROTO_NUM * VLAN_N_VID; i++) \
+ 		if (((dev) = __vlan_group_get_device((grp), (i) / VLAN_N_VID, \
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 401ae08f16f4..c51a6b9b1256 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
+ static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
  {
- 	struct vmcs12 *vmcs12;
--	struct vcpu_vmx *vmx = to_vmx(vcpu);
- 	gpa_t dst;
+ 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+-	unsigned int max_mtu = real_dev->mtu;
  
- 	if (WARN_ON_ONCE(!is_guest_mode(vcpu)))
- 		return 0;
+-	if (netif_reduces_vlan_mtu(real_dev))
+-		max_mtu -= VLAN_HLEN;
+-	if (max_mtu < new_mtu)
++	if (vlan_max_mtu(real_dev) < new_mtu)
+ 		return -ERANGE;
  
--	if (WARN_ON_ONCE(vmx->nested.pml_full))
--		return 1;
--
- 	/*
- 	 * Check if PML is enabled for the nested guest. Whether eptp bit 6 is
- 	 * set is already checked as part of A/D emulation.
-@@ -3526,10 +3521,8 @@ static int nested_vmx_write_pml_buffer(struct kvm_vcpu *vcpu, gpa_t gpa)
- 	if (!nested_cpu_has_pml(vmcs12))
- 		return 0;
+ 	WRITE_ONCE(dev->mtu, new_mtu);
+diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+index 8c0c33cff453..47fdb14fe086 100644
+--- a/net/8021q/vlan_netlink.c
++++ b/net/8021q/vlan_netlink.c
+@@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
+ 	if (err < 0)
+ 		return err;
  
--	if (vmcs12->guest_pml_index >= PML_LOG_NR_ENTRIES) {
--		vmx->nested.pml_full = true;
-+	if (vmcs12->guest_pml_index >= PML_LOG_NR_ENTRIES)
- 		return 1;
--	}
- 
- 	gpa &= ~0xFFFull;
- 	dst = vmcs12->pml_address + sizeof(u64) * vmcs12->guest_pml_index;
-diff --git a/arch/x86/kvm/vmx/vmx.h b/arch/x86/kvm/vmx/vmx.h
-index 144ccf31be619..a3f35b8802174 100644
---- a/arch/x86/kvm/vmx/vmx.h
-+++ b/arch/x86/kvm/vmx/vmx.h
-@@ -74,7 +74,6 @@ struct nested_vmx {
- 	/* Has the level1 guest done vmxon? */
- 	bool vmxon;
- 	gpa_t vmxon_ptr;
--	bool pml_full;
- 
- 	/* The guest-physical address of the current VMCS L1 keeps for L2 */
- 	gpa_t current_vmptr;
+-	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+-						     real_dev->mtu;
++	max_mtu = vlan_max_mtu(real_dev);
+ 	if (!tb[IFLA_MTU])
+ 		dev->mtu = max_mtu;
+ 	else if (dev->mtu > max_mtu)
 -- 
-2.34.1
+2.25.1
 
