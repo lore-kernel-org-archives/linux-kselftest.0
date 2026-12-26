@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798312451;
-	b=yzFdlmhR4/xWBg7nL0z1qKUNqN9gB9H5NgcpGLsSStoGZFhrPkAvN8EMOFgCd2KytiXc
-	 RqshTa5YyVjmDsTP8Hv3MMDbyuiO5uH/6IqFyDL/FvanGYDMRS0zAJfkleV0vAGvNooOK
-	 w4ReMs717fUPEh1l/PwZKi3xgL0JbV9t7Px3vBZIkH5vMn3PA/RXZtjhLN1Luc+Ks5GkB
-	 liNsEx7jCjswDud4ljCNIttZmbFMzMr1n+9+UZ8mvwFaLbW07fh9vIsS2f8Bg/SoCfr5d
-	 wh6i3I9m7wHu9J9Rx18vL/AIhuIvnp8zkwEW1INds9YTvkaaRbrN6WAWbfqedF70kOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312451;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pKq0weN2bbGD2tsHdA6uu29ZxbeEwezZ+muUSJ5Y+OI=;
-	b=tfV3I2eU83kaIaNri9jxjsV/Bv/tY018Y4xEazxb2s3EvSezJmom6P1yYl5TmhrwYGvt
-	 8pDAkYY94xgGpeLt931/zKqsFbYDnbDHSKhK5bEHh8c79hhy5uEZHyQSZ+t0fv/U0Tn5A
-	 naz6tvi8lBP1BWFUX/KKnfRpfma3ekU6GKJQCZvsse7DD4B+qhRUX+GqO5lu54Bx1lNef
-	 0BuSuAnt6EeotFd0AvBAJParhM8sgT4l3ufHs0Ib7gxLkAkEDzs8DEKjryd3bmDQVg2bo
-	 OA9WqGECJro5t51hBI7WYGgxqOHKVgZHb+5RAlnzQNuCwc9syPnOi80UvluScrz6zmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VjWdWID3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798312657;
+	b=lvmJHl+SgR2WDrJny3rB/jv+A0EPghui7CBF5W6UDwVQvgTdsQwY+JAb/alumNpOMzUE
+	 b74olqC6AxFBNADuLmmqL/vGB6Hz8XGHEG+Xirbqg9zLfFSycDxMMjm9uEsgXIiGXqgvZ
+	 E4FbVv63o502eCfxanRPZ4liw23JlczbrR9WTI6A08WMnthFjGRqLvenxpYwvdha9wrsD
+	 crVhmRMQIgyTxl2DhOGecopn1nCY93JecmxR5mSIbRylA9MKveqZQwt6BvckRHeKVyTMn
+	 eI6ubIlrkWFxZnMiTREAuxwwPtoH9yKVU9blsd0enAmpGj5klXc+JJ3mBbaMz25ocXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312657;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=4nbkdl5pVZ6ihvdORg1srJ1mie2swuHuriewFDbUJjI=;
+	b=Nv7Sm/KX2zRxrj49DytlwF0jlWoNEfl6IcYdAbLjEVZ9CEOpiD49+HB+GnK/TlJI7xOg
+	 A+gNjAg+DWf6xq35BN0akiGULfqVg7b0pPFNXqsorPmyANqgpOzp5Km4IgDTxwjxOEdrr
+	 kXzWFd4TVQt8ujfj4UMcm23EWT7B4cwyELBHA3+0MmnlFwbpu7JH3AtznUlEImzW487K3
+	 Gppc2VHiQHlmryV0PzPjjd5sHLQ70vKgLc65VtYGH6ndU0J7M6Bz/8nQGwmYF2PjAueNL
+	 d6SXKeWJNLmvANCCiIUSgWv6cmpqjX7g87qyiZuAgy07mM7IzIfxMvjr0vc9/L6PEYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iterationlab.io;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD29606A320
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD29606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VjWdWID3
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681ead3b7d8so3597355d50.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:14:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798312449; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NtQwYlyP/COGklXl5aXCRNGQr3IzDesTDJPttt6k36yhvyG4ri3p5oKKGBedpDtzvL
-         q1Aybw87RDkJT6rV/ygu6qtOzJreC+UihXJizKlVDYYZekUg28efUFARhT7oC/255CNy
-         vIhV9y0D77QAlLP+pIyR4nNohYEMybmkhHA4zJuW3k60M/DJMGjUkJInJUNd62QH1N9Y
-         8uNeYHPCOspLysskpg6NB1TzFGoNw/hqv1AXW35jl396PvM09ggxSYUmX+4Ou2PaseOs
-         0wju5nATq05HYz2/iqWByKaAklZ7FmG6IJl/cJNEd9jpbllg6Btc6B7bO7RGwnYlXkC4
-         XB3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pKq0weN2bbGD2tsHdA6uu29ZxbeEwezZ+muUSJ5Y+OI=;
-        fh=SfRnm16Ga//K+JVUjNmxhnMoyBz93iMRcAEQxn6VtIA=;
-        b=TnNUrF84hfAXeGFpO/66tbDDo+p2BupQbHkD6YsXA0FuOKwdCqeNL0a4HVo5VFwMc7
-         PmfkBpusPpEBP4D60+OpKYf7DGyzpcP2DmC4o7Jh6Bw4X0UYRNTRFs+EhLY/wrV9EzOb
-         RS3SvcIQslM9GwPDbO2n6E4Q+2itErdgiAplUGPGqwhd9hwIWpogZyOS5QHeKS2rLc+g
-         EtxlPKaxnnNT7wifsIIx0xLrPU0MhMMqlk77wZW7eEKAbdbLg9kAaTpUiUg4Nd/Nt49Z
-         RSnKn6j0yr9KnCGyIm8cVrE6tx6XnSFOkNHaP0qjMHqh6vKEj7KC9pCNh9IR/DyonMW7
-         e7ag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798312449; x=1798917249; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pKq0weN2bbGD2tsHdA6uu29ZxbeEwezZ+muUSJ5Y+OI=;
-        b=VjWdWID3fQKUwQnJIzMB6kZeMtv+jhfzbEyTGpvNY25PD+fsyBWhWiBWkJ6weEryBz
-         HADKh9Z9Cm3cgZIKEQjqMw3qKCAnrYbCRFJo7y0Mp0868gwmZjPFaCqsB9PtkHqT/TsR
-         gUoafwpZhEoxwy+9v4JDOqW2UPMYAqIfrPpf0=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD3606A31A
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BD3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iterationlab.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-866c37181a4so460625a34.2
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:17:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798312449; x=1798917249;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pKq0weN2bbGD2tsHdA6uu29ZxbeEwezZ+muUSJ5Y+OI=;
-        b=tkcdAPggWe1P6NShYTP8QAQxx4VAA+Ls5f5Xi+uTjEruRiTJ9Zs0vhRHcqBRCXqDZS
-         Til4RGQjOS1Cdp30KBTInaeQLbRmLvXwhFTi2StVm+lnA9eIM7btgY8x4tIwClEeHrGZ
-         kcmgFR8UOvD4p5GLvCd3mQ/b2jvTTgcT0qITpxyzIvllW5xG6CpEq7dUYbNgkTPnkbPe
-         n5SnDrBcLRTlOWTZnHLNHpiCXppk46iCMICAgFOpvKVugfA+uRlnwCUceYjJeOzn1ldI
-         4gGj0+k8ntyiVN7K8DNS2kd2PNfRUzZTTzHDr+NjP0/5ap60xzZRTAAJpGHFneeLQ6Q4
-         Jceg==
-X-Forwarded-Encrypted: i=1; AL+hErE9O1wL8vSY6/ynJW9685lHUZIYxMVf3uzsBzXIvcEQEnP1jNURjlGPBFmPXvCVFht1eddS7P42bFIblFsY1Uc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2YsBKlsfk0LoFO+rjEiPhBSpk6MWKKANNDU/ophxWSwQGAUVh
-	heYGTveat7r4OTU0gCVk8lGPkI4d0sUX8K1+RZOzc4+nZTNkWm7YHHURlkJwAaUCLqpckF38ieo
-	n0mZgJ5OkZ2MSOr0cxrRVnvB+qWtJLtrTVdYCZDsY
-X-Gm-Gg: AZFdTZehL2d10tpU3SyKmNKyQS+hXUImMa1xFkZt7PRD6Vd6Mlmw8gC2MNFdn0VZ4uP
-	6EKwnRLtg0DoJTna3d0yYk4dIufOh175gfwVjPlyVikNQ2/6VCeckWLvTbxjoXk9kEwMhg1EqxD
-	brB5vFMOFAnW774ARJ+/D+fxVPLq3Lc53e757OeMdT5VfoyfRVURaTiqltK0yVgrhFYGZdhw1Rb
-	H3oLZZDDb0PYHN7Ju+xKKb2iO2XdtzOJ6yweTjpgsErLPnXSKNKSaMAmpvK3TsAK3IUMOE1zRsx
-	UBstF9MpTZ4716GuppRT5+qoDjNqw95wnYcbpvHWgRJdTVmV5T0rd1pr2ASgMo1qPZ5od9tVomP
-	/tHAnkcW8aoPxhSI3yjzOmwVFNiVOLmdySPjRqwSlgx9cp9jiJGheE9bWK6Uv0qi7Po6CNVbEWg
-	==
-X-Received: by 2002:a05:690e:408c:b0:682:2cd0:7b83 with SMTP id
- 956f58d0204a3-6822cd086b4mr2031711d50.133.1798312449174; Sat, 26 Dec 2026
- 11:14:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798312656; x=1798917456;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4nbkdl5pVZ6ihvdORg1srJ1mie2swuHuriewFDbUJjI=;
+        b=vbqxT7YjNWE1XvYuGbLSX3LOO5OAJKI40S8SkhLNAIKeYjjpdke9splncPVpT9VRor
+         zhQaG2r+GTyCG4Y3uA/uCabBkw49J85GmHAXDr4uHgTg0aLUAskUBcgRjNQO0ptUqz4k
+         kXrM7FGWL7yYJsrQVoIyBbVnvc8Y1KG94CkPr+ttkTV50OPLaEO+bTojBkBeJ/D+7TQP
+         LzpDo2H7VRibWpyEjKwA4icOOe22im0dGA5e7IdZk+mFfvXnxQHNNtdx7P4jOdDS5yVX
+         E32JX87+5OvRz29zT/M4YvHELCOfrTRGgi/AruG8q1v5OH9PKlHXx8+aRUWdgjaHACI9
+         LRfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEs9DhogLoo3ZtPlM9OgIBADOhfYKglkWfDkNjVuRLxRJwVZv5eI7rLALffvPIYlZQWI0ND4HDooHyJczAxvuA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnoAZg88oPgu/99kO+o/A0ZAfwzsLYBZMAwHobTWOvL6W8Zeoy
+	AS1oDAxF2z+14u7hIeCyIxHKcLQAQtctBrm7bUjUWPCOyg+X05SgMrXd2V6xwoSgF1A=
+X-Gm-Gg: AZFdTZf+grikn9/ucWbhBynfsAVOrOMoBtsCRng6oS12rFtcLZ5x2lkWlUhTLbvyesF
+	Rft0NG00o82QStwqgckoW+KGuZEMqp6KyL6xxz1JO14AfRoUehLW+FxjXOWdrYu9uM+ilpjPuSb
+	r4aWKzXMY5sKSnVzND7+8M0gxGhd16E6kty2YtxgdvjTxHVz3Iww20mra1qxq9QI/5l4IhCJ2rG
+	W9+eXhpw9TO9/fc06AAXfyyDLHiBHb7rjtINIGUcgWhhFFZuT3PP2Coq9MMU9R6/3UX4GmyjsgK
+	Tty5jYVB26MmsCmqF6mih644xlptT/7J1ccIPwM+9v55jz/ut9IgD2F8G+Sin3g0Q4mXZDwN33X
+	TnWXMXo0GI2aZs1ysnd+MeHFCF6dX+mHXA2gI4y+rZxaj+r0ezQxYa+XcWYdLnDVxRAySR9lxOT
+	9jHfk+VN8Bar7PidigEE0gQXq7WkN3q0UQ/kn/TLYIY5GWiaIyxdCzha45UV5FL8BWGeKGFrwZh
+	OryPdFtFoiWdIO1upqXDUuWnwTfUS+NlshyyOmoh/kyB8r5q53YPH4e5mgCpNcMrH3UfTETrJ17
+	K73ZttbpMvjkB8AVTs0eNWzpfshGYY/OKLc82WWT5ScxrOPIuiQnV4VgMWoq5mnNX9l4/w/+N2Q
+	/r4CfAR8xo1I5duevwyaozmDiv/6UF7aJaDGkq4g+SDvaO60MdBdiosHaMTCvw+M7cTZppNah19
+	L27C0cFtA=
+X-Received: by 2002:a05:6808:c233:b0:572:61c7:bee2 with SMTP id 5614622812f47-5899b58ec58mr11876118b6e.1.1798312656356;
+        Sat, 26 Dec 2026 11:17:36 -0800 (PST)
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com. [209.85.161.54])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm16579684b6e.11.2026.12.26.11.17.35
+        for <linux-kselftest@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 11:17:35 -0800 (PST)
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-7401ba7613aso852308eaf.2
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:17:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGElxFVf8JLPoSwjauASEDqv27OGXLZNDj8AEna++KtJgH7wusG+bB7u1TNmjlqtsQNZ9pshvD6mmU94f9a3yE=@vger.kernel.org
+X-Received: by 2002:a05:6820:5618:20b0:71c:56d0:be8f with SMTP id
+ 006d021491bc7-73ac8df15b2mr8367136eaf.81.1798312655372; Sat, 26 Dec 2026
+ 11:17:35 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,42 +82,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com> <tencent_A2C759C88A03DCDEEED7A82AAC5E69794E0A@qq.com>
-In-Reply-To: <tencent_A2C759C88A03DCDEEED7A82AAC5E69794E0A@qq.com>
-From: Victor Nogueira <victor@mojatatu.com>
-Date: Sat, 26 Dec 2026 16:13:57 -0300
-X-Gm-Features: Aa3M54ocAYdf6EB_eKiYwOrjMeGTsLfQ2vecDrxkm9PrKon8Vu_1NT1WrwW0CB8
-Message-ID: <CA+NMeC9OD9XDSc+7p+ipYiVomom-PpJNfseHhOooQr_sbnr7bQ@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/2] selftests: tc-testing: add qfq reentrant
- qlen_notify tests
-To: pikaball <pikaball@foxmail.com>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261226151801.371978-1-aaron.ilift@gmail.com>
+ <20261226151801.371978-3-aaron.ilift@gmail.com> <CABdmKX3WemV1ZwPCp8p9dfgTnmtGoNqNg_oGYLNK_M-9uM0LdA@mail.gmail.com>
+In-Reply-To: <CABdmKX3WemV1ZwPCp8p9dfgTnmtGoNqNg_oGYLNK_M-9uM0LdA@mail.gmail.com>
+From: Aaron <aaron@iterationlab.io>
+Date: Sat, 26 Dec 2026 19:17:23 +0000
+X-Gmail-Original-Message-ID: <CAPBNqWuPwt0Eg_rzFxOGTryB0J-4FsO_WECvLb81VeLP-XiTQw@mail.gmail.com>
+X-Gm-Features: Aa3M54pwItaseE2QyZ-Bm65f4BWVaQEvffHTPFWz48VthftJtxzmFdHAiiJqzew
+Message-ID: <CAPBNqWuPwt0Eg_rzFxOGTryB0J-4FsO_WECvLb81VeLP-XiTQw@mail.gmail.com>
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test a retry in the dmabuf iterator
+To: "T.J. Mercier" <tjmercier@google.com>
+Cc: Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+	Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 10:33=E2=80=AFAM pikaball <pikaball@foxmail.com> wr=
-ote:
+On Sat, Dec 26, 2026 at 6:38 PM T.J. Mercier <tjmercier@google.com> wrote:
+> > +static void subtest_dmabuf_iter_check_retry(struct dmabuf_iter *skel)
+> > +{
+> > +       int iter_fd, runs;
+> > +       char buf;
+> > +
+> > +       iter_fd = bpf_iter_create(bpf_link__fd(skel->links.dmabuf_retry));
+> > +       if (!ASSERT_OK_FD(iter_fd, "iter_create"))
+> > +               return;
+> > +
+> > +       ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), -1, "read with retry");
+> > +       ASSERT_EQ(errno, EAGAIN, "errno");
+> > +       ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), 0, "read to the end");
+> > +       runs = skel->bss->runs;
 >
-> Add two tdc regression tests (7e31 and 7e32) to qfq.json covering
-> synchronous reentrant qfq_qlen_notify() triggered when a child qdisc
-> (netem delay feeding a zero-limit pfifo) drops its last packet during
-> qfq_peek_skb():
+> How about adding a named constant like NUM_TEST_BUFFERS and doing this
+> as well here: ASSERT_GE(runs, NUM_TEST_BUFFERS + 1, "runs")
 >
-> - 7e31: one remaining active aggregate (triggers NULL pointer
->   dereference in qfq_dequeue() on unpatched kernels).
-> - 7e32: multiple remaining active aggregates (strands an unlinked
->   aggregate and triggers a LIST_POISON2 GPF in qfq_deactivate_agg()
->   when deleting the stranded class's child qdisc on unpatched kernels).
->
-> Verified in QEMU (KASAN + CONFIG_DEBUG_NET) with tdc.py: both cases
-> reproduce their respective panics before patch 1/2 and pass alongside
-> the existing non-scapy qfq.json tests after patch 1/2.
->
-> Signed-off-by: pikaball <pikaball@foxmail.com>
+> If the retry hit EOF without resuming for some reason, the test would
+> still pass without it.
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Good catch, I'll add that in v2. Thanks for the review.
