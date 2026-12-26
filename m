@@ -1,112 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312768;
-	b=s1TJlirHkUzYkxgBCemglUqWvjtokdBOdUM1oHNjovuOmmDkd2+ZLn7nrE5ieVR+80Xn
-	 pBSeFwtFuY/wdb+NmxZmOW0xccNHqxqVRAHMIEPRzgl8GMI3jiMaOovngLQYLHQI08K8G
-	 vaOAfKUdZxJGXVk7wWclio5VQVYipGbLoRX5ive4U0ppn85yBQfovNlgQx7wvSHvMuW1C
-	 f5vUGdJCV8jVPRhepjSCpgd44+mdP/HEISsJrwynYLSXrItw4qrcmoVrV6epuxIL9Cdfw
-	 CLyaRvei9h1K7ayT/ubqAMdXefK+kEy3E6SwFN20ydbRRC9sBvgMy6gQ9rcoA7MAKPA==
+	t=1798314306;
+	b=UmvgwbRrpsw2gbgz42qDmT4M0cZFHzM/ogLfRwLTBpH/vIyLhLi8jWjDyhDuiQuxUy/8
+	 fkjgPabYGlTTZsw7dacpM7iEcArnsGH1wqj/tu894mpB8iaC6jNZT9iDSnVBGSAUKmzRR
+	 wZUffKQIkv2GdKZndzYbLtklSiIoqBqxXRTflfpKFYLUmxVDz+bmLjQ4M3L2gQHKIe5Ij
+	 eTsqAcme8NPh3qJEKtEj2uewKHC+lSLvjnxYGoOA1X3clyNZQpNb72bCImXWYoEW1DezO
+	 WOB3OASpiTLzOtkAgbj/8CmqXYVM4giMQE1tRDI8II9T9Z9j/crav4XW8rWhnhFwiNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=swDOW1kNwRWCGqF+fjz8HVQxk/+Ih7dhq7DXFAtGzEQ=;
-	b=oTxPC7iIf1NBhWJTd9OdbwVuN+p9zGei+RrhTKBinFzBI/rkuJqKu5zM6BFLBTCsWU22
-	 y5UyDLM8yCGse4FXikQZppMz0vEhsf1nBuGwVxRtg6tsBlMONQtJwzRqKEMrUDv1xhMao
-	 qBRepys2H6bXYu8w/8C8mFhpxJVY4H29cXd37fid5P4HqkwXsofIhCiu4KO06CsvxKpCa
-	 KgPob8xlRc9A6sZfD6crxF2m3qSAAXaFJJjbIUeoYk1M/Eh+uomUjgu/UKAUE4QudZwol
-	 CVLTX9E66i325HKXMBwebsMeSFuCn8ELC7v0UBqVn6awYxQDsPyhO6CqbGhCRUTHyAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798314306;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis;
+	bh=yKfcUi7MDkr6FYOTxJX9Inu0GpQpA7OViujjYxCw3zE=;
+	b=r1wy26O8p0M4ZB4YeNtSpSBKlumwI+QrjK+v24NdMWTZgbubKE7zfEspAID9g3nTrU0M
+	 rAxSsAJlaGO099wGwtDsLqeUXlfHq4WMReOhwKYOanKqO2A4b2PUDJ1sg+yhkSz0Lvpbu
+	 Q2yMHq4+3AX0oqmbxrUv/xHA/Jj6OTz5NcHu+FXNRVS+O+VvpUa7klUUXXyAPGd12i0IA
+	 e08g4nxwehq4v1gMiPsjQDick/qqEXOJxMcGfvocYO27Fg55HY1HMkvU4yfL+FLQvJ9mZ
+	 5WZhit0XmXSqRhlU/ImAbX7qP/ru2gHQn9I7M9AzClcdev88K+cpUDEkhyvJvJwBwFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlGNOEJd;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=01ydY+mg;
+	arc=none smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CE2606A321
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08CE2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A62606A323;
+	Sat, 26 Dec 2026 19:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A62606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wlGNOEJd
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso2699655f8f.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:19:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798312766; x=1798917566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=swDOW1kNwRWCGqF+fjz8HVQxk/+Ih7dhq7DXFAtGzEQ=;
-        b=wlGNOEJdGvF43q2ejiMdefsDePC6H3s+ZgOJkCZYuYFGxZkt2DjxWUDUm8Rliu1ukG
-         dQZFVedK8i9cADsqLQ/cg2UZFcQWlczHDkenGdK+eaqSMfJVGeyPWtcIddkDrHG0MXB3
-         a0Wc02L+ogdHyaec1g6L/TpQ2cUNMUUnIs8Go3J6yByQcqr4AZGxgBjlzszQrz1VNCNF
-         STf1ev6+NvB0sVSuRkqKJhkeLasmJnlicGgTG4CDCNmoHQXeJEEUu8/TFuMetpKCboTN
-         sSMo1vzLxxfvkS4/8pVbt5FGcg2IjQtn1QfP+TiwlMw0uiGnkghdDFn1+R3EXL0Iy/Uj
-         Imcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798312766; x=1798917566;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=swDOW1kNwRWCGqF+fjz8HVQxk/+Ih7dhq7DXFAtGzEQ=;
-        b=j0gvZjUigk8Gpwk/kqozVkxczl7SKH85xaNi/cIPh2EYtQvx//Sm4j5tq+UKLGHGOa
-         yqY3EToSPkmoyBvDbsHM+kF+j0zv/u6JuZqivGxI4vKksPr2SY6Vm3pgtfCM1/t/oNaw
-         O24V6fvAPlK/Z+lFrHPf2O54/V52NFg09fkeP8DLkbJMSU4hR1dhDrmJlGp19cMcRtgs
-         C9s/M0ahK5NHRy0w9TsjgLidsm/GCLO94d3VN6Dxg+7nBgGBpFZ/Pd6g4Nw2W9jtk6la
-         bWOO9pBXvjBlQnHeUnr4zjKp+6XB6KUlXPO3uLhgwn4P8QiBSVE3N8m9kXIaHJ6ZKv/T
-         AEjw==
-X-Forwarded-Encrypted: i=1; AL+hErECtqz3VqCH8pbOzXtX3DwHdnrfBaaZ1KAeyT8t9BBs1OrGjIiHZf7tFsDzlKuXdnhpbQOQTBKmlwgu+9Byb1k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaANGtGvV4XR362bGQOSawsTSBatogj+01oBhXioM+q7SbU3hz
-	nQF8neZv9Xfe04W9VE1mNiL5cMcvSBpEusWnTruMiZ/ePPdOBS2klWVh
-X-Gm-Gg: AZFdTZcFOqpjA10V2Kd+4KSDVaJAafSfd9L6956Sf2pAFrQj7PapCJZqd0gAemLrVr/
-	v3RF8b7dFFXfb8nV8cDSEDI52MxQ/da7+q7RRloImyngLcTcmMVHGByJDwcyBrXj4VKuYIEtXLR
-	kC/NyER+SESPP/EWC1coKQu4vyBz37thlPGQpF5yNqM3FXvZLExYyOMz+CbeeTuQVxEMike7j1S
-	+9DI80A3OOBWqS5pMSzXNFYsU9tu0A9bC/9otG+krZQ4Z8sGFTFm/5GwlKhCQS1fGEPgae07+E8
-	DnoUKkMBnx1GSvKGzGI4bP8kQCyG/BQICeWdMIbuKgmJnE8I72uELo0VZJtf1itA8k9Oh01V7r+
-	uSI9j8uX+Ud/ICocawlvWkvRg+yUQDGLROTSakkBGmTYZOFbMr6L7XDJ/6rohRoW2G9j62f8YQS
-	a+3ISc3Csr2JTz+/ZcPnbvUf5RQtLKTX0HeEG+BfGmPYSDXch6C3WW4z9NKATFhvsNE/Ttdx0M/
-	zMv8tuqD+gx8JcDJV9BuTXfr7yB+ukXaFzabwl9ctlcx4p4sv9TcLih67nBZ6gRhcBxcP3Z03Ep
-	cbKslCA1aMpCLmAQmp4HMejS4ri7dGyv7Dsvnq505ecUvOWZkjyJYLht2J8xTS2z1E3opKp3QZV
-	G7DOw9zpOJtvyboRojMfUe1GRQJMXhggTwMI=
-X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr198516745e9.1.1798312766431;
-        Sat, 26 Dec 2026 11:19:26 -0800 (PST)
-Received: from al ([2a00:23ee:21a0:712:7c93:4d67:a40c:a0df])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm42087355f8f.6.2026.12.26.11.19.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:19:26 -0800 (PST)
-From: Aaron Lloyd <aaron.ilift@gmail.com>
-To: "T.J. Mercier" <tjmercier@google.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Sumit Semwal <sumits@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Qiliang Yuan <odys.yuan@gmail.com>,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Test a retry in the dmabuf iterator
-Date: Sat, 26 Dec 2026 19:19:06 +0000
-Message-ID: <20261226191906.37326-3-aaron.ilift@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226191906.37326-1-aaron.ilift@gmail.com>
-References: <20261226191906.37326-1-aaron.ilift@gmail.com>
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=01ydY+mg
+Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQJKmIE999581;
+	Sat, 26 Dec 2026 19:44:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=corp-2026-11-19; bh=yKfcUi7MDkr6FYOTxJX9Inu0GpQpA
+	7OViujjYxCw3zE=; b=01ydY+mgfJQw7sBd9E17kcDCyjYsOCUS+qi73vvk/QgMQ
+	BsvH4Oys/nXCq8f+Qsdxv0qWX9OuaYI8sIK8yJ2Ujokc6ltWzgekao4Ylw2M4+ft
+	lG/vRh+p2Jo/v4EAYS3IuUvWM0DJoVFTMCPM+3pPp6AvMziwTDyoXUXjRTwZ1tcC
+	Ub8ZQMQBQ+16zMYvkOoE6nkXRWWmLl+WTBKNcWNxzDHwze38T1GWCKqT7APPzHo1
+	G4KFAPWZSQuK/Nwkd5/2AY9GGggqbHCIJTZb07xJqQHgH013+S5QVhCkX9SrIvuC
+	/9jo4mvR9pHoDtYV4vQPvkAFbfiI/TfMm2+VcI8ew==
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt4g98byy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Sat, 26 Dec 2026 19:44:45 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGvXwo2753065;
+	Sat, 26 Dec 2026 19:44:44 GMT
+Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
+	by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jtcj7nvus-1;
+	Sat, 26 Dec 2026 19:44:43 +0000 (GMT)
+From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        shuah@kernel.org, petrm@nvidia.com, jiri@resnulli.us,
+        netdev@vger.kernel.org, virtualization@lists.linux.dev,
+        linux-kselftest@vger.kernel.org
+Cc: harshit.m.mogalapalli@oracle.com
+Subject: [PATCH net] selftests: virtio_net: check the second MAC feature prerequisite
+Date: Sat, 26 Dec 2026 11:44:41 -0800
+Message-ID: <20261226194441.1603231-1-harshit.m.mogalapalli@oracle.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,92 +80,58 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
+ adultscore=0 phishscore=0 spamscore=0 mlxlogscore=999 suspectscore=0
+ lowpriorityscore=0 mlxscore=0 bulkscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612260078
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfX9fGEDOIVl2+d
+ S027nkIzOrsoP1rq0eoT4Q4v422RKRsmX+feYg208sn7UXFoPF0pZrpVdmMbYw/6YZMszIDwJLH
+ sp1ynTf2+S0zR8DSXo+frMO37eUjy16BtZ1pDJbG6MD8fbHc15OP
+X-Proofpoint-GUID: qYOHzZCNTMhMLw254cZHpnpmgpbwd8hF
+X-Proofpoint-ORIG-GUID: qYOHzZCNTMhMLw254cZHpnpmgpbwd8hF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfX+MPcOmW1lKRX
+ Emc4AAhAs/MP/0Nor477z4Fh7emmKyYg1L+oucb+69jH6XkOHfaj9IXvHuHpsHrgXZAdSTYTf9f
+ dg3guxlmEYvJehAoTcs+nHcYqMBtzxgVqsnJm77ZI/e1vxMDoDaiDCtZxQzjDRIHCxW2CrwPHaK
+ da7uVmVLYFkrhfcAz0u61I/rcRWE5OaZuu4gtRbw6tYrR1DEedtozpe49Ck5ZZAtp/vq1SQNz+E
+ l7thm1sNZILuesrsk9c5bQtSyT8REGDY7vXna4nMcrHwpjnbv7gwl2lMEKaD2WALxyj1bXGjLUE
+ 6RZUL3ym1a53JpMCeAGbQbWopadU13/4gIenWrxYDhX8OyOmgay4q8eG5d2mBBQ6U5rFVnywd7L
+ ujrYBCD1i2zQBzU7P/IV9ED2j8loITSDReQ257Oib4IeM82RzbqfY3olQeLH46dby2ClWteKgRO
+ ZhOy7GqecHJu+M8fiqLGdshz0qeR7y6J/zYPK564=
+X-Authority-Analysis: v=2.4 cv=Dd2COftW c=1 sm=1 tr=0 ts=6b30192d b=1 cx=c_pps
+ a=e1sVV491RgrpLwSTMOnk8w==:117 a=e1sVV491RgrpLwSTMOnk8w==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=x0eKOSpe3m1H3M0S9YoZ:22 a=yPCof4ZbAAAA:8 a=waJTrTZ-dXRRjbT1_18A:9
+ a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:13473
 
-From: Aaron Lloyd <aaron@iterationlab.io>
+f_mac_test() checks h1 twice before filtering VIRTIO_NET_F_MAC on
+both interfaces. If h1 supports the feature but h2 does not, the test
+continues instead of reporting the missing prerequisite.
 
-Ask for one retry of the first buffer, read to the end and check that the
-program ran for all test buffers. Then check that the next read() doesn't
-run it again. Without the fix, the iterator starts over from the first
-buffer:
+Check h2 in the second prerequisite check, matching the diagnostic.
 
-  subtest_dmabuf_iter_check_retry:FAIL:runs after the end unexpected
-      runs after the end: actual 5 != expected 3
-  #135/5   dmabuf_iter/retry:FAIL
-
-Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+Fixes: ccfaed04db5e ("selftests: virtio_net: add initial tests")
+Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
 ---
- .../selftests/bpf/prog_tests/dmabuf_iter.c    | 23 +++++++++++++++++++
- .../testing/selftests/bpf/progs/dmabuf_iter.c |  9 ++++++++
- 2 files changed, 32 insertions(+)
+ .../testing/selftests/drivers/net/virtio_net/basic_features.sh  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c b/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c
-index 1a5dc1adae73..0b552f6ef599 100644
---- a/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c
-+++ b/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c
-@@ -105,6 +105,8 @@ static int create_sys_heap_dmabuf(size_t bytes)
- 	return -1;
- }
- 
-+#define NUM_TEST_BUFFERS 2
-+
- static int create_test_buffers(void)
- {
- 	udmabuf = create_udmabuf();
-@@ -265,6 +267,25 @@ static void subtest_dmabuf_iter_check_open_coded(struct dmabuf_iter *skel, int m
- 	} while (bpf_map_get_next_key(map_fd, key, key));
- }
- 
-+static void subtest_dmabuf_iter_check_retry(struct dmabuf_iter *skel)
-+{
-+	int iter_fd, runs;
-+	char buf;
-+
-+	iter_fd = bpf_iter_create(bpf_link__fd(skel->links.dmabuf_retry));
-+	if (!ASSERT_OK_FD(iter_fd, "iter_create"))
-+		return;
-+
-+	ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), -1, "read with retry");
-+	ASSERT_EQ(errno, EAGAIN, "errno");
-+	ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), 0, "read to the end");
-+	runs = skel->bss->runs;
-+	ASSERT_GE(runs, NUM_TEST_BUFFERS + 1, "runs");
-+	ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), 0, "read after the end");
-+	ASSERT_EQ(skel->bss->runs, runs, "runs after the end");
-+	close(iter_fd);
-+}
-+
- void test_dmabuf_iter(void)
- {
- 	struct dmabuf_iter *skel = NULL;
-@@ -315,6 +336,8 @@ void test_dmabuf_iter(void)
- 	}
- 	if (test__start_subtest("open_coded"))
- 		subtest_dmabuf_iter_check_open_coded(skel, map_fd);
-+	if (test__start_subtest("retry"))
-+		subtest_dmabuf_iter_check_retry(skel);
- 
- destroy:
- 	destroy_test_buffers();
-diff --git a/tools/testing/selftests/bpf/progs/dmabuf_iter.c b/tools/testing/selftests/bpf/progs/dmabuf_iter.c
-index 9cbb7442646e..d4da81d52478 100644
---- a/tools/testing/selftests/bpf/progs/dmabuf_iter.c
-+++ b/tools/testing/selftests/bpf/progs/dmabuf_iter.c
-@@ -59,6 +59,15 @@ int dmabuf_collector(struct bpf_iter__dmabuf *ctx)
- 	return 0;
- }
- 
-+int runs;
-+
-+SEC("iter/dmabuf")
-+int dmabuf_retry(struct bpf_iter__dmabuf *ctx)
-+{
-+	/* Ask for one retry of the first buffer */
-+	return runs++ == 0;
-+}
-+
- SEC("syscall")
- int iter_dmabuf_for_each(const void *ctx)
- {
+diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+index cf8cf816ed48..31e3dc7096d9 100755
+--- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
++++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+@@ -53,7 +53,7 @@ f_mac_test()
+ 		log_test_skip "$test_name" "Device $h1 is missing feature $VIRTIO_NET_F_MAC."
+ 		return 0
+ 	fi
+-	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
++	virtio_feature_present $h2 $VIRTIO_NET_F_MAC
+ 	if [ $? -ne 0 ]; then
+ 		log_test_skip "$test_name" "Device $h2 is missing feature $VIRTIO_NET_F_MAC."
+ 		return 0
 -- 
-2.53.0
+2.55.0
 
