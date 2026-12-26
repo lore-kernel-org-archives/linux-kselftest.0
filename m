@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798261038;
-	b=N+mCRUgoqBrLG3J3yHscpD1NAYcqwnI8xOMMzT7Gu9RB4p9qhwcpUX4mjLRpw4GavEYO
-	 /yrajHkgk4q38u14AFrw9n5TOXGUUIe3CSH7PxEOw0hHsc+CIn63+4aMe/3ah1PFcFzVq
-	 n0ZC5og/L3DIND0GeQrrLjdbaJXIo3QStrictVg3PpjA9rQ3VfjSV3B1WF51cmQj0/Vwk
-	 kmqTg6Rdx4DTgmKoj5T/lXkdhca779NhgdPE4IIrQi8LLZ31sc985tpntF4ATVVLEQ7Kn
-	 Cjcg5/JGVmlFifJUOffSuH9YpiYf8crTdKbgDDLpDXpADMNVEQqizN51CzTGz4B0mMg==
+	t=1798261118;
+	b=b5hsGdRyZnWOyZHcdrWxzZmX3KgEdtd2KyGMxdRlEe8cBphQILFn3mrIUIzbYiU1OwhZ
+	 RSPR5dh0ZkeVQxxpM11XBiLoXfP/1ZpkSJ92I5KAc3xq+aY8iiKyj+wcm3MdbKjXrPDM7
+	 76UDflzSGTAa5/7ZJS7/WSkthHmpZDK7VBkMXtq+WPJlbvNtWmmZJulD+ES9ccWcgd5f9
+	 0p+ACgGCuFaCBbS8cBX4M+K/xrI56AfbiVuy5MpLszefDJd9g+pqeHEOV0wHpEa+iZzXT
+	 pAUp/6Bvzhv4150JVi7jyRZESp7Q55bXWjXGvfTdT+S6hQlPj52H7K6Ls8RRMTJIUvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6ciu9eZGyjpD1P9QLrU/KvvVJfJl2Mq0oRufHOCU2T4=;
-	b=qxIq3PVxMwNgdDbkd0zFhrDziF4qCCCiEKIKqxazgIUTZtzrBqbUILaF7d55W/gEIFch
-	 9kVZNuWCMw7jjmo3U/D9amEP20QbtDRxco2/dtAEtjJTGG+bMfKWlq4/ZBHendHArv8wJ
-	 w9FE3KOE8SO7Y6gmZ1mlp2YjGm6a5KWZXrbz3QG2p3G0moLBsuqysHwHOXg4fCZ6qoq4m
-	 wF43nMpM1r07G7d/yI2QaaoeLdlkZJLRymwJwayUNPyjazI3zzdHO2UgAQn7GVIuDpL6W
-	 5zZ4rsrFEaqzC0tQpQKPqbpXCISPqI3NpXpzqLHwzvfmfG35e4M2nXTk7PtOplJ84qA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
+	b=wHtFzfcOgpxBW+MXRCwlG13hw/w3MateLxobcvxhonrsSC1ko75hK2HHg8o+EACZpvb+
+	 eaVIgrQ0VvphfTWKLI4TGGbFXKlq7R+qfgkrKaRcvDl/VV7ehFlNbxd6deiCjY/a7u/Au
+	 ca9UQmgJeACdBBpN4lX815PAF+laPRVs5+X1DepGPrGkacmfut1H1qMAUTBFOjheZUaL/
+	 /Ww3rnn3nOVsNszKZxNrPvkcLnkEjORhMkFPcQQQJH/CCd2foqXVNuJcgcdP5KfxRXhGn
+	 01+6cZIrjx8tGKynGPq43GqqvrE1J/zUk9ih3KwvivcqT43ZMDUgEb9TnUDmy8yxdAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zE6wKmT2;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw1enGWs;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2830A606A31A
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 04:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2830A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DD0606A31F
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 04:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34DD0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zE6wKmT2
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so4670251eec.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 20:57:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw1enGWs
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa42d64daso6361370eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 20:58:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798261036; x=1798865836; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798261117; x=1798865917; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6ciu9eZGyjpD1P9QLrU/KvvVJfJl2Mq0oRufHOCU2T4=;
-        b=zE6wKmT21P2GPbsakF5/KiVWIZEvlJgWxMvia3zPPkPmk1GxcGlCz16NzgodMYxGxt
-         /KVa8ja4UxbF7t900h0BM38jMy2iA1f1v0acYouuie2enftGLEF69zNO5Zkdbfl1L+L0
-         ZIWFScdSSLRb5ayXLhePiyME44DfyX7iK332umLhVUR2fBJpKNC+u0x9KPq5AOAhjGO1
-         sxah0P/SfB1ulP3TDKrbMu3Oe1m+iPhApInOK8RL/NESi0pcICLW4QSSHAI6VFa9KmML
-         cBbyn93H1UEXZToTOzlzxnxMH9IFOc6g3CxdcTTqJVLqeiL65G3FpjX/MYF2Q6K7eOyk
-         yhZQ==
+        bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
+        b=hw1enGWsAwFURD+gYEO+CxQw1aIifhE7bGynJmLNba9bB1o+HoHe3ScBXB3yqLqsyA
+         aGxvOYpK9ymoQzx7+7idPbqFT1WdLO6RlYhk2L7yu6ay0Sl4ey3OZasHYr+fQMPGAh9e
+         MjgeL0VNkBWPckQBSbxTD6B4aiGpB9AP/COJSwGQzKXP62klhMG9JS1HOoZzo7tMddql
+         Ww1ZooSQayyrtlNsKXtkv3JItwXs1YeS+gqGBSwRG5RrKtVZXibygBzUbcnFVhRftMB0
+         IN5ueWY+uQn9+glonjpghmrZ4O7OANxS4p+d43UXD1DdcupWQ8RI8WZkfpFbN1PpyxxV
+         pcFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798261036; x=1798865836;
+        d=1e100.net; s=20260707; t=1798261117; x=1798865917;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6ciu9eZGyjpD1P9QLrU/KvvVJfJl2Mq0oRufHOCU2T4=;
-        b=JTLjyfJ2TPykGyspOC6UO4bX/K7XMJm7s92p+0GduoEqTQHZVMijK8lH74fcZjjDGV
-         Gvaf6ugHyaIqRMecO4FgGHzPRfKyaIjil8dgBMth1gQZWh72pSVv8s0p0t5N7f1TXski
-         N9hoSHEtVyFjUfy3A3rLkXuhAfwmQPYB4TYv5tVktuDnyPflvOpO8fHAsNSpifLal5Bz
-         NtKDfzGL+alFA2OkDnXYbVDbZW6/HJAcolOasHmonyNQfbUfLm6b637GeAjntLoJwO7i
-         JJTTKbhkxSVdMTXQb1vkTPeTQRqjWr/Ovyef/PwkGeREU8h3nR/2wrvvTDeTBOPUWij0
-         8U9Q==
-X-Gm-Message-State: AB4q+uHhGmWqAd/G05Dg7yxkNifJXxlsIyzeJWDZo9HNo8s3ktoIAWA2
-	iKDVXXD0yMoGQzzY9F+L75EA7OHHgPVsCGi17yYiCGElSRLESahN5gczdXFMnU7up3XjUQ==
-X-Gm-Gg: AZFdTZdaSNfVTBcdEvMCTPNypGIwyuVv3Bi7ztlZN9h4TOI9ObvOSgukP0xtqMZDMjw
-	aI+2Jq4WhPJbZh2FDG5K0s0HesGhzRJjdSwFTaI75IYclq/9DiAihYCik9sCkwKBlkeD9Y+jymH
-	gNya4Kh9SAfomvEubbU6UVBYOp5GHmZUblYMtZ9G7bg855QbemoKU30sjBvLE3wydHi/GneAW7A
-	sDRuuOSFCRk9aFXSZOvk/7MSSuVcnVausWP+6HMvzoRZrFUblZazsnqWxql95M0V6C8pD6gB5bm
-	D3fOq/HjxI0PPVZlwdDIsUJaOjHJ0kySxA8EcchtMbACiY1zKzuw6VqKXRXlvvRDgLqWed2SS+R
-	TG9yj2e2fTBR4Y306wEazbTa1OqIRZtT6jC8pVF2Qd99Xxx84cPtXlkJ/lhKIKkYhpfPaDl9F6Z
-	HySfEALqCCzD/bBYy3qv1kT4Q+he0yM50orckEaJT7xSkqULWe1iFR4LhS4KY0YQ3BdYjf2FZCj
-	i8xTqFlPoTG5cQUMUqqMCVaEQYL4eyIGJYR73hOdcLGtf6VdZvhrQm8qar2lxDxkqkCE7NUH4nQ
-	j3/7ZNJyDMr8qlokJAcjcnWfC6MlW5pwAI054ak+HRMpWd+2tbsxQlqaxnTqrjt2k7+pLwlf76X
-	VDvwtzswcRNA=
-X-Received: by 2002:a05:7300:d0c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-38b181e7639mr19188782eec.4.1798261036003;
-        Fri, 25 Dec 2026 20:57:16 -0800 (PST)
+        bh=Ejt+hQBDQdKxI/9Txmjs7ePvgZVq2IL+U49ss6GfjNI=;
+        b=nSEDRVdZ43qp6C5pJ1qdT+aVFspExpQIQRVfZuau2SEotMgUwQSa6w1Zl/zWVKJJrB
+         6QDN8UyDds7PZDT7R0WYhisVab8dIelaqPwlOcQG/KWbAHRXUFws9yCZ5Xo7kD9/+ejh
+         ZUjvJYGFh0nD24fdn8ykrc40OQZObETtP9VRlBRn/2AqwKT7lH+sRuodWzYrxV32k65h
+         06QP0YsLdu+Eljk6ClYCFhX9xhtFy65/ERgDC6KxotRoLbumkyDvFLv36KhEKzKxTHIV
+         sbhdYQUTh128o1bIxQ0zQaw9cJCAE8rnlV7GKhQGjq/pJcWcz/UQF/v4r5Mr0O5uUz5Y
+         CJcA==
+X-Forwarded-Encrypted: i=1; AL+hErG6In04JW89kCMQQoSsQ1X0p7n8ZJNzSW2jLEARYgpHXZ2SnCj/gyUjubJkSZc2KzfjhhhNwI3zOHmG+WhiPJg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiUY6slFaznm8i1GOStlga3b9YSlIRB3w6oY2ZrRrWp/wXaA+r
+	A0YMpt19zW15+PNrw3F6MLgv0hoAC6+elH02UsGd82gvTz10DXBfeJEc
+X-Gm-Gg: AZFdTZc0Phf5cE3w5JfettLxC8tJ3U/lfnPrz+lnnOEGFcICfgjr1YbuzchwheMlFas
+	BSbFOs3WhbwTQsxXBF6QgWmLvifE/kmDZfrBmR9ZL+m/V9A1/mTQ5OCJcFLelLvP1hDTorzX5KX
+	ySV2Tk6R97xjZbCVbOr4mWzEtYhNbEA2pQTBtB5cBT4PvJSR5E3WOeI73jTKL260X7M7MM6iXtt
+	wwout0G41RGMQ4Z2WeV+GBNw1UFVrflOy0OUHc0HIOCBQFPdgSzp+iX3F/a+6jgDka0N+YGAVdc
+	cPqfl1sNW5bL3XRf3qvKGvx+n/odT7Iss0K5T2iJ/3ItEMM2mC3MIrrlpsg5SeAF4gY4vAR9yEp
+	fGRwFOfPoKGlSsYEqjceeTUbR90UqoP+eCbHx54VkQ5WAZn8BLZ/5/8YUT2VGCeez/JgelwPQNp
+	fOb3eDXIiSp+2Mk20T1Cbq0PnSR8/DCP0VWnTZYYHZ/+0pPlJcdNy7Y7PpFAEDAA8Nkrxe08KkW
+	8rrPTr4hVeLStXVJ44OeBPRdw1BSYSClCeGSLvj1qaEXvcXydhU+c2kN6VR4zP75TAAEXgwy70k
+	dLYLEIwaJfB6MYUOGuROfRUSXBvl/A0tSpVzC+e8vsxmhHS1dtPP7DhgTdNJz2Ai/RALVyTWpof
+	HYtOjbN8LXpHV
+X-Received: by 2002:a05:7300:2306:b0:36e:aa5c:7851 with SMTP id 5a478bee46e88-38b27837dc3mr21538408eec.27.1798261117094;
+        Fri, 25 Dec 2026 20:58:37 -0800 (PST)
 Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm30112020eec.28.2026.12.25.20.57.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm30122715eec.28.2026.12.25.20.58.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 20:57:15 -0800 (PST)
+        Fri, 25 Dec 2026 20:58:36 -0800 (PST)
 From: Qijun Xie <xqjun0315@gmail.com>
-To: linux-kselftest@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	shuah@kernel.org,
-	miklos@szeredi.hu,
-	amir73il@gmail.com
-Cc: brauner@kernel.org
-Subject: [PATCH] selftests/ovl: check child exit status in override_creds tests
-Date: Sat, 26 Dec 2026 04:57:12 +0000
-Message-ID: <20261226045712.123592-1-xqjun0315@gmail.com>
+To: shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: brauner@kernel.org,
+	shao.mingyin@zte.com.cn,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] selftests/empty_mntns: Test listmount() and statmount() from outside
+Date: Sat, 26 Dec 2026 04:58:33 +0000
+Message-ID: <20261226045833.128049-1-xqjun0315@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -98,76 +99,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The override_creds tests run fsconfig() in child processes. Passing
-NULL for the siginfo argument to waitid() discards the exit status,
-so the parent can report success even if a child exits with
-EXIT_FAILURE.
+The listmount() and statmount() tests in empty_mntns_test.c query the
+caller's own mount namespace. In that case grab_requested_root() uses
+the caller's root directly. For a foreign namespace it has to find the
+root even when no mount covers it.
 
-For example, replacing "nooverride_creds" with an invalid option in
-set_override_creds makes the child log "sys_fsconfig should have
-succeeded", but the test still passes.
-
-Use wait_for_pid() as in set_override_creds_invalid to require each
-child to exit normally with status zero before creating the overlay.
+Pin an empty mount namespace with a namespace fd, then unshare again.
+Check that listmount() returns just the original root and statmount()
+reports the same mount and namespace IDs. Both queries failed with
+ENOENT before commit dab56031dece ("mount: fix statmount() and
+listmount() on empty mount namespaces").
 
 Made with an AI coding assistant, reviewed by the submitter.
 
-Fixes: 96f09432596a ("selftests/ovl: add first selftest for "override_creds"")
-Fixes: a1579f6bf657 ("selftests/ovl: add third selftest for "override_creds"")
 Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-Tested set_layers_via_fds under x86-64 QEMU on mainline (19ccdec18fd3,
-7/7) and linux-next (742bc5bf1c12, 8/8). With "nooverride_creds"
-changed to "nooverride_creds_invalid" locally, set_override_creds
-passed before this change and failed afterwards on both kernels.
+All 18 empty_mntns_test cases passed under x86-64 QEMU on mainline
+(19ccdec18fd3) and linux-next (742bc5bf1c12). The new test also passed
+as uid 1000 on both kernels.
 
-This patch is based on mainline. The new set_override_creds_unmapped_ids
-test in ovl-fixes has the same waitid() call. I can include that case
-if you prefer a patch based on ovl-fixes.
+With only dab56031dece reverted on mainline, the same binary passed
+the 17 existing tests. In foreign_root, both listmount() and statmount()
+failed with ENOENT as root and as uid 1000.
 
- .../selftests/filesystems/overlayfs/set_layers_via_fds.c  | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../empty_mntns/empty_mntns_test.c            | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c b/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c
-index 83bbacb25..d58a8b140 100644
---- a/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c
-+++ b/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c
-@@ -288,7 +288,7 @@ TEST_F(set_layers_via_fds, set_override_creds)
+diff --git a/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c b/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
+index 1e59e0434..2825cbb67 100644
+--- a/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
++++ b/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c
+@@ -8,10 +8,12 @@
+ #define _GNU_SOURCE
+ #include <fcntl.h>
+ #include <linux/mount.h>
++#include <linux/nsfs.h>
+ #include <linux/stat.h>
+ #include <sched.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/ioctl.h>
+ #include <sys/mount.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
+@@ -455,6 +457,45 @@ TEST_F(empty_mntns, listmount_single_entry)
+ 	ASSERT_EQ(wait_for_pid(pid), 0);
+ }
  
- 		_exit(EXIT_SUCCESS);
- 	}
--	ASSERT_GE(sys_waitid(P_PID, pid, NULL, WEXITED), 0);
-+	ASSERT_EQ(wait_for_pid(pid), 0);
- 	ASSERT_GE(close(pidfd), 0);
- 
- 	pid = create_child(&pidfd, 0);
-@@ -301,7 +301,7 @@ TEST_F(set_layers_via_fds, set_override_creds)
- 
- 		_exit(EXIT_SUCCESS);
- 	}
--	ASSERT_GE(sys_waitid(P_PID, pid, NULL, WEXITED), 0);
-+	ASSERT_EQ(wait_for_pid(pid), 0);
- 	ASSERT_GE(close(pidfd), 0);
- 
- 	pid = create_child(&pidfd, 0);
-@@ -314,7 +314,7 @@ TEST_F(set_layers_via_fds, set_override_creds)
- 
- 		_exit(EXIT_SUCCESS);
- 	}
--	ASSERT_GE(sys_waitid(P_PID, pid, NULL, WEXITED), 0);
-+	ASSERT_EQ(wait_for_pid(pid), 0);
- 	ASSERT_GE(close(pidfd), 0);
- 
- 	ASSERT_EQ(sys_fsconfig(fd_context, FSCONFIG_CMD_CREATE, NULL, NULL, 0), 0);
-@@ -510,7 +510,7 @@ TEST_F(set_layers_via_fds, set_override_creds_nomknod)
- 
- 		_exit(EXIT_SUCCESS);
- 	}
--	ASSERT_EQ(sys_waitid(P_PID, pid, NULL, WEXITED), 0);
-+	ASSERT_EQ(wait_for_pid(pid), 0);
- 	ASSERT_GE(close(pidfd), 0);
- 
- 	ASSERT_EQ(sys_fsconfig(fd_context, FSCONFIG_CMD_CREATE, NULL, NULL, 0), 0);
++/* A foreign namespace may have no mount covering its root. */
++TEST_F(empty_mntns, foreign_root)
++{
++	uint64_t mask = STATMOUNT_MNT_BASIC | STATMOUNT_MNT_NS_ID;
++	uint64_t root_id, ns_id, list[2];
++	struct statmount sm;
++	int procfd, nsfd;
++	ssize_t nr;
++
++	ASSERT_EQ(enter_userns(), 0);
++	procfd = open("/proc/self/ns", O_PATH | O_DIRECTORY);
++	ASSERT_GE(procfd, 0);
++	ASSERT_EQ(unshare(UNSHARE_EMPTY_MNTNS), 0);
++	root_id = get_unique_mnt_id("/");
++	ASSERT_NE(root_id, 0);
++
++	/* Pin the empty namespace while switching to another one. */
++	nsfd = openat(procfd, "mnt", O_RDONLY);
++	close(procfd);
++	ASSERT_GE(nsfd, 0);
++	ASSERT_EQ(ioctl(nsfd, NS_GET_MNTNS_ID, &ns_id), 0);
++	ASSERT_NE(ns_id, 0);
++	ASSERT_EQ(unshare(UNSHARE_EMPTY_MNTNS), 0);
++
++	nr = listmount(LSMT_ROOT, ns_id, 0, list, 2, 0);
++	EXPECT_EQ(nr, 1) {
++		if (nr < 0)
++			TH_LOG("listmount: %m");
++	}
++	if (nr == 1)
++		EXPECT_EQ(list[0], root_id);
++	ASSERT_EQ(statmount(root_id, ns_id, 0, mask, &sm, sizeof(sm), 0), 0)
++		TH_LOG("statmount: %m");
++	EXPECT_EQ(sm.mask & mask, mask);
++	EXPECT_EQ(sm.mnt_id, root_id);
++	EXPECT_EQ(sm.mnt_ns_id, ns_id);
++	close(nsfd);
++}
++
+ /*
+  * Mount tmpfs over nullfs root to build a writable filesystem from scratch.
+  * This exercises the intended usage pattern: create an empty mount namespace
 -- 
 2.47.3
 
