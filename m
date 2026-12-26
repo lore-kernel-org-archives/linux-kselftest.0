@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312764;
-	b=vBofkeGd25g9tF0TKHb6HAs2lnKrOSoXzJrdN9kMQiyoPi3kWL1e7g1VbrztjAF27xjz
-	 ZAeO8Tp6gkYsiOmcz2wYpt7HteniOBztNQ39X/gwLUr+t3P+UVNoRRpDmdFGQO0ejet/4
-	 vU2oBm/oThrqjxzfL3LQNwfxM/zMo5ALojxkj+vqqZjLlihOEH38WiiG0q13f7X54aZn6
-	 5Etw3GrZentR68LoiOBMfgSDQn/v8MKMv5TsMG5VcXbNJoAPxV5aQTXQjNTR0m5qg+nxQ
-	 HHnx5aEiWoDTdTq5isR2pylAMzvy2VeaWiL/WVZ5lCI1tDMNNeNNwEXR+BikG5eFgQQ==
+	t=1798312766;
+	b=XC6C9rt9ZyxJtOye0yFineimLDf2L3Zj9QBHIg0M0ZPu2uhrVt4u8od/TLHP1LbtgaNn
+	 RTAtfBmOCXiaqnOFfmqGGuivUVNjy65wbGPxUlp2EQeTTtTsqzPt/WahttRkOYElJc2m5
+	 PKn5iRPA8ZTjg3yTHo4S+TaR2R9qLlu36aqksIa4w5BrA4D2s4ZaWPrae7oQCOiTXWKzy
+	 EFGAgTKdzc9hJhzYVOsIxtG7M6dSE9+2GRX2RxOOAh7hB2jThyXFWVhd39vaVb4WAa969
+	 A8hhus2IlpMTN5Baa6HGuaDlXat5L19BUTEZGglbXqc0lzOV9XILCwBxcy00mtahocg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5hPskjxUG1/wO+AO27jqqSF/ILhvMwP9Tjg1/Kp9Nug=;
-	b=MsMuELePP0jqF6cVUUoVnElYwg/p1vqp1XX87C6jCT+NimIJuo1xVpZUwOqGvt92+Moc
-	 yjyFtvZj/fyiHvy4+4q2BrYXUqF4KA38fMvHW/e79p9SxUhghKaxolqv+oyBeqz4kL8XL
-	 eM0xHAewPhq/anjafHacCUqFXDsU96XkYR2Dsu+BV5xw50oUQyrYl3dSwFNGrDKpmeXAD
-	 4VAKYuexxj7Um3gwbfU+6DRFDASpqSP6caa1tFoZDql6jFsdzFmcpy5ShSe5UhR1FtWP6
-	 h/XRhnhiyg6AgsCfgSeo+7YOcObA15E4p18OHgZBMwwv7sA/0OC8HiL8tPghzIXJ44Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c6/JzYzedABD7LUMMMj8g0Q9qR2K/d5XYNAvqJ0OsLI=;
+	b=tOzF09X8I+Sc6bEMLIFtZhAMtrhoShWj98mHYcWAKeRK/rwVWk0wff8z4/SDKwa50QDX
+	 9sfPm26gd50W6D3miLqIqCryhO/ejyPERrE5CTGXP04iXRABPuRld+RMSWEghW7oo6ANf
+	 eldRBMbT9YLiIRj9OiNHF0VJ4WKGo3hZLGBBPfP4jfiLgH2GPfZC+f2xBag0r8UMOqlmc
+	 BVpMenVB8B06oWpnlpeerH/4Zk9inVrAgbS4ZS7RVxvil7hKbuB90NILu5hQ9QKRs+/qo
+	 xPQvVtbaxyQ9on5P3Y1D4mYMJEZaF8DKr/dqkaS6wzT0WPsjJ7OkzcGnnf22n/0JqWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvxQAHd6;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhchhKlO;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861C2606A31F
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861C2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60240606A331
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:19:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60240606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvxQAHd6
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f151f8c807so1682549f8f.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:19:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhchhKlO
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso1829489f8f.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798312763; x=1798917563; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5hPskjxUG1/wO+AO27jqqSF/ILhvMwP9Tjg1/Kp9Nug=;
-        b=CvxQAHd6fcLBw3KPoNJ1PIil30qf5M2QzYD8mimwyPIS/fzS3tUf0HP3jlqmkbIEWn
-         tbMZr69SaRGpOcoFmTdNfYvzzf0PLJWtspQJhLrWrsylFzNjtsoyP4L/99FmL2FXEfOO
-         LbjxPlh77H5M/A8FWAv8j9mpuLBZUGTgDKD9exAglcGmFEXCHf0+aL3yP35pf0CAfeFg
-         4UiNO2dKwcOrZ9nwwBRQ1z2Q4M/ZhuKhfZm6VfBCH5zy+9s/tWRsWZ+qKteYvLmzXgLP
-         Cs7B652EHQfd1wcXsCivga2U7XoT/8EF7l/wnKINused3hWNSITjCpj7fPM+BPpI0H3d
-         YPQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798312763; x=1798917563;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798312765; x=1798917565; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5hPskjxUG1/wO+AO27jqqSF/ILhvMwP9Tjg1/Kp9Nug=;
-        b=hAvcHenbzCv9AEO4dypAZ66jlLJ0g0f33Haa8guUPoJi3bEd0teAswZEge3AAyPJVM
-         JyH33QmES+f10Aq2pbQ5DoGyOCWP1wsN//312qXBOpCzFBYehMe663RYgHIIs2bhd4Q7
-         w96WyA2ulV8FwdUIfLlSSdZgXx5TDlwntB/hYFNCmcBu+MFMudzbW9PWJprZnAZpg+iY
-         aBxgwoOuaHuXQD2HyLmLEY+hqRgmHIpkM0ByK7R1mtdOm4Ra2vO4J5WH/MHUPsweTh14
-         QAV2CNfmWUT4UyVRuEr5oO35P9Nd+R0QGQgPoOGM8vSrP9P7RRIohdXB7lwGkxhq165V
-         nn/g==
-X-Forwarded-Encrypted: i=1; AL+hErH7KhiYG2RgMInGp8wfBx0RchMfFfoHgPDW7nc50IggDX8eL4UsQQy9ExPhu3tBLyawnkS6elte9cdMvQESEUM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgdhOGVn/eaIoXLD/eJ9dDvhg2H9CqtFUlltvkX0S1DMLSrQqv
-	d2RcE1QoJDJfdf2vnKK3hUkn66zQjXg04/o1gnD7jdooacgd2x5a1y/k
-X-Gm-Gg: AZFdTZeFO4UnDONlze9iNFPuojXIMFix3k8CR6a3rq3NTPuYBX1aUYunsST5bYvoXdz
-	YyWhrD/Sl2x0bM1GtwqeiPvHJ77tuo+sQ0bxR3NVKR0xTFio6430ZlzaIt6Edmu7qI9r8xm175P
-	rImRTU/u4wSBJ73QC8GIhQsOYc0PB5LtpCvwC/YqRHeXfM8iMpgZmG8GNPAqdH4QTgiaJImylis
-	bPWO9xZW4rBc0QsCPKReWUVwDEUivkB0Vyj237Fg+SaycvnHXfQTuqzoF4CrjczVZXqWYEMmHIh
-	6v/GyIUxB1ddURCyBy3CbKvIHdZIAde/H6J+/k9RV/IRQlJOisQf9EdVnS5aXRUPFi/bQKuCZ7z
-	1NtOFWx3z/M2RqomOd1T7OBhlw9861/lJw8MPqag8amVpL8l0VBbramT2l45hRF6v4hZcBbM+xc
-	3S3sJGVutthmJpwSeffdxR3dxEZxr3JF55C5gGljJLE+ltwwRYhBN6fGy/yf09rGhfRV5X6HKYl
-	5VonpD5dhkP1g5GnPUS9AqC80ddFhWzCp+8LRAGL+o7XyfwiUSUPzPYFJbLQ/BVbz0y7V9YnQws
-	vV+zYmo877VGJVBKywfNQExvVPvJsXilR7+nvlKo8lO12aGmEA3oTO+xHuhaykW5Ku1tkCU8o0E
-	36FuoBxISqHahA9IuyGpGoMJ7rZLyipw2HD+YqTBG2RX7p8mMeFEdGFPc
-X-Received: by 2002:a05:6000:2403:b0:4f1:5df5:4801 with SMTP id ffacd0b85a97d-4f15df54a37mr6358231f8f.17.1798312762845;
-        Sat, 26 Dec 2026 11:19:22 -0800 (PST)
+        bh=c6/JzYzedABD7LUMMMj8g0Q9qR2K/d5XYNAvqJ0OsLI=;
+        b=MhchhKlOj8sh+oPTipY9wvg5yjoNAlLgn/IbNSsafpywTm6C5yd/Wde1qrWiAhmbVp
+         hUi91M8pAQdcWcX8elqpoUJAm9v/wEe9Rdq17vfH/aHeBXFWpI8/YnJeHxVsMpkTZo/B
+         uE0xfQNvzeX/HYRm34Yn8i5ejPy9nf1GwMbUWhwIqGCORxNyjOjnl1eVK6YunMbSgrUe
+         atnA4Vw3F03CKl6WlS2C5H8jVVv916Ka88uYkNRw5u7eCsg+4+++OhRDc17cw168C+Kh
+         i/MfjXQ4yWtWJ+ZjcWiCWmEnyOWIgTN94C+EuKsVv4BOQ5sqPr3iaCKS0MgyLgjGZhPJ
+         zEpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798312765; x=1798917565;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c6/JzYzedABD7LUMMMj8g0Q9qR2K/d5XYNAvqJ0OsLI=;
+        b=CD3j6TdxA0k+1ZPuT4KEkAkC50kmMZ2fVH7H3VTz2QUbjuDFDvGm9JaQ9iLscNXUZw
+         bPSb7NCgXLJD9w26psdsLJd3OwPRZywIPk5AYUuUV3CdgmzVOS7dY5n8cN3O78QrTS43
+         4+gVOxWGiyTmeqfJsqu4t6zkhsTg+cKLCO6huXcgdYwC9tYL2EdhR/b/NNFgiXkZPBRd
+         lPij7ld3TCukPyloI9p5GSRi2jVaZmowwCKOk0kdix65Lx3OJlx3//PiulPZQFcPJo26
+         6X6mrCZRxzy6xEcytONZVpYeXYVC0aAnE3WeRLBTCin8bJQMDLT6qQFHSWXcIMxsomzq
+         0iLA==
+X-Forwarded-Encrypted: i=1; AL+hErEiSD3dATOH9xhx1zWScwqzaxl0tDJRrYhipaG7TFW9IrwzAhl1Cb2j6LsEJF1/d0IMtk+vk5EmODs2dZcNuxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxLq2LPzW0z7WT4PRatA35BK8DnpGmNy3W6TpUs5avS0L+bZxp
+	qz0QOFuznc/O4qFcwNgDPF2g0HaSjdP0+XdPHCD3xRABoNIgZt69TJVm
+X-Gm-Gg: AZFdTZdybIRCpirvhOXZha86cLyxvmQjo86SopEo9GvcFfj89jWS7WjACKSNQ3P0fxp
+	60YWgAPM5QgofS3Xld1elii1Rrv97o62XFpPKJTtvAlM8jlHNn5uIB5XAtr8Sk63cXNBcWEqkqW
+	KYwfv/SOYRLJKlGfVFGdkJ0XqOaa3c3Np7RZ6pmD8A9m9mee/CprMaaQDo/W6RHWyC/ibGe6DqK
+	S+eaNbNuwICtqNooW1Q/hSJuA1A4R6/bS5+w9HkWK8Sv0rgksRgkBay7qvNFCxoWlpjT6vlsfvr
+	CmbfBP46tbmy+coLyvFzT/ydM5MKoW6zbP+lB39WIRb7YwFd6xrWrAmUKFBVwr4/ItNUtUy/boA
+	lBT5Zo35slUOtjanrSM4k5BJTQShrzb9oE6YMKBPp6DqHKBXnIWOK9DCngQ1kRVPJfS1dmejM5z
+	TK3ySXywwt68ChJ4807omRr9vfykN1SYQ+lUZa6zGSVQ8W1caCQn1QxQ0ySdZ95Y96dJIJeFJOf
+	97jBAy7HE4hUJ3AGd3lsEgRkosyQgVku2tmnMgtp5vm/yavxb4vwIM3uFkbiaUpIa2Z9GVjaBQZ
+	uUb7V6fqOdZB+swy7a5AG5hlmqf+pqqVLe/DvsJtIwdvj9fcykyGXfb1xH+nQjLyCYx7tx9dL4w
+	GYPhqXiowneXmOA1LMWAdLlF+Y4EFhlufg5I=
+X-Received: by 2002:a05:6000:1868:b0:4b7:7db4:2cd8 with SMTP id ffacd0b85a97d-4effe8b8ab0mr25955580f8f.35.1798312764647;
+        Sat, 26 Dec 2026 11:19:24 -0800 (PST)
 Received: from al ([2a00:23ee:21a0:712:7c93:4d67:a40c:a0df])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm42087355f8f.6.2026.12.26.11.19.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm42087355f8f.6.2026.12.26.11.19.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:19:21 -0800 (PST)
+        Sat, 26 Dec 2026 11:19:24 -0800 (PST)
 From: Aaron Lloyd <aaron.ilift@gmail.com>
 To: "T.J. Mercier" <tjmercier@google.com>,
 	Yonghong Song <yonghong.song@linux.dev>,
@@ -100,10 +101,12 @@ Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	Aaron Lloyd <aaron@iterationlab.io>
-Subject: [PATCH bpf v2 0/2] bpf: Fix retries of the first buffer in the dmabuf iterator
-Date: Sat, 26 Dec 2026 19:19:04 +0000
-Message-ID: <20261226191906.37326-1-aaron.ilift@gmail.com>
+Subject: [PATCH bpf v2 1/2] bpf: Fix reference leak in the dmabuf iterator
+Date: Sat, 26 Dec 2026 19:19:05 +0000
+Message-ID: <20261226191906.37326-2-aaron.ilift@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226191906.37326-1-aaron.ilift@gmail.com>
+References: <20261226191906.37326-1-aaron.ilift@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,28 +120,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Aaron Lloyd <aaron@iterationlab.io>
 
-When read() fails for the first buffer and user space tries again, the
-dmabuf iterator can leak that buffer or output all buffers twice.
+If a dmabuf iterator program returns 1 to retry the first buffer, or its
+output for that buffer overflows the seq_file buffer, read() fails and user
+space can try again. dmabuf_iter_seq_stop() has saved the buffer and its
+reference in p->dmabuf, but *pos is still 0, so dmabuf_iter_seq_start()
+ignores p->dmabuf and takes a new reference.
 
-Patch 1 fixes the iterator. Patch 2 adds a test.
+If a later read() stops before the end, the saved reference is overwritten
+and the buffer is never freed. Otherwise the read() after the end resumes
+from p->dmabuf and outputs all buffers again.
 
-v1 -> v2:
- - Patch 2: Check that the retry reaches all test buffers (T.J. Mercier)
- - Patch 1: Add T.J.'s Reviewed-by, no code changes
+Advance *pos before dma_buf_iter_begin(), as cgroup_iter_seq_start() does.
+If the list is empty, later reads now stay at the end too.
 
-v1: https://lore.kernel.org/bpf/20261226151801.371978-1-aaron.ilift@gmail.com/
+Loading the program needs CAP_BPF and CAP_PERFMON.
 
-Aaron Lloyd (2):
-  bpf: Fix reference leak in the dmabuf iterator
-  selftests/bpf: Test a retry in the dmabuf iterator
+Fixes: 234483565dbb ("bpf: Fix truncated dmabuf iterator reads")
+Reviewed-by: T.J. Mercier <tjmercier@google.com>
+Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+---
 
- kernel/bpf/dmabuf_iter.c                      |  1 +
- .../selftests/bpf/prog_tests/dmabuf_iter.c    | 23 +++++++++++++++++++
- .../testing/selftests/bpf/progs/dmabuf_iter.c |  9 ++++++++
- 3 files changed, 33 insertions(+)
+Please queue this for stable.
 
+Tested on x86-64 in QEMU. With four buffers and 8-byte reads, each failed
+read() of the first buffer left one more reference to that buffer. With the
+fix, none are left, also with KASAN and lockdep. With the BPF CI config,
+test_progs, test_maps, test_sockmap and test_verifier show no new failures.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+Kang Chen's series for the open-coded dmabuf iterator [1] fixes a different
+bug.
+
+[1] https://lore.kernel.org/bpf/20261113035640.948458-1-k.chen@smail.nju.edu.cn/
+
+ kernel/bpf/dmabuf_iter.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/kernel/bpf/dmabuf_iter.c b/kernel/bpf/dmabuf_iter.c
+index cd500248abd9..d3c1733e0530 100644
+--- a/kernel/bpf/dmabuf_iter.c
++++ b/kernel/bpf/dmabuf_iter.c
+@@ -34,6 +34,7 @@ static void *dmabuf_iter_seq_start(struct seq_file *seq, loff_t *pos)
+ 		return dmabuf;
+ 	}
+ 
++	++*pos;
+ 	return dma_buf_iter_begin();
+ }
+ 
 -- 
 2.53.0
 
