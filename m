@@ -1,94 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798288765;
-	b=dPhu6EUyCM5oQYRJ0lTdXhQE22jzMBk7R2UkemaukBIiRW6AGt7AZzCGsJ3o8W5DPE5h
-	 rPJHZ44aUaAP+32nfvgjM5RLYVwvhalQ2lUuEZi8CkWU2sp36CJEae8+vVm2JtpkNe3ph
-	 USpQXx//tRnh3KXg/19hoE3xm8BIfoLtColeGJY5KvpNmRtxFCzPjlzN4cy6DX2/Rbkmv
-	 ylJGZ7YcXv2bKImOW53PDUHkEVd5/SuLdcYPluLiwkX/RIhlUrSaSVYyE/3lSfT+SUgBb
-	 3nmGQqLSkdnY5T9oMmEeCm3VWqR6+m8Wp1JTps0RQisDN+VRbtQv/bBuWBc9KaUMj7Q==
+	t=1798290030;
+	b=YwQdSerBhUdUZCfr1gCKKI6y4+aaxW52GKKEq0ODehp/SelaEoyVoSAM4/FomdtTJvby
+	 i7UzqyZuWss/Eqc1o9uhiECrx+L447gZHlmnrPZY+Q9Ai+GSTbvB8alPQUNC4qLSpUWs/
+	 py3obFstlZzKyqw/m6BCT8ZwlemvgwMD+8m5560FU6K5WTnumktKIhIacJjTMv0pwepP7
+	 /P62ZhJbCXz9rIwgAzOxzkCNIxBD03OWzSYkKKIN3nOkAoyIYEQeJsMLLsfg4WAEzQuhA
+	 NmuDpVDH6hkEzg7nkB/6wDRy7XphzTt/tL7ZPCcknYBnDdsjht1D3Vg1i96TQpe/rvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6oXjTukiNCQpZbrutxbotbR83IjRaZZvpw978F3YYYk=;
-	b=QfDKuC55klCmExBYgCrTr9F6inavkJ7H4FBncWH65kc9BLnodDNGqyOl347ywz9hFW9E
-	 /nIL+e4INzktlqdugKp4bqMOupdUaxDM3wRmvsu6kztssHp39a9Zr6/b9wcJnCnAmO48p
-	 aD85qrIYrrXQjtB8DEtbLzDlk3SzhVRcMJrqyG7fI0DbDMkP03lUJ/e5IGwaRzm9zpoAW
-	 TB7JgFWiDKiZGkfHTcXOf9J6lUpeJJUEyA6dQwqMXLGCTGP9gCVJqGbnu/YoOFkBC6My9
-	 yToDNqL0lGrBhFQRXmpPC5fNG8wywJipsiFKiqQHUOesmu1nWi7s4Mb0jq+Q/vNtojA==
+	bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
+	b=hkGysA6fCGJXrgpLjfgeTIW85kfEtJkUGB0OPW+VsjyFUDTsMuf1gjVR0l06HVchRWw4
+	 8UpaUnFhJ8cv+irSkFm5AVs4+mVfcuDVRKfW4Eu9RPUzH2WgmUqObipJEMA328/4WC4sG
+	 skZjwGkCZ9C0Fm0SVWxwnAzJ7NeCvLs9CBsgrKiHJsZsIpqLWq7jEbO4oiz197LTAaaku
+	 YZMvhmWzApj5i+mgMB82hgTp2TGuxSIg4l1bHUWwTvM3BK5iFVZyKkuvKRwErN6uy1De+
+	 EXjbBqn0lc19mQXIlgG0G1UhdcLG21ePZBRIPmudwxj+ml/GfKeqhfa2fIvtY6cjP5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaUB9uS5;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tW0xwH0T;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 031D4606A31A
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 12:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 031D4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37651606A320
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 13:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37651606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PaUB9uS5
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb68461a86so476187a91.2
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 04:39:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tW0xwH0T
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38acbc73b74so4015142eec.0
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 05:00:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798288764; x=1798893564; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6oXjTukiNCQpZbrutxbotbR83IjRaZZvpw978F3YYYk=;
-        b=PaUB9uS5UgUrH7qQVJNgaUcTbJCFxxW37ReDD5qpsFLpUsgBw7JAAGmX1TMWYwJ8Rz
-         Bjt/3ZcrV8BRUwMfKfJkeoGP6lBfkgWEBAEQOVzvLWzvPI3S3+5kYDTbDKEp0J1Le+QL
-         HxLpDFu2Yfu4hiPqq51k07MWwm6TGYAWtnBb2zOx2re0h4lzYaqQH0cYthtvJQRSgYh4
-         S2hvP/PIOZciksAzkF83E3KgUPGrJcYN1YzNqMfFaJF9ecvD/j+G3mXMokrYPam0VuDW
-         ZV4Y+AAs6MxXelORgU2WjazCkvLZlmOCgGeakv0q1elgtEf+NiYz567GXg6UB5DjuXkp
-         nuWg==
+        d=gmail.com; s=20260707; t=1798290028; x=1798894828; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
+        b=tW0xwH0T9vbAtNk55QGM3MsIaE3Huad6eB06qZrinkF+Awz/2QPE4O01DKB6NrhhIu
+         z5ukqEXgbrbYP4uvfzsb05YS70AK4I/VTQG4HdSbbMt/9sfSJ7LB7sLDK1r+6tNVtMW2
+         h/sF+6LtTd7YADvjDyViLSVysBeyptRxJeRTTViEV3UI0JKN1WWo4HA96NPUCFnflSTe
+         kPPquvDKe3FvkLtbjUPZJ+6lNtKcenC1HvXTVo4EJncMYuA6hEPbhf1nw5h+ZXuk0laG
+         0Q2G2ZvutkhSAHXsXuI0Loq39wPuhfrOgEYJBw1VHMRd4y7+gg95mwDLuyEaNCVkGxNs
+         0uJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798288764; x=1798893564;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6oXjTukiNCQpZbrutxbotbR83IjRaZZvpw978F3YYYk=;
-        b=BrATbjtiMnnHPE/bSf8XF432O2yge/V+Dkjx4s97ZUPabS3vu1jLRXLEAXoov2ZixE
-         ++68wz9KWeo2f/vQ4MxlccKscWoTN9iLBxpwO9zJ12cmqrqd3wWvOFPsxPq5jIHhVbBy
-         azUdjtbNc6r4hobd2zaMtaILEZ1FMLfQ8WUvUoFsCzbCnr1dZmZrcSdUyP+Lz3ZIlxhw
-         fzoJloTiJxUYoamdNFu7Bww7T68UVgV5Piniwvso5QxCYdztPoFMv6nzHnr1ixmtGy01
-         3mz7j3TfI6FIPh94S5fEYvb1pj7pTwZK9hG4q3tsOjWXavocdwC1tTapx+iEicxi6al4
-         gTKg==
-X-Forwarded-Encrypted: i=1; AL+hErHqqrdMpLKDrjVgRGSOZfzL6Ht4QP65iyosaa4SnShUZEFrdqI7QTHtErxJHriiF7elJmdup+HM18we5i8+Qdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOQivahi9uOM1PeFQ33sSy8O43gyA5BGBrfK/A4op4vbXHV9t7
-	PQLdwwNtWz9vSWCtzkt5tO8/8eKaaMWAzZI5jvnCOp700uhbPZPAkRh3
-X-Gm-Gg: AZFdTZfWqMC6jvmtsX7IGXnQ4ccFhpPMOrZ9UTGHAQeOiffW/37xWI2EnqVFQ3sSymT
-	zHz+JaudHeHqsrwrz/oM1+tWCTdPRNtRikNDFRYVSUobwe/KWtxzaDp3x/BEbsZ5sSmAkY9oQyY
-	z43g0Lby31Y02xZVhjKFjZMtdTakniERtQDHlSOOAl/GuvQwu8fDz7isNl9jrJQVQUz7gItOnGk
-	By4MWJrQXbjzStl7v6/Cw3x6x3caAwVd/gTutsp/lTZnx298+r9YspM+QOtcda6UX+BJ/vqpPSo
-	fKGm0RdeyJ1jsSuUcaHZmKwWI1z+9dWFssUgrvY5ai9I5RsSAPkwWeg/jnIK540MXyfNkdHnP5i
-	oAcfq93iNk1J1QuVoBov7IbgYEGELU1MBlRUL57hnOBbmQQzUAiTtM5LXCMlcYcyTD7zO5FwVtx
-	UkqE/UdgwbshkE6DXhvYNkyZxVoORLSg7bABX6A2ByPcP6WnsJQs+pznWyY5nLOmchXZlMvQtLR
-	CYZZlfwTQBUp3BFLMSOr9dCnQRNF537pohPhVqPtbuaL3cEdxc1ZGORiGdTrFz++mjhViGVPhYX
-	spcSD/vhy+csDUusSV8IQwx10DXRifkplu6Tray7ODdkJF3koQtMa6daWSTjc9/Fh/2QfqB/ze1
-	k
-X-Received: by 2002:a17:90b:4b89:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3bbbaf64feamr20562990a91.2.1798288764344;
-        Sat, 26 Dec 2026 04:39:24 -0800 (PST)
-Received: from localhost.localdomain ([2401:4900:8849:acab:450d:a1db:9610:ffc6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm11847905a91.1.2026.12.26.04.39.21
+        d=1e100.net; s=20260707; t=1798290028; x=1798894828;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
+        b=KjKSZB5/qVCW+c6sJ/dY/YT3Fnw4Z8trFMmDRCHCrgMfBuqUO5GAGM3F8iOkPsBZD5
+         9VwvVBsiOZDu7vw6vybMVg0lpUzP93xtRJhQBgWhaQjfCl8V0JuFmat/vcjne3wtzLCe
+         d7QNzwbubl1Bf+Oq13QG61WX01HVKmceOixwmR0ySFT5dteYbT4ap8MR+6pOenmU0Rj+
+         VtCC+/DhV6uReOM+WEPAb0a8XY1NaWLz3Rh4GTrpuWg1U+p1FAZPkPyv2EYrDJuKV2ow
+         S+E/OlEKbr6Zzi0qvIZFwpXoCf5+urFP1zvRCDruIRDr3RtnVq7NzdqR+bZjucO9cSvK
+         j/UQ==
+X-Forwarded-Encrypted: i=1; AL+hErHbdOd6ukYmDz0kiZyz6xrDnNZ+VDMiRmdo3goTRmAYZKx0/2poGIxEcqJOdEr53kcbOPe7QZuhyJs6MfpxRPU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAU/1XggvJOGd7P7lNYFYMnu3/T0AlUs/2fzt81cFJUA1et1+k
+	EPL0wssbWYfIjv3t4SbmWne2+EMnuGD+KOiC9gCrg92WDQjaaR4z23vg2+i2xviIKT2xbQ==
+X-Gm-Gg: AZFdTZd31Ok/AVlohjxUMNtaN8cu+uEdyic3Fojq0GYiUXFTkO0W8oGUnM4Xuryk04f
+	mZ8kcaTcSh4eLTYHe9a6KAK/c2HlPSYWECZOManLa6vMdWG6swg5Dooomp0wuozaJRw46mSjW5n
+	OhGmx4NtfF62QJzDtbLaHRuCZ/FnwJSoKXTkrMqyrQspR1pFJ6w9f5wUQXr+jz+Pcyqpbo27/IW
+	pXiFuvePcUXn+VFPHrqcQ/1JVzgs+uJ9dIe+cwUsdSpPkpPq4x3ujfNZCNLr3Yu8JwO8e6MO3Tb
+	csNaTVKDE0aLLpOquhS1YA3mjEjYbaH4N5WngtEriBo/5p0PU3NNdaj++EqW5RqmYiVoiBT557X
+	+J9GwfAsBkRVG+mkza9J66FF2qoqYPvFXjwuGPGliaoB3DEeykyd7TW5SIMwHBc8MHQGmT0mn4b
+	WE5LhZe0xUbKmovq+ylr7oRQGL432cd2JnkBFawa90g55Y7yTQ5LBPoCa43buKNBn8CDufM+sn8
+	H+Xk/FxLOMxgSA+osDUk5DDIMZFgI/o3X9k7nfUPO8CcJwDarRtjd0UXRUYh+pOoaT/ZI8fJCfY
+	2EonWjHnnBOkXphMl8S0+zooqinZcJLiDFvwWjaGDS7krYG5nI4omkUBUvg=
+X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr23118985eec.1.1798290027969;
+        Sat, 26 Dec 2026 05:00:27 -0800 (PST)
+Received: from [192.168.1.199] ([129.225.233.215])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm30126074eec.12.2026.12.26.05.00.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 04:39:23 -0800 (PST)
-From: Ankur Kumar Agarwal <ankur.agwl.linux@gmail.com>
-To: Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Ankur Kumar Agarwal <ankur.agwl.linux@gmail.com>
-Subject: [PATCH] KVM: selftests: Print effective kvm_max_vcpu_id after fallback
-Date: Sat, 26 Dec 2026 18:09:11 +0530
-Message-ID: <20261226123911.17553-1-ankur.agwl.linux@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        Sat, 26 Dec 2026 05:00:27 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Stefani Seibold <stefani@seibold.net>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>, David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: [PATCH] lib/tests: kfifo: Cover short peeks and reads of records
+Date: Sat, 26 Dec 2026 21:00:05 +0800
+Message-ID: <179829000591.35100.11475160912494031184@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -98,54 +93,74 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If KVM_CAP_MAX_VCPU_ID is not supported, KVM_CAP_MAX_VCPUS is used as
-fallback. However, pr_info() prints kvm_max_vcpu_id before the fallback
-even runs, displaying incorrect value of kvm_max_vcpu_id.
+The existing peek test uses an element FIFO. A record FIFO also has to
+skip the record header and decide how much to consume when the output
+buffer is smaller than the record.
 
-The fallback is moved before pr_info() so the effective max vCPU ID
-is printed.
+Queue two records of different lengths. Check that a short peek leaves
+the first record intact and that a short read drops its uncopied suffix.
+Read back the second record to check both its length and its payload.
 
-Signed-off-by: Ankur Kumar Agarwal <ankur.agwl.linux@gmail.com>
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
- .../testing/selftests/kvm/kvm_create_max_vcpus.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+AI assistance: OpenAI Codex helped draft the test and run validation.
 
-diff --git a/tools/testing/selftests/kvm/kvm_create_max_vcpus.c b/tools/testing/selftests/kvm/kvm_create_max_vcpus.c
-index 22279c638d06..851f97cb10ef 100644
---- a/tools/testing/selftests/kvm/kvm_create_max_vcpus.c
-+++ b/tools/testing/selftests/kvm/kvm_create_max_vcpus.c
-@@ -39,6 +39,14 @@ int main(int argc, char *argv[])
- 	int kvm_max_vcpu_id = kvm_check_cap(KVM_CAP_MAX_VCPU_ID);
- 	int kvm_max_vcpus = kvm_check_cap(KVM_CAP_MAX_VCPUS);
+ lib/tests/kfifo_kunit.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/lib/tests/kfifo_kunit.c b/lib/tests/kfifo_kunit.c
+index a85eedc31..1e866f968 100644
+--- a/lib/tests/kfifo_kunit.c
++++ b/lib/tests/kfifo_kunit.c
+@@ -7,6 +7,7 @@
+ #include <kunit/test.h>
  
-+	/*
-+	 * Upstream KVM prior to 4.8 does not support KVM_CAP_MAX_VCPU_ID.
-+	 * Userspace is supposed to use KVM_CAP_MAX_VCPUS as the maximum ID
-+	 * in this case.
-+	 */
-+	if (!kvm_max_vcpu_id)
-+		kvm_max_vcpu_id = kvm_max_vcpus;
+ #include <linux/kfifo.h>
++#include <linux/string.h>
+ 
+ #define KFIFO_SIZE 32
+ #define N_ELEMENTS 5
+@@ -198,6 +199,32 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 3);
+ }
+ 
++static void kfifo_test_short_record_read(struct kunit *test)
++{
++	STRUCT_KFIFO_REC_1(KFIFO_SIZE) fifo;
++	const u8 first[] = { 11, 22, 33, 44 };
++	const u8 next[] = { 55, 66 };
++	u8 buf[sizeof(first)] = {};
 +
- 	/*
- 	 * PowerPC's PAPR L0 does not guarantee KVM_CAP_MAX_VCPUS when running
- 	 * on pseries LPAR (nested kvm-on-powervm).
-@@ -50,14 +58,6 @@ int main(int argc, char *argv[])
++	INIT_KFIFO(fifo);
++	KUNIT_ASSERT_EQ(test, kfifo_in(&fifo, first, sizeof(first)), sizeof(first));
++	KUNIT_ASSERT_EQ(test, kfifo_in(&fifo, next, sizeof(next)), sizeof(next));
++
++	/* A short peek leaves the entire first record available. */
++	KUNIT_ASSERT_EQ(test, kfifo_out_peek(&fifo, buf, 2), 2);
++	KUNIT_EXPECT_MEMEQ(test, buf, first, 2);
++	KUNIT_ASSERT_EQ(test, kfifo_peek_len(&fifo), sizeof(first));
++
++	/* A short read consumes the record, including the uncopied suffix. */
++	memset(buf, 0, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, kfifo_out(&fifo, buf, 2), 2);
++	KUNIT_EXPECT_MEMEQ(test, buf, first, 2);
++	KUNIT_ASSERT_EQ(test, kfifo_peek_len(&fifo), sizeof(next));
++	KUNIT_ASSERT_EQ(test, kfifo_out(&fifo, buf, sizeof(buf)), sizeof(next));
++	KUNIT_EXPECT_MEMEQ(test, buf, next, sizeof(next));
++	KUNIT_EXPECT_TRUE(test, kfifo_is_empty(&fifo));
++}
++
+ static struct kunit_case kfifo_test_cases[] = {
+ 	KUNIT_CASE(kfifo_test_reset_should_clear_the_fifo),
+ 	KUNIT_CASE(kfifo_test_define_should_define_an_empty_fifo),
+@@ -209,6 +236,7 @@ static struct kunit_case kfifo_test_cases[] = {
+ 	KUNIT_CASE(kfifo_test_define_should_equal_declare_init),
+ 	KUNIT_CASE(kfifo_test_alloc_should_initiliaze_a_ptr_fifo),
+ 	KUNIT_CASE(kfifo_test_peek_should_not_remove_elements),
++	KUNIT_CASE(kfifo_test_short_record_read),
+ 	{},
+ };
  
- 	kvm_set_files_rlimit(kvm_max_vcpus);
- 
--	/*
--	 * Upstream KVM prior to 4.8 does not support KVM_CAP_MAX_VCPU_ID.
--	 * Userspace is supposed to use KVM_CAP_MAX_VCPUS as the maximum ID
--	 * in this case.
--	 */
--	if (!kvm_max_vcpu_id)
--		kvm_max_vcpu_id = kvm_max_vcpus;
--
- 	TEST_ASSERT(kvm_max_vcpu_id >= kvm_max_vcpus,
- 		    "KVM_MAX_VCPU_IDS (%d) must be at least as large as KVM_MAX_VCPUS (%d).",
- 		    kvm_max_vcpu_id, kvm_max_vcpus);
--- 
-2.47.3
-
