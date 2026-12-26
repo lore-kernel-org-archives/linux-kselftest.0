@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798266603;
-	b=gVjCUZrCwfFQvy6inFU846vA66GaoyZsaEi9KUzTB/9ZqJ4J/YAlsekb+H13itcHxi63
-	 AKoUYlkH2ARkDdC0JrkV0dGkuRsFW6tcBPU/kUlUV2mDxmv1320t60DzyyBTWoWbJMtkw
-	 JDYJlWU+vGqFeS6KxVWN+k/TAwJKaF5AEU3SahpVIE+jfrDT4T3XuIYRZ+GLp5QKgrLBg
-	 kGUjPUDLNTPDVHd8PEMIynBE+f6dhysWOJCY11pEt0XtSHt4tMsIjLjwoEpG6Z1XwvVvu
-	 Qhk6T9yLwMP3xEvcmB+8QNBk5EMjFwYPTF8JMPlLhHl9aeZAxYG7bGlGgdUWkKixR/w==
+	t=1798267251;
+	b=fwM+2gvSD52QhnkLJd74GoQY7+aM3zkqZBIyHP+9B6GXIB93U0rQwqGIpRaphsN6xUoJ
+	 Vg5mGXhpl+pB5ZyTXwFoavNwY7gS0zkfi9y/wDQitXNMK8ZIFrWmYXXFla1gIEAAjKW8Q
+	 N/5buhm2Bv+04TPcX9WiUjcXAZ2W9lTomMIfjC19tDlDkV2BSw2Iw0TeC8BnEwymwORVg
+	 BB8j03TWwforHyHeTK0UJI8k1k6lbqaCPeKKIqakZnMXDbhrJYEZUvamV1rXjo5xowCvq
+	 H/ovptFkI2ZdD82DsPQmxvuEl/eSOWY39PZ5r7ha/h69THNTMxTBEQFvtxMSWniOZUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798266603;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798267251;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5Ss+X+yjDGMoAK4Vfp5bkYdx51okjxwI5xJyBiOZWc4=;
-	b=IvFvBwCYLXnWM8YYbXWS089KbJLf7zy28+ghlU/jKhHuq7HD4D4rTL6wl8FTgoMRuNUI
-	 R3kQo/80zwIZJ0SUudxMgacPF60MoywPKe5EYzx/WU4ezMrzThXbkp799AF0Xhuzuarkt
-	 jSnqs/4hjpra/G8PmaWRjkPGPMv/LbU2zEMUjRclYp/R3sj364E+6nLIvqDP/3zGmt5Bn
-	 NdmtGBbFCVL8NixCwGCR6IMoTtZiKiIOrwjRyLa0tvuTMs+4DHsvPbPwdnhSIvFlDoiQx
-	 fnaLIWWzEMc5NXNqdlRYEQ2oZUJ4dr5G3S8KL/hggen7C14NLewhGrQ1eCEWgJBGijg==
+	bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
+	b=pscRxxkdipPD0+9U5q7CPnjIIc9G1jCfytjkvIe/mbsdBFyfQCrj7s4GE0H8//GsTuGh
+	 ODvg2+9g4/cje7XYA82jaD5+s6qUHMDSn1Y9KQd9H0wvKjQ4NvzT5tJ3UGTKNeWWL4bMj
+	 o0R9+GKJxO2A1n+DWOAIbitszGC7BDajsLpbxABJDkQL1SxV5KypszhHh689SasgQg1co
+	 w0vuF7uck+f2FfhWpu8q1F5uhRzwE0paEioTcrDvRYR7pAhEDUjpSXeC5UvduoNSDrt/D
+	 HSTRo1Z7axmBVRKXdWaPuin4OMa6moyBbMWPOs7xSqWBdLgclqUMEZghpvs17eq+LZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4Le+N4B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsiAGa3y;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A708606A31A;
-	Sat, 26 Dec 2026 06:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2FD606A31F
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 06:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4Le+N4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681D01F000D9;
-	Sat, 26 Dec 2026 06:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798266602;
-	bh=5Ss+X+yjDGMoAK4Vfp5bkYdx51okjxwI5xJyBiOZWc4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n4Le+N4B0gcyoueNg0aB9uQGSysjsMX5ob/fUlmjknQk3GIWRFDOFwIzfcK/no4EI
-	 CWnfGfjzjWXUx+42eg/qnsqDK93pXiDW1VhqMhyM+D9fgUtbRHVap8vaBVPza6RD+h
-	 dhRdRODUqYhV6Jb9H9fVME0GivqfI8Fw+S+xbKiRRRbVrjlO2P6FKTy/TShysVa0q0
-	 k6H7vkPpxPsxrrzBxviq8XCNjmtphJ7g7ibKsWDsiN4gT4NoiajQUW8oolvP6FurA9
-	 Y6vJok9RzL5JuNssGKthS1jpkWuJUM+V4XEDAXNviomcHPrhJTyMkap5XdxhEvfmpT
-	 ZD8enQvh1j5bA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] tracing/kprobe: Remove stale TODO about module init functions
-Date: Sat, 26 Dec 2026 15:29:59 +0900
-Message-ID: <undine-1798266599173085093-e0e14c55cea8f07f@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261225072610.243810-2-congnt264@gmail.com>
-References: <20261225072610.243810-1-congnt264@gmail.com> <20261225072610.243810-2-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsiAGa3y
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f71743cfafso23808465ad.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 22:40:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798267250; x=1798872050; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
+        b=KsiAGa3yF0v8hSVb9mr0PM2yKqZ3Ktoh1AY3nLE9x96pwH9XnEVernhGylzAyOUwjk
+         BjxcmQMqbAOOP4PSg5MM2sIq23a2CnAPBLld5nhz7z+U1C10s/GNE32k5+zjgjgyeeCn
+         6RIKKnRrASgCphwu6WWUX7Zqzxq/8AwrAe0N5N6tALSprip4/6IlwjarwzVgGYYHS65A
+         Hv8CExrxl6ZHw+jVUn6IuAvI1jgvuRIQLft0kESDtiTqRwpYvT9CBzf4ONVIMJv1JP/7
+         xbI0ySOnk4CKU08xtAX4gSLKHhIF1pfcZodiwjYP+nVanfU7Lz8UZCZ4aNg8D4Rl4aKD
+         xrxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798267250; x=1798872050;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p0E31kutLzKySKlEYN2DiVD37yYIINMWqBzeKTK3Cjw=;
+        b=es3XxUdQvs8m6lcETVuOYAUxdyw98NvBLmboJQHxqV4NHDogBSDC0QQcPrKuJC+XaC
+         FfUYKg0GiC08IAfpHt0yvlEnizq2bU9LITJ3XOTbCka8JthYJk4cYApuOUVv4gAbwxrC
+         z1mqiU+VeI/1BK5pSoeYhQCIC2y9/JEHUfjIajbpMcNRRO6ZopRu4zXcxWHvQ1u7WACw
+         ju9U+dFRJD0B+SK1M+Aqp7yDD54M8Swh0OT9ptPgG35LYyy3Q8pO73pNQ+xYI2iExEdn
+         S85U5cE26JKQZTG059iT2FYU0UJZ6RH3ambXXCtQp2PSt26toxme3NFGka7AKhUWBXhr
+         xoYA==
+X-Forwarded-Encrypted: i=1; AL+hErE1cjjiLABpyLLpUJLLpA10keedyMLgEpzLupsnXuxXNJiXhOQIvUPlqS6A2eQeUS2juhBzM+0lf0fNImT8L5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvKYwPGnDTlJcAg/SU5IoLqISvivFrlKsM45EIgSnpiikBtdjS
+	d1W+EjSdLSu5pLenWdqgtbMKTKdTHantuUPynAYIr7xwShXab2/E1fit
+X-Gm-Gg: AZFdTZfs98k497HxA1l7nAoF7EBfVm8UQMUOU3phFpq0+ET86JKE3qxHv3V1Vhx7MlR
+	yhqAFlmgYTv+90rrnxrjTXxsS8wlJorszDj76Hasgo3ColaaY5nnSbWnu1Pg8JW0XrtYza4QD8e
+	gPLwannTSlhJAyDiUznVe1J66ccjUujr9CVp1eTVTvvF81klwXhUpjzV/5NwAF1ZQ+BMyNZcgOH
+	ZjkfgIlFOQA3Vy6LyMwgxTlBiwBQlIIXBEZRHSUqonJqOmjTlTZvukBXC/0yiOLedxYM6+tqOXH
+	wbF06r3EGCvV8gQIKU5i5xPDZZRjooLfUnDIMxG99Z9Ypvgpa5zvntVlvPw06JLKXI/aYPv8lOT
+	8GE1lGg48fvdxlqQPORb68S77T1P6RMIxwY3yiOsYJx1d/BU4E2FYvfgqH1B6+SiyX+bXRiPCYT
+	KuZhEY2Kyydb7fFTpSAfu5cgDWHdX2aTNIaqWXcTODc0bXvX89BGGPOIqtxvxjGGsHl7dMca62B
+	L8WUCHi7gX6pO2wwccVNTZP4/f515/6KDzjnwl4fb5VD9ClLWL1MFHVjRvW8sqW7Xqfnjxi13EO
+	MpjhyruaYoHl15x7rgOHY1Y4sdR3mStqQM/YWtg7Mret5YfdtqecyTcf6hI68UCJTpUVr/U6bv7
+	3djA1VQ8xbNHR+KFzuXW9
+X-Received: by 2002:a17:903:298f:b0:2f7:23a1:d67e with SMTP id d9443c01a7336-2f7722fdd4amr110656335ad.47.1798267249499;
+        Fri, 25 Dec 2026 22:40:49 -0800 (PST)
+Received: from zhenzhongw-System-Product-Name.tail07b66e.ts.net ([188.253.121.157])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b3cb9493sm40953315ad.27.2026.12.25.22.40.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 22:40:48 -0800 (PST)
+From: Zhenzhong Wu <jt26wzz@gmail.com>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Quentin Monnet <qmo@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	Alejandro Colomar <alx@kernel.org>,
+	linux-man@vger.kernel.org
+Subject: [PATCH bpf-next 0/2] Report the expected attach type in BPF program info
+Date: Sat, 26 Dec 2026 14:38:45 +0800
+Message-ID: <20261226063847.400359-1-jt26wzz@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,41 +113,63 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 14:26:10 +0700, Cong Nguyen <congnt264@gmail.com> wrote:
-> A kprobe event on a module __init function already works. The module
-> notifier registers the probe at MODULE_STATE_COMING, when
-> check_kprobe_address_safe() still accepts the init text. The previous
-> patch extends kprobe_module.tc to test it. Remove the TODO.
-> 
+On older kernels, attaching a multi-kprobe program to a perf event
+could succeed. A call to bpf_get_attach_cookie() could then crash the
+kernel because the helper expected a different run context. Both the
+perf link path [1] and the PERF_EVENT_IOC_SET_BPF ioctl [2] now reject
+this combination. Userspace still cannot determine the correct
+attachment mode from the program FD alone.
 
-Good catch :) Let me pick this series.
+This came up while adding multi-kprobe support to Aya. When Aya
+reopens a pinned program, both regular kprobes and multi-kprobes
+report BPF_PROG_TYPE_KPROBE. Asking the caller to supply the original
+attach mode still leaves room for the same mistake.
 
-Thanks,
+The kernel uses expected_attach_type to distinguish programs of the
+same type that require different attachment mechanisms. Userspace
+needs the same information to decide how to attach a program when
+all it has is a program FD.
 
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
->  kernel/trace/trace_kprobe.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-> index da80ccd0182a..708082050b15 100644
-> --- a/kernel/trace/trace_kprobe.c
-> +++ b/kernel/trace/trace_kprobe.c
-> @@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
->  			}
->  		}
->  
-> -		/* TODO: support .init module functions */
->  		ret = traceprobe_split_symbol_offset(symbol, &offset);
->  		if (ret || offset < 0 || offset > UINT_MAX) {
->  			trace_probe_log_err(0, BAD_PROBE_ADDR);
-> -- 
-> 2.25.1
-> 
->
+This series exposes expected_attach_type in bpf_prog_info so libraries
+like Aya can choose between a perf event and a multi-kprobe link
+without asking the caller or trying an attachment first.
 
+Patch 1 extends bpf_prog_info, updates the padding test and checks
+the expected attach type in the existing fentry_to_cgroup_bpf test.
+Patch 2 adds plain and JSON output to bpftool.
+
+This focused test run passed under QEMU on x86-64.
+
+  test_progs -t bpf_attr_size,bpf_obj_id,fexit_bpf2bpf/fentry_to_cgroup_bpf
+
+I also checked bpftool output for five pinned programs on the patched
+kernel and an older kernel. On the older kernel bpftool omitted the
+field in both output formats.
+
+I used Codex to trace how the kernel stores the attach type, draft the
+changes and commit messages, and run the builds and QEMU tests.
+
+[1] bpf: Force kprobe multi expected_attach_type for kprobe_multi link
+    https://git.kernel.org/linus/db8eae6bc5c702d8e3ab2d0c6bb5976c131576eb
+[2] bpf: Reject multi kprobe programs in perf event attach
+    https://git.kernel.org/linus/6a6beb501ee74e8cfdd6f620f0a1d1f97cae245e
+
+Zhenzhong Wu (2):
+  bpf: Expose expected_attach_type in bpf_prog_info
+  bpftool: Show the expected attach type in prog show
+
+ include/uapi/linux/bpf.h                      |  1 +
+ kernel/bpf/syscall.c                          |  3 +-
+ tools/bpf/bpftool/prog.c                      | 43 +++++++++++++++++--
+ tools/include/uapi/linux/bpf.h                |  1 +
+ .../selftests/bpf/prog_tests/bpf_attr_size.c  |  2 +-
+ .../selftests/bpf/prog_tests/fexit_bpf2bpf.c  |  2 +
+ 6 files changed, 46 insertions(+), 6 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
+
