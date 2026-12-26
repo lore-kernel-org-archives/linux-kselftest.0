@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798314870;
-	b=WBweFcjPox+NOYPvevt2bTl99iq5+7AuAd5jAFcdZ0qSt5IH9EEfMED1dXQi8WRSstb/
-	 R1k8SBRtpFQLJNxziwuNFFN4DkI81dHbjnZ6j3L6QzxxX/VuUeXVZtJqbvYaZF6ZLMrRG
-	 0mikcv6AEWd+Z+TB/hauIS94zj/iZgjbKgQ5F2/FjhhgdLnYD2xsRNX3vEi1vxM/x6/dJ
-	 OIHQlypolaZOUAzxaqAMox/jhTCyhZst3+uP3ykDXlq/0EAmEBjN6j2/HjbuupyRYCxCc
-	 OdCl8s1ufSIJd3+Lozqq7VXco4uKTXFCLpWIkD2FTqPNGjgZj4/0nws+VU+15Rj2mbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314870;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-	b=GuIJ69w05xVH9+LBRbe+O72ArBdJv0NBmFwkf9VWUK8E7ESlrhNAdh5iaMOS6jwQjuj2
-	 cBa725cJcbEHvlvJxDgCtGu8LgUt78nd5QzFzGhK8SW0cSiku1K5X328oDShM6C831X2d
-	 QFXutwAEP3u9HzHhvijvR6O7Nv4fJ6lfPF3X1ZAdxLptLgc0bfLF8/6LRP7UVU+k35GG4
-	 PWHmgFu6kG/jA9o5L2CmWkJazNUz2rXcrzZ0CvhzhE3mGsjt3kOKhs0gu7TBqR8gby49x
-	 aky4lSCQfr+a6EDqgHAg7zM+5/SVsmlEW0omRQ7aYRfS0gDeeVIFC92zoqwzhb+PAnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKFXsw3W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798315297;
+	b=4b0Q0jic6z7fKbfU6EDCB+EvGIYX/hK8HI3dbuHYgu1b83YmUN0xW+SkvIbZPlgnLqcf
+	 s8QKHGNCJ+WBTi3MPDBxLIDMJZBW3ahd6dEDxzGz4fCo1vOiRRNHuqV2l/uAylNdlZ+Ez
+	 6RXH7X5umYFLB2u3BsgggbYYL2EpzecMGKt9YOAUif8AsSYWrjbcS1L/ONkpoxuUJwgju
+	 MjLPqNk3fMBgKBJlXzpEPV3WsZOwQNaCCSZRMiqIsA29Fsqb7cU2FPDZLllS8jAj0F/HI
+	 lIaTMjfMDG204WO2cy2rJK/CFTON818Vtw71tANNcb+WYMRKFcIQTvWg9DbIMKUjZCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798315297;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info;
+	bh=jaU/T9e4q3jbQd9QwX81SWLUFY59/ySEZGetV6JiiP0=;
+	b=Espuap10TI1kxCWNavSiIlV126K56rwvyN1B0WIQDockOR/W2rrk/hGFylFU3Cjifqoj
+	 N8FcWyDkx9XxRsra0+4eG+xIjmaTY0YheIhNIIL6Q6SAFHwrA7BdDZFnybwzYvmU0xYRC
+	 XUpOsf9+F9TqbldzuC3AOgu9RSf2g93+et7g3XkhPmon42wyqLnZkJX2bbMzZZWdmH4Kz
+	 SHwLAjWvAdRG8A9LYTFhSlwyLKY5C9EgK2Ug/FzFkATnHLrWWvXmI1VF2WmrR7vE1rhOR
+	 JwfBNGMBTHbwwS7Ygy7S5UZKGVD9GRjJQZLs/c2iAZrTZqErwGTqIM5KvTftlUe2RUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=uapJn3t8;
+	arc=none smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979C0606A320
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 19:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979C0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2C6606A31A;
+	Sat, 26 Dec 2026 20:01:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKFXsw3W
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdbac6d6ebso272675e9.1
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 11:54:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798314868; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LQ+TBUVzXiT+qjH8FZGGKM5kzSmEIyl1Rn3s0pjakYgLjRF+wmKCSXIFyU7N9y7U8q
-         G2t0i4oj1uNKS8UfFG29kEoJvs0xMNvEo0oSDzOVwkjPZ4B5NBRQIs4FslGC2hHkcJL0
-         N7S8GleS6T6eOuoFJJ9CX9i4cXXXGp6w9cSRaBo16pxPHLUY7zxEox8DAXCiurwj2Ht2
-         53HNwiclf7c5xV98/Oug9cXnmi7LXKVhJXAETSSCvIk+XkRSPmTfY3yN1BSgKsatcLnZ
-         baTIZk289+/2G2v3ifZYKkHI5L4QumxduJqlAB+CfXZlZWrPkaCPuk9tAXfcWRbeqdyP
-         UvHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        fh=DyK63OLNFTDT7X0ICxs4F0QL1px/X/kc5N7xRLd8CCM=;
-        b=FcZ0BPpD4+TwMVL0XqdvG9rx0ZVjEKyp5uLQEixB3kcMhyzhjSnSHSh2Ipk1MYiuuP
-         WOCxD0HaigLwZOCpKCQMdhgh0kTkB6/C8jT1QQ7Si9hVDg1KZENsqJXD5i+ZiXXverVc
-         G2tawaQ2EwxXzsYDz54fbGsbni05dpQ6DbaOMAn1W43Wj+cmIfB5xBX5YY7BGcoAD44C
-         kMfHDn38QrV6rJA1cob/Hq3lne3ObeCjHbjlt0izrgsHGlUPxdKYe8+SMgg3FQG9pYaX
-         8k+GQa+E0ObW5T3j4NJIGVVzp4WTZmuiFs4s68Gvo3seagWlcOyuWsU+CdtfglCl2x3b
-         z51w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798314868; x=1798919668; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        b=mKFXsw3W+8TbySDl8krqjI3Nf+MgXxZDHyACNLYfNVJIY5S5UDN4gW+mJaJZ2F7/Pu
-         vfazfRjWqCrVqdav0QO8L/Sfycqh46A6temPoqRhOqDWPAs4TEpabgwEuqVNiPq3lnqI
-         iZi4t2gR01QM3OwKWmkllfdr79FHFZg13MUHU1ow6kmcd9diwTTZ3zMqxta/KKJuudQL
-         U6yUCnTSqmIhnuhpu+drv1t+Bp+WGpVZfN6Sctmw8q+xVCkBSBsx5YCU9FCDAX6myrY8
-         RPyIuAt3ip3MAWJ2LB83HBHjsHLS/Z7nnffv6sOF+Zd1YaA+7ZU3TRQpvGzFkXHWcR+o
-         3oMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798314868; x=1798919668;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        b=FsETyMjpRVHxHZMXPcZXM6McDBRHZxLDj440p3xU3zBgrTh9555d331sQ38CV+OS+o
-         LXQNwJMyG1yCE9/Alamter04R3s+3QSrk/eNcDxIOiPFWXeAoRXmkbfPe/dBQ1rrVOKv
-         TmEdD9/BqzagHCzlm3vaQ7YOErBMwy4JeSUujIn4MGWiC2cN2ttyhsOVpVgZW99JtUuT
-         roO1KCBt52LMw+EExSarv1sr42FzH9g26ikKt/nn2axFLzUMYFVYiZ06RPe9fWbk/gDS
-         eKmec4TU6hjmdfzF6f0o91BEHe1oNZ1IkcQWnnBW46mk+NxAmwR2DyPG7B3yzM1d69zA
-         /Htw==
-X-Forwarded-Encrypted: i=1; AL+hErH1SMAMDjOB4F24cyNWxMeYVmevW4kJeHKMHjUoUyzYJlq98tX2AezZaREcj3pcOnGwn8fV5J/+slHYmF7i2XU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIZs9/3rT55IywbMkPBAvE49KT2kOWXZc6ZjB4xWBWfm7txFDK
-	Q6cnHSqBIYLkpEjkrHYYjmyx6MTgbA8N4xNoqHqZfBVBXIOzrU81WjR+uEWt6wpb4r8XbWG5ZBg
-	W9GDRZ4H81BTvkNCXu5fXPHkJYR1iiCaHLWC7FxSh
-X-Gm-Gg: AZFdTZdFsO8jpyZZJ7J2hC8C5eM0Lo3kf3jsS/jCb1dXBSNjhLKtBXKZdOK+ku6SQ0g
-	8/So21uxCvPihr0hbQ2/qpFM2PriH+rq8rAudo796NzoNk/pEkUrIgWp5TmMDAt6n733MMbGzvZ
-	ylHwCGuF2xDrfJkl+DvjHcf0Iqvkk2ugEpvichbz7cSY6JMP3jkrEDGdmOs6OPEYn2ZGGFHKFF6
-	LXT0PhXAqT3AvnOhIzeTkQopt5DgBZQp/niM18puCgopUIEure9Tx0oColfCY2yJBnip2dum9Fn
-	jqRbSUXocKT3/TihUShyEVPzr6tRIrrQQQ825Z6K9aNzQKiTwpW8fd7cszRrJYEvPQ3nG9ailIP
-	Uvy7sdbpL4FaZ5MCkRY9D9Pp/jUI4PG1YaRH6WsE2Ttdww9238aLiUQzZ5e70EE92jh/V/97sgi
-	VkzSQ86c3jATGEFQ==
-X-Received: by 2002:a05:600c:848e:b0:4bd:cb68:e1fe with SMTP id
- 5b1f17b1804b1-4bdcdf7633emr3318225e9.12.1798314867567; Sat, 26 Dec 2026
- 11:54:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=uapJn3t8
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQK1FIL271913;
+	Sat, 26 Dec 2026 20:01:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=corp-2026-11-19; bh=jaU/T9e4q3jbQd9QwX81SWLUFY59/
+	ySEZGetV6JiiP0=; b=uapJn3t8O+eDRfvBPHJl/4+aSIriIG1p8eoQchA1Nqv7G
+	6jH9B2VUqFEDjB/e8XTKu+eQYvPEk0UHmt3JvA0g680Ikm/8lFVtL+Niz0nwLGMx
+	+QzuULTcNt8qlu4raVoEoQuw/U2xzCXIHxw04HzJQAXTqD5ygVNIyHN4rg92Ix6u
+	GbLqkfyBYuOeI+TVVxPe3z/tmTDQQoQYxuXB8Sg0YtkTrZc0WPnhFUzCKwpJFJAo
+	swqD47TdLFX4wbYUN+QRVp5DjPSL1+Y0fj6DZjutt1O28nq3lsbc78b+4uHNf8zx
+	84jDRqNqlUKqR5XVOZPPUV1VT+NJ56FfQ7KmybJ6w==
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt5f78b3a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Sat, 26 Dec 2026 20:01:23 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGvRGu3937410;
+	Sat, 26 Dec 2026 20:01:22 GMT
+Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jtdsgn3sm-1;
+	Sat, 26 Dec 2026 20:01:22 +0000 (GMT)
+From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        shuah@kernel.org, jiri@resnulli.us, petrm@nvidia.com,
+        netdev@vger.kernel.org, virtualization@lists.linux.dev,
+        linux-kselftest@vger.kernel.org
+Cc: harshit.m.mogalapalli@oracle.com
+Subject: [PATCH net] selftests: virtio_net: require a random MAC after feature filtering
+Date: Sat, 26 Dec 2026 12:01:21 -0800
+Message-ID: <20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,41 +79,72 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226191906.37326-1-aaron.ilift@gmail.com> <20261226191906.37326-3-aaron.ilift@gmail.com>
-In-Reply-To: <20261226191906.37326-3-aaron.ilift@gmail.com>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Sat, 26 Dec 2026 11:54:14 -0800
-X-Gm-Features: Aa3M54qeNjbKME7iR0XADQKf2auhfSn_bgdHTJJjiL5nBXX4q9rshjw7I7wE06s
-Message-ID: <CABdmKX3jzS8Pi=WYmiJTG+jKoSzEPw9P=9qfu_DuAuGCu1Jb5w@mail.gmail.com>
-Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test a retry in the dmabuf iterator
-To: Aaron Lloyd <aaron.ilift@gmail.com>
-Cc: Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, 
-	Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	Aaron Lloyd <aaron@iterationlab.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ adultscore=0 suspectscore=0 lowpriorityscore=0 mlxscore=0 spamscore=0
+ malwarescore=0 bulkscore=0 mlxlogscore=999 classifier=spam adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260079
+X-Proofpoint-ORIG-GUID: Zs2a0eGiqXZWNgtjuHgxJOpmF_w-Qg_j
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA3OSBTYWx0ZWRfX+CtLkdPm1rPU
+ 3huztpcD4xRs9Rw08lix28hMnruAOg3B+J9KkB9hFL8hdVdB3uc5yVltIBtcbew1mey54t5m4xW
+ EVFlURx2aKzgkh3fnIFn/BSc8wAduFzrrsN1gXHx0E+tNycwoylfLYHsAlByymy44VhhF1xmN98
+ GgKkzkR8QZDh1KkClN9NpiKQ/O0RiIMYRajd35xG1hUGpdt+tGoISGT56KA5mIhqn6FFROQn/Ds
+ csqoOlM4LSoMRpVejTTwnTrj0TdvIxIML0KCkLlDchQcky17GDoq2AtHeCjB7QNCUoED/RSDn88
+ /cZ9nM2v2IcoVJw9IIvi/xqCAELILTBVFUQJRGDo+phZw9X44OqMBraajCQfjI1ADnAtTs0Fp76
+ zUVL07A5PshzJ+f1tJm2X37hVr/zm7QVb8oyV8qUsNcjBhUkKLmKRKLDY7EYFmmHOst5hd8E0xc
+ NPo0oymW6yC4ZDG/Ddg==
+X-Proofpoint-GUID: Zs2a0eGiqXZWNgtjuHgxJOpmF_w-Qg_j
+X-Authority-Analysis: v=2.4 cv=MKH1C8Zl c=1 sm=1 tr=0 ts=6b301d13 cx=c_pps
+ a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8 a=sIgrt6OuxsjCvvI-KfwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA3OSBTYWx0ZWRfX7ObDosGiqa/w
+ hySAmSGBWIuibA62MzBvxl2OMPOJcR9wJS1nZUW4YOBVI33lgVRE7O/aCLlIwtVn99cbQDVHehw
+ Yc+PQY/W3SI0PPXhQ5iPnTpebjrRt2tM74DcFiF5wZDAuBsX23+a
 
-On Sat, Dec 26, 2026 at 11:19=E2=80=AFAM Aaron Lloyd <aaron.ilift@gmail.com=
-> wrote:
->
-> From: Aaron Lloyd <aaron@iterationlab.io>
->
-> Ask for one retry of the first buffer, read to the end and check that the
-> program ran for all test buffers. Then check that the next read() doesn't
-> run it again. Without the fix, the iterator starts over from the first
-> buffer:
->
->   subtest_dmabuf_iter_check_retry:FAIL:runs after the end unexpected
->       runs after the end: actual 5 !=3D expected 3
->   #135/5   dmabuf_iter/retry:FAIL
->
-> Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+When VIRTIO_NET_F_MAC is filtered out, virtio_net generates a random
+MAC address. f_mac_test() only checks that grep finds no zero in
+addr_assign_type, so it passes for both NET_ADDR_SET (3), which
+userspace can set by changing the MAC address, and an unreadable
+attribute.
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+Match NET_ADDR_RANDOM (1) as a whole line and use check_err() so an
+unexpected assignment type or a read error fails the test.
+
+In a two-interface QEMU guest, both versions pass with the default
+setup. After changing one interface's MAC address between setup and
+the assignment-type check, the old test still passes, including its
+ping check, while the updated test fails the assignment-type check.
+
+Fixes: ccfaed04db5e ("selftests: virtio_net: add initial tests")
+Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+---
+ .../selftests/drivers/net/virtio_net/basic_features.sh    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+index 31e3dc7096d9..cd48c397e752 100755
+--- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
++++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+@@ -72,10 +72,10 @@ f_mac_test()
+ 	virtio_filter_feature_add $h2 $VIRTIO_NET_F_MAC
+ 	setup_prepare
+ 
+-	grep -q 0 /sys/class/net/$h1/addr_assign_type
+-	check_fail $? "Permanent address assign type for $h1 is set when F_MAC feature is filtered"
+-	grep -q 0 /sys/class/net/$h2/addr_assign_type
+-	check_fail $? "Permanent address assign type for $h2 is set when F_MAC feature is filtered"
++	grep -qx 1 /sys/class/net/$h1/addr_assign_type
++	check_err $? "Random address assign type for $h1 is not set when F_MAC feature is filtered"
++	grep -qx 1 /sys/class/net/$h2/addr_assign_type
++	check_err $? "Random address assign type for $h2 is not set when F_MAC feature is filtered"
+ 
+ 	ping_do $h1 $H2_IPV4
+ 	check_err $? "Ping failed"
+-- 
+2.55.0
+
