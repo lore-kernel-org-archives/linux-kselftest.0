@@ -1,92 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262637;
-	b=TtDPWVB7zedmxPwLeTepJJwvHszJdXAllWSj8Ye7ViWiZfboOT7zn3pByW1XiE6Uant4
-	 QS35wuQdRlo3f+p0/WkZU19/R3FHgPmkmyS+tcY3Qp8Rd5jr52rMVpZ1DJ3oG2Oi4saZl
-	 HiSE1BLnKxqov5QSJTfriyyiTUQzqvuEOSd8DTw6jDrn1t2yFhiZnNYbrEZL6dD7W87gz
-	 bSeJ1DCI4k+EDQZ7N+Mt5SZ85Fkp5b6S9i+7f3tcx0gfgRf54BK59sZTp23fEGkfJ14NP
-	 GtuNSrKM8X+NIXQLh9dzgOEDXwlxmorKfMzoywyxl/DeBVyhuSuWabPgYVwOVZXzEkQ==
+	t=1798262662;
+	b=RroB7Vjixsl/7N3zNpvzFLKFhdDe1UHoj1VKZNhKCeUcKb+hc3llhSrQVhPrdGthnMzC
+	 WsJJfuDPQD10W+wQr4LJRRTGzGyXiaC9bUig+5wm/iZzva7XrAVeUzIQKgyBJezNvTQ9f
+	 f9l7K3FKRnyR0XTM283Pf14Whk536c/2Rm1rbehjX4Zsd3dmxuXTTXAzn8PdYQbjFu0bI
+	 9KMD43tpG9cXLMdo1nm2PGIUYMsGVV7wgGAO7t7X0+Os1sJ0Cqby5CrvOS8plvAcR2B9i
+	 MclHm93OgQWkz110jXMYsksZsiP4BKcSLOLI/z3cpI8AqvlT5J40H0pck4Uxuq0F+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-	b=y70yNM0lHJks7e59AT1HCDioB01EkPZApkzqa0y2she81uP2JAqifjjTNDfGcJ08rEhN
-	 73npMRbH+eFCkP63quv42QyCePDRKuD1C2ESZeMLRSjFHVt6ggLSpKpRueYViJoHGRYsm
-	 DArSQsyFgkaC7K9VoBfTn95IZ6B3JwU9Fk0t82nn5cyJnfVe9SbS3uXBoC6P1IgUnu2ZF
-	 xixWDSIxFEusbD+MNVAGmNDEt8w9pFUvQAPCASMDA17oMp8W7qAvmWlhw7+OJBw2FXMvu
-	 IJxg9LPnS8nKcrMrZvqu1FKaUxCkrtRpnlnLjxsmY+HWxRBAOz+d8uIwO21PzJTWPoQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+	b=BfERVpG5XsgSlHHpDasDKtyeqDtJKUQ1Kuy5K23zKPLOSPGU2UiLxiVJgP6ZUxXuz0ZI
+	 tyr122z93wKgHPEQR32jef03/NBsJSlCOHxBmYrd1HU1rNhELgZNTQKsGYOhCNs7Ejs3K
+	 mLeWJu1rP/DfiIpH1CIu4+8LkIf1V5Fwm8oW8dhtnGlZQ0pyG06v/fxrrdswSNhFuSBrH
+	 GzADchy3B1IWT4t+hzDYd0L6kBZo6UaaZ1hrzI1HDX6QxJJ088NLXqsJQZV0tUnlUHfmO
+	 3mr4jh2iVzIWudSyQLHLTEV21tFO4NAHyqirLQ1+GY9B1sjmTzbEG1gV4rakNwu8qLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh1Hgfu8;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC670606A31A
-	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 05:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC670606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E10606A321
+	for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 05:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E10606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh1Hgfu8
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38abd922fc3so5980821eec.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 21:23:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso7079300eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 25 Dec 2026 21:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262636; x=1798867436; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798262661; x=1798867461; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-        b=Eh1Hgfu8RlyqfiJYGB24P7Fec3UetOztNVqMypeKKpSHoMSyos+aYItsCAwZvWzlzL
-         PkHLD/sARXqbh7DnK8e008OMWmGUcEw3mW4Com7Fxd3DUg0VXSu/VAW8dvRwr9cBUeKB
-         UVbP/FeWAqimKXDAl2jVAt/67WisP9KB0HyBztr39pvOO6R253wXTAB4x6jqOaBbtzBm
-         lNnpWIIHSwhyBIIsN3p715NtYkT2/RsNyHfaTY2tEkQVKwjAbbVg1PEPDBGRlUroRm2N
-         Ky3WhZJm6sJ2Oaoio6ccaYqisPfeVV3YRnbOReONhCp4LjYDYXvWcxRiR1KCZ6bdXlrC
-         YEsw==
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=Ff0mBAGe1PF3WJUc6PozXYj3kDGflBcfQ4JraguSUQ2BKeGj9fVy6nmSsMIpiPhFEg
+         uz20XJ3VL1mCKeRqo9AD5GiP1Wn3SYRyhyxOjTuFGsxzYyx3pmCng0NC8Jfkooq7qLyT
+         cttmFYKEe7uFuWnRENQr9Nkz3dJa90D5LqtsD5a+z9+uW6kxY3letEEUQPYBj3o4nQG3
+         BjbeH6xvs7k1FOEJOPu/qIw2hJIYya7TPwYt6KZsmiKiPspnZZ5u1fnyVGl8mtw1NYg6
+         TMWhWlLnFIFOQo5ZVSNVo92G7uicwr6UwbPpX3V/0QDELNxxIbnWwp2lO1C16AU6nXE8
+         JSwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262636; x=1798867436;
+        d=1e100.net; s=20260707; t=1798262661; x=1798867461;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-        b=r2jcjhhkpTm4FQZbD/ywhi/FNzS59nORX6UHXD+ENCNOqe89bZVwXAxfHC8meEC/8u
-         xLg7gY3HMgQsbAiKr8n0qKdveUjD1iYdTstzPz+B2441Km7XZPWosBPQwxinqfq6Emha
-         MXNzIHJZrrjn1BsV0nGOx974+hnQ6I13ERCBYTNb1HNMx5h048U/8ymLJoPzOgTHWLbe
-         PRBqw8LbaP9Zgb8GaSiDbian6zT45/Eqh6C2V/LFkxPZoODXYFKknEu8r3mqPR52GNOT
-         jJpP7Dc3uH9D5V8dn8c7+koDpN2RIq7fVQcnKAQUrUZAcOZx/Awe5pABWYJKblth6OZw
-         JWZg==
-X-Gm-Message-State: AB4q+uE1oYcSyXujzxTfv8AcWk3Eu53Q5RVtdyC9Vq2hYjteloAUkKHj
-	jWDbe57h1GRB7+uUn9yJhAq4txMsVh2exI6CvY9MHDzTxqLHuSP24xyBczEKZ8eDQvDLFw==
-X-Gm-Gg: AZFdTZclEwE8XL/dxUboKFrjv0i7RcH2cODRfur/BM0VFGcAWtqlv5jK5YXZgXGq6KO
-	ckSjSWGM8IzudfjmpslqHVMpMTYaEo/VweZJCnOalchk5dWH9vUGfTKO0yGOdatFjjmGjIRIYK4
-	YjywmgvulPSfdS0eL9cHwFuSv2193sMeXlUY3xzy3R+9mW6zpkUHV/4fRufSPoL3D/DfXTaO6HZ
-	UvzLgw2/ICxFiOiOqV10+FejK1NcB/rjpHG+jNcAZZC7NgL80liEHtNwk2CAaMGvKupkRj+UJpg
-	Gnkdfd4ly5WoWwNi5ryUg5D2qpmN62qQUyY7n2DW43pes+VCS0+1MCJ22SqRVG50Vj1+YXR0LlO
-	sBLiqVUKysUCeD1zj54uZw3+Ygt2rS+hUrtXwKhN/DBNyMfPwLgPejDBT8CKdryus4SIzkI7Wkf
-	+pntmX+gYKf9zAGSOzIPJX17DvnAOctTd7Vl8CE6I5gOIwiGj+3/3pglVEW5cHKsy81Uoo7bFxU
-	Y1AtyYoqXYLmEG77UgnE82T3kODGyotjqkGKIMCoJTFBlJcDISWxZnfNEQRNQPf+f9bZSsfHpVZ
-	rVG9tRpExbAV9gwngeGMeQVEwSgYtNWXIXpEVbQaQy5M5huPDyC/bIavYa/USZfhAzrjhfhtImD
-	U1/t98oDR3HA=
-X-Received: by 2002:a05:693c:41cb:20b0:38d:2963:b845 with SMTP id 5a478bee46e88-38d2963bdafmr4850755eec.31.1798262635926;
-        Fri, 25 Dec 2026 21:23:55 -0800 (PST)
-Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm53643896c88.2.2026.12.25.21.23.54
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=n+/GkRPGX8p12v12IWXKUp3jNZVas0lIAWRZcWxlOsl4Fes4XiFtYQJmAkURZyvTrW
+         664lvY752tI6DOwRB9iaRN01TGS7Q7mQDJ61NsBsMXhEYL99zAiy5WCZ6/rZeJjAZj3a
+         LWdXz04sCcy4wAJFgSSfJO1T0ViXzWChCGQnjYbNyfdUfomO4D3ISHH+HJp5M53K57DE
+         Sa0U5IRlRxME4iUAFUeWX0K70OceNkU/xXHmExccwW4MgPszTbgx5iV4/4wVIKDR/Dxi
+         +kFu5ChBL1jQyFxxhI/NUp9slnMe2xjiPf0BpA6kAlhOPckjmVEdRo+BtnnX+BT9Rlzp
+         FEvw==
+X-Forwarded-Encrypted: i=1; AL+hErHu52KfGtntvomgKxq/tRqS9NsKEzgcn7PRLL8CXzEaAxtFQTVsKuyQZLpqocLPiYurzq5T8ylq22pfOcb5uYc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn18uj85SmuiM85BKweJITqxp6nmmNliPBREcCsYBk//F2q49c
+	eQCDeIJ8qrP4Iwde6jP8udaWlx4SSCAMK9mCP9SOFX6vWdIUEKcRAqnT
+X-Gm-Gg: AZFdTZcJroRiz3QguoLe/Z61tqeZFQFHA0Wa6MWRrPq3zmdrNFPn/xtf/uzrlf96dQM
+	xPCoHrdwCJtBgFErkvon5iUu4IVWCUe+glqBgURhjurRJMVlT50M7KhLrNsedf5DwX1BZgDs4Jf
+	eGEd9qsPUkt28EkMpwkoN5y/Vo8AVO9DovSV2qMGcdnczbHDA2RiOfodyOH+LtU3I+4SdcsRH9U
+	cw4ySmewYQm9tcSkxL5A80R8D9cT7ILA4CICBwFtToXBw9PTrSYgXba1UP69H93+ZhC8LV7d2ux
+	GRJP13aSe7J5QEoQYjPWMRHjRuiNKQAq0NNT+iDodr0LBmrKenbkLFZe/C1TbFB5I/lmw86jspd
+	ZKsrIpVHddMEpZKdD/sWZKTR/ecwMOquw3R9EPE0O7SE8w9bclTkljf+KDWDdipFRmbsuB35Kz0
+	ApoFOEANJ+Ze9wMzqxrRJmWd+U9+GgZ8+y9NfOzo3BrE1tlL6UG5Xdp1fT3b/sGguvstl3L/TlE
+	Ju4KfeKrPNZQnvIxN0Bh8oRiti/7tE+VF9XQ/d9FlzgFcVcBl4mAM6mcbLkkx0D8XjKhbbptH/n
+	WZkszc9FUkAJ8I9VNwpyyDFAiTNoO/VGT9pM1OXSlt3KyAFwlOuBSjZ195ZlGEC4zGYiH8PaWbB
+	ZvqKpuDLFub20YTMlo96uuC6VyEG6CicNSA==
+X-Received: by 2002:a05:7300:80d6:b0:387:43db:4d6 with SMTP id 5a478bee46e88-38b18345ef5mr21829972eec.5.1798262660688;
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm33305343eec.29.2026.12.25.21.24.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:23:55 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: linux-kselftest@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	shuah@kernel.org,
-	miklos@szeredi.hu,
-	amir73il@gmail.com
-Cc: josef@bacik.io
-Subject: [PATCH] selftests/ovl: test readdir on an idmapped overlay
-Date: Sat, 26 Dec 2026 05:23:52 +0000
-Message-ID: <20261226052352.212691-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+From: Lai Jiangshan <jiangshanlai@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Waiman Long <longman@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	David Gow <david@davidgow.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Subject: [PATCH 0/6] locking: Use compact lists for lock waiters
+Date: Sat, 26 Dec 2026 13:24:10 +0800
+Message-Id: <20261226052416.87131-1-jiangshanlai@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -98,97 +112,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading a directory does not require search permission.  On an
-idmapped overlay, however, readdir could silently omit a copied-up
-file from a merged directory.  The internal lookup to get the inode
-number checked search permission using the reader's mount idmap and
-failed when the directory owner was unmapped.
+From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-Copy up a file before applying the idmap, then check that readdir
-lists it even though the reader cannot search the directory.
+Mutexes, rwsems and semaphores each keep a pointer to the first waiter.
+The waiters form a circular doubly linked list, so the first waiter's
+prev pointer gives direct access to the tail. This saves one pointer
+per lock while keeping FIFO insertion cheap.
 
-Made with an AI coding assistant, reviewed by the submitter.
+Each lock has its own code to handle an empty queue and advance the
+first pointer on removal. Walking the queue in either direction also
+requires detecting wraparound. Commit 0adc92b910b3 ("locking/mutex:
+Fix ww_mutex wait_list operations") illustrates how easy it is to get
+these details wrong.
 
-Link: https://lore.kernel.org/r/20261217-b4-ovl-fixes-v1-3-96b0ddbee4fc@bacik.io
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
-Tested idmapped_mounts on x86-64 under QEMU:
+Share that code in a compact list (clist). Its head contains a single
+pointer and each entry still uses struct list_head. The sizes of the
+three lock structures stay the same.
 
-  mainline (19ccdec18fd3):             8/9 passed
-  mainline + 99034f3aaca5 alone:       9/9 passed
-  linux-next (742bc5bf1c12):           9/9 passed
+Patch 1 adds list_entry_safe() and a KUnit test. Like hlist_entry_safe()
+and rb_entry_safe(), it returns NULL for a NULL node pointer. Patches
+2 and 3 add clist and its tests. Patches 4 through 6 convert semaphore,
+rwsem and mutex. In the mutex slow path, check whether the waiter is
+first after reacquiring wait_lock, before deciding whether to request
+handoff or spin.
 
-Only idmapped_overlay.readdir failed on mainline.  The kernel logged:
-  overlayfs: failed to look up (file) for ino (-13)
+Lai Jiangshan (6):
+  list: Add list_entry_safe()
+  list: Add compact lists (clist)
+  list: test: Add KUnit tests for clists
+  locking/semaphore: Use a clist for the waiters
+  locking/rwsem: Use a clist for the waiters
+  locking/mutex: Use a clist for the waiters
 
- .../filesystems/overlayfs/idmapped_mounts.c   | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ Documentation/core-api/list.rst |   9 ++
+ drivers/acpi/osl.c              |   2 +-
+ include/linux/clist.h           | 223 ++++++++++++++++++++++++++
+ include/linux/list.h            |  13 ++
+ include/linux/mutex.h           |   4 +-
+ include/linux/mutex_types.h     |   2 +-
+ include/linux/rwsem.h           |   8 +-
+ include/linux/semaphore.h       |   6 +-
+ include/linux/types.h           |   4 +
+ kernel/locking/mutex-debug.c    |   2 +-
+ kernel/locking/mutex.c          |  51 +++---
+ kernel/locking/rwsem.c          |  85 ++++------
+ kernel/locking/semaphore.c      |  39 ++---
+ kernel/locking/ww_mutex.h       |  27 +---
+ lib/tests/list-test.c           | 266 +++++++++++++++++++++++++++++++-
+ 15 files changed, 586 insertions(+), 155 deletions(-)
+ create mode 100644 include/linux/clist.h
 
-diff --git a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-index bff3bc474..e0b9301fa 100644
---- a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-+++ b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #define _GNU_SOURCE
- 
-+#include <dirent.h>
- #include <fcntl.h>
- #include <limits.h>
- #include <sched.h>
-@@ -283,6 +284,52 @@ TEST_F(idmapped_overlay, getattr)
- 	EXPECT_EQ(close(ovl), 0);
- }
- 
-+TEST_F(idmapped_overlay, readdir)
-+{
-+	char path[PATH_MAX];
-+	struct dirent *de;
-+	bool found = false;
-+	DIR *dir;
-+	int ovl;
-+
-+	if (!ovl_supported())
-+		SKIP(return, "overlayfs not supported");
-+
-+	/*
-+	 * Leave the upper directory owner outside the idmap so the reader
-+	 * can read the directory but cannot search it.
-+	 */
-+	snprintf(path, sizeof(path), "%s/u", self->base);
-+	ASSERT_EQ(chown(path, 0, 0), 0);
-+	ASSERT_EQ(chmod(path, 0744), 0);
-+	snprintf(path, sizeof(path), "%s/l/file", self->base);
-+	ASSERT_EQ(mknod(path, S_IFREG | 0644, 0), 0);
-+
-+	ovl = ovl_mount(self->base, false);
-+	ASSERT_GE(ovl, 0);
-+	/*
-+	 * Change the mode while we can still look up the file.  Copy-up
-+	 * makes the directory impure, so readdir looks up the copied-up
-+	 * file to get its inode number.
-+	 */
-+	ASSERT_EQ(fchmodat(ovl, "file", 0600, 0), 0);
-+	ASSERT_EQ(ovl_idmap(ovl), 0);
-+
-+	/* Reopen the mount fd, as even looking up "." needs search permission. */
-+	snprintf(path, sizeof(path), "/proc/self/fd/%d", ovl);
-+	dir = opendir(path);
-+	ASSERT_NE(dir, NULL);
-+	errno = 0;
-+	while ((de = readdir(dir))) {
-+		if (!strcmp(de->d_name, "file"))
-+			found = true;
-+	}
-+	EXPECT_EQ(errno, 0);
-+	EXPECT_TRUE(found);
-+	EXPECT_EQ(closedir(dir), 0);
-+	EXPECT_EQ(close(ovl), 0);
-+}
-+
- /*
-  * Every creation path initializes the new owner through the mount idmap:
-  * created as caller id ID_NS, stored on the upper layer as overlay-final
 -- 
-2.47.3
+2.39.5 (Apple Git-154)
 
