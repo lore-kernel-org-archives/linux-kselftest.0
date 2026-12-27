@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390882;
-	b=g+4iEdheXo9JZPYjIzEiQjnLgDBThOiHw9Vy6Kd/og9Y/pLSO/PO8uRWJM2irBK7R1el
-	 BehMU2Ep/LPDAySN17woenvBYsXemiHrh1EaQNUUxTJmSA6jaiISdhaeDp1KgUuhIv5KX
-	 i35gLI7ThH221HAFeXZSOwkf47k8FAEZ+Mqvmg7Ffd8Gs3le7uSbUvZlizBKoBD3wK7MA
-	 8lm8blGg8xnRpagSZR9Ixn2xKIw3ovbnSQijUwKGz9ItZDzO6W6jr/3mEwWJQ9IJEAVkW
-	 8rxeY/4Dk1Pv7kYRBhNw2PRf+HubCiqqqe9XgN3TWcP5ydR2AKtWW+u+qOo9kQ42Lcg==
+	t=1798390887;
+	b=kmZ+b5bCTEUd3JivEEYKv1/Rtf5fUEGqDskvidEfyKi6JV8E790UqfeZR6/rTVrBjZvX
+	 FfDsYORq5EJlfsLCW7sKlxG6iLa6tBFQGZTrfYCOPMRh6GM90PpU/r9N3pbw9yPwdIDRG
+	 eK0o0MfAbef3tJrLJIJV8HC6s3pr6mh3qxlR8KvCzhmAtgiN1W7Jrvxr3rfmIla4oSNT4
+	 LcUaPpMgZCPi6XnVK2o/pky6QPOKrMpMJux8M4SJ9dgASrwIIN20t0hxgSKWQ4KdSyG6e
+	 BsozpjH+lVxJqnDLaK9MTi+f3PQpo4w3msR4CpIb7da/cJnKDEAMpX9/sA4IoqFvknA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
-	b=blDnWsC/jDdz+X/nADNJC6szDRARhULkORTJ74xk69GmZPhQ4ysjapDWDCMLjf8qnNiV
-	 HmqE4pD86IAWZoz44oRCZzEcEF6zhkLutcfqoCLCcyz+wJS0j9t3noJBa26Xxnljb+/r5
-	 MIjYlAVDdH+ALukVuKEpK73GkE0626EUFJWhmDuDoNvWBpbSP4Y+106zek1Wh25l9Zeh4
-	 7AWi28JbDAmSorrf55gsvqthwy7nwzbVl+E3j/7e13ec734ListnHwznSx1O/yJwMMwtA
-	 GWT8dPfEpT0JJIU4xgzHo3guwNl2O/B72VtUiEnAfHV0towwhtQvSwW0MaHD1xdSo1A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6UDA50gvdkTR2J+9Wbm8HmP/ZuUz+3ZwZKbqIQ1fmlE=;
+	b=lO8krWPmk03C3iyNbAxtw9nWhNgHFxo++AaaMj0cRJIpGv2mY6dABQtWKfYLOlGHT+MG
+	 DF3UX1C7JHyhw0cNU+yQ/mqxv1HOZcpsKSzXCWOsYYrjoi59uCs4WNoFcq1modpu61VaU
+	 Fz1Zr7CUK+dfRY1AmOh++Bc31Xqp18yNw2QHX3MOJ7CDiQIP3+hH63oFnNF4E9cvWEFvq
+	 l9TOR9ktuC5ChA3w5aRPIBxABYZROFjsB3yTiX4XJJBHRtkK3snePebiqwYYwKLmckxa7
+	 D4LzfWnrUMOx1DQROAB0L1ZNkCRbbO2GSNLY/4dwbHMpo6uK9ObM9Yir5X3pftoupcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4rJhyz9;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoL7vGFc;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A424C606A320
-	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 17:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A424C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF47606A324
+	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 17:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF47606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4rJhyz9
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f738ca2c22so28197015ad.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 09:01:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoL7vGFc
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so4173058a12.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 09:01:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390881; x=1798995681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
-        b=K4rJhyz9FmcOpSFemXujQKmhVR5v2SRsQsN7Cu2intzZcjJQBE9qjy7V4Hx6UcBZNN
-         dyldzxPUO30YTZpmQRwu3sGdpGNNwgQ7mZ1PwXQ7b0nlrvtrytD5BcPmurEEx4j5ai2P
-         64s2SnqIwowVRZRIBJO8EyXs97XL1eNFMzwsM6EW+7dqWwFhOEuZu3J5G/5E5bWkkfIi
-         GjAASvgT5CzneJw4lwLZtacs0Nnf9E3TgJPzT3Fd+WG30YUJqnuIHVeupClCxrDFxMvC
-         5X+yvhfJpl4V2PtIMSdZNEQmdmdOEMW2GsMkxEvMxkmsyf92BQGrmrEni/ro9vdzZ7bu
-         3UHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390881; x=1798995681;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798390887; x=1798995687; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
-        b=zPKm6zn4bRwfwl8r3w+pLQdxFVHdlHSkzOCrIO2vJwj+AGtJrZma0KSPSVK1jQalGs
-         XIXE4hZBT9K8ZuOPtHe62Ifdq+7G5rbiWTNDGR5Lc+uYseiu99abJp5CuQyBzNJx5C2C
-         KX//8iu8hoJ8tMcwuKbi6+8qalviQXA1OTN016zx5P9Av6lOdSQzUKiT3VNsA0Zivfpo
-         XgSOFTHzx1MVOld9nl2/2ttlT2gZvI33Fx6l0xXdnfLV2OG8CuyR3C6A893Kb+qSD3xD
-         WrY5GnxHOCJq+91gyckJsDfQlcoeL8/RaLuWAK+qL5n6ZgUKerD0ydm//Z2IuRZ84K68
-         DTdA==
-X-Forwarded-Encrypted: i=1; AL+hErFZPNjoyfGdx9Dlwb85lX393Mbf7uBDVfpCTqsKytFSf9FJepp60bjnIW2vQdTAwsP1biBAK+IRAsrKRZtJg0Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpYmQLIHaV9pbXkOVHbWkpwkbMuSUaEx+EHNIGlUkVZasbd38s
-	K1swcT1d3gipbWSFN1dUlk7cWYgKmUzSaryFWeRaEhovt9RcyhmZ9wMM
-X-Gm-Gg: AZFdTZfMOzZ7fDIb/gbwxd5uBASnchxroCOH4P/vevzPT6ytan/WQM8CUN5tm5Jsn/V
-	js5bC1YCAaQ+i3Z9+OlgYGTvrGpLg/eDCBVG/34cMxr4fZ6SSTYW6QuWXYGmip3o9hZEa7/lVow
-	/Ja4Om5rfzgJ317RPyuWxuIpMDHICaMsC/ZseG3OZ9LWc4NSlso10CC+KXyEfhm9Km6N70SitXf
-	dR0cVW82s0fkI6cbQimt53SlhPSRVxzVilwi80boVJy1yJbNQzAnV9OgNEfpPlUq2md2u+b98fJ
-	2Mm9ZJwn62Kx9CezSz+eZsQoQ77IeHVTY35JY5vlOR4RKpbOa+76fpPkO2+BIbQGYj88fvBaZUe
-	zzB9XXbOcevZ21t1H3j1uL7Pk0ygCYYDyE0dPjXE3GG2o+WdIiQiAR0yNtV765HYPQTbGeFVJpO
-	3ynJsZ8RUTraJQb6enr3t3W5eqPiKRYmIaIFu6cToexBme4HzMU39YGOiBa0D93xuznGx+Ix8b+
-	K6mEMT2d/Kyei/t2PvBwtHZ8FzA8FvsPtXKEGRkvsFO1Ee+QKr9iTBVTndXhY8w9gpvax6flDy1
-	UUAvk/8AZfTS3tukxd/OLF4kObY/PFwzLMob4/yg3TJH4qVjiQxsz/RMqZYt09UJOlocNnOSVdc
-	QOfm79zwoSVnTriPn5rD7ZMcE7PvANYxmfvqeZSVXY1VqEy9ROW6chHrNYAmecZvnmQ==
-X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id 98e67ed59e1d1-3bbbaeb5c2fmr15297636a91.2.1798390880885;
-        Sun, 27 Dec 2026 09:01:20 -0800 (PST)
+        bh=6UDA50gvdkTR2J+9Wbm8HmP/ZuUz+3ZwZKbqIQ1fmlE=;
+        b=qoL7vGFcfm9F1S006LIdeY9SLGd84U4OJOEsl7C8/SZyrQTg5pkMHDpziYf9C2Qqw0
+         06BNI6XCvgLSlNBI25NMN1sf1jZ7nqngTYNXn233d4jctohpTmywXvC0OyXnT+XEHmQs
+         0nqsfyu/6dA21Lb4KmDfcN8Ss5SY+YOaYOfOPQDqMB6YzhQf6bejJiqXsw4O5fMJaCd3
+         oHd2l0/UV3VstA6qntJMwLM+4Mt75mYuEWo3SL9ocNjDe3NRwYcUQGKLFtfKNtRWADOQ
+         vEPnFqUDdUG0YgPdwrhD+qnJV11WIWLneylj1NozCNgoPJD12r29otBC19YYNafoM8au
+         bbhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798390887; x=1798995687;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6UDA50gvdkTR2J+9Wbm8HmP/ZuUz+3ZwZKbqIQ1fmlE=;
+        b=svF85Ap2eHnfhyahZRdAffyZplcqAVW3dcGekccVGFcHSnwVggPS1UavXzcZMwJ/NB
+         F0PvzI2xtf3tBkGwaIlhsVwH0YeBhh3Syd2/tdb2dV9gQ3gVzQbrdxk4T2pD0JDybmdM
+         vIE1df4VY2cEsKLOvNxETHxFnMYsHVUqkLjBTICQAYRK6LdVHSVZw4fTGAXkE7dHxjXr
+         RfumGgQ77jaUt2jsmsl29ZAetu36jWQEcT3FRP9uH//C32swu5XN+sJmD2WZOutWX7ky
+         DBUM8wlqlCHLjWT41sOryoIfjYrTYPDwYqc4YlzfUE3ugZp25SX+A635OK1TzwL/z7rX
+         NYVg==
+X-Forwarded-Encrypted: i=1; AL+hErFVZ7uOJnCkt2799vQCVLBmvQRNUDW3IfxDlEeEGkQMCzkYX5jTP+xp22WJxwPF3lb8qNXO30QGVnXWxA1SEec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZfLX4NAItCnMd01HJmCfV2hUgIwWWdCygteePUjcqpX86MGe9
+	33r9Y/LE9WAbufjiV7VWmR1OGf3/wDTbxWzL8tE+9n3TSfTmTl1f6Tc1rGX0jO/L
+X-Gm-Gg: AZFdTZfaRcK1NbLQob+k4og+0mOAQYnTqEHfly5F95pB+Oq8/TlRiCg9X2g70jlwBxt
+	PmG0WvZcWL71/CWEbY1NT3VX4KGoxOc0BrclzfIIKvr2U1zN9Y8K/lXWGhtvpb0rtt2svYPUN8R
+	SuPsWVH2p2ph+Ye0qTUfcgJbmoX3PCRQp8WcxB2Z4Q0JHHJGbExSF5Dhj0/Gb/Wt3siu1YqR7jk
+	YNb+GBOBaiyc04ZMpIGfSGOMMbnahoEqgU50e6sqRyM5dlinlr/wh9nWipYvHW5B7SzEJjvYCo1
+	yLO6Qc8s2SuvI3zNzkOiFANpksgzwHNwBSZeXmhRamos2XunGn8aypohaaQllkDkW3sPIaQh3CA
+	8oii/2MMMTw93r2UUjTa3HmO/LjHC/Jwmf1tdztcTK+rlKO+cmsI7jEpG3+/95Y+Zs2S2SXftp1
+	x8f4CSoyK/noNNl6+W7ALrcoYl/0umReLTSVa9X3ix8T2vIWgl6gMNN6EWp2vtaB//b4+Rr3iRt
+	6ggtniN5jYvfND0iy0h7gsh8cTqjDa3tv8MKm3q5vvwKOAmgeOZQVCnByj+hLeuCzP+lb8boAqB
+	eCKgeepp+8oCnYwcU67uh3zCZZqIs5lyOmW+H5m9LUyyLz09d2kBKE1Q8QWmKnpbgw7I3qdlvnb
+	4XR2oMIYHG1wfndXHvvIZhQpwtxJQxuRfHpeuTV+RU1n3AboduT7P8fl/Q5iWRbB0mg==
+X-Received: by 2002:a17:90b:1c84:b0:3b9:edda:ebb7 with SMTP id 98e67ed59e1d1-3bbbaeb7b09mr15252286a91.7.1798390886589;
+        Sun, 27 Dec 2026 09:01:26 -0800 (PST)
 Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.15
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:01:20 -0800 (PST)
+        Sun, 27 Dec 2026 09:01:25 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -90,10 +91,12 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 00/14] rcutorture: Fix KVM reruns and result checking
-Date: Mon, 28 Dec 2026 01:00:53 +0800
-Message-ID: <cover.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 01/14] rcutorture: Wait for the QEMU exit status before clearing build.run
+Date: Mon, 28 Dec 2026 01:00:54 +0800
+Message-ID: <e94af7f8faa4b128742fa9f6e738163eecdcef3f.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
+References: <cover.1798390398.git.kunwu.chan@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,94 +108,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+The monitor can see QEMU exit before the background shell writes
+qemu-retval.  Removing build.run then lets recheck read an incomplete
+result.
 
-I asked kvm-again.sh to rerun hazptrtorture with no readers.
-The guest reported SUCCESS with four.
+Once QEMU is gone, wait for the shell that records its exit status.
+Skip the wait if QEMU survived a forced stop.
 
-I had added "-- initprobe hazptrtorture.shutdown_secs=91" to a
-copy of qemu-cmd to see what init would get.  I reproduced this
-by putting the same arguments after hazptrtorture.nreaders=4 in
-kvm.sh's --bootargs.  The rerun removed the old reader count and
-passed the new one to init.  That left one reader per online CPU.
-Patch 6 keeps the new setting before --.
-
-In a simulated rcuscale rerun, I left TREE.2 out of the plan and
-removed its qemu-cmd.  Recheck printed the old 99th percentile for
-TREE.2 (7 us) alongside the new one for TREE (2 us) and returned 0.
-Patch 4 rejects the incomplete plan before starting a guest.
-
-Patches 1-7 fix how we start and rerun tests.  Patches 8-12 fix
-how we check the results.  The last two patches exercise these
-paths without booting a guest.
-
-I dropped the separate hazptr.sh from patch 11/28 of my November
-series [1].  Patch 9/9 of the hazptrtorture v2 series [2] shows
-how to use kvm.sh with PREEMPT.  Two checks from hazptr.sh move
-here.  Patch 9 checks the guest verdict and patch 11 catches
-missing console logs.
-
-This series applies to linux-rcu/dev at 6aa8ed96a29a and does
-not depend on either hazptr series.
-
-[1] https://lore.kernel.org/r/20261104165504.2430480-12-kunwu.chan@gmail.com
-[2] https://lore.kernel.org/r/20261221161123.1111643-10-kunwu.chan@gmail.com
-
-Thanks,
-Kunwu
-
+Fixes: b674100e630b ("torture: Use file-based protocol to mark batch's runs complete")
+Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
-On four x86-64 KVM vCPUs, I reran the same PREEMPT kernel with
-both a bare and a quoted -- in the saved command.  Both guests
-reported SUCCESS with zero readers and one writer.
+ .../selftests/rcutorture/bin/kvm-test-1-run-qemu.sh       | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-All 197 rerun, 169 recheck, 36 writer progress and 35 NMI checks
-passed with both gawk and mawk as the default awk.  CPU placement
-and rcuscale percentiles use gawk explicitly.
-
-Kunwu Chan (14):
-  rcutorture: Wait for the QEMU exit status before clearing build.run
-  rcutorture: Check console diagnostics after in-place reruns
-  rcutorture: Propagate kvm-again batch failures
-  rcutorture: Check the entire scenario list before a rerun
-  rcutorture: Keep kvm-again from overwriting earlier results
-  rcutorture: Keep rerun boot arguments on the kernel side of --
-  rcutorture: Plan CPU affinity with gawk before starting a batch
-  rcutorture: Remove the temporary directory left by parse-console.sh
-  rcutorture: Require a single successful hazptrtorture verdict
-  rcutorture: Collect build and console errors from each nested run
-  rcutorture: Reject incomplete hazptr and rcuscale guest runs
-  rcutorture: Report failures to write console diagnostics
-  rcutorture: Test KVM reruns and saved QEMU commands
-  rcutorture: Test KVM result checking
-
- .../selftests/rcutorture/bin/functions.sh     |  65 +++
- .../rcutorture/bin/kvm-again-test.sh          | 546 ++++++++++++++++++
- .../selftests/rcutorture/bin/kvm-again.sh     | 245 ++++++--
- .../rcutorture/bin/kvm-find-errors.sh         |  78 ++-
- .../rcutorture/bin/kvm-recheck-lock.sh        |   2 +-
- .../rcutorture/bin/kvm-recheck-rcu.sh         |   9 +-
- .../bin/kvm-recheck-rcuscale-ftrace.sh        |  18 +-
- .../rcutorture/bin/kvm-recheck-rcuscale.sh    |  30 +-
- .../rcutorture/bin/kvm-recheck-scf.sh         |   2 +-
- .../rcutorture/bin/kvm-recheck-test.sh        | 481 +++++++++++++++
- .../selftests/rcutorture/bin/kvm-recheck.sh   | 233 +++++++-
- .../selftests/rcutorture/bin/kvm-remote.sh    |   3 +-
- .../rcutorture/bin/kvm-test-1-run-batch.sh    |  34 +-
- .../rcutorture/bin/kvm-test-1-run-qemu.sh     |   8 +
- .../rcutorture/bin/kvm-test-1-run.sh          |   9 +
- .../selftests/rcutorture/bin/kvm-test-lib.sh  | 114 ++++
- .../selftests/rcutorture/bin/kvm-transform.sh | 234 +++++---
- tools/testing/selftests/rcutorture/bin/kvm.sh |  27 +-
- .../selftests/rcutorture/bin/parse-build.sh   |   8 +-
- .../selftests/rcutorture/bin/parse-console.sh |  78 ++-
- 20 files changed, 1975 insertions(+), 249 deletions(-)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh
- create mode 100644 tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
-
-
-base-commit: 6aa8ed96a29a1105dd9cb62afb179d4226f92175
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-qemu.sh b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-qemu.sh
+index 76f24cd5825b..b6e9dc3f24cd 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-qemu.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-qemu.sh
+@@ -55,6 +55,7 @@ echo "NOTE: $QEMU either did not run or was interactive" > $resdir/console.log
+ # Attempt to run qemu
+ kstarttime=`gawk 'BEGIN { print systime() }' < /dev/null`
+ ( . $T/qemu-cmd; wait `cat  $resdir/qemu-pid`; echo $? > $resdir/qemu-retval ) &
++qemu_waiter=$!
+ commandcompleted=0
+ if test -z "$TORTURE_KCONFIG_GDB_ARG"
+ then
+@@ -180,5 +181,12 @@ then
+ 	echo Unknown PID, cannot kill qemu command
+ fi
+ 
++# A reaped QEMU can still have a pending status write. Avoid waiting
++# indefinitely if a forced stop left QEMU running.
++if test -n "$qemu_pid" && ! kill -0 "$qemu_pid" 2>/dev/null
++then
++	wait "$qemu_waiter"
++fi
++
+ # Tell the script that this run is done.
+ rm -f $resdir/build.run
 -- 
 2.43.0
 
