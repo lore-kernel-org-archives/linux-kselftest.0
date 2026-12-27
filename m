@@ -1,49 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798330208;
-	b=oPvxHgOOHBWtD9lA+dKf0FzAVS0OdT9mVAR7/2aE6F6EZuIaAjEQBFUmgwdeRv2OUJAp
-	 ILq/fVDmtiA5CBSuysysozfIgFE7XbjRjtDLOFvdSJQH23+zQLK8qkXOVGgX03WD7wH6q
-	 HJkM22xlmg+ErAGZBLPtq7EXl+/+n8A4k8HI8RGAi0CD7hRxiEqdcScEfQX0JrstCKlDy
-	 YqRZeWnBTusaQ2UQWXCgeS0/nu/2CNbYXMd5IsqtP64AOQpuuoMNY3TGKUj4IJqnjBjkY
-	 mcB95KNy9xA5bd4v3c840CeJelaCtr6nes4V2+ct/WbLG3UP0Cz8jqFAETtu9P2eEoA==
+	t=1798336578;
+	b=fqNJ16Dsk3i2Luup1aFIWlzevsF20ZHIGgCwT3eC4dVfrg3eqfEmHjJwbC55Q+PcU3F4
+	 KK3umwxeo6tK2h3IbZU+LegkmfINvuMYXBLV3n3ivJrL91q0kQbsNDy1IXaB2NqZi00+5
+	 9jKkMh+bLUMvFL/lqAD5zKLqJ71nLYiX+LTsY3ntFAyOC1NDu31HGOuQpxkzK1zedqpfT
+	 Uc2RALL/5Q8GSMukao/bIytHhhydt6GBf4fESXyhVglqFKwa7CYUmlUlfGlwmfHN0Cedl
+	 4niTt/N2kbemXqpLCc92dC2UalKZkY1t6bg+RFrXQXrkalhW5Ocz+0RMTeotPTc8N0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798330208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=RVK2/WJNt5k0gLHht2HleYmWbJv/Knbx4K3G6Rw3ND8=;
-	b=Q3/DSmclvyC5gbuHt8Zc/pr6TKEGCoMa91DFUEO1abJXhWO8Mi+zh6CdRcHbAkqjfGPY
-	 26Yxtgr2MkZgOlZFzGZJVyHb9U3qI8auN+93aSGKrYOCjL20O3QexEqQy4H9ZAIbcNV/M
-	 9/R/bI3ZmvHOu1/gm5Xp7YeRDkOgXduUTGLWzOeoiEezDTZOdaRU1Hbva+l8A6+rB++4W
-	 IvfrS3M7juk7/j88TXY9Dp+rJDxrR3NWEr0EuxWn3H5Q7mj24IW+XYh/fHluF53QghwYM
-	 3atnwRcJqgqPJYGwxX2xNOUidvyAsDuAD7z7b50FfouhUVxeoryrg0w3op4BwO1DKnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798336578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
+	b=gD84X1uKubaUTrOF3ug/TSYcKd0nOJ3M14ytQWVgEUDBAhtrDXPfLnUdvjNL7t61pj6i
+	 nhP5xHxTnoD8Esqsb2LPmrmtq04X89ZWf3F+qe6618YysTXvDql8rAvvAL6dSRrvx54pB
+	 LNo5aMw88eXmio+oy2blzwOvQwd2I1RYptZCZ1UkhJVKrzt4bZuOWLoF3r4VgP66Zo8DO
+	 FDoJaJsb/zDvRvSF3fcVn1YR78jb5LuNavfTzrbo/vpo4u2fznlFXlo2VgvFsXX9ZiW0E
+	 TxZmorwoTJzdF+YvPtp49GeZjgsYOGflv/zLwxSOKpSr01513prTrPlmg4Ws0kBb7tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k115xvXZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GQdEF74;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1813606A32C;
-	Sun, 27 Dec 2026 00:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F27606A31A
+	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 01:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k115xvXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848CA1F000D9;
-	Sun, 27 Dec 2026 00:10:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798330208;
-	bh=RVK2/WJNt5k0gLHht2HleYmWbJv/Knbx4K3G6Rw3ND8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=k115xvXZ1mHSTePKmHzyav0lo4qPnVMo3daAjbr8dIRPQ7ywB8hPTyxFceCh3VBV/
-	 hXgGBkD9BhKSirOs6ahodDjkjCqlWWcbv4/o6v25M8PthrG8cvf12TGfvEKDHCZaII
-	 2P3PkqFAqfnHX7qZ+7gS+FqhVD4GTQ4Kk30T/qSRwHnpOoNLih01y2q36/OdAqsLga
-	 1o5mrMHQUrOlqj6HRIdsjIYp7PvmsrviHIWPNwW729Q94Zvxws0XcDnYszkBp1ZaBl
-	 2aQ2qgAUUgfl68a4oaGsxLZXaqodo8L7AWntV3NbCtZBb/Tn0orI7UMCiAWOw6gfNM
-	 kK9Nwm5kGt35w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C85392653D;
-	Sun, 27 Dec 2026 00:10:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GQdEF74
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9524f0aecfdso551077485a.2
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 17:56:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798336577; x=1798941377; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
+        b=0GQdEF74EdixwVEt4+zqPckqIe9iR10gahn94wD7YASeb38JnnzrTuqjbgLJgu0mZ/
+         vNRK46heWEpWOoXTCHMZuUN+0hKB18u2PNVtfr1XDOFd2MwQC0Ti8kox1aq2AlE63o7w
+         8YB0NI/qNwzZVivKU3T1lWWXpMyU8mCGNo6XeOvDwQrckCgRAzP3CzBGHD76wxmwIgHt
+         tnIFb5UTI5JBWYOkOEmdaytB3jBfSYUTvuRrIhZrnWWKw4n+QrctUb192m2/klaWeq+0
+         C8PK2l3Qfi1siGvAnsKvOX0O4boByUdv9koGydy4hFNe1nxB6ft2aK7jewiPjN+clj3e
+         y9/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798336577; x=1798941377;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
+        b=MCiMZmrB7Fb8GFVAv/hrWTBzsSuevUel4XBNyFVND+PmtNLWBhh7PHvdNA1WN3h1JI
+         BjHWXfFMyHUKRQemoysKr3FQ2Lu+5hy/ZHA/tc1P9d6Q76++HTBVCktg2Swn61Sx9IOo
+         i39+FWX6Stwl3BLdraf9aq5yA3aGoa7FoyaOXa9Sgq+0RW0pgfyxBtzqfQUXaKx0rVVg
+         De0vFjK1EQg4FSYVRt6rs6hraV4XsQZdtJlISsRg3gTSVGXc4f9hv3Uce3A3k1BgiGVr
+         14XHJXUWQkEH+T24QCieUnyc6O7Pzy30tNUwD45sQt7v7vz+9eoMqez9NpW/SqTvzGoZ
+         TuYQ==
+X-Forwarded-Encrypted: i=1; AL+hErEfzPNq8qLLT5H1JbNXKHQfxsY8N3qsrrpLhzoWfOqlswmA5BQOIS122d2pW6cr6ANYWUZG7RQ8Kf+YGzvg5vg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbpWuWC2Z2IGIxPpmfGSmgjWLh3U5mDJk/mp7o6pKjwziDDiiN
+	4IrWXEv6Lq9hkSWySr34bh09E1eUnBMAiHSL8qBC4UC+Iodb/RaOikTs
+X-Gm-Gg: AZFdTZd7b8Jxi4zitIZIKEBJvZgKOFF1O21h36/gqrhvVKEDH++zqEvgI+8Gx2QyURd
+	/Bs9/f9/YCdkQQQRXlf8C8ZMUwRWwAV1Gde4uBnwPl1T4fzFt/pID3BPpqZQItO/dhJsCoyDKDH
+	p0dUNAKvq/rA2OuromnlNNsVeE/xwOOGjJeFJJCyrIzpxDWITZy1il7lczCQlPREQDtX6rm+6k1
+	9tx148yAjuev5/SEYJHrdU88rG2Bq/i0IdoZCqM7x9JEZ/72yutTddMJCgr5hTeT0jCUP2XyT6q
+	ZDAOSAovKkZsuU0Acsk7ZMWWjT+W/znCE6MOX/kRuPUtqGIbuDFGt/EqH35ejc7BNGXiQX3IWdE
+	KUy34+LXZ6MpQYq/aRSB4V88A4NJN/PXQQlBRTg6rg1AKUPfFiolQnJPmqncZtUSHmjxtE70tvd
+	vx7x0mJC+EKB/fNpObqiRCWUAFrlmOgf51BptNUeDbx1r3urOUA+Xb+jDhdOaedumCKdnoEDOtZ
+	XxcR/Ai+LP5vwFLYYSLQiYTaNcjpVQBl/VGHfefRLOpt3ZFanPZxrw5ITPxqLS49vv3CK/WwJ10
+	BTWG9qo2S5z+UolaavWHkfl/HxNZ2Q1WvjTk82G66mVF5PHGe0ticVtm0nto5DlLAVNeDKfRtUP
+	cZwWXpK5kLPPeD4eCwf6/dHIG
+X-Received: by 2002:a05:620a:3725:b0:93c:5f3c:f485 with SMTP id af79cd13be357-9562cca5903mr3168197185a.53.1798336576833;
+        Sat, 26 Dec 2026 17:56:16 -0800 (PST)
+Received: from localhost ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e01cd18asm1863296385a.41.2026.12.26.17.56.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 17:56:16 -0800 (PST)
+Date: Sat, 26 Dec 2026 20:56:14 -0500
+From: Felix Huang <akafelixab@gmail.com>
+To: Taiqi Ding <yinshibai114@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Brendan Higgins <brendan.higgins@linux.dev>, 
+	David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-hardening@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/tests: string_helpers: Test sysfs string matching
+ boundaries
+Message-ID: <azBvzn3c8qHeF8is@fe-arch-pc.localdomain>
+References: <179829001994.15208.2866272516152050934@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,43 +100,11 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] selftests: tc-testing: cover failed changes that
- must not commit
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179833020704.1086393.7373223028788726642.git-patchwork-notify@kernel.org>
-Date: Sun, 27 Dec 2026 00:10:07 +0000
-References: <SER-FTDC.v4.r0.20261220115540-1@mojatatu.com>
-In-Reply-To: <SER-FTDC.v4.r0.20261220115540-1@mojatatu.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, victor@mojatatu.com, kuba@kernel.org,
- bestswngs@gmail.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179829001994.15208.2866272516152050934@gmail.com>
 
-Hello:
+Ran the string_helpers KUnit suite locally, all tests pass.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Sun, 20 Dec 2026 12:05:48 -0500 you wrote:
-> Add cases for the fq, fq-pie, htb, fw and taprio change paths. Each sends
-> a request that the kernel must reject and asserts that the live state is
-> unchanged: an out-of-range bucket log, an immutable flow count, a class
-> delete that is still referenced by a filter, a failed fw add that must
-> not install its mask, and a rejected per-TC max-sdu that the next
-> schedule must not inherit. They fail on an unpatched kernel and pass with
-> the series' fixes.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next] selftests: tc-testing: cover failed changes that must not commit
-    https://git.kernel.org/netdev/net/c/823e4d62a431
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Tested-by: Felix Huang <akafelixab@gmail.com>
 
