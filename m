@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798392187;
-	b=cLowcSzpva97E7phfPmDkA4BY0PpW//Fts4aUVI/+1PusGu2ENbJgbX7vVA2ibScNdPR
-	 gOveKoWooGvFpaie0ow5NdJH+WKhZYAYUEqXTboxNIOOXlm3/1BMd0dCG2hg/M9EhOT/U
-	 mAwv2NHqQSGhX15ufgL42scQ6+0d4qAQA5fCOwkSbr3nMyhb3MlhfzdfrnKXhGNU3Jgbh
-	 lT1KYxCLuBLzV05OIL+Cdt/xWoPropLPcM86MSFjyB/0D0iis86hLd0nM0guhhAs3g6a/
-	 SeIWewVCmc2slH8EWjgtq3RdYhw8v9eDWXfVISkmj6bfu0jgThHpJAu5/53w5cfxwUA==
+	t=1798392192;
+	b=wBStUpV2LaUh82uYEGBODVClVvKPszW11GHdJbFuaiEYpUuEeAywvsA0l/5RaSU8Axgr
+	 S97leS7K2EzM7JBfbDsf+QlikenHuavuOkWxsDJg3iJqPZeCwwZQZ0a19EyLdyVK0YTBB
+	 xVsGIf9RjWk0f/wWkUtMGruwHFA43DTjGJvYT2keLD+vz3wiy0mOFBTtKSRFRnmhavT6D
+	 UMuz5OV/1H2/edLdcfR4P2HPb8zDQzNgavuEMNmXw44rDcQKrhhZdPwqGSRsGsEjqBUo2
+	 isIRgq28v2g+K2ESdvVO/rtETC+O9S0LttxbonI+8Sgl2i5SHJ27HBAh5c92Cs8tCNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798392187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wXG7SaaIul0tyIJ8N75ZwfHbqi8rOpfxjR7MTtewP8o=;
-	b=LZ7377g3iaYV3jypZkjtt01bYbD5QL2idgo3Zvo9d+GSm1sTZ+9WH2VZ7U8+xYOX7chP
-	 NYmlKoxC4ESpb91EfH8StJCoK8LLxPl4NvmT13DsGFetweyGHHWCCnvqgK7Wwb3HgDQO4
-	 clGlnHUue/Cw8YfXHwHPCFKtMAvwF4Dff7Rwxe3A0MZoB5XoHNEHzlcCaD2AEGeRuW83p
-	 5XWNadkY7tr2XzPvTqdnlcVKv5GeRm5x7Wma1DMSN/I9izW9fEwx8J7hwn3TyRPKp4k4J
-	 HkcrBZ/HafvLQy1mPuw+xu+m5LdJgf3xfsS4JdM0L1vLuY/k9W2nZ/xxIjj0fmG5Kqw==
+	bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
+	b=t7DnuGSMkxw1XyVjNKN4Ejocro0Hw3YxmRz4ERhWsb5BtSgK3drKN792tUExPU/fNvik
+	 I3CuqKoeiuBYm5dSiWGsE1kjnnST/ZE1zPlGma51jsS0dlRurT9FbWVwr+kxSXSm0dUd9
+	 7Gq/V4K8qxzZcQOnHMVpMMnErn7jpfdn1p/oD7moHuFmO+H0mmTOgmJl7RWIkWCwqG/Qj
+	 0LcmCpLe5JISlxYDRhHdrpnYQ6aNxVYs2JBTuWkoif/TTV6QHfNCfO0AyiO1COu76pnnU
+	 oVyfplfNV5KCoTGCrZ5K5QpmnC0VgjYxbn2zKAumoLnrIWRFag3BmVGe3Q9/yfFIilw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8C5C6ps;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8+yYc6Q;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5D0606A31A
-	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 17:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5D0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFED7606A321
+	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 17:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFED7606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8C5C6ps
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so2156144b3a.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 09:23:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8+yYc6Q
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so3073572a91.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 09:23:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798392186; x=1798996986; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798392191; x=1798996991; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wXG7SaaIul0tyIJ8N75ZwfHbqi8rOpfxjR7MTtewP8o=;
-        b=p8C5C6ps42Gwn4cTiz+GqpDMWWwvX/Sk4gZyc5/B8F+zNartGnYzJgFqMjudD7XhrR
-         XGpBVzUT8aT6rNFfOGU/pVgyRGcqyWl+U5NNab+QFmOrYawkO3Y/uspmq7y+8kNghHO/
-         8Z4T7DF9edfPwUXKWmx8Jt+tsIo3icPPi8woqtrC6/xayij7cmVPA3OcfgpM7qV0OHk/
-         IWLlDy81SJ5JC34Ut+bMAUy4fArDOBWuAJwmIvzAOovcwDLeSpO1mTD/BqU6NVXtubS1
-         czFrUvJ3M4l0l/uBv3poX4TyIBvCw2aOzaXOVei1drmJV9/LMhAh3PKNCNLjfd0WT59Y
-         FNEQ==
+        bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
+        b=h8+yYc6QxgDw5nd5muDPQ9PjiCytABNpAEUoMZzw9wEMGCD933njl6pyOC75h1ojEo
+         YcLaFHYY+AUwiJ9uACI4rJBn9POSmZvHLrKf6JNKNBDvnQ60ntON+yKBfETYWMlBKr0z
+         sF+ZaghD1y7ZVVfR7DsvD38GYqAuXIA9EpTd5iRgDXFtnExp9eyJ3M7Y0LHQhpzwKRGy
+         wUheab+Ox2Ts2kdHnRhiiK1spgC4BkGB6ASMtEr3YRQCgT5DVTv6Jy4D/sa+OSricZrR
+         u82Ujpw3FAQk2yLivnCXFXnm65EFvGMWZNv464kXcRJQHqt+/CcuFVEHceC3riXCEYsg
+         gLDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798392186; x=1798996986;
+        d=1e100.net; s=20260707; t=1798392191; x=1798996991;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wXG7SaaIul0tyIJ8N75ZwfHbqi8rOpfxjR7MTtewP8o=;
-        b=dBsIIW51+QCO79XJdZ30Q86X3MaIecvWYnh55FO/U1gFOa9K7HxHRelyPnUqRDsio+
-         pdoAzbv3Wc3AHx/8/Pq+e/CoKG15oJvqDgyLIKJWt5dYmlmkWrlIB5xX7cF0u9CECU6Z
-         BJUQ+p4qVZnJ7f3guVJoJ++sEQFoxJOOC6hxLTG/8Sy5YoHGJnilvVsXNQfqfBqPis7K
-         oj2ojUd0z9cvuWsgVsmR8iMTfJkIIrLPGYNtSP9r1t3lyQZWn3XvO/rs/kl3kdec3NWZ
-         fnQRcb6HqZSK6Rby6HSEQCEYzCNjiKz0QVYs7F8c//zwR46s4V99vZgOgG6+35Ze41R/
-         axiw==
-X-Forwarded-Encrypted: i=1; AL+hErHx+RJVimYN6DWuDcTP8ma4KwU9nwgcf+iqGiJd12jXQ97bDIEJVJi8vOJoM8NqkiXGoNE2OPw75txL74op3Lo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEutE6qCnMTONwXjMqLA1BoMsdgtyxosGR7WTh0AoiWDle5PZlf
-	5BFx2XYFZq4tKt1qdp6dkLnwDeZdUQwEbKy+BQ0X2Waws70g4quERVdNpTErebCZ5C4=
-X-Gm-Gg: AZFdTZeYt0kAK+nPAGFWZijWfVWYOsqms5XmNJGW6mPbmXYu9RsfsS4YgE8uDJ4q86x
-	3IvK6CJfxQrilM2/IUZD9elN9ReksFggr2KJLAWXye2Cs2UQ5VsoCrsNzX+xJ7t5dfF3QoFvKeH
-	k9JwicjS1z27S05s7fTvBQ3d0WMHAr26hVURMTOCBKnyZxyO3EfcOkr1/dKQBGLYGjcWFvkMmlb
-	k+f1HU23Wz4RypzqKjsIQVYJjlXpQPYWuATgrJ/8h1QcHmonzJmhorN35RPZalCI9dIH47nzqse
-	soe88NodXemn92D1ULfiw4E5BL1iIFNWhS/sh8ABzEPgPwDx5r11039YiryFveDagxnBLx2MTKD
-	ZYfloimBomrhws/FfrYk/x/+0TiCD+ab0UoSihhPrqb9Fl3d/Hx6NwX8JLjxvdI/jb2qWJvWnfq
-	yWe9RTZjE/jhV1QTdmjblGCVF5Lgc3/wkDrB7jYkhtA/ps/cziIRAHzm2GL49glPASw4PEluIDk
-	EfF1yWL8yFmrl4KNJpKhsB1AUOuCmcAEenO7cDaE9qb+HkBr2+ag1t/g3TjZLGXlY8h4zUqZTSB
-	vRQnKUuWTmFWvaDkNoERcH1IkJjIr25HT4WOrB5Ldk5ISLXpbZUm
-X-Received: by 2002:a17:90b:1847:b0:3b5:d94a:fdeb with SMTP id 98e67ed59e1d1-3bbbaeb5620mr13039014a91.6.1798392186017;
-        Sun, 27 Dec 2026 09:23:06 -0800 (PST)
+        bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
+        b=V4VUaLHKLizVqUpFJbXKeR9i8ldOulU6eGesmBT6jR+ubHj3mYNw87JayPcui92kH2
+         nI26X8lzXXoeITOpN76cs9a69VluEIOo9wsd1fhECW+iLwNwlEOOhE+ZU5XLurs+VLZT
+         ULhKNdhc9X8ve3YTz39iPrbb4YiULgdSoRtu1/BfD/p9KO2L+6a95VQOjdRr78Rme1sD
+         Se7VaCYd+c0a33BJ3bgvFtlITM8U9kdP3vFh8X1WdP+CEfQ9IAY1GvyQEuCa/mb0T01F
+         BGJCBA4Z4R9qBK/8MYMaeQpyMFrH9W+Q5l+JyTyP+kX4deWsgv/DO2KwkbpsHeSTA5N/
+         eEGg==
+X-Forwarded-Encrypted: i=1; AL+hErGmSrR5Fl3XVYizCgVd/7KSkI/6qyEjdhQd/uxKP0poNCLPSBHiGH7P1f+77AnXi6GCXv4jpwRvpc9bd3kei4A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIlAWCauFdRAXuYV81B3EAORp0ExV4JxA6rZp686wqYyufFA3/
+	6g4OUPQwM80MYLYx6ySq+cCTg1P9J+xCWxPpsahM1xtIDHlbpWpp7+JV
+X-Gm-Gg: AZFdTZdnWUffsyd1dmBhOYVwFEbT1ZJXxXEnfPoefHmqeG4OfQJ2knvdRKop8CuB62y
+	rNZ059D5ERmP5To3MaduIR7sbNRG6QNbEot0bRb8NV1jRZbnk0DI9VGycRmsszWPvGm09hHrSKw
+	YrMUaYlDhUK4irsEcqU1AA4hlAFqQVlkOMzSSmewX+2wLHaH0ljJEOWfEQIRPj2IG81LGoJ5tzE
+	19YyG7SFTAtMuZrmOn5iTFIOo40J+9Y2aT7b/QPMafvI0UzbMkNS8hFqrxY02OH9WO5Uoi62+fu
+	CcVJlLOw6wwlV3E69c1TNlC9bvjQMFk9KbZtU4B4xmGzNufiYo0HKmA7kKgHGQXAA0MwXpMGUYb
+	VaB8smRuDG97Z1UOHgqsmlOGkQZMBUgi6qQpXCzIrr7J3Duv5VeTYnOC9AtqYgloAYTDOOOQFey
+	fUj0kpVxTzyxUKRZRNORkdb/OShVjAWIBHb+cHo8Pn8GT9TolQjY/57IgR4IFmbUFup/DrwFrsh
+	njykY9jaMFmi7jQgG3IMlYV7hbH9XmQANkGUmKyAAgyjz8eIqLj6o70/Gy6K9DDdcG9tBftmNUy
+	CeIujWIZcBw3qRAP1yb29mIrsneyg5BsaSqetP0V/FmSbFnfZrbR
+X-Received: by 2002:a17:90b:3c49:b0:3bb:f5c6:24e1 with SMTP id 98e67ed59e1d1-3bbf5c6251fmr10386096a91.8.1798392191204;
+        Sun, 27 Dec 2026 09:23:11 -0800 (PST)
 Received: from cc-lxf.w453y.xyz ([59.164.88.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm16252027a91.1.2026.12.27.09.23.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm16252027a91.1.2026.12.27.09.23.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:23:05 -0800 (PST)
+        Sun, 27 Dec 2026 09:23:10 -0800 (PST)
 From: Abdul Wasey <w453y.me@gmail.com>
 To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
 	Xin Long <lucien.xin@gmail.com>,
@@ -93,9 +93,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>
-Subject: [PATCH net 1/2] sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
-Date: Sun, 27 Dec 2026 17:22:52 +0000
-Message-ID: <20261227172253.4105668-2-w453y.me@gmail.com>
+Subject: [PATCH net 2/2] selftests: net: sctp: test a peer restart in SHUTDOWN-RECEIVED state
+Date: Sun, 27 Dec 2026 17:22:53 +0000
+Message-ID: <20261227172253.4105668-3-w453y.me@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261227172253.4105668-1-w453y.me@gmail.com>
 References: <20261227172253.4105668-1-w453y.me@gmail.com>
@@ -110,56 +110,316 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a peer restarts an association whose socket has been closed,
-sctp_sf_do_dupcook_a() starts the shutdown again, so that the
-association doesn't go back to ESTABLISHED with nobody to use it. But
-this is only done in SHUTDOWN-PENDING and SHUTDOWN-SENT states.
+Restart the client while the association of the server is in
+SHUTDOWN-RECEIVED state. If the server closed its socket, or shut it
+down for sending, the association has to be shut down. If the socket is
+still open, it has to stay up.
 
-In SHUTDOWN-RECEIVED state, e.g. if the peer's SHUTDOWN came while some
-data was still not acknowledged, the association is moved to
-ESTABLISHED: the peer can connect to a closed socket, and the
-association stays there as long as the peer keeps it. The socket is then
-released in the wrong state:
+netem drops the data sent by the server, to stay in this state, and the
+ABORT sent by the client, to hide the restart from the server.
 
-  IPv4: Attempt to release TCP socket in state 8 000000004656e14f
-
-Start the shutdown in this state too. The state of the socket cannot be
-used here: the peer's SHUTDOWN moves it to CLOSING, even if it has not
-been closed. Check sk_shutdown instead.
-
-Fixes: bdf6fa52f01b ("sctp: handle association restarts when the socket is closed.")
-Cc: stable@vger.kernel.org
 Signed-off-by: Abdul Wasey <w453y.me@gmail.com>
 ---
- net/sctp/sm_statefuns.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/sctp_restart.c  | 177 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_restart.sh |  71 ++++++++
+ 4 files changed, 251 insertions(+)
+ create mode 100644 tools/testing/selftests/net/sctp_restart.c
+ create mode 100755 tools/testing/selftests/net/sctp_restart.sh
 
-diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index a8ec7f975..5b60c96a8 100644
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -1984,13 +1984,16 @@ static enum sctp_disposition sctp_sf_do_dupcook_a(
- 		goto nomem_ev;
- 
- 	sctp_add_cmd_sf(commands, SCTP_CMD_EVENT_ULP, SCTP_ULPEVENT(ev));
--	if ((sctp_state(asoc, SHUTDOWN_PENDING) ||
--	     sctp_state(asoc, SHUTDOWN_SENT)) &&
--	    (sctp_sstate(asoc->base.sk, CLOSING) ||
--	     sock_flag(asoc->base.sk, SOCK_DEAD))) {
-+	if (((sctp_state(asoc, SHUTDOWN_PENDING) ||
-+	      sctp_state(asoc, SHUTDOWN_SENT)) &&
-+	     (sctp_sstate(asoc->base.sk, CLOSING) ||
-+	      sock_flag(asoc->base.sk, SOCK_DEAD))) ||
-+	    (sctp_state(asoc, SHUTDOWN_RECEIVED) &&
-+	     (asoc->base.sk->sk_shutdown & SEND_SHUTDOWN))) {
- 		/* If the socket has been closed by user, don't
- 		 * transition to ESTABLISHED. Instead trigger SHUTDOWN
--		 * bundled with COOKIE_ACK.
-+		 * bundled with COOKIE_ACK. In SHUTDOWN_RECEIVED state,
-+		 * CLOSING can be the peer's doing: check sk_shutdown.
- 		 */
- 		sctp_add_cmd_sf(commands, SCTP_CMD_REPLY, SCTP_CHUNK(repl));
- 		return sctp_sf_do_9_2_start_shutdown(net, ep, asoc,
+diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
+index dfba4e133..095f3ea30 100644
+--- a/tools/testing/selftests/net/.gitignore
++++ b/tools/testing/selftests/net/.gitignore
+@@ -36,6 +36,7 @@ reuseport_dualstack
+ rxtimestamp
+ sctp_hello
+ sctp_ifwdtsn
++sctp_restart
+ sk_bind_sendto_listen
+ sk_connect_zero_addr
+ sk_so_peek_off
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 5c9bec88f..a1e10b01a 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -94,6 +94,7 @@ TEST_PROGS := \
+ 	run_netsocktests \
+ 	rxtimestamp.sh \
+ 	sctp_ifwdtsn.sh \
++	sctp_restart.sh \
+ 	sctp_vrf.sh \
+ 	skf_net_off.sh \
+ 	srv6_csum_complete_test.sh \
+@@ -170,6 +171,7 @@ TEST_GEN_FILES := \
+ 	rxtimestamp \
+ 	sctp_hello \
+ 	sctp_ifwdtsn \
++	sctp_restart \
+ 	skf_net_off \
+ 	so_netns_cookie \
+ 	so_rcv_listener \
+diff --git a/tools/testing/selftests/net/sctp_restart.c b/tools/testing/selftests/net/sctp_restart.c
+new file mode 100644
+index 000000000..6b47227d5
+--- /dev/null
++++ b/tools/testing/selftests/net/sctp_restart.c
+@@ -0,0 +1,177 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Helper for sctp_restart.sh: restart the client while the association of the
++ * server is in SHUTDOWN-RECEIVED state, and check if it stays up.
++ *
++ * Runs in the server's netns, the client's sockets are created in the other.
++ */
++#include <errno.h>
++#include <fcntl.h>
++#include <sched.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <arpa/inet.h>
++#include <netinet/in.h>
++#include <sys/socket.h>
++#include <sys/time.h>
++#include <linux/sctp.h>
++
++#include "kselftest.h"
++
++#ifndef SOL_SCTP
++#define SOL_SCTP	132
++#endif
++
++#define SRV_ADDR	"10.0.0.1"
++#define CLI_ADDR	"10.0.0.2"
++#define SRV_PORT	5000
++#define CLI_PORT	5001
++
++static void die(const char *what)
++{
++	fprintf(stderr, "%s: %s\n", what, strerror(errno));
++	exit(KSFT_FAIL);
++}
++
++static void set_loss(const char *ns, bool on)
++{
++	char cmd[256];
++
++	if (on)
++		snprintf(cmd, sizeof(cmd),
++			 "tc -n %s qdisc add dev veth0 root netem loss 100%%",
++			 ns);
++	else
++		snprintf(cmd, sizeof(cmd), "tc -n %s qdisc del dev veth0 root",
++			 ns);
++	if (system(cmd)) {
++		fprintf(stderr, "failed: %s\n", cmd);
++		exit(KSFT_FAIL);
++	}
++}
++
++static int sctp_socket(const char *addr, int port)
++{
++	struct sockaddr_in sa = {
++		.sin_family = AF_INET,
++		.sin_port = htons(port),
++	};
++	/* Don't retransmit the lost data during the test. */
++	struct sctp_rtoinfo rto = {
++		.srto_assoc_id = SCTP_FUTURE_ASSOC,
++		.srto_initial = 30000,
++		.srto_min = 30000,
++		.srto_max = 60000,
++	};
++	struct timeval tv = { .tv_sec = 2 };
++	int fd, one = 1;
++
++	fd = socket(AF_INET, SOCK_STREAM, IPPROTO_SCTP);
++	if (fd < 0)
++		die("socket");
++	if (setsockopt(fd, SOL_SCTP, SCTP_RTOINFO, &rto, sizeof(rto)))
++		die("SCTP_RTOINFO");
++	if (setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)))
++		die("SO_REUSEADDR");
++	if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)))
++		die("SO_RCVTIMEO");
++	inet_pton(AF_INET, addr, &sa.sin_addr);
++	if (bind(fd, (struct sockaddr *)&sa, sizeof(sa)))
++		die("bind");
++	return fd;
++}
++
++static void do_connect(int fd)
++{
++	struct sockaddr_in sa = {
++		.sin_family = AF_INET,
++		.sin_port = htons(SRV_PORT),
++	};
++
++	inet_pton(AF_INET, SRV_ADDR, &sa.sin_addr);
++	if (connect(fd, (struct sockaddr *)&sa, sizeof(sa)))
++		die("connect");
++}
++
++int main(int argc, char **argv)
++{
++	struct linger abort_on_close = { .l_onoff = 1 };
++	int lfd, sfd, cfd, srv_ns, cli_ns;
++	const char *srv, *cli, *mode;
++	bool up, want_up;
++	char path[256];
++	char buf[100];
++	ssize_t n;
++
++	if (argc != 4) {
++		fprintf(stderr, "usage: %s <server netns> <client netns> <close|shutdown|open>\n",
++			argv[0]);
++		return KSFT_FAIL;
++	}
++	srv = argv[1];
++	cli = argv[2];
++	mode = argv[3];
++	want_up = !strcmp(mode, "open");
++
++	srv_ns = open("/proc/self/ns/net", O_RDONLY);
++	snprintf(path, sizeof(path), "/run/netns/%s", cli);
++	cli_ns = open(path, O_RDONLY);
++	if (srv_ns < 0 || cli_ns < 0)
++		die("open netns");
++
++	lfd = sctp_socket(SRV_ADDR, SRV_PORT);
++	if (listen(lfd, 1))
++		die("listen");
++
++	if (setns(cli_ns, CLONE_NEWNET))
++		die("setns");
++	cfd = sctp_socket(CLI_ADDR, CLI_PORT);
++	do_connect(cfd);
++	sfd = accept(lfd, NULL, NULL);
++	if (sfd < 0)
++		die("accept");
++
++	/* The data is lost: the server stays in SHUTDOWN-RECEIVED. */
++	set_loss(srv, true);
++	memset(buf, 0, sizeof(buf));
++	if (send(sfd, buf, sizeof(buf), 0) != sizeof(buf))
++		die("send");
++	if (shutdown(cfd, SHUT_WR))
++		die("client shutdown");
++	n = recv(sfd, buf, sizeof(buf), 0);
++	if (n) {
++		fprintf(stderr, "server: no end of file after the client's SHUTDOWN\n");
++		return KSFT_FAIL;
++	}
++
++	if (!strcmp(mode, "close")) {
++		if (close(sfd))
++			die("server close");
++	} else if (!strcmp(mode, "shutdown")) {
++		if (shutdown(sfd, SHUT_WR))
++			die("server shutdown");
++	}
++
++	/* The ABORT is lost: the server doesn't see the client going away. */
++	set_loss(cli, true);
++	if (setsockopt(cfd, SOL_SOCKET, SO_LINGER, &abort_on_close,
++		       sizeof(abort_on_close)))
++		die("SO_LINGER");
++	close(cfd);
++	set_loss(cli, false);
++	set_loss(srv, false);
++
++	cfd = sctp_socket(CLI_ADDR, CLI_PORT);
++	do_connect(cfd);
++	n = recv(cfd, buf, sizeof(buf), 0);
++	up = n < 0 && errno == EAGAIN;
++	if (up != want_up) {
++		fprintf(stderr, "%s: the restarted association %s\n", mode,
++			up ? "stays up" : "was shut down");
++		return KSFT_FAIL;
++	}
++	return KSFT_PASS;
++}
+diff --git a/tools/testing/selftests/net/sctp_restart.sh b/tools/testing/selftests/net/sctp_restart.sh
+new file mode 100755
+index 000000000..1686ab673
+--- /dev/null
++++ b/tools/testing/selftests/net/sctp_restart.sh
+@@ -0,0 +1,71 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# SCTP association restart by the peer in SHUTDOWN-RECEIVED state.
++#
++# TOPO: CLI_NS (veth0, 10.0.0.2) <---> (veth0, 10.0.0.1) SRV_NS
++#
++# The checks are done by sctp_restart, see there.
++
++source lib.sh
++
++ALL_TESTS="
++	test_closed
++	test_shutdown
++	test_open
++"
++
++setup()
++{
++	setup_ns CLI_NS SRV_NS || return
++	defer cleanup_all_ns
++
++	ip -n "$SRV_NS" link add veth0 type veth peer name veth0 \
++		netns "$CLI_NS" || return
++	ip -n "$SRV_NS" addr add 10.0.0.1/24 dev veth0 || return
++	ip -n "$CLI_NS" addr add 10.0.0.2/24 dev veth0 || return
++	ip -n "$SRV_NS" link set veth0 up || return
++	ip -n "$CLI_NS" link set veth0 up || return
++}
++
++# $1: what the server does with its socket, $2: description
++run_helper()
++{
++	RET=0
++	setup
++	check_err $? "setup failed"
++	if [ "$RET" -eq 0 ]; then
++		ip netns exec "$SRV_NS" \
++			./sctp_restart "$SRV_NS" "$CLI_NS" "$1"
++		check_err $?
++	fi
++	log_test "$2"
++}
++
++test_closed()
++{
++	run_helper close "restart on a closed socket is shut down"
++}
++
++test_shutdown()
++{
++	run_helper shutdown "restart after shutdown(SHUT_WR) is shut down"
++}
++
++test_open()
++{
++	run_helper open "restart on an open socket stays up"
++}
++
++require_command tc
++modprobe -q sctp
++if [ ! -d /proc/net/sctp ]; then
++	echo "SKIP: SCTP not available"
++	exit "$ksft_skip"
++fi
++
++trap defer_scopes_cleanup EXIT
++
++tests_run
++
++exit "$EXIT_STATUS"
 -- 
 2.53.0
 
