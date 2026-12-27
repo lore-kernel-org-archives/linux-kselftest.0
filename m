@@ -1,101 +1,181 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374901;
-	b=I+0aB2fXbD4nRpKN7da4NVNUU7TmJ4c5Q4vJOOjiqSp7DuG11SfgzxLSPff1uNgC/lO2
-	 p5SmMoRJ3kZzYlhU5d9bF3rYmtRvg4kV7icrIH1poEr/gVY3566glHfGl+qtOuaX+hGp+
-	 QdnwdhrkcuCuhkZpQsJDgPVOb2Gesv7A/+Qv1rOTlc4nqEGUdJIk4Bqfcrh1TKja3DiKd
-	 TiOlXoBhsWRsCDSQIa1DAJQpJVC5+TUhngmVHR66mKT4+h91aXwcv8/q/uNGh9mzb1+mP
-	 H44jZ6QtymUVG2HIMN5N1JE2oEtnGmTvxgKmMgr+pjGzItgnEGwqaQvGvRWcROMUuVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374901;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/7g8ATsgmI82jCzU1nhafunOYjF2hWmxzN3NEsNIwDk=;
-	b=RFFzmkbFri4ux/Douj6bW9T950zGUsFXaBT+bmptaJ2FE93X9h5kGRrOmCcjxVNFMbwo
-	 RfN6g5DA3x4IivXGtHBA9VgNI1L2LrmvvPRQyfjuqq7CN2lZCkQj5Z/enrdFSsnxGT9M6
-	 UwNevt9+M4REcYs9UHCLzvqtacFqkZHQQnbRY1QKJ92/Nia79Np3A59Zk8z3g70JUDjy9
-	 7mc2MZJBvg0izMigRWX0xP09IW/AtJuw9xfjtBFIVX1lRjdiJhWLFZnKbtlyfmGX+rmZ6
-	 w3X1tm8grTKeG8JP0R+YUIIYjtarkZMN6KUMwsuesZ5grXStZ/Th591FS9Ep1Sl4xyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VzHgef3y;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798374915;
+	b=rYqL2QrGcXdM50TotTNeFBGT4uWsLdSomD0spL7wjewABH5oMdZGFnGG7HE143Aj3A5K
+	 apcFh1+9x7sVn7PWKPnWsoLgYOMCQ2GFt0cnYgRB6/oW+atPFknZMi4RvxGpSjaYJWnXz
+	 gZsIusQHiFYbHrfVqrOXC+ohnEfQbDoTlx2SFPGasOakm4i2zgiPbrlp1+Y3waTC93tsy
+	 A5c3alOPsX2bQKqqjHS67iD2OMpAu0+j0FLVGxH5x/d0BedeGR+CXmw228pRbNOi2HBj2
+	 9gfyqaThabGpNJAtrIXbUXVi57mXLoVEbSNqyZO2wZ2Rfp4Muezx3pnpFzDb+klEJdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374915;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y5AgfTpDBP9oQHt6P/7slA+uEW26DymtOq3T76gnMCc=;
+	b=K2v3YeC9i/g1oF9g+XM1ZgW9QhiQIYa3lRKAPIxNJJsyTzl8ky7vIxSb81DXhQJEXVh+
+	 fKyS7vU5a5jZI4MhuXvmnFlj95Vsd+c5jy7XBWgr+CbDKOtZ2Xtmep6FeMTL0biYs5o7m
+	 ut9aSGPSrtuZGsR+xOLJy3S4K3T31I9ITW5Vw6cwylM+o7ASsm1k52S5mjylFUXd6/446
+	 xQM0MYNRVkV0vfNiUZ1ethSRf8ztj19WokEn+fHhsVBJ+haoNZMWOMtq5T7CMZsfjbln8
+	 VJ/XKlPfXw4gcNmnexkPuyl3lRz/pgWr/kvP4pzLyyDht+D4WQdMHrCiSEjy58L17CA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.co.jp;
+	spf=pass smtp.mailfrom=hotmail.co.jp;
+	dkim=pass header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b="a/bIeGkd";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.28
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011028.outbound.protection.outlook.com [52.103.43.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BCD606A31A
-	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 12:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BCD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC1A606A31F;
+	Sun, 27 Dec 2026 12:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC1A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VzHgef3y
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so26887595e9.3
-        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 04:35:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798374900; x=1798979700; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/7g8ATsgmI82jCzU1nhafunOYjF2hWmxzN3NEsNIwDk=;
-        b=VzHgef3yvndbEL3bLtbC+kM8VWjrYr6VqOmQADUAkl0jCkT4D0x/3A2TY85pfVp1XU
-         Mni2LrCDfo8FYN2oXmgDHnqVPLHTh6xExSMUvvt+bDM1bVcuZ4N+LEA2BLV7p/lmCaB5
-         aLQoCspubNi4rT+Ri9YnpVgR7Ui/sIQDL4r7ZNd7n7pnoeR9gZ8QnUrTsbgwVq9yYQR5
-         W/Xp1DwQO1jrLEAPoR7bfQOT99kuCXnPpNxKwAQtoAlzYKZiOtSlXlp/I42L4JRnw6BC
-         5FVIoTS8zpzDGTvC2qn84Qasyzfsh8itkywg5o10BOKXgmcVS02mDizQQa8CHOTQ85wH
-         4pUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798374900; x=1798979700;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/7g8ATsgmI82jCzU1nhafunOYjF2hWmxzN3NEsNIwDk=;
-        b=iWAIz40rcw50HN8upQq10/1snB1F5VpErJ2rs/luDGHOlVujj52uppx6nmflsqLijC
-         IWkXfU7useiragJD1U7anIHGqfTPCPD53yuN0kcw6m9vYEqA/cTsAmZ9N3I7asdAQOfc
-         S6rckfrHCTzicFb6arHT8ANj2L5WgDAP0CZxN7Ua5YPWSiRljAT5A571ol/fwuXRBKaF
-         SJRkwKlWKNxE9Sb9mKOMKOFailOVk5yevMJ60ZXPB27/txC/Cub37FCIy69ffvrPYqbt
-         EUrg8b6OS1Z1P1+A2dvgWbPgCtoguNTS4t7Nq6+/9QXX3AeA0sJlA3vEkBj4uIiAuvQD
-         pkHA==
-X-Forwarded-Encrypted: i=1; AL+hErGrxp/TI4ihv3NpkT9OtuIFaTWSu+XU3lJE0pwgrCw8FY/uXOT/4iourI5ZOwzXqE5T2a3qGnFJ6xupLA+Omrk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6cHODdLc+BrjiMGFUe0Dhaxz0uwL3ZnXss4ymePKQcJZrQASB
-	j3T3x1jV2ANTgHZI1ys7k1v9HOVjWTenClOoar7womtxkG9bzc7X4TVqowx7pwS8
-X-Gm-Gg: AZFdTZcfhG2ORnTadM2/7bQZJjX0SsNlYLYbMpir8qqHEynELNDluT/POPrCKjc/kv0
-	jLiIf6OZJgtTuEuziuSpDn31UbpiUdK8/494DjndxCN4/OSX7+bD2KBBuzV1xEJyO54bcuPwn0n
-	xxxM53RWESGqIPTqu6ql1ihyf+MR5GnUP5s/FCJLNYErkyG8UpZ/VkqKtpplzVPbeFQwAHi3WpR
-	IqVLTMwXr/CDOobwUPZJpXiERUbiISXAIDFGjU4r+9yMdKxMVipmZvRSG3GYxpDOqNpf5NgeGwS
-	bnt1cmCp/V8Gi80eRoK+nXeMt6T3CtNTpjRFjU7nfQmRDfwNbbPyx/pRgUld9ahy5pc7cQ84TFE
-	+7oSwNxkkNiYAkYTqqTRAUknXrPxsLXQU7L5JzFN7sM8/5mVzmL9lJeDN00b+OqzrT3gUEdRofy
-	BKHNb9JZRVlhRJ6Xkzd0QVz8PMkmhtsTAziJP7/xpC6r/4yM+h1b6JwKxInF6aX+MfXB+BtuK/Y
-	FxopKhpPNCFtI6Q8Q+tFWonWT5P5CxPq3bijRUza2OPnmjS6jD2XuExiABK+68TNCVHDOwmdjCx
-	C0uMcMRw94TQUv6YliS+aC+/t7bqpw9jABlNfwo9DI72TJNdYXsg/u2Sa4Uvdkw6F8UQUFB1i0g
-	JuNUgONS0JTM=
-X-Received: by 2002:a05:600c:a08b:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdcf8d692bmr265554775e9.19.1798374899681;
-        Sun, 27 Dec 2026 04:34:59 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm436098845e9.13.2026.12.27.04.34.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:34:59 -0800 (PST)
-Date: Sun, 27 Dec 2026 12:34:58 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>, Willy Tarreau <w@1wt.eu>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
- digits
-Message-ID: <20261227123458.616728e1@pumpkin>
-In-Reply-To: <5351a421-0a06-473f-a97d-8466eccdeb15@message-id.t-8ch.de>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
-	<20261224110815.3d13a9fa@pumpkin>
-	<20261224121351.2748-1-danishkhateeb03@gmail.com>
-	<20261224150233.07b3d84d@pumpkin>
-	<5351a421-0a06-473f-a97d-8466eccdeb15@message-id.t-8ch.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=HOTMAIL.CO.JP header.i=@HOTMAIL.CO.JP header.a=rsa-sha256 header.s=selector1 header.b=a/bIeGkd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l1ETM+KBtkLfZcL2IAMAJcBcOZdKLcDW6hfVl0SLD9CS/d438pejua8kf6uz4OWn0FeJw0UTi/8jOSpCyj/C57x4e6JrbzqhkPerLw4lHpT+5jRBzD+t/C51m0T4vC5qY98Xb4UmSgcOKASV6DXzJUwsNWA15R9dmzRsgdgJIzSoQ/xTZEUK2JBS2Nx/vfSL30XmvMZ0Q3rZAPtL6QukfRMurcrIFYIV5ZFe/0YX+u3NhOASFn2RA8bVoGQYd+o8syhFzv7sBDEAW194R7a01Wr+KBt06CFmxRO9xlGjupDln0dV2ufN835aV2hmVxHxGToEyLLV8lxPL4+vgfiinA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y5AgfTpDBP9oQHt6P/7slA+uEW26DymtOq3T76gnMCc=;
+ b=kpHuasks37TW2ZZxiKJnvYbz98Wrv1+5LYS07Y9+B8+1oMqc1mdvniNLcWoD6ISZGycAtJUvoc+K8qyEvX5s8MFfgo7lfv4ULtZSEFuWoRXy+L+Vtlx3lKUggQ8/ePZ9C0MSStd+9rVtPvyOcSgK6p6kstoU2AB7tIL79nlz1IBYeD3MIO/8GWz1KszpvNOIpSBProfNNDbwYo87AafU1U30foPEchTjp8xTEJGRGaEDx0LKUAXIkiIgfVIxXJ+/ZA6ltLjTgmDjiOTdiMxMMYBuVI0+UKvzDYiT763taXsrIzJEpm/V5oyTPZffmT6oddH4lhkgTb8cZ+F51boT2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=HOTMAIL.CO.JP;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y5AgfTpDBP9oQHt6P/7slA+uEW26DymtOq3T76gnMCc=;
+ b=a/bIeGkdV9EBc7I1LGkBCsNgixdp09O4TaUlOtiD7nREkxJx+DC8GpDAcAnJHjW4XoyIlq0IQUEljTnBZa2Kn9QRFciYkoTWKWxLsCOtTj9/z8MarSP0RAvpPSpxqY7VsYy4pu+ateYO2voFQLdELgsrXz42xMWRgXKdxkObZRHj8OE1Z5K6rOtVJVxGz2YdJFpmvnC4sXyWituGbDlkJdBGJQsSvlwF0uOh0CWJ+XVa8W6crQnKI8NUht16JzZXDLMYk1hWy5JxIDIu15nO0sGhOIgrzEawj2OhSNTLGNXh5b8nhyuuQUTGEMYX1WPJc2jRjvmzycVeG27UiNpeuQ==
+Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
+ (2603:1096:405:1b1::10) by TY3PR01MB11562.jpnprd01.prod.outlook.com
+ (2603:1096:400:377::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
+ 2026 12:35:08 +0000
+Received: from TYRPR01MB12901.jpnprd01.prod.outlook.com
+ ([fe80::aa9e:3896:8dc9:d9bf]) by TYRPR01MB12901.jpnprd01.prod.outlook.com
+ ([fe80::aa9e:3896:8dc9:d9bf%5]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 12:35:08 +0000
+From: YAMAUCHI Hiroya <hiroya@hotmail.co.jp>
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+CC: "jiri@resnulli.us" <jiri@resnulli.us>, "ivecera@redhat.com"
+	<ivecera@redhat.com>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"willemb@google.com" <willemb@google.com>, "horms@kernel.org"
+	<horms@kernel.org>, "razor@blackwall.org" <razor@blackwall.org>,
+	"idosch@nvidia.com" <idosch@nvidia.com>, "andrew@lunn.ch" <andrew@lunn.ch>,
+	"olteanv@gmail.com" <olteanv@gmail.com>, "dsahern@kernel.org"
+	<dsahern@kernel.org>, "shuah@kernel.org" <shuah@kernel.org>,
+	"bridge@lists.linux.dev" <bridge@lists.linux.dev>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: [RFC net-next 1/3] net: bridge: notify switchdev of explicit port FDB
+ flushes
+Thread-Topic: [RFC net-next 1/3] net: bridge: notify switchdev of explicit
+ port FDB flushes
+Thread-Index: AQHdlf608Jn7oCOt2Ue0ZL2lSodd8w==
+Date: Sun, 27 Dec 2026 12:35:08 +0000
+Message-ID:
+ <TYRPR01MB12901A27BCBA7476BC5F63F199223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
+References:
+ <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
+In-Reply-To:
+ <TYRPR01MB12901B5719343C7DDF3A78AFD9223A@TYRPR01MB12901.jpnprd01.prod.outlook.com>
+Accept-Language: ja-JP, en-US
+Content-Language: ja-JP
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYRPR01MB12901:EE_|TY3PR01MB11562:EE_
+x-ms-office365-filtering-correlation-id: da710b1b-e02f-4daf-57e6-08df6415d76d
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|4040399003|15080799012|19110799012|51005399006|24021099003|15030799006|41001999006|8062599012|8060799015|31061999003|261223233016899003|12121999013|24121999003|22091999003|40105399003|30101999006|261005200801699003|3430499035|11120399003|26121999007|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?iso-2022-jp?B?WUpwa2xUdTFjb3pBRDZXT2RiOW5MSWgzeERYVDRYQXNreEszbGNUSlky?=
+ =?iso-2022-jp?B?dDhnNXRrbGhqcXlzQ0p2TFlWUkk4WDhkSVB6NHVOVnQwbWszRFNtSmZI?=
+ =?iso-2022-jp?B?MEFvRE5lTENrcG9JUXowNnJIeHRPMW1vNVY2cmV1VzhabUl4UkVlblBL?=
+ =?iso-2022-jp?B?L2RzQjlPMGlkY2JEbXFXVElQcjc1U3EzM01RT3BwR25Bc05HMnloczJj?=
+ =?iso-2022-jp?B?M3RwWHY3K3A4Ump3MHd3YmxTMUFGaXF6Z1Z4SnYzZkpwOUtoOFVic0NH?=
+ =?iso-2022-jp?B?VE15MDN6VENRM0w1OEEwbml1TVJZNUlMMFlnRktJVXBRckFtNlY2ekIv?=
+ =?iso-2022-jp?B?TUdHRlJxbksxeEZ3bHJhWndUNERhcEpPNTVEaklaWkF0VlNKQ0ZuMWFS?=
+ =?iso-2022-jp?B?Vm8wN2RjeFE4QVRjSjAvdTFOUVJONlBDWlVPbFEzSGIwMWlydnF0SlVT?=
+ =?iso-2022-jp?B?YUZXMjlRUzNsbVErUmFaaU1qMk1nc0tIQjZhVW5TcTBrQVZmTlhTZXJZ?=
+ =?iso-2022-jp?B?emR4VUc0WnpsRnFFaTVzeU8wZk56WkU5LzVtalRKUWZVTCthMHV5aXFN?=
+ =?iso-2022-jp?B?Q1pYZlJUK1dxektrWVhCTnYwQzRuRUhvVXU3UGY3am02eVZvdWo3QjhT?=
+ =?iso-2022-jp?B?U1VsNDdTZHVZdnUwTGRzSlNWWm8zVGJibmxZWjNFN2JJYlgraUYxV1Vk?=
+ =?iso-2022-jp?B?bnZhaGhQTGExeFlPK0hqLzN1Y0FCb2g3QlNWSmtSVkhhdXhOaGd5QWFh?=
+ =?iso-2022-jp?B?ZkVGWThFNEFUa2s1YXlRVHNjWUlCblVHTms0ald3MGtRSENHNVp1aGFX?=
+ =?iso-2022-jp?B?dnRNdThNYkR6YlBwM1ZTaWtzYjdvNDBKZ290bjdOK2RQTVlDcXdST1Nn?=
+ =?iso-2022-jp?B?MWpqK3RtMkdTVmlEVFR0YzlYaUdtYS9OR0RlSzdMUnRpdGFDaExrKy90?=
+ =?iso-2022-jp?B?eTJETm9HRjhYK0ZQd1RhbWFDS2dwU215UXdsUWhEZ2RPWEljVEswaFly?=
+ =?iso-2022-jp?B?b1VwNi9tczg3dVF0cURxRUxWUzJsc3ltNzZzbnNEdm1leEEyOE9GTTVa?=
+ =?iso-2022-jp?B?V0ZNQ2VqMnFkOWpvQjB5aWNZVHUzUm9HR1lTc3lwSnFJU0NoQkFOem1L?=
+ =?iso-2022-jp?B?cXFHN1hpRjVJcERkV1EwQkV0TnF4TmpjdUozN095TG5qTnk5RUNnWlpx?=
+ =?iso-2022-jp?B?a3JteXpoNDlBWjd3YnNWS0h3VVRVY0NHdzhtTHdHUFZ6NkozUTZ0YWtp?=
+ =?iso-2022-jp?B?NmpGamp5VnR5dXNkUXVkS1VRL0dZclJzNDlFdzFySEV0UVUwUHY1dzc2?=
+ =?iso-2022-jp?B?aG82TzdpalJLOGtSdXhDZWMwUXBMWjU3dU5xK3VNUHhlaWpSOVdSaERx?=
+ =?iso-2022-jp?B?ZXdqSDVaM1BDVndtSDk5a0VZblUvRmxqYjF2cWF2QWxUZVk1VlNWVTVv?=
+ =?iso-2022-jp?B?dEhhWW12ZjFzV0JWL1FnbnpUaE9pT01yZlpPUWoxWXR1aVRZUkNsNTA1?=
+ =?iso-2022-jp?B?YWVoUkMvM1R4Zm9uMDRPa3BZQmsxVmIzc0JFSVdLVU52cFNucU1hUmZm?=
+ =?iso-2022-jp?B?bGlNRDhrNWFUVEdsQUZzQzdueDF3bzJWS0VHZm1yeHFvK0xCMk5SdUZq?=
+ =?iso-2022-jp?B?RXJFQS9qdXJzWHZJSFlxdFNpUkIxcmxRclBlRWwwaTN2R2puVzM5aE9B?=
+ =?iso-2022-jp?B?QkVoRGZqTmp1VTVzS2pab0FmV3FET0I5b2ROUHpTYmRHYkVQZDVsNUVD?=
+ =?iso-2022-jp?B?bHZIRlB6QmZrcGtEeTJJRkkxMWc9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-2022-jp?B?aVZpV1MxNzdlY2o0a3E3N1JjYXFraHY2OEtDejBOSUZLUkxPNnJ4cVRr?=
+ =?iso-2022-jp?B?RFJvVGJscVhLUVpRSWptMVkxSGlybTZsM2JzTG16VFB4VTJuaHJaZmxY?=
+ =?iso-2022-jp?B?MHdVVjJkNnBpaVZOY0FMQXRmNmFTK1pGVE4za2RWT2JxL0MzdVJNWGpm?=
+ =?iso-2022-jp?B?cThKeE83cU9PU2JkNUJnQWhScmgzR3N5djBJajh0d2QxQjhBUTdncm5F?=
+ =?iso-2022-jp?B?QTJPbVdNUXRjSUtHY3ZFdCtDYjY3YzBjeTNxYWVHdFlxeitaTENwbmla?=
+ =?iso-2022-jp?B?SmI1YWdGNEFVSmluZThCdXkxR0NPVzArVmFJOUc4dUIrbmJJMW5rRndG?=
+ =?iso-2022-jp?B?YnFSR3hJc0VuM1lNSGM1b21jWFUwU1dIaHhuTSt2dml3QXZ6QnYzdW9m?=
+ =?iso-2022-jp?B?bCtaOTB5QXNzL0haUUw4aTJFd0lKbVNpLzI4c2RlOHpOWVNPazN3dU8x?=
+ =?iso-2022-jp?B?WXZ5aGFnUm13Rmo3WTNjWE50K2FFQ1dXZEZKa0Q4Q2d5RnVzOG9VMytk?=
+ =?iso-2022-jp?B?NkNuazkxR2Y1MzF6TFFUM2ZQUksyV2dkSGtrNkVVQmRka3kvOVQ1bTVT?=
+ =?iso-2022-jp?B?d2dTSDJHNkY0bHg4VVFZMEtJQ1VJcmlMZEpaanAyN1AvYnVFS1N0eHk5?=
+ =?iso-2022-jp?B?TndTWG0zb2k2Y2hZbGJVckRsWUlTV2xLMWx2cjEySmZuclRjREF4NjJ6?=
+ =?iso-2022-jp?B?b0UzL3U0Znc0RS9WMnBBZXR3U3JpdlBpOWNKL3M4VHIrK2tlc2ZwWFFu?=
+ =?iso-2022-jp?B?M3pHYmU2REdNdlVpQkFnejMzQmROVmRnVFJFVkgwa3cxRkZvR3dwV0w2?=
+ =?iso-2022-jp?B?MUJneWJiSDErbmxWWThKL1YrZFZRSUJwOGowRDlNMVhLOFNKL1Y0d2c1?=
+ =?iso-2022-jp?B?L2tCUnZ6SmVNemFXVTJQN1g4cXA1V2I0ZlBscjZkRTNvK0JweHNoWndi?=
+ =?iso-2022-jp?B?ZlRmQWwrQncrRkloRFRNSkZnT0pJMDF1a25abFdaemNrVkFBcjNYdmNS?=
+ =?iso-2022-jp?B?Q1ZERGVuSnN1TkZYRWVYcUpUZmtTOW0xenp4OGh6WnlFVnVxMkJzd0x3?=
+ =?iso-2022-jp?B?bXZvT2JpQ3hZZjJJVnJhdTE4aDNoWG5RNlZhb0VGWUhLSEdObUlrQW1h?=
+ =?iso-2022-jp?B?dXdZcVovMWZrRGNIc2lyNm5wTE5JVys2T1ZIRkFMeXZIYUVGMjRndDBV?=
+ =?iso-2022-jp?B?SW4ybFZiMG1oRXJjUk1XZlYvcUJUU3Y1NUE2eUJEVnpBYzkvNU1BZXpY?=
+ =?iso-2022-jp?B?L0drZUxGSU9NeTh0R3lRWW1FZzdXRHRIY3hUMWxjUGlwcnEzQWphamJZ?=
+ =?iso-2022-jp?B?VnNNWDBzUzJYT1c3TzlYSkI1emhQangrUXEvT1JiS3lKbmZvaVRjb3hl?=
+ =?iso-2022-jp?B?SFVsRjZrdHZocExGUE1HbjNGbHUzY0RiUVllRWp6MTBobkI3akZzL1R3?=
+ =?iso-2022-jp?B?V0VSOFVMTDAvV0xEdllGSU9aeWxzWEJpWEVBcUM0L0NKMEdwaUFqWGd6?=
+ =?iso-2022-jp?B?M09zQ1VxUllUVElVQ1F2ZnU2K0cwVDFpZnQrRGhLWTlZeUJTQXZ0R1lK?=
+ =?iso-2022-jp?B?V09CaTlNa2FhQXI5UVA1K2JRZmEvR2piRTNHQWJwc29IU3Y3MlJWckhr?=
+ =?iso-2022-jp?B?RXZBQzJ3dmN3NFczVXZza09vbE9vclZjcXhVak5IbVVlNVYwQUc3N256?=
+ =?iso-2022-jp?B?eHZ2Ym1SRVJ2UXh2b2tRUU9mMmVnN1kvSWV6R1RBc2trQTV5VWVvUXVW?=
+ =?iso-2022-jp?B?dmoxWG1ORlpNS21UWk51OE0vOUMwTXhUSG52TkRMM1lVdE9nSGNuMVZH?=
+ =?iso-2022-jp?B?ekVpN09qQjRCZ05yNUlObVdobnErZ3BRZUU2ZE1lb2lXMDBSZlB5Wld1?=
+ =?iso-2022-jp?B?ZTNDNzJNRUJIb2p0SzdxNVRPL05IWmhsQkFDOXFiUUtkWWZJOFRvSWM0?=
+ =?iso-2022-jp?B?dmtDSkkwUmhMWW0xbEJiQTVqcjdnN2ZVeFIxNS9qYTVuOUw2TVRqQkl2?=
+ =?iso-2022-jp?B?cz0=?=
+Content-Type: text/plain; charset="iso-2022-jp"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,19 +185,145 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYRPR01MB12901.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: da710b1b-e02f-4daf-57e6-08df6415d76d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 12:35:08.1082
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB11562
 
-On Sun, 27 Dec 2026 12:51:59 +0100
-Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
-
-> > That will also solve the problem of printf("...\n") being converted to =
-puts(). =20
->=20
-> Which problem specifically?
-
-If that happens the code fails to link.
-IIRC the solution was to define 'standalone' - but that removes
-all the compile-time evaluation of the string functions.
-
-David
+From: Hiroya YAMAUCHI <hiroya@hotmail.co.jp>=0A=
+Date: Fri, 25 Dec 2026 21:26:51 +0900=0A=
+=0A=
+During RSTP failover tests on two OpenWrt switches, traffic to a=0A=
+silent station kept following the old path. The port remained in=0A=
+forwarding state. Requesting a flush on that port removed the=0A=
+software entries but left the learned addresses in the ASIC.=0A=
+=0A=
+To reproduce, learn a dynamic address on an offloaded bridge port,=0A=
+stop sending from that address and keep the port forwarding. Write=0A=
+1 to brport/flush or set IFLA_BRPORT_FLUSH on that port. Check the=0A=
+switch FDB before normal ageing removes the address. This required=0A=
+no fault injection or added delay on the switches.=0A=
+=0A=
+Add a synchronous switchdev attribute for these two requests under=0A=
+RTNL. Keep br_fdb_cleanup_by_dst() independent of the notification=0A=
+so that a switch-originated flush cannot trigger another one.=0A=
+Leave bulk FDB deletes and the existing cleanup filters alone.=0A=
+=0A=
+Always clean up the software FDB. Ignore lack of offload support=0A=
+and propagate other switchdev errors. In arm64 QEMU both paths=0A=
+worked with veth and an unmodified dsa_loop driver. A separate=0A=
+test build forced the DSA attribute handler to return -EIO. Both=0A=
+requests then reported the error and still cleared the software=0A=
+entry. The forwarding bridge_vlan_unaware.sh tests passed on veth.=0A=
+=0A=
+OpenAI Codex helped trace the failover, port the OpenWrt change to=0A=
+net-next, write this message and run the tests.=0A=
+=0A=
+Signed-off-by: Hiroya YAMAUCHI <hiroya@hotmail.co.jp>=0A=
+---=0A=
+ include/net/switchdev.h  |  1 +=0A=
+ net/bridge/br_fdb.c      | 17 +++++++++++++++++=0A=
+ net/bridge/br_netlink.c  |  7 +++++--=0A=
+ net/bridge/br_private.h  |  1 +=0A=
+ net/bridge/br_sysfs_if.c |  4 +---=0A=
+ 5 files changed, 25 insertions(+), 5 deletions(-)=0A=
+=0A=
+diff --git a/include/net/switchdev.h b/include/net/switchdev.h=0A=
+index ee5007064..d59f0cd1e 100644=0A=
+--- a/include/net/switchdev.h=0A=
++++ b/include/net/switchdev.h=0A=
+@@ -24,6 +24,7 @@ enum switchdev_attr_id {=0A=
+ 	SWITCHDEV_ATTR_ID_PORT_BRIDGE_FLAGS,=0A=
+ 	SWITCHDEV_ATTR_ID_PORT_PRE_BRIDGE_FLAGS,=0A=
+ 	SWITCHDEV_ATTR_ID_PORT_MROUTER,=0A=
++	SWITCHDEV_ATTR_ID_PORT_FDB_FLUSH,=0A=
+ 	SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME,=0A=
+ 	SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING,=0A=
+ 	SWITCHDEV_ATTR_ID_BRIDGE_VLAN_PROTOCOL,=0A=
+diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c=0A=
+index 6b1c06797..b01557b9c 100644=0A=
+--- a/net/bridge/br_fdb.c=0A=
++++ b/net/bridge/br_fdb.c=0A=
+@@ -869,6 +869,23 @@ int br_fdb_delete_bulk(struct nlmsghdr *nlh, struct ne=
+t_device *dev,=0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
++/* Notify switchdev only for explicit port flushes. A flush reported=0A=
++ * by the switch must not be sent back to the switch.=0A=
++ */=0A=
++int br_fdb_flush_port(struct net_bridge_port *p, struct netlink_ext_ack *e=
+xtack)=0A=
++{=0A=
++	struct switchdev_attr attr =3D {=0A=
++		.orig_dev =3D p->dev,=0A=
++		.id =3D SWITCHDEV_ATTR_ID_PORT_FDB_FLUSH,=0A=
++	};=0A=
++	int err;=0A=
++=0A=
++	err =3D switchdev_port_attr_set(p->dev, &attr, extack);=0A=
++	br_fdb_cleanup_by_dst(p->br, br_port_to_dst(p), 0, 0);=0A=
++=0A=
++	return err =3D=3D -EOPNOTSUPP ? 0 : err;=0A=
++}=0A=
++=0A=
+ /* Clean up entries referring to cleanup_dst's port.=0A=
+  * If do_all is set ignore vid and entry flags. Otherwise vid selects=0A=
+  * the VLAN (0 means all), keeping static and non-offloaded ext learned en=
+tries.=0A=
+diff --git a/net/bridge/br_netlink.c b/net/bridge/br_netlink.c=0A=
+index 0a1dd507b..3526205c5 100644=0A=
+--- a/net/bridge/br_netlink.c=0A=
++++ b/net/bridge/br_netlink.c=0A=
+@@ -1043,8 +1043,11 @@ static int br_setport(struct net_bridge_port *p, str=
+uct nlattr *tb[],=0A=
+ 			return err;=0A=
+ 	}=0A=
+ =0A=
+-	if (tb[IFLA_BRPORT_FLUSH])=0A=
+-		br_fdb_cleanup_by_dst(p->br, br_port_to_dst(p), 0, 0);=0A=
++	if (tb[IFLA_BRPORT_FLUSH]) {=0A=
++		err =3D br_fdb_flush_port(p, extack);=0A=
++		if (err)=0A=
++			return err;=0A=
++	}=0A=
+ =0A=
+ #ifdef CONFIG_BRIDGE_IGMP_SNOOPING=0A=
+ 	if (tb[IFLA_BRPORT_MULTICAST_ROUTER]) {=0A=
+diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h=0A=
+index fa4cc9d6c..d19317667 100644=0A=
+--- a/net/bridge/br_private.h=0A=
++++ b/net/bridge/br_private.h=0A=
+@@ -1007,6 +1007,7 @@ void br_fdb_change_mac_address(struct net_bridge *br,=
+ const u8 *newaddr);=0A=
+ void br_fdb_cleanup(struct work_struct *work);=0A=
+ int br_fdb_toggle_local_vlan_0(struct net_bridge *br, bool on,=0A=
+ 			       struct netlink_ext_ack *extack);=0A=
++int br_fdb_flush_port(struct net_bridge_port *p, struct netlink_ext_ack *e=
+xtack);=0A=
+ void br_fdb_cleanup_by_dst(struct net_bridge *br,=0A=
+ 			   struct net_bridge_dst dst, u16 vid, int do_all);=0A=
+ struct net_bridge_fdb_entry *br_fdb_find_rcu(struct net_bridge *br,=0A=
+diff --git a/net/bridge/br_sysfs_if.c b/net/bridge/br_sysfs_if.c=0A=
+index 621d62a06..cd6a43906 100644=0A=
+--- a/net/bridge/br_sysfs_if.c=0A=
++++ b/net/bridge/br_sysfs_if.c=0A=
+@@ -191,9 +191,7 @@ static BRPORT_ATTR(hold_timer, 0444, show_hold_timer, N=
+ULL);=0A=
+ =0A=
+ static int store_flush(struct net_bridge_port *p, unsigned long v)=0A=
+ {=0A=
+-	/* Don't delete local entry */=0A=
+-	br_fdb_cleanup_by_dst(p->br, br_port_to_dst(p), 0, 0);=0A=
+-	return 0;=0A=
++	return br_fdb_flush_port(p, NULL);=0A=
+ }=0A=
+ static BRPORT_ATTR(flush, 0200, NULL, store_flush);=0A=
+ =0A=
