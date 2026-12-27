@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798379318;
-	b=fsYepCKhWK2Nhld+XZxGUIStaYL6n7qpk2Xh601l97bIWWQmpQY1zppnaJ8F747iAEEe
-	 65W35L5QvSrM55dHVh0eDtWVZPmYnWSgv1htjAoPHbCEWkAJK/BvrnVfR7bGZNC2OnoPW
-	 Yn1xN+6Fq6mpxfo7Jpb57pCziylDyEbbA180U4NzC0Aa2DFUqc7sSSMRN7oClSvmRbPeJ
-	 2kfpoPXKFEoC4TmEgio56mu/c8EvcfbLdf2OzZsl84BnEJDNd+0y080dYrnctT7B4I1o9
-	 pOfrqaEsYsuJW36dFEZAsdpuuTCSi0Rtyw3k1mGD2gEziatEWVsX1Sij7N7MPKW4s2g==
+	t=1798382619;
+	b=l5Ue4f7URaWiodk3aLCxVdN/gBaQesoVkgJV8yBw31EIWJTISyZyCHxK2jy9WL3q4heB
+	 PXUBS9M5R/5uTvMCCq8P2LPOiwqqKD9uJWJdDZCc7DuWcadgHOb9TotBmoLwUy7L0L7Xp
+	 3zc4WI+OfYfHskvxfQzqWrnY1PQ8wN8kq2kHDzjgWXqjZLlSGCy+ASZTTeYzp/HIEeq4H
+	 rvqnXF4BdnTHsVDrXLiQvPfd5J57VtZ0YZpUaFgmYhNhzqXzAj0l9DBWClPmoteyge4je
+	 7Cdjz0iSfjYKSlx9ZG3nFqizwSkgxsb1AUnlraloDZ93dQ5lGa99iV4x4DBo+gO/IGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798379318;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VswoagrM69g4vAcG9H5q2mrWEygJMmWlv50rPgU9Whc=;
-	b=CDVi3DJSaYoBZ9l4Qu7mK7r4iz9TkeuFF0py5QkBKR0vkslHWHENwXA3mOsZ91fFlGO2
-	 aoNmao1AXBiYTxr8oscYOB5JGH82/fmsoWS1g+KSMZVsQsf2BkE6ztWhd94mErpc9Cvra
-	 YGJGRGgglzcXXCZpbysFoXTvsEYGqPzEam4km8LgsXtwWdH28xB/gxPU0jZffL+p1NfVD
-	 T7PPjcDJJPbMcaSRya5N6DwBN+l+SbfxSf3aJmZn81097oo1fgFl5ResEGskmmE3NOLI7
-	 zwxobC9PbY6PoWoZ4hxjUvweKR9RJTvTNfqfrwCPE+gvMux3PBQyXNs991tsYemcrJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382619;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EfX6EbffV6OZZdanjaoArICE2bLtaNlKixAA3Fk/1jE=;
+	b=FOTj4PtqG1Ay8hejfGq5InTBTZM/sy/1J4Kpi09W2NenSP+OxC1vj4OcEYsZdr+2bRWJ
+	 +JS2+wLmL+C7PDZ8BadcVFU1h2yB6FQxo8D5gS0LmTGgwgitHKfVaPx+YXvwsHBGOnnzE
+	 xVF0qdJNxvtwVBfCfa0KsLKNV9MIeAig+XfWk+4Jcjlvotl0B4mar8G1LasMMCD4FLXb+
+	 SzHgqiX/AmTKFkRcSv/XxaCsSrV4eubU5cQ0rosjF990JUHbMUcUmsXJPm6cOmm4BubeO
+	 RpCfV3pRtIgsVXDdKkxgETwny52UWAPsv2oL+kPD/iH6/jumcMcBmHDIlGmwI4Z1Mfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BQva00WB;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11294606A31F;
-	Sun, 27 Dec 2026 13:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11294606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=ifiwgHjV;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41A0606A31A;
+	Sun, 27 Dec 2026 14:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BQva00WB
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6D70D497;
-	Sun, 27 Dec 2026 05:48:27 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9537F3F632;
-	Sun, 27 Dec 2026 05:48:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798379310; bh=W/plVHxINf+QJDENrgtCqheQ4x86lDK62Qwmf87EI8o=;
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=ifiwgHjV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1798382616;
+	bh=oMYa1tyyYbGckjKl1zM0OqwnjfPj2ODirLkBp3MjClE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=BQva00WBCFZT6BgXA4rptSoAoLSY1p1EMRjsAaSwCueJIiDDWedZ86LCiz1lF2kmn
-	 zAI7pDGgytH4Fs7oTVLErhQkT7jq4iGYiH2uA7mYzfpY+lhx4Uc72Hm5ejOwvi+feM
-	 5dyI+Ez7pHPiU2mj7/FJfcOy4u6q1Yg929eDBg0M=
-Date: Sun, 27 Dec 2026 13:47:58 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Dan Carpenter <dan@pereq.eu>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
-	=?utf-8?Q?Cl=C3=A9ment?= Blaudeau <clement@cryspen.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 1/3] KVM: arm64: nv: Make non-shareable range TLBIs UNDEF
- if not advertised
-Message-ID: <zymgpnwnwdbczqbmrf53ghqjhxjcodbpjyxf4awnthejiuiu3l@6dqxxvwt5yzd>
-References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
- <20261216-nv-selftests-v1-1-edf9df930080@pereq.eu>
+	b=ifiwgHjV1t7F8txLBaOZPP3i/YJn9FHZgYOzpIlhS9Fg7gbBcJow4v0bclbgkhKuD
+	 pnVjLVKGlsdrwBnu91BMwv7VMUNZpT90uN+gvHx9+maUm2Ml/Mfpil55VQn092y085
+	 iQXl4xqBp1H6CsHBKrchRk7TDdrSOGk9NIDLQoB0=
+Date: Sun, 27 Dec 2026 15:43:36 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Willy Tarreau <w@1wt.eu>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
+ digits
+Message-ID: <e73ec308-f91b-4c6f-8113-94ba98167c8e@message-id.t-8ch.de>
+References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -70,52 +59,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-nv-selftests-v1-1-edf9df930080@pereq.eu>
+In-Reply-To: <20261224072826.255416-1-danishkhateeb03@gmail.com>
 
-On Wed, Dec 16, 2026 at 10:13:10AM +0300, Dan Carpenter wrote:
-> CPUs which support nested virtualization also support range TLBIs.
-> However, a VMM can turn this feature off by clearing ID_AA64ISAR0_EL1.TLB,
-
-Also ID_AA64ISAR0_EL1.TLB < 2, but this is just a nit.
-
-> so we test for that in kvm_supported_tlbi_ipas2_op().  The problem is that
-> non-shareable range TLBIs weren't checked.
+On 2026-12-24 12:58:25+0530, Danish Khateeb wrote:
+> If there is nothing to convert, strtol() has to set endptr to the start
+> of the string, but nolibc leaves it after any whitespace and sign. A
+> caller that compares the two to detect this gets it wrong.
 > 
-> 	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7)
+> A "0x" without a hex digit after it is also skipped completely, although
+> only the "0" is part of the number.
 > 
-> The "ONS" in "TLBI_CRm_IPAONS" stands for "Outer and Non-Shareable".  The
-> Op2 values are RIPAS2E1OS (3) and RIPAS2LE1OS (7) which end in "OS" and
-> are outer-shareable.  Add RIPAS2E1 (2) and RIPAS2LE1 (6), which are
-> non-shareable, as well.  (The inner-shareable Op2 values were tested
-> earlier in the function).
-> 
-> This probably does not have a large impact in the real world.  However,
-> I need it to make my new selftest pass.
-> 
-> Fixes: 5d476ca57d7d ("KVM: arm64: nv: Add handling of range-based TLBI operations")
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 > ---
->  arch/arm64/kvm/sys_regs.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index c84182e2d569..ba0a56f6550d 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -4110,7 +4110,7 @@ static bool kvm_supported_tlbi_ipas2_op(struct kvm_vcpu *vpcu, u32 instr)
->  	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, OS))
->  		return false;
->  
-> -	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7) &&
-> +	if (CRm == TLBI_CRm_IPAONS && (Op2 == 2 || Op2 == 3 || Op2 == 6 || Op2 == 7) &&
->  	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, RANGE))
->  		return false;
->  
+> Notes:
+>     Tested with nolibc-test under qemu-user on x86_64, i386, arm64, arm,
+>     ppc64, s390x, riscv32 and m68k with GCC, and on x86_64 and arm64 with
+>     clang. The new tests also pass with glibc.
+>     
+>     This applies cleanly together with Thomas' pending overflow fix:
+>     https://lore.kernel.org/all/20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net/
+>     
+>     An LLM was used to help with this patch.
 > 
+>  tools/include/nolibc/stdlib.h                | 8 ++++++--
+>  tools/testing/selftests/nolibc/nolibc-test.c | 3 +++
+>  2 files changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
+> index cccb8922bde7..c9785ad9fe84 100644
+> --- a/tools/include/nolibc/stdlib.h
+> +++ b/tools/include/nolibc/stdlib.h
+> @@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
+>  static __attribute__((unused))
+>  uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
+>  {
+> +	const char *start = nptr, *digits = nptr;
+
+The initialization of digits can be dropped if a failed base check
+returns directly. endptr does not actually need to be set if the base is
+invalid. Could you add a preparatory commit for that?
+(Also base 1 is invalid and should be rejected)
+
+>  	const char signed_ = lower_limit != 0;
+>  	unsigned char neg = 0, overflow = 0;
+>  	uintmax_t val = 0, limit, old_val;
+> @@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		limit = upper_limit;
+>  
+>  	if ((base == 0 || base == 16) &&
+> -	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
+> +	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
+> +	    isxdigit(nptr[2])) {
+>  		base = 16;
+>  		nptr += 2;
+>  	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
+>  		base = 8;
+> -		nptr += 1;
+
+Can we get some new tests for octal parsing, to make sure this continues
+working? Maybe as a first commit.
+
+>  	} else if (base == 0) {
+>  		base = 10;
+>  	}
+>  
+> +	digits = nptr;
+>  	while (*nptr) {
+>  		c = *nptr;
+>  
+> @@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		SET_ERRNO(ERANGE);
+>  		val = limit;
+>  	}
+> +	if (nptr == digits)
+> +		nptr = start;
+>  	if (endptr)
+>  		*endptr = (char *)nptr;
+>  	return neg ? -val : val;
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index a924d53260fd..da008684de3d 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -2115,6 +2115,9 @@ int run_stdlib(int min, int max)
+>  		CASE_TEST(strtol_hex_ff);           EXPECT_STRTOX(1, strtol, "ff", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
+> +		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(1, strtol, " -foo", 10, 0, 0, 0); break;
+
+This testcase fails on musl. The test should be fine, but it should be
+skipped on !(musl || nolibc).
+
+> +		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
+> +		CASE_TEST(strtol_zero_auto);        EXPECT_STRTOX(1, strtol, "0", 0, 0, -1, 0); break;
+>  		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
+>  		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
+>  		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+> 
+> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 > -- 
-> 2.53.0
+> 2.98.0
 > 
-
-Either way:
-
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
