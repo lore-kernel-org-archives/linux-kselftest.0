@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798388988;
-	b=cKzeVoQxHROXR7MDJJ/npumbHvcnmHAVhlyEQ0lha8tD1aRwE/BbJPVnoYGOQ+wNlJJg
-	 knDY42o2/VBm1KQSg/1L+JYNPGNlJm0sb23rrF/RSVd7w42E94GX7ot1A3x9eLIoV57Xr
-	 P1o4wHrdjoV0jK+2rJKMgGbHztLJnD6pA/dK0w2D32kc/W7tkGVYltv5U6ColIu/qQQpF
-	 siYMH2ImdhiJAbZE1WEsc0Od9dPXSwZUkX0yD2/PbQ85Jt/Jl4mINiwGcp714uwZgsNGN
-	 yNi43GpHIL2HhhGE0w3lt93yDpk77QaKhNSxP8wum6b5C+4j9HCRin6HjMvhhnKamHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388988;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
-	b=AKwthbFmNpjOpzQUoPyNy6NWkEBfE90TRIZ09wJhIDQ1b9k83Hs7VlCb1T1OMkD/2DyA
-	 avfQM0yoez0wSZe+CKlf/uesFbsDDsROMNrzw6SfjyMswQrLwB3rw/mzDao3cJhX+jkSV
-	 oAHFvdGUlr29twAWbPCVEvlZ7jKda+rw06w+S4rBYtxTWNtOxey2hhVMSrVOW7+FEZuV4
-	 mWp1A76c4z9xYUt1AMbEuFT1JdrO8QQXI9sZm+YFbRsYUd2iXrFFS/CU2KxVPn8ElBlqy
-	 cl5Ien1fQL+F7ES87qRI8gsh97gT61QdZqhXT6ynvGa/qeoA7mce8xsbBQXrOqeJMYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1MF4jus;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6117606A322;
-	Sun, 27 Dec 2026 16:29:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1MF4jus
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798388988;
-	b=1SUs1EFCzVgul1SunARAatC0Pr8grYuVE1dT8V5F2I0h4pXRcUT9gyVyHENSe6t3pbTr
-	 EKcNH6VyrP1bx3VWncPJYPJoTz4Iy+7O7GY5yaKprVu19fBoeGlri7WKl6odKkicaGS5O
-	 aOy3G9dtr5kSwzG5Tdo01w2eDD/IJhVP/1u7rB8wEj6O02jYmKOYv4ytW+zrmtZBaJzxT
-	 ms8X2i0Ku2Q1g4UZSvo80hB6rDxhhbONaH2fghd+YHRwSf4Ukz/Vo4jKKgE+m2VBnk4G4
-	 DsZ4t6oB57otf4clWYfr/WjHfbCz4/Mw5fKAqMST1Qo+04qoViC106uGG/irilqHtaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798388988;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
-	b=ZpcSB038vAFsQF+s5B+ZukRBrrsC97UL+3psnX38bUYVrc/Jsc75qOQUHs9wZ6AltLd6
-	 4JN9iWazxPyxAZQfFRAmNOGU6vpOtafHEXIxiFabwZIN07ZXs8Z66UgZyWBzy7STzdwOo
-	 x3IaVy3X5C/NKQWzR0cOEASM8ukyGZwy+pDX6+lQkZ7P1TYNjiCmFC5FlTYzMOq/LQHnp
-	 Anryc52DFg/k1woTKWUVXTNkVThTnYAtXASbNSrm21Ey4owNv9IpdLigXwCcVFfbBYw9S
-	 XfZ7qIiRAOFl7ZJoJRGD2f2iU/iq0f9i28dBr8UIyytKpH1fu0Ql/YZycl7CuiQ+kdQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798390882;
+	b=g+4iEdheXo9JZPYjIzEiQjnLgDBThOiHw9Vy6Kd/og9Y/pLSO/PO8uRWJM2irBK7R1el
+	 BehMU2Ep/LPDAySN17woenvBYsXemiHrh1EaQNUUxTJmSA6jaiISdhaeDp1KgUuhIv5KX
+	 i35gLI7ThH221HAFeXZSOwkf47k8FAEZ+Mqvmg7Ffd8Gs3le7uSbUvZlizBKoBD3wK7MA
+	 8lm8blGg8xnRpagSZR9Ixn2xKIw3ovbnSQijUwKGz9ItZDzO6W6jr/3mEwWJQ9IJEAVkW
+	 8rxeY/4Dk1Pv7kYRBhNw2PRf+HubCiqqqe9XgN3TWcP5ydR2AKtWW+u+qOo9kQ42Lcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
+	b=blDnWsC/jDdz+X/nADNJC6szDRARhULkORTJ74xk69GmZPhQ4ysjapDWDCMLjf8qnNiV
+	 HmqE4pD86IAWZoz44oRCZzEcEF6zhkLutcfqoCLCcyz+wJS0j9t3noJBa26Xxnljb+/r5
+	 MIjYlAVDdH+ALukVuKEpK73GkE0626EUFJWhmDuDoNvWBpbSP4Y+106zek1Wh25l9Zeh4
+	 7AWi28JbDAmSorrf55gsvqthwy7nwzbVl+E3j/7e13ec734ListnHwznSx1O/yJwMMwtA
+	 GWT8dPfEpT0JJIU4xgzHo3guwNl2O/B72VtUiEnAfHV0towwhtQvSwW0MaHD1xdSo1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4rJhyz9;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 278D11F000D9;
-	Sun, 27 Dec 2026 16:29:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798388988;
-	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m1MF4jus25CjoeMgqsr2Aup6Eozm7GYoKHOS+gP9/8UCOKVTCXSkv+8/4c+W/hBBD
-	 7HYmaGOTE6IrqQAybG1WYiVyZgP9sSDEVNjrXlgHTH6jGlBObOquBzUn46i3ENUQsv
-	 9PoDrlJpBOaSv3hqhnOqmW/WLAf9WtWs6j1uqg/IjR6sdihfHEvJqrEK1sV+lXE82n
-	 A7dX+sNZ4vqWE9gNVJhCYygdM/uu+sXKGpP22cV9i0zQ6b35IuvINnJoyntmmneF6f
-	 cSYlDGiKz8iA/7Ll+Ixo4bOASJUDVLcp5bo2TVQh/9Aki/fP/w3yWv9Z9WrBUGoQdx
-	 DOxHgiQYeINZQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB6ED58157;
-	Sun, 27 Dec 2026 16:29:47 +0000 (UTC)
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan_via_B4_Relay?= <devnull+ilkecan.protonmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:28:37 +0300
-Subject: [PATCH 2/2] selftests/hid: test the D-pad in System Control
- collections
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A424C606A320
+	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 17:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A424C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4rJhyz9
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f738ca2c22so28197015ad.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 09:01:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798390881; x=1798995681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
+        b=K4rJhyz9FmcOpSFemXujQKmhVR5v2SRsQsN7Cu2intzZcjJQBE9qjy7V4Hx6UcBZNN
+         dyldzxPUO30YTZpmQRwu3sGdpGNNwgQ7mZ1PwXQ7b0nlrvtrytD5BcPmurEEx4j5ai2P
+         64s2SnqIwowVRZRIBJO8EyXs97XL1eNFMzwsM6EW+7dqWwFhOEuZu3J5G/5E5bWkkfIi
+         GjAASvgT5CzneJw4lwLZtacs0Nnf9E3TgJPzT3Fd+WG30YUJqnuIHVeupClCxrDFxMvC
+         5X+yvhfJpl4V2PtIMSdZNEQmdmdOEMW2GsMkxEvMxkmsyf92BQGrmrEni/ro9vdzZ7bu
+         3UHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798390881; x=1798995681;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HvnkDBWjuVEAtpTKwuRv3okHvp0hdTIATy02+glm7p8=;
+        b=zPKm6zn4bRwfwl8r3w+pLQdxFVHdlHSkzOCrIO2vJwj+AGtJrZma0KSPSVK1jQalGs
+         XIXE4hZBT9K8ZuOPtHe62Ifdq+7G5rbiWTNDGR5Lc+uYseiu99abJp5CuQyBzNJx5C2C
+         KX//8iu8hoJ8tMcwuKbi6+8qalviQXA1OTN016zx5P9Av6lOdSQzUKiT3VNsA0Zivfpo
+         XgSOFTHzx1MVOld9nl2/2ttlT2gZvI33Fx6l0xXdnfLV2OG8CuyR3C6A893Kb+qSD3xD
+         WrY5GnxHOCJq+91gyckJsDfQlcoeL8/RaLuWAK+qL5n6ZgUKerD0ydm//Z2IuRZ84K68
+         DTdA==
+X-Forwarded-Encrypted: i=1; AL+hErFZPNjoyfGdx9Dlwb85lX393Mbf7uBDVfpCTqsKytFSf9FJepp60bjnIW2vQdTAwsP1biBAK+IRAsrKRZtJg0Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpYmQLIHaV9pbXkOVHbWkpwkbMuSUaEx+EHNIGlUkVZasbd38s
+	K1swcT1d3gipbWSFN1dUlk7cWYgKmUzSaryFWeRaEhovt9RcyhmZ9wMM
+X-Gm-Gg: AZFdTZfMOzZ7fDIb/gbwxd5uBASnchxroCOH4P/vevzPT6ytan/WQM8CUN5tm5Jsn/V
+	js5bC1YCAaQ+i3Z9+OlgYGTvrGpLg/eDCBVG/34cMxr4fZ6SSTYW6QuWXYGmip3o9hZEa7/lVow
+	/Ja4Om5rfzgJ317RPyuWxuIpMDHICaMsC/ZseG3OZ9LWc4NSlso10CC+KXyEfhm9Km6N70SitXf
+	dR0cVW82s0fkI6cbQimt53SlhPSRVxzVilwi80boVJy1yJbNQzAnV9OgNEfpPlUq2md2u+b98fJ
+	2Mm9ZJwn62Kx9CezSz+eZsQoQ77IeHVTY35JY5vlOR4RKpbOa+76fpPkO2+BIbQGYj88fvBaZUe
+	zzB9XXbOcevZ21t1H3j1uL7Pk0ygCYYDyE0dPjXE3GG2o+WdIiQiAR0yNtV765HYPQTbGeFVJpO
+	3ynJsZ8RUTraJQb6enr3t3W5eqPiKRYmIaIFu6cToexBme4HzMU39YGOiBa0D93xuznGx+Ix8b+
+	K6mEMT2d/Kyei/t2PvBwtHZ8FzA8FvsPtXKEGRkvsFO1Ee+QKr9iTBVTndXhY8w9gpvax6flDy1
+	UUAvk/8AZfTS3tukxd/OLF4kObY/PFwzLMob4/yg3TJH4qVjiQxsz/RMqZYt09UJOlocNnOSVdc
+	QOfm79zwoSVnTriPn5rD7ZMcE7PvANYxmfvqeZSVXY1VqEy9ROW6chHrNYAmecZvnmQ==
+X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id 98e67ed59e1d1-3bbbaeb5c2fmr15297636a91.2.1798390880885;
+        Sun, 27 Dec 2026 09:01:20 -0800 (PST)
+Received: from kernel.. ([116.128.244.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 09:01:20 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: paulmck@kernel.org,
+	josh@joshtriplett.org
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	jiangshanlai@gmail.com,
+	shuah@kernel.org,
+	frederic@kernel.org,
+	rcu@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/14] rcutorture: Fix KVM reruns and result checking
+Date: Mon, 28 Dec 2026 01:00:53 +0800
+Message-ID: <cover.1798390398.git.kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,94 +103,96 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-hid-system-control-dpad-v1-2-018ad89630cc@protonmail.com>
-References: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
-In-Reply-To: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Aseda Aboagye <aaboagye@chromium.org>, Carlos Llamas <cmllamas@google.com>, 
- Terry Tritton <terry.tritton@linaro.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2702;
- i=ilkecan@protonmail.com; h=from:subject:message-id;
- bh=T5y0lBT9BJg4I4LfJC9tMVqeBy55yNCY3hTxcTGAsGc=;
- b=owJ4nJvAy8zAJdZ1b9rU1REyxxhPqyUxZBva/GT+ccTiftw6obbLFax+J49X7gqbfTCh0LlKu
- //rJGmrC/M6SlkYxLgYZMUUWRZmVBfIGM6e2Ss/nRVmDisTyBAGLk4BmEjHOYZ/Fo7OnEFZXaaF
- m6ZHGKTJCf048WrXlOZjU/ziejLV57deYfifcT/h5/wNpzi9uNK2u+69tmJbQ9rD+tUXtm4usdU
- z2f+eBQCrxkz1
-X-Developer-Key: i=ilkecan@protonmail.com; a=openpgp;
- fpr=76CC66062AEBDD5C34CB1797FA2693580F3C44C5
-X-Endpoint-Received: by B4 Relay for ilkecan@protonmail.com/default with
- auth_id=2008
-X-Original-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
-Reply-To: ilkecan@protonmail.com
 Content-Transfer-Encoding: 8bit
 
-From: İlkecan Bozdoğan <ilkecan@protonmail.com>
+Hi,
 
-Add the System Control collection of a Keychron Q6 Max, whose usage
-range includes the D-pad. Check that the kernel creates no hat axes for
-it, since they make userspace take the keyboard for a joystick.
+I asked kvm-again.sh to rerun hazptrtorture with no readers.
+The guest reported SUCCESS with four.
 
-Also check that the power and "Do Not Disturb" keys are still mapped.
+I had added "-- initprobe hazptrtorture.shutdown_secs=91" to a
+copy of qemu-cmd to see what init would get.  I reproduced this
+by putting the same arguments after hazptrtorture.nreaders=4 in
+kvm.sh's --bootargs.  The rerun removed the old reader count and
+passed the new one to init.  That left one reader per online CPU.
+Patch 6 keeps the new setting before --.
 
-Signed-off-by: İlkecan Bozdoğan <ilkecan@protonmail.com>
+In a simulated rcuscale rerun, I left TREE.2 out of the plan and
+removed its qemu-cmd.  Recheck printed the old 99th percentile for
+TREE.2 (7 us) alongside the new one for TREE (2 us) and returned 0.
+Patch 4 rejects the incomplete plan before starting a guest.
+
+Patches 1-7 fix how we start and rerun tests.  Patches 8-12 fix
+how we check the results.  The last two patches exercise these
+paths without booting a guest.
+
+I dropped the separate hazptr.sh from patch 11/28 of my November
+series [1].  Patch 9/9 of the hazptrtorture v2 series [2] shows
+how to use kvm.sh with PREEMPT.  Two checks from hazptr.sh move
+here.  Patch 9 checks the guest verdict and patch 11 catches
+missing console logs.
+
+This series applies to linux-rcu/dev at 6aa8ed96a29a and does
+not depend on either hazptr series.
+
+[1] https://lore.kernel.org/r/20261104165504.2430480-12-kunwu.chan@gmail.com
+[2] https://lore.kernel.org/r/20261221161123.1111643-10-kunwu.chan@gmail.com
+
+Thanks,
+Kunwu
+
 ---
- tools/testing/selftests/hid/tests/test_keyboard.py | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+On four x86-64 KVM vCPUs, I reran the same PREEMPT kernel with
+both a bare and a quoted -- in the saved command.  Both guests
+reported SUCCESS with zero readers and one writer.
 
-diff --git a/tools/testing/selftests/hid/tests/test_keyboard.py b/tools/testing/selftests/hid/tests/test_keyboard.py
-index b3b2bdbf63b7..c7e6067b053d 100644
---- a/tools/testing/selftests/hid/tests/test_keyboard.py
-+++ b/tools/testing/selftests/hid/tests/test_keyboard.py
-@@ -483,3 +483,43 @@ class TestLEDKeyboard(BaseTest.TestKeyboard):
- class TestPrimaxKeyboard(BaseTest.TestKeyboard):
-     def create_device(self):
-         return PrimaxKeyboard()
-+
-+
-+class TestSystemControlRange(base.BaseTestCase.TestUhid):
-+    """
-+    Some keyboards declare a range of System Control usages that includes the
-+    D-pad. The D-pad must be ignored there, or userspace takes the keyboard for
-+    a joystick.
-+    """
-+
-+    def create_device(self):
-+        # fmt: off
-+        # Taken from a Keychron Q6 Max
-+        report_descriptor = [
-+            0x05, 0x01,                    # Usage Page (Generic Desktop)
-+            0x09, 0x80,                    # Usage (System Control)
-+            0xA1, 0x01,                    # Collection (Application)
-+            0x85, 0x03,                    # .Report ID (3)
-+            0x19, 0x01,                    # .Usage Minimum (1)
-+            0x2A, 0xB7, 0x00,              # .Usage Maximum (183)
-+            0x15, 0x01,                    # .Logical Minimum (1)
-+            0x26, 0xB7, 0x00,              # .Logical Maximum (183)
-+            0x95, 0x01,                    # .Report Count (1)
-+            0x75, 0x10,                    # .Report Size (16)
-+            0x81, 0x00,                    # .Input (Data,Arr,Abs)
-+            0xC0,                          # End Collection
-+        ]
-+        # fmt: on
-+        return base.UHIDTestDevice(
-+            name=None, rdesc=report_descriptor, application="System Control"
-+        )
-+
-+    def test_dpad_is_ignored(self):
-+        evdev = self.uhdev.get_evdev()
-+
-+        assert not evdev.has(libevdev.EV_ABS.ABS_HAT0X)
-+        assert not evdev.has(libevdev.EV_ABS.ABS_HAT0Y)
-+
-+        assert evdev.has(libevdev.EV_KEY.KEY_POWER)
-+        # libevdev before 1.13.3 does not know the name KEY_DO_NOT_DISTURB
-+        assert evdev.has(libevdev.evbit("EV_KEY", 0x24F))
+All 197 rerun, 169 recheck, 36 writer progress and 35 NMI checks
+passed with both gawk and mawk as the default awk.  CPU placement
+and rcuscale percentiles use gawk explicitly.
 
+Kunwu Chan (14):
+  rcutorture: Wait for the QEMU exit status before clearing build.run
+  rcutorture: Check console diagnostics after in-place reruns
+  rcutorture: Propagate kvm-again batch failures
+  rcutorture: Check the entire scenario list before a rerun
+  rcutorture: Keep kvm-again from overwriting earlier results
+  rcutorture: Keep rerun boot arguments on the kernel side of --
+  rcutorture: Plan CPU affinity with gawk before starting a batch
+  rcutorture: Remove the temporary directory left by parse-console.sh
+  rcutorture: Require a single successful hazptrtorture verdict
+  rcutorture: Collect build and console errors from each nested run
+  rcutorture: Reject incomplete hazptr and rcuscale guest runs
+  rcutorture: Report failures to write console diagnostics
+  rcutorture: Test KVM reruns and saved QEMU commands
+  rcutorture: Test KVM result checking
+
+ .../selftests/rcutorture/bin/functions.sh     |  65 +++
+ .../rcutorture/bin/kvm-again-test.sh          | 546 ++++++++++++++++++
+ .../selftests/rcutorture/bin/kvm-again.sh     | 245 ++++++--
+ .../rcutorture/bin/kvm-find-errors.sh         |  78 ++-
+ .../rcutorture/bin/kvm-recheck-lock.sh        |   2 +-
+ .../rcutorture/bin/kvm-recheck-rcu.sh         |   9 +-
+ .../bin/kvm-recheck-rcuscale-ftrace.sh        |  18 +-
+ .../rcutorture/bin/kvm-recheck-rcuscale.sh    |  30 +-
+ .../rcutorture/bin/kvm-recheck-scf.sh         |   2 +-
+ .../rcutorture/bin/kvm-recheck-test.sh        | 481 +++++++++++++++
+ .../selftests/rcutorture/bin/kvm-recheck.sh   | 233 +++++++-
+ .../selftests/rcutorture/bin/kvm-remote.sh    |   3 +-
+ .../rcutorture/bin/kvm-test-1-run-batch.sh    |  34 +-
+ .../rcutorture/bin/kvm-test-1-run-qemu.sh     |   8 +
+ .../rcutorture/bin/kvm-test-1-run.sh          |   9 +
+ .../selftests/rcutorture/bin/kvm-test-lib.sh  | 114 ++++
+ .../selftests/rcutorture/bin/kvm-transform.sh | 234 +++++---
+ tools/testing/selftests/rcutorture/bin/kvm.sh |  27 +-
+ .../selftests/rcutorture/bin/parse-build.sh   |   8 +-
+ .../selftests/rcutorture/bin/parse-console.sh |  78 ++-
+ 20 files changed, 1975 insertions(+), 249 deletions(-)
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh
+ create mode 100644 tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
+
+
+base-commit: 6aa8ed96a29a1105dd9cb62afb179d4226f92175
 -- 
-2.56.1
-
+2.43.0
 
