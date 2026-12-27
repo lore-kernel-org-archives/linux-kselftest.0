@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798368983;
-	b=5ZUcvoIp3YEqeGjcc77V/pJ2f6jXEIl2e51DMzMpUjNKrQokyB+CUrYnDs8yTYrBY8B7
-	 9OJ2IElqhjecQBJNMhXCD9FmxGBL7MYAPviw2c47nrv4HLsVZo7nR9RqLhr3cXZOuGQz3
-	 3kkNpKdtXFosMJNXoWrt5RJwph4mJ2TFh4Pt2V7FNKRp9hZsmvFMLaCufYY4siW0IlpzY
-	 zJMNn4/VZeLT/j2QA/ibHSrDKIq4oWBFs9M+KVq+Bgp5wt6WrRRR4064eOQzvAvcv2UE3
-	 Su1Yhgp6cRKVsDULU5MzYnyEp83fzwkIkvRFLlCujwy0qfqGNm766kWh8/M71UfxcXA==
+	t=1798372323;
+	b=HQzERc3paua3IcQ0mSqnD3kQTfB8obOs4S2KG3QC2kRDm84ONahs/sOupCLVkjZBAznc
+	 PK7P57ngW8kYY72bT1lGtg6cpFBQ+msM2g+RZ9vS4LpKVYHOT4ET2aoAPXecNs8sUUBYP
+	 4oyIzYKaBaT7sYBKA/PKKKNIcko8Oo3qpbCXXT1S4SO2V4tYZXbYbvZ1QG9N5hlKjdXfH
+	 vskrVL5kVzrycKhuNVqyct0w0Roj+nUKN+ajzOkcegQLgvx2BrzgFAQioCJzBhRNMuUxA
+	 KfEkPvV1bgvS+XEQvLlfo/lUmaWHPzDNVXFBI3LIuY+3FrmrbBrQh7vlfItZ0PG3pJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798368983;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Qp1FN6BTKm+DGY45GTHPTlAzRa82ZFq56QZ19ZJpqSc=;
-	b=18ZGkmU4YhPS72V/Wq5IYLpx4W80O01GcVFJ+wfqETlHifL0LV6PKgqvg9Gzvz1AlFGs
-	 8jgbwddg4YsltrKHt06sjq+ltmpwoes7LBjvQZ28CevymOc4I0cdsTftGlNvJsPg+dW+M
-	 wgPgaonhT/cmu459VhqcoeR5mi/RYRY59EuLP/s3m3l9NQV/AORUbAu+0VfEhfwbxOXFo
-	 a/VcjAWMiSRCmkjlfwPnISzyQ7gYz1VKNn0usqJ5+FX311e8WavU3TKc0gdfFw3NHb6hN
-	 /6tDglAQu+J0GwEmZadVc+bBHbUira23Ht3GMZaG9vDemEMdGAM3EFyGKv1wqlZyniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798372323;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HwljIBJNK2SIn6qfoiooN2Kgb/HNIQ+xa2nm4Z2NtJ8=;
+	b=CxaJk/qiOPgkbYfmMwythw91nzV4fUzPKPejhyfdeZPLqqWPafivBpVYjQWk0loBPe/I
+	 FgslmJMnv9fR9YC0yYE8xdZfe+9fPp3bBQb1I86Y+LKPx0brT6W7C2ZNoohnWNXfhCAef
+	 vcXKT1ER75sjhzJX8405WZam5uV7TH8E41hn2v9wNTy64IPx1ftT1/MI7Mt6YEfWyBQYf
+	 1TgcuTRQBpqVHRuKVVTJEVnq0cDN798036IZ8+Lvt171o69vRpEZm5AfFTDpx6+jNtWvN
+	 68K+0x9Gve2OaqFWXWvqldBlAiauSL3ci8hu4lQf4rm9+zR2STFSpjvmmb2Pv1LENww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhnF2jK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=XVTmUaBx;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13102606A33E;
-	Sun, 27 Dec 2026 10:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F964606A31A;
+	Sun, 27 Dec 2026 11:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F964606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhnF2jK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B281F000DA;
-	Sun, 27 Dec 2026 10:56:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798368982;
-	bh=Qp1FN6BTKm+DGY45GTHPTlAzRa82ZFq56QZ19ZJpqSc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FPhnF2jK6sEOqK28X/EJ0SXHeVJchdA/l3QdelTLoWmLMeRKPAaBOaB2SdzzFN0/T
-	 aYBSml929GEZWTSirW4GyyNOklGH0nhpRTkcXDierQ6CjlPdwCXEHpj5OL1ZwHDyUc
-	 TtmRek+fOyugHKLBtzcWeLuXdyiiMzo7zi46PI9lo62rMjplmjP+R/nNLdpU7zzCge
-	 WrRSbKzEwgIqvVODyiM3F5TiHfDo3Ns+RcfFsc10yl4FoHDXT0YIIYmk/RrkB4VCDt
-	 QsDLZEmlzDTJPjdNR9Hw+UzZCCNMVhxlkOLq74UZugfgQEW6GppWG+DdNUxbNt9BZn
-	 Gu9/xIkEGDnyQ==
-Subject: Re: [PATCH can v3 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and
- the scope of can_iif
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Sun, 27 Dec 2026 10:56:21 +0000
-Message-ID: <179836898143.3130.4909263261944557080@kernel.org>
-In-Reply-To: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
-References: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=XVTmUaBx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1798372320;
+	bh=uicFxwD3bsKsyZNt70aMsVktHKlSH3Fw7Xrh9jkZqto=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=XVTmUaBx3+yn7WvmtLhHaivapy5OCQpUtHifeR7vWdc/70zCke880kxiNHImh1yZP
+	 MZNBoaFEcahjvstw+aq5yEuk4+AOf1PHCVV4ecLxwpkEI06jo6mag5x02S4TbBBfN4
+	 b8uEYrgtWAn+L6t37hzU6ZkWCbrGBDfcb+MumB24=
+Date: Sun, 27 Dec 2026 12:51:59 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Danish Khateeb <danishkhateeb03@gmail.com>, Willy Tarreau <w@1wt.eu>, 
+	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
+ digits
+Message-ID: <5351a421-0a06-473f-a97d-8466eccdeb15@message-id.t-8ch.de>
+References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+ <20261224110815.3d13a9fa@pumpkin>
+ <20261224121351.2748-1-danishkhateeb03@gmail.com>
+ <20261224150233.07b3d84d@pumpkin>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,242 +60,70 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224150233.07b3d84d@pumpkin>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 2026-12-24 15:02:33+0000, David Laight wrote:
+> On Thu, 24 Dec 2026 17:43:51 +0530
+> Danish Khateeb <danishkhateeb03@gmail.com> wrote:
+> 
+> > On Thu, 24 Dec 2026 11:08:15 +0000, David Laight wrote:
+> > > Not this patch, but do all these strncmp() get inlined and reduced to
+> > > simple comparisons?
+> > > Otherwise the code might be better something like:
+> > > 	if (nptr[0] == '0') {  
+> > 
+> > With gcc -Os, which nolibc-test uses, they don't get inlined and three
+> > strncmp() calls stay. gcc -O2 and clang do inline them. So your version
+> > would be a bit smaller.
 
-Low priority / nit picks for your consideration:
+As the compiler recognizes this pattern then it can already choose
+whatever tradeoff the users wants. So I think the strncmp() can stay.
 
-- [Low] The new CGW_FLAGS_CAN_IIF_TX_OK text in
-  include/uapi/linux/can/gw.h (lines 184-185) says that without the flag…
-- [Low] The sentence added to CGW_LIM_HOPS in include/uapi/linux/can/gw.h
-  (lines 179-180) says the limit "only takes effect when this rule is…
-- [Low] The commit message gives the wrong place for the CGW_LIM_HOPS
-  documentation.
+> I just fed it into godbolt with:
+> 
+> static int strncmp(const char *a, const char *b, int len)
+> {
+>     if (*a != *b) return 1;
+>     if (len == 1) return 0;
+>     return (a[1] != b[1]);
+> }
+> 
+> Somewhat smaller with -Os.
+> A few instructions bigger with -O2 (and rather larger overall).
+> 
+> Moving the nptr[0] == '0' check first should sill give no code
+> when the base is a constant 10 (common) and minimal code for a
+> constant 16 when the whole thing is inlined into the caller.
+> 
+> I do think that some of these inline wrappers are getting a bit big.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but can-gw jobs
-  in two network namespaces that form a ring over two vxcan pairs…
-- [Medium] This problem wasn't introduced by this patch, but vxcan_xmit()
-  in drivers/net/can/vxcan.c loses a frame without incrementing a device…
-- [Low] This problem wasn't introduced by this patch, but the
-  skb_ext_add() comment in can_can_gw_rcv() (net/can/gw.c:518-521) is…
+Modern compilers shouldn't really care about the inline keyword.
+They have their own heuristics when to inline functions. Which is why
+we have __always_inline in the kernel. The 'inline' in nolibc also
+serves to inhibit unused function warnings.
 
---
+> It might be worth compiling a nolibc.o with -ffunction-sections
+> (possibly for each separate program) and getting the linker to discard
+> the unused ones.
 
-can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and the scope of can_iif
+Most nolibc applications consist of a single compilation unit. This
+should not make a difference for them. Also we try to avoid forcing
+special compiler flags on our users. We could have an opt-in mode where
+nolibc only provides declarations. Then users can build their own nolibc.o.
 
-This patch documents the CGW_FLAGS_CAN_IIF_TX_OK flag and the first-rule
-behaviour of CGW_LIM_HOPS in the can-gw uapi header. It also clarifies in the
-kernel-doc of struct can_skb_ext which interface can_iif holds, and updates
-the skb_ext_add() comment in vxcan_xmit(). Only comments are changed.
+The functions which are required to be out-of-line already use manual
+section attribute (and 'weak') for this reason.
 
-> Describe the flag in the uapi header, and say in the kernel-doc of
-> can_iif which interface the field holds. Also say there that a private
-> hop limit (CGW_LIM_HOPS) only takes effect in the first rule that routes
-> a frame, and name in vxcan_xmit() every field that is changed in the
-> copied skb extension.
+> Compiling them all isn't going to take a noticeable time on any modern
+> system.
 
-[Severity: Low]
-This isn't a bug, but does "there" point to the right file? It reads as the
-can_iif kernel-doc in include/net/can.h, which does not mention CGW_LIM_HOPS.
+Agreed.
 
-The hop limit sentence was added to the CGW_LIM_HOPS description in
-include/uapi/linux/can/gw.h instead.
+> That will also solve the problem of printf("...\n") being converted to puts().
 
-Could the commit message name the uapi header in that sentence?
+Which problem specifically?
 
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 8475e283061a6..d241aafe32404 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -68,8 +68,8 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->  
->  	/* the cloned skb points to the skb extension of the already cloned
->  	 * oskb with an increased refcount. skb_ext_add() creates a copy to
-> -	 * separate the skb extension data which is needed to start with a
-> -	 * fresh can_gw_hops counter in the other namespace.
-> +	 * separate the skb extension data, as can_skb_uid and, in another
-> +	 * network namespace, can_gw_hops and can_iif are changed below.
->  	 */
 
-[Severity: Low]
-This is a pre-existing issue, but should the parallel comment in
-can_can_gw_rcv() be updated in the same way? It names only can_gw_hops, while
-the code below it also resets can_skb_uid:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	/* the cloned/copied nskb points to the skb extension of the original
-	 * skb with an increased refcount. skb_ext_add() creates a copy to
-	 * separate the skb extension data to modify the can_gw_hops.
-	 */
-	ncsx = skb_ext_add(nskb, SKB_EXT_CAN);
-    ...
-	/* force a new CAN UID generation for the routed frame */
-	ncsx->can_skb_uid = 0;
-    ...
-}
-
->  	csx = skb_ext_add(skb, SKB_EXT_CAN);
->  	if (!csx) {
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should vxcan_xmit() increment
-tx_dropped when skb_ext_add() or the earlier skb_clone() fails?
-
-Both error paths free the skb and return NETDEV_TX_OK without counting the
-drop:
-
-drivers/net/can/vxcan.c:vxcan_xmit() {
-    ...
-	skb = skb_clone(oskb, GFP_ATOMIC);
-	if (skb) {
-		consume_skb(oskb);
-	} else {
-		kfree_skb(oskb);
-		goto out_unlock;
-	}
-    ...
-	csx = skb_ext_add(skb, SKB_EXT_CAN);
-	if (!csx) {
-		kfree_skb(skb);
-		goto out_unlock;
-	}
-    ...
-}
-
-The missing-peer path in the same function does count it:
-
-	if (unlikely(!peer)) {
-		kfree_skb(oskb);
-		dev->stats.tx_dropped++;
-		goto out_unlock;
-	}
-
-When one of these atomic allocations fails, the caller sees the frame as
-sent. For a frame routed by can-gw, can_can_gw_rcv() then increments
-handled_frames instead of dropped_frames.
-
-[ ... ]
-
-> diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
-> index e4f0957554f37..8843d5601cfc8 100644
-> --- a/include/uapi/linux/can/gw.h
-> +++ b/include/uapi/linux/can/gw.h
-> @@ -176,6 +176,16 @@ enum {
->   * frame can be processed as much as 'max_hops' times (which is given at module
->   * load time of the can-gw module). This value is used to reduce the number of
->   * possible hops for this gateway rule to a value smaller then max_hops.
-> + * The limit only takes effect when this rule is the first one to route the
-> + * frame.
-
-[Severity: Low]
-Is this sentence missing the per-namespace scope that the patch gives to
-can_iif?
-
-can_can_gw_rcv() applies the private limit whenever the hop counter was 0 on
-entry:
-
-	/* first processing of this CAN frame -> adjust to private hop limit */
-	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
-		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
-
-vxcan_xmit() resets that counter when the frame enters another network
-namespace:
-
-	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-		csx->can_gw_hops = 0;
-
-So a CGW_LIM_HOPS rule in the second namespace takes effect even though a rule
-in the first namespace has already routed the frame.
-
-Would something like "the first one to route the frame since it last entered
-this network namespace" be more accurate?
-
-> + *
-> + * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
-> + * Allow sending a CAN frame back to its incoming interface, the first one
-> + * it appeared on since it last entered this network namespace. Without this
-> + * flag the rule skips such frames without counting them, and a rule with the
-
-[Severity: Low]
-Is "without counting them" always true here? can_can_gw_rcv() runs two
-counting checks before it looks at the incoming interface:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	if (csx->can_gw_hops >= max_hops) {
-		/* indicate deleted frames due to misconfiguration */
-		atomic_inc(&gwj->deleted_frames);
-		return;
-	}
-
-	if (!(gwj->dst.dev->flags & IFF_UP)) {
-		atomic_inc(&gwj->dropped_frames);
-		return;
-	}
-
-	/* is sending the skb back to the incoming interface not allowed? */
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-    ...
-}
-
-With the default max_hops of 1, a frame that can-gw has already routed once in
-this namespace hits the first check.
-
-For example, take the rules can0->can1 with CGW_FLAGS_CAN_ECHO and can1->can0
-without CGW_FLAGS_CAN_IIF_TX_OK. A frame received on can0 is echoed on can1
-with can_gw_hops = 1, and the second rule then reports it in CGW_DELETED.
-
-If the destination device is down and hops remain, the frame is reported in
-CGW_DROPPED instead.
-
-Could the text say "skips such frames without counting them, unless the hop
-limit is reached or the destination is down"?
-
-> + * same source and destination interface is rejected. A frame that enters
-> + * another namespace via vxcan starts there with a new incoming interface and
-> + * hop counter. Routing loops across namespaces are therefore not detected.
-
-[Severity: Medium]
-This is a pre-existing issue, and the new text documents it, but can a frame
-circulate without any limit when can-gw jobs in two namespaces form a ring
-over two vxcan pairs?
-
-vxcan_xmit() resets both fields on every namespace crossing:
-
-	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-		csx->can_gw_hops = 0;
-		csx->can_iif = READ_ONCE(peer->ifindex);
-	}
-
-Take the pairs a1<->b1 and a2<->b2, with a1 and a2 in namespace A, and b1 and
-b2 in namespace B:
-
-namespace A, job a1->a2
-  frame on a1 has can_gw_hops = 0, can_iif = a1
-  both checks in can_can_gw_rcv() pass, frame is sent on a2
-  vxcan_xmit(a2) sets can_gw_hops = 0, can_iif = b2
-
-namespace B, job b2->b1
-  both checks in can_can_gw_rcv() pass, frame is sent on b1
-  vxcan_xmit(b1) sets can_gw_hops = 0, can_iif = a1
-  frame is back on a1 in its initial state
-
-Neither the max_hops check nor the can_iif check in can_can_gw_rcv() fires in
-this setup, and CGW_LIM_HOPS does not help because the stored value is
-overwritten at the next crossing.
-
-The frame is requeued through netif_rx() until a job is removed, an interface
-goes down or the frame is dropped, for example on a full backlog. Setting up
-the jobs requires CAP_NET_ADMIN in the initial user namespace.
-
-Would it make sense to keep some hop count across the namespace crossing, so
-that such a ring ends?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225212533.1586186-1-benjamin.aregger%40kognetwork.ch
+Thomas
