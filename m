@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348461;
-	b=RkRUmn94D5YRk//dXP05cpfOXymCifvXAX+ElicnSjOqcH4Dnz/vNdDiSNis3smIi0e3
-	 tL7WEcfbOMuTdemQnWHpet3/hv87nXaD/VbOZIa19lr4vt/FAvjhbgmjZZBIz22zHzQJv
-	 iqNjiqCmpuogIMQSYz7r3yR6MMOUijYWfoX+0yMY62xN/c/+XsQWB1qzqQzW4zTBrDoNV
-	 9t2eInVTUISRIiYIXdJibc2XMuUF3sxkVxH8CJhR1t5R6QTBoXmr/YFPHLc9IP5JxDZjJ
-	 qW4zfGcb0NjXypsvTu9qQElmyFAB0Say80CGL68pA5PYXDcMDfgGn36rem+5qBJewbA==
+	t=1798348473;
+	b=np64u40LBcBxdEIh24xtkDrUhmIMoJezNzZCuPc4LUf1IlpFtWk21QLCZDZ6GxmyHGbz
+	 DNMbtknqR1U1Un6Wg7HWSqQBVsu+GZvRymaDs4mXxj9zdPmUKW/VfasfB3a663ztMkOBA
+	 eWd0lOmouYoFnYyt5xFlYHYKuTYx2jXECvjS6ij55BkFqA9ppT2RFnPMMULlHqf7qIzwr
+	 QGNBuy1VDBunAo/XyzZKDOnc5DRc6YNaXKqhUFkzLS7FLtxz/25fMjki7DXbblqU3Kk9O
+	 Uf/n7DO13Y3jxpm/hCp7TH0nPB8MxPiKqyrEZuYeKYzKyFI8T9gg7ekHNedLOTAZP6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PZSRkiAC5JvmdfESdtPxsQmnRSgL+UQpzmA4IE/Dbfc=;
-	b=RF0sJ0Vv2FLZpmpfa53hMWTTVK6gvf5rA3y+13M2vI8xCYRisofTGFjqQceyZlbACeHN
-	 z+WSdJQ1mKER3IbIh6+l/rGUQFpq+xQGj0xtki/McsPbzF/3yh0PKwe7fgPkXSRvDuHKo
-	 Xxc+7qO4/qkm6wLiwuWXsGpiOYtUhkaoPcQPXjBAEDs62Ck1uZ+5gkq+BftJvqQjCQvTi
-	 N0F4N405pmewgEkNPA/spDC7k61XmxP5cv9jfBgd1/Bjzj+kx7sZMgy+XBCrgB7OPsm/h
-	 3m7E3H7N3vLmHFFdvvR1rz/SwwHzYPQV5FnIWXZiTdeEuViZrABuE8VIDH7A5FoUbtA==
+	bh=AROObXy3233SLZJNtMF7NLJg8jEVB9kd7mvyYJ5A5h4=;
+	b=re8TA/NuqWFyNuQUoBk67EIFcwXzHx2Kc81XcDdTNWMk+VzyvA+qAFaTf3EUMzo3D+q+
+	 yKHHMA9gmlNnmlpu0NBHqqCDeXSc5mWlNJGMDuN9PystXhpRnAucRRbbHZIsPPt1BitYd
+	 0nl/JstQA9udiFEv3ekpSZb5rHuZerlIc9PjpcHS96BdEprIvAIqW6EeZdu06PjtSKNoj
+	 YhVzhxa91lMtSu+QuFWnYwTMu0gW51ToGg2sNz4vGyb26x96LlnzVcpHb7lYU7lKPmKWz
+	 oKX74zSsnaDOIRUeQj6au3ac6ETc5LoArbVc184z1lW25g0vdjjq4hYxW7LQaoUJ6ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DIb/uFiZ";
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQNPEnOs;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3A6606A31A
-	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 05:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3A6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A6E606A31F
+	for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 05:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A6E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIb/uFiZ
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f717c964faso36075015ad.2
-        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 21:14:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQNPEnOs
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so2481853a12.0
+        for <linux-kselftest@vger.kernel.org>; Sat, 26 Dec 2026 21:14:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798348460; x=1798953260; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798348473; x=1798953273; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PZSRkiAC5JvmdfESdtPxsQmnRSgL+UQpzmA4IE/Dbfc=;
-        b=DIb/uFiZmQE6FcSwBUcWkDb9CNSQR2O+NXmOhHhVEnQQmTru3FnWppP2hYx5hVYL3i
-         XV700J7a8TNFF3IwDeSQ6gw2qZGXoP5A+44Mlq3ifoGmtpnEXkxgWPURRL6pQLClUCOJ
-         1ZZ9vN0kn9z4XXxWzcEfoVnXh/gV7b7mDa72Qcz/qpOuYcoYRkeDFS61PP+pRcgMki+c
-         qd8Zi0Sb4ofImeazxLli5Rjldu7AHZrCcQ7ilB+nqLoSEUA3uaIq+8AsYV4vsDmUT+Qt
-         D94A9w4X4KOlvjNuAFOiBnQjXyEuDflZrR/JMZSlC5unFSs4lnGaeliixWdzAYiuCnJ4
-         tg+w==
+        bh=AROObXy3233SLZJNtMF7NLJg8jEVB9kd7mvyYJ5A5h4=;
+        b=sQNPEnOsXLXZjP+pdW/nFBfiPhK7J+ddH1VEIxOO2k1S1tP7ZVnhgtq7cdVTSBlfqh
+         QvCOcTyy6r9V8nvuhnnLKymJsAX8zyuOywzl/EMnsS9rVR3eh1RLVOxCcZ+P9nKQwewG
+         1Xf0Fe4jPhjafHyqPELcGwaV1w2fqbNShamSRoR4X4Wki1Rv5+54T1ECmpQdckNBCPcn
+         dljWLBl4DMKy+RgIgudSYWkChpVvyeo98OyRnZQG6QFpcQTcnhgKKRO9EtCtOpASNk/2
+         gY7WpZvNPbhO/VvGbFgjT47ZLAU1akHI+J/MP6P4lC/b1BkpZ4V5g0N/iph2Wqk9qB0K
+         NReQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798348460; x=1798953260;
+        d=1e100.net; s=20260707; t=1798348473; x=1798953273;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PZSRkiAC5JvmdfESdtPxsQmnRSgL+UQpzmA4IE/Dbfc=;
-        b=BZpxFn9gaWmWrVZ3+iMiNGopY2oMJWI1Z9d0xycEQpw90VHtzZA6OBB87fuWIrBeju
-         1Ts/Vasy6M6qJoNxQ5E31DQSiP2uTBHX2hO+nyzAV6n3jbj2h9h2Zg7NZettLXKfrzVb
-         iaB/JzpuZztOPUjZSR8tDTYVSk2LIqabavOzJLnvCKTATeY1Pt8F7MFjTwxGDs3DowTN
-         5C9qNU03/8Qrbg7Lfpu75xLVd2vGyhG7bstRB9EGYRMWIj5Q8i9dRKvCN15HOnt4l4SH
-         OyD4KRY6/OBnJHdfSkn6hsMG6An50EQxVwjbrsHMTRg48vsNnCmae5xvy6vAaqFevd0t
-         cO+g==
-X-Forwarded-Encrypted: i=1; AL+hErHZ4bCcGLsuVxXAESxafca1ufX3d2tfclcLLr5PH+BKXt7adyey1aauy/9yUeiGygpOWzFRRnXeTqARQiXyooE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq2EoJYEF/UnXifS6qge2OqXtPZHKLn6PH4yywSIQRN8RuUDH5
-	ARgPnrIp8FaJh34Oiavl12ffo8zZUzbnNEFfFfQxCTCLAMWZUyIm/Itw
-X-Gm-Gg: AZFdTZc7Ve2Uix9vRMhp5mK22SsjIjzRjV1IOj+9r2xYNw/zffxv0kNkBf9vxtJeWvB
-	P8mLeD95dXVXB0/KlO9xXTocmRsVDgyIUdEp8CGV6iiRqgy5+71jA6oBTWzvMv4WoxQtXSOhPK9
-	kXQuZm4sw5O8JpEK1F5ZUt4e6OS9qzrRclPbnkabRVj4WpDFysDFkUXBnO4YT1FvSyH7XZH23Ci
-	fcnKifIyGMRW6JlC7UhvCthen2GrPVwaoSYGJdH4rNZA2kbyy9wIvx5gjqsoki+/1q8fOvfVqrB
-	CJpFM04eyFydD7TCSjVy3RMrfhvq2DzelnS/7YhGM9fGRRfrX4OnUgL+qLLXHe8a8FzHJNyLgna
-	bHP+9nbUXyaxQ50O+NP1wREkv70mqDd1+B6rz0Co5hpgb9bAVBJaNQCrnAFXgDlvlnwQW4iDY9x
-	/APudYFaEO/zFEhBgRQOzOAtL2fri8/XVc7pYV7F5kD+bJ68Qn8E9a3WXL848/q523poTXXDgwV
-	Nep28xu4NJHoHLcb219nTBxdW4u954MJ9V5P/JdCrge67TYtz/TZwF1Hjm3Jm6NIKdLoCUl9vNS
-	LKB75/++XooHEFPuJTct3na04+01LUIgo1CUUwkwe0UMJE56hBnzqiQ9JPG950ttDemAh30oR5I
-	HQhNGVVPtzHMhYuzSj0GLrFmtmdtNdBcnRow=
-X-Received: by 2002:a17:903:9cc:b0:2f0:56b8:e75f with SMTP id d9443c01a7336-2f7723206c3mr172717885ad.29.1798348459921;
-        Sat, 26 Dec 2026 21:14:19 -0800 (PST)
+        bh=AROObXy3233SLZJNtMF7NLJg8jEVB9kd7mvyYJ5A5h4=;
+        b=LvPQXyrhgFXAn17wliYasGB2+EuYc9vWhEDtVZZJ852YE1uZAJ4RL+XRyfPMSB2CEG
+         6mrzzBUuhrRAEUEpTRPNuaIZxMi0owjKsMBqpI+FNnnHtnQ91R4cke7Bb3SlI+1zDmdJ
+         b520Dfkf79vvyqqAQPfCQXi7oVa9OaDx32jmR7167KMI3Dr4LP0Nnbpa/xdlQ6vhozfC
+         QB2gFXS3+cdY5/KwLUbZD5EfizbKPZwSQlsdhN1SdWqR/xseCziemP2VeRammwJ5+Fcj
+         essfdt95GiZJbanStfoBwekFWrYZVYruIMFCKnUtrpv3/I2G/2tbC9hj7W5KO3btUh89
+         VQ/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFIg2pKgZ085vuFBPCobuxlMJ2N7Lam0gm30t33Bc3BQVDIRslzlpc3tXRDe+u9/N7D//fe32tQudyokzbcvSw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9v7tgaXJXOpRMbtMYZwB64NJkWPyxbDinu6nZQWrtLtyYTWr9
+	I19+qru3ifKPZMkH2bLn4HwOQ1hf6qWKlk0c3PUjPr2Wkusl1MSAPeBL
+X-Gm-Gg: AZFdTZdy9caZsdBC8BBdkx9tCrbHqCW7LEr94GVNhnrBFkY6G+qPD0l5IGkjgwqkRVG
+	WCi5wVal3eIhgxLqS9uhTTKjGUNriuqPy4Gyt3QRfGWWt6R6En59AIY1CLoST7RHfm89qbu4d9H
+	6mOPrNXpzCXVhKcRgaqS1+xdd3q1/VArLjG0jMxlPXpCBXQNfNnNJFuNAO38aKey8/y3o6KYDBg
+	r/PmlMiSrfL4aVE9qpd4gV/wTOV1vUn8EA6vNh3MwzQCHYJrleK9xxEPGywz9Isv8L97IiKDKiU
+	bGjhtS+fnHVar3bIcdn5cVWMKqFL+uUgskOoibW+xbI8J5Sa8ynZuPC7JwgmQuKLu075ntwk6yL
+	ujc6qj5AbYYKmv6VuC4QHsgGg/yS0hKTOsoinozTn9jY20NvlsG7Ij7C5BI0DtWxn2MzSN5bZ5w
+	PCF0vMwDKuM54SVaMYcuVjpzyC144McAuecr5OHOquqemHPjO6/UNY1UfPpvTLifeEcrzsLxQfg
+	jKyrlx3OQOSmlWh63Qtfum25DqxFjDohC8v653GZQ7AdvBkNm04s58mm1G3cHr1MCpOh2MV5h76
+	+vmCdxAqS8ICSx/UB7EJcNdxPydl6p7htpyfTICtz10XJmra/t8BUTq0fnlyBHoXmcEFBBZhrzM
+	yLXEmIa5ihnQya7x3mchhtM2MP16fb14vOg==
+X-Received: by 2002:a17:90b:3a43:b0:3bb:7853:57e7 with SMTP id 98e67ed59e1d1-3bbbb443edfmr9072686a91.9.1798348472540;
+        Sat, 26 Dec 2026 21:14:32 -0800 (PST)
 Received: from Mac.turtle-clownfish.ts.net ([223.119.20.251])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f776db4c6bsm103759295ad.44.2026.12.26.21.14.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm3824251a91.4.2026.12.26.21.14.26
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 21:14:19 -0800 (PST)
+        Sat, 26 Dec 2026 21:14:32 -0800 (PST)
 From: Zhefu Peng <ilskdw@gmail.com>
-To: netdev-bot+sashiko@kernel.org
+To: wangliang.w@bytedance.com
 Cc: netdev@vger.kernel.org,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
@@ -94,14 +94,13 @@ Cc: netdev@vger.kernel.org,
 	willemb@google.com,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
-	idosch@nvidia.com,
-	wangliang.w@bytedance.com
-Subject: Re: [PATCH net v9 2/2] selftests: net: add a test for vxlan snooping moving a MAC
-Date: Sun, 27 Dec 2026 13:14:04 +0800
-Message-ID: <20261227051404.67384-1-ilskdw@gmail.com>
+	idosch@nvidia.com
+Subject: Re: [PATCH net] selftests: net: expand VXLAN snoop migration coverage
+Date: Sun, 27 Dec 2026 13:14:20 +0800
+Message-ID: <20261227051420.67818-1-ilskdw@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179834534396.179043.3040583475946831706@kernel.org>
-References: <20261223040634.68930-3-ilskdw@gmail.com> <179834534396.179043.3040583475946831706@kernel.org>
+In-Reply-To: <20261224100221.57222-1-ilskdw@gmail.com>
+References: <20261224091848.37556-1-wangliang.w@bytedance.com> <20261224092049.38758-1-wangliang.w@bytedance.com> <20261224100221.57222-1-ilskdw@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,24 +112,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [Severity: High]
-> This question is about the fix that this test covers
+Hi Wang Liang,
 
-Answered on patch 1.
+The Sashiko review of v9 needs a v10, so I would like to include your
+patch as patch 3/3, with you as the author and with your Signed-off-by.
+I changed these things in it:
 
-> [Severity: Low]
-> Could these skips say why the test was skipped?
+- wrapped the three lines over 80 columns; for that, ipv6_available()
+  now only reads disable_ipv6 and no longer tests for the file first
+- removed the double blank line
+- rebased it on patch 2, which gains one more case and a reason for each
+  skip
+- added a reason to each skip that had none: lost CPU affinity, no
+  IPv6, or a failed setup
+- shortened the changelog: no validation details, and no mention of the
+  v9 discussion
 
-Yes, v10 gives a reason for each of them.
+All your cases pass on v10, in 28 of 28 runs and in 6 of 6 with
+CONFIG_PROVE_LOCKING.
 
-> [Severity: Low]
-> What happens here if the lowest allowed CPU is offline?
+Is that fine with you? And which name should I use for From: and
+Signed-off-by:, "wangliang.w" as in your patch or "Wang Liang"?
 
-The test fails instead of skipping. Wang Liang's patch, which v10
-includes, picks a CPU that is both allowed and online.
-
-> [Severity: Low]
-> Should the script check that ping and bridge are installed before calling
-> tests_run?
-
-Yes, v10 uses require_command for both.
+v10 also makes patch 1 smaller. It no longer clears offloaded, does not
+roll back on a notifier error, and keeps the "via" device when the MAC
+moves between two remotes that are not link-local. Your follow-up can
+start from that.
