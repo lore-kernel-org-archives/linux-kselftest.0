@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798497728;
-	b=RdJuZg8gr7rIsSnMIetKnEamIY7LXaUw0rn0PU6AqweJdppaUViwTHBv9gExNhSTT3aI
-	 ETEFirA0GeVhggVhmDsrIgJrh2Sak4PRG1iaoONdWU0is2Vgjq1+MjGIahhD3gR47py0o
-	 7opvH9piB4xzg1SIjwKGhjU1euf/zFCqGjRxNVpZrLpwZ8D5Fh9OYE/VQ+z5eyunszWYy
-	 pHb2/8UqPM5rpqs8HmYy5S6k50DjGrgTu67NRjWbOYBeFmtRYZ3kUjziPkZa/F2redCnJ
-	 hfsog+F78Z0wevfdcDOGl0vPQscCASu1AVh/O8E4MTRygVdm9rLuhtxlOzrvIshbByA==
+	b=ME66iYpygcirXVKNMFOp98Nj1NaZ+rsgO0QNSuedS06lUxrB3Ztd1wspUOf8ukmM/dvn
+	 FK1jPBWUPaKXmd30WftzK1vdU7c7S5G128dAON1ydGzy+HzF5VuSznaE9BNp0y2qBQFJV
+	 uy2UpkjHQ4GnvHdiZ2yYwitG7+K8/roO9Di5WyTvUqk60+DMo4W7Kubk9iu/CuYmSBiqc
+	 cei9ZNXTzXLHSWKzqGEQUkD6x+N25ZsAHuAU5lu7ACH96SKlzvrSvuMKjm/Kxdz+ytdod
+	 uPAMGRxXzaGCSOaSYccLesEtzwuwfKUUtKJDl0ySuVHQ5RPTKd39riMxj6oBQynuewA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798497728;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=d/4ZYfUTwciKo/GJZUXsd/ywrUoU9yXa/TGy903Y4Us=;
-	b=o1vlR6qmuE6A2R25l9hMPQw4YHMBdGY00Di222+EsjKbHbFluYYnu8iAnVLpef6jutKs
-	 XrDEYISqikYKyJrYu9+vQ8zWND77+asBAhNHU18vlj5eYSGR6WLQ2cmBvEhNn+WEU7qXB
-	 R9od799b8wfRrJPFvox+iHRgYvFM5u9gkZxykX7XjZUU0pRl0CoY0jL7mHkscfvA4qVUa
-	 kaG015jhlhokuuPst38Pt6b8D84TVS52Dz4YoiWElLGN1E0ub1CKX2TvhQoVw2j0kcQfW
-	 EuetyD53XD76ex0z9+T6Dqvgrg2g3frAXSrZbvBo8d7vSMbMU06XmPzE+c5VS+DyxJg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=tpYkR32EtlIbQkghTEqwCV5od5O6hROZywhzyIZX6Zo=;
+	b=iRmfaZNVA6kCKna1rocpqx5oiOO76JlA1/WAzq8Z7aFNeEZ3RSuu2t5U6jTKCEXNULfX
+	 M3Eqb8sh/2oaxuKrWr2//p1M2IldoSYVwWaC5/1Rac+Q1UVbD+wC6blk73Q+kQKRM6xH6
+	 HyGSNUW79qB4NkGAlItGQNtjWTK417CJNsIGSbtgtIDj3EAyf3H8fQ3BfVrXQ54Nq5L45
+	 NJeF58J9QNCpb+4het9r9mOLEyXt60QVUjRdVk5U9ilIZjWKdJlmJhTcYLg3+ZzwkAWit
+	 Vt+lPSH6pwWJsqbIeBRwuG5X5tSXO9iA+KuvqCJIWnfIMCzhrKk9GcSmLB6zD9zJ05w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=aa2w6GcY;
-	arc=none smtp.remote-ip=136.175.108.137
-Received: from mail-108-mta137.mxroute.com (mail-108-mta137.mxroute.com [136.175.108.137])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=D8XfibZ6;
+	arc=none smtp.remote-ip=136.175.108.186
+Received: from mail-108-mta186.mxroute.com (mail-108-mta186.mxroute.com [136.175.108.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830B3606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B689606A335
 	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 22:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830B3606A685
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B689606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=aa2w6GcY
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=D8XfibZ6
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta137.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed144dd000b42b.01d
+ by mail-108-mta186.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed14983000b42b.01d
  for <linux-kselftest@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 22:41:55 +0000
-X-Zone-Loop: 84ac680a442d205b2b4628877ad853e636fd2477bbf4
-Received: by filter007.mxroute.com (Postfix) id 4jyrtS2b5dzWZpq;
-	Mon, 28 Dec 2026 22:41:52 +0000 (UTC)
+ Mon, 28 Dec 2026 22:41:56 +0000
+X-Zone-Loop: b2febb2fc1435dd5ac89a907291d659811ec2bb3fe6f
+Received: by filter007.mxroute.com (Postfix) id 4jyrtW5MVWzWZpc;
+	Mon, 28 Dec 2026 22:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References; bh=d/4ZYfUTwciKo/GJZUXsd/ywrUoU9yXa/TGy903Y4Us=; b=aa2w6GcYlTwYLE
-	a5/G/kE4REePpdCToofRErdUQyW7uj/o2o/Qzdlg+iAMbUlNjKCRavn2ApIoBiKoLxxoFNiVfQZMo
-	fvv4CQc6I1hM2HkupAltEquhA+JyEGMgTfx33gwpxt1f9552elYDOgJWQRQDrbs6H3zLud0E/5Xb7
-	kDKVOSv2I/qsD7b35hRpVC3DTovm+bu2nuTkrkF9ScEB9z8URkX4NnjzyZnugY5mfEGuPuMVMBkEy
-	7j+VYp70S5owuAzR9b435pplQ/+Ark3BJchESQb6377pDjQyCTul3GS9F86t2y29KXj3IHwoMiJxl
-	nEmkzVA4QIEiYhsxtyQA==;
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=tpYkR32EtlIbQkghTEqwCV5od5O6hROZywhzyIZX6Zo=; b=D8Xfib
+	Z6MnCnuWKnfAvRKWsgq4RC30+md1Qo7ilRHRqIfGCybULqu/42VyHrXj47XsREJxXvbTaJsRK5pNb
+	zAE9abAiWA+afWaFiuKJ5X42McfkAGgj/9b3qbKwdACZhFwAABJkuBEcFjEsGiKUZZuI0C2ztzse0
+	IKJ2de4w9giSPC0Ct9eFZXSmdgaiACIPmZoTRgeJeRVjDVCWWtrXNm8lELawFo7g5IoIUFXtEE8Ia
+	j6qaHq63uNB+TQ4b2msKmg+VbOy0X7AyomTHakx9FczcZq1wyFmiIHxoAR+wsoLZuUNtJh48DeleS
+	fhHZ8ItnA6DXIVILqFfJcfoOiLGg==;
 Received: from submission.mxroute.com
 	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <valentin@devling.xyz>)
-	id 1xiJPY-00000005vJJ-31ig;
-	Mon, 28 Dec 2026 23:41:48 +0100
+	id 1xiJPd-00000005vJJ-2NRp;
+	Mon, 28 Dec 2026 23:41:53 +0100
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -90,10 +91,12 @@ Cc: bpf@vger.kernel.org,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH net 0/4] veth: turn off the peer's checksum offload while XDP is attached
-Date: Mon, 28 Dec 2026 23:41:03 +0100
-Message-ID: <20261228224107.3297441-1-valentin@devling.xyz>
+Subject: [PATCH net 1/4] veth: reset a verified checksum when XDP changes the header length
+Date: Mon, 28 Dec 2026 23:41:04 +0100
+Message-ID: <20261228224107.3297441-2-valentin@devling.xyz>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228224107.3297441-1-valentin@devling.xyz>
+References: <20261228224107.3297441-1-valentin@devling.xyz>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,45 +109,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Authenticated-Id: valentin@devling.xyz
 
-An xdp_frame has no checksum state. After XDP_TX or XDP_REDIRECT, a
-locally sent packet arrives with an incomplete checksum and is dropped:
-TCP does not connect. Found while working on an eBPF data path for GTP-U.
+GRO or a NIC can mark a packet as CHECKSUM_UNNECESSARY. If an XDP program
+on veth then removes the outer header, the mark stays, and the stack
+accepts a wrong inner checksum.
 
-Patch 3 turns off the peer's checksum offload while a program is
-attached, as veth does with GSO (dc2248220a4a). virtio-net does so on
-receive (e59ff2c49ae1), mlx5 with CHECKSUM_COMPLETE (5d0bb3bac4b9), and
-the xdp_synproxy test by hand.
+Reset it when the header length changes, as bpf_skb_adjust_room() does. A
+header replaced by one of the same length goes unnoticed. Other drivers
+still have this bug [1], and so does generic XDP.
 
-Patches 1 and 3 also fix a silent bug: after a program removed an outer
-header, the stack could accept a wrong inner checksum. Tested with UDP in
-UDP: net delivers such a packet, the series drops it.
-
-TCP with XDP_PASS gets slower: in a KVM guest, sendfile() by about 40%,
-send() by up to 20%. A program that changes a packet now has to update
-the checksum, as on a NIC.
-
-The test_xdp_native_tx tests of drivers/net/xdp.py fail on veth without
-the series and pass with it (GRO on at the remote end). The XDP tests of
-test_progs, veth.sh, udpgro.sh and the two changed scripts pass with KASAN
-and lockdep.
-
-This series was written and tested with the help of an AI coding
+This patch was written and tested with the help of an AI coding
 assistant; I reviewed it.
 
-Valentin D'Emmanuele (4):
-  veth: reset a verified checksum when XDP changes the header length
-  selftests: net: udpgro: do not attach an XDP program
-  veth: turn off the peer's checksum offload while XDP is attached
-  selftests/bpf: connect with TCP through veth's XDP redirect
+Link: https://lore.kernel.org/20260721183256.6f49d6e1@kernel.org [1]
+Fixes: 948d4f214fde ("veth: Add driver XDP")
+Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+---
+ drivers/net/veth.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
- drivers/net/veth.c                            | 12 ++++++--
- .../selftests/bpf/prog_tests/test_xdp_veth.c  | 29 ++++++++++++++++++-
- tools/testing/selftests/net/udpgro_frglist.sh | 11 ++-----
- tools/testing/selftests/net/udpgro_fwd.sh     |  4 +--
- 4 files changed, 41 insertions(+), 15 deletions(-)
-
-
-base-commit: 5622dfedaf514fd78a117364acdb40b4cbbfe2d0
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 482100bce2..9dcc723b07 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -904,6 +904,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 		__skb_push(skb, off);
+ 	else if (off < 0)
+ 		__skb_pull(skb, -off);
++	if (off)
++		__skb_reset_checksum_unnecessary(skb);
+ 
+ 	skb_reset_mac_header(skb);
+ 
 -- 
 2.53.0
 
