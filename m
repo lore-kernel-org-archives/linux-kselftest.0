@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798423821;
-	b=YQsd7hvcpCWoYNLcqxIYjJhfRHFb7EYTodyprNSUQT4Jfp4PdyBHO7pdMySgjE8DjHHq
-	 +ldeCYV0KQidrAGzmY0ZNFnNg9cYL/s0U54ewipoUmfRaI8vw8sXJARimpSLmLfKMcZm5
-	 n3yIvK//ZNFGt27OSat2xLhlX4wugMrV6iD3TNHNhtQj9FFKUKB4VriWPaveCgYDJJ6g6
-	 GN1M6y3DvLllF/zwtWKtP02qtVX7y+4rh0Bacu8qkDfH3OUMVoVqKkQzHs0Wi3DaiGSYd
-	 lYj9+0vclUBig8K/bhccVtvzCRmJzpRwtQn59CoTyYcEEFtbBMuQYHnmrLme70wT7Kw==
+	t=1798424216;
+	b=X1xYFjCEewMqcDHUy2Ahce1ZIkoqs3mthmZoHHzXDi5qOaDtx1iasonrFFg4Xsy9VVCx
+	 igkABrLkHBFbZey+3WLz0cFCjGPaNyiM9OWmDeTj9JsQFgQz2mFufTkgE4Tuh5LyklQ/V
+	 C9/36MZ+FCv1Jy3t7Th/i3DzEznKmYfy7eDp/rxLCp12b+QRfaKIXcO7OY6aKfPPzAfXf
+	 AZZX6yqDajX/Zw4EIRwAE8HKHfRAAdYvl9f2RbkOPrtKluDYHffGou5SZSqcm0a9zA2Pq
+	 irL4RfoaGKZC3RjJQfhFjbadsSQOZDRTnFVyXF6WnG/+/FrF+TAWAkhVAE4j2RHIeDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798423821;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Fxt0Qs2gr+1V24mo/x71I2X19TBTwbjRe7OQUXnmI5A=;
-	b=p+5O2XbjtUydG6dnGj3xWbmVB5qwlYCPb5PZUBQGRAXO6xIeQTv4ScfFINWsnvB6J2og
-	 SRR6vXWuz4wY2Rf7FARd1Nd0z4dyg2uixA/B1HVhtqG5K86k5SopH/BF8fAlxDZo9UodL
-	 iwqU/CTimvmEVaKk78LGpXgwvAsxf1YfmwEz4dMi8NcICvNus5PKn29GKDxkzBWpKWble
-	 hgLlBT+HM6MR1HTo1W6hkpYsxm+qKqfCFlQ/UmmcM0yLsgtVb5ZsqBeMVQIxXGut4DJJ7
-	 kr7A4NVdaIwGBFMCYucuqV7Vm10CU98NbXAvlfxgK6RRqkpIZ+UoHCadqlzhQBmh2zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424216;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QRx/qzCxtGRT8uykNk2//n3Vv/u0e33su6c+o/YZdhM=;
+	b=scqO0ak+wKoWBiS16qiL5zElQpSgsJDGgMULg5CVweP0bkTh3mAfeXSXZX/8A2EW7y7u
+	 SD5LbGlTs+/iFGgtYObahsZTRZVuB6TfYDeeEVwhxjJYwdRXYMf5g9mXl43md17f+ZF1F
+	 MK2sy0hoWX2Sa/mBUKDobhRmZdppwNX6VGkhWDZ3TArHUPnH2zUxmPwfNgY+rgaO6S7R4
+	 auP6zdnlWhGGE8qkMEk9g2mAYMSlLn9089Nq988HNysRIZczdeHHir4fhwWtIN+jGJpJi
+	 +/ljphUuAnwlL7MDomoFyFLRzvnbFnf1OQeC8RMTaozIefw+OozzBvyuRY8dWThxVQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SCLx8g4E;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DA59606A33C;
-	Mon, 28 Dec 2026 02:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA59606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNjIzaL5;
+	arc=none smtp.remote-ip=95.215.58.187
+Received: from out-187.mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D98606A683
+	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 02:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D98606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SCLx8g4E
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 452CA143D;
-	Sun, 27 Dec 2026 18:10:17 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DF5CB3F85F;
-	Sun, 27 Dec 2026 18:10:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798423819; bh=rEv9j+b0bG/ldxvGlNbelua4EOboWVTT8P/ApGnYMnc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SCLx8g4EGMLq79N6c6rewG0gSxzNsa+i7q/WtNHTEYa/PCKvLgRFXewLzY05XMtgy
-	 5qjmlCj2fAP9mkhtm+LmAAG3YMZCjbzr484bvomeoJO3ZFC3LHhRqDcobz8hixl4et
-	 2D3+mKfZUmeIJ55gkQN21XQAceoHZD5myFDiGFQM=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	WeiLin.Chang@arm.com,
-	Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-Date: Mon, 28 Dec 2026 02:09:45 +0000
-Message-Id: <20261228020945.1175235-3-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228020945.1175235-1-justin.he@arm.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNjIzaL5
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=meIQTJIELgHqdeH40EQ58VxAq2b36WW+XRp9yMHjG9I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798424212; v=1; x=1799029012;
+ b=QNjIzaL5fyGsO0I51ObLksCz8y/oDo/OEukIGFSrfOaXiFvJQgcCBJNQAmILmqRKY3/3TWA5
+ e+JQ7ENwTM92lmVv+Fg+FqMXpZF0qzTkhb7wqjFK5Hkd1FWO1uquE+QzSH2cxNqW/FwUJutp6pX
+ umEYYR6cNgAEjcDR637tWy/g=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id d0550110f646811e;
+	Mon, 28 Dec 2026 02:16:52 +0000
+X-Mizu-Trace-ID: d0550110f646811e
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 10:16:34 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, shuah@kernel.org, petrm@nvidia.com,
+	jiri@resnulli.us, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net] selftests: virtio_net: check the second MAC feature
+ prerequisite
+Message-ID: <azHGgkLas1m8SNlm@fedora>
+References: <20261226194441.1603231-1-harshit.m.mogalapalli@oracle.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,294 +68,38 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226194441.1603231-1-harshit.m.mogalapalli@oracle.com>
 
-Test how KVM reports invalid LRs with a pending EOI. They must appear
-in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
-valid interrupts for underflow.
+On Sat, Dec 26, 2026 at 11:44:41AM -0800, Harshit Mogalapalli wrote:
+> f_mac_test() checks h1 twice before filtering VIRTIO_NET_F_MAC on
+> both interfaces. If h1 supports the feature but h2 does not, the test
+> continues instead of reporting the missing prerequisite.
+> 
+> Check h2 in the second prerequisite check, matching the diagnostic.
+> 
+> Fixes: ccfaed04db5e ("selftests: virtio_net: add initial tests")
+> Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+> ---
+>  .../testing/selftests/drivers/net/virtio_net/basic_features.sh  | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+> index cf8cf816ed48..31e3dc7096d9 100755
+> --- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+> +++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
+> @@ -53,7 +53,7 @@ f_mac_test()
+>  		log_test_skip "$test_name" "Device $h1 is missing feature $VIRTIO_NET_F_MAC."
+>  		return 0
+>  	fi
+> -	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
+> +	virtio_feature_present $h2 $VIRTIO_NET_F_MAC
+>  	if [ $? -ne 0 ]; then
+>  		log_test_skip "$test_name" "Device $h2 is missing feature $VIRTIO_NET_F_MAC."
+>  		return 0
+> -- 
+> 2.55.0
+> 
 
-Each LR gets its own SPI vINTID in [32, 47]. When HW is set, LR bit 41
-is pINTID[9] instead of EOI, so testing HW=1 with bit 41 clear and set
-uses two SPI ranges: [32, 47] and [544, 559]. Configure the vGICv3 with
-576 interrupts to cover 559 while meeting the 32-interrupt alignment
-requirement.
-
-Signed-off-by: Jia He <justin.he@arm.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
- 2 files changed, 252 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..194c31363cc9 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
- TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
- TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-+TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
- TEST_GEN_PROGS_arm64 += arm64/vgic_v5
- TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
- TEST_GEN_PROGS_arm64 += arm64/no-vgic
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-new file mode 100644
-index 000000000000..47f99cd44bbf
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-@@ -0,0 +1,251 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Check nested GICv3 list register and maintenance interrupt status. */
-+#include "kvm_util.h"
-+#include "gic.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+#include "vgic.h"
-+
-+#include <asm/sysreg.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+
-+#define MAX_LRS			16
-+#define HCR_IE_MASK		GENMASK_ULL(7, 1)
-+#define VMCR_GROUPS		(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-+
-+#define LOW_PINTID_BASE		MIN_SPI
-+#define HIGH_PINTID_BASE	(MIN_SPI + BIT(9))
-+#define NR_IRQS			576
-+#define NR_ENCODINGS		14
-+
-+static u64 make_lr(unsigned int slot, u8 state, bool eoi)
-+{
-+	u64 lr = FIELD_PREP(ICH_LR_STATE, state) | (MIN_SPI + slot);
-+
-+	return eoi ? (lr | ICH_LR_EOI) : lr;
-+}
-+
-+static u64 make_hw_lr(unsigned int slot, u8 state, u32 pintid_base)
-+{
-+	u32 pintid = pintid_base + slot;
-+
-+	return FIELD_PREP(ICH_LR_STATE, state) | ICH_LR_HW |
-+	       FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid) | (MIN_SPI + slot);
-+}
-+
-+static void program_lrs(const u64 *lrs, unsigned int nr_lr)
-+{
-+#define WRITE_LR(n)							\
-+	do {								\
-+		if (nr_lr > (n))					\
-+			write_sysreg_s(lrs[n], SYS_ICH_LR##n##_EL2);	\
-+	} while (0)
-+
-+	WRITE_LR(0);
-+	WRITE_LR(1);
-+	WRITE_LR(2);
-+	WRITE_LR(3);
-+	WRITE_LR(4);
-+	WRITE_LR(5);
-+	WRITE_LR(6);
-+	WRITE_LR(7);
-+	WRITE_LR(8);
-+	WRITE_LR(9);
-+	WRITE_LR(10);
-+	WRITE_LR(11);
-+	WRITE_LR(12);
-+	WRITE_LR(13);
-+	WRITE_LR(14);
-+	WRITE_LR(15);
-+#undef WRITE_LR
-+	isb();
-+}
-+
-+static void check_state(const u64 *lrs, unsigned int nr_lr, u64 hcr, u64 vmcr)
-+{
-+	u64 eisr = 0, elrsr = 0, misr = 0;
-+	u64 actual_eisr, actual_elrsr, actual_misr;
-+	unsigned int valid = 0;
-+	bool pending = false;
-+
-+	write_sysreg_s(vmcr, SYS_ICH_VMCR_EL2);
-+	write_sysreg_s(hcr, SYS_ICH_HCR_EL2);
-+	isb();
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		u64 lr = lrs[i];
-+
-+		if (lr & ICH_LR_STATE) {
-+			valid++;
-+			pending |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
-+			continue;
-+		}
-+		if (!(lr & ICH_LR_HW) && (lr & ICH_LR_EOI))
-+			eisr |= BIT_ULL(i);
-+		if ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI))
-+			elrsr |= BIT_ULL(i);
-+	}
-+
-+	if (eisr)
-+		misr |= ICH_MISR_EL2_EOI;
-+	if ((hcr & ICH_HCR_EL2_UIE) && valid <= 1)
-+		misr |= ICH_MISR_EL2_U;
-+	if ((hcr & ICH_HCR_EL2_LRENPIE) &&
-+	    FIELD_GET(ICH_HCR_EL2_EOIcount_MASK, hcr))
-+		misr |= ICH_MISR_EL2_LRENP;
-+	if ((hcr & ICH_HCR_EL2_NPIE) && !pending)
-+		misr |= ICH_MISR_EL2_NP;
-+	if ((hcr & ICH_HCR_EL2_VGrp0EIE) && (vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0E;
-+	if ((hcr & ICH_HCR_EL2_VGrp0DIE) && !(vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0D;
-+	if ((hcr & ICH_HCR_EL2_VGrp1EIE) && (vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1E;
-+	if ((hcr & ICH_HCR_EL2_VGrp1DIE) && !(vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1D;
-+
-+	actual_eisr = read_sysreg_s(SYS_ICH_EISR_EL2);
-+	actual_elrsr = read_sysreg_s(SYS_ICH_ELRSR_EL2);
-+	actual_misr = read_sysreg_s(SYS_ICH_MISR_EL2);
-+
-+	GUEST_ASSERT_EQ(actual_eisr, eisr);
-+	GUEST_ASSERT_EQ(actual_elrsr, elrsr);
-+	GUEST_ASSERT_EQ(actual_misr, misr);
-+}
-+
-+static void check_single_lr(u64 *lrs, unsigned int nr_lr,
-+			    unsigned int slot, u64 lr)
-+{
-+	lrs[slot] = lr;
-+	program_lrs(lrs, nr_lr);
-+	check_state(lrs, nr_lr, 0, 0);
-+	check_state(lrs, nr_lr, HCR_IE_MASK | ICH_HCR_EL2_En, VMCR_GROUPS);
-+}
-+
-+static void test_matrix(const u64 *lrs, unsigned int nr_lr)
-+{
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int vmcr = 0; vmcr <= VMCR_GROUPS; vmcr++) {
-+		for (unsigned int count = 0; count < 2; count++) {
-+			for (unsigned int en = 0; en < 2; en++) {
-+				u64 base = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count) |
-+					   (en ? ICH_HCR_EL2_En : 0);
-+
-+				for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+					check_state(lrs, nr_lr,
-+						    base | FIELD_PREP(HCR_IE_MASK, ie),
-+						    vmcr);
-+			}
-+		}
-+	}
-+}
-+
-+static void guest_code(void)
-+{
-+	static u64 encodings[MAX_LRS][NR_ENCODINGS];
-+	u64 lrs[MAX_LRS] = {};
-+	unsigned int nr_lr;
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 2);
-+	local_irq_disable();
-+	nr_lr = FIELD_GET(ICH_VTR_EL2_ListRegs_MASK, read_sysreg_s(SYS_ICH_VTR_EL2)) + 1;
-+	GUEST_ASSERT(nr_lr <= MAX_LRS);
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		unsigned int n = 0;
-+
-+		for (u8 state = 0b00; state <= 0b11; state++) {
-+			encodings[i][n++] = make_lr(i, state, false);
-+			encodings[i][n++] = make_lr(i, state, true);
-+		}
-+
-+		/* HW=1, State=0b11 is architecturally invalid. */
-+		for (u8 state = 0b00; state <= 0b10; state++) {
-+			encodings[i][n++] = make_hw_lr(i, state, LOW_PINTID_BASE);
-+			encodings[i][n++] = make_hw_lr(i, state, HIGH_PINTID_BASE);
-+		}
-+
-+		GUEST_ASSERT_EQ(n, NR_ENCODINGS);
-+		for (unsigned int j = 0; j < n; j++)
-+			check_single_lr(lrs, nr_lr, i, encodings[i][j]);
-+		lrs[i] = 0;
-+	}
-+
-+	/* All LRs clear, then no empty LR with zero, one and two valid LRs. */
-+	test_matrix(lrs, nr_lr);
-+	for (unsigned int i = 0; i < nr_lr; i++)
-+		lrs[i] = make_lr(i, 0b00, true);
-+	test_matrix(lrs, nr_lr);
-+	for (u8 state = 0b01; state <= 0b11; state++) {
-+		lrs[0] = make_lr(0, state, false);
-+		test_matrix(lrs, nr_lr);
-+	}
-+	if (nr_lr >= 2) {
-+		lrs[0] = make_lr(0, 0b10, false);
-+		lrs[nr_lr - 1] = make_hw_lr(nr_lr - 1, 0b01, LOW_PINTID_BASE);
-+		test_matrix(lrs, nr_lr);
-+		check_single_lr(lrs, nr_lr, 0, make_lr(0, 0b11, false));
-+		check_single_lr(lrs, nr_lr, nr_lr - 1,
-+				make_hw_lr(nr_lr - 1, 0b00, HIGH_PINTID_BASE));
-+		lrs[0] = make_lr(0, 0b10, false);
-+	}
-+
-+	/* With three or more LRs, split invalid entries between EISR and ELRSR. */
-+	lrs[nr_lr - 1] = 0;
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int count = 0; count <= FIELD_MAX(ICH_HCR_EL2_EOIcount_MASK); count++)
-+		check_state(lrs, nr_lr, ICH_HCR_EL2_UIE | ICH_HCR_EL2_LRENPIE |
-+			    FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count), 0);
-+
-+	/* Rotate the encodings across the LRs. */
-+	for (unsigned int base = 0; base < NR_ENCODINGS; base++) {
-+		u64 count = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, base & 1);
-+		u64 vmcr = (base >> 1) & VMCR_GROUPS;
-+
-+		for (unsigned int i = 0; i < nr_lr; i++)
-+			lrs[i] = encodings[i][(base + i) % NR_ENCODINGS];
-+		program_lrs(lrs, nr_lr);
-+		for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+			check_state(lrs, nr_lr, count | FIELD_PREP(HCR_IE_MASK, ie), vmcr);
-+	}
-+
-+	write_sysreg_s(0, SYS_ICH_HCR_EL2);
-+	isb();
-+	GUEST_DONE();
-+}
-+
-+int main(void)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	int gic_fd;
-+	u64 cmd;
-+
-+	ksft_print_header();
-+	TEST_REQUIRE(test_supports_el2());
-+	test_disable_default_vgic();
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	gic_fd = vgic_v3_setup(vm, 1, NR_IRQS);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	ksft_set_plan(1);
-+
-+	vcpu_run(vcpu);
-+	cmd = get_ucall(vcpu, &uc);
-+	if (cmd == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(cmd, UCALL_DONE);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("Nested GICv3 ELRSR, EISR and MISR\n");
-+	ksft_finished();
-+}
--- 
-2.34.1
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
