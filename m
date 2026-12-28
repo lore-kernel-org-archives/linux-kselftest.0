@@ -1,89 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468104;
-	b=MA5Yqxb+lq4e57/jbIQeWrp9p1fYwu4WCJgiPBmC5cF0QJ7a3cwCldHkrYHzUc+br3FW
-	 kKsPhMprVsdYq2RecVvYnI/UY3WqajwXnj+BRZ6fKoaEYIK5+SZPf72Ys2LRqvNeQSWPX
-	 U4dYkKNfmX9V4EDHOPpbFnqf0n8Hros/XrCBoQ4JZlZkEUOuOyxWr/Hrea3S8RQ1TKcBv
-	 g2mbCsa7DDRJ8kF0qxtnC5hYqSP9I1EDavXjirjAC6Cfut8LS4Xp7O2mTV0esE2qcYgaC
-	 LJ5JYS4yFFQ7ZRE5BpMbZk/lC9o29ixA8F0PrIMpJhW3ww3VQ2It7nBz68rVx+Xt+oA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468104;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Cg4am89o0QLYlsXwaTCLsiC20dp9dg/b6yyzfl9X6KQ=;
-	b=4wuM271WnduW+3FuuLlRYUwEL+x9qFr5/fX+fwcZdQTaJixbEsNG8XTl/y1w8grzoiEc
-	 vPZ+1aold4qx5nqry2PHwGlhEury2o7crHAX6gW7z6uzeJN4Feav403QUNn3EeFBNdxKS
-	 9V4ArUoY3g51e97H+p40J2i5Ew1D/WRVI7uok/OQuXx6koDcK4mDCDp8HmF2WWuriBsE3
-	 t/A35OHfZFBSWHC3JOFDEIZ6XZRxe+O/m3vD67CzwJuW4Q0vypo63VdHeuLY8OUjwPjdL
-	 JY+I5yc+IzUVoJrmr5zCo0xn8YUyzuDxCL3rDb8Vz8SY25zscUXAtNmK0E7duBLNmtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dzUP2mOc;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798474082;
+	b=fe760fFQRYXla8Lp3hoiYB07qYdd9rutXa1tGw0bEG1wYOF/+He9HuSK8g4mvi91X66A
+	 OuLNVl4MRqjyt50NjKBaC4arbanN94nWpf/sSAJql8awFfcj0CSOSpvPfYaXAMJn2fMpp
+	 z0qVlu0BQ29MMtR10AlmpipSBoRqg33+H+l++/41I+QjOU565MM2G1xSiXkKeIj0pd6o8
+	 kKMjxnC0eKlDxcrDV25B5WZY3zyI/zA6YGXT2f5aVHideEgZmNyhyM9F06jCyDTbm7rSd
+	 v5UieHLysNs339ALrIbKhMijV3PyHcNm7um7xc0odJBPkdicqjhJW0ivgoW5Shgn1lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
+	b=G2j8RJ+ChXhXRryycVXenq+5GaCefH176w4yrhvPSn70HlIyEJRRzKWcQR/h005mbLli
+	 LB8rVI3ZnOOQ76hnXZtgwNBtsr0UUO0NeUxmkRXPydijulDmzjDFotFnWNLlmpDLifHms
+	 vY5/YoAODyuHW5vdI0jfRTav1GfYGQRf14cdyx8WoG/7cpEM597LiRLe4unc3P5Y6CFqB
+	 B1nLlAuZZcaqx5vGTSLk1JNgv4sC+WiBEEV6ILXVJm7UYUVQgTkgUQX2SapcKF9/J7ElZ
+	 /hzR1e6MSd+/UjdNz+89YW5GsdYUVynVV7773+OEyTwuxcgzRBOiRRnN1Adg1Si8+hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q/dX/toz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B960606A69B;
-	Mon, 28 Dec 2026 14:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B960606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFBB606A335
+	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 16:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFBB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dzUP2mOc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798468091;
-	bh=Cg4am89o0QLYlsXwaTCLsiC20dp9dg/b6yyzfl9X6KQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dzUP2mOcRbibOk0AaxsbZ4pmwJldfX7kdwlvFO9gOwSxroaD3vfBfiWjeojzX1s+y
-	 BqA8fYnugpU4jG5NiP0lMQJ0gbJZa7g+2TAi8CmIxfn0QlL0WnzHRjYBLGZiTqS5Y4
-	 avhcxEZw5zt2KkbVnlcigKls8JX5JSYwqfSHUPz0=
-Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 70098CB8; Mon, 28 Dec 2026 22:28:00 +0800
-X-QQ-mid: xmsmtpt1798468086tncnvuqdr
-Message-ID: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-X-QQ-XMAILINFO: MHPSk0Zlz70HrPgZ9EA4e0FgbkPLqabuEIFT7ypvRY0e/pTJeKGiPV1m4hOTGk
-	 aiYuRDPH6KTac+88Q/HLRkq/GC0h7rDJLdZvpnt1KnlJAeRnqF1yx4DECQqSBQ2yYaTAN5in0Ane
-	 46uj0FgQTGtmX9hUfwSGoDIyp3GbaSdREOg7Iiso9HbtFlyJh8XrpHv8KGGVxV+A2k14L79aWs8H
-	 cqamowEb6uCdALF96OjcDtodwCTnURDDtP/bvb2UdfyBpQWmU0H+8N0fHdvNWB0ls7kT8BcO/MSn
-	 UYnR/WD03W/FPRh6EQVqydST9ONNxLVotToO01Y+LoSfX7La2yGLjc5jbRd5V/ObD27WUiUCsiPG
-	 9yn0Zz1nDOv9F4BAV8y89RR9GflwBA4z+z1RINOuSGCiuJ+ksiJ9Ax4yJ+lTI5BiAloVYKj8xxb2
-	 +uUjHck7+bjDU2fUYgxDq2uaOsIHGBaqAKee05XIjT//IhMtU16XNfkonl1rEXDnPo05SZF+9KLS
-	 /kqiegDY8HC1+fkSH1fLGSpjVo0WOLEAR0R+q3OK/sEaKQv8J042IXK3jgWgHG8UTpQtCiqEjkNK
-	 tbiuwdng/0nUMF8Rqw62Fl6Y3FRoiCumL0lSbJLG5XcgW+bIBNjOwkzn7HHhhzXR9AXaEkzNwfg7
-	 Qq8yQbr4WymU/X3P2S7G+FSiTQFdX8oPemFiCWr/HWb1Wgw1640T9ehr4P10mt+aNzeQ4VBJlsFQ
-	 B6bCvx+qekA2jWgSycINM8z1RbCIEy98deYw/d/IROY/a+toW6x+AG3SN030syZzbvhfFprfyyCd
-	 LorcOzXt6UwZarWCkm1jZQBSgIioBFh4PqCzQc97zb6psbLq9JEnfBkGawTFHf0TvUipipUKysS4
-	 wQdlgJDh2sNVleZCGKLd46buANQhsHOVYV5O4G17Cz8aY26zBMpRa2jV2RQAOD1RQWklQLWJ6kcA
-	 NmnrZ02fZcU8u+lX2rdRXrYrljdMue7spyUUgnzyYXRF+pKRQphjjbKw7n+c8YDR5B0LMc68ei8c
-	 QSJ29NBbuvV1qaX6C2Nl6mjzBOj17JNHjOwrj6kUBipRAZRMhlI94UKUwZibkWcLFpwvEc/GytTr
-	 xcmmkXZs/U270VCHv4GMKU8dmV4v3qQACSa0NoF20lvP+c0Kl86Bs36GhtJVBFb+nQQEwNldTnno
-	 JZrdqOS3E6neH0Bw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Hao Chen <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Hao Chen <pikaball@foxmail.com>
-Subject: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant qlen_notify tests
-Date: Mon, 28 Dec 2026 22:28:08 +0800
-X-OQ-MSGID: <20261228142808.f59e5e88-2-pikaball@foxmail.com>
-In-Reply-To: <tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com>
-References: <tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q/dX/toz
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681fc99628bso3702140d50.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 08:08:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798474081; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TXaI30nqVy2784OGyXiyQDSAHrQvm2wAeKbiCSeVZuQmi+h2aGK4TIqAcALCRZjlqU
+         QcfP9t8CdodXQ3abA5ByJe4fioQS9bwEA6HKm16wcvEUmBY5KmsHHtG3ecx82MI0nK7h
+         XUscqWrZlOGhkIVveKY6fylAbC1cgWR7fxFKYZe3Q7+ZHwGCitlOzJmL877wE45rLbk3
+         cXCqwXazmKy7Mc+7LMyQgcL7ffj/1s0rjMM0P2xJBI8GjfGsJy4o7+7yLpIVj8NwbnFd
+         Bkqo+fYkNyvUZAZFzRwdhga2e0aK6vrHDgaNoM7QXF24hcS//SFupOLpfhRS9ekKJCl0
+         ESXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
+        fh=2j46pvY7ZN4/YAZY8TdgXCNE9Sb6FLqimR0azpzTX8c=;
+        b=ns42D43tFVf5mciq87f0Gp+w4WLDimAs2/MYra2aH5bu9vMNfvS+yOQdN0TBi1WTd2
+         TLB+s0o+xP+y8wYsN8VBsoAmXipXY+rVFtcdwZHYrYG4M+IXvYUYOnkXQeJnI25DvS5F
+         O2JrW/Q6+aCI0D66naIdZkhdaSGLTXT8W9Ef+C9pjmVs9BvjCcw/AZ6RejQbfZxgdxZ9
+         Bv0JW0l0QEbZcaANbzQUf/9aEBxJQ+6PQOpzSfmV23YgYt/MoK+ynKlfV4gKPhXJyJwo
+         1TZdJSb3k6kUVfDW7nM4B3F4mkdz89Lkr6Yk6fhQCnkrNlZv526VYbrW8qaqlw3HfKLP
+         vwSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798474081; x=1799078881; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
+        b=Q/dX/toz2TAy9AtPxEGGhiuBR1ZKujlrkLhJiaTiV3RRstO3zrC8CEJM1RqJanA5tk
+         dR7QyQBh2N1csdtMHrTx5urxmuab3rUIMZ4/dnN6ENXPOGaTAAySAv9k587I45LqH3WN
+         7wMylWUaNOUCfP4ErL42IUDweL+MyyJoCt55qZD9jwzFE/7hM1ePDe7mCFqqUIFDKNNJ
+         3/QSJnW1Ej5qrPtpIuk5F/E631W1ZcllBmugaJDpseokUTQceN0gYtP4mIV/v8NEdeot
+         vCBquiCYYWmG5wKlAcn8A2qOfRWR9HNhnpb8VlBKzBYtMc1yMhe4XUjhwRCKyRG1Namn
+         eWYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798474081; x=1799078881;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
+        b=rYw7m7FY/m7a0voPmYyDIo4Xqju/dAIuYwLOIhyi81u+t6V+rw0PBbPU+uBxQxiSAr
+         eCiGa5myEFp/XaO3bZy8tQ788XbzrcCAyQ1VvEdjA5l89T+jJMw5dUPG9BaQCjCrpBpz
+         3KiXOOfYwta1vLkfW75O4OuezNPaIrNCgNf9vns/dLLKG89DhOzPnusObkMCyso8jftc
+         lyEPgq3/HQSyYp8cbv0u3mtRy5K4qd/TgPp67AGgH9POv/UyofF3RWC9Cano2tsiGGFy
+         uHIdAKs4kZiyKdkR69H+BodQVMrEtogTBtuPysHJDoRNVpEvwd4DZj/8Gn0BbqGYW+tl
+         CcWw==
+X-Forwarded-Encrypted: i=1; AL+hErHvuhz6eEnLAwPUzdqil7Ir+j0AFh2wLfBSVYZmdtSl72v0AiwTraf17zTqNwYGNujsUZY7syL7/DdqgGKQg40=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpaLMjJvYSU9m2a1eKcTu5PlJCU3u2iPi3hhUlidDv6zNa3je4
+	I+vU3q6UKMKMkVHIZ5mAqPop15p4OR747L6SIi8tk2inUDgLRpt15yNmFKONMj3/0L32jmENuy4
+	lutdr2YefvrbAKIu/xstWmHHcFjPj868=
+X-Gm-Gg: AZFdTZcUU1IFZeycEd3TnyVf5N4UPZpQvfaaQ47iJd83Pro92jdL2DZtvY7EtQW2IBy
+	Jy+TiugykIfvKyZSUuEoa/Kja6yMrLZZDHzSWjP7STh6szS2IVJyZ2gQd68kh6n8DmvtuSYoIwy
+	xsFRgggQmXIWIYlYE08ERWu4OKaoGA6Zbul04oC2RSGEQIhdusFgkcKqNNrp5pP/PjWkD/GaT0M
+	rHYICglGegp0WWAUnTckJsjqWPy4V6mnRb3Ueh+QQRbpR+hT58VVppjeBf5O7effKbfuexhjqG+
+	JUTlCqU8H2XnMqPUWusY8MkHKZPXrENfOT6A3lCA3KnzQ0ixCri2NLhWGj+51ha3az8S+lXieFa
+	VTIwdpHV8B4oDY4HLid9Dhb24FFHTRKenc2xpDueUa4re4Djwe+JRSEuj89z3OjALMi7g3Pherx
+	2FglpFxtrYMj/dqGDKMSdtPANwtVi+TRrs1IxfBu1l4x29S63znoSBlnJVKMaN1L5fYp9ETs0ih
+	ywiuZFSiqDAidgE99pX1UlJMajL8yxewAaByw==
+X-Received: by 2002:a05:690e:4008:b0:682:230e:4a72 with SMTP id
+ 956f58d0204a3-682230e543cmr5551831d50.46.1798474080997; Mon, 28 Dec 2026
+ 08:08:00 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 08:07:59 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 07:51:51 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,159 +109,47 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 01:21:08 -0800
+In-Reply-To: <azIdTM-2aZLPJJRw@fedora>
+References: <20261225073156.968-1-goodmandqp@gmail.com> <azG8OiL4ZLm4ZtL3@fedora>
+ <CABgadCtE=e8zyBrmR+kPamX=6h4eguf+dVCmm+qPBKrTJhTobA@mail.gmail.com> <azIdTM-2aZLPJJRw@fedora>
+From: qipeng ding <goodmandqp@gmail.com>
+Date: Mon, 28 Dec 2026 08:07:59 -0800
+X-Gm-Features: Aa3M54rtQG-k8vpg3x3rd7To2VNPcK8nhCrbWZl2Jn513b7bw0oIflnR8X6dxB4
+Message-ID: <CABgadCtFeUjtZSiFkTxs54A0oG-_cwEg9o_LjStVEZjQyEMJnw@mail.gmail.com>
+Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
+ within route count groups
+To: hangbin.liu@linux.dev
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, shuah@kernel.org, fmancera@suse.de, kuniyu@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-Add tdc regression tests to qfq.json for synchronous qfq_qlen_notify()
-reentrancy during qfq_dequeue():
+On Mon, Dec 28, 2026 at 04:26:52PM +0800, Hangbin Liu wrote:
+> Please do not reply as a new standalone email. The reviewer's reply may
+> contains context information.
 
-- 7e31: drop-on-peek in qfq_peek_skb() with one remaining aggregate.
-- 7e32: drop-on-peek in qfq_peek_skb() with multiple remaining
-  aggregates.
-- 7e33: nested qfq where inner agg_dequeue()'s qdisc_peek_len() drops a
-  trailing oversized packet.
+Sorry, Hangbin. I left out your comments in my last reply and made
+the discussion harder to follow.
 
-Signed-off-by: Hao Chen <pikaball@foxmail.com>
----
-Changes in v3:
-- Add tdc case 7e33 covering the nested-qfq agg_dequeue() drop-on-peek
-  path; omitted Victor Nogueira's v2 Reviewed-by tag because a new test
-  case was added.
-- Assert peer backlog / drop preconditions in setup across 7e31-7e33
-  (Sashiko review on v2).
-- Use real name for Author and Signed-off-by (Jakub Kicinski).
+> In that case, you can add a log_test after each check_rt_num. e.g.
 
- .../tc-testing/tc-tests/qdiscs/qfq.json       | 118 ++++++++++++++++++
- 1 file changed, 118 insertions(+)
+Agreed. A separate log_test() with a descriptive name after each
+check_rt_num() would also show exactly which count failed.
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-index c956439..4785b10 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-@@ -276,5 +276,123 @@
-         "teardown": [
-             "$TC qdisc del dev $DUMMY handle 1: root qfq"
-         ]
-+    },
-+    {
-+        "id": "7e31",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-+    },
-+    {
-+        "id": "7e32",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with multiple remaining aggregates",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC class add dev $DUMMY parent 1: classid 1:3 qfq weight 1 maxpkt 2000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC qdisc add dev $DUMMY parent 1:3 handle 30: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.3/32 classid 1:3",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 10.10.11.3 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 30:' | grep -q 'backlog [1-9]'",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-+    },
-+    {
-+        "id": "7e33",
-+        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY root handle 1: tbf rate 400bit burst 1600b limit 20000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 2: qfq",
-+            "$TC class add dev $DUMMY parent 2: classid 2:1 qfq weight 1 maxpkt 1514",
-+            "$TC class add dev $DUMMY parent 2: classid 2:2 qfq weight 100 maxpkt 1514",
-+            "$TC qdisc add dev $DUMMY parent 2:1 handle 3: qfq",
-+            "$TC class add dev $DUMMY parent 3: classid 3:1 qfq weight 1 maxpkt 1514",
-+            "$TC qdisc add dev $DUMMY parent 3:1 handle 4: netem delay 100ms",
-+            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
-+            "$TC filter add dev $DUMMY parent 2: protocol ip flower dst_ip 10.10.11.1/32 classid 2:1",
-+            "$TC filter add dev $DUMMY parent 2: protocol ip flower dst_ip 10.10.11.2/32 classid 2:2",
-+            "$TC filter add dev $DUMMY parent 3: protocol ip flower dst_ip 10.10.11.1/32 classid 3:1",
-+            "ping -c 1 -W 1 -s 1458 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 1458 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
-+            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc qfq 2: parent 1:1",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-     }
- ]
--- 
-2.98.0
+> But your patch only reset RET before each check_rt_num, which doesn't resolve
+> the problem.
 
+In v1 I removed the reset on success inside check_rt_num() and reset
+RET once per group. That still left several checks sharing one result.
+Your approach is simpler and keeps the helper unchanged.
+
+Ido, I was wrong to include the Fixes tags for a test improvement.
+I've only run the isolated checks so far. I'll drop all three tags
+and run the full fib_tests.sh on both regular and debug kernels with
+ipv6toolkit installed before posting v2 after net-next reopens.
+
+Thanks,
+Qipeng Ding
