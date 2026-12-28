@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454369;
-	b=JLsqMTnVhedIZUqdpAYuKwu1RBwQWytywJ3YN278yqyBCsdTVb4qsTQy4WsdoxGUtaB5
-	 r2ZTlEDXr3ShENch2mmbGjd3SFbmzGBtvrVEiEwwsf9JywNWWeq3PIXp2ieA3kgh/WLEn
-	 PU6OpmhqjPXEzpm0QnbQQYnRWAdvb48gThdrMnJ47twkK2Lnpc8h51csI/kEKK8ccemEp
-	 9X52Lj2MXXwkcPVE9AWue4tuKBZUbIdV9/tS1NMn7QIldpgkXmtNN62+1SNGMD7mJsjyK
-	 GIPbcwHXWluxqSWQyqqd3iah0eJO7o9f/i6Z108fzlv3aaeQSsKWfaUARqUmpSPy+SA==
+	t=1798454370;
+	b=wVj1+5x8ZwR2RNSt2a9zcnhTeXvS/bH3/pGOZylex+zhm60bc0J+Wrxp44FNvlnj6pvh
+	 QcDd0/A0Q+qJ4JBLbOjBEMoZVDgTEXa9Johx1S6PLiNUh8Mx3WaVcgg5XCHAaiUVB0DgZ
+	 xf9txJXhhX83J8KxZwh7euZb/6Y6tKcW5ah/xVnMTrhuTwWGjQQYoHDJQI8Uv8klFHbHi
+	 2DDzNXW19pkas00fxyCNqs9UExy5iXILxAcq4GO/BovIVoScvtAa/Y1tyA1UKZkx5lgTL
+	 6uNxru7mZDtxtnsM2p8jJW+XAQhxopZ5p+wdEb0R1ZmhB4xiz/6Gtvu1t9WziffIKxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454370;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PPtL41HT9fzU/NmdvlksIOGKd10pwzDvdKZX/Zhwlfw=;
-	b=qsWLlshVuWBjHvxN53zgT3+r2HG7Kn8+5Qn2uz74vhLNNQPbTdkAkjp87aOaF8lmr4Vj
-	 JR4ooGwS9kIiAHsMi69Cl7/CB95doyiOnneHFS+LFyD1FrDbjzhIgKtgwfRRhqVF1N5ep
-	 Aajs2RO4EHR+Oslj+tvO1qRZnn7QKQEiqGydQ92JpcXWcBeaYXag3HI23/QI9eJqC/cAV
-	 AAl8lWOaazXqEzvf4MrKoHaPGsatIoON3mv+wWWWpoH6Z56vQUOxw0REBUp+NjMA7xfME
-	 l8Myp5O3ATro1AXyk9bTeEDw1fMTypuWCtb2tRfkH89x/Es0JhQXp74oY1sdw44xnbQ==
+	bh=NrzPRPLiKlYiibET/8RqbbJGOfHjd2uepqc/o5ls+74=;
+	b=yb5k7xDQC0pCxcfTXeDV+162AS7eTP2q3IemcDsbaUVwJvTsjT6Fp/V7v7mWwITQxT7N
+	 yegsWNhS8iZgKyNMBGzD5eX3fT/eNAlwtbgBkzzTu3MH4QMK15GVEyX8ABZl7YzPOz30e
+	 tZF3injuV/vMcfTAfeexv3YlBeydkMLriZRk26Nm8Xz0T3PHDFA9rMl79ruIzXxJMzuwU
+	 E7blYMOcWMxpGZiSv+Py2Z+1QsZ2osdq9zCJRLDIYTDbepxffUZnmodI7UKNwPYedc87O
+	 Cw0ijdFKiffTtQkFAOrC/xT5xbWU+PfAJ8rGstKslK/cjlHZ7OJZVDgaUqcSVvGPd+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dna3mDSx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1yZdj9w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD03606A31F;
-	Mon, 28 Dec 2026 10:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAEF606A68D;
+	Mon, 28 Dec 2026 10:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dna3mDSx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CBE41F000D9;
-	Mon, 28 Dec 2026 10:39:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1yZdj9w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892CA1F000D9;
+	Mon, 28 Dec 2026 10:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454369;
-	bh=PPtL41HT9fzU/NmdvlksIOGKd10pwzDvdKZX/Zhwlfw=;
+	s=k20260515; t=1798454370;
+	bh=NrzPRPLiKlYiibET/8RqbbJGOfHjd2uepqc/o5ls+74=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Dna3mDSxRPqMtIXaE35rA0XfbFlv0FGFFRUaTAHTc4gRv4WF23sDS4nPxI7UpRsRd
-	 Y9+Wq3QB6nZmklDYU5+H03IjHjrX8G7OFinhlAdw1t1D9i+7KIjuDEhs8VmuV+s5jW
-	 +mtbExMlcja1QhrhtxIHCYdFi5C3rjLdAkar9oW60wsnbenhl6rx+q7DF4NSNr8cxk
-	 3riBHABXzjYKQgCLeV59yiLd2cSPdAKYcEIRMmwvqLKbEcIrY7U2gWzntuV4fAJnko
-	 plGMkMZihS0XdQ3Hee5J7aPNRQfdwxP9Secm+uVe1eJhgh6rKPuDljp3wGdV7BhYN7
-	 2arx7Ln9vB2AA==
-Subject: Re: [PATCH can v4 1/3] can: vxcan: set can_iif and reset the hop
- counter only across namespaces
+	b=Q1yZdj9w3M9OXmody/B0s56bE6PUeNgSUtkXWi26l0oF9Wf8HU9sSYKJx64FU6s0h
+	 wPZRp6Zpuz1zDJRv1tIoV6uc8Nmwynq3JD42yjfPN/yTQdvVDyTiHSH5F2OSTUeDmc
+	 +mwmOaSaA9BBdYygpjneWePmE0s2OEm0+Re31/kLliufPvcs4BoPqF6MXQcQoo4386
+	 D3ymUDvHBoUMvcmHB8JDYiSp9gb7wXdN2C5qdpmnbXijbY/ZQYoIsdn1h91BgHhPAS
+	 T3h0hUJPcNHDHGeQuoarV4oaweCahCESOlt3dBNuej2mf75oPW652IXwkrOXvbU9OE
+	 YWvlp0gnaKOtQ==
+Subject:
+ Re: [PATCH can v4 2/3] selftests: can: add a test for vxcan with can-gw
 From: netdev-bot+sashiko@kernel.org
 To: benjamin.aregger@kognetwork.ch
 Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
@@ -50,10 +50,10 @@ Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
  luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
  linux-can@vger.kernel.org, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Mon, 28 Dec 2026 10:39:27 +0000
-Message-ID: <179845436762.3130.11372294813878888712@kernel.org>
-In-Reply-To: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
-References: <20261226213526.238269-2-benjamin.aregger@kognetwork.ch>
+Date: Mon, 28 Dec 2026 10:39:29 +0000
+Message-ID: <179845436913.3130.17030627635068729898@kernel.org>
+In-Reply-To: <20261226213526.238269-3-benjamin.aregger@kognetwork.ch>
+References: <20261226213526.238269-3-benjamin.aregger@kognetwork.ch>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 · Medium: 3 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,239 +78,293 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] On every network namespace crossing, vxcan_xmit()
-  (drivers/net/can/vxcan.c:86-89) now overwrites can_iif with the peer's…
-- [Medium] When both vxcan ends are in one namespace, vxcan_xmit()
-  (drivers/net/can/vxcan.c:86-89) no longer resets can_gw_hops.
-- [Low] The kernel-doc of struct can_skb_ext (include/net/can.h:16)
-  defines can_iif as the 'ifindex of the first interface the CAN frame…
-- [Low] include/uapi/linux/can/gw.h:174-178 documents CGW_LIM_HOPS as
-  limiting the hops 'of this specific rule'.
-- [Low] can: vxcan_xmit() TOCTOU race with netns change while skb is in
-  backlog
+- [Medium] test_vxcan_gw.sh can silently delete existing can-gw jobs in
+  unnamed network namespaces.
+- [Medium] On SIGTERM, SIGHUP or SIGINT, cleanup() in test_vxcan_gw.sh
+  can run while the interrupted `ip netns add`, `modprobe -r can-gw` or…
+- [Medium] test_vxcan_gw.sh can delete can-gw jobs that another process
+  adds between the job check and the module removal.
+- [Low] The reload of can_gw in test_vxcan_gw.sh needs
+  CONFIG_MODULE_UNLOAD, but the patch does not add it to…
+- [Low] A vxcan pair that is created and set up but never gets a carrier
+  is reported as SKIP "cannot create the interfaces", not as a failure.
+- [Low] When ip(8) is missing or has no netns support, test_vxcan_gw.sh
+  loads can_gw with max_hops=2 and leaves it loaded.
+- [Low] test_vxcan_gw.sh can treat a can_gw module that another process
+  loaded as its own.
 
 --
 
-can: vxcan: set can_iif and reset the hop counter only across namespaces
+selftests: can: add a test for vxcan with can-gw
 
-This patch changes vxcan_xmit() to set can_iif to the ifindex of the peer and
-to reset can_gw_hops only when a frame enters another network namespace.
-Within one namespace, both values are now kept across a vxcan pair, so can-gw
-hops are counted through it.
+This commit adds test_vxcan_gw.sh and a C helper, which send CAN frames over
+a vxcan pair and check how can-gw jobs route them across two network
+namespaces and within one. The script loads can_gw with max_hops=2, or
+reloads it when it finds no job, and restores it afterwards. A new settings
+file raises the timeout of the directory to 180 seconds.
 
 Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
 
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 51148a81d1d9d..8475e283061a6 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->  		goto out_unlock;
->  	}
->  
-> -	/* reset CAN GW hop counter */
-> -	csx->can_gw_hops = 0;
-> -	/* start with new CAN skb UID in the other namespace */
-> +	/* start with a new CAN skb UID for the peer */
->  	csx->can_skb_uid = 0;
->  
-> +	/* reset the hop counter and update the incoming interface only
-> +	 * when crossing network namespace boundaries
-> +	 */
-> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-> +		csx->can_gw_hops = 0;
+> diff --git a/tools/testing/selftests/net/can/config b/tools/testing/selftests/net/can/config
+> index e124727f63b64..660ddda142f0d 100644
+> --- a/tools/testing/selftests/net/can/config
+> +++ b/tools/testing/selftests/net/can/config
+> @@ -4,3 +4,5 @@ CONFIG_CAN_GW=m
+>  CONFIG_CAN_J1939=m
+>  CONFIG_CAN_RAW=m
+>  CONFIG_CAN_VCAN=m
+> +CONFIG_CAN_VXCAN=m
+> +CONFIG_NET_NS=y
 
 [Severity: Low]
-This is a narrow race with limited impact, but can the namespace
-comparison here be out of date by the time the frame is received?
+Should CONFIG_MODULE_UNLOAD=y be added to this fragment as well?
 
-vxcan_xmit() compares the two namespaces and sets can_gw_hops and
-can_iif, but netif_rx() only queues the skb on the per-CPU backlog. The
-namespace used for delivery is read later, in net/can/af_can.c:
+The reload of can_gw in test_vxcan_gw.sh depends on it. On a kernel without
+it, the J1939 tests load can_gw with the default of one hop, and then this
+removal fails:
 
-can_receive() {
-    ...
-	struct net *net = dev_net(dev);
-    ...
-}
+	if modprobe -q -r can-gw 2>/dev/null; then
+		modprobe -q can-gw max_hops=2 2>/dev/null
+	else
+		GW_MODULE=kept
+	fi
 
-The v2 changelog notes say that the peer is closed and synchronize_net()
-has run before its namespace and index change, and that netif_rx() drops
-frames for a device that is not running. That covers new frames, but
-does it also cover an skb that is already in the backlog?
+max_hops stays at 1 and test_no_return_to_sender() takes its
+"can_gw max_hops < 2" skip, which is the case the reload was added to avoid.
 
-For example, with both ends in namespace A:
+Other selftests such as bpf, ftrace and proc list this option in their config
+fragments.
 
-CPU0                                CPU1
-vxcan_xmit()
-  net_eq() is true, can_gw_hops
-  and can_iif are kept
-  netif_rx() queues the skb
-                                    __dev_change_net_namespace(peer, B)
-                                      netif_close(peer)
-                                      synchronize_net()
-                                      dev_net_set(peer, B)
-                                      peer->ifindex = new_ifindex
-process_backlog()
-  can_rcv()
-    can_receive()
-      dev_net(peer) is now B
+[ ... ]
 
-__dev_change_net_namespace() doesn't flush the backlog queues, and
-neither process_backlog() nor can_receive() checks netif_running(). If
-backlog processing is delayed long enough, for example in ksoftirqd, the
-frame enters namespace B with the hop count and can_iif from namespace
-A. A can-gw job newly created in B could then drop or misroute it.
+> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.sh b/tools/testing/selftests/net/can/test_vxcan_gw.sh
+> new file mode 100755
+> index 0000000000000..f930b987ed0a2
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.sh
+> @@ -0,0 +1,399 @@
 
-The same can happen when the peer moves from one foreign namespace to
-another, where can_iif holds the ifindex the peer had before the move.
+[ ... ]
 
-At worst this affects a few in-flight frames while an administrator
-moves the interface, and can_iif could already be stale before this
-patch. The new part is that can_gw_hops can now be stale as well, as it
-was always reset before.
+> +# add_pair NS NAME PEER_NS PEER_NAME - the end that is set up first only
+> +# transmits once the link watch has seen the carrier, so wait for it.
+> +add_pair()
+> +{
+> +	ip -n "$1" link add name "$2" type vxcan peer name "$4" netns "$3" &&
+> +		ip -n "$1" link set dev "$2" up &&
+> +		ip -n "$3" link set dev "$4" up &&
+> +		{ busywait "$WAIT_MS" link_up "$1" "$2" ||
+> +			{ echo "$2 has no carrier"; false; }; }
 
-Is this window considered acceptable? If not, where would be the right
-place to close it, in vxcan or in the generic namespace change code?
+[Severity: Low]
+Could a carrier timeout in add_pair() be reported as a failure instead of a
+skip?
+
+When the ip link add and both ip link set up commands succeed, vxcan support
+is present. If link_up() then does not see "state UP" within WAIT_MS,
+add_pair() returns the same status as for a failed ip link add.
+
+Every caller, for example test_forward_same_index() and
+test_hop_limit_in_one_netns(), turns that into:
+
+	log_test_skip "$name" "cannot create the interfaces"
+
+Would a regression in the carrier handling of vxcan_open() then skip all
+subtests with a misleading reason, rather than fail them?
+
+> +}
+
+[ ... ]
+
+> +# Removing can-gw removes the jobs of every namespace. From here only the
+> +# current namespace and the named ones can be looked at.
+> +no_jobs_anywhere()
+> +{
+> +	local list
+> +	local ns
+> +
+> +	"$test_dir/test_vxcan_gw" no-jobs || return 1
+> +	list=$(ip netns list) || return 1
 
 [Severity: Medium]
-Can this break existing loop-free setups that have both vxcan ends in one
-namespace?
+Can this silently delete existing can-gw jobs in unnamed network namespaces?
 
-With the default max_hops of 1, consider these two jobs:
+no_jobs_anywhere() looks at the current namespace and the names from
+ip netns list. Typical container namespaces and those made with unshare -n
+are not in that list, so the function returns 0 even when they have jobs.
 
-    can0   -> vxcan0
-    vxcan1 -> can1
+If can_gw was already loaded with max_hops < 2, the script then unloads it.
+Jobs hold no module reference, so the removal succeeds:
 
-The first job sets can_gw_hops to 1. vxcan_xmit() in drivers/net/can/vxcan.c
-now keeps that value because net_eq() is true, and the second job then deletes
-every frame:
+cgw_module_exit()
+  unregister_pernet_subsys(&cangw_pernet_ops)
+    cangw_pernet_exit_batch()
+      cgw_remove_all_jobs(net)	/* for every namespace */
 
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	if (csx->can_gw_hops >= max_hops) {
-		/* indicate deleted frames due to misconfiguration */
-		atomic_inc(&gwj->deleted_frames);
-		return;
-    ...
-}
+cleanup() restores only the module with max_hops=1. The lost jobs are not
+restored, and no warning is printed about them.
 
-Before this patch the unconditional reset let these frames through.
+The comment above no_jobs_anywhere() mentions the limited view, but the
+commit message says:
 
-If the first job has a private hop limit of 1, the second job drops the frame
-for any max_hops value, because can_can_gw_rcv() has already raised the
-counter to max_hops:
+    The test
+    therefore loads the module again with two hops when it finds no job,
+    and puts it back afterwards.
 
-	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
-		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
+Could the script avoid the reload when it cannot rule out such jobs, or at
+least tell the user about it? Could the commit message mention this loss?
 
-The commit message does say that a setup routing on both sides with the
-default of one hop stops forwarding. As the patch is also tagged for stable,
-is it intended that such setups stop forwarding after a stable update, with no
-error reported to the sender?
-
-[Severity: Low]
-Should the CGW_LIM_HOPS description in include/uapi/linux/can/gw.h be updated
-for this change? It currently says:
-
- * CGW_LIM_HOPS (length 1 byte):
- * Limit the number of hops of this specific rule. Usually the received CAN
-
-can_can_gw_rcv() in net/can/gw.c applies limit_hops only when the incremented
-counter is 1, that is, on the first can-gw hop of the frame. Since
-vxcan_xmit() no longer resets can_gw_hops within one namespace, a rule behind
-a same-namespace vxcan pair now ignores its configured limit.
-
-For example, with max_hops >= 3 and vxcan0/vxcan1 in one namespace:
-
-    can0   -> vxcan0
-    vxcan1 -> can1     with CGW_LIM_HOPS = 1
-
-The second job increments the counter to 2 and skips the limit, so the frame
-can be routed again after can1. The limit applied here before this patch.
-
-The commit message mentions that the private limit of the second job no longer
-applies. The uAPI text doesn't mention the first-hop restriction, though, and
-the netlink request is still accepted and dumped as if the limit were active.
-The CGW_LIM_HOPS text is also unchanged at the end of the series.
-
-> +		csx->can_iif = READ_ONCE(peer->ifindex);
-
-[Severity: Low]
-This isn't a functional problem, but does the kernel-doc of struct can_skb_ext
-in include/net/can.h still match this assignment in vxcan_xmit()? It says:
-
- * @can_iif: ifindex of the first interface the CAN frame appeared on
-
-When a frame crosses a network namespace, can_iif is now replaced with the
-ifindex of the vxcan peer. The field then holds the first interface since the
-frame last entered the current namespace.
-
-The uAPI text added later in the series by "can: gw: document
-CGW_FLAGS_CAN_IIF_TX_OK" describes the incoming interface that way, while
-include/net/can.h stays unchanged. Could the kernel-doc be updated to match?
-
-> +	}
+> +	while IFS= read -r ns; do
+> +		[ -n "$ns" ] || continue
+> +		ns=${ns% (id: *)}
+> +		ip netns exec "$ns" "$test_dir/test_vxcan_gw" no-jobs \
+> +			</dev/null || return 1
+> +	done <<< "$list"
+> +}
+> +
+> +# Leave can-gw as it was found. A job holds no reference to the module: jobs
+> +# that another process adds between the check and the removal are lost.
 
 [Severity: Medium]
-Does anything still stop a frame that circulates through can-gw jobs in two
-namespaces?
+Is it acceptable for the test to lose another process's jobs in this window?
 
-can_can_gw_rcv() in net/can/gw.c uses only can_gw_hops and can_iif to stop
-such a frame, and vxcan_xmit() now overwrites both on every namespace
-crossing.
+no_jobs_anywhere() checks the namespaces one after another, and nothing
+prevents a new job from being added before the module is removed:
 
-For example, with vxcan pairs (a1,b1) and (a2,b2) connecting namespaces A and
-B, and these jobs:
+test_vxcan_gw.sh                     other process
+no_jobs_anywhere()
+  namespace A has no job
+                                     adds a job in A, gets a success reply
+modprobe -q -r can-gw
+  cangw_pernet_exit_batch()
+    cgw_remove_all_jobs(A)
 
-    A: a1 -> a2
-    B: b2 -> b1
+This applies to the initial reload and to both branches in cleanup(). RTNL
+covers the removal itself, but not the interval between the userspace check
+and the removal.
 
-a single CAN frame sent by a local socket on a2 would do this:
+The commit message says the test must not run next to other tests that use
+can_gw. The check for the network namespace of init excludes
+run_kselftest.sh -n, but does anything exclude other users of the gateway?
 
-raw_sendmsg() on a2
-    can_iif = ifindex(a2), can_gw_hops = 0
+> +cleanup()
+> +{
+> +	# The timeout of the selftest runner sends SIGTERM more than once: a
+> +	# second one must not end the cleanup.
+> +	trap '' HUP INT TERM
+> +
+> +	# These two are all that is left: setup_ns removes the namespaces of
+> +	# the test before. It only notes a namespace once it is set up
+> +	# completely, so they are named here.
+> +	cleanup_ns "$NS_GW" "$NS_BOX"
+> +	case "$GW_MODULE" in
+> +	loaded)
+> +		no_jobs_anywhere && modprobe -q -r can-gw
+> +		[ ! -d /sys/module/can_gw ] ||
+> +			echo "WARNING: can_gw stays loaded, a job is in use"
 
-vxcan_xmit(a2), entering B
-    can_iif = ifindex(b2), can_gw_hops = 0
-    job b2 -> b1 passes both checks
+[Severity: Low]
+What happens here when ip(8) is missing or has no netns support?
 
-vxcan_xmit(b1), entering A
-    can_iif = ifindex(a1), can_gw_hops = 0
-    job a1 -> a2 passes both checks
+If can_gw was not loaded before, the script loads it with max_hops=2 without
+first checking that ip netns list works. setup_ns then fails and all subtests
+are skipped.
 
-vxcan_xmit(a2), entering B
-    same state as in the first round
+In cleanup(), no_jobs_anywhere() fails on the same command:
 
-The increment in can_can_gw_rcv() is discarded at the next crossing:
+	list=$(ip netns list) || return 1
 
-	ncsx->can_gw_hops = csx->can_gw_hops + 1;
+The removal is therefore not attempted, can_gw stays loaded with max_hops=2,
+and the message says that a job is in use although there is none.
 
-netif_rx() requeues the frame each time, so no recursion limit applies and the
-frame circulates until a job or an interface is removed or set down.
+Could the script check that ip netns list works before it loads the module?
 
-Before this patch can_iif kept the ifindex of a2, so job a1 -> a2 dropped the
-frame after one round:
+> +		;;
+> +	reloaded)
+> +		if [ ! -d /sys/module/can_gw ] ||
+> +		   { no_jobs_anywhere && modprobe -q -r can-gw; }; then
+> +			modprobe -q can-gw max_hops=1
+> +		fi
+> +		[ "$(cat "$MAX_HOPS" 2>/dev/null)" = 1 ] ||
+> +			echo "WARNING: can_gw is not back at max_hops=1"
+> +		;;
+> +	esac
+> +}
 
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
+[ ... ]
 
-Frames entering such a ring from another interface, such as a physical can0,
-could already loop before this patch. The new part is the lost termination for
-locally sent frames.
+> +GW_MODULE=kept
+> +NS_GW=
+> +NS_BOX=
+> +trap cleanup EXIT
 
-The commit message acknowledges this:
+[Severity: Medium]
+Can cleanup() run while an interrupted ip or modprobe command is still
+finishing in the kernel?
 
-    Until now the stale index stopped some of them; it no longer does.
+Only EXIT is trapped here. When a signal such as SIGTERM ends the script,
+bash does not wait for the foreground command before it runs the EXIT trap.
 
-Would it make sense to add a replacement bound, for example a count of
-namespace crossings that is carried over in the skb extension?
+tap_timeout() in kselftest/runner.sh nests two timeout commands, so SIGTERM
+can also arrive more than once. A repeated one may come in before cleanup()
+reaches its trap '' HUP INT TERM line.
+
+One possible sequence during the initial reload:
+
+modprobe -q -r can-gw                still in delete_module()
+SIGTERM
+cleanup()
+  /sys/module/can_gw still exists
+  modprobe -q -r can-gw              fails with -EBUSY
+  modprobe -q can-gw max_hops=1      skipped
+
+The first removal then completes and can_gw ends up unloaded.
+
+In a similar way, if cleanup_ns runs before an interrupted ip netns add has
+created the name, the namespace is left behind.
+
+The patch notes report leftovers in 2 of 30 interrupted runs. Could this
+window be the reason?
+
+Would something like this, set before any resource is acquired, make bash
+wait for the foreground command first?
+
+	trap 'exit 1' HUP INT TERM
 
 > +
->  	skb->pkt_type   = PACKET_BROADCAST;
->  	skb->dev        = peer;
->  	skb->ip_summed  = CHECKSUM_UNNECESSARY;
+> +if [ ! -d /sys/module/can_gw ]; then
+> +	GW_MODULE=loaded
+> +	modprobe -q can-gw max_hops=2 2>/dev/null
+> +	# not this test's module when the load failed or another process was
+> +	# faster and loaded it with the default
+> +	[ "$(cat "$MAX_HOPS" 2>/dev/null)" = 2 ] || GW_MODULE=kept
+
+[Severity: Low]
+Does a value of 2 show that this test loaded the module?
+
+If another process loads can_gw with max_hops=2 after the check of
+/sys/module/can_gw, this modprobe still returns success because the module is
+already loaded. The comparison matches, GW_MODULE stays "loaded", and
+cleanup() may unload a module that belongs to the other process.
+
+The comment covers only a competing load with the default value.
+
+The reload path below has a similar gap, as nothing checks who loaded the
+module after the removal. cleanup() may then put that module back to
+max_hops=1.
+
+Would modprobe --first-time help to tell these cases apart?
+
+> +elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere; then
+> +	GW_MODULE=reloaded
+> +	if modprobe -q -r can-gw 2>/dev/null; then
+> +		modprobe -q can-gw max_hops=2 2>/dev/null
+> +	else
+> +		GW_MODULE=kept
+> +	fi
+> +fi
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226213526.238269-1-benjamin.aregger%40kognetwork.ch
