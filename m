@@ -1,105 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798474082;
-	b=fe760fFQRYXla8Lp3hoiYB07qYdd9rutXa1tGw0bEG1wYOF/+He9HuSK8g4mvi91X66A
-	 OuLNVl4MRqjyt50NjKBaC4arbanN94nWpf/sSAJql8awFfcj0CSOSpvPfYaXAMJn2fMpp
-	 z0qVlu0BQ29MMtR10AlmpipSBoRqg33+H+l++/41I+QjOU565MM2G1xSiXkKeIj0pd6o8
-	 kKMjxnC0eKlDxcrDV25B5WZY3zyI/zA6YGXT2f5aVHideEgZmNyhyM9F06jCyDTbm7rSd
-	 v5UieHLysNs339ALrIbKhMijV3PyHcNm7um7xc0odJBPkdicqjhJW0ivgoW5Shgn1lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474082;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
-	b=G2j8RJ+ChXhXRryycVXenq+5GaCefH176w4yrhvPSn70HlIyEJRRzKWcQR/h005mbLli
-	 LB8rVI3ZnOOQ76hnXZtgwNBtsr0UUO0NeUxmkRXPydijulDmzjDFotFnWNLlmpDLifHms
-	 vY5/YoAODyuHW5vdI0jfRTav1GfYGQRf14cdyx8WoG/7cpEM597LiRLe4unc3P5Y6CFqB
-	 B1nLlAuZZcaqx5vGTSLk1JNgv4sC+WiBEEV6ILXVJm7UYUVQgTkgUQX2SapcKF9/J7ElZ
-	 /hzR1e6MSd+/UjdNz+89YW5GsdYUVynVV7773+OEyTwuxcgzRBOiRRnN1Adg1Si8+hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q/dX/toz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798474121;
+	b=bb9BZwez5CIqJYN1u5/rvg7v/lhV0DDuZeNYrCYwkhLcgtCYMlzqImtye4K2zSPqzE/v
+	 Q3cwzCF0nCKqmTxMVljMK8PgLd1PIVFZg4O3Ob/zkgraSS6zTSGUPr4x3TBzN1Y3dztm6
+	 4cZLyQqwnUXh8STx+IucB0xDPN3f30P0TWaQRqBT1rBmTeYInq/WzDx4MHy4JiSaMcCzA
+	 Z8ZnCq7+1mt3VRaUG0AZmiCK+B3Jz4Xy6uyOtTyvvA5B+a9KVzp3+tePvtnyZJ4z/7X7u
+	 /BQQ8Dg/rup0jc6+tpwQ/Uf0zwKveH3jnigIdlcPfwc31DjHBx2l/o5FQZ10UDqQgiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474121;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	b=GsZPVZJtXbKwcH8W4mtcsp/JvlO+jmqh4tktcjsBX4mK5TB2RSuCXbAlX+c+SUMmVJeI
+	 ZUA8L0bKh5nFr4gFnx6/mpGylshEfWFJ18d9aDG/7ls3uFLSig4lim2WW9DPSTLHS3R04
+	 3z/+aYlD/hZqSD9R+UNOEkZi3yIVqPKAmSV8HCXcklHJgUePeAM7k3j6JckM1n+HDJTst
+	 aataVwhOiUT9DAjG3dH3DvzefsDMYG6gvuSmM/XUzkUXL02+zTbjvbCOwcxPzPcx8uAJt
+	 MHZv+klAvAinaB7lnIN3DuUlg/cMeSmYG1dQEQIz3TtX6K+xlr+zHTRAjiuK7w5vhdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFBB606A335
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 16:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFBB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31F;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q/dX/toz
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681fc99628bso3702140d50.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 08:08:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798474081; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TXaI30nqVy2784OGyXiyQDSAHrQvm2wAeKbiCSeVZuQmi+h2aGK4TIqAcALCRZjlqU
-         QcfP9t8CdodXQ3abA5ByJe4fioQS9bwEA6HKm16wcvEUmBY5KmsHHtG3ecx82MI0nK7h
-         XUscqWrZlOGhkIVveKY6fylAbC1cgWR7fxFKYZe3Q7+ZHwGCitlOzJmL877wE45rLbk3
-         cXCqwXazmKy7Mc+7LMyQgcL7ffj/1s0rjMM0P2xJBI8GjfGsJy4o7+7yLpIVj8NwbnFd
-         Bkqo+fYkNyvUZAZFzRwdhga2e0aK6vrHDgaNoM7QXF24hcS//SFupOLpfhRS9ekKJCl0
-         ESXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
-        fh=2j46pvY7ZN4/YAZY8TdgXCNE9Sb6FLqimR0azpzTX8c=;
-        b=ns42D43tFVf5mciq87f0Gp+w4WLDimAs2/MYra2aH5bu9vMNfvS+yOQdN0TBi1WTd2
-         TLB+s0o+xP+y8wYsN8VBsoAmXipXY+rVFtcdwZHYrYG4M+IXvYUYOnkXQeJnI25DvS5F
-         O2JrW/Q6+aCI0D66naIdZkhdaSGLTXT8W9Ef+C9pjmVs9BvjCcw/AZ6RejQbfZxgdxZ9
-         Bv0JW0l0QEbZcaANbzQUf/9aEBxJQ+6PQOpzSfmV23YgYt/MoK+ynKlfV4gKPhXJyJwo
-         1TZdJSb3k6kUVfDW7nM4B3F4mkdz89Lkr6Yk6fhQCnkrNlZv526VYbrW8qaqlw3HfKLP
-         vwSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798474081; x=1799078881; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
-        b=Q/dX/toz2TAy9AtPxEGGhiuBR1ZKujlrkLhJiaTiV3RRstO3zrC8CEJM1RqJanA5tk
-         dR7QyQBh2N1csdtMHrTx5urxmuab3rUIMZ4/dnN6ENXPOGaTAAySAv9k587I45LqH3WN
-         7wMylWUaNOUCfP4ErL42IUDweL+MyyJoCt55qZD9jwzFE/7hM1ePDe7mCFqqUIFDKNNJ
-         3/QSJnW1Ej5qrPtpIuk5F/E631W1ZcllBmugaJDpseokUTQceN0gYtP4mIV/v8NEdeot
-         vCBquiCYYWmG5wKlAcn8A2qOfRWR9HNhnpb8VlBKzBYtMc1yMhe4XUjhwRCKyRG1Namn
-         eWYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798474081; x=1799078881;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kmiNkh1H40bApaOqY461SXywRi9MnaLTRwZEW5IiZkk=;
-        b=rYw7m7FY/m7a0voPmYyDIo4Xqju/dAIuYwLOIhyi81u+t6V+rw0PBbPU+uBxQxiSAr
-         eCiGa5myEFp/XaO3bZy8tQ788XbzrcCAyQ1VvEdjA5l89T+jJMw5dUPG9BaQCjCrpBpz
-         3KiXOOfYwta1vLkfW75O4OuezNPaIrNCgNf9vns/dLLKG89DhOzPnusObkMCyso8jftc
-         lyEPgq3/HQSyYp8cbv0u3mtRy5K4qd/TgPp67AGgH9POv/UyofF3RWC9Cano2tsiGGFy
-         uHIdAKs4kZiyKdkR69H+BodQVMrEtogTBtuPysHJDoRNVpEvwd4DZj/8Gn0BbqGYW+tl
-         CcWw==
-X-Forwarded-Encrypted: i=1; AL+hErHvuhz6eEnLAwPUzdqil7Ir+j0AFh2wLfBSVYZmdtSl72v0AiwTraf17zTqNwYGNujsUZY7syL7/DdqgGKQg40=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpaLMjJvYSU9m2a1eKcTu5PlJCU3u2iPi3hhUlidDv6zNa3je4
-	I+vU3q6UKMKMkVHIZ5mAqPop15p4OR747L6SIi8tk2inUDgLRpt15yNmFKONMj3/0L32jmENuy4
-	lutdr2YefvrbAKIu/xstWmHHcFjPj868=
-X-Gm-Gg: AZFdTZcUU1IFZeycEd3TnyVf5N4UPZpQvfaaQ47iJd83Pro92jdL2DZtvY7EtQW2IBy
-	Jy+TiugykIfvKyZSUuEoa/Kja6yMrLZZDHzSWjP7STh6szS2IVJyZ2gQd68kh6n8DmvtuSYoIwy
-	xsFRgggQmXIWIYlYE08ERWu4OKaoGA6Zbul04oC2RSGEQIhdusFgkcKqNNrp5pP/PjWkD/GaT0M
-	rHYICglGegp0WWAUnTckJsjqWPy4V6mnRb3Ueh+QQRbpR+hT58VVppjeBf5O7effKbfuexhjqG+
-	JUTlCqU8H2XnMqPUWusY8MkHKZPXrENfOT6A3lCA3KnzQ0ixCri2NLhWGj+51ha3az8S+lXieFa
-	VTIwdpHV8B4oDY4HLid9Dhb24FFHTRKenc2xpDueUa4re4Djwe+JRSEuj89z3OjALMi7g3Pherx
-	2FglpFxtrYMj/dqGDKMSdtPANwtVi+TRrs1IxfBu1l4x29S63znoSBlnJVKMaN1L5fYp9ETs0ih
-	ywiuZFSiqDAidgE99pX1UlJMajL8yxewAaByw==
-X-Received: by 2002:a05:690e:4008:b0:682:230e:4a72 with SMTP id
- 956f58d0204a3-682230e543cmr5551831d50.46.1798474080997; Mon, 28 Dec 2026
- 08:08:00 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 08:07:59 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 07:51:51 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2471F000D9;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474121;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dvueAoCV61o+EaX2smXrb3LfYwmbL3ZMXBMoDm9yPGPP6Su2A9EAaRb7eLsRwEVUJ
+	 TaqlIYshOK0vWeM7+0J+oaIGUJhWzpt1d19WG7Jnrh1IlI5O/hfNuzVXrhKK9n99pP
+	 T4tcqwpYWCc/K+r4bKlDSm4fqLdzsy9gm1tsiBadQh5IuFhMTIQAg5lXn3uRwVCTh+
+	 N5WA0O1xzXveSxg097xfaafi03w9g45gjUaOSdAIYoBB+JK5Dkjky31Es5pXL0kxx1
+	 yAh0+H8aQ91rvq2uS5cHNFTJUtWZZTfL9EOMTaJIQGjoOmNFMa4ey1vhgG/MW9M1ky
+	 MIwutVtKy0kQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xiDH4-0000000Fy0m-2RO9;
+	Mon, 28 Dec 2026 16:08:38 +0000
+Date: Mon, 28 Dec 2026 16:10:54 +0000
+Message-ID: <87pkulmlm9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,48 +90,127 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 01:21:08 -0800
-In-Reply-To: <azIdTM-2aZLPJJRw@fedora>
-References: <20261225073156.968-1-goodmandqp@gmail.com> <azG8OiL4ZLm4ZtL3@fedora>
- <CABgadCtE=e8zyBrmR+kPamX=6h4eguf+dVCmm+qPBKrTJhTobA@mail.gmail.com> <azIdTM-2aZLPJJRw@fedora>
-From: qipeng ding <goodmandqp@gmail.com>
-Date: Mon, 28 Dec 2026 08:07:59 -0800
-X-Gm-Features: Aa3M54rtQG-k8vpg3x3rd7To2VNPcK8nhCrbWZl2Jn513b7bw0oIflnR8X6dxB4
-Message-ID: <CABgadCtFeUjtZSiFkTxs54A0oG-_cwEg9o_LjStVEZjQyEMJnw@mail.gmail.com>
-Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
- within route count groups
-To: hangbin.liu@linux.dev
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, shuah@kernel.org, fmancera@suse.de, kuniyu@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, Dec 28, 2026 at 04:26:52PM +0800, Hangbin Liu wrote:
-> Please do not reply as a new standalone email. The reviewer's reply may
-> contains context information.
+On Mon, 28 Dec 2026 07:04:12 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64-bit multiplication can wrap for a far-away deadline, such as an
+> all-ones CVAL. This can produce a short timeout or zero for an unexpired
+> timer. The nanoseconds may also not fit in a ktime_t.
 
-Sorry, Hangbin. I left out your comments in my last reply and made
-the discussion harder to follow.
+Why does it matter that this does not fit ktime_t? Don't you think it
+is valuable to explain it?
 
-> In that case, you can add a log_test after each check_rt_num. e.g.
+> 
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result so that it is nonzero for an unexpired timer and can
+> be added to the current time. Preserve the existing conversion for
+> ordinary deadlines.
 
-Agreed. A separate log_test() with a descriptive name after each
-check_rt_num() would also show exactly which count failed.
+What is ordinary? Do you mean non-overflowing?
 
-> But your patch only reset RET before each check_rt_num, which doesn't resolve
-> the problem.
+> 
+> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 9 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..da5546f 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
+>  static unsigned int host_ptimer_irq;
+>  static u32 host_vtimer_irq_flags;
+>  static u32 host_ptimer_irq_flags;
+> +static u64 cyc2ns_max_cycles;
 
-In v1 I removed the reset on success inside check_rt_num() and reset
-RET once per group. That still left several checks sharing one result.
-Your approach is simpler and keeps the helper unchanged.
+So here's a nice global variable...
 
-Ido, I was wrong to include the Fixes tags for a test improvement.
-I've only run the isolated checks so far. I'll drop all three tags
-and run the full fib_tests.sh on both regular and debug kernels with
-ipv6toolkit installed before posting v2 after net-next reopens.
+>  
+>  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
+>  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
+> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
+> +				    u64 cycles, const struct timecounter *tc,
+> +				    u64 max_cycles)
 
-Thanks,
-Qipeng Ding
+... and here's a seemingly unrelated parameter...
+
+> +{
+> +	const struct cyclecounter *cc = tc->cc;
+> +	u64 ns;
+> +
+> +	if (cycles <= max_cycles) {
+> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
+> +					 &timer_ctx->ns_frac);
+> +	} else {
+> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
+> +
+> +		/*
+> +		 * A far away deadline, for which cyc2ns() would overflow. Do
+> +		 * the multiplication wide instead, once the cycles have been
+> +		 * limited so that the result fits in 64 bits.
+> +		 */
+> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
+> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
+> +	}
+> +
+> +	/* An unexpired timer must not look expired, nor overflow a ktime_t */
+> +	return clamp_t(u64, ns, 1, KTIME_MAX / 2);
+> +}
+> +
+>  static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  				     u64 val)
+>  {
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+> -	if (now < val) {
+> -		u64 ns;
+> -
+> -		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> -					 timecounter->mask,
+> -					 &timer_ctx->ns_frac);
+> -		return ns;
+> -	}
+> +	if (now < val)
+> +		return kvm_counter_cycles_to_ns(timer_ctx, val - now,
+> +						timecounter, cyc2ns_max_cycles);
+
+... and the parameter can only take the global variable...
+
+>
+>  	return 0;
+>  }
+> @@ -1454,6 +1475,10 @@ int __init kvm_timer_hyp_init(bool has_gic)
+>  		return -ENODEV;
+>  	}
+>  
+> +	/* The most cycles that cyc2ns() converts without overflowing */
+> +	cyc2ns_max_cycles = div_u64(U64_MAX - timecounter->mask,
+> +				    timecounter->cc->mult);
+> +
+
+... which takes a single possible value.
+
+This is all in great taste.
+
+	M.
+
+-- 
+Jazz isn't dead. It just smells funny.
