@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454371;
-	b=AohnMWwLNVlxwu2quW9QolopKHh3BFIp0g+gbOK3Eu2Hb0W8SuXIFGW5R9S0cxBSuz/M
-	 Fd8DaVp6GU65gJQ5KgA668tFUts/FiF7ozcIZbdb7151n/j6kRonwFmwZCJDpudtuvzMc
-	 vqycRxvHsDh/no2ZCP7HWiyzwb1RMFlu4+kqWkziYhlueMDBc1Vz9tNxWdyN+5xOyu0/U
-	 YYy59+dhtCty7Yrh6lQ8CiBz8Y366ft9L+/jbKoN8XVPZ0Gf3eO6BM81kqHpCc9kgqspX
-	 ehYEb23J0Y3n6yx5tzyESiOOmGhFGJeQLpSBrSQjDTT340lk87pi/SxhNM1+dUG0AJA==
+	t=1798454388;
+	b=X7JF5GHTu92aE+x4od0EVeVhKWEl00szFy0L+Fe8fATByQ3Oo0qC9ph+Ow0P87LXI+Ot
+	 FLLQNjeQBNr2RWajVN7AqNSJjGn4PKEydJAKl9GYCuhJ/5MmvpNW5gAcbpGbAJQO9QoEV
+	 VqThX+YPRZnJqP5zEkKYbXluGXiUq76BO66+DRP86K7n2+i2U5wvuE4XnascfbJ8Sbpww
+	 Ug+ZiJm+zu3eZuB1ASyUfvuX4gFPBWx9lPBNjkcsKaPhehh6IlSlll85b9MkJ70EueLEm
+	 6ytx9RnlWxzbwL7jHTVm1O7s6GIrp6qptsFKhE9e04DShaWO/uiKKAJte5/BWeUAO3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454371;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ts1NBQpI/lL96Y6Rypf+Z4ydt0AQ1jYcTSuMW1rpcjA=;
-	b=Tjdrs8/SwpbG8BNOrOxaa4UjGK6CuQbj63vU5VFWRFyBJd4TH+7CuyaWrAf/o5SB3Oj7
-	 dXIVSf5doZgaWOfgW+8fLroyNp/vVSYi4uuhH1gBfg2A0ZWdIiB7g/28LUOp3mdD/I2ip
-	 kVZ/gdxlwTPkISlPbztqbtyv2X1kM09arPyCUPC5L2B6p50/ndz+/0Vf4uW4WmnuaM1yr
-	 ChtSiShG3EbCxKrTI8MJ/OR/EeRq8b2UlYI2TrGcs5emWZQ2Gqm4R4AF1xP4qUN96t+aP
-	 OryuS0JtP8Oq1GXwiEllyEA95N/wIxFcFtbYJuRdyKjQWjYmeHyFYU1rreJeoAJUDIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454388;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=k/Ihzy80fbMDzjaTr8kB571OTp+0IOmIz/Xe0yjNWrc=;
+	b=LFxXOu87EnhPtziEjixy9WEkS5ax8CFDTqnctacpokRhQ8UWPxxob6AuQb8TaARknxjN
+	 nAXwVFsgj0e4Z+77HCM0w0qraFbK+25VxqEuCTZyHrl6FTJI9ODvQPbx5dTZb62ogtwLc
+	 wchfwaqtLOy6Mr9jmGLspBaITLsYG0OYQ7ieSm9npqPr/DJ9AJCjbHvAja9UNTR9es59E
+	 5WVx5qgFk8kthcLbIa4GHVS7oBZO/mEqea5foBu3QKdXowbazc1inAAytalP3DomT8P1q
+	 9sDsqilJHeE98M0b0EvYmGBiMX2iEMRHh9F1zKrwebXvdT0kBMiHPW3nJbiM/Iat9JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aG/zaGU4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=Tsy6G7Ha;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D610C606A682;
-	Mon, 28 Dec 2026 10:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE33606A31F;
+	Mon, 28 Dec 2026 10:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE33606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG/zaGU4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41D41F000E8;
-	Mon, 28 Dec 2026 10:39:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454371;
-	bh=Ts1NBQpI/lL96Y6Rypf+Z4ydt0AQ1jYcTSuMW1rpcjA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aG/zaGU4pL8m4f3o/SGxFqgGN4VxFL8a2mIStuNXvWRo4oNXLR8BA56q+gaQilsYA
-	 TR2OFS8ri59wZ3u+NtfYAW4+EU3wc8NZnBMFFKqIGriExrrymStKn6bLKRZs48ymEk
-	 E8mx7HHJXOlrZzUNdGMGRRGWtNK/YMd5PG/bKlCi0uRGQduLZ/3ccddpKCJceMuLO9
-	 BbEr7WsPUpY+iF+4QoXejFzZ09aGwljRTlDkwOg9g0HlF81uM1bm5ZKH6r0S41bqry
-	 3zndkPDre1yq+YPddxePW578pQ4qJ1KbXH6IRmy1y0SQ2oTxPMjCcbYr640v4CThH6
-	 NQPyOFOrBMtpQ==
-Subject: Re: [PATCH can v4 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Mon, 28 Dec 2026 10:39:30 +0000
-Message-ID: <179845437051.3130.2933305664925447858@kernel.org>
-In-Reply-To: <20261226213526.238269-4-benjamin.aregger@kognetwork.ch>
-References: <20261226213526.238269-4-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=Tsy6G7Ha
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=k/Ihzy80fbMDzjaTr8kB571OTp+0IOmIz/Xe0yjNWrc=; b=Tsy6G7HaugYU
+	qo9jImTyXTAggUtFFa2lF6CfBeg1AUS5g31u7NI3dULxa7OClNHjDWa4vzqoJoHDeU2HL801LNBsQ
+	coaDh73bQH1zNInKW8yVJyCU9UHIHgDNfasCNIG7YDe+jTdJyJr1FQ+OY9psEch9aHu95mb9iHUdf
+	fgJMxVDJ5GKGRRdbS9uXjQJw6DxAyV9GL/1HbQMssUg/FQvyl0eA1heW1Mzhe2MRu7dgnfMIhaVle
+	5izMVBercONm+qljqGaOVBervdhxhH45EOXlpJ6QtrL6TOIrFp+tFibpQyjAOSVl3lF4Jb1aXL4OC
+	HkxRBYQJp+J3cfU2nJwCgg==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xi88U-00BxQn-0y;
+	Mon, 28 Dec 2026 11:39:37 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: shuah@kernel.org,
+	kees@kernel.org,
+	akpm@linux-foundation.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Aleksei Oladko <aleksey.oladko@virtuozzo.com>,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Subject: [PATCH v2] selftests: do not override CFLAGS set by the build environment
+Date: Mon, 28 Dec 2026 12:39:36 +0200
+Message-ID: <20261228103937.3796930-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,93 +66,223 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
 
-Low priority / nit picks for your consideration:
+Some kselftests Makefiles assign CFLAGS using 'CFLAGS=...'
+which overrides any CFLAGS provided by the build environment.
 
-- [Low] The new CGW_FLAGS_CAN_IIF_TX_OK text in
-  include/uapi/linux/can/gw.h says that without the flag "the rule skips…
+If the environment set flags, overriding CFLAGS may result in
+inconsistent compiler and linker options and cause build failures,
+for example when building PIE binaries:
 
---
+  # export CFLAGS="-fPIE"
+  # export LDFLAGS="-pie"
+  # make -C tools/testing/selftests/ TARGETS=mount_setattr
+  make: Entering directory '/build/kernel/tools/testing/selftests'
+  make[1]: Entering directory '/build/kernel/tools/testing/selftests/mount_setattr'
+    CC       mount_setattr_test
+  /usr/bin/ld: warning: -z pack-relative-relocs ignored
+  /usr/bin/ld: /tmp/ccikConN.o: relocation R_X86_64_32 against `.rodata.str1.8' can not be used when making a PIE object; recompile with -fPIE
+  collect2: error: ld returned 1 exit status
+  make[1]: *** [../lib.mk:222: /build/kernel/tools/testing/selftests/mount_setattr/mount_setattr_test] Error 1
 
-can: gw: document CGW_FLAGS_CAN_IIF_TX_OK
+Fix this by appending to CFLAGS using 'CFLAGS+=' instead of
+overriding them.
 
-This commit documents the CGW_FLAGS_CAN_IIF_TX_OK flag in the can-gw uapi
-header, including that routing loops across network namespaces are not
-detected. It also updates the comment in vxcan_xmit() to name every field
-that is changed in the copied skb extension.
+The fix is not applied to the Makefiles in x86, riscv, mm, arm64
+and powerpc as they fully define their flags.
 
-> diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
-> index e4f0957554f37..bfbbea179348a 100644
-> --- a/include/uapi/linux/can/gw.h
-> +++ b/include/uapi/linux/can/gw.h
-> @@ -177,6 +177,14 @@ enum {
->   * load time of the can-gw module). This value is used to reduce the number of
->   * possible hops for this gateway rule to a value smaller then max_hops.
->   *
-> + * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
-> + * Allow sending a CAN frame back to its incoming interface, the first one
-> + * it appeared on since it last entered this network namespace. Without this
-> + * flag the rule skips such frames without counting them, and a rule with the
-> + * same source and destination interface is rejected. A frame that enters
+Signed-off-by: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+---
 
-[Severity: Low]
-This isn't a functional problem, but is "skips such frames without counting
-them" accurate for all of these frames?
+Notes:
+    Changes in v2:
+    - Rebased on current mainline: ipc and mount_setattr changed their
+      CFLAGS lines since v1; same change otherwise.
+    - Link to v1: https://lore.kernel.org/all/20260306002100.519673-1-aleksey.oladko@virtuozzo.com/
 
-In can_can_gw_rcv(), two counted checks run before the can_iif check:
+ tools/testing/selftests/efivarfs/Makefile             | 2 +-
+ tools/testing/selftests/exec/Makefile                 | 2 +-
+ tools/testing/selftests/firmware/Makefile             | 4 ++--
+ tools/testing/selftests/ipc/Makefile                  | 4 ++--
+ tools/testing/selftests/mount/Makefile                | 4 ++--
+ tools/testing/selftests/mount_setattr/Makefile        | 2 +-
+ tools/testing/selftests/move_mount_set_group/Makefile | 2 +-
+ tools/testing/selftests/resctrl/Makefile              | 2 +-
+ tools/testing/selftests/safesetid/Makefile            | 2 +-
+ tools/testing/selftests/signal/Makefile               | 2 +-
+ tools/testing/selftests/timens/Makefile               | 2 +-
+ tools/testing/selftests/tty/Makefile                  | 2 +-
+ tools/testing/selftests/vDSO/Makefile                 | 2 +-
+ 13 files changed, 16 insertions(+), 16 deletions(-)
 
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	if (csx->can_gw_hops >= max_hops) {
-		/* indicate deleted frames due to misconfiguration */
-		atomic_inc(&gwj->deleted_frames);
-		return;
-	}
-
-	if (!(gwj->dst.dev->flags & IFF_UP)) {
-		atomic_inc(&gwj->dropped_frames);
-		return;
-	}
-
-	/* is sending the skb back to the incoming interface not allowed? */
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-    ...
-}
-
-For example, take the default max_hops of 1 (CGW_DEFAULT_HOPS) and these two
-rules:
-
-  can0 -> can1 with CGW_FLAGS_CAN_ECHO
-  can1 -> can0 without CGW_FLAGS_CAN_IIF_TX_OK
-
-A frame received on can0 is sent on can1 with can_gw_hops = 1 and can_iif
-still set to can0. Its echo on can1 then matches the second rule, whose
-destination is the incoming interface of the frame.
-
-Wouldn't that frame hit the max_hops check first and be counted in
-deleted_frames, which cgw_put_job() reports to userspace as CGW_DELETED? If
-hops remain but the destination is down, it would be counted in
-dropped_frames instead.
-
-The hop limit check also doesn't look at the flag, so setting
-CGW_FLAGS_CAN_IIF_TX_OK alone would not get the frame in this example sent
-back to can0.
-
-Could the text say something like "skips such frames without counting them,
-unless the hop limit is reached or the destination is down", and also note
-that max_hops applies regardless of the flag?
-
-> + * another namespace via vxcan starts there with a new incoming interface and
-> + * hop counter. Routing loops across namespaces are therefore not detected.
-> + *
-
-[ ... ]
-
+diff --git a/tools/testing/selftests/efivarfs/Makefile b/tools/testing/selftests/efivarfs/Makefile
+index e3181338ba5e..f6c412059af3 100644
+--- a/tools/testing/selftests/efivarfs/Makefile
++++ b/tools/testing/selftests/efivarfs/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-CFLAGS = -Wall
++CFLAGS += -Wall
+ 
+ TEST_GEN_FILES := open-unlink create-read
+ TEST_PROGS := efivarfs.sh
+diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
+index 607f5ecd9d76..5ce8e2fba79b 100644
+--- a/tools/testing/selftests/exec/Makefile
++++ b/tools/testing/selftests/exec/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
+-CFLAGS = -Wall
++CFLAGS += -Wall
+ CFLAGS += -Wno-nonnull
+ CFLAGS += $(KHDR_INCLUDES)
+ 
+diff --git a/tools/testing/selftests/firmware/Makefile b/tools/testing/selftests/firmware/Makefile
+index 7992969deaa2..dd9acf972cf5 100644
+--- a/tools/testing/selftests/firmware/Makefile
++++ b/tools/testing/selftests/firmware/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ # Makefile for firmware loading selftests
+-CFLAGS = -Wall \
+-         -O2
++CFLAGS += -Wall \
++          -O2
+ 
+ TEST_PROGS := fw_run_tests.sh
+ TEST_FILES := fw_fallback.sh fw_filesystem.sh fw_upload.sh fw_lib.sh
+diff --git a/tools/testing/selftests/ipc/Makefile b/tools/testing/selftests/ipc/Makefile
+index 930a334747a6..bb0a88a7ddb6 100644
+--- a/tools/testing/selftests/ipc/Makefile
++++ b/tools/testing/selftests/ipc/Makefile
+@@ -3,11 +3,11 @@ ARCH ?= $(shell uname -m 2>/dev/null || echo not)
+ override ARCH := $(shell echo $(ARCH) | sed -e s/i.86/i386/)
+ ifeq ($(ARCH),i386)
+         override ARCH := x86
+-	CFLAGS := -DCONFIG_X86_32 -D__i386__
++	CFLAGS += -DCONFIG_X86_32 -D__i386__
+ endif
+ ifeq ($(ARCH),x86_64)
+         override ARCH := x86
+-	CFLAGS := -DCONFIG_X86_64 -D__x86_64__
++	CFLAGS += -DCONFIG_X86_64 -D__x86_64__
+ endif
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+diff --git a/tools/testing/selftests/mount/Makefile b/tools/testing/selftests/mount/Makefile
+index 2d9454841644..38361a896363 100644
+--- a/tools/testing/selftests/mount/Makefile
++++ b/tools/testing/selftests/mount/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -Wall \
+-         -O2
++CFLAGS += -Wall \
++          -O2
+ 
+ TEST_PROGS := run_unprivileged_remount.sh run_nosymfollow.sh
+ TEST_GEN_FILES := unprivileged-remount-test nosymfollow-test
+diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
+index 2e5b16fcdf10..66e1a0d893b4 100644
+--- a/tools/testing/selftests/mount_setattr/Makefile
++++ b/tools/testing/selftests/mount_setattr/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
++CFLAGS += -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
+ 
+ LOCAL_HDRS += ../filesystems/wrappers.h
+ 
+diff --git a/tools/testing/selftests/move_mount_set_group/Makefile b/tools/testing/selftests/move_mount_set_group/Makefile
+index 94235846b6f9..8771a5491ea3 100644
+--- a/tools/testing/selftests/move_mount_set_group/Makefile
++++ b/tools/testing/selftests/move_mount_set_group/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2
++CFLAGS += -g $(KHDR_INCLUDES) -Wall -O2
+ 
+ TEST_GEN_FILES += move_mount_set_group_test
+ 
+diff --git a/tools/testing/selftests/resctrl/Makefile b/tools/testing/selftests/resctrl/Makefile
+index 984534cfbf1b..1d566a91faa7 100644
+--- a/tools/testing/selftests/resctrl/Makefile
++++ b/tools/testing/selftests/resctrl/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ 
+-CFLAGS = -g -Wall -O2 -D_FORTIFY_SOURCE=2
++CFLAGS += -g -Wall -O2 -D_FORTIFY_SOURCE=2
+ CFLAGS += $(KHDR_INCLUDES)
+ 
+ TEST_GEN_PROGS := resctrl_tests
+diff --git a/tools/testing/selftests/safesetid/Makefile b/tools/testing/selftests/safesetid/Makefile
+index e815bbf2d0f4..d3811515d8e3 100644
+--- a/tools/testing/selftests/safesetid/Makefile
++++ b/tools/testing/selftests/safesetid/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for SafeSetID selftest.
+-CFLAGS = -Wall -O2
++CFLAGS += -Wall -O2
+ LDLIBS = -lcap
+ 
+ TEST_PROGS := safesetid-test.sh
+diff --git a/tools/testing/selftests/signal/Makefile b/tools/testing/selftests/signal/Makefile
+index e0bf7058d19c..6c437f95132d 100644
+--- a/tools/testing/selftests/signal/Makefile
++++ b/tools/testing/selftests/signal/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-CFLAGS = -Wall
++CFLAGS += -Wall
+ TEST_GEN_PROGS = mangle_uc_sigmask
+ TEST_GEN_PROGS += sas
+ 
+diff --git a/tools/testing/selftests/timens/Makefile b/tools/testing/selftests/timens/Makefile
+index f0d51d4d2c87..357077792395 100644
+--- a/tools/testing/selftests/timens/Makefile
++++ b/tools/testing/selftests/timens/Makefile
+@@ -1,7 +1,7 @@
+ TEST_GEN_PROGS := timens timerfd timer clock_nanosleep procfs exec futex vfork_exec
+ TEST_GEN_PROGS_EXTENDED := gettime_perf
+ 
+-CFLAGS := -Wall -Werror -pthread
++CFLAGS += -Wall -Werror -pthread
+ LDLIBS := -lrt -ldl
+ 
+ include ../lib.mk
+diff --git a/tools/testing/selftests/tty/Makefile b/tools/testing/selftests/tty/Makefile
+index 7f6fbe5a0cd5..e9c22dafe5e1 100644
+--- a/tools/testing/selftests/tty/Makefile
++++ b/tools/testing/selftests/tty/Makefile
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
+-CFLAGS = -O2 -Wall
++CFLAGS += -O2 -Wall
+ TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test
+ LDLIBS += -lcap
+ 
+diff --git a/tools/testing/selftests/vDSO/Makefile b/tools/testing/selftests/vDSO/Makefile
+index 1af346ac8708..6935fa80a73c 100644
+--- a/tools/testing/selftests/vDSO/Makefile
++++ b/tools/testing/selftests/vDSO/Makefile
+@@ -11,7 +11,7 @@ TEST_GEN_PROGS += vdso_test_correctness
+ TEST_GEN_PROGS += vdso_test_getrandom
+ TEST_GEN_PROGS += vdso_test_chacha
+ 
+-CFLAGS := -std=gnu99 -O2 -Wall -Wstrict-prototypes
++CFLAGS += -std=gnu99 -O2 -Wall -Wstrict-prototypes
+ 
+ ifeq ($(CONFIG_X86_32),y)
+ LDLIBS += -lgcc_s
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226213526.238269-1-benjamin.aregger%40kognetwork.ch
+2.56.1
+
