@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440608;
-	b=3ptOUUc5JSp03Hsq6JfWWSZqzVjEawJozhBVDlDmJVV05jk4utvUdIrGROXUdbu9K2Ea
-	 Gxdg4W+JIFog2HJ21C/lUbEn6fehogEGJkNcDw3e2lq0as/ZEc47K7FCEUWMroPK8o85V
-	 WOofkeI5wZqleQ4n2CpV3AUs3vY5z4xn5Tw3frFSgMdtxbIBTY/OGK9fj639XvP6+LAVM
-	 fn4uFPw8VxAWaFlfwpHHyaIuhiQD+NNoXx29X5HFWIRwUqsVmHuOXFd9PDEyU8XaWNYIt
-	 RFBOqRvn8bvHfSUiT3E/N/2tjkyx3x0FIv8fJ6ULdhZgNdWTyuGIUuGBEMNhwqJtxOA==
+	t=1798440792;
+	b=Kxgx8oJCa3jFXlfVG9UW52IZ9iGz8q7L3UcVUOYg0tBuXyMrh33n5dp4JeVTXtGr2qx7
+	 WIKOCwYsj1pP7Uvly/JS7JQciUqmSeqqIt2lI7gC3lGrpeZAyksLfICUSN7nRDXc3jaSG
+	 O+HSQVnkt0HUz0Dz3SgAy6Mv3CWghbRoNnJegjby5J5Kw0YbvFwJxIbpVBCYeQOp+o2P0
+	 mjqlPx2+mQ552oua0QUkLrgXWnyF0kTQkZWTU6X91tzQ5RAIijDlzXs/6tyxlGZnKE/51
+	 yRrAPpraMqpD+XJFp6INZcAQMAcic98eTr9KR2LEfEy7lgDjamZvwpQaycU834UF3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440792;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wPGCyk7iaYjUg5nA7anQCp1jN6DWahMaf8+OGH7SClo=;
-	b=RGZwD19D3Qa+3xoxcCYrL3A0U/qN+j62nln4/0agcyjQS10yW8LNUBjaVPDZqC3MUer7
-	 TG8bIQTAcwUVVPhuocj0X7HmPhp11dQppgkThk5i7aANZoFMzJ6EFToAUKeGaU+Wz/4iJ
-	 Ki2uoHknWZon8oiFYANIFJ5In317IGKkuXEkbKylnd525jrgs6m+4bGb26C/jkCyWiC0l
-	 9BVoPJL7pyDIust61UHp8BY/RNBLzs8jyIb2hoTVMdG1zYMg4UdhDxC4CjGdf5C3FDlAt
-	 4kc2R4TfjRj4z8j2BtUjtTqfoUCEwA4kO+WmeV4blNv2Pn95HmSuCOv81X35+caPN6g==
+	bh=OP1zU2RkNT5SCvD+5M0ZqWtQvvK1sdL5eRX6+bKvEZY=;
+	b=eSzPWn2hlESdX2Hj5vh3xk7fyZN0JBPoxnjZPjtHMb9Bd+p5erA8DSnYr4sHY/sIKwUm
+	 mNu32MijnmP9lZ1zXep2MkOZntoXYrqAE4l95E62YxSLgYo2XZY80cRPC+71tA9+u5qi4
+	 uCL8Ae4QAsNPXMkiwXO0Cd6/VwinfXTx5OLXfIVByi7SILYGsxCi6vRMyVt35ahppR8QT
+	 Tk7WdDFGlgk2LRr2bD4zdpnNFX0k3W9tyxuJnUxCTivqywCG3gJvS3rYK8PHawm9BpYlT
+	 XTGTyvmZdtHvJL6a+5Qw3TYOxgUqknuJhRE3yHtA/ePa/49M/eUzpTfkxA1rRGl7DYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKMqArxf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3In8V18;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58727606A68D;
-	Mon, 28 Dec 2026 06:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E89606A31F;
+	Mon, 28 Dec 2026 06:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKMqArxf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640F31F000DB;
-	Mon, 28 Dec 2026 06:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3In8V18
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8661F000DA;
+	Mon, 28 Dec 2026 06:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798440607;
-	bh=wPGCyk7iaYjUg5nA7anQCp1jN6DWahMaf8+OGH7SClo=;
+	s=k20260515; t=1798440791;
+	bh=OP1zU2RkNT5SCvD+5M0ZqWtQvvK1sdL5eRX6+bKvEZY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hKMqArxfrt32e/Ocv8ZvebdsHR7MYAmynkFVOyoxEcyEDIuDE75H3sVF8MbJ3ku7K
-	 qlNi+i7Qmuldy05Ial+GDx1PUCuPe1U8eJcCV6Udn1kN4NLD9HYjDRTZoiR+UDBy1R
-	 /MMLGDYGqk9uVEqFrU/Fd5Vm8OViNVgAemsFA1xAgncaOdbtizwIhtvoUjugjw0N6X
-	 lo/gld+FHNaC2Vodx3nMJXfImG9U6XegGjgSrtx4N8ZUOSrbFHwS9iEBHPf89YmhKz
-	 CBdXKe+2zsZ7RaTVIg7NcQMJzaKcuaC9qhplGAJL+Rgar6hX6n8vcmmDK0nHiU5LZu
-	 dSR0dxkZHirEg==
-Subject: Re: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
+	b=N3In8V18zZltwkEnHh+TZzpSEAYOA18UJKjjI5NHikDuVJRqyKIIyccAeZbnIL4M4
+	 b/LX6GDuKhZhZGYXE5Y6LNI1s7FMjgAMzPDp0niCSAqAr9ZgWuLv1NkVtie5fUPB1v
+	 0WlitRXEiAiRKgW/llvXC73ZZctMYdWGV+Qh6sIjS3BV0Mk/1kLjRD0omfxOuKkf24
+	 rUnjY0wpQq8SXCauwfvj5/GofjMEOkXCtw0HhO/BR6XjSX607U5r7s6kx8JK0CTC47
+	 P81bDyJD+JIoaNjEswLye6v6bzlSv8IZGTQEz+IMuvzLr6c1DKg/5NNf59YrNt7OGm
+	 0+1fZ/GNVxMrg==
+Subject: Re: [PATCH net v9 1/4] net: openvswitch: read the datapath features
+ once when sending an upcall
 From: netdev-bot+sashiko@kernel.org
-To: goodmandqp@gmail.com
-Cc: netdev@vger.kernel.org, hangbin.liu@linux.dev,
- linux-kselftest@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org
-Date: Mon, 28 Dec 2026 06:50:06 +0000
-Message-ID: <179844060699.179043.2237876538946117834@kernel.org>
-In-Reply-To: <20261224065001.652-1-goodmandqp@gmail.com>
-References: <20261224065001.652-1-goodmandqp@gmail.com>
-X-sashiko-severity: Medium
+To: houminxi@gmail.com
+Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
+ dev@openvswitch.org, echaudron@ovn.org, edumazet@kernel.org, horms@kernel.org,
+ i.maximets@ovn.org, i.maximets@redhat.com, jesse@nicira.com, jhs@mojatatu.com,
+ kuba@kernel.org, linux-kselftest@vger.kernel.org, matttbe@kernel.org,
+ pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org, stable@vger.kernel.org,
+ tgraf@suug.ch, willemb@google.com, zoltan.kiss@citrix.com
+Date: Mon, 28 Dec 2026 06:53:10 +0000
+Message-ID: <179844079025.179043.8878103012046089647@kernel.org>
+In-Reply-To: <20261224065246.3615325-2-houminxi@gmail.com>
+References: <20261224065246.3615325-2-houminxi@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -64,195 +67,166 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 (2) · Low: 1 (1)
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] A [FAIL] recorded in EXIT_STATUS can still be lost before the
-  script exits.
-- [Low] The `help)` arm of the test dispatch loop in
-  arp_ndisc_untracked_subnets.sh still runs an unconditional `exit 0`.
+- [Low] The comment added in queue_userspace_packet()
+  (net/openvswitch/datapath.c, lines 498-502) says "hlen is the number…
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the script
-  ignores failures of the step that sends or waits for the packet.
-- [Medium] This problem wasn't introduced by this patch, but
-  arp_ndisc_untracked_subnets.sh leaks network namespaces when it aborts…
-- [Low] This problem wasn't introduced by this patch, but the
-  prerequisite checks in arp_ndisc_untracked_subnets.sh do not match the…
+- [Critical] This problem wasn't introduced by this patch, but
+  queue_userspace_packet() in net/openvswitch/datapath.c can still be…
+- [Low] This patch makes queue_userspace_packet() in
+  net/openvswitch/datapath.c read dp->user_features with READ_ONCE()…
 
 --
 
-selftests: net: propagate arp/ndisc test failures
+net: openvswitch: read the datapath features once when sending an upcall
 
-This commit sets EXIT_STATUS to ksft_fail when the verifier in
-arp_test_gratuitous() or ndisc_test_untracked_advertisements() rejects a
-result. It also makes arp_ndisc_untracked_subnets.sh exit with the aggregate
-status after all requested tests have run, so the kselftest runner no longer
-reports a pass after a printed [FAIL].
+queue_userspace_packet() read dp->user_features once to choose hlen and again
+in pad_packet() to decide on padding, so a concurrent feature change could
+make pad_packet() extend a nonlinear skb and hit SKB_LINEAR_ASSERT(). This
+commit reads the field once with READ_ONCE() and passes that value to
+pad_packet().
 
-> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> index eef5cbf6eecca..f8f020264f2a3 100755
-> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
-> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
->  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
-
-[Severity: Medium]
-This is a pre-existing issue, but can the negative cases print [ OK ] here
-when no packet was ever delivered?
-
-setup() and setup_v6() both end with set +e, so errexit is off by the time
-the packet is sent or waited for, and neither result is checked:
-
-arp_test_gratuitous() {
-	...
-	setup ${arp_accept}
-	ip netns exec ${HOST_NS} arping -A -I ${HOST_INTF} -U ${HOST_ADDR} -c1 2>&1 >/dev/null
-	...
-}
-
-ndisc_test_untracked_advertisements() {
-	...
-	setup_v6 $1
-	slowwait_for_counter 15 1 \
-		tc_rule_handle_stats_get "dev ${ROUTER_INTF} ingress" 101 ".packets" "-n ${ROUTER_NS_V6}"
-	...
-}
-
-For the accept values 0 and "2 0", verify_arp() and verify_ndisc() treat
-empty output as success:
-
-	[[ -z "${neigh_show_output}" ]]
-
-If arping fails, or slowwait_for_counter() times out, in one of those cases,
-the case still passes and EXIT_STATUS stays at 0.
-
-Could the script check that the gratuitous ARP or neighbour advertisement was
-actually sent and seen before accepting an empty neighbour table?
-
->  	else
->  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
-> +		EXIT_STATUS=$ksft_fail
->  	fi
->  	cleanup
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but are the network namespaces
-leaked when the script aborts during setup?
-
-setup() and setup_v6() create two namespaces and then configure them with
-errexit enabled:
-
-setup_v6() {
-	set -e
-	...
-	setup_ns HOST_NS_V6 ROUTER_NS_V6
-	...
-	tc -n ${ROUTER_NS_V6} qdisc add dev ${ROUTER_INTF} clsact
-	...
-}
-
-If an ip, tc or sysctl command fails after setup_ns() has succeeded, or the
-script is interrupted, it exits without reaching cleanup() or cleanup_v6().
-Neither the script nor lib.sh installs a trap, so the two namespaces, and the
-veth pair if it was already created, stay behind.
-
-setup_ns() gives the namespaces a random mktemp suffix, so the "start clean"
-calls in the next run do not find them either.
-
-Would an EXIT trap that calls cleanup_all_ns() from lib.sh work here?
-
->  	set +e
+> diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+> index b2a0b09fd4a56..0454311377fbd 100644
+> --- a/net/openvswitch/datapath.c
+> +++ b/net/openvswitch/datapath.c
 
 [ ... ]
 
-> @@ -281,3 +283,5 @@ do
->  	help) echo "Test names: $TESTS"; exit 0;;
+> @@ -494,11 +495,18 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+>  	    (err = skb_csum_hwoffload_help(skb, 0)))
+>  		goto out;
+>  
+> +	/* Keep the hlen decision and padding test on the same feature value.
+> +	 * hlen is the number of bytes skb_zerocopy() copies into user_skb's
+> +	 * linear area. If the value changes before padding, pad_packet() can
+> +	 * extend a nonlinear skb.
+> +	 */
 
 [Severity: Low]
-Should the help) arm of the test dispatch loop in
-arp_ndisc_untracked_subnets.sh also return $EXIT_STATUS?
+This isn't a functional problem, but is the description of hlen in this
+queue_userspace_packet() comment accurate for small packets?
 
-The -t argument is assigned to TESTS without validation, so a list such as
--t "arp help" is accepted. If an ARP case prints [FAIL] and sets
-EXIT_STATUS=1, the next iteration matches help) and runs exit 0. The script
-then returns zero despite the failed test.
+When the payload fits in the destination tailroom, skb_zerocopy() ignores
+hlen and copies all len bytes into the linear area:
 
->  esac
->  done
+net/core/skbuff.c:skb_zerocopy() {
+	...
+	/* dont bother with small payloads */
+	if (len <= skb_tailroom(to))
+		return skb_copy_bits(from, 0, skb_put(to, len), len);
+	...
+}
+
+For example, with OVS_DP_F_UNALIGNED set and a head_frag skb,
+skb_zerocopy_headlen() can return 0, yet a small packet is still copied in
+full and user_skb stays linear.
+
+Could the comment instead say that hlen sizes the linear area reserved in
+user_skb, and that skb_zerocopy() attaches the remaining data as frags only
+when the packet does not fit?
+
+> +	features = READ_ONCE(dp->user_features);
 > +
-> +exit $EXIT_STATUS
-
-[Severity: Medium]
-Can a recorded failure still be lost if a later test case aborts during
-setup?
-
-setup() and setup_v6() in arp_ndisc_untracked_subnets.sh run with set -e, so
-a failing command there ends the script with that command's own status and
-this exit is never reached.
-
-For example, setup_ns() in lib.sh returns 4 when a namespace cannot be
-created:
-
-	if ! ip netns add "${!ns_name}"; then
-		echo "Failed to create namespace $ns_name"
-		cleanup_ns "${ns_list[@]}"
-		return $ksft_skip
-	fi
-
-With the default test order, this sequence looks possible:
-
-arp_test_gratuitous()
-   prints [FAIL], EXIT_STATUS=1
-ndisc_test_untracked_advertisements()
-   setup_v6()
-      setup_ns() returns 4
-      errexit ends the script with status 4
-
-run_one() in kselftest/runner.sh then reports a skip:
-
-	"$KSFT_SKIP")
-		ktap_test_skip "$TEST_HDR_MSG";;
-	"$KSFT_XFAIL")
-		ktap_test_xfail "$TEST_HDR_MSG";;
-
-Similarly, if an ip or tc command in setup() or setup_v6() exits with status
-2, the run is reported as xfail. Both results are printed as "ok", so the
-earlier [FAIL] is not counted.
-
-Would an EXIT trap that merges the abort status with EXIT_STATUS, for example
-using ksft_exit_status_merge(), or explicit handling of setup failures close
-this gap?
 
 [Severity: Low]
-This is a pre-existing issue, but do the prerequisite checks in the main
-section of arp_ndisc_untracked_subnets.sh still match the tools the script
-uses?
+This is a pre-existing issue, but should the other side of this lockless
+access be annotated as well?
 
-All tests are skipped when tcpdump is missing, although nothing in the script
-runs it any more:
+At this commit, both writers in net/openvswitch/datapath.c still use plain
+stores under ovs_mutex:
 
-	if [ ! -x "$(command -v tcpdump)" ]; then
-		echo "SKIP: Could not run test without tcpdump tool"
-		exit $ksft_skip
-	fi
+ovs_dp_reset_user_features()
+	dp->user_features = 0;
 
-There is no check for tc, which setup_v6() needs. Without it, setup_v6()
-aborts under set -e and the run is reported as a failure instead of a skip.
+ovs_dp_change()
+	dp->user_features = user_features;
 
-There is also no check for jq, which tc_rule_handle_stats_get() in lib.sh
-needs. Without it, the packet counter always reads as empty and each ndisc
-case waits for the full 15 second timeout.
+The packet path readers in ovs_dp_process_packet() and in output_userspace()
+in net/openvswitch/actions.c are also still plain loads.
 
-Could the tcpdump check be replaced with checks for tc and jq?
+If an OVS_DP_CMD_SET, or an old-version OVS_DP_CMD_NEW, runs while a packet
+is being processed under RCU only, can KCSAN report these accesses as a data
+race?
+
+This appears to be resolved later in the series. The commit "net:
+openvswitch: do not record user features when the change fails" moves both
+writers to WRITE_ONCE(), and "net: openvswitch: annotate lockless user
+feature readers" converts the remaining lockless readers to READ_ONCE().
+
+>  	/* Older versions of OVS user space enforce alignment of the last
+>  	 * Netlink attribute to NLA_ALIGNTO which would require extensive
+>  	 * padding logic. Only perform zerocopy if padding is not required.
+>  	 */
+> -	if (dp->user_features & OVS_DP_F_UNALIGNED)
+> +	if (features & OVS_DP_F_UNALIGNED)
+>  		hlen = min(skb_zerocopy_headlen(skb), cutlen);
+>  	else
+>  		hlen = skb_len;
+> @@ -598,7 +606,7 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+>  		goto out;
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the skb_zerocopy() call
+just above this point in queue_userspace_packet() still reach
+skb_over_panic(), without any race on user_features?
+
+upcall_msg_size() reserves only OVS_CB(skb)->acts_origlen bytes for
+OVS_PACKET_ATTR_ACTIONS, which is the length of the actions as supplied by
+user space. ovs_nla_put_actions() can write more than that, because the zone
+is always emitted when CONFIG_NF_CONNTRACK_ZONES is enabled, even if the
+original ct action had none:
+
+net/openvswitch/conntrack.c:ovs_ct_action_to_attr() {
+	...
+	if (IS_ENABLED(CONFIG_NF_CONNTRACK_ZONES) &&
+	    nla_put_u16(skb, OVS_CT_ATTR_ZONE, ct_info->zone.id))
+		return -EMSGSIZE;
+	...
+}
+
+Each empty 4-byte OVS_ACTION_ATTR_CT is therefore dumped as 12 bytes.
+
+If an action list has a userspace action with OVS_USERSPACE_ATTR_ACTIONS
+followed by enough empty ct actions, the dump can use up the tailroom meant
+for the packet data. The dump itself still succeeds, since it is bounded only
+by the total tailroom, and the later nla_reserve() only checks room for a
+zero-length attribute:
+
+queue_userspace_packet()
+  upcall_msg_size(upcall_info, hlen, OVS_CB(skb)->acts_origlen)
+  ovs_nla_put_actions()
+    ovs_ct_action_to_attr()        <- 8 extra bytes per empty ct action
+  nla_reserve(user_skb, OVS_PACKET_ATTR_PACKET, 0)
+  skb_zerocopy(user_skb, skb, skb_len, hlen)
+    skb_put(to, hlen)              <- hlen larger than the tailroom
+      skb_over_panic()
+
+As a rough estimate, a 1400-byte packet with about 290 empty ct actions looks
+sufficient, though the exact numbers depend on the config. This comes from
+code inspection and has not been reproduced.
+
+The actions can be supplied through OVS_PACKET_CMD_EXECUTE or
+OVS_FLOW_CMD_NEW, which need CAP_NET_ADMIN only in the user namespace that
+owns the network namespace. That is the same privilege level the commit
+message describes.
+
+Would it make sense to size the reservation from the real dump size, to emit
+the zone only when it was supplied, or to check skb_tailroom(user_skb)
+against hlen before calling skb_zerocopy()?
+
+>  
+>  	/* Pad OVS_PACKET_ATTR_PACKET if linear copy was performed */
+> -	pad_packet(dp, user_skb);
+> +	pad_packet(user_skb, features);
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224065001.652-1-goodmandqp%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224065246.3615325-1-houminxi%40gmail.com
