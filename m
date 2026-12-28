@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446434;
-	b=N2FpVhqfHrZ9S2zOzCR/ziDHDHNEgE856tbWlbAW76A2J8ivliKRc31iGJQV5twv1Y5A
-	 0vU1ONlowi8eo0caQSF9s5XOx63ROrFjZK/kyTx8j8TUEX5FCzKtiSavf9XMBq2RpkcsC
-	 HyqfKjYAHJogXCAc0wLO39FL2pU+TGic8L0oD/ztI1GHqUiB3QsyJgPBTT6s/KU4ODHTy
-	 1VWyiCg/7hHnmExtwYL5GMn65Ioj0CRqX/OQxW0F3rkhkiaWTTfwVJfDBNuWi0iFtvJWD
-	 Ssx36U1mjNdAXTDraNh63ohECv807SUVLcLmdmP4UZSDpPJy47+f4gA7THwYpmTqSXg==
+	t=1798451564;
+	b=F088wVIEnWqn4GSrv4SHtOIFMgotpK2VMvQbhezgxOaV610X2IhjBawp2CsY0QZFwQSx
+	 VZZA0rNopfvbnWxoGC//qecb6DjnTon5ghfl5RVG0sAg5gCoe0hyyFBm3e+tzMEkkHPKM
+	 /Inqjgdqo+6DZ2Ryur4Bi3vIspCQcxJDvhu7krRRhvnVu7i++uho9pF2vMn89ydYoxGV5
+	 Y5of5cT2GVwYgxauYK8DeevdD/Y2tVkQETfvdaAQd5miZh9pZe8ZoAaaP+nKucmwUJM3P
+	 X6OmoWyUVuQLWjt9ni6mnf2Li893BH1QMaTA2/u4S01P7fXwBQEd+6Wgvh8eFqIWQxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446434;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iU432rUwoVJBz3Gan/IY3nK2efePZunfQet4uEi8I3o=;
-	b=oZ/IQTZrqWUICHWObGoulTlCoN6Gn9jX/iNYrh+RH3Rq1JDnuQ/KeTf9EiskxePF5ZkP
-	 ENzPJnYsAYX6g48n3op7/ChI8dn29KcNLs4nyQBA5zgVU7m7Cg5HNOQMmfbT6e546HF2K
-	 BMrF2A5xAvf/AlPQqesvmolfbD6jy0CV1QcbVaIOIuqBOWr85plLD8cFmad5/MKWWLGS6
-	 4XGv1IKSwKYElIEab6yw9hO1gChrhHPkhqhHM+HhFECcvaJ2YfJk2PR/1bRpmgdJgDZv2
-	 VUSkm+k+cx+LgFJMNA6LNFnkRXx1uhM/5pMzKxvzBSuk2iOmZSGWx0kHYOLYzknzvQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451564;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W9ScbuB8CKEzv/GxolvP0dLFxE9ltXbrMOHO5QqSSIM=;
+	b=xxoV8qfDOSyQOVvVeukYtsX+vbx86LetYEYkb8V2ck24xZy3gSaNtFYGHLfKNzpiES/N
+	 27zt2QAyti/EqVsfejzwY3UTMYBQysncakn2Ef3Cp1mlPs7KmPuGIJ8Z3ZWhWMe2T4t0Y
+	 wU5EtEUIjN0DjyCanm2DnSUHZ2B+kTBw3F/Uzi4DvrONHciA9X71Qe9n1b0Z4aln7Dv0D
+	 n7PlO3Z2jU7WYbBlB6PpKFRCwTFtCdyTsiXNCJNI1LhPMHzG+mgzuLAYYutBKUf+vuP9M
+	 lb796QUPrNqLoJDnWHFboiXiCLyEvF+SZdOfTcjkoPOBTP8I+znXJ86p0IA/v6OEJsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OM13aLH2;
-	arc=none smtp.remote-ip=91.218.175.29
-Received: from out-29.mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=LfJ32z0q;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE66606A68C
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 08:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE66606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821F1606A31F;
+	Mon, 28 Dec 2026 09:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821F1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OM13aLH2
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=M2RKvLiL46W3ZsuVZo+jyD0PAdQVVPua7Wfz0qmshVU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798446431; v=1; x=1799051231;
- b=OM13aLH2yFzqaEa++ZnyehiZBXEvbvWcuaOPZVZ2TF09eYClKnnsVhEjYfbvuCuf5YCBROo5
- 6qjZQFW6yUYuf8fPemxoJrKlMNVx5jwV2Ql73o/Y3ONE4qU7RBqoZf4qNiCIVvhe9IxnErrYzwf
- W3lzGPgj/zRacTE+84XCUKmg=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 5a8a5d67c7a82fad;
-	Mon, 28 Dec 2026 08:27:11 +0000
-X-Mizu-Trace-ID: 5a8a5d67c7a82fad
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 16:26:52 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: qipeng ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, shuah@kernel.org,
-	fmancera@suse.de, kuniyu@google.com
-Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
- within route count groups
-Message-ID: <azIdTM-2aZLPJJRw@fedora>
-References: <20261225073156.968-1-goodmandqp@gmail.com>
- <azG8OiL4ZLm4ZtL3@fedora>
- <CABgadCtE=e8zyBrmR+kPamX=6h4eguf+dVCmm+qPBKrTJhTobA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=LfJ32z0q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=W9ScbuB8CKEzv/GxolvP0dLFxE9ltXbrMOHO5QqSSIM=; b=LfJ32z0qTnv2
+	kc/paFXB0Nlom3/lHj73XwqRYlIqvsM4T8oQRkqMJI2thvtkuoKRq7Fh6gNGh0WUtQ2zgpSt8TH0e
+	7519ROejYjP2xLpJMG58YOBMcRUOEiTqsa4AfyGUF7hzLdAYVCsaGux7tdwysiWVR28Jda+u0kIYk
+	UcZTr/lRTyEzTTfnqMU8VJyi3dvwbKIvjOWK78tcaH5tJCUgYg+nEzVQ/wrKrwJ+tit99ZYvdf9Gn
+	RyUoo2nHt5pGwhhYZzfYDzOEC5z4yiH0Qvxs3s8+qoyRWcNZkREYGEHAfdhGSm0IreqOtThKpwpXu
+	X1GG2emjn2IsZ8d+oXk3BA==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xi7Of-00B18N-1P;
+	Mon, 28 Dec 2026 10:52:16 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	David Ahern <dsahern@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net] selftests: net: icmp.sh: turn off DAD in both namespaces
+Date: Mon, 28 Dec 2026 11:51:47 +0200
+Message-ID: <20261228095209.3787567-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,63 +72,58 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CABgadCtE=e8zyBrmR+kPamX=6h4eguf+dVCmm+qPBKrTJhTobA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Qipeng,
+The namespaces reach each other through v4-via-v6 routes, so a
+neighbour solicitation for them goes out from the link-local address,
+and ndisc_send_ns() sends nothing while that is missing or tentative.
+ns1 resolves 2001:db8:1::2 for the ping this way, and ns2 resolves
+2001:db8:1::1 for the ICMP error the same way: the solicitation of ns1
+gives it only the link-local address of ns1.
 
-Please do not reply as a new standalone email. The reviewer's reply may
-contains context information.
+The neighbour entry sends three solicitations one second apart and
+fails a second after the third. DAD of the link-local ends one to two
+seconds after link watch creates it: a random delay below one second,
+then one second of waiting. The margin is only the time the commands
+between "link set up" and the ping take, so the third solicitation is
+not sent whenever link watch or the DAD work runs that much late. Then
+no ICMP error from 192.0.0.8 arrives:
 
-On Mon, Dec 28, 2026 at 03:23:47PM +0800, qipeng ding wrote:
-> Hi Hangbin and Ido,
-> 
-> You're right that a single check_rt_num() followed immediately by
-> log_test() works as intended. My concern is with the groups that
-> make several check_rt_num() calls before one log_test().
-> 
-> If the first count comparison fails, RET becomes 1. If the next
-> comparison succeeds, the current helper resets RET to 0 before
-> log_test() sees it. The group is then recorded as passing even
-> though one comparison printed a failure. The global ret can
-> remain 0 if the other groups pass.
+  FAIL - expected 1 ICMP unreachable from 192.0.0.8, got 0
 
-In that case, you can add a log_test after each check_rt_num. e.g.
+dad_transmits=4 on veth0 of ns1, set before the link comes up, makes
+the test fail this way.
 
-        check_rt_num 5 $($IP -6 route list | grep expires | grep 2001:10:: | wc -l)
+Turn DAD off in both namespaces before the veth pair is created. Set
+"all" as well as "default", as fib_nexthops.sh does: DAD is skipped
+only if both "all" and the device value are below one, and
+net.core.devconf_inherit_init_net can make "all" start from a value
+set on the host.
 
-        # Promote to permanent routes by "prepend" (w/o NLM_F_EXCL and NLM_F_REPLACE)
-        for i in $(seq 1 5); do
-            # -EEXIST, but the temporary route becomes the permanent route.
-            $IP -6 route append 2001:10::$i \
-                via fe80:dead::2 dev veth1 2>/dev/null || true
-        done
+Fixes: 7e9838b7915e ("selftests/net: Add icmp.sh for testing ICMP dummy address responses")
 
-        check_rt_num 5 $($IP -6 route list | grep -v expires | grep 2001:10:: | wc -l)
-        check_rt_num 5 $($IP -6 route list cache | grep 2001:10:: | wc -l)
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+---
+ tools/testing/selftests/net/icmp.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-        # Trigger GC instead of waiting $GC_WAIT_TIME.
-        # rt6_nh_dump_exceptions() just skips expired exceptions.
-        $NS_EXEC sysctl -wq net.ipv6.route.flush=1
-        check_rt_num 0 $($IP -6 route list cache | grep 2001:10:: | wc -l)
-        log_test "$RET" 0 "ipv6 route garbage collection (promote to permanent routes)"
+diff --git a/tools/testing/selftests/net/icmp.sh b/tools/testing/selftests/net/icmp.sh
+index 0714e8b34d12..dcc2b65907e8 100755
+--- a/tools/testing/selftests/net/icmp.sh
++++ b/tools/testing/selftests/net/icmp.sh
+@@ -37,6 +37,12 @@ trap cleanup EXIT
+ # Namespaces
+ setup_ns NS1 NS2
+ 
++# Neighbour solicitations of v4-via-v6 routes need a non-tentative link-local
++for ns in $NS1 $NS2; do
++	ip netns exec $ns sysctl -qw net.ipv6.conf.all.accept_dad=0
++	ip netns exec $ns sysctl -qw net.ipv6.conf.default.accept_dad=0
++done
++
+ # Connectivity
+ ip -netns $NS1 link add veth0 type veth peer name veth0 netns $NS2
+ ip -netns $NS1 link set dev veth0 up
+-- 
+2.56.1
 
-
-But your patch only reset RET before each check_rt_num, which doesn't resolve
-the problem.
-
-Thanks
-Hangbin
-> 
-> The proposed change initializes RET once per independently logged
-> group and leaves it set on any failing comparison. I have verified
-> this behavior with synthetic count fixtures.
-> 
-> Ido, thanks for the guidance on testing and timing. I'll drop the
-> Fixes tags and run the full fib_tests.sh on both regular and debug
-> kernels before submitting v2, once net-next reopens and the
-> requested validation is complete.
-> 
-> Best regards,
-> Qipeng Ding
