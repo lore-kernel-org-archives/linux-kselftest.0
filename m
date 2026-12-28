@@ -1,97 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798476488;
-	b=aGD4Y6LXt65UAZje5P4qN4ivYoFJqzdnbMbz7IbRW1dlfbunqlZ5Oc+wX4KgsHFtoh2A
-	 PWehj3tKGpu5ozBHXQq+WFD+4Tfcu7lPeOhunjghKMppU1X3jvvHR/unQXOvkqTwfhWFg
-	 b1TZ6IE9VWfS5pOjjHFMMhO7nbXzPZQlzuSsrWZiBM3MCJqWRzfNap3KYWHuG5I0u5JSH
-	 mh68FbT6iB5polzdGdzXyTJWvGw8heo6p23IA43hxoWEztJiH8CvoZChTGYll17RDsov2
-	 YTxQQtGUON7svquHC3Yl74Ft4a8/MPWZMRxFoC3puA+3Vml9SWZ9ZuffCDIEmnrJcjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
-	b=d93vEfGvyD4SAogQMDoLSA7grKIZ7JmQ9UTiwjJnBO+59ItKLYNdcP7brIbxkuF5kOKw
-	 LrG1/zRuDlFKx8HXjquJcR1dcobcIOJrsZXiqhXnN1Lyr290tREDcPPCmRgakr+ohg+kw
-	 89On6ZDhP7TRTxXNj3HAeZrkQYwGQjGoSsmnK28yZt4YZeSht/M+JFr7jCu2b0STfKR/V
-	 m6XlxucKmNLi0E1NOLyh64hIogA15c7ZORmVWr8VIJVYAYyZIaFqw+Cu1F9A18lPYBP8X
-	 uDQ14QwHExfpADDY/MJ3AMG1R3FSClYli2lXYk8LYaUP+Y9opoRrtvcPlt+y125BDLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=R1F3vIUC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEBC606A31F
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 16:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DEBC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=R1F3vIUC
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-682562fe257so1247489d50.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 08:48:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798476486; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jd/fBvZwa/dF6x+iWJ6R/2c5duN1UKyEbVH9167a6UCXb75QGVZVZwhqPnX7TgLQGI
-         aoJC3auTtk7GWhjg53vwXZ+/qILnKSL71RbEhviaP7vOTCIwXECxBCn3wFKZShDnf+Kt
-         UKUhoRVNyKGnOtIL8dNj14wAs1UeoNDQRwbXLMb8vlD0OQOhbUg+VZ5esJPPheM40NWf
-         YOxWWoUK0pJxUBOx5vQlS+qpSCTCUO6b97mnF+1EtbsqOkUHrx4fj93glaaFhUJ5fnmm
-         RKYqrQoSI7AqGZH+JjY+iVm4XlE9EG0LcC8OoKfLrX6adaDtaWBMj8BVGDTy+9C5NR9D
-         uZDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
-        fh=BW+eIixmRTImHNQaT4foG1SDFS9XO64BWF/YhBn6cLE=;
-        b=CXfvet8O0okrEPeLClHCTgjILl+vtxEWJpMepglSIfNUl4vuedxK5WYv16if0j0+q8
-         +FhkpoSrDxyBXprz+4Vb9yLsD7+DOGK2pFh8Xi9JEShReGiQtlCJAt3lzfGm1R6EjWoT
-         E7BXQwr8yYKvmM95E5R0vPxvXEO8ENWbUsGRcxRiuO0IHxFOB5xmy+fLyiw2bqRUqjbv
-         NKU5uALK6R48Bqp3zlNX8XTmq8NKZnVUAM0kS6QiZY69VO4sxT7iyJKsBAQkE+65tCgm
-         K0fxNcQ4Y1Ptmx9hZVXavEYpCUARV0tHw4fG8rF15k/6RpNPu0PKzsN7qM67jmr6VIjN
-         DFtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798476486; x=1799081286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
-        b=R1F3vIUCVsDVkshQAi9ahBat1x6t7eZhxn22NKmN8oSg604XAS9xfwoxztpyvszStX
-         zSqftI4Zjc4yty0tBABKpWpdo0ln28DVdU5aqyMtIQBftkjzt4dkFwvbg5GQdh1+epyH
-         UeEmKnz07AuGQvHRavcKetQw/Vw1gXU0OewbM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798476486; x=1799081286;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HUYIqQiB5FZ5owlmfTG3FLv8rpuv3xAcB4sBHUSzMpI=;
-        b=DAL+Ixb+7TiXU4kABGT7rS++PeHVZ7yHP582PPEbMdiomKYGW0wUECRR3VgLrJ2FPb
-         srP8S/vjOFnFiAk0yXEfCsytfr2M9E/1MutoLuedJYmPDsc4EeSB2omMZTIWxz6w6GiO
-         nZbGdFrC7WLDyl6kT28KlOw/8S2u15N82oHdEOaqjOWguQ0HHPCj/ykq9Xx7l3Njs/rG
-         i1APOLTmsfHG0Ib1lfuY+RhZJzDfNFkZrP/V0T897WL/vy5ol9Oz4KTDRmoT2XLQlXY0
-         tyIbxHafi1GqI38kfliLOB37HvVwXwqTQgxJXafqMnGJX0P0kjdSd5s0wXi/TKrx20qk
-         95eg==
-X-Forwarded-Encrypted: i=1; AL+hErFGOSvqtSxB83mKB2WNqWbeuqMZVO4vvQGRe/T5OdjJy2LtL6Uoji3fFiOmvt2Qx0VSMSOSHVmyvxBWeDgRKj8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpDHeZAosh7IZ/wZlDmX9+KfZW1PdqVtA7J6MV1tLk1ctbAoS+
-	SOEENJYM1v2NQA8kzy0vXdq6HE1Fa+S2CnflWri/phkd7DaFR/aHkdHL0FXXghiUdKnhSJW6V9E
-	ZuOhIgdHyuO14RWpWLtzjN9U2lxChc22K/50Sxo5z
-X-Gm-Gg: AZFdTZeYHxqrrgTO/o2zXfqDeaSkQCOJrOcJ3uA6/7yAOlsaFclPahQ53U36dAfbSSu
-	ORRWOrhY1QuwIn6uB9s8vt8r+qeoQXaQDxYrPJkPvJpevfNMVfX5UtJjsHZv2dbZQQrWc/DYjJU
-	UKkYy77VcyAM0ywJeTivbBWvdQIVkQgCrH+ODCfYfN/IJoW+d44V3uOiJ015JIgnzOdGWO3OzXh
-	j8E0UF9juAPinx6lFWKTQiyBnD5pT+wfODb3WIlRY3yYjOqKPdQ2chiVByycE8RkvkI86Eoi840
-	+e+4c2eNtrVdYBXO/NqQU4Tx1TwmzZ9tqy4uv6jcKijuEyTY8KPLYQj9q2Br7Vi1gmUEcJFEiJV
-	8686zlwRcL8okcfficEGo1tBzRQhvt3/x1WJHXINA5xuBY/Oj4kNoQFU8W6yK1bC84OzrDm8n
-X-Received: by 2002:a53:d015:0:b0:67d:e75f:123e with SMTP id
- 956f58d0204a3-6820eb92931mr6203186d50.62.1798476485644; Mon, 28 Dec 2026
- 08:48:05 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798480695;
+	b=j6h9VJyncmJSircKffWjsCJul+WywkqhSVXVqL5dtDIzfprNUN6vr9fddJbAtS1rF26t
+	 7zhwAKJ+hRM0rKGTuPGpZkFEfOGUuLgsvS5zFj6DhUkD2mQIe8VPPr/f5Ha2Nhfrw2U1l
+	 cyMfbrTgc9y5AVFTZM2N7rDeipQOhGYK8H1p8kRQXN0gy4dslrfQP8b6dblI+zMARrMlW
+	 N/wpjhaX8GY7NZ2meci9MlYmfrTQ0EHw/bx/fboaPy9isEfhHTsCLDQQiLVF0sQeaqJVS
+	 NlCVEVhhJHrdOYCyBA25lzLmH3zs7v/ry8peQbRIZrd9+wiHkU1y19yTf8zv4sW0Y1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480695;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=unjNwDq3Jehz5iu+E2ZGPEMPbpc/uMAXjM0/zOPemnQ=;
+	b=XetpfcbLoWn60PlUTvDHbct1JGph+7/hcSbcDbACpVZTLyibXNjY1O/ONMR5xbcoA4iV
+	 0C1TOudR4KQ+i2aY6GF1UnXT8UjrQFc8nKAXgCLdpLQQucDVQUbqjfNI6fPMWkFVcwhPS
+	 qftppDQO7gz/31A35rG/0w7jHzQbXcEmwbZJK8IeWqgrEAtsbgCEbfnVz+m88KwOypw9Q
+	 NjG/GUstHZHuKcE1og5uYn5uYJZdXFaP1tHp9VI+hTEqimsu0uyEl8nHqCn4M6XZWxbjT
+	 5IFeF9gM/+PBM+eyPGR6SEoQBPgqKAPK6dHy/rgH+VPd/okOFp6x5MfLjKz8jY1b62Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ncti-gba.cn;
+	spf=pass smtp.mailfrom=ncti-gba.cn;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDFE7606A31F;
+	Mon, 28 Dec 2026 17:58:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDFE7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowEAWHhIoozJribcyAA--.60133S2;
+	Tue, 29 Dec 2026 01:58:03 +0800 (CST)
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+To: kvm@vger.kernel.org,
+	pbonzini@redhat.com,
+	seanjc@google.com
+Cc: shuah@kernel.org,
+	vipinsh@google.com,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] KVM: selftests: Reject empty entries in vCPU pinning lists
+Date: Tue, 29 Dec 2026 01:57:29 +0800
+Message-Id: <20261228175729.1699372-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,72 +50,95 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1798346362.git.zhiqizhangg@gmail.com> <6219231d41ff15ff671e18e9304d75584ed981d6.1798346362.git.zhiqizhangg@gmail.com>
-In-Reply-To: <6219231d41ff15ff671e18e9304d75584ed981d6.1798346362.git.zhiqizhangg@gmail.com>
-From: Victor Nogueira <victor@mojatatu.com>
-Date: Mon, 28 Dec 2026 13:47:54 -0300
-X-Gm-Features: Aa3M54q3DuvST1r8pYMjmvyujydn1hn5xFKXgrNlIeCoj9vW8SZRlOPszeuu5yg
-Message-ID: <CA+NMeC91nWzgyRK7v04XTC7kSW5K9HE5uX2AL68TqJHajw-maA@mail.gmail.com>
-Subject: Re: [PATCH net v3 1/2] net/sched: cbs: update all instances on link changes
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org, 
-	xuanqiang.luo@linux.dev, jhs@mojatatu.com, jiri@resnulli.us, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:MgGowEAWHhIoozJribcyAA--.60133S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxurWUAFWxCw4xJr48tryfXrb_yoW5XrWxpF
+	Z5G3sY9r48tF18Ja10vw1DXFWrt3sYkFW8JF45Wrn8C345XF48Xrs3Kayrur9xCFW0qay5
+	A345uFs8uayDCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l
+	c2xSY4AK67AK6r4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxV
+	Aqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r12
+	6r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6x
+	kF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AK
+	xVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07
+	b2iSLUUUUU=
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMRAmsyEOwXJAAEsB
 
-On Sun, Dec 27, 2026 at 1:41=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com>=
- wrote:
->
-> cbs_dev_notifier() stops at the first CBS instance attached to the
-> notified device. Since new instances are added at the head of cbs_list,
-> only the most recently created instance refreshes its port_rate on
-> NETDEV_UP or NETDEV_CHANGE. Older instances continue to calculate
-> credits and packet transmission times using the previous link speed.
->
-> Found by manual source inspection. Reproduce with two software CBS
-> children under a prio root on a TAP device: cache a 10 Mbit/s link speed,
-> change the advertised speed to 100 Mbit/s, then bring the device up or
-> toggle its carrier. With a 50 Mbit/s idleslope, the older instance shapes
-> at about 8.6 Mbit/s until identical CBS parameters are reapplied.
->
-> The CBS instance list is updated by cbs_init() and cbs_destroy(), and
-> traversed by cbs_dev_notifier(), while RTNL is held. Drop cbs_list_lock,
-> mirroring the taprio list handling, and walk the list once under RTNL.
-> Query the port rate lazily when the first matching instance is found,
-> then store that same rate in every CBS instance attached to the notified
-> device.
->
-> Match the device through the CBS qdisc in q->watchdog.qdisc. The child
-> qdisc can be noop_qdisc if cbs_graft() fails to allocate its default
-> replacement; using the child's device would skip that CBS instance.
-> Sashiko's automated review identified this allocation-failure case by
-> source inspection.
->
-> Keep cbs_set_port_rate() as the helper that stores the rate for an
-> individual instance, and add cbs_get_port_rate() for the notifier path
-> that needs to reuse one link-speed query across several instances.
->
-> The regression selftest in the next patch fails both NETDEV_UP and
-> NETDEV_CHANGE cases on the unpatched net base and passes both with this
-> fix in arm64 QEMU. Both instances then shape at about 50 Mbit/s, while
-> the unrelated-device control stays near 5 Mbit/s. The original regression
-> was reproduced without kernel instrumentation or error injection.
->
-> A separate failslab run forces the default-child allocation in cbs_graft(=
-)
-> to fail and verifies the noop child through rtnetlink. With that child in
-> place during the notification, restoring only a FIFO child afterwards
-> leaves both tests passing. Reverting only the notifier device lookup to
-> the child makes both tests fail.
->
-> Fixes: e0a7683d30e9 ("net/sched: cbs: fix port_rate miscalculation")
-> Link: https://lore.kernel.org/netdev/179809838966.179043.3670436986782052=
-813@kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
-> Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+The -c option takes one physical CPU per vCPU, optionally followed by
+a CPU for the main thread.  strtok() skips empty fields, so a missing
+entry can silently change the CPU placement used for a benchmark.
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+For example, with -v 2 -c 0,,1 the parser assigns CPU 1 to vCPU 1 and
+leaves the main thread unpinned instead of reporting the missing CPU
+for vCPU 1.
+
+Use strsep() to preserve empty fields and check each required entry.
+Pass the remaining string, if any, to parse_pcpu() for the main thread.
+Its integer parser already rejects empty strings and trailing data,
+including extra comma-separated entries.
+
+OpenAI Codex identified the issue and assisted with the patch,
+commit message and test harness.  I independently ran the host-side
+parser tests against both versions with 14 inputs.  The five lists
+with empty fields are now rejected and the other nine results are
+unchanged.  Full VM tests were skipped because /dev/kvm was unavailable.
+
+Fixes: d886724ea81c ("KVM: selftests: Allowing running dirty_log_perf_test on specific CPUs")
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+ tools/testing/selftests/kvm/lib/kvm_util.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/selftests/kvm/lib/kvm_util.c
+index b73a7bfe85..0017ee74c0 100644
+--- a/tools/testing/selftests/kvm/lib/kvm_util.c
++++ b/tools/testing/selftests/kvm/lib/kvm_util.c
+@@ -744,8 +744,7 @@ void kvm_parse_vcpu_pinning(const char *pcpus_string, u32 vcpu_to_pcpu[],
+ 			    int nr_vcpus)
+ {
+ 	cpu_set_t allowed_mask;
+-	char *cpu, *cpu_list;
+-	char delim[2] = ",";
++	char *cpu, *cpu_list, *next;
+ 	int i;
+ 
+ 	cpu_list = strdup(pcpus_string);
+@@ -753,22 +752,19 @@ void kvm_parse_vcpu_pinning(const char *pcpus_string, u32 vcpu_to_pcpu[],
+ 
+ 	kvm_sched_getaffinity(0, sizeof(allowed_mask), &allowed_mask);
+ 
+-	cpu = strtok(cpu_list, delim);
++	next = cpu_list;
+ 
+ 	/* 1. Get all pcpus for vcpus. */
+ 	for (i = 0; i < nr_vcpus; i++) {
+-		TEST_ASSERT(cpu, "pCPU not provided for vCPU '%d'", i);
++		cpu = strsep(&next, ",");
++		TEST_ASSERT(cpu && *cpu, "pCPU not provided for vCPU '%d'", i);
+ 		vcpu_to_pcpu[i] = parse_pcpu(cpu, &allowed_mask);
+-		cpu = strtok(NULL, delim);
+ 	}
+ 
+ 	/* 2. Check if the main worker needs to be pinned. */
+-	if (cpu) {
+-		pin_self_to_cpu(parse_pcpu(cpu, &allowed_mask));
+-		cpu = strtok(NULL, delim);
+-	}
++	if (next)
++		pin_self_to_cpu(parse_pcpu(next, &allowed_mask));
+ 
+-	TEST_ASSERT(!cpu, "pCPU list contains trailing garbage characters '%s'", cpu);
+ 	free(cpu_list);
+ }
+ 
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.34.1
+
