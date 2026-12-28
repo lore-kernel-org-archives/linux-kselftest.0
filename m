@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421590;
-	b=zpQBhJfID0551HHdkMkAxUqQu2ck3W2YZroaFXNUqpUvK+8HS1r9/ZkTmdIOhsnuYLV/
-	 Z2jRtxw0UgA52xHjG51Q06vvCGPpWBA6PGCVZ/B6VA8FpMgAK6yfrfbzN3iaf6B9ASUxq
-	 8YWA9hFzqk6frXWzc3IrLbd3OCzP3UEodQzvvUn2Jc6LbZf7Yg8e+W8QaEMs/jXY0gYW9
-	 i57amL+YiDPnqfzIP7zfxvOpBWqxOEmJe4L7xb6MSIJEsAPeBw2JTExF13Ck14hjtJmiJ
-	 UA8jzuZraMzUuinG+pdDeGXLmMhaaUJ5//TXy9kl2h4qHiRCtKet/QoMJqTtySAqVsA==
+	t=1798423806;
+	b=ZAXQ1b6c50DDdQSrPnXTXt8kQuSrtpU64gT9nTi7A/PNxSN2k1TVuqMYvGkVqNa46xWz
+	 IbHIycMfSDfitV2I4E+c9M1x/rRfq1POgrhBIYCLIKWVypNv2aJhQird7FA4cRiZhMVkI
+	 sXVTgo7tHkr6QHS1BtdZ2guaZp6JeANk/Mb4eD+ShgrWnOAmLr4lPSnHzzEMy5XQYTsRs
+	 FFH5XdEMX/JF3JDp/7Zrs6Uq2JO/VKtGVdZed9+D946WFRfXBkOS2W05M0scIZIicSch8
+	 ECUBQcYd69HVJDIBRLV0gt/GnXWzsDLEap+e4IQaP+NxiYHxunJhlRx+rudzNC+XTSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421590;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mzwPxc/13ET0FmLiOGfgYtoXfon05y7uk7/Gr3BHgSI=;
-	b=4V6l/8FWSvqxl2S9SkWOovqR0KQ4yTgGt9FoRtUD+xhbGvpxHj2io49mJI/iG9EuWi9+
-	 Nidxn+bEgrhuNXxxnyq9jegZB78/U3DcQ+1mdmXUijIBVCHR+fOiBfdnV/D67ZMyU3JJf
-	 jcg34NQ4+2sTVmJ3016v7qlqAxxSL+pkMQYNcDgG/zvRZ5DrbGJE0MdmVVNAUehLjYKlA
-	 wHVGa/t9lwghub0WZp7elFFH9PzCdKejFyPgXk0kieaHaFzX5AO5Qzp+d/b4E+oz8+LRP
-	 sDdfr9/mMYOWzEvqTaMsvgGNzvuIWGagoWlkZRH0UNAenV/MpL36wBh25a8R7HzRUOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798423806;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OelJvGZBAig/fcFufPmp62PDnOw1eFtpF13Ge7Wfm9k=;
+	b=ho086Q/Aa1SndZSM6DimEMfAEC8jYvgh5AT/mYsoFB/e4MxO+Pz8Qnyq5nuOiSeoPH2s
+	 Tv5KsrOVtCO3fq3cudHKXkSTDxn9RTuC0ZwlhR44HFDpE72NH2mYVAyX2znQVrW4yfneT
+	 MoFK4thkGuGaf+acgEckmeu/+ISoADD9nVAAlj/Y4FLNjoeLDCPViYZvoWNPaE6qcmDiT
+	 2BrhI1oXpdbpLD3g4m8vsQML7goanHq+uOnbeI+cVRyZYJs422xyuZv4T7DtqiBEkoZ85
+	 ikX3S9dnHe9JFHcgE8pl7zbaZkqV/grtP+v34YcAEl+g95T1E5aD0InO8AraZO8YfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+;
-	arc=none smtp.remote-ip=95.215.58.199
-Received: from out-199.mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2705B606A31F
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 01:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2705B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F5A2606A33A;
+	Mon, 28 Dec 2026 02:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5A2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MZD0Q+c+
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qGY1uRYjuZS3rSAPqFElYT2Y5paX7Y+vzbcB8fCs7oo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798421587; v=1; x=1799026387;
- b=MZD0Q+c+ckUshpJaRZEwQ1QQ4dPgxIwLw635CocqA5XkDi0g3H11og/B3kHb+UBoZ3ryAgHZ
- wU/VSykmexmvqn6rFQJ8G+aMvmbsw9aGaY9J39Wk48d1bYbEWzfN3v0YZlh0kfCl5e6XykDBJKd
- E4nUJZmDPjhpk8iPi/YT2kEg=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id d3c7dd3d229c0910;
-	Mon, 28 Dec 2026 01:33:06 +0000
-X-Mizu-Trace-ID: d3c7dd3d229c0910
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 09:32:42 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Qipeng Ding <goodmandqp@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, shuah@kernel.org,
-	fmancera@suse.de, kuniyu@google.com
-Subject: Re: [PATCH net-next] selftests: net: fib_tests: preserve failures
- within route count groups
-Message-ID: <azG8OiL4ZLm4ZtL3@fedora>
-References: <20261225073156.968-1-goodmandqp@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9905C497;
+	Sun, 27 Dec 2026 18:10:01 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 383843F85F;
+	Sun, 27 Dec 2026 18:09:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798423804; bh=wUtk8S1M1nvzd9m2ldiDjgqDz6EnD4WSisCO2w5y1Ow=;
+	h=From:To:Cc:Subject:Date:From;
+	b=t3WxXIpXcbRYAdSoPtr45t/9aNMoeYd6VhYbcK46y6YCT2Nm2/B15GhdTK3EFRESC
+	 bnzXK63DUDinGTyM6qa7vZEw1rbttsfW/EqyrXQ/DdfR4M/MGDn4uhFmpL0vgOsETs
+	 TKf00jM0jJstVbgabD/gJ2TXXsvDDNhd96ZcSqZQ=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	WeiLin.Chang@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] KVM: arm64: nv: Fix ICH_ELRSR_EL2 and add MI status selftest
+Date: Mon, 28 Dec 2026 02:09:43 +0000
+Message-Id: <20261228020945.1175235-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,139 +76,47 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225073156.968-1-goodmandqp@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Qipeng,
-On Fri, Dec 25, 2026 at 03:31:56PM +0800, Qipeng Ding wrote:
-> check_rt_num() resets RET to zero each time a count matches. Some
-> callers perform multiple checks before logging a single result. A
-> successful final check can therefore hide an earlier failure and
-> make the entire script exit successfully despite a failure message.
-> 
-> Commit 4841fb8f557d ("selftests: fib_tests: use per-test return value
-> in subtests") separated the global exit code ret from the per-test
-> status RET, but it still resets RET inside check_rt_num().
+KVM reports every invalid list register in ICH_ELRSR_EL2, including
+LRs with HW=0 and EOI=1. Those LRs still have a pending EOI in
+ICH_EISR_EL2. An L1 that picks a free LR from ELRSR before reading
+EISR drops that EOI.
 
-`check_rt_num()` resets `$RET` based on its result. The later `log_test()`
-checks `$RET` and stores the result in `$ret` for the exit value.
+ICH_ELRSR_EL2 is set only when State==00 and (HW==1 or EOI==0)
+(Arm IHI 0069H.c 12.5.6). ICH_MISR_EL2.U counts LRs with State!=00,
+so the empty mask cannot be reused for underflow.
 
-So what is the issue with the reset in `check_rt_num()`?
+The second patch tests ELRSR, EISR and MISR from EL2.
 
-Thanks
-Hangbin
+Changes since v2:
+- Iterate over HW=0 (EOI) and HW=1 ([32, 47] and [544, 559] pINTID
+  ranges) independently using 0b00..0b11 state literals (Marc).
+- Reuse the per-LR encodings for the mixed-state test.
+- Cover State=0b11 and HW=1 invalid LRs at the MISR.U boundary.
+- Use local_irq_disable() and public vGIC/vCPU setup helpers.
 
-> 
-> Initialize RET before each independently logged group of checks.
-> Do not reset it on a subsequent successful count, so that any earlier
-> failure within the same group is retained. Independent groups still
-> start with a clean per-test status.
-> 
-> The original comparison and logging helpers were run with synthetic
-> integer count fixtures covering all 38 match/mismatch combinations
-> of the eight groups. The fix corrects all 11 mistaken group verdicts.
-> An additional sequence with each of the 14 checks individually
-> failing, plus an all-pass sequence, improves the final status from
-> 9/15 to 15/15 correct. The full networking selftests were not run.
-> 
-> Found during data-driven white-box reconciliation of structured
-> protocol data with open-source code using AI. ChatGPT assisted with
-> source review, the minimal fix, the changelog and the offline tests.
-> 
-> Fixes: d7dbda878920 ("selftests: fib_tests: add fib6 from ra to static test")
-> Fixes: fdd973148a11 ("selftests: net: add ipv6 RA route to ECMP merge test")
-> Fixes: 3e9e84e92c9c ("selftest: net: Add GC test for temporary routes with exceptions.")
-> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
-> ---
->  tools/testing/selftests/net/fib_tests.sh | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-> index 84d7b5c..c4239bb 100755
-> --- a/tools/testing/selftests/net/fib_tests.sh
-> +++ b/tools/testing/selftests/net/fib_tests.sh
-> @@ -772,6 +772,7 @@ reset_dummy_10()
->  	$IP -6 address add 2001:10::1/64 dev dummy_10
->  }
->  
-> +# RET accumulates failures within a group. Callers reset it before each group.
->  check_rt_num()
->  {
->      local expected=$1
-> @@ -780,8 +781,6 @@ check_rt_num()
->      if [ $num -ne $expected ]; then
->  	echo "FAIL: Expected $expected routes, got $num"
->  	RET=1
-> -    else
-> -	RET=0
->      fi
->  }
->  
-> @@ -827,6 +826,7 @@ fib6_gc_test()
->  	done
->  	sleep $GC_WAIT_TIME
->  	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection"
->  
-> @@ -845,6 +845,7 @@ fib6_gc_test()
->  	done
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
->  
-> @@ -863,6 +864,7 @@ fib6_gc_test()
->  	done
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
->  
-> @@ -883,6 +885,7 @@ fib6_gc_test()
->  
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
->  
-> @@ -923,6 +926,7 @@ fib6_gc_test()
->  		-r 2001:10::$i -t fe80:dead::3 -p ICMP6
->  	done
->  
-> +	RET=0
->  	check_rt_num 5 $($IP -6 route list | grep expires | grep 2001:10:: | wc -l)
->  
->  	# Promote to permanent routes by "prepend" (w/o NLM_F_EXCL and NLM_F_REPLACE)
-> @@ -975,6 +979,7 @@ fib6_gc_test()
->  
->  	# Wait for GC
->  	sleep $GC_WAIT_TIME
-> +	RET=0
->  	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
->  	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
->  
-> @@ -1591,6 +1596,7 @@ fib6_ra_to_static()
->  	$IP -6 address add 2001:12::dead/64 dev veth1 nodad
->  
->  	# On-link route won't expire anymore, default route still owned by RA
-> +	RET=0
->  	check_rt_num 1 $($IP -6 route list |grep expires|wc -l)
->  
->  	# Send a second RA message with a prefix from veth2.
-> @@ -1616,6 +1622,7 @@ fib6_ra_to_static()
->  	$NS_EXEC ra6 -i veth2 -d 2001:10::1 -R 2001:12::/64#1#120
->  
->  	# Routes are not merged as RA routes are not elegible for ECMP
-> +	RET=0
->  	check_rt_num 2 "$($IP -6 route list | grep -c "2001:12::/64 via")"
->  
->  	$IP -6 route append 2001:12::/64 via fe80::dead:feeb dev veth1
-> -- 
-> 2.55.0.windows.3
-> 
+v2: https://lore.kernel.org/r/20261224080832.2582690-1-justin.he@arm.com/
+v1: https://lore.kernel.org/r/20261223102653.63935-1-justin.he@arm.com/
+
+Testing:
+Same vgic_v3_nested_mi binary on v7.4-rc7 with emulated VHE and NV2:
+- Unpatched: ICH_ELRSR_EL2, 0xf != 0xe.
+- ELRSR fixed, U still taken from elrsr: ICH_MISR_EL2, 0x1 != 0x3.
+- Patched: hello_el2 and vgic_v3_nested_mi pass.
+
+Jia He (2):
+  KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+  KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+
+ arch/arm64/kvm/vgic/vgic-v3-nested.c          |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
+ 3 files changed, 264 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.34.1
+
