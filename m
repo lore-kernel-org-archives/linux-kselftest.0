@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425604;
-	b=S2RJ8UpUaQT2DTYdXgigqJGl6mhaK/fZi+2K/pgXZ9IZ4pH7MCRg+vzMfkmcASvgNUAb
-	 Ls9STRYxlXDJW3qEGFbSm+GsoG94HIcZXhExSG6BwWzOHwAgHtC1XXW1V2yYb6j54hBsU
-	 K9NiIdAMzPlDNDL086b85KdujIon4TlIwIB1ExIwKQbb3DvMPl9hwgGKSF6Om9sVCfzdu
-	 jf5xZhQtyeLm2jd1kT5U/j0ycDsqQGIkst2+ODBQoD+3E79uDuljy5aDrzYK2967G/ogg
-	 DbO8k1RYc/O2kWh2Nfxe9vE/+adB5688uQGdz+LAbqkQ+Rim3pRopnHDeGHnU8c/CSQ==
+	t=1798427078;
+	b=MB2lftCrTuI/pBC7KoJltzaOU63N91TODN5YRbe7ydMr6+50mtRixm4lVl1AenRUL5pt
+	 raEL+2NKRg13bA0+VVBbAEYEHF+3ZA63ch6DMiyaX7S9Mg7oS4ztj1fCcOfrZfmm7jFwZ
+	 426HW5M0OQR+KKvz2K+O2Frc0dPlvJm4C7Kk0lnxVYDkuh8rVo2TDi2uNLYM3DzYekbL6
+	 928ja80tAwbsuea3WrYZlGFmtKnfSWwV2YekD45pblzzSrkZ+fX7QuGmuF8i90Ik+53+r
+	 uvJU8wPmFRGMYyY07h3nbeQ6TMqrlHE7zFhbnpzYUMPlQxNmiUnNtIHWP9s6GX8/QHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427078;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KpMsMd1M3dIEZx/22CvoA9klEmtdyKTmZJvbNDz/3Uk=;
-	b=qOFQztPVrwBoI2Rv3JD63XhD0lmt98OvatZpQLytVL444consJpwZPr33tzWC+YIChL9
-	 2yKIXsEHOuDekPZbpwdtUKmJ3wJ7mdYtwMWFhF3WrszTmLHJ0XnFjfy6uAxoYBm/WFYHI
-	 9SluoAxgap8DlciX43yPsWr+lXvrwEusgtIksTuPR6V3mWvtk4yfyyRBQMamo6RUnWPFf
-	 k+qRD9SXZUrOGdeU3bv+y6YvJFUFIo+zH/BDT0Xyo4I2CvJVaDRPW2u+jY3ZGoJ/cuGXx
-	 29CzRcTewVXStQIURsFVcTzcakDLcaBe27PbSObU02FOjxL7Hhx1LbFrB59yyiPzsCw==
+	bh=/NekJFjYXz8KAuvCW8uu7t6DfcHKGcViwLyYZI6ovGQ=;
+	b=nCRcTKWHvmxaPktL/SH6q+1P3f5GbthV1eeB7NEPspsU2F6dbsMWdzI1jg9VHR/e/yt7
+	 2CYB30v+QuRjLRkLcc8mXvH1JCcT9We5TUjbMQW3b3DUXbSrT6PC01rwIC6yrhv6SbtKA
+	 9o1UQiFwgQzVParyfHDT3dw8S5NANta2C7Vn/yGJx1c2WleK2zpaRi1V3LTBL0QFWdwKJ
+	 teBZueZdro4BQ9/LhTsrDyVgb/ctTSimepe5NEeSQLkv9Ov0GGZNUmqHWHSy4nYPcMMDx
+	 oB6Pe5Lcxkh9K+am80Skh/rpBMK+APylpPEvkO8/VdDm/6NE5lI4YMmDoPybVtHXrCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PV755OND;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from out-197.mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jQejfSmj;
+	arc=none smtp.remote-ip=91.218.175.104
+Received: from out-104.mta0.migadu.com (out-104.mta0.migadu.com [91.218.175.104])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C773606A682
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 02:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C773606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87075606A682
+	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 03:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87075606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PV755OND
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jQejfSmj
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=76kmeIx53lMwU6wKFJniBuupcpZ5rekFC1/7kPntc+s=;
+DKIM-Signature: a=rsa-sha256; bh=ezfFLWm5iKORPML/uDmywNft1Sh4ZcDlJRbOW/2BbR8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798425601; v=1; x=1799030401;
- b=PV755ONDEHUTFwzhoT4iHzXTJ0R1MlcyRBm+XDibpulk26MlAB5kuudxDQ6lE8vRWLPbi7Zd
- G2mgI2OohZNg87jgXq8Am/M5AWditOTUogz8QahJfW9TlIGpWEjwpMF16YpNjjF0SYtm8/yxgEW
- AEEgKatAqKggpPuKdylLrBJg=
+ t=1798427075; v=1; x=1799031875;
+ b=jQejfSmjVvE+spC9bHr/gn7OgwCiVYcMMn7h8EERadCYdem9AQQsBo3hBagksa4nP4+b+FDE
+ LF/7ExUqBh3/xBjOzo5405DkAvPuQK2ZjxC58ybqdMpSUZfDMFLCXQbbe8UBjnN3TuOpf3+rawD
+ axZ9PB9uqBF8HxVpKdEyCBy0=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id df4f545a8b7b54b5;
-	Mon, 28 Dec 2026 02:40:01 +0000
-X-Mizu-Trace-ID: df4f545a8b7b54b5
+Received: by mta12.migadu.com with ESMTPS id 85515445be6747bd;
+	Mon, 28 Dec 2026 03:04:35 +0000
+X-Mizu-Trace-ID: 85515445be6747bd
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 10:39:46 +0800
+Date: Mon, 28 Dec 2026 11:04:24 +0800
 From: Hangbin Liu <hangbin.liu@linux.dev>
 To: Lee Keon-Hyeong <leegun25@proton.me>
 Cc: netdev@vger.kernel.org, "David S.Miller" <davem@davemloft.net>,
@@ -55,9 +55,10 @@ Cc: netdev@vger.kernel.org, "David S.Miller" <davem@davemloft.net>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 1/2] ipv6: ping: validate flowlabel ownership
-Message-ID: <azHL8nxbfdbT2Yju@fedora>
+Subject: Re: [PATCH net v2 2/2] selftests: net: test ping flowlabel ownership
+Message-ID: <azHRuFuovIOxmJs3@fedora>
 References: <1797976411.203628.10527506025691342066-1@proton.me>
+ <1797976411.203628.3302249869825763100-2@proton.me>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,118 +70,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1797976411.203628.10527506025691342066-1@proton.me>
+In-Reply-To: <1797976411.203628.3302249869825763100-2@proton.me>
 
-On Tue, Dec 22, 2026 at 09:53:40PM +0000, Lee Keon-Hyeong wrote:
-> Unlike UDPv6, ping_v6_sendmsg() does not validate flowlabels supplied
-> through sin6_flowinfo in the sendmsg sockaddr or an IPV6_FLOWINFO cmsg.
-> A ping socket can therefore transmit packets carrying a flowlabel
-> allocated exclusively to another socket.
+On Tue, Dec 22, 2026 at 09:53:49PM +0000, Lee Keon-Hyeong wrote:
+> The existing ping flowlabel tests check sends from the socket that owns
+> the label, but not from a second socket.
 > 
-> Validate flowlabels supplied through the sendmsg sockaddr or ancillary
-> data with fl6_sock_lookup() after ip6_datagram_send_ctl(), returning
-> -EINVAL on lookup errors. Leave connected sends without a sockaddr or
-> ancillary data unchanged, relying on the connect-time validation in
-> ip6_datagram_dst_update(), as UDPv6 does.
+> Extend the tests to verify that a second ping socket is rejected with
+> EINVAL for the exclusive label using either an IPV6_FLOWINFO cmsg or
+> sin6_flowinfo in the sendmsg sockaddr. Verify that sends without an
+> explicit flowlabel still succeed.
 > 
-> Keep the flowlabel reference for the duration of the send path and
-> release it on both the normal and error paths. Dropping the reference
-> before the payload copy completes allows ip6_fl_gc() to free the label
-> and another socket to allocate it with IPV6_FL_S_EXCL while the send is
-> blocked.
+> Tested in QEMU on 7.4-rc7 and net/main. Both cases fail on the unpatched
+> kernels and pass with the fix applied. The existing non-ping flowlabel
+> tests pass as well.
 > 
-> Narrow the stale comment above ipc6.opt = NULL to txoptions, since flow
-> information from the cmsg is applied through ip6_make_flowinfo().
-> 
-> Found during an LLM-assisted code review. Reproduced on v7.4-rc7
-> and net/main (a229aea7c95a) with one socket owning an exclusive
-> flowlabel and a separate ping socket sending with both IPV6_FLOWINFO
-> and sin6_flowinfo.
-> 
-> On the unpatched kernels, AF_PACKET captured ICMPv6 echo requests
-> carrying the unowned flowlabel. UDPv6 rejected both sends with EINVAL.
-> 
-> With the fix applied, both ping sends failed with EINVAL. Sends
-> without an explicit flowlabel and plain connected sends succeeded.
-> The regression tests in the following patch also passed.
-> 
-> Fixes: e6652a8ef3e6 ("net: ping6: Fix ping -6 with interface name")
 > Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
 > ---
 > Changes in v2:
-> - Keep the flowlabel reference for the duration of the send path and
->   release it on the normal and error paths.
-> - Limit the ownership check to sockaddr/cmsg paths so connected sends
->   without a message-supplied flowlabel keep UDPv6 behavior.
-> - Narrow the stale comment about flowinfo to txoptions.
 > - Rebase onto net/main (a229aea7c95a).
 > 
 > v1: https://lore.kernel.org/netdev/179752922044.186053.14700198201617141523@proton.me/
 > 
->  net/ipv6/ping.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
+>  tools/testing/selftests/net/ipv6_flowlabel.c | 52 +++++++++++++++++---
+>  1 file changed, 45 insertions(+), 7 deletions(-)
 > 
-> diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
-> index 6e90d0bf9..44d07bc10 100644
-> --- a/net/ipv6/ping.c
-> +++ b/net/ipv6/ping.c
-> @@ -72,6 +72,7 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  	struct rt6_info *rt;
->  	struct pingfakehdr pfh;
->  	struct ipcm6_cookie ipc6;
-> +	struct ip6_flowlabel *flowlabel = NULL;
+> diff --git a/tools/testing/selftests/net/ipv6_flowlabel.c b/tools/testing/selftests/net/ipv6_flowlabel.c
+> index 708a98222..b2fc2908c 100644
+> --- a/tools/testing/selftests/net/ipv6_flowlabel.c
+> +++ b/tools/testing/selftests/net/ipv6_flowlabel.c
+> @@ -50,9 +50,11 @@ static struct sockaddr_in6 addr = {
+>  	.sin6_addr = IN6ADDR_LOOPBACK_INIT,
+>  };
 >  
->  	err = ping_common_sendmsg(AF_INET6, msg, len, &user_icmph,
->  				  sizeof(user_icmph));
-> @@ -131,12 +132,19 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  		if (err < 0)
->  			return err;
+> -static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel)
+> +static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel,
+> +		    int expected_errno)
+>  {
+>  	char control[CMSG_SPACE(sizeof(flowlabel))] = {0};
+> +	struct sockaddr_in6 dst = addr;
+>  	struct msghdr msg = {0};
+>  	struct iovec iov = {
+>  		.iov_base = (char *)cfg_data,
+> @@ -69,8 +71,9 @@ static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel)
+>  	msg.msg_iovlen = 1;
 >  
-> -		/* Changes to txoptions and flow info are not implemented, yet.
-> +		/* Changes to txoptions are not implemented, yet.
->  		 * Drop the options.
->  		 */
->  		ipc6.opt = NULL;
+>  	if (use_flowinfo_send) {
+> -		msg.msg_name = &addr;
+> -		msg.msg_namelen = sizeof(addr);
+> +		dst.sin6_flowinfo = htonl(flowlabel);
+> +		msg.msg_name = &dst;
+> +		msg.msg_namelen = sizeof(dst);
+>  	} else if (with_flowlabel) {
+>  		struct cmsghdr *cm;
+>  
+> @@ -84,9 +87,20 @@ static void do_send(int fd, bool with_flowlabel, uint32_t flowlabel)
+>  		msg.msg_controllen = sizeof(control);
 >  	}
 >  
-> +	if ((msg->msg_name || msg->msg_controllen) &&
-> +	    (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
-> +		flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
-> +		if (IS_ERR(flowlabel))
-> +			return -EINVAL;
+> +	errno = 0;
+>  	ret = sendmsg(fd, &msg, 0);
+> +	if (expected_errno) {
+> +		if (ret != -1 || errno != expected_errno)
+> +			error(1, 0, "send label %u: ret=%d errno=%d, expected errno=%d",
+> +			      flowlabel, ret, errno, expected_errno);
+> +		fprintf(stderr, "send with label %u rejected as expected\n",
+> +			flowlabel);
+> +		return;
 > +	}
+>  	if (ret == -1)
+>  		error(1, errno, "send");
+> +	if (ret != (int)iov.iov_len)
+> +		error(1, 0, "send: length mismatch");
+>  
+>  	if (with_flowlabel)
+>  		fprintf(stderr, "sent with label %u\n", flowlabel);
+> @@ -151,6 +165,28 @@ static void do_recv(int fd, bool with_flowlabel, uint32_t expect)
+>  	}
+>  }
+>  
+> +static void test_ping_flowlabel_ownership(void)
+> +{
+> +	const int one = 1;
+> +	int fd;
 > +
->  	fl6.flowi6_proto = IPPROTO_ICMPV6;
->  	fl6.saddr = np->saddr;
->  	fl6.daddr = *daddr;
-> @@ -149,8 +157,10 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
->  	fl6.flowlabel = ip6_make_flowinfo(ipc6.tclass, fl6.flowlabel);
+> +	fd = socket(PF_INET6, SOCK_DGRAM, IPPROTO_ICMPV6);
+> +	if (fd == -1)
+> +		error(1, errno, "socket ping");
+> +
+> +	if (connect(fd, (void *)&addr, sizeof(addr)))
+> +		error(1, errno, "connect ping");
+> +	if (use_flowinfo_send &&
+> +	    setsockopt(fd, SOL_IPV6, IPV6_FLOWINFO_SEND, &one, sizeof(one)))
+> +		error(1, errno, "setsockopt flowinfo_send");
+> +
+> +	do_send(fd, true, cfg_label, EINVAL);
+> +	do_send(fd, false, 0, 0);
+> +
+> +	if (close(fd))
+> +		error(1, errno, "close ping");
+> +}
+> +
+>  static bool get_autoflowlabel_enabled(void)
+>  {
+>  	int fd, ret;
+> @@ -245,26 +281,28 @@ int main(int argc, char **argv)
 >  
->  	dst = ip6_sk_dst_lookup_flow(sk, &fl6, daddr, false);
-> -	if (IS_ERR(dst))
-> -		return PTR_ERR(dst);
-> +	if (IS_ERR(dst)) {
-> +		err = PTR_ERR(dst);
-> +		goto out;
-> +	}
->  	rt = dst_rt6_info(dst);
+>  	if (get_autoflowlabel_enabled()) {
+>  		fprintf(stderr, "send no label: recv auto flowlabel\n");
+> -		do_send(fdt, false, 0);
+> +		do_send(fdt, false, 0, 0);
+>  		do_recv(fdr, true, FLOWLABEL_WILDCARD);
+>  	} else {
+>  		fprintf(stderr, "send no label: recv no label (auto off)\n");
+> -		do_send(fdt, false, 0);
+> +		do_send(fdt, false, 0, 0);
+>  		do_recv(fdr, false, 0);
+>  	}
 >  
->  	if (!fl6.flowi6_oif && ipv6_addr_is_multicast(&fl6.daddr))
-> @@ -187,6 +197,8 @@ static int ping_v6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+>  	if (use_flowinfo_send) {
+>  		fprintf(stderr, "using IPV6_FLOWINFO_SEND to send label\n");
+> -		addr.sin6_flowinfo = htonl(cfg_label);
+>  		if (setsockopt(fdt, SOL_IPV6, IPV6_FLOWINFO_SEND, &one,
+>  			       sizeof(one)) == -1)
+>  			error(1, errno, "setsockopt flowinfo_send");
+>  	}
 >  
->  	dst_release(dst);
+>  	fprintf(stderr, "send label\n");
+> -	do_send(fdt, true, cfg_label);
+> +	do_send(fdt, true, cfg_label, 0);
+>  	do_recv(fdr, true, cfg_label);
 >  
-> +out:
-> +	fl6_sock_release(flowlabel);
->  	if (err)
->  		return err;
->  
-> 
-> base-commit: a229aea7c95a285039e8eac09ef748077a67a9d0
+> +	if (use_ping)
+> +		test_ping_flowlabel_ownership();
+> +
+>  	if (close(fdr))
+>  		error(1, errno, "close r");
+>  	if (!use_ping && close(fdt))
 > -- 
 > 2.56.1
 > 
 > 
 > 
 
+Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
