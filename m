@@ -1,116 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441513;
-	b=iez23ubzUH7wHGqggXeerCl2AYD9fc8bzJtMv7IOCOED1qBvSDzPpkCaDDCzIYFqVHcs
-	 Q1roTNw/HyEoT22Tr3ynXAcwaX8bn0rHKF4N8OOJFgXRvCVqV9mPgMcxtooS2dUC3XJlE
-	 nWodFv3sirJ7tz4wDSUrPlOvUrndgDcUIm1aVQ7KxGqYB2RXg92gooJjTVZ/RUAPIamEw
-	 zqItKGIvNvfzsFUKWWbdpkU2U6B3XibVXiCE6ScysS1v7H1yTERq886Dxv2W6Q2UgCkdF
-	 lHEnJhw+YUJRAOp0KqxNgqaDhld3MEJVnY+LkBitrO3GDv57gVo/ShhTjnHBmrY31fA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441513;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798442280;
+	b=eDiVOEbR4OQPz0fASBohqLVs337zlB8LoMIneF4EhROJwgZT1GoQ+z9kR/IslCg93SZI
+	 ijzGIa1piBD6bLwmhJOJ3mqjpXPD1yUR7xVo2bUSSTWJTBI5ICmPsSYhqO6tJcu8ukSwR
+	 a1tIgMkqpPT06qiHu23aje87TPnJYR8/ZCUn2NDIAjwHNu6DSD5om//4y/MDN8wXkv8+1
+	 KwYRRUOygGSsncaD0vIRMopVpf88uV6dBWHZuXhZDYPRWof6ujW4k6aAv33yuCEX73YAy
+	 E63i8m9YcqSRsD+MaNZ+poe+L7X4+VmB5TLi8+yho5MR/JSx3ezgDfXrwS/I4kVPEvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-	b=agOCQmBosbSK65ip8/9HhaB0cav8wGKXwTnsX7owqS4UG43hnXf0egC/wo9RK35TxvA1
-	 upJNdS84TOqUbdnARh54VXvFnVTawBQbStXaXPkRov/NlyjFQRVTVeR5IXQBofxB/63xS
-	 ReXJ+5Agqbn9IbTz09yRWlKKRp2/JIAauW/5JPfzpA2zkX3+LeAQbtLs7X50gvf4GfzAA
-	 pCb4TDHgHlMffcS64sdS0a9eOoaitDa+wkT9EWMcSGZdxJL7rysfPEkP2GYLPod1o7RcE
-	 6XmnUD6rVgTM2csj1+3BIIWQRL7MaiKWfhSOte5T2qg4dLOqtGPxzaC3rxXF2HmUEpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=dTz1F9hbx6lJYpp1WfHc62QAU+oAjWHhNUbyokEF1e8=;
+	b=CSvGSzRXqlzmViJE6SUdXuF0dSr2JsylZkQ9GywHfZR+hzS/knEjpXdx5DS8v/D4VQeu
+	 h9lvrTmhRGx0/CXPMc1aq9wrlEV+ab/KcfRzO9dbYNkh5Bkmz3YePUj4KJR9IJSAqIdLi
+	 LQ+AdV0vgKmeEHVTn2TCzXNxl6m9h0h1m6LNE4/nrvC5Shu8pGF5B+gEaAMcBh369Z8Tg
+	 ixOLsC2Tf6FaWk+9eipTL1uGBrDCdn3TnWJ25KOe9FWolr4pm3hKPvwTbEiYUPT/DeLaE
+	 aMwwx304HX9ISS5/BDetdb3i3hahguCTMNOA0lP2Xyui/s1VVf75LGXVsEeZ7wfVZxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxXok7KZ;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehnYBvZR;
+	arc=fail smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BB3606A684
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 07:05:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5BB3606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347D9606A682
+	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 07:18:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347D9606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxXok7KZ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so38672335e9.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 23:05:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehnYBvZR
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so4499179d50.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 27 Dec 2026 23:18:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798442279; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mJ51PoGMBuWf2XYFbQVvJLfipd67IZBq14j3eDkoEeraghLq1LYaM94v0I5x3jLiAe
+         ++KtBX+e8EIw8lF+pJH8qLvAXZBBfGPeYpbc65hkW5TB1QDQ9YwAmmkjkHzfGt6WdGRv
+         BWh36I0IK6KepWauC+sNDtj/2y/yUiNLqWwcJh5401M6Adkwj7572Owet7QyOSno2xQt
+         5/r71WQaHAQC4/A2+1Qmm9+a8aDWP0oGwpOxnwMH40CFSN+ZO5qDgUi60ioOteBgtuuA
+         kyrxfp5lgBSuNZ690TyXypoXkSty/O9ur9ytIv+k5enpltbLJZBYVHBzLiiATh/JUSqt
+         aFVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=dTz1F9hbx6lJYpp1WfHc62QAU+oAjWHhNUbyokEF1e8=;
+        fh=CP9ulwWTeD3b8a6QwMIu9BaWSI1KpksD/ylaly+Rawk=;
+        b=kJnFeZaLEhgLIMvlATakMMAij4b03PkWuUgdUjx4SkMwLQ9IUMquAjwkYB7EcV+2zO
+         ZqOKFwnUCe40tsBOsDeXbdbuqYcmwtq+kxHfYpsEGiAn6cMQGPG0xNC7qLxg52PRWAVg
+         kLsgvUpY1iMsZgvRyNTYdl3Pk1mHON/3AHI8mPA5SAQTr4deQeo/pYwAFORCjvAzZCXU
+         XJQZO9xnC3b1JrMyWsRx3LMAaG3++n8Q12FkujY5qV0/XAc8bVrGpf83g7lBrlCwVBb4
+         SG7iSCHriG86DoDu7YmnBzOqobE/Z/3WpYMLX1TDvLqOkMp35ePugC/mv2Jaw1O8jdJj
+         udPw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798441511; x=1799046311; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-        b=hxXok7KZwrOKkYjH5K8D9XsrWsbbSNvSQUv+a2lf1WIVQn/g0/wR4Er4XVuerUbLYu
-         k+R3ddmhG7RU+tts6bhaEdh5Z0p2D8kRemOtKb7FuiaWh+CjHMK31Hhv+Vh/GjNITxPx
-         AC/zdUdEUwQuC/eGkRi6TUj0Lcpzar8SSdcxA9dsTKyGBoyoMSYbG8rgajFfrgCN4hxl
-         8wOfvyBmTTs7zatcMGNJrPEMh7vyAeVVz8ZJWBdPBhyy/FLO20ot2atsmOCycTX6LhnG
-         aBVcR9ITkMeR1iYrn2dcf25nqq4z0pqWxYFMm3wY7aSOTbcNQpcQLSIGRXt7sZ8byL4i
-         x5nw==
+        d=gmail.com; s=20260707; t=1798442279; x=1799047079; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dTz1F9hbx6lJYpp1WfHc62QAU+oAjWHhNUbyokEF1e8=;
+        b=ehnYBvZRfsVt27z0ZywFx1/6cQs4eTxTM8lFcYIEJw5EcxyV//Pd4rnOeoYFyvMUWi
+         bkxzTlw8h64WvmaxzkXc+PDDIHRWbY2Nzq/IF2l0wsVku1YgMSwNIsyf//3u2fdC9haP
+         hKPC6O/ugNfV2A9/y2nzqsDA2ItWJKHPaujc7+UPbqFEqCipDOdqGpyrgtWZjqA3Tn8X
+         UOB9+NhGVDj2qjWDfjWA9TMaEiTY6b4OarCchSSqytRSKkxlUKKp2rilJol7lx/Jl2BE
+         ynNUQomfYWZ4Je6zSkhCgbzZ6tqcWPx6p4KCGdPjYHZCMelvDCegH8qpwloCenzjtPBY
+         eDjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798441511; x=1799046311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-        b=st3h7ylxbN8U8gfdOUMs+T5u3BN/zDDBzItmndwAjfCzI4ZOJZphbrZSBqIAn+NzuC
-         3HWf6NXQZ9A6J0hy722aSSjXoUdQZFHXaXSpEoOHXlQD7oYSRK7ek45n7//AyPd2jAeO
-         x/9ihMIODFI2wJF/TNh1EudHniAD9md8OGtPt2rS7XkfzCejhY7WRSu8qq5mlcJ2fyKp
-         pjGyi5oneDoJQ1r2v2LgFO4hNQti18x6UJgLF0gaOLW6VHHu0l1POb3ZtBW0D4RHqgiV
-         smQOZUuHdepsBaprmJjoeaAiEXeMiuicHGIHOE5Zfaut49a8C5DzQQbavGpdL1yEEBWQ
-         v7rw==
-X-Forwarded-Encrypted: i=1; AL+hErEOsTxXYnN7oZNn8C8AbL1X4DGDaf0MIM97u8fKsOoYaFlJdG5WyNm/ZNobhGrhgpiis5LA5FVkokqoV4Lxi0U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMsWXZQI51pab2ti9W77yRXL/r7zf46yogF8q6Eiai9tV3HLkF
-	wpcUVur7ltvfjBmzu5CTR0QV52hUcbEN6qqj0Nwyti8ggsQ0m0ilr869
-X-Gm-Gg: AZFdTZe4/t7KjKy0Trk44D+SvjgzS3r+bgBsEdC4KhPNAwrw03U4AlX3QlVJpLJ/7N9
-	vk1QdhA7iCYZGfOTHGiMTB6X5Yf3JNo3oqNEv2xkHkA9phzC3bER64eWejSxBeu1uWLL3/xDVTo
-	bBDbYnjWEPRY1DwJTViw7MELRzMcWup+NHDHwb5lOCHxENtPnuJJUDNAsaIyx6kqpeN1C7IDbDo
-	dqwz2kebQlteHcwDBqZRKXLVWkjfhThdybkgecwQ7PUuwF21sHtoZGngqEeH21pUVADGOZp81a4
-	eh2cQtHMB2aRXhcYOQGaKHr8JV2s+aavFk08cE7mKKPVnp4lvymsNNMV8LxznB5iLw+YV5YndVp
-	tR6yQHZK7ajePlvs5lQ+XjSGx73GZyQfM/bH4WWuYj3DONVY3G2chUk/h4ODUNTW8AXFmAa+tWL
-	YhuS8Q7iVrwdnVTVdN97CaG6g/xJHNciszX47c7k4yI9eq/dhQJ18S/W8if5On2mWKagEwe8aIr
-	NUYaGrAHe/hpWjSf9oJ69Ex1VClB4cYUKHEimJJO79gdM2rFmW31vnVXh45d/+AQEQlwE4RT/s2
-	ZW1tkJkMTRR+ky732h2Ca57SUEE8czdTCVmZfGm829DFgmcCThbQDqpFl09300tVVmn7cj2di1a
-	tKfeN86GH8yqxbjQKi+NY/KiH0+exvaXtkxI=
-X-Received: by 2002:a05:600c:354c:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bdcf8cf479mr330680975e9.19.1798441510986;
-        Sun, 27 Dec 2026 23:05:10 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.54.245])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm354616215e9.3.2026.12.27.23.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:05:10 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: maz@kernel.org,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v2 5/5] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Mon, 28 Dec 2026 12:04:16 +0500
-Message-ID: <cbf854461bd85937e08233dee065b9264fad9732.1798440271.git.haseeb.ashraf@siemens.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798440271.git.haseeb.ashraf@siemens.com>
-References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+        d=1e100.net; s=20260707; t=1798442279; x=1799047079;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dTz1F9hbx6lJYpp1WfHc62QAU+oAjWHhNUbyokEF1e8=;
+        b=FaPrfwJFxwysX/sG8//GfzSSfkLzaVV4iajnvomGfzbegruBB/OxOicnzvums+C90C
+         qgrD9EiEK3xJMPWYkwNuYu77qP+VqD02AtRhuoYDxiAGRQze5ym0xj12MhmgFS1Oi2LO
+         F7hgeEQuV/+0jVKaBnTKJfoCF33UyzTmMCeCo1Uf1lq5Zp/7Je6fgSwIllfwHgfWG2qc
+         nIAR/xKvsFSEDcRkXApHvm1k75iuF5UHnWdXnS0/tln1iJM4tEG5kekyycK9TAnHj/x7
+         E9T2TPtjAvx0GCvoJ5n2N07TV5PZoftwwFwJDKclaJCXRXBLthNdJaoZWkLKb2RODgrw
+         AgcA==
+X-Forwarded-Encrypted: i=1; AL+hErHEGEmn43N5REdVBkrKJFrQ7QyNiXJv/AlKk9UakDTlfygXYK1tPvtItrSMg6zU/XmL0JAK4gQOFvBOgDaqiSs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGG6C+HD0Nu8rQAN9adEVKTRDdrqZsncTvMb+CQ/eXLK7oYC04w
+	DUlKJUqpJf4EFss0pswj03xREsq8byOk0OQk84UYM0Pqxf6Y+pbUlirPALxXrgaMd54iL5+B5NA
+	GsY2rz9YDvNiDaa1D0JYQMdggOU/irUU=
+X-Gm-Gg: AZFdTZfrG2KSmnzfjxbaVrg1J5KzOQkI29CBdh6eM1TYRHyN6mmsqnbTyPOdz9KIl1B
+	PqcbsauOSicUSzm/8qxXHXJrC3ruvZwC/s+JssFqqeC9+wu7vG1CM9mM2JtFvf3gQgH9tz2sWw7
+	UoatqnaUIqGYBmU1ivgH1ZV0Tt7rZ61BdK2m1SMrMqRerpj4DwhIEqmhwT4DbgDyBGIvyWAbVDX
+	y+vUMGCql024JgOoj3MJ4chrYN3cX6b4DD7V8K4XpA9BjubvbccdJ5pzOPwRcIOvkoRc/pj8sX0
+	fwSnmXcqCW3k/1HdrrvpDty5zeYs/Pvru53cocEZdf6u1Vz4Gut/uQMrzZmIkQbzifMpNwyla7N
+	5yuT6Bsu5A26S1zN34pWUGG+WZolADDT+AeXZzUiOgq6Ibrc0Rz5Kxr8MbPE+/ROTNAeHfHIY7D
+	9gkECbRthXmyyQh3hxRzw8NpHsj5hjGKahUEH3OzSwcjamARgBpCz5qNc0yVZ/kCqd5dosaQp47
+	Cb7Z+yUf8fdtBxaZMsdvKWWGpVpCQzlV4gj
+X-Received: by 2002:a05:690e:1349:b0:67d:e9c9:8e1f with SMTP id
+ 956f58d0204a3-6820ebc1834mr4927670d50.96.1798442279140; Sun, 27 Dec 2026
+ 23:17:59 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,97 +105,68 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <ayx9Xleg8a1r-CaI@fedora> <20261224065001.652-1-goodmandqp@gmail.com>
+ <ayzgm8O3v1Dr4KZn@fedora> <CABgadCsBr0j7agu0NhYUuxBubp2uioK9xDffN-goWhhqSPLJuQ@mail.gmail.com>
+ <azG1oSQahBmPV0GE@fedora>
+In-Reply-To: <azG1oSQahBmPV0GE@fedora>
+From: qipeng ding <goodmandqp@gmail.com>
+Date: Mon, 28 Dec 2026 15:17:48 +0800
+X-Gm-Features: Aa3M54ryo4eEvxRSrP3fuGTJdqQ5hEMuav-o45OPU9cWmIA-gLixiHe36J6mfz4
+Message-ID: <CABgadCtm0EpGAXfBWpZxM=VYYsaWoNET6hQFJKaejPda_KBq8w@mail.gmail.com>
+Subject: Re: [PATCH net v2] selftests: net: propagate arp/ndisc test failures
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+Hi Hangbin,
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
+Thanks for clarifying. I'll address both exit-status cases in v3 so that
+an earlier verifier failure takes precedence over a later setup abort
+or a request to print help. I'll keep the pre-existing issues separate.
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at DEF_CNT. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+I reproduced both cases on v2 with mocked setup and external commands.
+I haven't run the live namespace tests yet.
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
+Best regards,
+Qipeng Ding
 
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
----
- .../kvm/arm64/arch_timer_edge_cases.c         | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
+pw-bot: cr
 
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..d55b94f 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -606,6 +606,53 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- }
- 
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	u64 cnts[] = { 0, DEF_CNT };
-+	int i, j;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		/* Counts ahead of the counter as read before writing CVAL */
-+		u64 deltas[] = { BIT_ULL(63) - margin, BIT_ULL(63) + margin, 0 };
-+
-+		for (j = 0; j < ARRAY_SIZE(deltas); j++) {
-+			u64 cval;
-+
-+			local_irq_disable();
-+			reset_timer_state(timer, cnts[i]);
-+			/* 0 stands for an all-ones CVAL */
-+			cval = UINT64_MAX;
-+			if (deltas[j])
-+				cval = timer_get_cntct(timer) + deltas[j];
-+			set_cval_irq(timer, cval, CTL_ENABLE);
-+			isb();
-+			GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+			GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+			/*
-+			 * Exit and reload the timer on another physical CPU. A
-+			 * HW timer that wrongly fired is injected on the way
-+			 * back, and taken as soon as IRQs are unmasked.
-+			 */
-+			local_irq_enable();
-+			userspace_migrate_vcpu();
-+			isb();
-+			assert_irqs_handled(0);
-+			GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+			GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+			timer_set_ctl(timer, CTL_IMASK);
-+		}
-+	}
-+}
-+
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
- 	u64 cval;
-@@ -831,6 +878,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
--- 
-2.43.0
 
+On Mon, 28 Dec 2026 09:04:33 +0800, Hangbin Liu <hangbin.liu@linux.dev> wrote:
+> Hi Qipeng,
+> On Thu, Dec 24, 2026 at 06:52:11PM +0900, qipeng ding wrote:
+> > On Thu, Dec 24, 2026 at 05:06:35PM +0800, Hangbin Liu wrote:
+> > > Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> >
+> > Thank you for the review, Hangbin.
+> >
+> > I also looked into the two medium-severity findings in Sashiko's
+> > review of v1. I reproduced both on v2 using the actual test script
+> > with mocked namespace setup and external commands:
+> >
+> > - With -t 'arp help', the script can return 0 after a verifier failure.
+> > - A later setup abort returning 4 (SKIP) or 2 (XFAIL) can mask an
+> >   earlier failure.
+> >
+> > v2 fixes the original false pass when the test cases complete
+> > normally. A candidate EXIT trap preserving an already-recorded
+> > ksft_fail produced the expected exit statuses in seven isolated
+> > checks. I have not run live namespace tests.
+> >
+> > I also checked the v6.1 and v6.6 release tags. Their versions of the
+> > script lack the lib.sh prerequisites, so a backport would need
+> > adaptation.
+> >
+> > Since v2 already has your Reviewed-by, I would prefer to address
+> > these remaining exit-status edge cases in a separate follow-up,
+> > unless you would prefer a v3.
+>
+> For pre-existing issues not introduced by this patch, I agree to fix them
+> in a separate patch. For the two medium issues reported by Sashiko against
+> this patch, I think we should fix them here.
+>
+> Thanks
+> Hangbin
