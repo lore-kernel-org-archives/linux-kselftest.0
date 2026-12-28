@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497737;
-	b=oEc1EFXbmAo+0H9k/xnJnj6QX1chIbnofpmwIYWji79A6jN+oCgCDomcSEcsw8LkxL5h
-	 sKHgJjJW/JNZxCc7hl1/Oxt4puXdZbgF7GDhk8ZLPmULtfWQexfLIv0f87xiB7tCPoAJI
-	 YcUzyc4ETft8j6ykA5oIqmSUJ8ARn3k1XJKdRRzuixzyGA2vjjREYAcWNWA3A/x67gEMe
-	 5hNVf+wnkGqsfkw+zul4j72QNr/hRtCfPNKrtIrjdGyv5h3wNYJWUCST1UDSF4PWIPvL6
-	 x1Z9FyxjAC2rS4jTtYGVVLdWSI2Pj9eqv+1qp1N9WO5MzYbxTCOupMLTU5Z8s+HZWVA==
+	t=1798498611;
+	b=zCEvoo/f+OP5cGEgZ4kt9fKR2fMY5k6NWdf19AAQTajbJ+yHBW/Wa/2hhKstcMc2Bnsd
+	 QdD2PaFDKg56vFrJSmiAaNMbqC2fJ/IJoFvUNSH7RoiUEvYNgNwf5w9sFej3IgSyNPJXO
+	 wDjVKF9uZZCqszS0ljmcC72iuuEPzZDHD8IeOaJZFMjrWKouaitASU2nGqQxvYwqxHoji
+	 kco4wEPci9n8yR9oO4/Lt3pRQxcE5L426jWpfLBToIVW6I9BLxyDucNwHUH5a53xh0L1F
+	 VvXX04hp8X+DPhnmUbUMVoysmL34NRqiUOAn3+Orc44NXBKs5vXr77F0HZ4atR/Brmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497737;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=9a7bsNL6AEEZYBzvPGjDHyT0w9LAfWT3OA+iNErLwqI=;
-	b=MdP7rCcsDVuDu0Ye+Q7hkZ5JVNDNg68gbUMIbw7Ft9iqOf/sqDk8nmKkR1/FWfyLwG+r
-	 i9d4Xy9rNPqEaJm5SngUlLC3RZTR4evoIZwctUijUp4oP5dNT+/iwDfq0RfYBLMij2NaB
-	 JUGZ0N2+DfO4mj/IDTOeyc+gD0w3/KeYkjSWRc3YzOhjGqjN76IIqQc4c/JHNAQ5tYeIF
-	 FoFiNgf0c3iAO+Ho1mvIMEUpara3nTHJ4giy/cuymR2HCxoEZOxCw6pZ6phFft7Jolruq
-	 vLlONawp6ur4iNPyZ0T6IiPGvcFdh2mBeT/5vhiCIBD0L9wWpIyxahht4Vqn2zwKkpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498611;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
+	b=quveZjvRlQwAOX+rzVLwsw8wpLaWBwbQY7uaUK1daPEe4ef+kMW9Q539THM6jyk3z63l
+	 ESrNZcrJof1l1rIDKOIUFLM1+6Cn3uhsDLTxiF8MPIipMexS+V6rPlNXUcz+refW0FcaM
+	 feHdtsKKGfRLz5yRByGMDXizj6B50wH2Z6gQ5BVgxUq2jz9duwf/oVfGe6+ECj1TG6zC9
+	 FgR5G/R0BlE2w4TMY7u3igg8FqK+G7bXwe/+kumI98m8CxTAqNlo0Eebjo771aB35ZJ8G
+	 N8KBojSWH0jucga64IovG1tgjgGUEygWeWMJUdILjim2TIQe/dejJIm+66MUwEt+xAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=UzYPim+y;
-	arc=none smtp.remote-ip=136.175.108.136
-Received: from mail-108-mta136.mxroute.com (mail-108-mta136.mxroute.com [136.175.108.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABAD606A684
-	for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 22:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DABAD606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3A606A31F;
+	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=UzYPim+y
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta136.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed17838000b42b.01d
- for <linux-kselftest@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 22:42:08 +0000
-X-Zone-Loop: b8d6ee3c0df147629c5093afe59d59084500623805d4
-Received: by filter007.mxroute.com (Postfix) id 4jyrtl6WBbzWZhk;
-	Mon, 28 Dec 2026 22:42:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=9a7bsNL6AEEZYBzvPGjDHyT0w9LAfWT3OA+iNErLwqI=; b=UzYPim
-	+ytbKkbWNZEu6eKMntzW1Xdkaa1VdLMTvionIppismuCKMa7vVoB1s7nFHywvoPZdE1C1tAM+6P6I
-	yjPsskgZeU41xw68qP1vZRZT1XDzuWsv/HLUKcnuekmFI4+kw6rUVS3D624Rdl1w2MfgfupAqEBKF
-	8HMQUv9AhXBQsWZhMb3RqwnKiyK6G9S4QTp49tPcWKhbE4lZmuBrR2osP48K7i+k6x5EC32MvQivs
-	9/6kyp46bPMFScfFNEOZ2nKjVFZkwar/mktW1BCCdr4jhUAwG3TS8tTIQn2oAq1Q9d4g510kGi1rq
-	d6enr3LIa2Sa3gqbTFgMOawQ0VRQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <valentin@devling.xyz>)
-	id 1xiJPo-00000005vJJ-09dU;
-	Mon, 28 Dec 2026 23:42:04 +0100
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH net 3/4] veth: turn off the peer's checksum offload while XDP is attached
-Date: Mon, 28 Dec 2026 23:41:06 +0100
-Message-ID: <20261228224107.3297441-4-valentin@devling.xyz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228224107.3297441-1-valentin@devling.xyz>
-References: <20261228224107.3297441-1-valentin@devling.xyz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076F61F000D9;
+	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798498611;
+	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CxJ2LhHlNQ+XatBS/CwGd+LgnwL039ryGGqw2waBJfAPrgwJNMCXK9SKymMKDbL30
+	 fZt1LAnFvLdJhixcC2HbSSYTKXa2qKIDtrViqEIKn3EljYZZKtzyueSV3eL9MVLVxO
+	 2COWVxIn09wVA9WnogeBnID/ly71h7WQgc0M/VQq9Y+pehtVgLhi/JUmJeCVawEs1g
+	 qwGcUhIC8hx4ZW4TIgXRoLDepjOHEXS1BmSMrRh1ae4/x0+xvgNPDplXqUomE1qJih
+	 q7nofYJU3OjRTci2ofwtwMjp2YHmS663/j/8Wx3dEa+YvkfxS9LAVYXQB4hRcRtEjl
+	 8yGrKbuVaLV9w==
+Date: Mon, 28 Dec 2026 14:56:50 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Michal Luczaj <mhal@rbox.co>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, Bobby Eshleman
+ <bobbyeshleman@meta.com>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, "Michael S.
+ Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
+ permission
+Message-ID: <20261228145650.1d3b96f7@kernel.org>
+In-Reply-To: <46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
+References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+	<46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,82 +65,17 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-XDP_TX and XDP_REDIRECT turn a CHECKSUM_PARTIAL skb into an xdp_frame,
-which has no checksum state. The receiver drops it for its incomplete
-checksum. With XDP_PASS, after the program removed the outer header, the
-stack could accept a wrong inner checksum.
+On Mon, 28 Dec 2026 23:39:35 +0100 Michal Luczaj wrote:
+> On 12/17/26 22:33, Michal Luczaj wrote:
+> > Local-mode same-ns loopback SEQPACKET should be allowed.
+> > 
+> > Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.  
+> 
+> Series appears to have been dropped from Suie and PW. Is there something I
+> need to address?
 
-Turn the peer's checksum offload off while a program is attached, like
-GSO. TCP with XDP_PASS gets slower: sendfile() by about 40% in a KVM
-guest. Completing the checksum in veth, which must come before the program
-moves the headers, would cost sendfile() less but send() more.
-
-A program that changes a packet now has to update the checksum, as on a
-NIC. Two cases get worse. On a second veth, after GRO, a program that
-replaces the outer header by one of the same length hides a wrong inner
-checksum. A tc program at the peer's egress that removes only the IP and
-UDP headers can damage the packet, as on any device without checksum
-offload.
-
-Before v6.12 this also needs commit 10154dbded6d ("udp: Allow GSO
-transmit from devices with no checksum offload") and commit d96016a764f6
-("udp: Compute L4 checksum as usual when not segmenting the skb").
-
-This patch was written and tested with the help of an AI coding
-assistant; I reviewed it.
-
-Fixes: 948d4f214fde ("veth: Add driver XDP")
-Fixes: d1396004dd86 ("veth: Add XDP TX and REDIRECT")
-Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
----
- drivers/net/veth.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 9dcc723b07..ae2f79c550 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -37,6 +37,10 @@
- #define VETH_RING_SIZE		256
- #define VETH_XDP_HEADROOM	(XDP_PACKET_HEADROOM + NET_IP_ALIGN)
- 
-+/* Off while the peer runs XDP: xdp_frames have no GSO or checksum state */
-+#define VETH_FEATURES_NO_XDP	(NETIF_F_GSO_SOFTWARE | NETIF_F_HW_CSUM | \
-+				 NETIF_F_SCTP_CRC)
-+
- #define VETH_XDP_TX_BULK_SIZE	16
- #define VETH_XDP_BATCH		16
- 
-@@ -1545,7 +1549,7 @@ static netdev_features_t veth_fix_features(struct net_device *dev,
- 		struct veth_priv *peer_priv = netdev_priv(peer);
- 
- 		if (peer_priv->_xdp_prog)
--			features &= ~NETIF_F_GSO_SOFTWARE;
-+			features &= ~VETH_FEATURES_NO_XDP;
- 	}
- 
- 	return features;
-@@ -1650,7 +1654,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 		}
- 
- 		if (!old_prog)
--			peer->hw_features &= ~NETIF_F_GSO_SOFTWARE;
-+			peer->hw_features &= ~VETH_FEATURES_NO_XDP;
- 		peer->max_mtu = max_mtu;
- 
- 		xdp_features_set_redirect_target(peer, true);
-@@ -1665,7 +1669,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 				veth_disable_xdp(dev);
- 
- 			if (peer) {
--				peer->hw_features |= NETIF_F_GSO_SOFTWARE;
-+				peer->hw_features |= VETH_FEATURES_NO_XDP;
- 				peer->max_mtu = ETH_MAX_MTU;
- 			}
- 		}
--- 
-2.53.0
-
+It's still in PW, AFAICT. SUIE is less patient but that's fine,
+maintainers are keeping an eye on the tail.
