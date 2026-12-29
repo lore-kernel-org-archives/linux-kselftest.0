@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798522887;
-	b=FnBx79MA/cywDd7dcd5S6RV5YogpqgN3M0m+bKef5iTttSqf/iCvf6JuVGmS0iyVEY/d
-	 tl1J0RL0KBcM0+OrQj/aXZWVCbDBsZqfMk90SBNYLhcr+fRaVtQmlsCl2AnDkxMFiHs1s
-	 UUKsPQsT3jUGeDjW2tg7VZjx9w7amnYAh2q/BL76ElAbayU6os+bOLBb2fYUWCm8bFTAI
-	 wB6ZH1Oge3Fs12RHWIRE1an/tf2JSkoeuph8JUV0Q/SJ/4zVVNVRc6marAIS9Jy0Pu+pG
-	 uH5vmavC9DEzBMxjjrctohOkQLV/Y1bbtjsE4WI8KHCG8iNqLthM0cTplOyflJErJSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798522887;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
-	b=cMS18EhSwqVm+IiNULZA+laG7Nt414dsLKtg+rJq+kIot9ovEnFx/X/hzuS/wUh4U3y3
-	 T/5wl7qN+NTQKrgWooabfX/TkGCu/7C1sHvqVuIpz0AziNwPmywvk1okcSfP6JihogPad
-	 b4Xp/nw6UwGjgBrSHR46Kc9WOx467c2dNX7JSXlIHwwt22eRfbfJzWXL3xkTsm8lxgBCJ
-	 Y6jozjsgwn68Zp2sJQ0lgEZsSugIPmlrm/y8HsLcokm0rD6RsT9CB/1nF9e4QStcIheVI
-	 QMrhT0pSfRz+YefZHImF8Be1xoQw2lOwmyvGFXZJOA6ty2zLWhwVMdf44ivmWuLGkhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZ1CxVA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F0F606A335;
-	Tue, 29 Dec 2026 05:41:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZ1CxVA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798522886;
-	b=iFzXVyA/7AKAyrWUIcZh/z93koTsC0HOS5nsNn+L9B9QUm+kqqxeplVsFTFHW4Kr9kwh
-	 l/dbvQuGI4C68/S/1ZVEMJZetPdL4rXRDaNmLJrb//qyLzTPiTyfUmWsQPClVUez2YoSM
-	 nKFYyVGGPg8GAmDLF3XCtHyzVH1pgOirdJYoe+AS4RqhczBMF2zCYynGo0qzgKuKsHBeh
-	 6Z/Le0WQmRMA3SIUvPRneUGROUZhil7QWfIrF8TVHPEMIqAuBoQRYKH1Bjo1DD41xZDFd
-	 TnrhAwNAgwVqpRp1zY57Kr+3eOD16bO2LqVjG4CY1UziPjt7iM8Db0MayG8xTXIpGYg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798522886;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
-	b=RBF1KFwsvYIBOGAhRsl1114awEeyYbJVfDuLuh2ILS0OkZLZuU9kijfM6vQ8rE810qnp
-	 Ur0nD8DHYpq8ToS5/sir8vSOD39X2Rms75VAlQvv5ZwjwToVRbTjoagOxC7jGP7m/AaYY
-	 vBeMpvcan9r1ZFS5NXlCpo06CVFl0wnKLkbJPFu24CvB3BxYTbqYgYcu4zObiQiP0v6RO
-	 McU2b0S1Qw5NuppYcsStbVZKVLJITirngbFj6quw+3UrePlbr+RzXANXx0V36ZrRVDrFQ
-	 c9RfR7kchF9Ad+O3VvjgXoS8ewWwxhy1YAO0IG9uet+bNOikHLeQD/udDIApGXrnzdQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798526213;
+	b=EGEJPw9HlQITUliTJXN48iPbmZAjNtPbt/shWKWpseEffAwLB03vNGnv0VvozbhBBW5+
+	 HJ4uyFwhqvgM+TR22oBqBW27MfsI1KldGr1YlcE6HrtT5Tmzo2lXLOBngYD4xmIkczBU9
+	 0nf7q72lLwWMCwiscJ7jxI8NxoYgoOhBqyh6WIYXHboGExkaLNyQMhsi03NgmKjsCCa+s
+	 pEBup4wgTLB2zywq7W9lttkCztlkCiHanyqLwLtJtIOq4BFyBgv1BXAovjAHPsek6ZvoV
+	 /mur1QFQ/WnUGVN8AF1J5Viw+zsC6sYbbA3mW8c25+CjlmGb3KsO+KQRgj+tPXYayKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526213;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info;
+	bh=ofazIyUI+h6YZNiY5aNTToXSa8FEcOkY8E/rn6YUb/E=;
+	b=c3mC4xfulkmYcedjcCHevVHZXGdhWb32Zrag/c/QuQtq2XcaBzC0YbGi6bCDJyOi26LF
+	 npfWaevj7pJaFGCJ40tQ4qtI9LL6IrHnA2iEsRdL4lrMvLi7aKOPMZC2jvjMXWtCwjtx4
+	 RNLDF9OrFGdwas6bSbIVZADdanX66pfV9E7vyI6wNtMuRsV/JnmZhYCdienmbyFlyOSYQ
+	 X17kjKhmoHAW1BJ7kyKiMX9vShjr6s8wGHsZ8prFTHzBNu9jQpPJe1b/eTTwToGxbVpaI
+	 +7Z6+GsAPnGpoDp15xQCpRKYYJeqVxZG9I4aTSxwwc1ExgoYuig5yQCkPd9UDU5f7Lw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=nGHBV6Ug;
+	arc=none smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F14BA1F000D9;
-	Tue, 29 Dec 2026 05:41:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798522886;
-	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LTZ1CxVAhVtFGWZ5UJgaiBNm5Cnbgl9L9pnkQRdQ1ISjhKlcz3hP7BHgeUeKLm0bY
-	 Jdxa2t3h/tG1OUJGrAgqrMq7mxe2kvXWdyOPSKBKW4Y689avWRP2mjuGdHrT98q8ew
-	 Cu1gv8bTeYqGhfy6o7QD4SbPS8MX0A/JZ6YUxq+m/cDl+A4l2zkjgLYTt2/y1sBS4Y
-	 0awvlvAtAOU9UKmcwuqH06NSn0ohq+hKifwNSdY/B9C/zOw/Yyatoa4aDKWG+clP27
-	 XuyuTcEPF8qq+By54cg1tJ1jZWdNM9FvyVbsWAISUnLSvU41jAb1nNwnLuH4og8kqp
-	 3/RazbHv8qxRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 812CB58555;
-	Tue, 29 Dec 2026 05:41:25 +0000 (UTC)
-From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Date: Mon, 28 Dec 2026 22:41:21 -0700
-Subject: [PATCH 1/2] mm/mremap: mark the VMA soft-dirty when moving whole
- page tables
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91301606A330;
+	Tue, 29 Dec 2026 06:36:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91301606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=nGHBV6Ug
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT0xmDa3005458;
+	Tue, 29 Dec 2026 06:36:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=ofazI
+	yUI+h6YZNiY5aNTToXSa8FEcOkY8E/rn6YUb/E=; b=nGHBV6UgmUB8iLYCUT42R
+	sNH+nN7/pnE07a+osI3O47xrq3Hfc25Ex+KjFvfeOyLziNTKNwfCAzdvlRup1aqx
+	xkPy1GetZTgUhggjjFce1oL9I488XbixnE8RUCJmOcn76A8ExaOkqqS5/pHl6UNk
+	o2yRDBsnBkVxYgQHyqs99TNAleZxdAUTEUUUPm0+P/ejAj0O1ldVMBdyz4i8cPRy
+	dAsyARZjUNiHpbPssPuMcIci2p2C8OhLtLkSTApzkmcXCqKdDIBPks0gy7fyLxAB
+	Kfufd+BoldUM9EaC7r2hMHYxs5uhgrVTxygMeUkyHHKxGHBktsIb+USmTPu+IFX5
+	g==
+Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt45y2b6m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Tue, 29 Dec 2026 06:36:09 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJnR4114627;
+	Tue, 29 Dec 2026 06:36:08 GMT
+Received: from pssatapa-ol8-test.osdevelopmeniad.oraclevcn.com (pssatapa-ol8-test.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.175])
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-4;
+	Tue, 29 Dec 2026 06:36:07 +0000 (GMT)
+From: Partha Satapathy <partha.satapathy@oracle.com>
+To: Partha Sarathi Satapathy <partha.satapathy@oracle.com>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        "Liam R . Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@suse.cz>, Mike Rapoport <rppt@kernel.org>,
+        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+        linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 3/4] ACPI: dock: Reserve memory before undocking
+Date: Tue, 29 Dec 2026 06:36:04 +0000
+Message-ID: <20261229063605.3697802-4-partha.satapathy@oracle.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,126 +88,141 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-mremap-softdirty-v1-1-3c73d5dfbedc@dz.ax>
-References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
-In-Reply-To: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
-To: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- David Zhuang <i@dz.ax>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798522884; l=4108;
- i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=rYQh+C8WA+AT20XWHAcnlTNMxEZ03ScESkjrc+C8xJM=;
- b=AhwfP3t6RcooAKKllLWvGQ78SK5kN/lAE/BGeQ8aAYZUbqCwlg30qpo/D+Os45ncRnqPgXyHR
- HjdS768si4aDhJZa/Uo1doJLbKoAThy4bAyTVhmZtOemZ9RYGGFFV56
-X-Developer-Key: i=i@dz.ax; a=ed25519;
- pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
-X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
-X-Original-From: David Zhuang <i@dz.ax>
-Reply-To: i@dz.ax
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ bulkscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 adultscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612290025
+X-Authority-Analysis: v=2.4 cv=O7asLx9W c=1 sm=1 tr=0 ts=6b3354d9 b=1 cx=c_pps
+ a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=RD47p0oAkeU5bO7t-o6f:22 a=yPCof4ZbAAAA:8 a=zAitfqRGh-EE0hsLOMMA:9
+ a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12035
+X-Proofpoint-ORIG-GUID: ODJQL1stcmfGs3d6PsvcTw0NLFCBMBJ5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX963U1dvue/cs
+ 6YbZjuaYIA1jHQxhL8EKr74TtD44sbh+TsStAs95Mg1vj+7UdtqWATwxG4jiXOnb1+Z8ZvFYfq8
+ 6hiTpuFjJr2C8CYGRC4vDK/urzhbcFsI5rtspfrrscogP82JiAw8fSYieDf6ucLUhYmxGQlvl3h
+ 7LRf9uaIK5yyF9LGIclNBBw4AXbuD9rDHSZTXpsDcM4MJcs3vwgSVNEy+mbi6uhTvNOaYGZajU9
+ kOlYXC6JCzkk/4vnKX0LNp8TXUthFRq/zCeqtWWndC9kCp5Qvwdx+Av014VV7OrlBRfbbd/iSkN
+ XuMOUs1c4MKmHycpi9ieR3Q9VhyAGwTmpiyGX2r1ndKPyMKGyG82+529/wUiCjKtS0k8SbwL21C
+ ngiE2Syq78p+RJahYrkVwx1U3wsjsEh8wWMYeEbeNabomF5OFePYd1tPgUgSXcx7ppy5IuV1c+f
+ qZQcxqrIwl13l0jMOhCeKktl9bFDmvEJ79tI7yA8=
+X-Proofpoint-GUID: ODJQL1stcmfGs3d6PsvcTw0NLFCBMBJ5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX8og5A2023iL/
+ IWhiJyq6ifGeiHIlMihSq2OIs00pvakCI/eIoe0EcFRMGdxlmXP07QyGjEUusYr/N0oi20IUBsF
+ qu+BQvODMJm9VBnHC3RPmwFgALWy3QVMwURWslAf13urmAWeItbm
 
-From: David Zhuang <i@dz.ax>
+From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 
-An incremental CRIU dump can restore stale data after mremap() moved a
-mapping, because the moved pages may not be reported as soft-dirty.
+The dock undock sysfs path directly calls acpi_bus_trim().  A dependent
+ACPI memory device can consequently reach __remove_memory() without the
+device-hotplug serialization used by memory state changes.
 
-mremap() is meant to report them: move_ptes() and move_huge_pmd() mark
-every entry they move, "so we can notice in userspace the ptes were
-moved". But when source and destination are both PMD- or PUD-aligned,
-move_normal_pmd() and move_normal_pud() relink a whole page table and
-never look at its entries. The entries keep their old soft-dirty state,
-and pagemap does not look for soft-dirty in non-leaf entries, so the
-destination reads as clean although its contents changed.
-MREMAP_DONTUNMAP takes the same paths.
+Reserve all offline ACPI memory blocks in dock-dependent subtrees before
+issuing removal callbacks.  This prevents memory onlining from racing
+removal, while avoiding device_hotplug_lock across arbitrary driver
+teardown.  Keep acpi_scan_lock held throughout to prevent a dock lifecycle
+gap.  Clear the undocking state if eject processing fails.
 
-Walking the entries to mark them would defeat the purpose of moving the
-page table. Instead, remember in struct pagetable_move_control that a
-page table was moved, and let copy_vma_and_data() set VMA_SOFTDIRTY_BIT on
-the new VMA with vma_set_flags(), as is already done for the new memory
-of mmap() and brk(). Do this only once the move has succeeded, so that a
-failed and reverted move marks nothing.
-
-The flag covers the whole VMA. If copy_vma() merged the destination into
-an adjacent VMA, or if the destination is larger than the moved range,
-the rest of that VMA is reported as soft-dirty as well until soft-dirty is
-cleared the next time. That can make an incremental dump larger, but it
-does not lose data. Moves that do not relink a page table are still
-tracked per entry and do not affect their neighbours.
-
-UFFDIO_MOVE was recently fixed to report all moved pages, with mremap() as
-the reference, in commit 0d6153c3e4af ("userfaultfd: mark zero pages moved
-by UFFDIO_MOVE soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark
-THPs moved by UFFDIO_MOVE soft-dirty").
-
-The problem was found, and this patch written and tested, with the help of
-AI coding assistants (Claude Code among them). See the cover letter.
-
-Fixes: 2c91bd4a4e2e ("mm: speed up mremap by 20x on large regions")
-Fixes: c49dd3401802 ("mm: speedup mremap on 1GB or larger regions")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
+Signed-off-by: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 ---
- mm/internal.h |  1 +
- mm/mremap.c   | 11 +++++++++++
- 2 files changed, 12 insertions(+)
+ drivers/acpi/dock.c | 49 +++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 6 deletions(-)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index cb8bcac72..31688ffd4 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -121,6 +121,7 @@ struct pagetable_move_control {
+diff --git a/drivers/acpi/dock.c b/drivers/acpi/dock.c
+index 34affbda295e..c257d04e5b55 100644
+--- a/drivers/acpi/dock.c
++++ b/drivers/acpi/dock.c
+@@ -207,9 +207,29 @@ static int dock_present(struct dock_station *ds)
+  * hot_remove_dock_devices - Remove dock station devices.
+  * @ds: Dock station.
+  */
+-static void hot_remove_dock_devices(struct dock_station *ds)
++static int hot_remove_dock_devices(struct dock_station *ds)
+ {
+ 	struct dock_dependent_device *dd;
++	int ret;
++
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list) {
++		if (!acpi_scan_is_offline(dd->adev, true)) {
++			dev_warn(&ds->dock_device->dev,
++				 "Dependent device %s is still online\n",
++				 dev_name(&dd->adev->dev));
++			return -EBUSY;
++		}
++	}
++
++	/*
++	 * Prevent memory blocks belonging to this dock from being onlined
++	 * while the dependent drivers are notified and removed below.
++	 */
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list) {
++		ret = acpi_memory_prepare_remove(dd->adev);
++		if (ret)
++			goto err_cancel;
++	}
  
- 	bool need_rmap_locks; /* Do rmap locks need to be taken? */
- 	bool for_stack; /* Is this an early temp stack being moved? */
-+	bool moved_pgtable; /* Was a whole PMD/PUD page table moved? */
- };
+ 	/*
+ 	 * Walk the list in reverse order so that devices that have been added
+@@ -222,6 +242,13 @@ static void hot_remove_dock_devices(struct dock_station *ds)
  
- #define PAGETABLE_MOVE(name, old_, new_, old_addr_, new_addr_, len_)	\
-diff --git a/mm/mremap.c b/mm/mremap.c
-index a06cbf63c..5ab2e48bf 100644
---- a/mm/mremap.c
-+++ b/mm/mremap.c
-@@ -367,6 +367,7 @@ static bool move_normal_pmd(struct pagetable_move_control *pmc,
- 	VM_BUG_ON(!pmd_none(*new_pmd));
+ 	list_for_each_entry_reverse(dd, &ds->dependent_devices, list)
+ 		acpi_bus_trim(dd->adev);
++
++	return 0;
++
++err_cancel:
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list)
++		acpi_memory_cancel_remove(dd->adev);
++	return ret;
+ }
  
- 	pmd_populate(mm, new_pmd, pmd_pgtable(pmd));
-+	pmc->moved_pgtable = true;
- 	flush_tlb_range(vma, pmc->old_addr, pmc->old_addr + PMD_SIZE);
- out_unlock:
- 	double_pt_unlock(old_ptl, new_ptl);
-@@ -414,6 +415,7 @@ static bool move_normal_pud(struct pagetable_move_control *pmc,
- 	VM_BUG_ON(!pud_none(*new_pud));
+ /**
+@@ -374,8 +401,12 @@ static int dock_in_progress(struct dock_station *ds)
+  */
+ static int handle_eject_request(struct dock_station *ds, u32 event)
+ {
+-	if (dock_in_progress(ds))
+-		return -EBUSY;
++	int ret;
++
++	if (dock_in_progress(ds)) {
++		ret = -EBUSY;
++		goto out;
++	}
  
- 	pud_populate(mm, new_pud, pud_pgtable(pud));
-+	pmc->moved_pgtable = true;
- 	flush_tlb_range(vma, pmc->old_addr, pmc->old_addr + PUD_SIZE);
- out_unlock:
- 	double_pt_unlock(old_ptl, new_ptl);
-@@ -1305,6 +1307,15 @@ static int copy_vma_and_data(struct vma_remap_struct *vrm,
- 		vrm->old_len = vrm->new_len;
- 		vrm->addr = vrm->new_addr;
- 	} else {
-+		/*
-+		 * Moving a whole page table leaves its leaf entries untouched.
-+		 * Mark the destination VMA soft-dirty only after success so
-+		 * rollback leaves any merged neighbour clean.  The flag covers
-+		 * the entire VMA and survives subsequent merges.  See
-+		 * commit 6707915e030a ("mm: propagate VM_SOFTDIRTY on merge").
-+		 */
-+		if (pmc.moved_pgtable && pgtable_supports_soft_dirty())
-+			vma_set_flags(new_vma, VMA_SOFTDIRTY_BIT);
- 		mremap_userfaultfd_prep(new_vma, vrm->uf);
+ 	/*
+ 	 * here we need to generate the undock
+@@ -386,16 +417,22 @@ static int handle_eject_request(struct dock_station *ds, u32 event)
+ 	 */
+ 	dock_event(ds, event, UNDOCK_EVENT);
+ 
+-	hot_remove_dock_devices(ds);
++	ret = hot_remove_dock_devices(ds);
++	if (ret)
++		goto out;
+ 	undock(ds);
+ 	acpi_evaluate_lck(ds->handle, 0);
+ 	acpi_evaluate_ej0(ds->handle);
+ 	if (dock_present(ds)) {
+ 		acpi_handle_err(ds->handle, "Unable to undock!\n");
+-		return -EBUSY;
++		ret = -EBUSY;
++		goto out;
  	}
++	ret = 0;
++
++out:
+ 	complete_undock(ds);
+-	return 0;
++	return ret;
+ }
  
-
+ /**
 -- 
-2.47.3
-
+2.43.7
 
