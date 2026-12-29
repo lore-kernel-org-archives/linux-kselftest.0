@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798541099;
-	b=3koUc77uoW/wi4LuLBkJby0JXchH+GcARPp30McZsEUDi0l8AsnIGc6cFET1XZUMDKDP
-	 DPKRDJQjOy2lasOaG2+0B25fgmf0c7EvN8Qkl9NoA272v9lOC+983tHIzmEPYGDeWXwVL
-	 28ZCBInUJ6AoYg7LW9SpHjYqhOxz6aBkFeGjjj3CEq0nKG/9ujhV5eLPrlEMQ4G9uGEk8
-	 JRBIHiFuuoC/SStWpuLffT3s7gnUQ5cTXukaDb7A4BjlY0ZBcFez4vyXA1CLdkW299fjA
-	 05iTRAVcd7MRu+E/lb4dODv0oxfdSCagEb4rJqRd7E8Ov3j9KoEb/hvJDqf0mDq+88g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541099;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
-	b=Acih8VdUPAtP71LwOwykg+a3UaY+1nKtPp/0hwXhKhQ/FU4PPZfETBAhZ7Tc6xkPyZxL
-	 2ft5ymYyTEowPCu3O7mwYsmAkGxUj65yobmpKpHmQMmYepao+aI3Y1ZVKePeVDVCRgP/X
-	 cI1bJ4uffoUc3GtJYjjGRk/fBXVa5gDaPXZgxiABBJdck3B4HbvgR7A+1lumC6NPK1W1J
-	 PrD484zREonOz9EgWeItBZTluF7qdjTMMA5psms+eyRTLLGKn0F1hGuSs82pK0WvaqPtB
-	 X9oo5qj/VuD+9g4pnC+SMR6+N/p8dxXQeN25S6sa7LN6v9wRURRi5+CeVFQCEzzQsMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010010.outbound.protection.outlook.com [52.101.85.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798543180;
+	b=u9QrtvcVMSS6+9iWD33LBrESs8QrBXr4e2Fvb/Biq5l26UVdTWrpvmmWJKYTJn56YPWR
+	 eNolfraz1DGj3Ey8QLhr/cWfJbA8lt4/2zFO0Zp/i+R8bOPMovY8JDIRbBitlejl9KTJb
+	 VVG4rzf2KxN9qZ67jh1TEOF+HMKR8rwwwjAado4IGwljbMm09UQml0bc9Eq8nptZ/e27i
+	 kJrMW5fiZ8HVSsXLyCJ2Kr8nP+rrcZnAXpz/RpH5krxLWN7u15BJA59es2RJ8QVwOFRcV
+	 LqyogNkVVhnpT2pLa1GgGv623QIAgQKuWuB41Nw43VpigwGJWzqsdGuh6E5YTwiC4Eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543180;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+	b=thymXuzmvIsvpnk7x6ZYcCbSiqh1/p8n3gibXw/4DleAxqEAP4etAcZBAzgFUXXIEe5b
+	 ra3iH0gEcIonpKeIgSiwGgNxe8psMHYdPXMOhv9CHPRbNbXzqX8JydlAJc4JPTP2gHZTm
+	 n/A7sg5qjTvRfroJjglOaw6QesbvIrkBYJmGc4ILOLxJlgWElpW/LzLzC6pL5hEKMkDLe
+	 NtVBaHctX9ZzS957o6V2n+QruUmA+8qUV25tqjIe6jcKgQTdtQbZ6sDyBcon1RLnDpzIE
+	 tlqHjDg8ZYsSN/ENfz1Edxla3md60dSLetAzPCyHUkFtmv1TzRv+uWy5Y/RsdYCNvmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ED6606A31F;
-	Tue, 29 Dec 2026 10:44:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29ED6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A278606A31F;
+	Tue, 29 Dec 2026 11:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A278606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FeF2Ydumeds9RlvfuCA14LOHHErtdghKLr3gGRvmZJU/rLYSTtRuwKC9hp3J0LdItS0r5O8MtlrOxQsTrsNMK97tU0rDhQ0lRPZWG1ksPz2ULGWpgrCrOH0fQVr4tNY08bHZqZVsmSil2NVkv1JDjqfLPHwgL471wa5A+Y690wBZQ/NcKfCLwZCsan8IliO5N+uT5tT5D60p89BD40DleBYkNk7MycT1E8PV+qL5YQ6FbEhiCyGoEKDsntfQyybcPBTuJVEmiQYv+3q61ain1R+4uGjcl6cr5ZV2YhSqh39D1q3IJ0jJGjDSIBoCp0eBarf1m9WSNsZsiZ0zgEpb9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
- b=qcj9BUBPGCBkEniydPwKjn5g+GneKHwdYnsRShVNpB7rU9HFQklRdLWx60iruGY30v5bU4xiM4xOrhQd5qcw3zzn53vqAjMh8zfrFevUbxP3+9klqffYJzhZrKSWuJln2eRRG4O15vHrTUykyeKVftHXoq1NlPbOFjPEpq/5xJQDr2KYroXBQexNEXqRgFfg4svrjzNPK2fLmpg1+bwpxRVr8XSgHX939500ZbbmwygEs7GHmZ2Loy68YPo3SlQZoeBSlM/x4yBXRpLkfv4dZycNFmLqItl9dmrKLLBSo2nmUm6PKaHBacJ2oOG9CiOQmeC/PfuaSlhdl0lsRTZ48w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
- b=joGNqGhZnb63Ctr5PvZA2GrQYIVJBfxFcZIZqX/snLCDpGnQMFEg1T2cLp8XZaKLghr7WQBg9XtDQNTWbgwlHE6B/qTd/6XCv6JriDV1jKg5YilQ9Fr4QcYNP3mYUVW4A0PH0s+R9t4GS60s6q8TrOednpNskLla5mneueB3k/ACDyICcTJbCtyuypoQB8RmiVjUkjMjpu5YWRRyTfKHYUc9ndTBTBQFkI1vONDXlHv72Bi4Ve/X/UYWNEC2GVxuVjlLOfnIJA2H8R7o/aVgpJfQnGbqjuNx1SIn6yqzGMbKSUW0+aPZSlxa3pyp0rxEWzpjOtLFgDzFy2vkdwxZ9Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by IA4PR12MB461082.namprd12.prod.outlook.com (2603:10b6:207:10f::5) with
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=NkyP+DyY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798543179; x=1830079179;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=3FjY5Pa3BW/M4faD8mCN2Ztrpnt852D7mktMvyKduaM=;
+  b=NkyP+DyYWKp90E3nZKKTYv/Hn1ceGg6wx3+KPj9w2yL5AG6qf4eaZAhS
+   9rsokiaW0MxFa0ZI5ZSPGXh1wq3+O/gBMpO84UcuSNoKQTj3FzV7GZmZQ
+   lb99yG0eXkC08S6okmYea/bNrKEMQ4/kPP28JDfazJVeQdytbfjvVrLSU
+   q+QI2s1IsyYndiaktvXOw+RtAgT4cPJP6BlhUbQKeUkAOTVe4FpA8SxG8
+   WPddCtVzsIE5q8PeAgwoS6WjwfrxUsWlIGnT3Yqxbo6NnBSzuOwihS3c3
+   B23cy04N8ozS+rACHremhWbNhuj9OW+1bQYI1xtr3GTfgMb8XjvRbSBLb
+   g==;
+X-CSE-ConnectionGUID: 5kbMS+LvRTa9LAZdPv+Ucg==
+X-CSE-MsgGUID: j3NcsS3URj6jkEvO0Yt/zQ==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38415403"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:19:36 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:13182]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.2.79:2525] with esmtp (Farcaster)
+ id 103828e5-f8df-42a9-9eec-54c9a3a0778f; Tue, 29 Dec 2026 11:19:36 +0000 (UTC)
+X-Farcaster-Flow-ID: 103828e5-f8df-42a9-9eec-54c9a3a0778f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 11:19:36 +0000
+Received: from dev-dsk-epetron-n-1c-c320696c.eu-west-1.amazon.com
+ (172.19.87.150) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
- 2026 10:44:56 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 10:44:56 +0000
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	horms@kernel.org,
-	dsahern@kernel.org,
-	petrm@nvidia.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	dev.kurt@vandijck-laurijssen.be,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net] selftests: rtnetlink: Fix address proto test with new iproute2
-Date: Tue, 29 Dec 2026 12:44:03 +0200
-Message-ID: <20261229104403.734220-1-idosch@nvidia.com>
-X-Mailer: git-send-email 2.98.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::14) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
+ 11:19:32 +0000
+From: Evangelos Petrongonas <epetron@amazon.de>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+CC: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Will Deacon
+	<will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Peter Zijlstra <peterz@infradead.org>, Kan Liang
+	<kan.liang@linux.intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "Sean
+ Christopherson" <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+	<kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <nh-open-source@amazon.com>, "Evangelos
+ Petrongonas" <epetron@amazon.de>
+Subject: [PATCH 0/6] KVM: arm64: PMU: Reuse the perf event across guest counter writes
+Date: Tue, 29 Dec 2026 11:18:35 +0000
+Message-ID: <20261229111841.1900768-1-epetron@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,152 +92,76 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA4PR12MB461082:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|261223233116899003|1800799024|23010399003|366016|11063799006|56012099006|6133799003|3023799007|18002099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	YDEMwuP8p3ugE+Rk6rLwn5MpszziR36iD3/6AOcf99iwGS527tEmXvv+lOCpwVeMJYDw3olaNJaekydlTnRXQg3zLuIz9V0eZDkCVSil6oNwmmUiMwV9A7vr4F0p5F38gFRUVyE6ayPyAgdwz435MD6v5mAhExKGQeV4u7rBikSyiOLKCsXXwKPqSkRG/RzlEXogvcqT0taO7RGRawUWYDxMdqRlQXWE6LlPrordet+WcCP4qtJiIpIUKKII0lyrZdCv425dSsnnyyyDWE5T4xKyohS9igrpRREEDLXLOhorVuRTWuTGcRzvq5jYNNQ5GEADZZy4MAaQZWfLBz5cY1/RrI2be1ZL9ImaukcMtcrNjxo21IQdFk6Lyo1c2g2mKZvCsjanxt+QSpdInw8IVsgqlw+gbJm9EQTwdSK4Zw8Gn9za/ckNFV9z3JBvlY4AY93sfEYeXvSuOtT4OK3GnIUkWQAWzYstRUQdqvZ6S/oIKNqiWEBz8pyXplk4wbkCz3xM3mADitdjcDj2U4lCzWmlBb6jgWy6Hvvn4VCcoYIGxqeZOaolZnO0bEgWeDBCdXHYAt96owPeWQ39ceBqubztmOBP8I5ElNVoxGYd6fX4+D9OSG/r98m7pelB9eGoLmNKrGD6YfxjrdhoFNc64fZywgoomIDhnpwUFiDILHw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4CMvMIlCfoVR3BWqaasN3nvHrtiK2LMmwlNkO6AngHlnfgtM9iYs6TB23lDj?=
- =?us-ascii?Q?rdFeptrsvLGqwRPVwEOBH4A6VPXlXkq/rFDRFT68eNbn8+Xd3YDGXQesu1A4?=
- =?us-ascii?Q?TL4lbh8Dne+VyrZBfYlFqGQ3Wf3TWtHu1aWM6iesb1DXN2Q/KRGS3/kvyMvw?=
- =?us-ascii?Q?Sxe4Ngb1pFi0LWvcRp4dnsY+uyDlo04JOCgMwQN3PMBh/UEa3YZmwAohI5WQ?=
- =?us-ascii?Q?y/a6a0bn1IcpgCrNY0vMcNi0WlQuCykDJtqviKdIvfwz+2p5NWbQnxMw82of?=
- =?us-ascii?Q?WhnoR8vIez0OFBJANJSXcG6vTha5LbTptTe3+9DG1wp+MQ+KZHKwY1bMMsf4?=
- =?us-ascii?Q?i/sxYEH2E7qk3+QiMukuY6ufLVmEzE5vz/L0MSZzL8NUkyRGeg9FcD2gtwWy?=
- =?us-ascii?Q?4+Hwk30nYc1umlr3ZJ6dz7/oqhlpoqeB57pvtL5Hy6yKGCpdnvFyJpxDmfqJ?=
- =?us-ascii?Q?Ex/VxxKUH8gmUGFuFMIRAx6AApy/flkGPBtx1lChLNQEhdBLa92A7i2yJZO9?=
- =?us-ascii?Q?fOftyP7t96shoxJNoSg9soDFm6jguQiGabh75sePXWGkz9xVuOH8yt7sqyqm?=
- =?us-ascii?Q?c3Zu6HtYwLc3vNjajMaMnkVhu8gxoq8ZMeSDaw4M8VhaEXBZ4KPHrIqIORvC?=
- =?us-ascii?Q?SrxCDfd9PEyOFnIDH0hNGYwZN7l7jeoAqMhufucGvUrC02vYLaWiFdL6W6kN?=
- =?us-ascii?Q?5zjCt1qeS7xoRTM6u5SsRWqoWqYzYbuwDqE5dKjoZYeDha+XMxu7qK84VSeI?=
- =?us-ascii?Q?lU1oL8AsJBt3h5DHIrEiNe+x7t7ZMwH4P0PdcAJSaEO04YP+ah1Nij/8RQZT?=
- =?us-ascii?Q?XRzn+UMvIKCmgJkplIZ9t5feWbqLO/NmvfGZIZDNj0VV8um9fHLKhLS9KyHs?=
- =?us-ascii?Q?9f1GJu9cAb2AYl90J/fW82ji8vG6ErrifhkjzjP6ETeSy0baCCSoUVajZpof?=
- =?us-ascii?Q?ztI3ukkCX2Z4EWEtGniiLXAWH8K5jNrBlDvMv0o2fxtx+tu4VvcJ9yuLAziJ?=
- =?us-ascii?Q?E/NYNBaCJA8ByPb5faK2YV2Mci8TNSw/X73GZkuXbQn3WRjk+R3h1yzqgrqS?=
- =?us-ascii?Q?bnt2MOLQpCw2JJrpOTJdiDGpQdY54fFAZceReSHuEiBFOQz2sqNmdTst2QEc?=
- =?us-ascii?Q?WjqPjtUxiDDvp8h/UxsRHulQsmcoyX2C6n3cPxkKJos6jkgRMegleItEnzQY?=
- =?us-ascii?Q?YxBxBWjN1j7Wsmu3Q7lUgVlQSjf7cgIHWysbgAjsavdxMvJsBBLNuOs+6di3?=
- =?us-ascii?Q?1obizxSjm76MV1d2RSZ1apWePEsHd1P1kq0WaOvkXhe+KCMPZeeEut3WOgXj?=
- =?us-ascii?Q?GXNyh1EXtqcgSnm1B3a1Gq738/IFTzZozurrIg52QwFAoOpKfrZnl9o6Nnwg?=
- =?us-ascii?Q?9l/zh9L7klsFb0g/vSCjILz/qtM9Ce6G0fXMYzO6XiJbg0wK1qqMRKBB/G3D?=
- =?us-ascii?Q?V3t7sV5HqxMvOjxMfy5NAsEBr/UiEkqFlXuKlYetSYS6kJnExmQWy+Z0qEDH?=
- =?us-ascii?Q?6lWeYUTDQe5dNLUrpErAFp5qflAh1MZhzl/zdYCriwdgyEm90o/z+LFNSlKH?=
- =?us-ascii?Q?+O5u7i6yEqmnajR6bvF3yI9HQv1sZqdZUZ9zY6K6LGNBm0wofmJtdfYEDaiY?=
- =?us-ascii?Q?zyjPAhUidLcS0EZ/hdzTNeum5pbYVxwb0m0DRc4EceOw2z5skKllsW569atu?=
- =?us-ascii?Q?YA22j83SMSheSmtpJL35LdVGHXgBgM5/2oJAvO2d49ts27aQ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 10:44:55.8622
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9Q+AoAS4TQHHWpwepl9cNnm+jL3ZNWER/I/D/vLCL3Kbvi2wrQHuUzDbgcYoCZEfLHbAFoHZ2ASavnkI2DnksQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB461082
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The test counts the addresses that are returned when filtering by
-protocol. The expected values rely on iproute2 always returning
-addresses without a protocol, regardless of the requested protocol.
+A Linux guest with a sampling perf event writes the counter in every PMU
+interrupt, and with a frequency-mode event it writes the counter and its
+unchanged event type on every tick. We release the perf event behind the
+counter and create a new one on each of these writes, which takes the
+PMU's events_lock twice. With 180 vCPUs doing this at the same moment on
+a 192-core machine in VHE mode, the PMU accesses of a tick take 110us to
+330us instead of 10us.
 
-This is no longer the case since iproute2 commit 1df57655998f ("ip
-address: proto filters rejects items without proto"), resulting in test
-failures.
+Patch 4 keeps the event and only sets its period, as x86 and riscv do.
+The rest follows from that. A counter write used to move the event to
+the current vCPU thread, so patch 1 does that when the thread changes.
+Patch 2, in drivers/perf, fixes a loss of counts when perf throttles an
+event that KVM starts again, which a kept event runs into more easily.
+Patch 3 moves code, and patches 5 and 6 extend the vpmu_counter_access
+selftest.
 
-Fix by adding the address without a protocol only after filtering by the
-protocols of the other addresses. This way the result does not depend on
-the iproute2 version. Delete the addresses in reverse order, so that
-deleting the primary address does not delete the secondary ones.
+Tested with kvm-unit-tests arm/pmu and the vpmu_counter_access selftest,
+under QEMU and on a 192-core Neoverse V2 machine, in VHE, nVHE and
+protected mode. The results are below the --- of patches 1, 2, 4 and 6.
 
-Before:
+This is based on mainline tree, as the selftest code
+that patches 5 and 6 build on is not in a tagged release yet. It applies
+on top of "KVM: arm64: Pile of fixes for the vPMU" [1], and patch 1 uses
+kvm_pmu_invalidate_event_mask() from it. The sample period fixes in [2]
+do not conflict: a counter is still its register plus the count of its
+event. The partitioned PMU [3] avoids these events for VMs that opt in,
+and other VMs stay on this path.
 
- # ./rtnetlink.sh -t kci_test_address_proto
- FAIL: address proto IPv4
- FAIL: address proto IPv6
+The series, with [1] applied below it, is also at:
 
-After:
+https://git.infradead.org/users/vpetrog/linux.git/shortlog/refs/heads/kvm-arm64-pmu-reuse-v1
 
- # ./rtnetlink.sh -t kci_test_address_proto
- PASS: address proto IPv4
- PASS: address proto IPv6
+[1] https://lore.kernel.org/all/20261218084411.1798759-1-oupton@kernel.org/
+[2] https://lore.kernel.org/all/20261211-pmu-overflow-period-v1-0-2e2438774a54@gmail.com/
+[3] https://lore.kernel.org/all/20261211182238.2460233-1-coltonlewis@google.com/
 
-Fixes: 6a414fd77f61 ("selftests: rtnetlink: Add an address proto test")
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
----
- tools/testing/selftests/net/rtnetlink.sh | 28 ++++++++++++------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
-index 4843d474538f..a377b8137d6e 100755
---- a/tools/testing/selftests/net/rtnetlink.sh
-+++ b/tools/testing/selftests/net/rtnetlink.sh
-@@ -1396,12 +1396,6 @@ do_test_address_proto()
- 		return $ksft_skip
- 	fi
- 
--	ip address add dev "$devdummy" "$addr3"
--	check_err $?
--	proto=$(address_get_proto "$addr3")
--	[[ "$proto" == null ]]
--	check_err $?
--
- 	ip address add dev "$devdummy" "$addr2" proto 0x99
- 	check_err $?
- 	proto=$(address_get_proto "$addr2")
-@@ -1420,29 +1414,35 @@ do_test_address_proto()
- 	[[ "$proto" == 0x11 ]]
- 	check_err $?
- 
--	count=$(address_count)
-+	count=$(address_count proto 0x11)
- 	check_err $?
--	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
-+	(( count == 1 )) # just $addr
- 	check_err $?
- 
--	count=$(address_count proto 0)
-+	count=$(address_count proto 0xab)
- 	check_err $?
--	(( count == 1 )) # just $addr3
-+	(( count == 0 ))
- 	check_err $?
- 
--	count=$(address_count proto 0x11)
-+	ip address add dev "$devdummy" "$addr3"
- 	check_err $?
--	(( count == 2 )) # $addr and $addr3
-+	proto=$(address_get_proto "$addr3")
-+	[[ "$proto" == null ]]
- 	check_err $?
- 
--	count=$(address_count proto 0xab)
-+	count=$(address_count)
-+	check_err $?
-+	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
-+	check_err $?
-+
-+	count=$(address_count proto 0)
- 	check_err $?
- 	(( count == 1 )) # just $addr3
- 	check_err $?
- 
-+	ip address del dev "$devdummy" "$addr3"
- 	ip address del dev "$devdummy" "$addr"
- 	ip address del dev "$devdummy" "$addr2"
--	ip address del dev "$devdummy" "$addr3"
- 
- 	if [ $ret -ne 0 ]; then
- 		end_test "FAIL: address proto $what"
+Evangelos Petrongonas (6):
+  KVM: arm64: PMU: Invalidate perf events when the vCPU thread changes
+  perf: arm_pmu: Do not reprogram a running counter
+  KVM: arm64: PMU: Factor out perf event attribute setup
+  KVM: arm64: PMU: Reuse the perf event on counter and event type writes
+  KVM: arm64: selftests: Test PMU counters across a vCPU thread change
+  KVM: arm64: selftests: Test PMU counter restarts in
+    vpmu_counter_access
+
+ arch/arm64/kvm/arm.c                          |   4 +
+ arch/arm64/kvm/pmu-emul.c                     | 142 +++++++++++++-----
+ drivers/perf/arm_pmu.c                        |   4 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c | 135 ++++++++++++++++-
+ 4 files changed, 243 insertions(+), 42 deletions(-)
+
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: adef96d7e2411f190c4905363f92da7afc0f8cfc
+prerequisite-patch-id: 95606040b12619581d43a8c2b912ad08d8f2e285
+prerequisite-patch-id: 97c031b813b62f81cab03f533666adb9d080b4bf
+prerequisite-patch-id: 173577dfcd1b5fda60286fbd6b871889612705c4
+prerequisite-patch-id: a692ee28f039cc6d643347ff2c46e0980c8285ba
+prerequisite-patch-id: 7c951a9dcb805a4d45f74149bb2eeb53d0852ac0
+prerequisite-patch-id: a24973c7b17e28f0b4cd878a6a249e7388e1e33b
+prerequisite-patch-id: 6dc656bb390f523b3799ed9351084a3007ae8e11
+prerequisite-patch-id: 0d8daabf5dd76ae6d3a47190798b7b3a3dfef19b
+prerequisite-patch-id: c1025e9990861e59d5a0a3ba7f7d5756e4293b67
+prerequisite-patch-id: b13faf473da046ce1c9587cce812f846ba20e242
 -- 
-2.98.0
+2.53.0
 
