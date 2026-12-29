@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537307;
-	b=BTEqKtqtr7pjnGOgDHOPM2HMXwltNf0Hn9L7+zIdycl+0mgwKPAt0WXcAxr4GWpFh9B3
-	 229CAeXTgFN3FzlYGqt5uAdA9vY79AvNCV4iJ4/i8ZLuYo4nXzJ3ZH/L/PktxD8v0e4Z/
-	 3K5k6QpFksN8fi9cnICrJt0XEqLCQlBFK22kwnf25U4ItC8lCGtlZGgXpn1w1npH5Paxm
-	 MWs7F3Nb6zlRMvt3sTYgvkB2co//utIpsy59bRYgNuYZuVvWrM+PRKvkWCxOJ32F7ij4k
-	 2Tv4d49+c6lXJmwjo4MZR7mFoC1qsVrUEk0vagC+3AHXRwoWFIGe/nFDnbwnIxtsvKA==
+	t=1798540066;
+	b=jlIQXuw3+wWIV1ouR2RkmP19YshV8bSU2NV5oUGF8W4/lUN+JYFaTstWLEacgvVU4b4U
+	 3kGhnq1fd8JEkUwyo4Sz9ESbdLRqTE39iTudRlkIes+pv9ulUpBWPPNW/YyvfRcC4XZrJ
+	 PiqMtuhYiGmq25mxtNGjikDFQsQus0ozR55zpcDrxEHpmJbinuo9UnOXqOq3wvDRZfSxz
+	 hj30rUL2zzZbMZEqQBPkxVhn5XwOfj76ND8yJF4SZ7imfmsJSdqIpTq1EkBCxytfSHzhR
+	 VFAsjmO1Fktlyo0SReRIMb9i30DA937WUNz/Owvg44BdXZXLYn0ZujgFvdyNIKOjKPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537307;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=BM27DSQrjVhtNGPA1qRSLuxlSLmk9+3Vxh4+xLMlqZk=;
-	b=b5b1JVA/3AquERNKU609MPJMh+DlwD9dK7stDwUrcmH2M88dlBcIYocI18TShcWYlYPi
-	 1giGDSXe+NU+LaA2zMTiBzVtcoeEYkfa7bZuSoOPXHRq9vFcneNpwkEXlViIwIx3JjNDL
-	 nrNC+qVnRgkY8p4f8ycnxcPhV4rQFFKEkroc+rCgt3bdP47fHCN5SFOmHSUxEXG2cAsxn
-	 Q0NmjlpRQB/x+aT2zX9OZja9rPLSR29ln0ue05ig41UKN2w9wPp/XuQZFBo/k6+atCWMo
-	 ER+jPpZlQY5kE7Pf0d2go+vcV/PDBYvPDSzdTF/LhMc0F/n/PEpeGhVj1WEh80+5Ukg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540066;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
+	b=2Tg46hHPjbE0fOaIe5cgrgbOslqpYw7d4mZRArbEh+rziXD8mTOBlWg0lmyGyFbsHz8K
+	 fcCl5jmU/VyTiYh8N9wu2TLCQSZfEY8XZKybXtvxfJR+6Gjuw8AV8sPYjmzL6UCroZoOi
+	 q6QqUw1ALvyKi45L+PY5zX5Jy6YU700GziGkntaPmyds9WUHxAENU2i5chkcMEJrrk2ID
+	 AR/FfCx52ceNa09IdsmykpfXW8L0MQVk2Hu7rju5C7nzR2ofADPP65PutKZ1X/5w1c/y5
+	 9iIfXied3cc3cQIKyRvR+A8iGaK+xKFGU1rGJFKJj+oDnt+h0U/3xh61SDrB+8Og1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=poczta.fm;
-	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=gqhFWhRc;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB939606A685
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 09:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB939606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=gqhFWhRc
-Received: from localhost (unknown [80.68.231.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 29 Dec 2026 10:41:42 +0100 (CET)
-From: Slawomir Stepien <sst@poczta.fm>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Dudu Lu <phx0fer@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Matt Fleming <mfleming@cloudflare.com>,
-	Octavian Purdila <tavip@google.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Slawomir Stepien <sst@poczta.fm>
-Subject: [PATCH net v11 6/6] selftests/bpf: Grow test_run and generic XDP frags after a test run
-Date: Tue, 29 Dec 2026 10:41:17 +0100
-Message-ID: <20261229094117.425334-7-sst@poczta.fm>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229094117.425334-1-sst@poczta.fm>
-References: <20261229094117.425334-1-sst@poczta.fm>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742AD606A31F;
+	Tue, 29 Dec 2026 10:27:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721E81F000D9;
+	Tue, 29 Dec 2026 10:27:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798540066;
+	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dvh0RAhzdg4la4G7+k0Bx9Hi9rNwEdtrY8OJO50O37ra5BoM0A+o+TNOa1uNfCng0
+	 TReI1M+5YbWWnaBYVTdb3lyznsRM0Tlf7Xgfl/ha2rZledjtFsa23mNBeDaLr35gb9
+	 tKUH0GMZCZCW1T2BbRNWzffbDvlcyEbrb8NMHKC7p1Ec9mTPzGkgD4sTSBXPJli9Ma
+	 Ac0yGbiaCmSnF+oKGbSRVrr3CmWofm6c5U5lhtbsO3CdWq6TlKxXTWYnBxX8GztDd9
+	 AwDwpTJiXzI11HyV4dftU2nnkuxGj2VZHy5md/XzAbxCKxBCAHErK0OZhJLoEpn0S4
+	 ZS1wX11G+tlwQ==
+Subject:
+ Re: [PATCH net v3 1/3] vlan: saturate VLAN_HLEN subtraction in the MTU limit
+From: netdev-bot+sashiko@kernel.org
+To: xiaolinkui@126.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
+ netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
+Date: Tue, 29 Dec 2026 10:27:44 +0000
+Message-ID: <179854006497.2435140.10321003091394999850@kernel.org>
+In-Reply-To: <20261225095644.186852-2-xiaolinkui@126.com>
+References: <20261225095644.186852-2-xiaolinkui@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,227 +64,226 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1798537303; bh=BM27DSQrjVhtNGPA1qRSLuxlSLmk9+3Vxh4+xLMlqZk=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=gqhFWhRcsh17E9Wr36qRsUc013nJErqBba8z1pvA48cyPJMXLpMTyUd1iEpJH3dRz
-	 uJfJXHeuEstgMgHCmWpSW6AJQaXRTtkTxC3XrxS4FjwtH1eCD0ZbZhIaoHGfxspwc0
-	 66/sTm2PkQ4kLTKeT70jZA6YgqKr7+O35VtDBNcI=
 
-Add two xdp_adjust_tail subtests for frag_size of the rxq info a
-program runs with:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-- xdp_adjust_frags_tail_grow_ingress_ifindex grows the last frag of a
-  9000 byte test_run packet with ingress_ifindex set to a veth device.
-  test_run allocates PAGE_SIZE frags, so the grow must succeed.
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0
 
-- xdp_adjust_frags_tail_grow_lo_after_test_run does a test run, then
-  sends a UDP packet a bit larger than a page over lo with a generic XDP
-  frags program attached, or is skipped with 64K pages. Generic XDP
-  copies the packet into a page_pool head page and a frag, which can be
-  a part of a page, so growing the frag must fail with -EOPNOTSUPP. The
-  program asks for more than any tailroom, so nothing is written even
-  when the grow is allowed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Slawomir Stepien <sst@poczta.fm>
----
- .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++++++++++++
- .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++++
- 2 files changed, 162 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
+New issues:
+- [Medium] At this commit, the limit enforced by vlan_dev_change_mtu()
+  (net/8021q/vlan_dev.c:183) disagrees with the two MTU propagation…
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-index 43264347e7d7..c7c803fd9241 100644
---- a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-+++ b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-@@ -1,6 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <test_progs.h>
- #include <network_helpers.h>
-+#include <linux/if_link.h>
-+#include <net/if.h>
-+#include "test_xdp_adjust_frags_tail_grow_lo.skel.h"
-+#include "test_xdp_adjust_tail_grow.skel.h"
- 
- static void test_xdp_adjust_tail_shrink(void)
- {
-@@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(void)
- 	bpf_object__close(obj);
- }
- 
-+/*
-+ * test_run allocates PAGE_SIZE frags, so a program may grow the last one up
-+ * to the end of its page, also when ingress_ifindex picks the rxq info of
-+ * another device.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_ingress_ifindex(void)
-+{
-+	struct xdp_md ctx = { .data_end = 9000 };
-+	struct test_xdp_adjust_tail_grow *skel;
-+	struct netns_obj *ns = NULL;
-+	int err, ifindex, prog_fd;
-+	__u8 *buf = NULL;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = &ctx,
-+		.ctx_size_in = sizeof(ctx),
-+	);
-+
-+	if (getpagesize() != 4096) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_tail_grow__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link add veth_xat0 type veth peer name veth_xat1");
-+	ifindex = if_nametoindex("veth_xat0");
-+	if (!ASSERT_GT(ifindex, 0, "veth ifindex"))
-+		goto out;
-+	ctx.ingress_ifindex = ifindex;
-+
-+	buf = malloc(16384);
-+	if (!ASSERT_OK_PTR(buf, "alloc buf 16Kb"))
-+		goto out;
-+	memset(buf, 1, 16384);
-+
-+	/* Test case add 10 bytes to last frag */
-+	topts.data_in = buf;
-+	topts.data_out = buf;
-+	topts.data_size_in = 9000;
-+	topts.data_size_out = 16384;
-+	prog_fd = bpf_program__fd(skel->progs._xdp_adjust_tail_grow);
-+	err = bpf_prog_test_run_opts(prog_fd, &topts);
-+
-+	ASSERT_OK(err, "9Kb+10b");
-+	ASSERT_EQ(topts.retval, XDP_TX, "9Kb+10b retval");
-+	ASSERT_EQ(topts.data_size_out, 9000 + 10, "9Kb+10b size");
-+out:
-+	free(buf);
-+	netns_free(ns);
-+	test_xdp_adjust_tail_grow__destroy(skel);
-+}
-+
-+/*
-+ * The frags generic XDP gets from skb_pp_cow_data() can be parts of a
-+ * page_pool page, so its rxq info must not allow growing them. test_run
-+ * must not change that for lo.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
-+{
-+	struct sockaddr_in addr = {
-+		.sin_family = AF_INET,
-+		.sin_addr.s_addr = htonl(INADDR_LOOPBACK),
-+		.sin_port = htons(9),
-+	};
-+	struct test_xdp_adjust_frags_tail_grow_lo *skel;
-+	struct netns_obj *ns = NULL;
-+	static char payload[60000];
-+	int fd = -1, lo, i, len, prog_fd;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = &pkt_v4,
-+		.data_size_in = sizeof(pkt_v4),
-+		.repeat = 1,
-+	);
-+
-+	/* larger than the head generic XDP copies the packet into */
-+	len = getpagesize() + 500;
-+	if (len > (int)sizeof(payload)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_frags_tail_grow_lo__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link set dev lo up");
-+	lo = if_nametoindex("lo");
-+	if (!ASSERT_GT(lo, 0, "lo ifindex"))
-+		goto out;
-+
-+	/* a test run in this netns, before generic XDP sees a packet on lo */
-+	prog_fd = bpf_program__fd(skel->progs.xdp_grow_frags);
-+	ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "test_run");
-+
-+	if (!ASSERT_OK(bpf_xdp_attach(lo, prog_fd, XDP_FLAGS_SKB_MODE, NULL),
-+		       "attach generic XDP"))
-+		goto out;
-+
-+	/*
-+	 * a linear skb with little headroom: generic XDP copies it into a
-+	 * page_pool head page and a frag
-+	 */
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	if (ASSERT_GE(fd, 0, "socket"))
-+		ASSERT_EQ(sendto(fd, payload, len, 0, (struct sockaddr *)&addr,
-+				 sizeof(addr)), len, "sendto");
-+	for (i = 0; i < 100 && skel->data->grow_ret == 1; i++)
-+		usleep(10000);
-+	bpf_xdp_detach(lo, XDP_FLAGS_SKB_MODE, NULL);
-+
-+	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-+		ASSERT_EQ(skel->data->grow_ret, -EOPNOTSUPP, "grow frag on lo");
-+out:
-+	if (fd >= 0)
-+		close(fd);
-+	netns_free(ns);
-+	test_xdp_adjust_frags_tail_grow_lo__destroy(skel);
-+}
-+
- void test_xdp_adjust_tail(void)
- {
- 	int page_size = getpagesize();
-@@ -373,4 +506,8 @@ void test_xdp_adjust_tail(void)
- 		else
- 			test_xdp_adjust_frags_tail_grow_4k();
- 	}
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_ingress_ifindex"))
-+		test_xdp_adjust_frags_tail_grow_ingress_ifindex();
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_lo_after_test_run"))
-+		test_xdp_adjust_frags_tail_grow_lo_after_test_run();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-new file mode 100644
-index 000000000000..207346b14ad8
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-@@ -0,0 +1,25 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bpf.h>
-+#include <bpf/bpf_helpers.h>
-+
-+/* 1 until the program saw a packet with frags */
-+int grow_ret = 1;
-+
-+SEC("xdp.frags")
-+int xdp_grow_frags(struct xdp_md *xdp)
-+{
-+	void *data_end = (void *)(long)xdp->data_end;
-+	void *data = (void *)(long)xdp->data;
-+
-+	if (grow_ret != 1 || bpf_xdp_get_buff_len(xdp) <= data_end - data)
-+		return XDP_PASS;
-+
-+	/*
-+	 * More than the tailroom of any frag, so nothing is written: the
-+	 * result only tells if frag_size of the rxq allows a grow at all.
-+	 */
-+	grow_ret = bpf_xdp_adjust_tail(xdp, 0x10000);
-+	return XDP_PASS;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the legacy
+  ioctl creation path still ignores the macsec VLAN_HLEN reduction.
+- [Medium] This problem wasn't introduced by this patch, but the macsec
+  driver has the same kind of non-saturating unsigned subtraction.
+- [Medium] This problem wasn't introduced by this patch, but
+  vlan_max_mtu() (net/8021q/vlan.h:118-126) only reduces the limit when…
+
+--
+
+vlan: saturate VLAN_HLEN subtraction in the MTU limit
+
+This commit adds a vlan_max_mtu() helper that saturates the VLAN_HLEN
+subtraction at 0 when the lower device is macsec. It uses the helper in
+vlan_dev_change_mtu() and vlan_newlink(), so a very small macsec MTU no longer
+wraps the VLAN limit to a value near UINT_MAX.
+
+Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+
+> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+> index 4930e6e861091..c23704e2a04b9 100644
+> --- a/net/8021q/vlan.h
+> +++ b/net/8021q/vlan.h
+> @@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
+>  	return 0;
+>  }
+>  
+> +static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
+> +{
+> +	unsigned int max_mtu = real_dev->mtu;
+
+[Severity: Medium]
+This is a pre-existing issue, but can the macsec MTU read here already be
+invalid because of a similar unsigned wrap in the macsec driver?
+
+macsec_change_mtu() does:
+
+drivers/net/macsec.c:macsec_change_mtu() {
+    ...
+	if (macsec->real_dev->mtu - extra < new_mtu)
+		return -ERANGE;
+    ...
+}
+
+If the device under macsec has an MTU below extra (32 bytes with the default
+ICV), the subtraction wraps and any MTU up to ETH_MAX_MTU is accepted.
+
+The NETDEV_CHANGEMTU case in macsec_notify() wraps the same way, so the macsec
+device isn't clamped:
+
+drivers/net/macsec.c:macsec_notify() {
+    ...
+			unsigned int mtu = real_dev->mtu - (m->secy.icv_len +
+							    macsec_extra_len(true));
+
+			if (dev->mtu > mtu)
+				dev_set_mtu(dev, mtu);
+    ...
+}
+
+For example, with macsec0 on top of dummy0:
+
+  ip link set dummy0 mtu 10
+  ip link set macsec0 mtu 65535
+
+The first command leaves the macsec0 MTU unchanged and the second one
+succeeds. vlan_max_mtu() then returns 65531 for macsec0, and oversized packets
+are dropped in macsec_encrypt().
+
+macsec_newlink() handles the same case with a signed mtu < 0 check. Could the
+two sites above saturate in a similar way?
+
+> +
+> +	if (netif_reduces_vlan_mtu(real_dev))
+> +		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does vlan_max_mtu() return too
+large a limit for a stacked VLAN (VLAN over VLAN over macsec)?
+
+In that setup real_dev is the inner VLAN, and netif_reduces_vlan_mtu() only
+looks at the immediate lower device:
+
+include/linux/netdevice.h:netif_reduces_vlan_mtu() {
+	/* TODO: reserve and use an additional IFF bit, if we get more users */
+	return netif_is_macsec(dev);
+}
+
+This is false for a VLAN device, so the outer VLAN gets the full MTU of the
+inner VLAN even though a second 4-byte tag is added.
+
+With a 1500 byte MTU under macsec and the default ICV, macsec gets 1468 and
+both the inner and outer VLANs get 1464. A 1464 byte packet on the outer VLAN
+becomes:
+
+  1464 + 8 (two tags) + 32 (macsec overhead) = 1504
+
+The software path in macsec_encrypt() then drops it, because 1504 is above
+1500.
+
+> +
+> +	return max_mtu;
+> +}
+
+[ ... ]
+
+> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+> index 50f4446f59a0e..8b92b14b81590 100644
+> --- a/net/8021q/vlan_dev.c
+> +++ b/net/8021q/vlan_dev.c
+> @@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
+>  static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
+>  {
+>  	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+> -	unsigned int max_mtu = real_dev->mtu;
+>  
+> -	if (netif_reduces_vlan_mtu(real_dev))
+> -		max_mtu -= VLAN_HLEN;
+> -	if (max_mtu < new_mtu)
+> +	if (vlan_max_mtu(real_dev) < new_mtu)
+>  		return -ERANGE;
+
+[Severity: Medium]
+At this point in the series, can this check reject the MTU that the
+propagation worker asks for, leaving the VLAN with its old, oversized MTU?
+
+vlan_dev_work() still passes the raw lower device MTU and ignores the result:
+
+net/8021q/vlan_dev.c:vlan_dev_work() {
+    ...
+	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+		netif_set_mtu(vlandev, real_dev->mtu);
+    ...
+}
+
+For a macsec lower device with a non-zero MTU, real_dev->mtu is always above
+vlan_max_mtu(real_dev), so the call fails with -ERANGE.
+
+Take a VLAN with MTU 1464 when macsec0 is set to MTU 2. Before this patch the
+limit wrapped to 0xfffffffe and the VLAN was clamped to 2. With this patch the
+limit is 0, so 2 is rejected and the VLAN stays at 1464.
+
+That change in behavior applies to macsec MTUs of 1 to 3. For 4 and above the
+clamp already failed before this patch.
+
+The NETDEV_CHANGEMTU handler in vlan_device_event() also compares against the
+raw MTU, so it skips VLANs that are above vlan_max_mtu(dev) but not above
+dev->mtu:
+
+net/8021q/vlan.c:vlan_device_event() {
+    ...
+			if (vlandev->mtu <= dev->mtu)
+				continue;
+    ...
+}
+
+Both sites are converted to vlan_max_mtu() later in the series by "vlan: fix
+MTU propagation over macsec", so this only affects bisection or a partial
+backport. Would it make sense to reorder or combine the two patches?
+
+[ ... ]
+
+> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+> index 8c0c33cff4539..47fdb14fe0866 100644
+> --- a/net/8021q/vlan_netlink.c
+> +++ b/net/8021q/vlan_netlink.c
+> @@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
+>  	if (err < 0)
+>  		return err;
+>  
+> -	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+> -						     real_dev->mtu;
+> +	max_mtu = vlan_max_mtu(real_dev);
+
+[Severity: Medium]
+This is a pre-existing issue, but should the legacy ioctl creation path use
+vlan_max_mtu() as well?
+
+SIOCSIFVLAN with ADD_VLAN_CMD doesn't go through vlan_newlink():
+
+vlan_ioctl_handler()
+  register_vlan_device()
+    register_vlan_dev()
+
+and register_vlan_device() copies the lower device MTU without the macsec
+reduction:
+
+net/8021q/vlan.c:register_vlan_device() {
+    ...
+	new_dev->mtu = real_dev->mtu;
+    ...
+}
+
+A VLAN created this way over a macsec device with a non-zero MTU starts above
+the limit that vlan_newlink() and vlan_dev_change_mtu() enforce. With a macsec
+MTU of 1468 it gets 1468 instead of 1464, and with a macsec MTU of 2 it gets 2
+instead of 0.
+
+With a 1500 byte MTU under macsec and the default ICV, a 1468 byte packet on
+that VLAN becomes 1468 + 4 + 32 = 1504 bytes, and macsec_encrypt() drops it.
+
+The assignment is unchanged at the end of the series, and the commit message's
+"all four sites" doesn't count this one. Would using vlan_max_mtu(real_dev)
+here close the gap?
+
 -- 
-2.98.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225095644.186852-1-xiaolinkui%40126.com
