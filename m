@@ -1,69 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507422;
-	b=TTfwtILQkzMupQ35pAdqUxO8fadyctB+GpjWu2ch0W1/lvjczEND8XVwrml7X6ShaI1y
-	 Iow2EpFS3ioSYBudK5tdqXyw1eQrpr75O9zYoYcPRR4/QPMfvoIkfqYiW8iGCWJvUVHDw
-	 sCEnGGhrjSqCtijqxGGuJrtmMZ02ZB/IWZ2+VzA4Xa5tvm+JROmNeicKo0wD+3B8SWwwv
-	 Lfwv/H+bK+JS/0qZ7jEtPUcDz2OChh6FwPvki6aUucVhdluII5uh50tlFJas94iomGGIn
-	 Yke04YAAfgoZpTrdwU4NgWixq2YCrKYBsE8SHPsrZwxK51FDBJRT6+r1bTyNvOQZNaw==
+	t=1798507810;
+	b=uD/YR/EZjyDaCq5y5KeJ2py7Zt5+cXvhD+dHBGKQ9vVCVSwAuQUMe/3tX2gLsJLERpuV
+	 hvl1v9lHeJHACdYTFBujxl5uy5x3IJK03BT4xxGrwKyFQ8FIkecOx0ISLCKrxUP1m+Xio
+	 dEchKWv/XWhstrfplGaGHVHUTNdLdkwnwn29Newu+1T1KrTbuGcWAhNITbkQAe03cCGDA
+	 Vt9jBN0ziY+FquOiOhmI9n7ZPWuv838XVwU1O7n3KWsAZMZTD7Svy2efPIrlJI1lvtLJm
+	 3xT9wI0fhZS8I63MpS6J3HjQMLlkDYh8yq48zTFc1yEgFcSALOS480t4mvd8o+QUfug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507422;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=z5nSG+PdrPb4uzdD2OcQk56Fk+2wKZGwEIvBfEjCyw8=;
-	b=LqZV+xhs2DLJtqcCl6IHQkV3wF6xSAAQHcwuywYKrW4XppZxAHECxaHVTAFg7sH0zqYw
-	 oDrJ1YnaCM/4PMH1HrneruDW2FoysWY41fhOk+iGBvlMCSxDzchXwAC3cWQaSbjeiaOIk
-	 pKhm/TnS3CxplfL0yDOWel03bF6Kr3xmQ8dFQZ2YPFBk8sdKa73mENnbwQZzDVNDcfXJI
-	 xPnRCemBSmQvwSQAc6Piu3dFSGS8HcTLW6/ZBTEBtaU2gitIRDqgTgIRleNPdjVWR6Umz
-	 hP0RY2XFMHpwT0cohjYXA4qFIQbzAhNcVz1hRb95rRrEyPt4wds1SLDauw1qcOet+Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507810;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=+cMthVNnq0Cu/VouMDzdHbO414IJO27ogZ6CMwSA3f8=;
+	b=hAqmC2EZGivCD0n/oeEJ0t5Y7BzigKW2XUeqs7p1K6mFj5o3bnUdM89Y59pmJ6+fBkTF
+	 FLsOlZk7cioU6fElsvUlFK0r/bLMFxhJqujL68aZYJHIwY3vFShFKOGTu16u5tDsh2RBk
+	 Mwhw+rghxY5d24YN214g4OCviRBo/nYrCp+FdIwa8p0XxX+mB6N2pFUIwVS8eejVBMJ8B
+	 kJn0M4j4zSh+gjsTxzMbpM53e2dkDh6FSz38TMkTQ81t/9N04EwI5O9vdaYFlFNqNzfrz
+	 vZ/w3EMDjGjKf45ZfbAdmJh79cn6LmXGXcy1/xEqoqCbczFK98rA0JwXbvOELxpVcEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTVcIr92;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JZbGb/r3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5704A606A31F;
-	Tue, 29 Dec 2026 01:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662F6606A31F;
+	Tue, 29 Dec 2026 01:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTVcIr92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D3F1F000D9;
-	Tue, 29 Dec 2026 01:23:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZbGb/r3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087801F000DA;
+	Tue, 29 Dec 2026 01:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507422;
-	bh=z5nSG+PdrPb4uzdD2OcQk56Fk+2wKZGwEIvBfEjCyw8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mTVcIr925X9gpvgAmIIK9G2qjeOeJ/sewoia0CXhuwFvVDXIoFDtUarZ84T4Rw8ul
-	 G9OngJcki1G8/Zm7SqCtq14N5uKxXxOXWP/nIbSei+fayCsJMD4XDvg8zDxhtY2hqo
-	 TvQxldmbYf8Q5oBtjO4oqJsL9xX0hHocETKxEaf9gzi1mT0KVOy/m1xUXxPRSYryM/
-	 1JgOyK54eBAkb1AjUoMLj9oSLr6edLhLg2WdOdVco/NSiRbhQI263azwli8sQ5Ls3i
-	 RaqjMHm+DgwPPmbXwzdYUPDcLrBL7sds0lSrmWGbbw4gwWXG5UYU4+Tu6fk0EDFZX0
-	 uNuDYS0B1d5Fg==
-Date: Mon, 28 Dec 2026 17:23:40 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Valentin D'Emmanuele <valentin@devling.xyz>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Toshiaki
- Makita <makita.toshiaki@lab.ntt.co.jp>, Toshiaki Makita
- <toshiaki.makita1@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi
- Gao <tianyi@cloudflare.com>, Vladimir Oltean <vladimir.oltean@nxp.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan
- <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 0/4] veth: turn off the peer's checksum offload
- while XDP is attached
-Message-ID: <20261228172340.5f6d3440@kernel.org>
-In-Reply-To: <20261228224107.3297441-1-valentin@devling.xyz>
-References: <20261228224107.3297441-1-valentin@devling.xyz>
+	s=k20260515; t=1798507810;
+	bh=+cMthVNnq0Cu/VouMDzdHbO414IJO27ogZ6CMwSA3f8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=JZbGb/r3KfkE+qbeMRmz2go01qNS55Jh+igxXc8BJMAD+YkmPiCuxHPbyejTON3q/
+	 VudUiRMDZayodTv+trw6LI0PXtPFzflwGLe+SG1Kc3y6WDdIx5riacI67f/bMVc/Ht
+	 S4lizJATquAMZhbakatogk6HdC9PAeA3eSqCg77cHdQ8ShQOSCo9UwArMBXJvNTdAx
+	 ncyX/Kar8OpAWv9mTQl/kGavx+nDTv0x/Z3iVIV92LYC/eE8NDWi+ciswVcejf/3tZ
+	 fbXm3VdE52991FYYA2wYcTbhWHgFD4gp1KYx3rTPgaVGdGUYEeR7J4CMbHWWeNrFiJ
+	 aWbVA/t6AartQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3C38393106A;
+	Tue, 29 Dec 2026 01:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,12 +53,53 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
+ permission
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850780853.2102887.7845437137889924077.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 01:30:08 +0000
+References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+In-Reply-To: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
+To: Michal Luczaj <mhal@rbox.co>
+Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, mst@redhat.com, shuah@kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
 
-On Mon, 28 Dec 2026 23:41:03 +0100 Valentin D'Emmanuele wrote:
-> This series was written and tested with the help of an AI coding
-> assistant; I reviewed it.
+Hello:
 
-As a rule of thumb please do not submit more patches at once (+1)
-than you have gotten accepted upstream. 
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Thu, 17 Dec 2026 22:33:44 +0100 you wrote:
+> Local-mode same-ns loopback SEQPACKET should be allowed.
+> 
+> Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.
+> 
+> Stefano, Bobby, I wasn't sure if you'd be okay with the v2 approach in
+> "selftests/vsock: parametrize __test_loopback_two_netns()", so I didn't
+> carry some of your R-b. Please take a look.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2,1/5] vsock: allow SEQPACKET for local-mode same-ns loopback
+    https://git.kernel.org/netdev/net/c/0bbaa0ce041a
+  - [net,v2,2/5] selftests/vsock: make terminate_pids() synchronous
+    https://git.kernel.org/netdev/net/c/08d74341bb7a
+  - [net,v2,3/5] selftests/vsock: parametrize __test_loopback_two_netns()
+    https://git.kernel.org/netdev/net/c/8a9c73b2d6d1
+  - [net,v2,4/5] selftests/vsock: simplify loopback tests
+    https://git.kernel.org/netdev/net/c/945cc6d12e71
+  - [net,v2,5/5] selftests/vsock: extend loopback tests with SEQPACKET
+    https://git.kernel.org/netdev/net/c/01927c822166
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
