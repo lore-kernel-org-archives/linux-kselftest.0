@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540066;
-	b=jlIQXuw3+wWIV1ouR2RkmP19YshV8bSU2NV5oUGF8W4/lUN+JYFaTstWLEacgvVU4b4U
-	 3kGhnq1fd8JEkUwyo4Sz9ESbdLRqTE39iTudRlkIes+pv9ulUpBWPPNW/YyvfRcC4XZrJ
-	 PiqMtuhYiGmq25mxtNGjikDFQsQus0ozR55zpcDrxEHpmJbinuo9UnOXqOq3wvDRZfSxz
-	 hj30rUL2zzZbMZEqQBPkxVhn5XwOfj76ND8yJF4SZ7imfmsJSdqIpTq1EkBCxytfSHzhR
-	 VFAsjmO1Fktlyo0SReRIMb9i30DA937WUNz/Owvg44BdXZXLYn0ZujgFvdyNIKOjKPg==
+	t=1798540069;
+	b=2t5lFccCTKIdJMoRukVxxip6UB4CYvgGqVL/6W8ioJCIzXhS0gQ8p0bTy7nlft+5Fhpo
+	 67+Mqwe0zS4FpdhasZrEVjnVBHBcxC72+6vWuAW+QL4ACm+1UHbV73W4apELeYeA9kk1A
+	 Nbm3Q06/gwi0Vv6DY8y35/nuInaKdv6oi2EsI7ZXcYQrJ9VHyn4fnohh72pTyZYsQbQVC
+	 uCmhGVLXtUGInP8/M9a8ad6KTEGa9KLhmyjF5cuikVCMCiok3VnrgtGWeXwGgbR3oK9t7
+	 2PmT6m/IoVyppxMIcGrXWxYa+SCthD8zKBpZew7pFeIlnT2nAa+5GbBdkN5Ap53hiIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540069;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
-	b=2Tg46hHPjbE0fOaIe5cgrgbOslqpYw7d4mZRArbEh+rziXD8mTOBlWg0lmyGyFbsHz8K
-	 fcCl5jmU/VyTiYh8N9wu2TLCQSZfEY8XZKybXtvxfJR+6Gjuw8AV8sPYjmzL6UCroZoOi
-	 q6QqUw1ALvyKi45L+PY5zX5Jy6YU700GziGkntaPmyds9WUHxAENU2i5chkcMEJrrk2ID
-	 AR/FfCx52ceNa09IdsmykpfXW8L0MQVk2Hu7rju5C7nzR2ofADPP65PutKZ1X/5w1c/y5
-	 9iIfXied3cc3cQIKyRvR+A8iGaK+xKFGU1rGJFKJj+oDnt+h0U/3xh61SDrB+8Og1+g==
+	bh=GNsHxC9tLmmKGThUojw1QSNm4080rjHPR1qCQM1BOTs=;
+	b=PovCfgmi4mi23+LMurE50XUEVVDgSjH+WjAYiIcxBPwrEfix3ZuRffDn87o8dFqyTnjs
+	 noTV3/k6QLbUM4isO0OhZkgu9YpIpCzjW6nVsiDG6w7ufysbjI5ny6yoLI47AZv1sGEyw
+	 F967Rr2YWPR6Qo6kmU4ULKNiEotldBALZhcsbrnbFQJmHg32fLi+g3NQXQFnByv+sncPT
+	 3k2zU/DTya/+KFWjAR6UZqjqD5oZYG2Qsc+XDY0JU1B111sNUKr5WIxOiTYEm6vK1vEFH
+	 ocQeoTOcTpwMMLQj2CqScJ47WxJxGiU7x2l0+BKR2bn7V9l44Tw+otZ4IfBYPxrDoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCJ6iLGR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742AD606A31F;
-	Tue, 29 Dec 2026 10:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B6D606A68A;
+	Tue, 29 Dec 2026 10:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721E81F000D9;
-	Tue, 29 Dec 2026 10:27:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCJ6iLGR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAAF1F000DC;
+	Tue, 29 Dec 2026 10:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798540066;
-	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
+	s=k20260515; t=1798540068;
+	bh=GNsHxC9tLmmKGThUojw1QSNm4080rjHPR1qCQM1BOTs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dvh0RAhzdg4la4G7+k0Bx9Hi9rNwEdtrY8OJO50O37ra5BoM0A+o+TNOa1uNfCng0
-	 TReI1M+5YbWWnaBYVTdb3lyznsRM0Tlf7Xgfl/ha2rZledjtFsa23mNBeDaLr35gb9
-	 tKUH0GMZCZCW1T2BbRNWzffbDvlcyEbrb8NMHKC7p1Ec9mTPzGkgD4sTSBXPJli9Ma
-	 Ac0yGbiaCmSnF+oKGbSRVrr3CmWofm6c5U5lhtbsO3CdWq6TlKxXTWYnBxX8GztDd9
-	 AwDwpTJiXzI11HyV4dftU2nnkuxGj2VZHy5md/XzAbxCKxBCAHErK0OZhJLoEpn0S4
-	 ZS1wX11G+tlwQ==
-Subject:
- Re: [PATCH net v3 1/3] vlan: saturate VLAN_HLEN subtraction in the MTU limit
+	b=nCJ6iLGRIEEsg4vrUwlags469k4vLG1+Y/hSWtJowpKMOglBP4KuI6D/GlMeb11xe
+	 GjRzB7IynU5fRYcH3pp/YJQVE0ypTxKdVhkJQMwKlBvgKeLj8anftomCIV58vc0U+B
+	 /3XS6LxYkhmKwZnrDF8gb5COlsXsnbtVKrPq4YS3Q/9xM4BQOZsz6tqRYl5q5m6qhl
+	 MXiGzdlPRqj5CXK8Gos9483uRXC7iOEgZV6/oeAkja5wSXr5CPItQCrEiaOlFJC083
+	 3YHoS6sQhWs7I9gvCeaV4hDjCL1dNEHvDQAvekv4qPc+WLTLpbYeOoTucOrgV5+2U8
+	 sxRYi/2bNb1NQ==
+Subject: Re: [PATCH net v3 3/3] selftests: net: add VLAN over macsec MTU test
 From: netdev-bot+sashiko@kernel.org
 To: xiaolinkui@126.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
  netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Tue, 29 Dec 2026 10:27:44 +0000
-Message-ID: <179854006497.2435140.10321003091394999850@kernel.org>
-In-Reply-To: <20261225095644.186852-2-xiaolinkui@126.com>
-References: <20261225095644.186852-2-xiaolinkui@126.com>
+Date: Tue, 29 Dec 2026 10:27:47 +0000
+Message-ID: <179854006754.2435140.11264301793693879198@kernel.org>
+In-Reply-To: <20261225095644.186852-4-xiaolinkui@126.com>
+References: <20261225095644.186852-4-xiaolinkui@126.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +64,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,58 +76,190 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] At this commit, the limit enforced by vlan_dev_change_mtu()
-  (net/8021q/vlan_dev.c:183) disagrees with the two MTU propagation…
+- [Medium] vlan_macsec_mtu.sh can exit 0 (PASS) without completing any
+  test case when macsec0 is missing or its MTU cannot be read.
+- [Low] The propagation tests do not exercise one of the two changes made
+  by commit "vlan: fix MTU propagation over macsec".
+- [Low] mtu_limit_no_wrap() accepts a failed MTU lookup as a valid MTU of
+  0.
+- [Low] The prerequisite probe in setup_prepare() can turn a regression
+  in the feature under test into a SKIP.
+- [Low] The manual-change check in mtu_limit_no_wrap() does not establish
+  what its comment and log message claim, namely that the VLAN limit…
+- [Low] selftests/net: unchecked setup_ns() return misreports skip in
+  setup_prepare()
 
 Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but MTU
+  propagation from the lower device to macsec underflows when the lower…
 - [Medium] This problem wasn't introduced by this patch, but the legacy
-  ioctl creation path still ignores the macsec VLAN_HLEN reduction.
-- [Medium] This problem wasn't introduced by this patch, but the macsec
-  driver has the same kind of non-saturating unsigned subtraction.
-- [Medium] This problem wasn't introduced by this patch, but
-  vlan_max_mtu() (net/8021q/vlan.h:118-126) only reduces the limit when…
+  ioctl VLAN creation path still ignores the macsec VLAN MTU limit.
 
 --
 
-vlan: saturate VLAN_HLEN subtraction in the MTU limit
+selftests: net: add VLAN over macsec MTU test
 
-This commit adds a vlan_max_mtu() helper that saturates the VLAN_HLEN
-subtraction at 0 when the lower device is macsec. It uses the helper in
-vlan_dev_change_mtu() and vlan_newlink(), so a very small macsec MTU no longer
-wraps the VLAN limit to a value near UINT_MAX.
+This commit adds vlan_macsec_mtu.sh, a selftest for the VLAN MTU limit and
+its propagation over macsec. It has three cases that stack a VLAN on macsec
+and one that covers a non-macsec lower device reaching MTU 0. The script is
+also added to TEST_PROGS in the net selftests Makefile.
 
-Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+> diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+> new file mode 100755
+> index 0000000000000..42f83b9a84f6a
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
+> @@ -0,0 +1,176 @@
 
-> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
-> index 4930e6e861091..c23704e2a04b9 100644
-> --- a/net/8021q/vlan.h
-> +++ b/net/8021q/vlan.h
-> @@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
->  	return 0;
->  }
->  
-> +static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
+[ ... ]
+
+> +setup_prepare()
 > +{
-> +	unsigned int max_mtu = real_dev->mtu;
+> +	setup_ns NS
+> +	defer cleanup_all_ns
+> +
+> +	if ! ip -n "$NS" link add name probe0 type dummy 2>/dev/null ||
+> +	   ! ip -n "$NS" link add link probe0 name probe1 type macsec \
+> +		encrypt off 2>/dev/null ||
+> +	   ! ip -n "$NS" link add link probe1 name probe2 type vlan id 1 \
+> +		2>/dev/null; then
+> +		log_test_skip "dummy, macsec or 8021q support is missing"
+> +		exit "$EXIT_STATUS"
+> +	fi
+
+[Severity: Low]
+Should setup_prepare() check the return value of setup_ns() here? When
+ip netns add fails, for example without CAP_SYS_ADMIN or with
+CONFIG_NET_NS disabled, setup_ns() in lib.sh does not exit. It prints
+"Failed to create namespace" and returns $ksft_skip to the caller.
+
+That status is ignored, so the script goes on to the probe with $NS set
+to the name of a namespace that does not exist. The first ip -n "$NS"
+link add then fails with its stderr discarded, and the test reports:
+
+	dummy, macsec or 8021q support is missing
+
+The exit code is still a skip, so the overall result is not wrong, but
+the reported reason is. Someone reading the results could end up
+checking the kernel config for drivers that are already there.
+
+Would something like this before the probe be enough?
+
+	setup_ns NS || exit $?
+
+[Severity: Low]
+Could this probe in setup_prepare() hide a regression in the feature under
+test? It checks for 8021q support by creating probe2 on top of the macsec
+device probe1, which is the same stacking that create_stack() does later
+with check_err.
+
+If all three drivers are present but creating a VLAN over macsec is broken,
+stderr is discarded and the script exits with a skip that says support is
+missing. The checked creation of vlan10 in create_stack() is never reached.
+
+Would it be better to create the probe VLAN on probe0, so that 8021q support
+is detected independently of macsec?
+
+> +	ip -n "$NS" link del dev probe0
+> +}
+> +
+> +create_stack()
+> +{
+
+[ ... ]
+
+> +	ip -n "$NS" link add link lower0 name macsec0 type macsec encrypt off
+> +	check_err $? "failed to create macsec0"
+
+[ ... ]
+
+> +mtu_get()
+> +{
+> +	ip -n "$NS" link show dev "$1" | sed -n 's/.* mtu \([0-9]*\).*/\1/p'
+> +}
+
+[ ... ]
+
+> +mtu_shrink()
+> +{
+> +	local overhead macsec_mtu expected
+> +
+> +	RET=0
+> +	create_stack
+> +
+> +	overhead=$((1500 - $(mtu_get macsec0)))
 
 [Severity: Medium]
-This is a pre-existing issue, but can the macsec MTU read here already be
-invalid because of a similar unsigned wrap in the macsec driver?
+Can the script exit 0 here without completing any test case?
 
-macsec_change_mtu() does:
+If creating macsec0 fails in create_stack(), check_err only records that in
+RET and the function carries on. mtu_get then prints nothing for macsec0, and
+the assignment above expands to:
 
-drivers/net/macsec.c:macsec_change_mtu() {
-    ...
-	if (macsec->real_dev->mtu - extra < new_mtu)
-		return -ERANGE;
-    ...
-}
+	overhead=$((1500 - ))
 
-If the device under macsec has an MTU below extra (32 bytes with the default
-ICV), the subtraction wraps and any MTU up to ETH_MAX_MTU is accepted.
+That is a bash arithmetic syntax error. In a non-interactive script it
+discards the running top-level command, which is tests_run, and execution
+resumes at:
 
-The NETDEV_CHANGEMTU case in macsec_notify() wraps the same way, so the macsec
-device isn't clamped:
+	exit "$EXIT_STATUS"
+
+RET is only merged into EXIT_STATUS in log_test() in lib.sh:
+
+	EXIT_STATUS=$(ksft_exit_status_merge $EXIT_STATUS $RET)
+
+As log_test() was never reached, EXIT_STATUS is still 0 and the run would be
+reported as a pass, with the remaining cases skipped.
+
+mtu_shrink_below_vlan_hlen() has the same unguarded expression.
+
+The commit message says "Setup commands and intermediate state are checked
+with check_err so a failed setup cannot alias the expected result." Does that
+hold for this path?
+
+Could the MTU be validated before the arithmetic, or could the test call
+log_test and return when create_stack fails?
+
+> +	ip -n "$NS" link set dev lower0 mtu 1400
+> +	check_err $? "failed to shrink lower0"
+
+[Severity: Low]
+Would a smaller shrink be worth adding as well? The commit "vlan: fix MTU
+propagation over macsec" changes two things: the scheduling condition in
+vlan_device_event() and the clamp target in vlan_dev_work().
+
+The scheduling condition went from:
+
+	if (vlandev->mtu <= dev->mtu)
+
+to:
+
+	if (vlandev->mtu <= max_mtu)
+
+Every macsec propagation case here reduces the macsec MTU by far more than
+VLAN_HLEN (1468 to 1368, or 1468 to 2), so the old condition would still
+schedule the work. A kernel with only the vlan_dev_work() half of the fix,
+such as an incomplete backport, would pass all four tests.
+
+Shrinking lower0 from 1500 to 1496 would cover the other half. macsec0
+becomes 1464 and vlan10 has to drop from 1464 to 1460, but the old condition
+skips the update because 1464 <= 1464.
+
+[ ... ]
+
+> +mtu_shrink_below_vlan_hlen()
+> +{
+
+[ ... ]
+
+> +	overhead=$((1500 - $(mtu_get macsec0)))
+> +	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
+> +	check_err $? "failed to shrink lower0"
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but what
+happens when the lower MTU goes below the macsec overhead, just under the
+smallest value tested here?
 
 drivers/net/macsec.c:macsec_notify() {
     ...
@@ -140,132 +271,61 @@ drivers/net/macsec.c:macsec_notify() {
     ...
 }
 
-For example, with macsec0 on top of dummy0:
+With the default ICV length the overhead is 32 bytes. A lower MTU of 20 makes
+this subtraction wrap to 4294967284, so dev_set_mtu() is skipped. macsec0
+keeps its old MTU, no NETDEV_CHANGEMTU is raised for it, and a VLAN stacked
+on it is not clamped either.
 
-  ip link set dummy0 mtu 10
-  ip link set macsec0 mtu 65535
+macsec_change_mtu() has the same wrapping subtraction, so its upper bound
+check does not reject oversized values in this state:
 
-The first command leaves the macsec0 MTU unchanged and the second one
-succeeds. vlan_max_mtu() then returns 65531 for macsec0, and oversized packets
-are dropped in macsec_encrypt().
+	if (macsec->real_dev->mtu - extra < new_mtu)
+		return -ERANGE;
 
-macsec_newlink() handles the same case with a signed mtu < 0 check. Could the
-two sites above saturate in a similar way?
-
-> +
-> +	if (netif_reduces_vlan_mtu(real_dev))
-> +		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does vlan_max_mtu() return too
-large a limit for a stacked VLAN (VLAN over VLAN over macsec)?
-
-In that setup real_dev is the inner VLAN, and netif_reduces_vlan_mtu() only
-looks at the immediate lower device:
-
-include/linux/netdevice.h:netif_reduces_vlan_mtu() {
-	/* TODO: reserve and use an additional IFF bit, if we get more users */
-	return netif_is_macsec(dev);
-}
-
-This is false for a VLAN device, so the outer VLAN gets the full MTU of the
-inner VLAN even though a second 4-byte tag is added.
-
-With a 1500 byte MTU under macsec and the default ICV, macsec gets 1468 and
-both the inner and outer VLANs get 1464. A 1464 byte packet on the outer VLAN
-becomes:
-
-  1464 + 8 (two tags) + 32 (macsec overhead) = 1504
-
-The software path in macsec_encrypt() then drops it, because 1504 is above
-1500.
-
-> +
-> +	return max_mtu;
-> +}
+macsec_newlink() does saturate the same calculation at 0. Should the notifier
+and macsec_change_mtu() do the same, with a test case for a lower MTU below
+the overhead?
 
 [ ... ]
 
-> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-> index 50f4446f59a0e..8b92b14b81590 100644
-> --- a/net/8021q/vlan_dev.c
-> +++ b/net/8021q/vlan_dev.c
-> @@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
->  static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
->  {
->  	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
-> -	unsigned int max_mtu = real_dev->mtu;
->  
-> -	if (netif_reduces_vlan_mtu(real_dev))
-> -		max_mtu -= VLAN_HLEN;
-> -	if (max_mtu < new_mtu)
-> +	if (vlan_max_mtu(real_dev) < new_mtu)
->  		return -ERANGE;
-
-[Severity: Medium]
-At this point in the series, can this check reject the MTU that the
-propagation worker asks for, leaving the VLAN with its old, oversized MTU?
-
-vlan_dev_work() still passes the raw lower device MTU and ignores the result:
-
-net/8021q/vlan_dev.c:vlan_dev_work() {
-    ...
-	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
-		netif_set_mtu(vlandev, real_dev->mtu);
-    ...
-}
-
-For a macsec lower device with a non-zero MTU, real_dev->mtu is always above
-vlan_max_mtu(real_dev), so the call fails with -ERANGE.
-
-Take a VLAN with MTU 1464 when macsec0 is set to MTU 2. Before this patch the
-limit wrapped to 0xfffffffe and the VLAN was clamped to 2. With this patch the
-limit is 0, so 2 is rejected and the VLAN stays at 1464.
-
-That change in behavior applies to macsec MTUs of 1 to 3. For 4 and above the
-clamp already failed before this patch.
-
-The NETDEV_CHANGEMTU handler in vlan_device_event() also compares against the
-raw MTU, so it skips VLANs that are above vlan_max_mtu(dev) but not above
-dev->mtu:
-
-net/8021q/vlan.c:vlan_device_event() {
-    ...
-			if (vlandev->mtu <= dev->mtu)
-				continue;
-    ...
-}
-
-Both sites are converted to vlan_max_mtu() later in the series by "vlan: fix
-MTU propagation over macsec", so this only affects bisection or a partial
-backport. Would it make sense to reorder or combine the two patches?
+> +mtu_limit_no_wrap()
+> +{
 
 [ ... ]
 
-> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-> index 8c0c33cff4539..47fdb14fe0866 100644
-> --- a/net/8021q/vlan_netlink.c
-> +++ b/net/8021q/vlan_netlink.c
-> @@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
->  	if (err < 0)
->  		return err;
->  
-> -	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
-> -						     real_dev->mtu;
-> +	max_mtu = vlan_max_mtu(real_dev);
+> +	# macsec accepts MTUs below VLAN_HLEN (min_mtu is 0). The VLAN limit
+> +	# must saturate at 0 instead of wrapping around, both for manual MTU
+> +	# changes and at creation time.
+> +	ip -n "$NS" link set dev macsec0 mtu 2
+
+[ ... ]
+
+> +	! ip -n "$NS" link set dev vlan10 mtu 9000 2>/dev/null
+> +	check_err $? "vlan10 mtu 9000 accepted, expected rejection"
+
+[Severity: Low]
+Does requesting 9000 show that the manual-change limit saturates at 0, as the
+comment above says? It detects the unsigned wrap, but with macsec0 at MTU 2
+it would also be rejected if the limit were wrongly 2.
+
+That could happen if vlan_dev_change_mtu() compared against real_dev->mtu
+without subtracting VLAN_HLEN. The vlan20 creation check below would not
+catch it, since vlan_newlink() computes its limit at a separate call site.
+
+Would requesting MTU 1 on vlan10 be a better fit? It tests the zero boundary
+and still catches the wrap.
+
+> +
+> +	ip -n "$NS" link add link macsec0 name vlan20 type vlan id 20
+> +	check_err $? "failed to create vlan20"
 
 [Severity: Medium]
-This is a pre-existing issue, but should the legacy ioctl creation path use
-vlan_max_mtu() as well?
+This isn't a bug introduced by this patch, but does the legacy ioctl creation
+path also need the macsec limit? This test only creates VLANs through
+netlink, where vlan_newlink() uses vlan_max_mtu(real_dev).
 
-SIOCSIFVLAN with ADD_VLAN_CMD doesn't go through vlan_newlink():
-
-vlan_ioctl_handler()
-  register_vlan_device()
-    register_vlan_dev()
-
-and register_vlan_device() copies the lower device MTU without the macsec
-reduction:
+The ioctl path, vlan_ioctl_handler()->register_vlan_device() via
+ADD_VLAN_CMD, copies the lower device MTU directly:
 
 net/8021q/vlan.c:register_vlan_device() {
     ...
@@ -273,17 +333,36 @@ net/8021q/vlan.c:register_vlan_device() {
     ...
 }
 
-A VLAN created this way over a macsec device with a non-zero MTU starts above
-the limit that vlan_newlink() and vlan_dev_change_mtu() enforce. With a macsec
-MTU of 1468 it gets 1468 instead of 1464, and with a macsec MTU of 2 it gets 2
-instead of 0.
+Over a macsec device with MTU 1468, the VLAN gets 1468 this way. Netlink
+creation would assign 1464, and vlan_dev_change_mtu() would reject 1468 with
+-ERANGE.
 
-With a 1500 byte MTU under macsec and the default ICV, a 1468 byte packet on
-that VLAN becomes 1468 + 4 + 32 = 1504 bytes, and macsec_encrypt() drops it.
+A full-size packet on that VLAN is then 1468 + 4 + 32 = 1504 bytes, which
+exceeds a lower MTU of 1500 and is dropped by the transmit length check in
+macsec:
 
-The assignment is unchanged at the end of the series, and the commit message's
-"all four sites" doesn't count this one. Would using vlan_max_mtu(real_dev)
-here close the gap?
+	if (skb->len - ETH_HLEN > macsec_priv(dev)->real_dev->mtu) {
+
+Should register_vlan_device() use vlan_max_mtu(real_dev) as well?
+
+> +	defer ip -n "$NS" link del dev vlan20
+> +	vlan_mtu=$(mtu_get vlan20)
+> +
+> +	((vlan_mtu == 0))
+> +	check_err $? "vlan20 mtu $vlan_mtu, expected 0"
+
+[Severity: Low]
+Can a failed MTU lookup pass as MTU 0 in mtu_limit_no_wrap()? mtu_get()
+returns the exit status of sed rather than ip, the result is not checked, and
+bash evaluates an empty vlan_mtu as 0 in this comparison.
+
+If ip link show fails for vlan20 after it was created, check_err receives 0
+and the case can pass without having seen the VLAN's MTU.
+
+Could this use the existing helper, mtu_is vlan20 0? It does a string
+comparison and would reject empty output.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225095644.186852-1-xiaolinkui%40126.com
