@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511077;
-	b=CFIMD5Uhh9IcA2FDSLxTZ1OU0efBITpm8TmMpCqTgawNnlRCwjqqvG7dito0DdeKQw9j
-	 F9MsJMKoGp2mOBZbZBKpxqy7S2bNtC7woxrFFVkoxisxk8fGc6oYCV4fyyKM4bYu3ra7O
-	 lgiAzICXs1ZkD8JfSUwfJb1InMbZcOKy5OA0tEiXj6vhR8oAVMwH6Jl6PBl6Luq8+mQlT
-	 mvd6H202A4A/PKmGxZ45fXPthKF8KRGQzJscL13nVZO6yEfQFMxfn23IP1XX4OJfJ3wqK
-	 +PZS9ALHi98+0Wlu/n5W1MSqZlXnNwidmbiZU6euTJSqWrZWjqeh4Uf4EAWRtSWKsiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511077;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rTezZGTXQ0sQ5g/5eN387IjzbKiJQGL9k2Ndejs6Wlw=;
-	b=BH5B4XTKi++6Cut8zLQ8H4AuEDIp+4cGML/52iReVSGKvjDgxZychbXehXm7e71pTeWp
-	 Lc4C9Lm/bAbVFulDrzyitAKDkH66n41fvQWd/J3xQC3SMSTk5DS7a/QtnFZB/QbGd5eWf
-	 modyWW+pLEDCY6437CrQv3091VqBWF0VluSornzbg7TeT5/7ADm6Dkvb5rAoWpEeLRuek
-	 4Rb56UvWrjZrbB2D5dupAZWMwDsIlPInVGMEZpjynJMX7sWKryudAZdDIeDUI2TLhF2Xz
-	 Tntx/tF+W5aPnNhSJGHZv4USEv3F0nEWyT5KAKjyiN6MgONM3wEgSWF/agpMorPnXxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vnuY5oQh;
-	arc=none smtp.remote-ip=95.215.58.88
-Received: from out-88.mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798512915;
+	b=1ptkIOD9ltJavJ9WBOe+Z30oxYvaE0z9TR3SLzMXgn3qH+fnZmC6Ksq3C7l2LPDreVq6
+	 weFqOCXy5vqhqcgaAQUL7pRONtdM47Mpr7z6prCTYKyv6ya3oWktCQP7h5x4m5zUnqiwn
+	 yzfb5oBnoEmmDCx8wl063eE/nXJDrISkjJbrv+0ogH6AFQZ7lBYX6miUl2Lo+WhmsdID8
+	 rd9J4SEGYf9g8D/eH4tVLeE6kuy+rtnegq22pIYMjZ3auiMlBFxunU2yafNQ40XAaKQSI
+	 1YywDux5wDzA/au/1puGC6PqKagR5Fazdxy6Xx+0LXXJ5UCyyZ9QY7dsMZy7XF6m9Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512915;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=vlGtkmquE36MOwC+zbNCPZJ/+Ue7SyOwRG2KceTtIis=;
+	b=Pch1B0Jo7rKfUhLWVo3ip7S4YHkiefGS6UvkOpNdz41yob/KOHzSCVThJYXOSv/J314I
+	 Av2a9JRK3cpD6YB2zKFSnSBgjcza0o6tYfKCKVVM4rAbfwkytTKxD/bJgEiHJuagaOQ//
+	 NiWs1hopWL6ZyjYECOsDz7KEp/nfSZOPbQMTgXfByi63ZOfuMoFVTg9BVfMDWZSLBXthp
+	 n/WngM5FVbGlaobL3s9VvEIuy1xN9YIQk6qEyCcum1QjziQm7Bp7c4Ftz9mrlvrgg0Ztf
+	 s8V7yPOePTJDioVp63Wbv7Wf/jZO1P2mhRXmGoo2+Zm2ghkhvuQk0CiWhYRzAXYeprw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=CKbxVQ13;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC07B606A335
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 02:24:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC07B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC92606A31F
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 02:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC92606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vnuY5oQh
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=O3K0b3wGXt3xYbVDt0HqeH9OeMoeG/YlaZdBnZnC3EU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798511073; v=1; x=1799115873;
- b=vnuY5oQhw3edsodwVGGxoVUiYYpfv0+gyKF7gKpbtpuLpn+DMvVvxNd/Z3mNAN1i11521ulH
- s9hIKIf+5vhWrpxLPXZd7IlSjanenGoskahL28aG1X3tYngLiGE7V6rTbSnFCUTG4kbZBwjSoRB
- UZfApzR/7yAfwAGiu6P9czAI=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 89aa404193cd6c27;
-	Tue, 29 Dec 2026 02:24:33 +0000
-X-Mizu-Trace-ID: 89aa404193cd6c27
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c32c9b95-f303-428f-aefb-99a644036747@linux.dev>
-Date: Tue, 29 Dec 2026 11:24:26 +0900
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=CKbxVQ13
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7db135ccd09so3060869137.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 18:55:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798512914; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CMCj4/tocO7vmhugHxDwv8sJveiAb//mCmn2zgv+qrUlwPRUhuatrzqfv378p14k7k
+         nNMStyGDyDXHDm86jakX0ahZyVXdAG+mOog/EQxYsmSjCnhCUA9XP0mQAL214OB33w9A
+         /KOA8nzCqFpxdZJR0sLQ3X8eP4WiZ2CYwMMr81CSLKuCqz110xLGVQjJjHymAvhRx+Vv
+         oXhuS5zGlg5mL51+vO/4mD6Q+N08mEI/P050jip5hQrnawBX4+0O90o47lWHfyJ3pEgl
+         X10SpSL36fUqbZA7fw+y2gRulWDT4lrRYdLo9p7qwjP8Qm/dIfcVDTzX4C+ShJF+Xj24
+         tiPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=vlGtkmquE36MOwC+zbNCPZJ/+Ue7SyOwRG2KceTtIis=;
+        fh=SJf032MphVXZNdc53ZTovt+LPw2yG8N0fl6zQzjO+Js=;
+        b=rcbot5RVwTsdOMIifxXAtuVhJlv2AxfM8VJcFhc+Nn432R0ocQjS5jrF8XQOeQzQ7H
+         x6fONrzzwOIZ78+9PEHW4lIMGTgrX305OWMSmGslX/uQuffUqSOlQqEMCuk6J8X/LiF9
+         FDpwpdlClFSUXMfOIdukir3QwOlDAKIxq+lzDpTdDbqEIPpjD/OW7PHMiUCtUNmj1I09
+         rp+Ipq5JqBlMcCZdxuDvmLZrFsBXDQcskTfb1Z1MEOwy6UFVOfujRlUpPnxLGsGvw7O6
+         P7/qB5pmrCO7f9zutzHemb39D84DEoGzO/VVsd3gGvgRQb8hp/nXcVghSuKsvemiu/yy
+         rliw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1798512914; x=1799117714; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vlGtkmquE36MOwC+zbNCPZJ/+Ue7SyOwRG2KceTtIis=;
+        b=CKbxVQ13RIJOgfhmoL3dsflOYWlncLGgF1HqlMLCnt2JpjESHrqZ+spQRtun0xRwtX
+         Uif95MzWbUpWFJlEYEt2mEnPzgYmickLBfKmsYXvB2v34YIgjay4+QcEBja/CoV+ecau
+         LyrhxLPEjMM2nqUNtRqJQ0URXRChehFM1mVgI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798512914; x=1799117714;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vlGtkmquE36MOwC+zbNCPZJ/+Ue7SyOwRG2KceTtIis=;
+        b=HpdsXsrv8P8Aj0K372Tmiyu0+rjKwbgDj7063IB3vn2Qg2Km1X/zwSgVQjo9Ua3lti
+         KWyPe/aAozBwpnimRWou0Qfp6AExR88YBmWUdi7Z7+WNByaf54VL8HnH/yMzZXBYCM37
+         Kb4wEeNkSvB5upRBmM/BNFqCZS68hGYM530ybfAnkEQL9FKtj6CBM8NtsroI3ylALMAx
+         G8lGRLjJtpAxLcafXMjds5AcSRYkDkEquWqvdAqpXZuH2mMKnSVMCx7kCuZ60CdQv/Zk
+         XZEQoFE08o3i1SpLVXxMYDB++/mbjsO+6I98O5cjpdvKL4JwW6hDN+TsXIBrCypL3c5c
+         /gBg==
+X-Forwarded-Encrypted: i=1; AL+hErEuY3aJAzyCT4oARL1aUZjzpRvIkUfJBhc3CDwshu8dkRcNTb8Y4wy3PUAJ9TsvcRv6fwuTq2UNi2BgR9JvrMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcERkpCOHEAnoo8/QEBvwWwvgxoRJgPA07vqrayGNLHt/7Xxp0
+	Lq9KnhLoLg8DbBFeMIfU+Y1ipXgsqSKdmLFvniUAysfi7Q39Y83VZpBsOkpFWe3zqevhjo1LJyi
+	it0U/hbttE7OmDSVbBxvqpcs4n0ze0ZSfI9TaEDeNHw==
+X-Gm-Gg: AZFdTZd7/oT4ew/B4sjC5/+/31RpRWeaSuYAfMmaKmYeMvbnPiOoSt15wUDzW2raVZx
+	iaPmfO252bsRJElDs4Orwew5tZs2E+NTTvAE92Rzi2/wrwNYOhplNJ5Z3SR/9RLN6hwgdCVgLsF
+	9Pi/uMtXJfVBJm/uJSkx0/BW3+6aqj7MIuDoh8w/mVLkyXNLI3g4AswZM7gnEkhMQetgtvoTvf3
+	RZ5Me+YVcJvfH6sutJAPDcQGWrwoSz52dnzctLvOy0O89RjCaFOCszRrNavaqPA5fs3QseE3m+o
+	F+j3wMYSfyVxWP/O6Q3WVdMnkSMjQD+wCe+dtov9QWWij07oXGW1SOIgGYgPhRHgxN+2PLtg1h5
+	UIrfK0lVmvupeR4KPOQKP9VZEf9/XAadnD5Ba5zBJHH2dv+jEhPIsOVaiASwIe0jfYlyhYCs70d
+	/Ef7qmtujkQVO+Ka89n7U1ExZzmg/COh+4mfazDnxQ2T7aLgJ2MdkzDd6mR8AHmYwr9L0eh9Pj+
+	xLVTZEEQwc0ccAvCPNBeiE8V/4laSjAkPvyUFNSQ5+QcCj73koywpy21A==
+X-Received: by 2002:a05:6102:2920:b0:7d2:8999:7393 with SMTP id
+ ada2fe7eead31-7ddbfe5310amr7257979137.2.1798512913819; Mon, 28 Dec 2026
+ 18:55:13 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 21:55:12 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 21:55:01 -0500
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,150 +106,35 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/2] selftests: net: add CBS link change notifier
- test
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: victor@mojatatu.com, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- linux-kselftest@vger.kernel.org,
- Vinicius Costa Gomes <vinicius.gomes@intel.com>, netdev@vger.kernel.org
-References: <cover.1798346362.git.zhiqizhangg@gmail.com>
- <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <3c7c6d4b97652599d4a1012b14f006e31ae26724.1798346362.git.zhiqizhangg@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 21:54:38 -0500
+In-Reply-To: <179850678599.2435140.9169087005220362230@kernel.org>
+References: <20261225-tls-peek-rmem-v11-v11-1-f2f0400f0f54@certik.com> <179850678599.2435140.9169087005220362230@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Mon, 28 Dec 2026 21:55:12 -0500
+X-Gm-Features: Aa3M54rLNBSZx92ZHg1yMyho7Lovioo90hFAeiUrFmiNFrPm0JpkrX9xAq_NByw
+Message-ID: <CAFaZ9epCK==Rfi0vj8qQkQBBq=qRczZUt-RjK1OQuhubxdH-fw@mail.gmail.com>
+Subject: Re: [PATCH net v11] tls: charge decrypted records held on rx_list to
+ the socket
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org, 
+	sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com, 
+	kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org, 
+	linux-kselftest@vger.kernel.org, matttbe@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026/12/27 at 13:41 Zhiqi Zhang wrote:
-> Add a CBS regression test that creates two software CBS qdiscs below
-> a prio root on a TAP device, changes the advertised link speed, and
-> measures the shaped throughput after NETDEV_UP and NETDEV_CHANGE.
-> 
-> Compare the notified rates against the rates after reapplying the same
-> CBS parameters, which refreshes the cached port rate through the normal
-> change path. Check that both refreshed rates are within 20% of the
-> 50 Mbit/s idleslope, so a link speed change that never took effect
-> cannot make the comparison pass at the old rate. Keep an unrelated CBS
-> instance on a second TAP device to verify that notifier traversal skips
-> other devices without changing their cached speed.
-> 
-> Register the standalone binary in TEST_GEN_PROGS so kselftest runs it.
-> Skip only when prerequisites are missing. Probe qdisc availability
-> through rtnetlink to distinguish missing kernel support from a failed
-> test command; runtime errors and timeouts fail the test.
-> 
-> This covers the bug fixed by the previous patch, where only the newest
-> CBS instance attached to a device was refreshed on link changes.
-> 
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+On Tue, 29 Dec 2026 01:13:05 +0000 netdev-bot+sashiko@kernel.org wrote:
+> Sashiko AI review found 16 potential issue(s) to consider.
 
-> +static double measure(const char *dev, int tap, int band, const char *phase)
-> +{
-> +	struct sockaddr_ll addr = {
-> +		.sll_family = AF_PACKET,
-> +		.sll_protocol = htons(0x88b5),
-> +	};
-> +	struct sender tx = {};
-> +	struct pollfd pfd = {.fd = tap, .events = POLLIN};
-> +	unsigned char buffer[65536];
-> +	uint64_t first = 0, last = 0;
-> +	unsigned int priority = 0x10000 | band;
-> +	pthread_t thread;
-> +	double seconds, mbps;
-> +	int n = 0;
-> +	ssize_t len;
-> +
-> +	while (poll(&pfd, 1, 0) > 0)
-> +		if (read(tap, buffer, sizeof(buffer)) < 0)
-> +			fail("drain TAP");
-> +	tx.fd = socket(AF_PACKET, SOCK_RAW, htons(0x88b5));
-> +	if (tx.fd < 0)
-> +		fail("socket");
-> +	addr.sll_ifindex = if_nametoindex(dev);
-> +	if (bind(tx.fd, (struct sockaddr *)&addr, sizeof(addr)))
-> +		fail("bind");
-> +	if (setsockopt(tx.fd, SOL_SOCKET, SO_PRIORITY, &priority, sizeof(priority)))
-> +		fail("SO_PRIORITY");
-> +	memset(tx.frame, band, sizeof(tx.frame));
-> +	memcpy(tx.frame, "\x02\x00\x00\x00\x00\x02"
-> +	       "\x02\x00\x00\x00\x00\x01\x88\xb5", 14);
-> +	if (pthread_create(&thread, NULL, send_frames, &tx))
-> +		fail("pthread_create");
+I checked these against the source and the three High ones are real.
+The limit can end a blocking peek early or leave it asleep behind a
+closed window, and peek_and_splice should fail with 64K pages.
 
-nit: as Sashiko noted in v2, pthread_create() returns the error number
-directly instead of setting errno, so fail() will print a stale errno
-here.
+Fixing all that means more code than this leak is worth, so I'm
+withdrawing v11.
 
-> +static int run_scenario(bool change)
-> +{
-> +	double notified[2], refreshed[2], control_before, control_after;
-> +	int tap, band, monitor = -1, control;
-> +	const char *phase;
-> +	struct utsname uts;
-> +	bool pass, control_pass;
-> +
-> +	uname(&uts);
-> +	ksft_print_msg("kernel=%s machine=%s event=%s\n",
-> +		       uts.release, uts.machine,
-> +		       change ? "NETDEV_CHANGE" : "NETDEV_UP");
-> +	if (unshare(CLONE_NEWNET))
-> +		fail("unshare");
-> +	tap = open_tap(DEV);
-> +	require_qdisc("prio");
-> +	require_qdisc("cbs");
-> +	CMD("ip", "link", "set", "dev", DEV, "txqueuelen", "1000");
-> +	CMD("ethtool", "-s", DEV, "speed", "10", "duplex", "full", "autoneg", "off");
-> +	/* The CHANGE case never changes IFF_UP once CBS instances exist. */
-> +	if (change)
-> +		CMD("ip", "link", "set", "dev", DEV, "up");
-> +	CMD("tc", "qdisc", "add", "dev", DEV, "root", "handle", "1:",
-> +	    "prio", "bands", "3");
-> +	configure_cbs("add", 1);
-> +	configure_cbs("add", 2);
-> +	control = open_tap(CONTROL_DEV);
-> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "txqueuelen", "1000");
-> +	CMD("ethtool", "-s", CONTROL_DEV, "speed", "10",
-> +	    "duplex", "full", "autoneg", "off");
-> +	CMD("ip", "link", "set", "dev", CONTROL_DEV, "up");
-> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "root", "handle", "1:",
-> +	    "prio", "bands", "3");
-> +	CMD("tc", "qdisc", "add", "dev", CONTROL_DEV, "parent", "1:1",
-> +	    "handle", "10:", "cbs", "idleslope", "5000",
-> +	    "sendslope", "-5000", "hicredit", "750",
-> +	    "locredit", "-750", "offload", "0");
-> +	control_before = measure(CONTROL_DEV, control, 1, "unrelated_before");
-> +	if (change) {
-> +		monitor = link_monitor();
-> +		set_carrier(tap, monitor, false);
-> +	}
-> +	CMD("ethtool", "-s", DEV, "speed", "100", "duplex", "full", "autoneg", "off");
-> +	if (change) {
-> +		set_carrier(tap, monitor, true);
-> +		close(monitor);
-> +	} else {
-> +		CMD("ip", "link", "set", "dev", DEV, "up");
-> +	}
-> +	phase = change ? "after_NETDEV_CHANGE" : "after_NETDEV_UP";
-> +	for (band = 1; band <= 2; band++)
-> +		notified[band - 1] = measure(DEV, tap, band, phase);
-> +	control_after = measure(CONTROL_DEV, control, 1, "unrelated_after");
-> +	configure_cbs("change", 1);
-> +	configure_cbs("change", 2);
-> +	for (band = 1; band <= 2; band++)
-> +		refreshed[band - 1] = measure(DEV, tap, band, "after_identical_tc_change");
-> +	pass = true;
-> +	for (band = 0; band < 2; band++) {
-> +		/* Allow 20% scheduling jitter around the 50 Mbit/s idleslope. */
-> +		bool rate_ok = refreshed[band] > 40 && refreshed[band] < 60;
+pw-bot: cr
 
-This passed cleanly in my arm64 VM tests, though I agree with Sashiko's
-v2 concern about timing jitter here: a 40..60 Mbit/s window over ~48 ms
-(~400 hrtimer wakeups) looks tight for slow/debug CI runners (e.g.
-KASAN/lockdep), especially without KSFT_MACHINE_SLOW handling. Since a
-stuck 10 Mbit/s port_rate caps throughput below 9.1 Mbit/s, widening
-the lower bound (e.g. > 20 Mbit/s) or handling KSFT_MACHINE_SLOW would
-be safer for TEST_GEN_PROGS.
-
-Otherwise looks good to me, thanks!
+Thanks,
+Dickson
