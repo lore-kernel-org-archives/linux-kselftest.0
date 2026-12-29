@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518555;
-	b=bi57cCUZkBYLBdaGRXK/yqFKfF3bGjIoLLQAm/xrzGuypgi5UqqQx/WDYblhASlXfKQp
-	 Kp4h1wGIQIqTw9ITDJMLtcMABIcd28fb573vG7MebgXk4zkgY2h20N2FF621VKxXeOMK/
-	 mf5CjMfNE9MEcY1ciNRMxIDcN/5KQnimdjB2gFNB/pkadYZ973VhqUbpgbW9HGAI4ZFRO
-	 28yjPgVAPuKeR9ULVUs8zawZlWRdyulanlwmd10/4UbLYVGsW9VGSI+3aapllp0r3jSRo
-	 3cChilUP1Rh6PApb6OTdbwVaAmNUneExEqJktMmoa8LltPLcBwXAQHQZkl667zeXO+w==
+	t=1798520003;
+	b=V93Ps7MJDuiTPcfQi5Zw95HisKIGiIDjfLSxwWzAljESpq9MNlyb4NsGjYZiEBH/pQa1
+	 8ncBldMn4wg+Y0E9hrzqS5UaYu+6lTG1fWbyeQPgaiBA3TBghh/C5UVgjqB2nWoGfT20U
+	 eccAYNNjn3IpstGxsT2q5cE9LrjAE92Q09mzQggmwp0LD6CfOxjoP4ZgRapufgFvDanjE
+	 pzTZzngnNaZawfoUJDJcNkjuMPIq5q8//yzbAS6p6mHVuqcvA0WQKcEq/sa4X+oWvVkUm
+	 G95mG3qn8N54PMglKdo1Yp8Qu3aE6G+ScWitfFuE3svQ/DVmcuFIkRJCkE/jIeA49gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518555;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m1yBTxZ0scTJLXlryOziA7VqDi6Y3MUDnieCxtTjILw=;
-	b=okbMZFw0d3n9AHqC9+1UUy5SAWTFNQr2o3ay2d9DXb67BbHEQ+o97StfN0pk5CgUfbBa
-	 A9GUsdnmGG0txLkEVZR7ATlIeiumCWRsuDyZjFyfea2+Fw3+dwC5fnck74X+2KPUPcxq4
-	 umDWEiFERrNxZPp5LyFrPByy6gOKVIjuipDnOnCy5PVm7m/9Yn1v2jya35DbVqe6w4NfI
-	 EZ0yQnxRN3gPqcCy4E7+sWJhq6IAM8BZ1sqYDv+nBIVTwThrsBCzItvVQyPY0NUutqCaS
-	 a+cYKr6deMgCNoG83k29uKv27PE55HGq+1aJergnesbODw7azMZvwobwv1ixjUA7nVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798520003;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Yb+Q+JnNg34GQay1zmWSqoMYulWSkVH4aY7JlCpZWrw=;
+	b=HWrvdeoEs2gA5ehk14VT3iw72Ra5cPAvZDNpysmig18x025Pm8DxfEHWxNfcNCZCrwnu
+	 ZXeO7bNbH3RgMbvuCXd+cWhhbudh5vXrGlhL/S5HVMirtcj8mVTY6z2ZV0vzq65rWk6/L
+	 j13xw8kxi356lHavmEDZfIAszvHOjZamkXGIIa6UTEdqSNRP6+YNKximAlZlpttktezvv
+	 Tju/fHoFlJ7yQlYzgytgfCVNXA9CKPSC6MYnMPBXSrE5Sw9EX4egsSBDXYZcLVUuPrYZN
+	 t1BFccQ2npPQ5e9eDmMoCMGDPj4xiDI2/yPeVEbo+sX4FPIa1rd0W+l41dCiVHtxYsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=pQFh7X5P;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tse34UDO;
+	arc=none smtp.remote-ip=95.215.58.118
+Received: from out-118.mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26542606A31F;
-	Tue, 29 Dec 2026 04:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26542606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A32606A330
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 04:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A32606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=pQFh7X5P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=m1yBTxZ0scTJLXlryOziA7VqDi6Y3MUDnieCxtTjILw=; b=pQFh7X5P/nG2
-	fg4/lrfJxIklGyJP5a87PnGQi2r9ZFZ3gQYF3SXdIQANVmiTtx8l7t8GthG/CtHz0FYnPazxAOMhO
-	IkBVPaxW1eks1mIzqhukGQzoXSrses+6kKfJiJ7CinTtAhzItZGS/VjtPe0sy/zgwNKf2O0bA4ryw
-	6WlZplj1D4BLr191w2EImUYyixCpH2QEksXDO7qH4l/AD+QepQ2akAGf+8T6GrgZfILkeAyNSuHQb
-	Q2oUt5DKfdxQj8jZCf5LeaS1zwx/XngIGagi/HIYJTEGkez2185dpN6PRZurwUTrbmvkZyS7Cm+KJ
-	OlK/higjZsFJWfv8VcaRSg==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOpK-00FUec-2j;
-	Tue, 29 Dec 2026 05:28:57 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tse34UDO
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kfWj0oHiYolC7bwmZYVpCt5NBj/XHXAOKKZzLFNdEyc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798520000; v=1; x=1799124800;
+ b=Tse34UDOlBKAknbkwChWY3TcZosE6K1tybxumnPWcdZxDzQmgAMMSuty0v+O7PMJWE4bn2nw
+ +KaSNnX8f9gaBt6mWHVn3fon/NyiVQuachRZOAvwBHxl1k80jXJ1XZMn6MtSP7+8ewlUp1c/6Vv
+ PJt+6BDgR/pLCKv3StyaFxa4=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a0fdcb6e2dd2cbd5;
+	Tue, 29 Dec 2026 04:53:19 +0000
+X-Mizu-Trace-ID: a0fdcb6e2dd2cbd5
+X-Migadu-Flow: FLOW_OUT
+From: Vineet Gupta <vineet.gupta@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
-	Adrian Moreno <amorenoz@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next] selftests: openvswitch: flush the upcall listener's first line
-Date: Tue, 29 Dec 2026 06:28:44 +0200
-Message-ID: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
+	linux-kselftest@vger.kernel.org,
+	Vineet Gupta <vineet.gupta@linux.dev>
+Subject: [PATCH bpf-next] selftests/bpf: Link sign-file with CRYPTO_LIBS
+Date: Mon, 28 Dec 2026 20:53:08 -0800
+Message-ID: <20261229045308.682819-1-vineet.gupta@linux.dev>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -77,33 +77,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-openvswitch.sh waits for "listening on upcall packet handler" in the
-output file of the ovs-dpctl.py upcall listener, but the line stays in
-the stdout buffer until a MISS upcall, printed with flush=True, flushes
-it. test_tunnel_metadata thus fails its 5 second wait unless some other
-packet reaches the listener first.
+In BPF CI, sign-file is built on the host and runs in the test VM.
+If the two ship different libcrypto sonames, sign-file fails to start.
+This happened [1] when the BPF CI build image moved to OpenSSL 4 and
+the VM rootfs stayed at OpenSSL 3, and signed_loader and
+verify_pkcs7_sig failed:
 
-Flush the line when it is printed.
+  ./sign-file: error while loading shared libraries: libcrypto.so.4: cannot open shared object file: No such file or directory
 
-Fixes: 30d772a03582 ("selftests: openvswitch: add psample test")
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+bpftool also runs in the VM. It takes its libcrypto link flags from
+CRYPTO_LIBS (which can also be given on the make command line), while
+the sign-file rule always links the output of pkg-config --libs
+libcrypto. Make the two consistent: the sign-file rule also links
+$(CRYPTO_LIBS), with the pkg-config output as its default.
+
+This allows CRYPTO_LIBS=-l:libcrypto.a to link the static library into
+both binaries, so the VM no longer needs the libcrypto of the build
+host.
+
+[1] https://github.com/kernel-patches/vmtest/issues/563
+
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 ---
- tools/testing/selftests/net/openvswitch/ovs-dpctl.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/bpf/Makefile           | 3 +--
+ tools/testing/selftests/bpf/Makefile.buildvars | 2 ++
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-index 1615843c225e..160e83389532 100644
---- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-+++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-@@ -2219,7 +2219,7 @@ class OvsPacket(GenericNetlinkSocket):
-         self.bind(OVS_PACKET_FAMILY, OvsPacket.ovs_packet_msg)
+diff --git a/tools/testing/selftests/bpf/Makefile b/tools/testing/selftests/bpf/Makefile
+index ef6736d930e3..7f457046f856 100644
+--- a/tools/testing/selftests/bpf/Makefile
++++ b/tools/testing/selftests/bpf/Makefile
+@@ -204,8 +204,7 @@ $(OUTPUT)/sign-file: ../../../../scripts/sign-file.c
+ 	$(call msg,SIGN-FILE,,$@)
+ 	$(Q)$(CC) $(shell $(PKG_CONFIG) --cflags libcrypto 2> /dev/null) \
+ 		  -I$(srctree)/tools/include/uapi/ \
+-		  $< -o $@ \
+-		  $(shell $(PKG_CONFIG) --libs libcrypto 2> /dev/null || echo -lcrypto)
++		  $< -o $@ $(CRYPTO_LIBS)
  
-     def upcall_handler(self, up=None):
--        print("listening on upcall packet handler:", self.epid)
-+        print("listening on upcall packet handler:", self.epid, flush=True)
-         while True:
-             try:
-                 msgs = self.get()
+ # This should really be a grouped target, but make versions before 4.3 don't
+ # support that for regular rules. However, pattern matching rules are implicitly
+diff --git a/tools/testing/selftests/bpf/Makefile.buildvars b/tools/testing/selftests/bpf/Makefile.buildvars
+index c5f4aee5a3b9..fb3aca1ba45e 100644
+--- a/tools/testing/selftests/bpf/Makefile.buildvars
++++ b/tools/testing/selftests/bpf/Makefile.buildvars
+@@ -35,6 +35,8 @@ OPT_FLAGS	?= $(if $(RELEASE),-O2,-O0)
+ 
+ LIBELF_CFLAGS	:= $(shell $(PKG_CONFIG) libelf --cflags 2>/dev/null)
+ LIBELF_LIBS	:= $(shell $(PKG_CONFIG) libelf --libs 2>/dev/null || echo -lelf)
++# Also read by the bpftool sub-make when given on the command line.
++CRYPTO_LIBS	?= $(shell $(PKG_CONFIG) --libs libcrypto 2>/dev/null || echo -lcrypto)
+ 
+ # When BPF_STRICT_BUILD is 1, any BPF object, skeleton, test object, or
+ # benchmark compilation failure is fatal. Set to 0 to tolerate failures
 -- 
-2.56.1
+2.53.1-Meta
 
