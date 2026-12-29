@@ -1,107 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798515401;
-	b=M8xcKgWNbNG2PGni19opKJpgA94zdO2ZbV1uXwUJr3KpQ/LoRvf2+pLbDSVee7pg2ptd
-	 uqjGjU1hUYjvPeX+r/7cUXS6NVZz+W6MEZbA/Cbltc/Fe4krjwsbd1wz7exIOaeyVHq3G
-	 4m14CAinaaLTbo4O9CQunx6szGzSCsLqywiimeEA2oEkg3azH4nROLFr+rvTlU/B1k3lo
-	 1doRlrN68hzd5nJNiyT0imtmegz4DF2ym2GeWrEwd9KbDDBRJRwp+YzLNvWFwY0MVIGFO
-	 Fny69GWC05RJDGOWA8J8tbYOy2Z/4AM9sOvEKqL0j5DSoN1cihgcWomqNKGiYX5VXbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
-	b=XvzM7Z9kx73bpXM+uR7/JynCB8sqlW5nL8cDcWCgzbW7Oai/S0KllkgrMEWdy5r+vH8S
-	 YLRMxv+/f+06M3DWCHhWT5jrQyUTFPwBcGeGRP8xULxq8ZH6qncj1NijwDrNiZ6+EGs0J
-	 VckEwna/+4fxTyKjJjc+UYNykd3W3sSQAHY0g39/F7+utX5S1UQ6HCRoGXpRiuy4fiJp1
-	 tlcE7de2LPtAGT/OsCfQjC5SdiNtZ2fJKbfzLhm9IcaMxAiPh4OR3jmaoVNVLZMsYAJvK
-	 WX32wl8oB5kNc8r/VYm6e9e1KKrLkWoLvfz7Eq/dH7/YOmAhmohwe6y9EwI3Dfz8D/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO5dXsOP;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798515450;
+	b=WewZWbFMQ4UlAgTQHl1oKs4aY7EFdtIZx+TT6if3+17ooDXrtU3AwMBnk/v95Au9ujJ/
+	 xx1d3YrGLNE3aR0bdwkOG4t9eySjM0yvG2yKOcseEHJHX+RbLdy4soKTd3OM12m9c4OnK
+	 ZN7I7JFDip+Lq8cfyA9dewbN9I5ulCJAS3qSa0ICrvtQvWo/72Z/VdFnBsivI+wcWQO/i
+	 tP5C1eQAI3R6nOKyuQ/+nhomlctL+WTg+jNbDKFq1Lu34BbDDAgU5GdEnahGOB7Si6TYr
+	 PRkhgOXFfe57q7UpbXBGGfBa+UZpWAS7DPv0YYshw8nwJrx+XIIy4wXOkw2rkUvbXgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515450;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	b=nzUx+DyrfMdBF8pNCTc8UyxjvOu4uMnLg1txjb9kagslphMsDGzi52VLXcXMXjzAvzI9
+	 Ez3o7XWfefcIf6Yr1clqvlqAatxlQZClZ+juuiOeaHNTCHhtamYQNEZxea4vHmSie5K84
+	 aWqgotYwlTc9esWcXMqHwPYbTW21AtKcYzIATV/6mA0Bc8RtNZUr0I/X4Tm0e7kq4AF3w
+	 nXkVdAxfPYmtEYo46SK9AJbN9DU8wY6uKZn0k71hUwpcHBP9B5Kwv5rbNQACsy6ifk44L
+	 8XQ17Hl1WAm68zwKfygcD7Io2tMAjVTgzyvZiUVoYuAcQl1aUEfM9x+LhPeaJ7H2Y9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNEYpWN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE3A606A68D;
+	Tue, 29 Dec 2026 03:37:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJNEYpWN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798515450;
+	b=DwzNUtwFWxOJytL3CMAlVobiU66AwlJkJEYoYjYztUkzrLZrl4xYKyx48QRpMniKHNdO
+	 iaFXCF9DLW+VtT3AZEKHJGs6rf4UNvP3KVw2IWSF0u2eKlcB+wnxwdSP9t8XLkqqQWadn
+	 RUbhntnJA/8jt3uVAvxVSfxzEXVuXF55Q+gyKuzjE2S6jVZYvwHBv7sKVfovu+NFO6MtZ
+	 kdxEgI8uz3w/8v1/+8RPdThVc6zQv8TVHyc7ynDHTgQPDdviyqDYWcDHRw2gI95LtWcyH
+	 eRQkb9KCsU6Tuyj0Jzhsb/OPCQNo6EiRY9M2hwjjbRtSRmTmMEx34KnRF6QnotAqA9w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798515450;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	b=KV2q4iXwPTZHt+c/tcZzMJ4lkjDKdp7mewkNMkPoF2LfTN0yvwnxQQSqjqXttY/zPhMR
+	 HZmxXtj5hMpQCFijhqLmQdm9LsxnzT1Aqo+jnA+jitVzIetN0C72gKUnY5EZcx6dqH9wa
+	 ThOwdmX0fJKIW/mEVgKkWVDxS+rJIXcR00wuAy0RMBLZIVDTDAZg3nWc/156aWXLZzbH5
+	 Oh+/Pg1XoqXov8yDmHltFEKVQ8YvHEEXhDLxI0Oow8IOLp4DimG3hVyu1QGr8kXRUVsRz
+	 vIeK0A9/zEiZ7+dVj3zGzdVLpTUC8tGkaBS/KsNhvX8b2ZOcUpZ6z1B6rVw5Hu4Pt/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD26606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 03:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD26606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO5dXsOP
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bc1dd0b316so1746885a91.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 28 Dec 2026 19:36:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798515401; x=1799120201; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
-        b=OO5dXsOPMPoA/IO7Z+/1dZ+KGxddFOtmVLuDBjnKMMupJs8yNQWYSGyEiPB4PEW8VU
-         I7PLAobPQY7S4GW43Wo7V8ssBnNy1kUgUfAroB8nw/n2cQ+hJuki+5uo3NDGGtpHGU97
-         2BmqaB92FAzWzL9dilsOf7Zb4+76m3fuhSVmcmdaF9i2nHsk1nDgAW0j2rI9Atnlb2fz
-         SuaQfWOVm6pfU9uhGIU13Vl6aZF1ddWikE8ONWumsu0ynD40goS9dXmtQ9ACFuPTZR3I
-         LyMpGlmWRTVYcUtkKE4R7izE5tEvF+XgVL2W+WeFNuGjvwiafhY+j4JRKhcp4ZWIzXr/
-         3/qA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798515401; x=1799120201;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
-        b=tUqfexS77rUvcfUV0gVtSduFZd21ToTRrOgWXmM25RQruED7dvstSMSOJWnoGau+s7
-         uVaFXaC16eay5AqoQ8xKmVb4/+aqFLhmheNLhskMlLagTDwon+F32Pf2aoTyncj315fz
-         IrI1H+dYMGGtQs1ezi3Q1W7jqA1IQdnZtEf12djcjPPRVJrCsMb3y4+BDf5YwQRU+h4y
-         +mJ10dNYKFm72Hd0gqT8HymwdhaDFttjxyVA5tkmyPChckaZxNoxzHdzCgA1Ay7S92+5
-         CDLT5dLsCjeIkT4TagF9G0uKcBEKNT260clmEJ6IGAvVqrpTYJcoU62fSTzYiesXMhkh
-         /nMg==
-X-Forwarded-Encrypted: i=1; AL+hErE45ChJcE1XuRjECeda/RWBFfkjemYJQEPfe4pIxBwcSdf1fYO93L0d0SC3h2qBEcvGJjbpc4Mhps1s+vNiATI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9kGJghx5FcJ5tOAA/Bv1soCf2ifLwlWDdbpFkWtBnRy6IsR1h
-	MUMvz3ymuXVlCBv3oSXrOaNKmgeboVpmrhglOWkwLspvKydNMlHUr2Al
-X-Gm-Gg: AZFdTZd89fncF96pqkXFLZcx+nwdtEeogluYIJad9D2cADML406qoRwb8OunPGGGHxg
-	6SITlnfSpmNJ+WqKBYRBYSpFwdgKRmvV0XEmxD+iOPspwzuUBGpr/ynLtxtBIfpOTp6RGpGMqlo
-	NgtjW9d49dveHMpmbgeRJbm8nVcCTfbQCznqU42AGPSp23tJB4uU5IgWCv3OU4h1koI2NLjq8xz
-	c6Y+xFJfvYHgHiJ1xXkLQSj/fzT1mYnfnJkFHgSVu3Bv2t4t9i8NQsjQNBJnng5rW397t1q5W1F
-	2lEBIqPbzBtY238y8fwKQxlD0MouPA0vOHzMmDC+4ObhALPf4aSa+dopUhSv0TEpOHGs2VNNG+a
-	ZSa5Cqgvv6jFwtPNdknXRS+xCHQJXtIOJ2UonRcsGieq0LxrSkBD21fMEwarzhIiUhRgke0/WaE
-	rERdE03HIISD4TTe7ftLJpbjlNN0ch/bV75K3PqtIHiX7d2z9pxMhCRJWeprWdKXY3HcLeb89ok
-	m8qk6ABW1ABgw9e+EBveBqkNdg04kya7mzOMqNvs3YplO6pADzVC+ArQ2VcRdnUCV3BTkU9TObr
-	YIyZWdhyov4MRuklAHEJQoZSwvVSo97q3q9HQc0LoKIqrA3fniJIjbZj/feXVQo=
-X-Received: by 2002:a17:90b:55c8:b0:3b9:bd48:3322 with SMTP id 98e67ed59e1d1-3bbbb6bdc45mr14123230a91.51.1798515400629;
-        Mon, 28 Dec 2026 19:36:40 -0800 (PST)
-Received: from DaejunLaptop.localdomain ([112.150.6.156])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm1312751a91.7.2026.12.28.19.36.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:36:40 -0800 (PST)
-From: Daejun Park <pdaejun@gmail.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: daejun7.park@samsung.com,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	=?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>,
-	Hao Jia <jiahao.kernel@gmail.com>,
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
-Date: Tue, 29 Dec 2026 12:36:33 +0900
-Message-ID: <20261229033633.1515190-1-pdaejun@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
-References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com> <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 85A1D1F000DC;
+	Tue, 29 Dec 2026 03:37:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798515450;
+	bh=v9BBs4tXnacdv72WufUlDwlu8e3nMYTS1TmLAewO6Y8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NJNEYpWNc4+fww/yvDi6ScUd4T9sodB8utU0F9Z+MxiWI+5lswBQTDwlwOKSkTxHl
+	 Az9yccqS13u1lvwiwtEUsj9PgBS844uLGpvaRGAKOk8erFYjqnCL+py9+MFzLUJh8c
+	 31Yf7vhpKV9OYllcpeJgnisIycWew7IEvwcnHfUoxzIbqlR6qAAOxqT/B6TcU3oQ5j
+	 HE+Eu0aROCGFra3zVtppQuhy5PpEdlC/I3ExQGrckOzzr1NbMymcqtdPaD4AzE3JUy
+	 aCi0b6LSbzw2FwKkrBBV50zRUKZq4LUSgGRQnClktrEQkUSGHWKTVQjh/WaeaLts9Z
+	 u4GrdvUX1lo8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0FE7A5852D;
+	Tue, 29 Dec 2026 03:37:29 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: [PATCH bpf 0/2] bpf: Preserve tracing helper restrictions across
+ tail calls
+Date: Tue, 29 Dec 2026 11:37:26 +0800
+Message-Id: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-0-c4e6a5139a95@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,50 +84,104 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCMBBFr1Jm7UAzSmm8irhI06kZDTEkqQild
+ 3fU5fs83t+gchGucO42KPySKs+kYA4d+ODSjVFmZaCeBkNkMbvmAy7yxgeXRDjlBWcdAzYn0bs
+ Y0fRsj+PJjgMTaCgXVv93cgH14fof6zrd2bdvHvb9A1YyL7SLAAAA
+X-Change-ID: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+ Matt Bobrowski <matt@bobrowski.net>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798515447; l=3212;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=S9e2+gZL3YwLX6A09cHV26VGUz5gUBogk92FyzAznlQ=;
+ b=lwFqiAlCu8VV9CxSzQOwfoauU6FlM2EH7i8tAmHF64E8rmj2/hide29LZ9Z8a7YVWd1Xk7Jg+
+ wImDs37cOl8BQyH3UFaotyU3SDD6e1YHmkLoUtFShyHbPes/uWNvqrW
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 
-On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
-> What if shrink_memcg() just returned the number of freed entries? We
-> can compare that to the number of pages in the folio to that, and only
-> proceed if shrink_memcg() >= nr_pages. This should be much cheaper
-> than checking the limit again. WDYT?
+Commit 98ff9cff0b94 ("bpf: Compare what a hook tells next to its
+prototype at tail calls") tightened tail-call compatibility via
+bpf_prog_hook_key(), but kernel-targeted non-iterator tracing programs
+still share a single key (0). Two tracing programs attached to different
+kernel functions with the same prototype can therefore still share a
+PROG_ARRAY and bypass attach-target-specific helper restrictions
+enforced by bpf_d_path_allowed() and bpf_sk_storage_tracing_allowed()
+(also noted earlier in [1]).
 
-Thanks, that is simpler. v2 will do that. It avoids the second flush,
-and single pages behave as they do today.
+Patch 1 exports both predicates (with inline stubs for disabled
+Kconfigs), guards them on saved_dst_ctx_type in addition to dst_prog for
+post-attach safety, and encodes both permissions in bpf_prog_hook_key().
+Patch 2 adds tailcalls selftests covering direct map-update, 2-hop
+non-calling bridge, reverse load-time rejection, valid cross-target
+sharing, and post-attach/post-detach dst_prog hook-key invariance.
 
-I had measured the same rule on this base before v1. With a limit of 16M
-and pages that all compress about the same, the peaks match v1: 17.1M
-for 2M folios and 16.1M for 128K folios.
+Per Documentation/bpf/bpf_devel_QA.rst, Cc: stable is omitted from the
+commit message; please consider queuing Patch 1 for stable trees. Note
+that Patch 1 builds on bpf_prog_hook_key() from 98ff9cff0b94 (v7.4), so
+older stable branches will need 98ff9cff0b94 as a prerequisite or a
+small backport adjustment in __bpf_prog_map_compatible(), and Patch 2
+uses filp_close_sync() from 3a00ecc89069 (v7.4).
 
-> It is possible that the written back pages were more compressible than
-> the incoming folio, but that was also the case with order-0 folios
-> before. We can revisit if large folios exacerbate that problem. We can
-> also try to shrink more than what shrink_memcg() does by default, but
-> that would add synchronous work to this path which I am also skeptical
-> about. So let's just do the simple thing for now.
+Testing & disclosure:
+- Drafted and tested with assistance from an AI coding assistant.
+- Built and booted arm64 in QEMU (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_INFO_BTF=y).
+- Unpatched bpf/master (204d9a62039b) reproduced all 6 negative bypass
+  assertions (direct map-update, 2-hop bridge, and reverse load-time
+  paths for both bpf_d_path and bpf_sk_storage).
+- Patched kernel passed targeted test_progs (-t tailcalls -t d_path
+  -t sk_storage_tracing: 3/50 PASSED, 0 SKIPPED, 0 FAILED) with clean
+  dmesg.
+- W=1 clean on kernel/bpf/core.o, kernel/trace/bpf_trace.o, and
+  net/core/bpf_sk_storage.o across full config and 4 Kconfig matrix
+  combinations (CONFIG_BPF_EVENTS=n, CONFIG_NET=n with BPF_EVENTS=y,
+  CONFIG_BPF_SYSCALL=n, and minimal BPF_SYSCALL without NET/BPF_EVENTS).
+- Scope note: only arm64 was built and booted, and test_progs was built
+  for the three suites above without bpf_testmod.ko (not used by them).
 
-Large folios do make that worse, mainly at 128K. With one node, one call
-writes back at most 32 entries, which is what a 128K folio adds. So
-storing one never lowers the number of entries, and usage grows when the
-new pages compress worse.
+[1] https://lore.kernel.org/all/sashiko-outbox-232540@kernel.org/
 
-I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
-per page, the second 1G is all random. Peak usage, where "entry count"
-is your suggestion:
+---
+Pavee Zheng (2):
+      bpf: Include tracing helper permissions in bpf_prog_hook_key()
+      selftests/bpf: Test tracing helper permissions across tail calls
 
-                 base   entry count      v1
-  128K folios    379M          379M   16.1M
-  64K folios     190M          189M   16.1M
-  4K pages      16.0M         16.0M   16.0M
-
-The 64K case comes back to the limit. The 128K case is still at 379M at
-the end. Usage also stays high after the limit is lowered from 256M to
-64M, even when all pages compress about the same. After another 1G of
-reclaim with 128K folios it is still 256M, as on base, while v1 brings
-it down to 64M.
-
-These are single runs of synthetic tests. I will do the simple thing in
-v2 as you suggest and mention both cases there.
+ include/linux/bpf.h                                |  18 ++
+ kernel/bpf/core.c                                  |   9 +-
+ kernel/trace/bpf_trace.c                           |   4 +-
+ net/core/bpf_sk_storage.c                          |   4 +-
+ tools/testing/selftests/bpf/prog_tests/tailcalls.c | 327 +++++++++++++++++++++
+ .../selftests/bpf/progs/tailcall_tracing_helpers.c | 139 +++++++++
+ 6 files changed, 495 insertions(+), 6 deletions(-)
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
 
 Best regards,
-Daejun
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
+
