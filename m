@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532388;
-	b=h0ajwkesoQMlOOaf7dCrkb1JWucNvqwMZIcKmOnNnoxefiABkbuDm0v1A66bLzf78O1B
-	 FLaLobBlNzwYqZ412NXAE9mDO7pOSQp8KUdOGYpcq68zOY6mWS4w9xgi0hd1z5evDtiXF
-	 kBzxHvmFptf+i0HqJOgLuV5QzlzBNmM6HVJ2RAwvCokrsaqNdVBjlp5KSuFALrreAV9cs
-	 FtN+6wzHPgJlxD5sMK3thn+NB6rus7BH17HUnp/x+tta5px59T/SikqLI/SAKM+Gfgraa
-	 0/CTIvUBK5KXdvXPclXLJ6Q81uUQybdCCJt9/RhoyfSVkfzJhjznJoWnRVmX888u/rw==
+	t=1798537294;
+	b=gvaYvqoTiyexdZOdKN5vJxbeH2Hl6KjKCXF4X9RjmXrVUpPfCgB7lO81qe19MuiDlm2X
+	 0eIrbbdkbF/+7saV7770UYT7COHwU7Ebchj2kaYizPyLlFVjTFd9MooBhREcH5232/dnA
+	 JmrmYOxcnzHjerf0cNJ7UyxPrQzx9Fzq9u07S17layXyeps/s4troWTF/sSrujLYscjqF
+	 jIEPXgIg15f0YOGupRbNtxUCZHPqsmLWo9VkknGcb+xIX0nqC1aCtH+iUnp1Zori7aIA6
+	 cS6z/xP7lwYH7Q4+3XU3obqRuNWHIMLtac+HwvSXWQ2b8aXHdMWD0ppXLyaK5FtvIzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532388;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eHPmzd5wk/gWAjfdiC2RlxNqEMegXw6RW5dJ802BiYA=;
-	b=YxHywD19uj9i7yhx0WT0EY7BEmZOeg6pA3YNaNhaoKEAzxro4zEPxgduHhDSNyBFjrRA
-	 tTyheb+IMoGqfuic0cRTZpLguZcvZf+VZ/4BOGb4QcYmS/32ieUAHxhqf2LQ+S1EvU9BO
-	 a6kALP5HF0goLiTgrvrtiMIF8ojndKt2/bcQSHGdXIzDMHAugNfeti3q84Py4y28JsPn9
-	 48fn601Zf0CUlpckZjPZs8Sz4bC1630yZPuNYcmUFUe6Th0UmBhMZQHcnyqGTHeRs25ub
-	 aU1fCLCUrbPL+BMfpr/yk18c4SZ11c1UZQTPAcmWbV8zkDaDMXNIvDXDFPqfnTUMYsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537294;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=sammFTP/pYsjrcvfGxiZ9InualjV6j4766N7nTM7deE=;
+	b=h76tod/4QdkMJ9BKEHW/NlCjxPnlBbpq7ipcZpMKW4njPuHNUhQ3Y/C02fs2Jmo9PqgN
+	 Nxe2MuBgXUsMtZRrKSNIeWRwPtl6pyxHZ5qOIn5L2YzocXfpUTybxIRFexh6hUNHCrGcc
+	 p532hQp2yY/RpGtfdktJ1XfRsrgzmlwdafY4QWZw+BTeYuaYCcEcJNej3Sq7CI9Kkywa2
+	 QTdZ117DpCgjEJszz+cveU1gVpmxEyQVzCj29LaHRRFjm4KWAURjxVAtSGFwLw8y6/7+z
+	 SF7UvA+EvPhs/QVu8rB5knrVhsXWuUDbLgF56iaj5GnCaCfpS56WWRp0Y9plsQwdhyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ztts4wllcjecvi6kroaw6uy3la.protonmail2 header.b=JhohA8VE;
-	arc=none smtp.remote-ip=79.135.106.101
-Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=AlKm6ECQ;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F12606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 08:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F12606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC30C606A682
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 09:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC30C606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ztts4wllcjecvi6kroaw6uy3la.protonmail2 header.b=JhohA8VE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=ztts4wllcjecvi6kroaw6uy3la.protonmail2; t=1798532380;
-	x=1798791580; bh=eHPmzd5wk/gWAjfdiC2RlxNqEMegXw6RW5dJ802BiYA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JhohA8VEW0oaBejiAcKnJajMkGxOnMNvENduBDzTynTXg4q670ydDi3gUvmwFMBHt
-	 OF2US4rZ3XiGv5Z0d8YUeu1RfeduqxeNPpzN4RPqI6veb/3+mzjwBxGuq8I00XaD4u
-	 KVafalY3wMtcqFKRv/1o4D7Uwq//l9YyFJa6LlkH+vivcTSzU8FrBYDHzf10GyrFgX
-	 x+Bw++3i7AoIHrpXNVi07JLZGFK0D3rkh2yBZZF1ZtpQ9JUjh0IUr6HjEh3oTwCHOu
-	 j5UN0tfxkuCo3ecD9kunooPMr6y1u3C2UiH6kHhaqH+nja2HmyZrxazI9AJWi4poXG
-	 wSxXOssRLbVfw==
-Date: Tue, 29 Dec 2026 08:19:35 +0000
-To: Ido Schimmel <idosch@nvidia.com>
-From: miaomingc <miaomingc@proton.me>
-Cc: David Ahern <dsahern@kernel.org>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, David Ahern <dsahern@gmail.com>, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 2/2] selftests: net: check IPv6 prefix route selection in fib_tests.sh
-Message-ID: <ZWwUu-VwsDYCQBBnXusUfnO7DyI2Yut1vBi5FCkPUrahrzWAjuiAkU2XDAd7Ohx-vZF0JZNI_dA_P9u8pdYVRl7xC-CW8EerEguEIySgj34=@proton.me>
-In-Reply-To: <20261224165602.GB2673981@shredder>
-References: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me> <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me> <20261224165602.GB2673981@shredder>
-Feedback-ID: 194061664:user:proton
-X-Pm-Message-ID: 7f12140c7844c4da7986908837429991ab5aeee5
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=AlKm6ECQ
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 29 Dec 2026 10:41:29 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Dudu Lu <phx0fer@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Matt Fleming <mfleming@cloudflare.com>,
+	Octavian Purdila <tavip@google.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>,
+	stable@vger.kernel.org
+Subject: [PATCH net v11 2/6] bpf: test_run: Set frag_size on a copy of the rxq info
+Date: Tue, 29 Dec 2026 10:41:13 +0100
+Message-ID: <20261229094117.425334-3-sst@poczta.fm>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229094117.425334-1-sst@poczta.fm>
+References: <20261229094117.425334-1-sst@poczta.fm>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,22 +91,75 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1798537291; bh=sammFTP/pYsjrcvfGxiZ9InualjV6j4766N7nTM7deE=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=AlKm6ECQcpP7PrRT1uVFQmfcvUeZQK4zjW4TaxLsjfOEH00mGxtwCRg65HnYaj6+u
+	 EXz4r6v3wt5Jnua1c2TvPHNW9GM6B5nJW3DKt3Q0LY45J89Q8GsecgzzeF784Ng1rO
+	 27n8RnOrFTS1XD1vudvAxL1sX4lWL1MaAbRhgYNk=
 
-> Given we're only going to test with VRF, fold this function into
-> ipv6_prefix_route_test().
+bpf_prog_test_run_xdp() runs the program with the rxq info of lo's
+queue 0 and stores frag_size = PAGE_SIZE into it, because the frags it
+allocates are full pages. That rxq info is shared with generic XDP on
+lo, whose frags come from skb_pp_cow_data() and can be a part of a
+page_pool page. After a test run, a generic XDP program on lo can grow
+such a frag with bpf_xdp_adjust_tail() up to the end of the page, over
+the data of the next frag in that page.
 
-Makes sense. I'll drop the non-VRF case and fold the helper into
-ipv6_prefix_route_test().
+The store also comes too early when the test run picks the rxq info of
+another device with ingress_ifindex: xdp_convert_md_to_buff() replaces
+xdp->rxq after it, the frag_size of that rxq info is 0, and growing a
+frag of the test run fails with -EOPNOTSUPP.
 
-> 'set -e / set +e' should only cover the setup commands.
+Keep lo's rxq info as it is. Once xdp_convert_md_to_buff() has chosen
+the rxq info, run the program with a copy of it on the stack that has
+frag_size = PAGE_SIZE.
 
-Agreed. I'll use busywait() and log_test() for the route checks
-and limit set -e to the setup commands.
+Fixes: 1c1949982524 ("bpf: introduce frags support to bpf_prog_test_run_xdp()")
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-223211@kernel.org/
+Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
+---
+ net/bpf/test_run.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-I've also replied to the Sashiko review separately.
+diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+index 8b8c4e9ded9d..5d6d78f6d8d8 100644
+--- a/net/bpf/test_run.c
++++ b/net/bpf/test_run.c
+@@ -1344,6 +1344,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+ 	struct netdev_rx_queue *rxqueue;
+ 	struct skb_shared_info *sinfo;
+ 	struct xdp_buff xdp = {};
++	struct xdp_rxq_info rxq;
+ 	int i, ret = -EINVAL;
+ 	struct xdp_md *ctx;
+ 	void *data;
+@@ -1412,8 +1413,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+ 	}
+ 
+ 	rxqueue = __netif_get_rx_queue(current->nsproxy->net_ns->loopback_dev, 0);
+-	rxqueue->xdp_rxq.frag_size = PAGE_SIZE;
+-	xdp_init_buff(&xdp, rxqueue->xdp_rxq.frag_size, &rxqueue->xdp_rxq);
++	xdp_init_buff(&xdp, PAGE_SIZE, &rxqueue->xdp_rxq);
+ 	xdp_prepare_buff(&xdp, data, headroom, linear_sz, true);
+ 	sinfo = xdp_get_shared_info_from_buff(&xdp);
+ 
+@@ -1421,6 +1421,11 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+ 	if (ret)
+ 		goto free_data;
+ 
++	/* generic XDP uses the same rxq and its frags can be smaller */
++	rxq = *xdp.rxq;
++	rxq.frag_size = PAGE_SIZE;
++	xdp.rxq = &rxq;
++
+ 	size = linear_sz;
+ 	if (unlikely(kattr->test.data_size_in > size)) {
+ 		void __user *data_in = u64_to_user_ptr(kattr->test.data_in);
+-- 
+2.98.0
 
-Thanks for the review!
-
-MiaoMing
