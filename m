@@ -1,46 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=138.2.182.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530393;
-	b=mIijU6PItEb5qKdB3CyjYGtCHJHn/kacBj2MogsXMlnZ08Qsh1NCdwQiXtFZWQLbol8k
-	 NDq3pbKFnisZVbDpoa8RmYukqjJl5fWfVU5JOyCcyjARvBoR4bCP/64rT0geUQRq91s5F
-	 STcbaub/mi/wZhxburDOJC/+oWoKmwHHNx5+2wGHeeaPUX2MPgfhATYd4jvRbHzROTaur
-	 ztqd9T5eC4NCp6ZLzo2paXwoS+N1A8U8SAqOCKc2/5/4W3xhAyOQ4QiaovH90AtVukVtA
-	 1MiFVvPtPAEjKK+7yyItUPeqZoRpsmLKGs/O9k+AWj8bA5nQsij3prXXLU700MW3JkA==
+	t=1798531191;
+	b=3uaaV9UaUTWFaB5jgF9ygL4An3Bt1hwLGnMRP+oTqYMQRHhNEVmbAgxX27XkkUbBagER
+	 BqMwjQ6Xo+KyEH72FbOJKOEuULyIH6xFYWlCoNy2SrxctgoOuw2hEwj12QH6N5ONIObxu
+	 RcRdfzriszSN98QavLI8ZZKMBVT27fPqlPd6hjvU+o0tVq7ehVlWqT/+vgZCSCiGADwS8
+	 Qe0HuM4tf3ZR+Nfsv3fqA64ue/VQyJt82yEG0W5gG/u0DVm7ksyrUE6GRrBm1Q2GtNT3y
+	 qwF0THGMdrogPP+ZnyfQirFo0clg+IvXJ9wv3gQsynUGg6fwFfxtSZZBFDUIWHah0UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530393;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=O3pnskEcRVDXla8NQB3quu9zgsO5f7DHCjaXH2RCo5c=;
-	b=jP0NofGn+TqN/8RlN7pj2X9zCf7ml1jwi4vK1DE9v0BtVM7Se28bHFK7Vggc9QJ0Nx9r
-	 O3ELFMm97G3NrhvG9NFxkYW8cRxGghlhXUck9jHcG5ilEU3bjrDDwNU1bO1P/YgCyXqxI
-	 1A8gGQ78dcSEL2djd4YIn3ChzDpp8PMdp6ROErE5bLhr4GFZqXNWivj+YHnsMJTOLU2Yj
-	 7b5llTUpBgbrbmJVpl+W9sZ1wH1lqdni5qaQ0oEwNr44KUGdhekEhPqi6CsK8Uovx+WtY
-	 MD0uGT7C1BiAvx1KUVq4g9QGwNP0mjXDcvDn1MIL8I4nADIdv6TlAS3XVmjIS4LJw0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531191;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RDVlMEJoixqNqVaZCesc2/01NEvjy9tP6xAE/4122vU=;
+	b=3F7po+H8aSW+lP92vwu/jDs3AJ5Wr6ZJgov92M9RrSDkTDcHtK7An3HLnb2/CWEIb4NS
+	 9qBg+W7Os/7qjFHfBl+RsgIbAItDJI7yfLpROLlrQoAtdmVWEHjSt2dZ/UuWrWuop17/k
+	 dHKZHp1Iy4nWg+RaUR13bovtakF8J634LyNdqA4XLY3xvTRMxcUM2nO8gNyp0S78voCJP
+	 Ox2Dhuf+EHsVVWXXZ55JUU7egFjV2D4Lga2uWMSTQOAznH9dh4VscaEUUmni3JZjS3Avj
+	 aG9ZpEU2rmSbWO6MJaIlat40RiMiC+MBA13ii8xlPNcgSapVg8GNakDxlNeUaU2Kx5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ncti-gba.cn;
-	spf=pass smtp.mailfrom=ncti-gba.cn;
-	arc=none smtp.remote-ip=138.2.182.238
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [138.2.182.238])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 667C3606A31F;
-	Tue, 29 Dec 2026 07:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667C3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
-Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
-	by ud-1 (Coremail) with UTF8SMTPA id MgGowECGj+tAZTNrn1k1AA--.63959S2;
-	Tue, 29 Dec 2026 15:46:20 +0800 (CST)
-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
-To: dmatlack@google.com,
-	kvm@vger.kernel.org
-Cc: alex@shazbot.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	jrhilke@google.com
-Subject: [PATCH] vfio: selftests: Continue setup after an already configured device
-Date: Tue, 29 Dec 2026 15:46:06 +0800
-Message-Id: <20261229074606.1905234-1-zengwenzheng@ncti-gba.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Owfv2Fdj;
+	arc=none smtp.remote-ip=79.135.106.104
+Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23A0606A335
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 07:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23A0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Owfv2Fdj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798531186; x=1798790386;
+	bh=RDVlMEJoixqNqVaZCesc2/01NEvjy9tP6xAE/4122vU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Owfv2FdjSsl41qvliPWgTng/PnQXJinkpubemY6CR6i0Eh+WAdJFR6v1+empdWx3V
+	 uBcP9a0+hjpv3qUiZPN/XG52UhkGRHb1UKClLwrEoblrTUqWKcdh+sFHcduBJqSzso
+	 foqGjGboK2re5MUl17bsvu67w54/t2+zuao5uxo3AOAZbLkT2oO/IzgYiqWWXoV4p7
+	 CA+g+8v/aqh26sVRcjCOFaFb+5iuadz8LURoGr/En56SKX+DTEWfJSr6ihzV7mZB+1
+	 BJNjbABrhKP3KzwCcIkshJhXEgmWV7+zhnbkp79NXWK39TORapkvuvH/lCPZbt4WmM
+	 oZp4uuSHwGn9g==
+Date: Tue, 29 Dec 2026 07:59:39 +0000
+To: netdev-bot+sashiko@kernel.org
+From: miaomingc <miaomingc@proton.me>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org, dsahern@gmail.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net 2/2] selftests: net: check IPv6 prefix route selection in fib_tests.sh
+Message-ID: <ZyZplQ5NH-CYnkG7UcbJST8wXcbOVLYtROo8gSRmHCrmZE2aoz0BoCd0z_i33cMf6md68UP772arteW7f0uvA4rQEvMKeX2YP-Mm4O1ZyEM=@proton.me>
+In-Reply-To: <179779046085.3147.16562281594383690975@kernel.org>
+References: <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me> <179779046085.3147.16562281594383690975@kernel.org>
+Feedback-ID: 194061664:user:proton
+X-Pm-Message-ID: 6134a14193d92a3f48be5e9e7750c1dec1301233
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -50,63 +64,16 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:MgGowECGj+tAZTNrn1k1AA--.63959S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxGryrGw18Cr15Ar1UJrb_yoW8Xr1kp3
-	4ru3sY9rn7WF1xK3Wj9r4rCFW5Krs7AF1rC3yDGrnFgr1vqrWftrWaya1DA343Gay8AF15
-	A342ya4F9rWUGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
-	MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
-	14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyT
-	uYvjxUyK0mUUUUU
-X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMSAmszYmwCAgAAsG
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When setup.sh encounters a device that has already been set up, it
-exits successfully without processing the remaining devices. For
-example, with two initially unbound devices, running
+> Can this check run before the kernel has installed the local route?
 
-  bash setup.sh 0000:00:05.0
-  bash setup.sh 0000:00:05.0 0000:00:06.0
+Yes, I overlooked that the local route is installed asynchronously
+even with IFA_F_NODAD set.
 
-leaves 0000:00:06.0 unbound and missing from the list used by run.sh.
+I'll use busywait() and log_test() for the route checks in v2,
+as suggested by Ido, and limit set -e to the setup commands.
 
-Skip only the current device so that subsequent devices are still
-bound to vfio-pci. Keep the initial validation of all devices intact.
-
-Developed with assistance from OpenAI Codex.
-
-Fixes: fa246a1d06d7 ("vfio: selftests: Split run.sh into separate scripts")
-Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
----
- tools/testing/selftests/vfio/scripts/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
-index 7eacd301f0c7..3847e84cf6cb 100755
---- a/tools/testing/selftests/vfio/scripts/setup.sh
-+++ b/tools/testing/selftests/vfio/scripts/setup.sh
-@@ -54,8 +54,8 @@ function main() {
- 	for device_bdf in "${device_bdfs[@]}"; do
- 		device_dir=${DEVICES_DIR}/${device_bdf}
- 		if [ -d "${device_dir}" ]; then
--			echo "${device_bdf} has already been set up, exiting."
--			exit 0
-+			echo "${device_bdf} has already been set up, skipping."
-+			continue
- 		fi
- 
- 		mkdir -p ${device_dir}
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.34.1
-
+Thanks,
+MiaoMing
