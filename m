@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567747;
-	b=Mulv4e+bD3+MHp34l6AlnkCRWiudPGEqhyU2F1wBW//7L1MZRPze/eaPyFHyFh2uc+zs
-	 3L5EXcDfDg7br+7j/tKje07BfUzQ3QxLm5ZwXoPZSTxVQ3G70ZbYxx6b6rL2vc+SX/aq6
-	 96uNAIB4rrMiqdrvvW1XHPSeaFoLHKjbP2uMMQ0XRvZqZ8Xk4bELebg2ujZrm29ZGie3C
-	 jVgSby0t7kgNywWTsAu2R2vtJN/eXh6TY0j9fWBKSEWMXUJ3sBoqlDBDgPIH2OGhQXrKa
-	 aPIpLsfz4H+Q8hzgPMyh+S2Nknb2hLmlv21wE77qYxmqfeATQCvKwWxdZpGnCwQNVqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567747;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=myGLfOEtfRWlQEw0hu4x/XfAuaMUzs/4LXQh51iI7fA=;
-	b=GVcMz1NAKfM6bf60yxrFrp+S3StsGSdI0EX3VDTJm7JtRp6ZNSQeYyBuOP2FETx4xs7d
-	 dNbcsMM2RGYpdjHA6kUeaPVXl1r1li15mMm4USkt7OLL7jskmcuSRqUAWOUI7oKy1pHuX
-	 q73lrYQW/QQ/TMusXmjEpfZgVTXkSS2J/tv6FjCAzVfQz+wIg0b+N3P0WESCLnc8KIPFb
-	 oHy8yw4M0IsNlMMsfeSI9kNU8Wm99OnWZeW6KaZ8Gm/HCzUrEBMyYcuK6Y/KVLFtdNlwL
-	 rs9YXo7gl7uOH7Uh3cy+MsrO0WTbAMzr0quTdrpYVVrBMXS/5Ua1y0cgcZOt+aFQDew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTkxGyuc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798567792;
+	b=bQoleINs8udUuiK+/4ezxfMjwGYkycIG6SuHgln+YeD+WoN+CT8wdsfsJRVSYl86D6if
+	 ecDW4vNCKO8CrpOnoAFQnTOnTA5HCg/9ZS4RrC9deaWBh1QTYg+yEmre2Z5z5vQHF4xzX
+	 cANq1EsViv5bB/ID6oM1UXBdxyMHTDBYjolNx/Nr+0NOuU1BYVxesYQbFrg+hzx7cGL5I
+	 i5HVClkWhphDr0nHI2/zqqpqt3mqYJCXmF2N7Bi053oObgpiPQB9j0PHFMbefXfHaofuI
+	 QyjjhBe24S+9RyYr9QUOVWlULfxMJKPIxpuJaF6sR9+yFK6qBIGleEAyVVr5tCTEplQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567792;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nY76RmjQf0dmn8lHTjyZltYcIKDosRz/TDsjOsU6ivk=;
+	b=aeYRlVc/DITYC3+iwhhjx7NCwQnc+UVcykO/o76W8NxhmM5TBKKcfa9s7+mKuCCB7PVy
+	 np2rZrBxJ9pkpF/QdTBeQcfay3XbWhpOoji1kLm0i8QQO7lwPblrma+mUsCpiDdZy7bpq
+	 g56/yR8UE7x7apb789W+TqFjo32cRI0eCvN/m3/rRZyN9Jimr/j2xA3qDa7cMCv1AnV11
+	 J/59mkfNVylA9Ap1txzEbX4YI7Szhvf1UGBzPUZSmqdJdXLW1J/GXBdS//9A58FkzrVRA
+	 89lq1HQYQh1YMUldIJtoAikeLu+/EDAUFrIaDFmg9Hgj0grcquxK3lCY6gMUWdUfr5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqokg0tp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6068A606A684;
-	Tue, 29 Dec 2026 18:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F05606A68A
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 18:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTkxGyuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501E41F000DD;
-	Tue, 29 Dec 2026 18:09:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqokg0tp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798567791;
+	b=SaOk+0TtHhEzdZyrrJouXBqJckwv851kksFsJqO6fFkw+7GZD5QdZ2YVPAboqFcsocbT
+	 g6x1faQjDFmAAykPyo2Lu3VyRM85L7RXSfdd5+kaZ89dbZGiXDi3M/OotZCtulm/25ACs
+	 ZYp6AuEvRKpAmy9av3DVuLte+htNa85oGOArtXrJjqMdYLVermuQ/c7sc22t4V4RschdF
+	 Ss+gNEZwhC/5buwxfs6EUAW+lyl6C7mwuC9dP9C9B2vXDY23F/i+kFNr+idS00tyeL8by
+	 fAGnmqzaRRRzluVNYArXCndWOxWjmZI0JHr2x/Xhr3YSWi+tTe7HgUi3flusFy4/hRg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798567791;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nY76RmjQf0dmn8lHTjyZltYcIKDosRz/TDsjOsU6ivk=;
+	b=eiIvenNk2aRNNwJPk/NMz8oRPC3qRh0rZFeRrtGF0axQo28WRQZFZb9kH4EEPJ39c/Vs
+	 AfjEj6AdUm97O0L9lKkdaZG7d9m81whvtFpt1TBNPmcIIyKsJ5C66JM9Ju9CO6Escrmzy
+	 gwi0EpSkFs9Qg40PXwNoQdPuPe/APdsfAyxVn20wpBwj/DqhYWYxje5I1KqDx2+YFUcX6
+	 h2isx3tWuxQzgen+ZUtL31vMp/oDzjzHnPkSJUzZb0mkqUNHMXvAfIZwcBGNOUdlX5uTz
+	 q+nOEIi5vTSs9oJg+O6MGaNkVfPXTKvd5Vpw1GP7YKWOC8EUPQU18RN4YmcKbHQxjKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 398F71F000D9;
+	Tue, 29 Dec 2026 18:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567746;
-	bh=myGLfOEtfRWlQEw0hu4x/XfAuaMUzs/4LXQh51iI7fA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PTkxGyuc/QiPm1SeLP2W7GRKBI513yBQFGvXoZfpTFCtt2Q2wbN9elnEO6/YuWACd
-	 eoVFaO1ofvnIeX5ekBG88QavqkrDQYhccQAoO+7hu5MSep7OZLZAB7t3P0FA3c9mNi
-	 GTZhObqOfA2PjnNsRahsvVLmM7FJzDg4pWBTB2k5iVekzvGNohhc9nlRGKR0+kTvDg
-	 1FSNZpC4/6iIa//ytNQsoaaGg1A2qOdNkBu7ptdrCmnEh+b1u5buSArD2TYUdHM7HL
-	 7172Y9xSRgN8XY1ccUxfK+PhyV4wYj0BEWUlEi9RZ7pMy7lJBFM1Am+NIbqdnUdM5C
-	 jTzC0rpZzToIw==
+	s=k20260515; t=1798567791;
+	bh=nY76RmjQf0dmn8lHTjyZltYcIKDosRz/TDsjOsU6ivk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cqokg0tpqAjX3SJmH+z4AyBJDUQH7GdYDSX453NJV0T7jZV6HPzgty4oZR1T6Ys33
+	 wwDzxsr5pZKH+K2go4mewlFA1aVrkM75axBVs/OS68ehgEdZ6QzdwTTW7pIA4xU283
+	 eUlHV3DtcvvEOuTCjOYIPAdINe75OweDZvvMgIHnCZQmTn1+Mzp5ORSeobqY2xXZVj
+	 COBp4jR78MTOv7DckZ0yjpyzwrUNa5Gxf3Fy9Oh0+sn6eZDhqwsqXERtVnq9Vu98bz
+	 OliSVJBs+3cWDWmYmAYAsJQT7lhWk9iuN8wCZc+brDMzKRlkjjHCiiYRde89el9nNB
+	 MLr6NO0lHKVvw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D0E25883E;
+	Tue, 29 Dec 2026 18:09:50 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 02:09:45 +0800
+Subject: [PATCH] selftests: Honor O= when locating headers in standalone
+ builds
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -50,60 +84,90 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-khdr-v1-1-4880c8653e4f@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAGj3M2sC/yWM0QrCMBAEf6Xcs4E2rUX8FfEhl27NKUa5qyKU/
+ ruJPs4ysysZVGB0bFZSvMXkkQt0u4ZiCvkCJ1Nh8q0fO9+37pYmdeDDuB9m7nkAFfWpmOXzuzm
+ d/2wvviIuta0GB4NjDTmmOt2DZNq2Lw5g8gZ/AAAA
+X-Change-ID: 20261230-khdr-eb8654fb3b4e
+To: shuah@kernel.org, linux-kselftest@vger.kernel.org
+Cc: thuth@redhat.com, mic@digikod.net, arnd@arndb.de
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567789; l=2388;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=aglqTOskVplUEZOcvWseQJLhz/1M+oaomkmJtt08Cbo=;
+ b=pLWdhKrtN5zgQxTGbTQbwtAeKDEsw9w+E7QPp7rZQsMrjSMtu2JjFu/odcRc+SLUrD6ts54SH
+ UEBW2SB3IN2CiVVExwFZcUnpjbHrQ2Jswt+DPi2lHfmemfwt+f+JMlh
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Reply-To: zengwenzheng@ncti-gba.cn
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- Baoquan He <baoquan.he@linux.dev>, Rob Herring <robh@kernel.org>, 
- Saravana Kannan <saravanak@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
- sashiko-bot@kernel.org
-In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
- <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Date: Tue, 29 Dec 2026 13:08:49 -0500
-Message-Id: <179856772927.942462.1650507882808550183.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=584; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=ppCdNxmtvRWYfpPE+TBCJZpwaDgX6dUTvrgLaNW9D60=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/c101wAerUqzjPqvddQRDq5jzoxSWRAFLymK
- eaCpNTXTQqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3NQAKCRC7dyhM23N6
- 3m85D/4+M6kfUEg2HU0AbjYImuN/n9C+iHXQn0d3dvfDXEslet+61OmTBdkXlCZiGsPHCxOhGht
- zAAI+/J/jzRun5F1gNkGnSpe6d57FCG3+cRMnN+jgPi7BaDvk1maNTTzaLInKISD7xzuQXCyGx9
- PBetvBQPecXBchVygY1fwG0o6hCrZnIwQnFT9vqG9dtMCCnsw6oIyXFWXjbQ7QMTsL9AGTA3Vr4
- n1SO88ymX0uLz7S1eKytQ2pCtYJDYlwTrKyvzdwt6wc7GdzQsbCxsjfXXezSNVrNSVMurQh6tiJ
- HOgJzc5cVIGYBo5FM/mT5YCACMtasplkOM4DaoxOM+/+lFkCs5cX9DFJ+1iOaREJnR9NZdxV/M4
- YJjdNCEY5PpyFOFWddxQhP5LDmbTJ4akwvxyKTUL/lPmx4YURRMx31lj3/OjIfK6ag7FFWTlww4
- xj+s7IC7JlHHhOBcgqkRIvMR2RtD4cG5CVOn119md9DZptdxmHP7yETVgg/b25cRBQPNBQIr6RS
- 9GeKzSuK93jsVIcwVoJOnAc/NCHfcPAa4hIhO1JHjrUxOAzdVH9vjZxhoLePjL1GeoSPzqmxumJ
- 8hceiA91vWfuGziyUAYzQJ7mhUN8IJu8Um898whYXFEq7LCccO7AI7zwlkEwgmPNx1jyxuVKjyB
- K01aFexsjP48HCA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, 29 Dec 2026 16:20:58 +0000, Chris Down <chris@chrisdown.name> wrote:
-> Extend the handover stats test to cover the new files. On the first
-> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-> sizes 0. After the kexec, the handover should be revived and
-> liveupdate_num should be 1.
-> 
-> restored_size should grow by at least a page each time a memfd is
-> retrieved or dropped. The memfd in the unclaimed session is retrieved
-> last, once everything else is done.
-> 
-> [...]
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Building a test collection directly skips the selftests Makefile,
+which normally exports KHDR_INCLUDES. The fallback in lib.mk always
+looks in the source tree, even when the kernel headers were built
+in a separate output directory.
 
--- 
-Pasha
+For example, after building arm64 headers with O=../build, running
+make -C tools/testing/selftests/vDSO O=../build ARCH=arm64 with an
+aarch64 cross compiler can pick up the toolchain's older headers.
+The assembler then rejects C typedefs in vgetrandom-chacha.S.
+
+Use the command-line O= or the KBUILD_OUTPUT environment variable
+to locate the headers, resolving relative paths from the kernel
+source root. Keep an explicit KHDR_INCLUDES unchanged.
+
+Developed with assistance from OpenAI Codex.
+
+Reported-by: Arnd Bergmann <arnd@arndb.de>
+Closes: https://lore.kernel.org/r/33492528-ecd8-444b-a42d-d084857a57cd@app.fastmail.com/
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+I reproduced the assembler failure with aarch64-linux-gnu-gcc 11.4.
+vdso_test_chacha now builds with both absolute and relative O= paths
+and with KBUILD_OUTPUT. It also builds and passes on x86_64.
+
+Two other arm64 vDSO targets, vdso_test_correctness and
+vdso_test_getrandom, fail with the same diagnostics before and after
+this change in my environment.
+---
+ tools/testing/selftests/lib.mk | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
+index 506cb26510e4..d0ab1b7e473b 100644
+--- a/tools/testing/selftests/lib.mk
++++ b/tools/testing/selftests/lib.mk
+@@ -75,7 +75,17 @@ MAKEFLAGS += --no-print-directory
+ endif
+ 
+ ifeq ($(KHDR_INCLUDES),)
+-KHDR_INCLUDES := -isystem $(top_srcdir)/usr/include
++# Direct subdirectory builds bypass the selftests Makefile. Resolve
++# relative output paths from the kernel source root as it does.
++ifeq ($(origin O),command line)
++khdr_dir := $(O)
++else
++khdr_dir := $(KBUILD_OUTPUT)
++endif
++ifeq ($(filter /%,$(khdr_dir)),)
++khdr_dir := $(top_srcdir)/$(khdr_dir)
++endif
++KHDR_INCLUDES := -isystem $(abspath $(khdr_dir))/usr/include
+ endif
+ 
+ # In order to use newer items that haven't yet been added to the user's system
+
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-khdr-eb8654fb3b4e
+
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
+
 
