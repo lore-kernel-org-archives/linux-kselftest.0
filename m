@@ -1,61 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498611;
-	b=zCEvoo/f+OP5cGEgZ4kt9fKR2fMY5k6NWdf19AAQTajbJ+yHBW/Wa/2hhKstcMc2Bnsd
-	 QdD2PaFDKg56vFrJSmiAaNMbqC2fJ/IJoFvUNSH7RoiUEvYNgNwf5w9sFej3IgSyNPJXO
-	 wDjVKF9uZZCqszS0ljmcC72iuuEPzZDHD8IeOaJZFMjrWKouaitASU2nGqQxvYwqxHoji
-	 kco4wEPci9n8yR9oO4/Lt3pRQxcE5L426jWpfLBToIVW6I9BLxyDucNwHUH5a53xh0L1F
-	 VvXX04hp8X+DPhnmUbUMVoysmL34NRqiUOAn3+Orc44NXBKs5vXr77F0HZ4atR/Brmg==
+	t=1798502989;
+	b=LYmrRdleZhhKM4CkGo10inYLDIQyDiYdws+V+Bvm5mO8SIr01YvfeP2jNH1FXceFXoby
+	 fuSM2+PfkZq5S9MJDrpqilnBICh+OZuEJjAJv3KAwgyDnq4vF7/2GhMqS5Z4UVViL/oFJ
+	 34ha+TYy5Ae4lA8eEMwO77oaiBAhxxZxREGdq49ujBFh6BKX7fU+Jh6e9xkIK6uBtqQaD
+	 s/MIFq38U5zCtHWStpvEmVsivC5qI/XAvKemxwS6Gf/4F4zXSrnZcfWmf9riIWDCvf9o6
+	 O2iui8+Hz0CIGjiU2sKOkcqKcSYlaxoFdi6/aa1+atuZATv+R1tWIvpbK8QFe4s8t1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498611;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
-	b=quveZjvRlQwAOX+rzVLwsw8wpLaWBwbQY7uaUK1daPEe4ef+kMW9Q539THM6jyk3z63l
-	 ESrNZcrJof1l1rIDKOIUFLM1+6Cn3uhsDLTxiF8MPIipMexS+V6rPlNXUcz+refW0FcaM
-	 feHdtsKKGfRLz5yRByGMDXizj6B50wH2Z6gQ5BVgxUq2jz9duwf/oVfGe6+ECj1TG6zC9
-	 FgR5G/R0BlE2w4TMY7u3igg8FqK+G7bXwe/+kumI98m8CxTAqNlo0Eebjo771aB35ZJ8G
-	 N8KBojSWH0jucga64IovG1tgjgGUEygWeWMJUdILjim2TIQe/dejJIm+66MUwEt+xAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502989;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3tjhPMClKtR3hVBjDebLZ7/VdABbxcuoqv+yNJOh22I=;
+	b=hpfHiQSCzaFig4TGF1YbVYUtYQvU27iWFUzw0JKNuRCuUb4KnZ88hloXXLIAtEpuCCV8
+	 o8NlMhu/JYphBmvDwb6SDjDRfyROCsaVlzPcEoRESJX7r+9V86w6qtAcsYTCSZct1hIab
+	 7WqEhEuqu/WCjM6aMUVXJj3tMnG1HNohp1sxjL5ZLNwMedDy1sc8t2qYDhbzFLQzIGonh
+	 WwcciP1Qvh9JNrhwo4Xg7ITMS4lCAW8qtAyKc0eDhKKNlreQMdi7gdwo+pcCk0Z9Ts4XM
+	 BfLg6u3OaWTPID1G861ZUfX4RkRAB8tBIR14RVwgjiyWsQ4qHFd5OhRtG1LfD1zF7jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmuCcOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3A606A31F;
-	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C808C606A330
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 00:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxJ2LhHl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076F61F000D9;
-	Mon, 28 Dec 2026 22:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmuCcOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46041F000D9;
+	Tue, 29 Dec 2026 00:09:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498611;
-	bh=18M6TwfhgOeWE3CbrGOsza5PWZ4DxmJdBPY7HOBkcEk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CxJ2LhHlNQ+XatBS/CwGd+LgnwL039ryGGqw2waBJfAPrgwJNMCXK9SKymMKDbL30
-	 fZt1LAnFvLdJhixcC2HbSSYTKXa2qKIDtrViqEIKn3EljYZZKtzyueSV3eL9MVLVxO
-	 2COWVxIn09wVA9WnogeBnID/ly71h7WQgc0M/VQq9Y+pehtVgLhi/JUmJeCVawEs1g
-	 qwGcUhIC8hx4ZW4TIgXRoLDepjOHEXS1BmSMrRh1ae4/x0+xvgNPDplXqUomE1qJih
-	 q7nofYJU3OjRTci2ofwtwMjp2YHmS663/j/8Wx3dEa+YvkfxS9LAVYXQB4hRcRtEjl
-	 8yGrKbuVaLV9w==
-Date: Mon, 28 Dec 2026 14:56:50 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Michal Luczaj <mhal@rbox.co>
-Cc: Stefano Garzarella <sgarzare@redhat.com>, Bobby Eshleman
- <bobbyeshleman@meta.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, "Michael S.
- Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 0/5] vsock: fix loopback ns local-mode SEQPACKET
- permission
-Message-ID: <20261228145650.1d3b96f7@kernel.org>
-In-Reply-To: <46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
-	<46bfbb00-f9db-4f55-bcca-fb290f45995a@rbox.co>
+	s=k20260515; t=1798502989;
+	bh=3tjhPMClKtR3hVBjDebLZ7/VdABbxcuoqv+yNJOh22I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hqmuCcODV2BVRdLHCNmzRyT573sEyo+GT9A2+1MtPFh4mxQGluL/5sxPQBYdByyZ5
+	 4ueuUk9pfvM/sIplY0uHL3RxSgrogYFn3nNeuMO6FsODanqtRC2XgpRMBIsRkrArgd
+	 ilpAoUVPdR7827fEDxFGUwqxP8wml3z+XTAcdihCrkWs8S2upvx14DSFvu4rtAoC/O
+	 XpflRSdPT5Efk4pS3yZ82b3A0SwTmKgSmlDmdoGVwGTOJITvKHJKXfQsAs8H5ZiGjr
+	 6p7pKjQkHjBCaixrxdPR5xsEmL/+vFIjYRtl5yew7u/D7mHG6bNOdKwlWqSzW568I9
+	 Na5vTWi9CF2/w==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 06092198003A;
+	Mon, 28 Dec 2026 19:09:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Mon, 28 Dec 2026 19:09:47 -0500
+X-ME-Sender: <xms:Sfoya85dDtC2xsoX0PPsoJf_jRInSEIdRImvYAKBsKCj95SkQKwnyQ>
+    <xme:Sfoya7nrYKWUmObQVtvTybhAEvNGtlMu-9sZv8vXw5R9dn1I-TRXX0ofs642zn0lm
+    xs0CANNb6JZ3_joAhXNmulVQSwNhAcfJiTkZSjZ6dV9h2NgjxNT8wo>
+X-ME-Received: <xmr:Sfoya9N9C44k6K40GbesDTNHakFZmD_StdVKL3V0pjBadJGZpjOmaz7FsA>
+X-ME-Proxy-Cause: dmFkZTEc8iGu3oso/OfKKyueY46deMdYU7luF/WoTRr3m4CW3xcpVt6AxGJ6wrYqweq2cq
+    YWNXx0K+UUNEP3tC68hwnoUHLBemkDTMiw2cScsX4oqIaUFEFsUbJa0fkY3o1i9AxMoXZz
+    qj2mVijlqPKZMBwPVXIJdaSdBapzzQUJO//CK2ZLxDVYrfluaBPkt2Ie/puEvb5qGaUN0d
+    EDX1dziKHkOjreEB0JkNhSQvlBoRM3gYl1FnclPm88Q7FG8bKCB6gv87HHmefmpjxFErZi
+    kelsk0oxsPL9FYYO0i/eU19atOl8T+XvRAHWHk82YZsitm/ze+1NwuPnOqBj52Vod0JoS6
+    P2sTvl7pkVVRNJ3lZ2Tu45yz0iRtszmxAALMT0D/5oCfUuSHZwSSI+Tq6vYmF9wlwMOOcM
+    ZFzc6D3PaOgIFsRJciVY+ZpPNoNsdv2IKeYS3Qr2oUZiL4pfpzuWzFWwo4ozXMpm9drhU6
+    ZsTDCZT1X4POGrkaXlbuaAEGFfs74vHLBlm/ipngjkblyo/pihK9yEfK6D4GX6tAU4y/86
+    HujvBA5dYOzBzab+HHbunKInjcBT94gxrordpe7Jnr7Oa1tu8ufDH0jO7QX6Q+vBaEBBZ8
+    TWOoY+IAIKbo3LXJKAujMqvBZOSxBOjgx8RuLyxqHNebwlM5nXLWCunb83Mw
+X-ME-Proxy: <xmx:Sfoya9rd30FJ5q7IYck_7UWq0Uslh-OSuo096oENtQbOb4ok0UE8NQ>
+    <xmx:Sfoya2vo9n7ZC_3dWm-_sXuxZ8p2igY24PcwRedQzedV9ZhdBiKR2Q>
+    <xmx:Sfoyax45X_qqbQ5_ZO1Zl6f79-KJRFQ4V1tPxL4cTEz99simCQnkbQ>
+    <xmx:Sfoya_T5kp3K3oPV82YehDe80wzrtKAIkOZkNbyJsDIR7wWGJpdAaw>
+    <xmx:Sfoya5myz6fb5qbGkKDH3tDsr6ndXRFSNZUb4vRJ1OUQWCVZGVdM_Cai>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 19:09:44 -0500 (EST)
+Date: Mon, 28 Dec 2026 16:09:44 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH RESEND] selftests/tdx: skip when the TDX guest device is
+ absent
+Message-ID: <azL6OuAisqi_eqZq@shutemov.name>
+References: <20261228105152.3799387-1-eva.kurchatova@virtuozzo.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,17 +88,21 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228105152.3799387-1-eva.kurchatova@virtuozzo.com>
 
-On Mon, 28 Dec 2026 23:39:35 +0100 Michal Luczaj wrote:
-> On 12/17/26 22:33, Michal Luczaj wrote:
-> > Local-mode same-ns loopback SEQPACKET should be allowed.
-> > 
-> > Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.  
+On Mon, Dec 28, 2026 at 12:51:49PM +0200, Eva Kurchatova wrote:
+> verify_report fails outside a TDX guest, where /dev/tdx_guest does not
+> exist.
 > 
-> Series appears to have been dropped from Suie and PW. Is there something I
-> need to address?
+> Skip only when the device node is missing, so that a real open()
+> failure, EPERM or EBUSY, still fails the test instead of being
+> reported as a skip.
+> 
+> Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-It's still in PW, AFAICT. SUIE is less patient but that's fine,
-maintainers are keeping an eye on the tail.
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
