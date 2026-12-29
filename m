@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548891;
-	b=OhcdNmtQ2TZZohIXkmSR6OQJCQMUumjYFRFmeW9VMBwtnpRYxevUsnn/ftOYPeHSMfPK
-	 lIOzLktuwVYqnVlfiLs2NPH7pIx5pl8qBcS6JxtEL3tUkVHM9L179XdI7U7sHPswWQOVg
-	 QMHXrAJnA62BtZ+P/KzxeU/Dqv7vvPTNnSqM8AGG2xnY3XGERtzHe1h3npplL/Fq4imYl
-	 jUtv6w3DlV0Mi54vRdZ6frPZ6lSB15ds+Dbco7RcqHmkA23F9nZHIR2TiAQF0oq30B3j4
-	 MbOrJiR1Z1K/LFubC8JlO0lx8YvnhILQzFWrCrdiHAOGPjUTySyQkLhq4gpRj1j9d5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548891;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798552725;
+	b=wN0zMy87pQXUJ9Yjg7rpL0T7rGUfbZkmMaEwYNelSQoK8ZfEysNroP9B7QFlK0Xjn1pP
+	 WkwLMX96bnqvaVmcT/BNLexvx9ixe2YmBrWvJpEVqtqxuYIDqVsDBZ3IAulf6YCL+OJOA
+	 QfaaZFahFUSHBZqqFHT4l5zktrjdhW18nEUilWQf9dPUjlXi2ZXlaD+CcELxwgdTpz7uo
+	 mIHnjZgnghMjQgjHU7wBciw9BNipLYt05ZFMqZou/qPxFSUnagUev9MBt3HAIPYPPxhO4
+	 tUqb8dyP9GEdoHFRRl7ow5xZkgI89WFMdA6YMtRGYSy3t+WHTRxOUpQdyrqF+QvfMHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552725;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-	b=0+EToZCOg/xvYT4/3ckUr4Zg/Vl02yAirik/iNvPRio/RbfRN7gZlHvgMxJr7YivLAGY
-	 pvnLte6J2T048fYqz2b/mYQrGlhy6y6zZvCdK2R6xd7SmixjyvN3VP6FLEJ1sUeG9lOZ6
-	 J9J9sGKAqkYGaJVxt2uig2pTJHhFL72+Cci4HGfXSi2P0xoSO5cENis0F4X72uO48CSgO
-	 Z3SCIv5QQQzCrA49TNU6CbYhKCapmLyKST+zpe/BF6q0s2FCGPmtji6TtPsRrIHPrki0n
-	 ikFHIOjIZj9Jzclnn4drDMHrmsfW05Uufq/YWEO5B8Jph37ZkhDz6edkE8lpg691CLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aEyhlYoT;
-	arc=none smtp.remote-ip=209.85.221.72
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yBqL4hdnCgAI223phPMLC7uqbBdjD6/RYhvLc+H8uG4=;
+	b=dDAcTcRQH1kLRNLrfPH90mmBIkdaCiwX6Os//O0slpw0SeuoPK6uLxbt6HoUOqR5ezfO
+	 OmnXNGhwgcg9rziDnBh5bf9QUjd1pj7DZMbDatyENzUX4nB4fONf2xoJAUE5KR55m7yOX
+	 7xIwWjpowIHWyDCO2rjrkITb4zdD2o6/X1AdxpzqIZqiOzyYDnC850l42YW0IdOL+28Sq
+	 Qd1iMFLh2iQDzrijXxRJu8aH9qPpPUTqeMTvYW8N1wtaLApCYMC/SZsOzb17KDdl2/dwe
+	 aGaNGjgZJYzsrn5Tv4qcS8lvStt//Jilrjg+QLc/obiDnmHdm8qtiMmhC1XTq3Bz1Hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtJd7eZk;
+	arc=fail smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BCB5606A699
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 12:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BCB5606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C08606A691
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 13:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C08606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aEyhlYoT
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f16e3816a2so797731f8f.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 04:54:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wtJd7eZk
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b9638d228cso21694987b3.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 05:58:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798552724; cv=none;
+        d=google.com; s=arc-20260327;
+        b=niuqSR59G3cjf6xFWxM09vs+eGYcowzNnH1Wb8SztzGLDu1e/a/kxk+pAuh9rtw2tT
+         1xD+UiKWwKUR0Z1i0O/w86YvyqF0ccuSiSxTMy/wuZUnHm7T353jAHXgFtQy2DqPF8bo
+         UTKZ5RAKrMVO8VN1pwVpV0z4jqBHwOZUiktf1w2fG4Av8OLxPBWeV5GECpRTf9tpiMhf
+         lAbhXAE/z8CQ80SE3XEiB3wOzbLDbq5AV+zhBRIDUW/r5e32mD9Zr7BOX9zHyY1d2tD9
+         4wEMc+Ld2xPFO0RULLnXWr/W6VOezjBNPaFA5tFkEl2qThlD+blN4g8nWv/ER9HfjKm8
+         ydGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yBqL4hdnCgAI223phPMLC7uqbBdjD6/RYhvLc+H8uG4=;
+        fh=OeyQb5bZkZcXYgneenFmKCdDRCZVxV98HELtpOvyv+Y=;
+        b=q0QdFOg9+a/9UVBMVZRK/OjL+QAFAsQ9bPQdXBa05i++0xajTdeEr6ANprqL7nOis6
+         hZHnq9MSFTLRKjdc+YBzkB7/gO6tEkSvWdT10Pzk8C9MwtdYHANQ4oc0ncyFYwqUkWLo
+         2/xIFI6nHfvswdBMyPcNSDBpYUWThBxaJ48YBrM89hizbHAR4wBCYiHQ2beld68MOUI+
+         wXIB8FjzTMQbKqpVY/kM9aENTvZIXjfufUAHflH0DdnTo3Bq6ij7Jz8xDJzQWAhwbfr7
+         oC9HLzRR0sUl3lkYRvVV/XZ6wXe7fkIBvjm4vU4g5itHg79kB7Umb7eEu7MNtjkecqOt
+         minA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798548890; x=1799153690; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798552724; x=1799157524; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-        b=aEyhlYoTyYacNX13lvHGVgfsP8Kzqfs/jFxO4pAPZmRhuQgOLNzwl4SdGaZgUWx2mp
-         prxTwjo4rfuxou+r8kF0YHV+bFPZEG04plySe+bW/gV3lYwB8fZO9OhqDEjv0PZbdjv2
-         xfOatiPYgopaE7cX3fu4pHHPhtopSjJOogvBtYRq3lZQKLxM2Oh/VsSmnTLKEDD8Ok2n
-         HK4eiYFbfl4IO2EyAIqM78Uj6Il2D2NTkpkLLh/xmFT2Uqnresr5d89qCL6e7/Fhqc3Z
-         s82QEJi53HXI2Tr3JPtn7ElgU51XfJ7s72XjB3hfGZOzExqPj7QuJM6p6azZHwnMgVW9
-         sMKg==
+        bh=yBqL4hdnCgAI223phPMLC7uqbBdjD6/RYhvLc+H8uG4=;
+        b=wtJd7eZkjmyZ6+tCk6vc5WriqbpF9BxJzN5GWQVdKIt+QM8Y6Xd07PWYEjeJpsftUy
+         WC7dUBEbIWhmOh09ifW5u0kgfQWk7SIBVJ5r5rdFzOzVX/AOfJM0Mvabr9oFnvPV8l2+
+         nVm2KZYg6uOg1ac7iO287G57Nacs3Jk10jr7bfT3eW9qCzdebNe/8tCP1pzecZSfY2SI
+         q+vA77gvzW2I0az6wnXtGZrGYyUZ699faDMzlFad5CsLC2DAY0r4Aj5bBY4wy7eqXsb1
+         6cZUj+8Q7YKwB/a/YEW4CneFxgSklNQbPhZgVcTlSVm/x4ZpUJDOvHIgHz4yO0kyIjKK
+         2znA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548890; x=1799153690;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QeD4O+fRxAOQdZVzuxcHNAS8Iyxhec+9+0AUH5F2JQI=;
-        b=csIvBkSnjJc8aQiQwz9p6dIo2uJ07eepc+y2rqkvDddkkJPgbpOIqYKU4YB4g8CuAW
-         t7Zz5EAdwdbWrnGGlNrBbyBt1KiybU6fUot/Vx9DSpIdH/A8ezi2VFGivnf1vguML4oy
-         X7FhI/BF4UZTtuZfQ1fvhC5t3wKZn/Fw1eJ0rA74DD2UXonDx9rcjG49iZiOlcK3Zmc+
-         SvNWFw9aeCrxuKjNHvwexdpLoC2dT0EZy/spj8FNbuDLeYbjyTa7k3903QpU98jsh/Vd
-         nowcan55huF1Buw5fbi9s0CAYh0tTflk6HnODmUpeM6m0apg5k5vzwQnkT5MUNyCpG3L
-         Jbjg==
-X-Forwarded-Encrypted: i=1; AL+hErGpIcFjmWZ8bDYiqxdEoXs0fVLaEXSLxDjJShwMcjLJ8OSOyQeJnJw1xMcz11h+FbJ+QIrpMlQP0/q2kbQAYqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA4/US9KA5U+DgcHf3b68NRK5QLU3dCt0udlhCYKfQ4U4IW9yg
-	lCmEt+E6w5DNy83Hz7TzqTlkMhN6m0/BLgkOEoF1q9Zo3O1qErEKItSfQu1CVuBo3lMRnDBlmG7
-	RMaCeaXI4fukeBg==
-X-Received: from wrpt10.prod.google.com ([2002:adf:f60a:0:b0:4ea:aa1a:37ee])
- (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:25ca:b0:4f1:5493:5cc5 with SMTP id ffacd0b85a97d-4f15493601emr21007543f8f.46.1798548889475;
- Tue, 29 Dec 2026 04:54:49 -0800 (PST)
-Date: Tue, 29 Dec 2026 12:54:17 +0000
-In-Reply-To: <20261229125417.3639792-1-smostafa@google.com>
+        d=1e100.net; s=20260707; t=1798552724; x=1799157524;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yBqL4hdnCgAI223phPMLC7uqbBdjD6/RYhvLc+H8uG4=;
+        b=z/vgC5zV6mg/cbEfjRgFAhaxx7PZVM8wETTz8fVzlUXgPiqxafHdaA6Qnu9C1LNIPX
+         4RjVzJAWI1PXV2fAidz6yW2gtXwae/U7pheL1jEThHMEPZTzdQOjdQZ2CjQXL/ns0gBO
+         kiaZMex2LD8lO4WiEmJw1Jcrj++PalleFhQoH0fXfzO2EnGfKztLLrJ2k+krSmLWxewR
+         7iQuaa2KVC1lzr0c4f4xhRdrgzKec3ykKM26qe13twphDhatOAyVjHXAL7dVfP6cd4hU
+         MZDVEmFj+KKgrAM/4sRTivMrHotuBDV3WeKfIQVQnTCvZjLajp2+BKv/i4O0rHOERgGH
+         XLAw==
+X-Forwarded-Encrypted: i=1; AL+hErHVWwyCH7WiqgXZCq3Q9e6w0eRzjHnUOQ3BxnUbcWDz+qLPoq74TsHwG9t9ZUYuUHVSN2gLUVgV69/v8dz573M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx5akuuC9nQwx2byZlZvVVibEwfDvP54UI5Zhtj6P9KsB65OnU
+	AhtrFJOOjEHpKnLrs9CJHObeKEa2K5Aiwie+Rj2Fw1X+Z5eulaZmN1FVsCbgdgUNsPm7Y+/td72
+	gI4qp4B+DkmGxHVBBSg4XPgylqwWt6Ro=
+X-Gm-Gg: AZFdTZfkhqUHqxJZF5+sfO7GnWv4S3IFxq0FxK4cbp28WUelrQLmIldfYXuEr71A6qT
+	efA8frqH9yA/auXFMmJAEZTEmFwZRNjQev90Xbxi4jsc77hGmDbowtivy1f4RyvIALlRP5wFj/1
+	o2aoqmzD5HIGsnG4Eka9NTNnTSN20SOAR1jz7VMT8UpsnDMrxK2z8JSoC8tJ7k4NWcgeWEnQ1iu
+	V0c8WFiYFjlR7j8tfsBIlvCWakLOpsrtgSt5j8gLUkS39RMua+EL/cfRGuvpCeu8FW9oqNLAi5l
+	hzqmrlEmWsTR4NYngFJpfZaUb6c3251J6iSBqzKIsTxITh0u0Iv1NZ14Q9pXfMwlMrUtqdI2q7o
+	w8F290Y9K/TCz8/OKEX3NmTbgih7IizbSsF5koqcm1sNueM9mfSWWndVh
+X-Received: by 2002:a05:690c:6d81:b0:8b8:ed51:b4ea with SMTP id
+ 00721157ae682-8b911b6ed3cmr81173537b3.30.1798552724403; Tue, 29 Dec 2026
+ 05:58:44 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,164 +102,27 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261229125417.3639792-1-smostafa@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229125417.3639792-3-smostafa@google.com>
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test irqfd resampling in vgic_irq
-From: Mostafa Saleh <smostafa@google.com>
-To: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+MIME-Version: 1.0
+References: <20261228-memcat-p-kunit-v1-1-1826184aaa8d@gmail.com>
+In-Reply-To: <20261228-memcat-p-kunit-v1-1-1826184aaa8d@gmail.com>
+From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+Date: Tue, 29 Dec 2026 21:58:32 +0800
+X-Gm-Features: Aa3M54rasmcsBkhRHKCciLu1AyP1Yh6R1_iu-jqLXy4aZ8XBPXBthiXdrMVYth8
+Message-ID: <CAHS7tt1y8VafLKF9LydGpyMXWe=0=ONO53Nf4Z3qp1BHQCpHUw@mail.gmail.com>
+Subject: Re: [PATCH] lib/tests: convert test_memcat_p to KUnit
+To: rjbalala.thefrontier@gmail.com
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, 
+	kunit-dev@googlegroups.com, Brendan Higgins <brendan.higgins@linux.dev>, 
+	David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, Shuah Khan <shuah@kernel.org>, 
 	linux-kselftest@vger.kernel.org
-Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
-	joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, 
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, 
-	shuah@kernel.org, Mostafa Saleh <smostafa@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a test that injects a level-triggered SPI through an irqfd with a
-resamplefd, acks and EOIs it without forcing an exit in between, and
-checks for exactly one resample notification. It fails without the
-previous patch.
+Hello everyone,
 
-The existing level-sensitive tests cannot catch this: they lower the
-line with a ucall before the EOI, so KVM sees the SPI active, and their
-irqfds have no resamplefd.
+Adding the KUnit and kselftest maintainers and mailing list to Cc, as
+they were missed on the initial send.
 
-Only run the test without split EOI, as a DIR write can trap while the
-SPI is active. Also drop the claim that wait_for_and_activate_irq() is
-only used by test_inject_preemption().
+Link: https://lore.kernel.org/all/20261228-memcat-p-kunit-v1-1-1826184aaa8d@gmail.com/
 
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
----
- tools/testing/selftests/kvm/arm64/vgic_irq.c | 65 +++++++++++++++++++-
- 1 file changed, 63 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 3cb85932ee85..cc3169defba4 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -29,6 +29,7 @@ struct test_args {
- 	bool level_sensitive; /* 1 is level, 0 is edge */
- 	int kvm_max_routes; /* output of KVM_CAP_IRQ_ROUTING */
- 	bool kvm_supports_irqfd; /* output of KVM_CAP_IRQFD */
-+	bool kvm_supports_irqfd_resample; /* output of KVM_CAP_IRQFD_RESAMPLE */
- 	u32 shared_data;
- };
- 
-@@ -58,6 +59,7 @@ typedef enum {
- 	KVM_SET_IRQ_LINE_HIGH,
- 	KVM_SET_LEVEL_INFO_HIGH,
- 	KVM_INJECT_IRQFD,
-+	KVM_INJECT_IRQFD_RESAMPLE,
- 	KVM_WRITE_ISPENDR,
- 	KVM_WRITE_ISACTIVER,
- } kvm_inject_cmd;
-@@ -339,8 +341,7 @@ static void guest_restore_active(struct test_args *args,
- /*
-  * Polls the IAR until it's not a spurious interrupt.
-  *
-- * This function should only be used in test_inject_preemption (with IRQs
-- * masked).
-+ * This function should only be used with IRQs masked.
-  */
- static u32 wait_for_and_activate_irq(void)
- {
-@@ -488,6 +489,22 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
- 		guest_restore_active(args, MIN_SPI, 31, f->cmd);
- }
- 
-+static void guest_irqfd_resample(void)
-+{
-+	u32 intid;
-+
-+	local_irq_disable();
-+	KVM_INJECT(KVM_INJECT_IRQFD_RESAMPLE, MIN_SPI);
-+
-+	/* KVM must not see the SPI active, so don't exit before the EOI. */
-+	intid = wait_for_and_activate_irq();
-+	GUEST_ASSERT_EQ(intid, MIN_SPI);
-+	gic_set_eoi(intid);
-+	GUEST_SYNC(0);
-+
-+	GUEST_ASSERT_IAR_EMPTY();
-+}
-+
- static void guest_code(struct test_args *args)
- {
- 	u32 i, nr_irqs = args->nr_irqs;
-@@ -507,6 +524,11 @@ static void guest_code(struct test_args *args)
- 	reset_priorities(args);
- 	gic_set_priority_mask(CPU_PRIO_MASK);
- 
-+	/* An EOI write alone doesn't deactivate the SPI with split EOI. */
-+	if (level_sensitive && !args->eoi_split &&
-+	    args->kvm_supports_irqfd_resample)
-+		guest_irqfd_resample();
-+
- 	inject_fns  = level_sensitive ? inject_level_fns
- 				      : inject_edge_fns;
- 
-@@ -663,6 +685,41 @@ static void kvm_routing_and_irqfd_check(struct kvm_vm *vm,
- 		kvm_close(fd[f]);
- }
- 
-+static void test_irqfd_resample(struct kvm_vcpu *vcpu, u32 intid, u32 max_routes)
-+{
-+	struct kvm_vm *vm = vcpu->vm;
-+	struct kvm_irqfd irqfd = {
-+		.fd = kvm_new_eventfd(),
-+		.gsi = intid - MIN_SPI,
-+		.flags = KVM_IRQFD_FLAG_RESAMPLE,
-+	};
-+	int resamplefd, ret;
-+	eventfd_t count;
-+	struct ucall uc;
-+
-+	resamplefd = eventfd(0, EFD_NONBLOCK);
-+	TEST_ASSERT(resamplefd >= 0, __KVM_SYSCALL_ERROR("eventfd()", resamplefd));
-+	irqfd.resamplefd = resamplefd;
-+	kvm_set_gsi_routing_irqchip_check(vm, intid, 1, max_routes, false);
-+	vm_ioctl(vm, KVM_IRQFD, &irqfd);
-+
-+	ret = eventfd_write(irqfd.fd, 1);
-+	TEST_ASSERT(!ret, __KVM_SYSCALL_ERROR("eventfd_write()", ret));
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
-+
-+	ret = eventfd_read(resamplefd, &count);
-+	TEST_ASSERT(!ret, "Missing resample notification for SPI %u", intid);
-+	TEST_ASSERT_EQ(count, 1);
-+
-+	kvm_deassign_irqfd(vm, irqfd.gsi, irqfd.fd);
-+	kvm_close(resamplefd);
-+	kvm_close(irqfd.fd);
-+}
-+
- /* handles the valid case: intid=0xffffffff num=1 */
- #define for_each_intid(first, num, tmp, i)					\
- 	for ((tmp) = (i) = (first);						\
-@@ -714,6 +771,9 @@ static void run_guest_cmd(struct kvm_vcpu *vcpu, int gic_fd,
- 					test_args->kvm_max_routes,
- 					expect_failure);
- 		break;
-+	case KVM_INJECT_IRQFD_RESAMPLE:
-+		test_irqfd_resample(vcpu, intid, test_args->kvm_max_routes);
-+		break;
- 	case KVM_WRITE_ISPENDR:
- 		for (i = intid; i < intid + num; i++)
- 			kvm_irq_write_ispendr_check(gic_fd, i, vcpu,
-@@ -761,6 +821,7 @@ static void test_vgic(u32 nr_irqs, bool level_sensitive, bool eoi_split)
- 		.eoi_split = eoi_split,
- 		.kvm_max_routes = kvm_check_cap(KVM_CAP_IRQ_ROUTING),
- 		.kvm_supports_irqfd = kvm_check_cap(KVM_CAP_IRQFD),
-+		.kvm_supports_irqfd_resample = kvm_check_cap(KVM_CAP_IRQFD_RESAMPLE),
- 	};
- 
- 	print_args(&args);
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Best regards,
+Ram
