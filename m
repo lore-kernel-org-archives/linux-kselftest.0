@@ -1,73 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567160;
-	b=VzFkukOQjFeFY6h1y7GgOv3ow6BMrE9NZTqJ0kVKbiLhflbfGaEm90tdCYJxfcCFuZC3
-	 tOc/KQlggkh7RK4o4XKsYn93NoHqWFVJSULcsLy7cZ0maC15OvJmug/YWgOJQ73UIogmT
-	 FIaCZwn2EWMxjpVoyZ1BAjcJGnNQi9PPUQ0NQRVX/62kPEhCVHNoYWuRcwYNc9Sz3a5Gv
-	 cFOr0gDU9/9sK6Oi1rvYB4WHd5lbnRvGPs5HyySGUYi3tp0YboJIavusccRwbwNZJIwQA
-	 xWYmW274pmVGAEznJWt/36xM7d7BzkJe06gSM4hzT4btpiDO7g6pu75Kl8R2a+cujvw==
+	t=1798567736;
+	b=m3jLj/j8aTOijsfdpQTVrkzKSm9HgF0R3b86sWkPe6dQVQBItrpVFvF58JbX3DO9qFhg
+	 zmKvHM2JMVFS5md0Sm2GRVBnLaqw+iOnoXoICnsqthOGrNHojz4w0TrKvdCRcwC3otX6S
+	 82RRqpUwwylnstoMUJMrfZWaU1fq1SoiT2bR53mx3Ip6VKMwfQIZvXaI4PJfcytvCawtz
+	 K9q0lRAwL3JvQ24jzPH2vtZC+oE8zL04Fkti+wTR/aiqiNWJz9vyZ1v2Vigk4Upr6oGbF
+	 dPA7pfiv90hXEyC0JI1Oj5ak0HXezwfvfBqYKczesGBnFRTVNyiuLgD1p2hPI8AfRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567160;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gwKNA4sAOQjqSTgcqfddjUh312XhlNux5XZvwvLtHDo=;
-	b=pkUe7EwMvkxeVH4jG1Ss4TR2wR8vJBWVtb9PNsr5szv/zH4PfGauWRYBHxtsYm1gASgP
-	 D/sxFMGo/o0WpC+//2G8q+fKN+TQm7CFaWqROehV2yynz74geFG3v+lZWaHgkaNO120tN
-	 4LOUCsGapi4gFBQwUl0y3R0ojCXm/dpPTM9tVn1G7H7vMe/QdAWtUWMNUHn930ltexqKp
-	 v37QuGlX1sPrl/dCCVyTyJuBfVsKlU8p5iLO0VuUpCNEGLqgI7qCZ4YJrRVHbJ5uPNAu9
-	 kla8kgvTYHPusbNb5Tzaemve5wb/ym2U3BSgCpTDebC+q6Qa8xMAUaVE1y8q4Y75KVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567736;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
+	b=eRH3e+O16uf2IWXGVZlxjSuMKGpUhzd1OF8smddUq5NpM51ACOarc6K4DtrflPIoO9oO
+	 Bne8LJXypnDn0aon3rsEhOOoWiWDDqguB7nNfakkmKGGTxJY/dKEVQrzGfSKeYW0N9jhV
+	 k7mYwu8IDscoOCqKhndU2phtqhCowkDWZW0uSaTteBOPJHwogkjyLG5WdcS2Zp0yAjR4O
+	 n+n11wrXGfTm+R01rUkldamdh34lQloqoRD/sfSYAh/gYzNlzeAorVEHkVTqFTajxEiuo
+	 9RdDZY+z2O4DjQ7gHw45JCvcRdZPGUfhvacEwuztLq7x+0VfjtNUMiyO1jIgGFk5Lrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u7ejnCBq;
-	arc=none smtp.remote-ip=95.215.58.56
-Received: from out-56.mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3C7606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 17:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E43606A31F;
+	Tue, 29 Dec 2026 18:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u7ejnCBq
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/BVN104UXSXZJKCDxutog3Trzaj/D3mhXJH8iOM4uWA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798567157; v=1; x=1799171957;
- b=u7ejnCBqH9NekK/VJBQxyfOuSsE3HIeJha/QAAvEx22nmFpecjIk9zz55UOG0NbBccI4O+0r
- SlOEbgBIJkEP2K3s31NDSC+oqpP47BIbL2OtKhIJSKECuIR+U5L67mS2lLq755yPySOIab/aLh4
- cp4FkIOSPVUpetNBv0TZCTuU=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 69a5f85cf232352e;
-	Tue, 29 Dec 2026 17:59:17 +0000
-X-Mizu-Trace-ID: 69a5f85cf232352e
-X-Migadu-Flow: FLOW_OUT
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Vineet Gupta <vineet.gupta@linux.dev>
-Subject: [PATCH bpf-next v2] selftests/bpf: Link sign-file with CRYPTO_LIBS
-Date: Tue, 29 Dec 2026 09:59:02 -0800
-Message-ID: <20261229175902.1360428-1-vineet.gupta@linux.dev>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB441F000DD;
+	Tue, 29 Dec 2026 18:08:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798567735;
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=MnEC0GsTaApHuYKuCPxpItGG6REovKrrBvH04gQB8Ypu8NOi4CuWfx3PRx6Ru0nDL
+	 t7ya6zre5C98GzyrM34Sp4lnpSyEEa0zW6DvPLiRS9fzfTuUXsTPMNdEfXSDlbTTcU
+	 O+DppQSJrxrFXA4G34ai5qwrooXnrXv2hBXfGY3K76QIxh0lClr9yGba8igvnKseuY
+	 Rb5D/Z0P7rgw0Y4K8J3KUlAFvnMAPQ8RzNGxtYi8/T13x0AGkPO97ZUFcuVFwqjPV5
+	 Hn24dip8M21fSYo+RjP4KtdJgwZcinaV/POdS6P2CxP39rctWh18le58D6h1+RXn58
+	 VCiLC0wPC4GHA==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,98 +49,65 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/8] liveupdate: expose incoming session state in
+ sysfs
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Rob Herring <robh@kernel.org>, 
+ Saravana Kannan <saravanak@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
+ sashiko-bot@kernel.org
+In-Reply-To: <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
+Date: Tue, 29 Dec 2026 13:08:49 -0500
+Message-Id: <179856772922.942462.7085903241980398757.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=851; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=0crunCKglmf6m5E72SMFN4RT6vGOTGi8Qg7bGegjRKk=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/cyRZ61ABWXCbQVgpInDLqC0A+duz74sx9XQ
+ V27VOTep0+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3MgAKCRC7dyhM23N6
+ 3r3iD/9TXeBRa4qOlbtqQEbosqUTdd9vlNlfgL7vOrrC7UKtmbc0bWz99piLtw+BVoYmfV1Ab/K
+ 2kn6zYw4jxyr25bDdTG2LKg03OkxAJr3XDk/OHo4v3Xrrr9w105ttQnJM/wl4VrOPCYCMtIg3HM
+ CuUpOsMNfHAh3s3Jo/gHlH/N4fCEVMiER5RholiZgW+7TCl4m44hTrjHc5z+eOGKHsortHOvh2b
+ oSX/JK/CNamsMH61TGx7i+zguYhQatmOO9eNriPCaV/2RMvaNrgatbPNCCQph/xGH7FgDfXJNBc
+ J5PbO5bq8xRUOhQLXQ6IEmPDILP73uc6UmumOXTTBPERExvyNYOQk9p8A5fD1kxfFM5LJ7HYIQn
+ WJjv/tPcW6W7q+9PtYBaZ7IPSAE5kHSIc1AInJf8KFTZEnNhCVYB02xbUzHaTdj06fKTrof9W5Z
+ Mg6iklW7ANsgy25UbTzbe58ww8glInfykrhga/mkLaAMDBfs3gltQfCdQum3ZFo6ST/WKStm7k9
+ pFCOC7LTsBkTrJbRsDmuO6eVwJuRtTl6p9x8PIuwgAL+jylGoKpmZtogcGaVPw+7RU774cDO+zJ
+ bJ26A1RWdFa2GhCS3DdlKKM0H/IBU3/u6L0ooAKtWWqZpZ6GZ93j9wBVKYA7dsSlZft5llGK351
+ OfjZqV/JS6TNpFQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-In BPF CI, sign-file is built on the host and runs in the test VM.
-If the two ship different libcrypto sonames, sign-file fails to start.
-This happened [1] when the BPF CI build image moved to OpenSSL 4 and
-the VM rootfs stayed at OpenSSL 3, and signed_loader and
-verify_pkcs7_sig failed:
+On Tue, 29 Dec 2026 16:20:26 +0000, Chris Down <chris@chrisdown.name> wrote:
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail, and it needs to stop
+> if the new kernel can't give back state that a VMM or service handed
+> over.
+> 
+> Today only the process that opens /dev/liveupdate learns whether the
+> incoming sessions could be deserialised. Opening /dev/liveupdate to
+> check would itself trigger deserialisation on the first open and can get
+> in the way of the real restorer because the device is exclusive-open.
+> The collector polls procfs and sysfs, so it needs a result it can read
+> after the event.
+> 
+> [...]
 
-  ./sign-file: error while loading shared libraries: libcrypto.so.4: cannot open shared object file: No such file or directory
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-bpftool also runs in the VM. It takes its libcrypto link flags from
-CRYPTO_LIBS, while the sign-file rule always links the output of
-pkg-config --libs libcrypto. Make the two consistent: define
-CRYPTO_LIBS in the selftests, with the pkg-config output as its
-default, link it into sign-file and pass it to the bpftool sub-makes.
-bpftool sets CRYPTO_LIBS with :=, which overrides a value from the
-environment, so the sub-makes pass it explicitly. They skip it when
-SKIP_CRYPTO=1, because the bpftool bootstrap build adds sign.o
-whenever CRYPTO_LIBS is set.
-
-This allows a static libcrypto to be linked into both binaries, so the
-VM no longer needs the libcrypto of the build host. BPF CI passes
-CRYPTO_LIBS="-l:libcrypto.a -lz -lzstd".
-
-With no CRYPTO_LIBS given, bpftool now links the pkg-config output in
-place of a plain -lcrypto.
-
-[1] https://github.com/kernel-patches/vmtest/issues/563
-
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
----
-v2: Pass CRYPTO_LIBS to the bpftool sub-makes, so that a value from the
-    environment reaches bpftool too (Sashiko).
-
-v1: https://lore.kernel.org/bpf/20261229045308.682819-1-vineet.gupta@linux.dev/
----
- tools/testing/selftests/bpf/Makefile           | 8 ++++++--
- tools/testing/selftests/bpf/Makefile.buildvars | 1 +
- 2 files changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/bpf/Makefile b/tools/testing/selftests/bpf/Makefile
-index ef6736d930e3..ab9cfe47894f 100644
---- a/tools/testing/selftests/bpf/Makefile
-+++ b/tools/testing/selftests/bpf/Makefile
-@@ -204,8 +204,7 @@ $(OUTPUT)/sign-file: ../../../../scripts/sign-file.c
- 	$(call msg,SIGN-FILE,,$@)
- 	$(Q)$(CC) $(shell $(PKG_CONFIG) --cflags libcrypto 2> /dev/null) \
- 		  -I$(srctree)/tools/include/uapi/ \
--		  $< -o $@ \
--		  $(shell $(PKG_CONFIG) --libs libcrypto 2> /dev/null || echo -lcrypto)
-+		  $< -o $@ $(CRYPTO_LIBS)
- 
- # This should really be a grouped target, but make versions before 4.3 don't
- # support that for regular rules. However, pattern matching rules are implicitly
-@@ -260,6 +259,9 @@ $(OUTPUT)/xsk.o: ../net/lib/xsk/xsk.c
- 	$(call msg,CC,,$@)
- 	$(Q)$(CC) $(CFLAGS) -c $< $(LDLIBS) -o $@
- 
-+# The bpftool bootstrap build adds sign.o whenever CRYPTO_LIBS is set.
-+BPFTOOL_CRYPTO = $(if $(filter 1,$(SKIP_CRYPTO)),,CRYPTO_LIBS='$(CRYPTO_LIBS)')
-+
- $(DEFAULT_BPFTOOL): $(wildcard $(BPFTOOLDIR)/*.[ch] $(BPFTOOLDIR)/Makefile)    \
- 		    $(HOST_BPFOBJ) | $(HOST_BUILD_DIR)/bpftool
- 	$(Q)$(MAKE) $(submake_extras)  -C $(BPFTOOLDIR)			       \
-@@ -272,6 +274,7 @@ $(DEFAULT_BPFTOOL): $(wildcard $(BPFTOOLDIR)/*.[ch] $(BPFTOOLDIR)/Makefile)    \
- 		    SKIP_LLVM=$(SKIP_LLVM)				       \
- 		    SKIP_LIBBFD=$(SKIP_LIBBFD)				       \
- 		    SKIP_CRYPTO=$(SKIP_CRYPTO)				       \
-+		    $(BPFTOOL_CRYPTO)				       \
- 		    prefix= DESTDIR=$(HOST_SCRATCH_DIR)/ install-bin
- 
- ifneq ($(CROSS_COMPILE),)
-@@ -287,6 +290,7 @@ $(CROSS_BPFTOOL): $(wildcard $(BPFTOOLDIR)/*.[ch] $(BPFTOOLDIR)/Makefile)	\
- 		    SKIP_LLVM=$(SKIP_LLVM)					\
- 		    SKIP_LIBBFD=$(SKIP_LIBBFD)					\
- 		    SKIP_CRYPTO=$(SKIP_CRYPTO)					\
-+		    $(BPFTOOL_CRYPTO)					\
- 		    prefix= DESTDIR=$(SCRATCH_DIR)/ install-bin
- endif
- 
-diff --git a/tools/testing/selftests/bpf/Makefile.buildvars b/tools/testing/selftests/bpf/Makefile.buildvars
-index c5f4aee5a3b9..7ef89e5abbcc 100644
---- a/tools/testing/selftests/bpf/Makefile.buildvars
-+++ b/tools/testing/selftests/bpf/Makefile.buildvars
-@@ -35,6 +35,7 @@ OPT_FLAGS	?= $(if $(RELEASE),-O2,-O0)
- 
- LIBELF_CFLAGS	:= $(shell $(PKG_CONFIG) libelf --cflags 2>/dev/null)
- LIBELF_LIBS	:= $(shell $(PKG_CONFIG) libelf --libs 2>/dev/null || echo -lelf)
-+CRYPTO_LIBS	?= $(shell $(PKG_CONFIG) --libs libcrypto 2>/dev/null || echo -lcrypto)
- 
- # When BPF_STRICT_BUILD is 1, any BPF object, skeleton, test object, or
- # benchmark compilation failure is fatal. Set to 0 to tolerate failures
 -- 
-2.53.1-Meta
+Pasha
 
