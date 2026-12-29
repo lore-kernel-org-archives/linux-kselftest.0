@@ -1,70 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518400;
-	b=mRdm3O6gQawwxRlWNkHwXdwrhYjDX6hVQsxRrI9QkBwaatpfLxJgjcgZr0ACnrxNN9kM
-	 FYVsDI3Hd6diZ1mHdck4EVRsHMFN2S8a+R2xqVXYHbyT5fgg6khYPPGQQo8BC8I1tEsSZ
-	 IRN5IijEZS0NkiC4E7s2CVnTj34w+8cv9ECW+lO7sGbXWLuKv02YQrOKt2iOtDKsblKCX
-	 83TwOgGCGDWNtApTtRKlT5P5ymVl6xeulckc37xqvazfMto5O4C62gaIfwbEYg5J5qIry
-	 dqAQcXJSw7XJnD51AZsM8jLZqbFfQVJn7R2vTCgjKzhAkRlIGXOTjxGtD9Zq0a4Sbiw==
+	t=1798518468;
+	b=SZxpEQUVlEeW6vXL4pPmpv3YgYVL6rLE0OYDbuW/jwXtGOJXido/GP3qx6Unv6myMY/0
+	 0KL0U579neKCVgrAMBvJj35QmHt5Q8SlERI6x0p9X17oeKEWrpIgeDBw8x7Su7G1e7eT3
+	 tiZe74hmh1mQJYGEhwkPe50EEhBLYOKRIKhIIG/nsvJcTjItFm+wArrP3cSzTT6LJ8IlN
+	 uOpr0lZQkrlNn0fW2b9FBb4XtxeSWk1KBNds0mErPHtfolQ7hVCzmR/zEvoM6KGUpk8fd
+	 K9OgxRr0ZHxoVsX25AdWxYlBwNGWp2gLLDFrz9YYpEA5gmdbeARs4yA6MBcZ2YuDNQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518468;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xPH20MLhfEf0NL32vp8diikm0aTg8K7TRZ+x4PYe1fs=;
-	b=vuCI35t8lvaOR4C1u41DcEI1//uCqfWNgU/Ub8yGdbtBofCAnkSeFGV2HKDohQKx+RHI
-	 5z0IlkKaWgZXKFStcBD1y/uo1HeUUqJh2whe/o+XPwl9f2k/5C1E53U8EGA9zE64e1Tlm
-	 /GjaLmwn9sNPAk+O4oHVA7Dxe9U7SzylTuoiToA/FGsFP3nkbk83BTHwndQOfV8b/PhrT
-	 6W0jPx5gdKH93pU6go7HRvVNWPdONxAlcPQVdTEwQWVf8fKQjYb6v3PZjVnw1sEtgyUDf
-	 G4R3DkkHklFF4yZ6VAuQTRyENY2zP7KGtKHaj0Md/XsdylKR2XfhNMIGdhzYPRU27wg==
+	bh=MozgqJKJZMgaN5Lp6NoHUKYVnQ3AOgC5g4EM0d6smL8=;
+	b=NLkNBQGtlq8yBxWmCotEEOeUQNeOnGtyi/pWtooGLoZHnX9nF6RDiFr73U6/j6JDH0uD
+	 LcOxZMwcHjnfhES8rcVn64JqLCx/tbxOqLvuznl3KFaoXVQCbY2N0UyrSl77fghzYKvbX
+	 BmAe0sGTSSFQXk2WU7+MJqU7q5nI8zUazRpuu4Q6rvw9kKKzsRFMkaq+xkuWqCL1GaDLi
+	 41h7ZNJIl1HL9n+8mlmHupvzU2abo8hmdbdBzgK4QhIdHeRd+wMfFc6yMi7xQK4ypo9pp
+	 QXjhQZPRoD41fPOZMeEcxwQ0Ff9L0dWxjZ+liARZitzKOUOJXcUWJVc2TKM/DHhmAcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=virtuozzo.com;
 	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b="TfP/UFJU";
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=oDr6TWDQ;
 	arc=none smtp.remote-ip=130.117.225.111
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49914606A31F;
-	Tue, 29 Dec 2026 04:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49914606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163C9606A330;
+	Tue, 29 Dec 2026 04:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163C9606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TfP/UFJU
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=oDr6TWDQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=xPH20MLhfEf0NL32vp8diikm0aTg8K7TRZ+x4PYe1fs=; b=TfP/UFJUATWk
-	v+Axesn+XtvSIx1W1oEBFch7+h0SiV9JV9YprxLybi6u1PrFaTwgbEXWasJqscBVNFBKsmWhoBSc7
-	NyG5NzUvNig5hPsZ1SbLx+BnREoubIyHU41IYzPDchPkiq4msCYXajFxpTjiokRj3yMxmxJYXCPKs
-	BJvj2q4oCBpYk2NeM83FehtNfDsVydEzm1FOx9VUXbc1z0IeiaE0iEFLp6gtbJUBPI0+5pMKUP/P9
-	lpXc2gTIfcfqv5OTKo0lSVb07kuymvLkSxxYKjLuh6Ijpax03iibpktNQOdzvUIVHkCfNvepg1mcW
-	joNzpOH9MVKOykjtcsBpcQ==;
+	Content-Type; bh=MozgqJKJZMgaN5Lp6NoHUKYVnQ3AOgC5g4EM0d6smL8=; b=oDr6TWDQb/bT
+	rlL+bL+IQ2XuSYkdlMA34zcytQc+BbGbGBfqAXZIF/U+Lt9zOwtRUbIM6Zu+f6j72nbqp47Y0YuD4
+	X7EeT5o+I1FhF7y34Ze7qYCAu0dypxtuuRiB/MyOECFq/vUbO69u4dLZ9aLHRdz/mIIJIPtL1xzpn
+	8ugpMu6afDKBUzH/OAE//VGeIdvdFJiGjItS0BjpCyZLmeYxlixAYT+S3cS07VHo3Rxhq9GgsbKFm
+	tql7Z+BdnHvFJU2h/HPAxPewcbRuyB8jCUXiI9ALBJQIYplHfVyF6xZeJ31epFZarTgAx6pz+e5Pj
+	HmlCCoFnWkqjW/GbZcm+2A==;
 Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOml-00FQy5-2m;
-	Tue, 29 Dec 2026 05:26:18 +0100
+	id 1xiOo0-00FSCi-2P;
+	Tue, 29 Dec 2026 05:27:35 +0100
 From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
+To: Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	"Hans J. Schultz" <netdev@kapio-technology.com>
+	David Vernet <void@manifault.com>
 Cc: linux-kernel@vger.kernel.org,
 	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	netdev@vger.kernel.org,
+	cgroups@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next] selftests: forwarding: Flush neighbours in the locked port MAB test
-Date: Tue, 29 Dec 2026 06:25:56 +0200
-Message-ID: <20261229042603.4184895-1-eva.kurchatova@virtuozzo.com>
+Subject: [PATCH] selftests/cgroup: Pin the hogs of test_cpucg_weight_overprovisioned
+Date: Tue, 29 Dec 2026 06:27:18 +0200
+Message-ID: <20261229042737.4185443-1-eva.kurchatova@virtuozzo.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -77,37 +70,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-locked_port_mab starts with the neighbour entry for 192.0.2.2 that
-locked_port_ipv4 left behind, and the locked bridge port then drops
-h1's traffic for two pings, long enough for that entry to time out.
-The locked ping starts a broadcast resolution, which the port drops as
-well. When it fails after the FDB entry is replaced, the next ping has
-already queued its first packet and gets "Destination Host
-Unreachable", and since ping runs with a deadline, it stops at that
-error. The check "Ping did not work after replacing FDB entry" then
-fails.
+The test runs one hog thread per CPU in each of three cgroups weighted
+1:2:3 and expects their CPU time in the same ratio. That holds when
+each CPU runs one hog of every cgroup. On a NUMA machine the load
+balancer leaves them less evenly spread, and the heaviest cgroup can
+fall short of the tolerance.
 
-Flush h1's neighbours after replacing the FDB entry, so that the ping
-starts a fresh resolution.
+Pin the hogs of each cgroup one per CPU: the test checks the weights,
+not the load balancer.
 
-Fixes: 4a331d346996 ("selftests: forwarding: Add MAC Authentication Bypass (MAB) test cases")
+Fixes: 6376b22cd0a3 ("cgroup: Add test_cpucg_weight_overprovisioned() testcase")
 Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 ---
- tools/testing/selftests/net/forwarding/bridge_locked_port.sh | 1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/cgroup/test_cpu.c | 31 +++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-index c62331b2e006..e0bf223d5f46 100755
---- a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
-@@ -201,6 +201,7 @@ locked_port_mab()
- 	check_err $? "Locked FDB entry not created"
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 3456e3e988c6..7f8367baf02b 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -7,6 +7,7 @@
+ #include <sys/wait.h>
+ #include <errno.h>
+ #include <pthread.h>
++#include <sched.h>
+ #include <stdio.h>
+ #include <time.h>
+ #include <unistd.h>
+@@ -31,6 +32,7 @@ struct cpu_hog_func_param {
+ 	int nprocs;
+ 	struct timespec ts;
+ 	enum hog_clock_type clock_type;
++	bool pin;
+ };
  
- 	bridge fdb replace `mac_get $h1` dev $swp1 master static
-+	ip neigh flush dev $h1
+ /*
+@@ -137,7 +139,13 @@ static int hog_cpus_timed(const char *cgroup, void *arg)
+ 	struct timespec ts_run = param->ts;
+ 	struct timespec ts_remaining = ts_run;
+ 	struct timespec ts_start;
+-	int i, ret;
++	pthread_attr_t attr;
++	cpu_set_t cpus, one;
++	int i, ret, cpu = -1;
++	/* Unpinned, as before, where the mask does not fit in a cpu_set_t */
++	bool pin = param->pin && !sched_getaffinity(0, sizeof(cpus), &cpus);
++
++	pthread_attr_init(&attr);
  
- 	ping_do $h1 192.0.2.2
- 	check_err $? "Ping did not work after replacing FDB entry"
+ 	ret = clock_gettime(CLOCK_MONOTONIC, &ts_start);
+ 	if (ret != 0)
+@@ -146,7 +154,18 @@ static int hog_cpus_timed(const char *cgroup, void *arg)
+ 	for (i = 0; i < param->nprocs; i++) {
+ 		pthread_t tid;
+ 
+-		ret = pthread_create(&tid, NULL, &hog_cpu_thread_func, NULL);
++		/* One hog per allowed CPU, in turn */
++		if (pin) {
++			do
++				cpu = (cpu + 1) % CPU_SETSIZE;
++			while (!CPU_ISSET(cpu, &cpus));
++			CPU_ZERO(&one);
++			CPU_SET(cpu, &one);
++			ret = pthread_attr_setaffinity_np(&attr, sizeof(one), &one);
++			if (ret != 0)
++				return ret;
++		}
++		ret = pthread_create(&tid, &attr, &hog_cpu_thread_func, NULL);
+ 		if (ret != 0)
+ 			return ret;
+ 	}
+@@ -375,7 +394,8 @@ run_cpucg_weight_test(
+ 	return ret;
+ }
+ 
+-static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus)
++static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus,
++			      bool pin)
+ {
+ 	long usage_seconds = 10;
+ 	struct cpu_hog_func_param param = {
+@@ -385,13 +405,14 @@ static pid_t weight_hog_ncpus(const struct cpu_hogger *child, int ncpus)
+ 			.tv_nsec = 0,
+ 		},
+ 		.clock_type = CPU_HOG_CLOCK_WALL,
++		.pin = pin,
+ 	};
+ 	return cg_run_nowait(child->cgroup, hog_cpus_timed, (void *)&param);
+ }
+ 
+ static pid_t weight_hog_all_cpus(const struct cpu_hogger *child)
+ {
+-	return weight_hog_ncpus(child, get_nprocs());
++	return weight_hog_ncpus(child, get_nprocs(), true);
+ }
+ 
+ static int
+@@ -437,7 +458,7 @@ static int test_cpucg_weight_overprovisioned(const char *root)
+ 
+ static pid_t weight_hog_one_cpu(const struct cpu_hogger *child)
+ {
+-	return weight_hog_ncpus(child, 1);
++	return weight_hog_ncpus(child, 1, false);
+ }
+ 
+ static int
 -- 
 2.56.1
 
