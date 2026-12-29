@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540067;
-	b=lljO9Ofv80p0HLoH0R6Kvy8f/75u4q+/seQaIAq2mrJEZ2W7RRKl1CzpIP3iSjYambRe
-	 Gi2zRp8veV+Fj6pvr5E6BFwWK/k0x5hf9zdfpr4QVdpFK3IUlfyjSLRKi3D3403yHa0yx
-	 tSjIm4A3r5uy2lhGI2/o8a/8+GNFB4tgWkZRSqLkiOn3K7phpeyua4uH7SAfC+Dv8PJQ4
-	 b884envuBNQ5pmtuDvbBm+hRn9n8pnaiF8XAxf3HNKfuBCSaojJB2wIsrFgGAzwWWzC5r
-	 VoW1EQ1J85icWuKWbIEMO/M8X5VZwZKzABkWXfNLvJMqXxlAU9a9kjDvueRjNBgMT7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540067;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=B6a94uqzF9lbNsomdXAIPOlppw9M92kPRHd+iPErZ10=;
-	b=CqaD3aX/gx0M7sZVfcvgyKWj3ki6fZPOWM9uMRU1C/trVtKuej2bNbYJ1SAsDXgJ7/dq
-	 c7mFu/o7GD326YY60uYgMWncL7VXdiPT4FgRxQktv3D11KgyxnAwRgaYcfYov+n0WS37b
-	 a5Q4k9AjL5cFI2WqeOg4oGk2UCkQAUiR/zSdirOKV0szAfEF1n2eNGttxn9cUASwAxPiF
-	 CEn61NXZmXvLCsZwyzFDgT4zC9ZHaadaCrVKc0lFoSr/YrplkVCZzUHhINTIY0n9/yk+u
-	 ZnnfBVVH/GBaAAR8WjOj0CmY1E2OIT0LPgXT8vsp8Bh0yt+eu3wEQpOeLyMgtLVwgfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImPFNbd3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798541099;
+	b=3koUc77uoW/wi4LuLBkJby0JXchH+GcARPp30McZsEUDi0l8AsnIGc6cFET1XZUMDKDP
+	 DPKRDJQjOy2lasOaG2+0B25fgmf0c7EvN8Qkl9NoA272v9lOC+983tHIzmEPYGDeWXwVL
+	 28ZCBInUJ6AoYg7LW9SpHjYqhOxz6aBkFeGjjj3CEq0nKG/9ujhV5eLPrlEMQ4G9uGEk8
+	 JRBIHiFuuoC/SStWpuLffT3s7gnUQ5cTXukaDb7A4BjlY0ZBcFez4vyXA1CLdkW299fjA
+	 05iTRAVcd7MRu+E/lb4dODv0oxfdSCagEb4rJqRd7E8Ov3j9KoEb/hvJDqf0mDq+88g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541099;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
+	b=Acih8VdUPAtP71LwOwykg+a3UaY+1nKtPp/0hwXhKhQ/FU4PPZfETBAhZ7Tc6xkPyZxL
+	 2ft5ymYyTEowPCu3O7mwYsmAkGxUj65yobmpKpHmQMmYepao+aI3Y1ZVKePeVDVCRgP/X
+	 cI1bJ4uffoUc3GtJYjjGRk/fBXVa5gDaPXZgxiABBJdck3B4HbvgR7A+1lumC6NPK1W1J
+	 PrD484zREonOz9EgWeItBZTluF7qdjTMMA5psms+eyRTLLGKn0F1hGuSs82pK0WvaqPtB
+	 X9oo5qj/VuD+9g4pnC+SMR6+N/p8dxXQeN25S6sa7LN6v9wRURRi5+CeVFQCEzzQsMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.10
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010010.outbound.protection.outlook.com [52.101.85.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80877606A68E;
-	Tue, 29 Dec 2026 10:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29ED6606A31F;
+	Tue, 29 Dec 2026 10:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29ED6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImPFNbd3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B731B1F000D9;
-	Tue, 29 Dec 2026 10:27:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798540067;
-	bh=B6a94uqzF9lbNsomdXAIPOlppw9M92kPRHd+iPErZ10=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ImPFNbd39I/qyQ/oT5vi5UMJ4Yx8Lny1h38lKuyKliamiqCA5fM7r/UpdoYIIvvTq
-	 SFvrJvsVEi3zfhIisp2sn/bytoprAaao1R5vFMpcTTrnwzoAjpBBDpL8YHlYdd5scy
-	 cHmGE8UtqH2NR/rtbAKWqJs/3fx/fVlKUDH1pfLNjfjFZ9+t12C9QtMy7C9JJvq6vF
-	 BzCTpkdciCV5m41fUWvjq7PDn5FaaEbElTbxKoJDPK2FDIoGcrWvOXrD4Xic39aU7e
-	 TsOgE3/TuPBOXZ7iY8LYKSvw1Gh8jemLJBpfeOfK26SIIhs0er60k5zOrb4T17R3aO
-	 IwAsUE6qs4hlw==
-Subject: Re: [PATCH net v3 2/3] vlan: fix MTU propagation over macsec
-From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Tue, 29 Dec 2026 10:27:46 +0000
-Message-ID: <179854006632.2435140.7600000369400430933@kernel.org>
-In-Reply-To: <20261225095644.186852-3-xiaolinkui@126.com>
-References: <20261225095644.186852-3-xiaolinkui@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=joGNqGhZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FeF2Ydumeds9RlvfuCA14LOHHErtdghKLr3gGRvmZJU/rLYSTtRuwKC9hp3J0LdItS0r5O8MtlrOxQsTrsNMK97tU0rDhQ0lRPZWG1ksPz2ULGWpgrCrOH0fQVr4tNY08bHZqZVsmSil2NVkv1JDjqfLPHwgL471wa5A+Y690wBZQ/NcKfCLwZCsan8IliO5N+uT5tT5D60p89BD40DleBYkNk7MycT1E8PV+qL5YQ6FbEhiCyGoEKDsntfQyybcPBTuJVEmiQYv+3q61ain1R+4uGjcl6cr5ZV2YhSqh39D1q3IJ0jJGjDSIBoCp0eBarf1m9WSNsZsiZ0zgEpb9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
+ b=qcj9BUBPGCBkEniydPwKjn5g+GneKHwdYnsRShVNpB7rU9HFQklRdLWx60iruGY30v5bU4xiM4xOrhQd5qcw3zzn53vqAjMh8zfrFevUbxP3+9klqffYJzhZrKSWuJln2eRRG4O15vHrTUykyeKVftHXoq1NlPbOFjPEpq/5xJQDr2KYroXBQexNEXqRgFfg4svrjzNPK2fLmpg1+bwpxRVr8XSgHX939500ZbbmwygEs7GHmZ2Loy68YPo3SlQZoeBSlM/x4yBXRpLkfv4dZycNFmLqItl9dmrKLLBSo2nmUm6PKaHBacJ2oOG9CiOQmeC/PfuaSlhdl0lsRTZ48w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VdyunuhGGMXWDUF++PDkqsd67QvDLiT4IEkMhpsE7v8=;
+ b=joGNqGhZnb63Ctr5PvZA2GrQYIVJBfxFcZIZqX/snLCDpGnQMFEg1T2cLp8XZaKLghr7WQBg9XtDQNTWbgwlHE6B/qTd/6XCv6JriDV1jKg5YilQ9Fr4QcYNP3mYUVW4A0PH0s+R9t4GS60s6q8TrOednpNskLla5mneueB3k/ACDyICcTJbCtyuypoQB8RmiVjUkjMjpu5YWRRyTfKHYUc9ndTBTBQFkI1vONDXlHv72Bi4Ve/X/UYWNEC2GVxuVjlLOfnIJA2H8R7o/aVgpJfQnGbqjuNx1SIn6yqzGMbKSUW0+aPZSlxa3pyp0rxEWzpjOtLFgDzFy2vkdwxZ9Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by IA4PR12MB461082.namprd12.prod.outlook.com (2603:10b6:207:10f::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
+ 2026 10:44:56 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 10:44:56 +0000
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	horms@kernel.org,
+	dsahern@kernel.org,
+	petrm@nvidia.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	dev.kurt@vandijck-laurijssen.be,
+	Ido Schimmel <idosch@nvidia.com>
+Subject: [PATCH net] selftests: rtnetlink: Fix address proto test with new iproute2
+Date: Tue, 29 Dec 2026 12:44:03 +0200
+Message-ID: <20261229104403.734220-1-idosch@nvidia.com>
+X-Mailer: git-send-email 2.98.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::14) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,199 +104,152 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA4PR12MB461082:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|261223233116899003|1800799024|23010399003|366016|11063799006|56012099006|6133799003|3023799007|18002099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	YDEMwuP8p3ugE+Rk6rLwn5MpszziR36iD3/6AOcf99iwGS527tEmXvv+lOCpwVeMJYDw3olaNJaekydlTnRXQg3zLuIz9V0eZDkCVSil6oNwmmUiMwV9A7vr4F0p5F38gFRUVyE6ayPyAgdwz435MD6v5mAhExKGQeV4u7rBikSyiOLKCsXXwKPqSkRG/RzlEXogvcqT0taO7RGRawUWYDxMdqRlQXWE6LlPrordet+WcCP4qtJiIpIUKKII0lyrZdCv425dSsnnyyyDWE5T4xKyohS9igrpRREEDLXLOhorVuRTWuTGcRzvq5jYNNQ5GEADZZy4MAaQZWfLBz5cY1/RrI2be1ZL9ImaukcMtcrNjxo21IQdFk6Lyo1c2g2mKZvCsjanxt+QSpdInw8IVsgqlw+gbJm9EQTwdSK4Zw8Gn9za/ckNFV9z3JBvlY4AY93sfEYeXvSuOtT4OK3GnIUkWQAWzYstRUQdqvZ6S/oIKNqiWEBz8pyXplk4wbkCz3xM3mADitdjcDj2U4lCzWmlBb6jgWy6Hvvn4VCcoYIGxqeZOaolZnO0bEgWeDBCdXHYAt96owPeWQ39ceBqubztmOBP8I5ElNVoxGYd6fX4+D9OSG/r98m7pelB9eGoLmNKrGD6YfxjrdhoFNc64fZywgoomIDhnpwUFiDILHw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4CMvMIlCfoVR3BWqaasN3nvHrtiK2LMmwlNkO6AngHlnfgtM9iYs6TB23lDj?=
+ =?us-ascii?Q?rdFeptrsvLGqwRPVwEOBH4A6VPXlXkq/rFDRFT68eNbn8+Xd3YDGXQesu1A4?=
+ =?us-ascii?Q?TL4lbh8Dne+VyrZBfYlFqGQ3Wf3TWtHu1aWM6iesb1DXN2Q/KRGS3/kvyMvw?=
+ =?us-ascii?Q?Sxe4Ngb1pFi0LWvcRp4dnsY+uyDlo04JOCgMwQN3PMBh/UEa3YZmwAohI5WQ?=
+ =?us-ascii?Q?y/a6a0bn1IcpgCrNY0vMcNi0WlQuCykDJtqviKdIvfwz+2p5NWbQnxMw82of?=
+ =?us-ascii?Q?WhnoR8vIez0OFBJANJSXcG6vTha5LbTptTe3+9DG1wp+MQ+KZHKwY1bMMsf4?=
+ =?us-ascii?Q?i/sxYEH2E7qk3+QiMukuY6ufLVmEzE5vz/L0MSZzL8NUkyRGeg9FcD2gtwWy?=
+ =?us-ascii?Q?4+Hwk30nYc1umlr3ZJ6dz7/oqhlpoqeB57pvtL5Hy6yKGCpdnvFyJpxDmfqJ?=
+ =?us-ascii?Q?Ex/VxxKUH8gmUGFuFMIRAx6AApy/flkGPBtx1lChLNQEhdBLa92A7i2yJZO9?=
+ =?us-ascii?Q?fOftyP7t96shoxJNoSg9soDFm6jguQiGabh75sePXWGkz9xVuOH8yt7sqyqm?=
+ =?us-ascii?Q?c3Zu6HtYwLc3vNjajMaMnkVhu8gxoq8ZMeSDaw4M8VhaEXBZ4KPHrIqIORvC?=
+ =?us-ascii?Q?SrxCDfd9PEyOFnIDH0hNGYwZN7l7jeoAqMhufucGvUrC02vYLaWiFdL6W6kN?=
+ =?us-ascii?Q?5zjCt1qeS7xoRTM6u5SsRWqoWqYzYbuwDqE5dKjoZYeDha+XMxu7qK84VSeI?=
+ =?us-ascii?Q?lU1oL8AsJBt3h5DHIrEiNe+x7t7ZMwH4P0PdcAJSaEO04YP+ah1Nij/8RQZT?=
+ =?us-ascii?Q?XRzn+UMvIKCmgJkplIZ9t5feWbqLO/NmvfGZIZDNj0VV8um9fHLKhLS9KyHs?=
+ =?us-ascii?Q?9f1GJu9cAb2AYl90J/fW82ji8vG6ErrifhkjzjP6ETeSy0baCCSoUVajZpof?=
+ =?us-ascii?Q?ztI3ukkCX2Z4EWEtGniiLXAWH8K5jNrBlDvMv0o2fxtx+tu4VvcJ9yuLAziJ?=
+ =?us-ascii?Q?E/NYNBaCJA8ByPb5faK2YV2Mci8TNSw/X73GZkuXbQn3WRjk+R3h1yzqgrqS?=
+ =?us-ascii?Q?bnt2MOLQpCw2JJrpOTJdiDGpQdY54fFAZceReSHuEiBFOQz2sqNmdTst2QEc?=
+ =?us-ascii?Q?WjqPjtUxiDDvp8h/UxsRHulQsmcoyX2C6n3cPxkKJos6jkgRMegleItEnzQY?=
+ =?us-ascii?Q?YxBxBWjN1j7Wsmu3Q7lUgVlQSjf7cgIHWysbgAjsavdxMvJsBBLNuOs+6di3?=
+ =?us-ascii?Q?1obizxSjm76MV1d2RSZ1apWePEsHd1P1kq0WaOvkXhe+KCMPZeeEut3WOgXj?=
+ =?us-ascii?Q?GXNyh1EXtqcgSnm1B3a1Gq738/IFTzZozurrIg52QwFAoOpKfrZnl9o6Nnwg?=
+ =?us-ascii?Q?9l/zh9L7klsFb0g/vSCjILz/qtM9Ce6G0fXMYzO6XiJbg0wK1qqMRKBB/G3D?=
+ =?us-ascii?Q?V3t7sV5HqxMvOjxMfy5NAsEBr/UiEkqFlXuKlYetSYS6kJnExmQWy+Z0qEDH?=
+ =?us-ascii?Q?6lWeYUTDQe5dNLUrpErAFp5qflAh1MZhzl/zdYCriwdgyEm90o/z+LFNSlKH?=
+ =?us-ascii?Q?+O5u7i6yEqmnajR6bvF3yI9HQv1sZqdZUZ9zY6K6LGNBm0wofmJtdfYEDaiY?=
+ =?us-ascii?Q?zyjPAhUidLcS0EZ/hdzTNeum5pbYVxwb0m0DRc4EceOw2z5skKllsW569atu?=
+ =?us-ascii?Q?YA22j83SMSheSmtpJL35LdVGHXgBgM5/2oJAvO2d49ts27aQ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b6ae382-07c8-4fe5-3623-08df6598c6fa
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 10:44:55.8622
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9Q+AoAS4TQHHWpwepl9cNnm+jL3ZNWER/I/D/vLCL3Kbvi2wrQHuUzDbgcYoCZEfLHbAFoHZ2ASavnkI2DnksQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB461082
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+The test counts the addresses that are returned when filtering by
+protocol. The expected values rely on iproute2 always returning
+addresses without a protocol, regardless of the requested protocol.
 
-Critical: 0 · High: 0 · Medium: 2 (1) · Low: 1
+This is no longer the case since iproute2 commit 1df57655998f ("ip
+address: proto filters rejects items without proto"), resulting in test
+failures.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fix by adding the address without a protocol only after filtering by the
+protocols of the other addresses. This way the result does not depend on
+the iproute2 version. Delete the addresses in reverse order, so that
+deleting the primary address does not delete the secondary ones.
 
-New issues:
-- [Medium] The legacy ioctl creation path still ignores the macsec VLAN
-  MTU limit.
-- [Medium] The new propagation clamp is 4 bytes too high for a VLAN
-  stacked on a VLAN over macsec (macsec0 -> vlan10 -> vlan20).
-- [Low] The commit message's reason for ignoring the netif_set_mtu()
-  return value in vlan_dev_work() is misleading.
+Before:
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but macsec
-  computes its own MTU limit with an unchecked unsigned subtraction.
+ # ./rtnetlink.sh -t kci_test_address_proto
+ FAIL: address proto IPv4
+ FAIL: address proto IPv6
 
---
+After:
 
-vlan: fix MTU propagation over macsec
+ # ./rtnetlink.sh -t kci_test_address_proto
+ PASS: address proto IPv4
+ PASS: address proto IPv6
 
-This commit makes the automatic MTU shrink propagation use vlan_max_mtu() in
-both vlan_device_event() and vlan_dev_work(). A VLAN directly on top of
-macsec is now clamped to the macsec MTU minus VLAN_HLEN, instead of keeping
-an MTU the lower device can no longer carry.
+Fixes: 6a414fd77f61 ("selftests: rtnetlink: Add an address proto test")
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+---
+ tools/testing/selftests/net/rtnetlink.sh | 28 ++++++++++++------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-> Clamping existing VLANs to 0 as well keeps creation, manual changes and
-> propagation consistent, and preserves the pre-existing clamp-to-0
-> behavior for a macsec device at MTU 0.
-
-[Severity: Medium]
-Is creation consistent for the legacy ioctl path as well?
-
-vlan_newlink() uses vlan_max_mtu(real_dev), but register_vlan_device() in
-net/8021q/vlan.c still copies the lower device MTU without the adjustment:
-
-	/* need 4 bytes for extra VLAN header info,
-	 * hope the underlying device can handle it.
-	 */
-	new_dev->mtu = real_dev->mtu;
-
-This is reachable with SIOCSIFVLAN and ADD_VLAN_CMD, for example with
-vconfig add macsec0 10:
-
-vlan_ioctl_handler()
-  register_vlan_device()
-    new_dev->mtu = real_dev->mtu
-
-With lower0 at 1500 and macsec0 at 1468, the VLAN created this way starts at
-1468, while vlan_newlink() would assign 1464 and vlan_dev_change_mtu() would
-reject 1468 with -ERANGE.
-
-A full-size frame from that VLAN then exceeds the limit in macsec_encrypt()
-and is dropped, with OutPktsTooLong incremented:
-
-	if (skb->len - ETH_HLEN > macsec_priv(dev)->real_dev->mtu) {
-
-Should register_vlan_device() use new_dev->mtu = vlan_max_mtu(real_dev)?
-
-> Do not add a warning on netif_set_mtu() failure: it already reports
-> validation errors through net_err_ratelimited(), and an extra
-> unratelimited print here could be triggered repeatedly from userspace.
-
-[Severity: Low]
-Does this rationale cover the failures that matter in vlan_dev_work()?
-
-netif_set_mtu() in net/core/dev.c only prints when an extack message was set:
-
-	err = netif_set_mtu_ext(dev, new_mtu, &extack);
-	if (err && extack._msg)
-		net_err_ratelimited("%s: %s\n", dev->name, extack._msg);
-
-On this path only dev_validate_mtu() sets one. The -ERANGE from
-vlan_dev_change_mtu() that is described as the original problem carries no
-message, and neither do errors returned by the NETDEV_PRECHANGEMTU and
-NETDEV_CHANGEMTU notifiers.
-
-That -ERANGE should no longer occur here, since vlan_dev_work() and
-vlan_dev_change_mtu() now compute the same limit. A failed clamp can still be
-silent though, for example when the VLAN is a team port and
-team_device_event() returns NOTIFY_BAD.
-
-Could the commit message say this, or could a ratelimited message be added in
-vlan_dev_work()?
-
-> diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
-> index ec9a7cc8afc74..de146e27ba814 100644
-> --- a/net/8021q/vlan.c
-> +++ b/net/8021q/vlan.c
-> @@ -415,14 +415,17 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
->  		}
->  		break;
->  
-> -	case NETDEV_CHANGEMTU:
-> +	case NETDEV_CHANGEMTU: {
-> +		unsigned int max_mtu = vlan_max_mtu(dev);
-> +
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but can
-macsec fail to raise the NETDEV_CHANGEMTU event that this code depends on?
-
-macsec_notify() in drivers/net/macsec.c computes its own limit with an
-unchecked unsigned subtraction:
-
-	unsigned int mtu = real_dev->mtu - (m->secy.icv_len +
-					    macsec_extra_len(true));
-
-	if (dev->mtu > mtu)
-		dev_set_mtu(dev, mtu);
-
-If the lower device MTU is below the macsec overhead (32 bytes with the
-default ICV), mtu wraps to nearly UINT_MAX. This can be reached with a dummy
-lower device and ip link set lower0 mtu 20.
-
-The dev->mtu > mtu test is then false, so macsec0 keeps its stale MTU, no
-event is raised for it, and the VLAN clamp added here never runs.
-
-The -ERANGE check in macsec_change_mtu() wraps in the same way, so it accepts
-any MTU up to the device maximum:
-
-	if (macsec->real_dev->mtu - extra < new_mtu)
-		return -ERANGE;
-
-macsec_newlink() stores the same subtraction in a signed variable and sets
-the MTU to 0 when the result is negative. Should macsec_notify() and
-macsec_change_mtu() saturate at 0 too?
-
->  		vlan_group_for_each_dev(grp, i, vlandev) {
-> -			if (vlandev->mtu <= dev->mtu)
-> +			if (vlandev->mtu <= max_mtu)
->  				continue;
->  
->  			netdev_work_sched(vlandev, VLAN_WORK_MTU);
-
-[ ... ]
-
-> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-> index 8b92b14b81590..1c48f1c4a3409 100644
-> --- a/net/8021q/vlan_dev.c
-> +++ b/net/8021q/vlan_dev.c
-> @@ -1112,8 +1112,12 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
->  		}
->  	}
->  
-> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
-> -		netif_set_mtu(vlandev, real_dev->mtu);
-> +	if (events & VLAN_WORK_MTU) {
-> +		unsigned int max_mtu = vlan_max_mtu(real_dev);
-> +
-> +		if (vlandev->mtu > max_mtu)
-> +			netif_set_mtu(vlandev, max_mtu);
-
-[Severity: Medium]
-Is this limit 4 bytes too high when a VLAN is stacked on a VLAN over macsec?
-
-vlan_max_mtu() subtracts VLAN_HLEN only when netif_reduces_vlan_mtu() is true,
-and that helper in include/linux/netdevice.h tests just the immediate lower
-device:
-
-	return netif_is_macsec(dev);
-
-Take lower0 -> macsec0 -> vlan10 -> vlan20, followed by
-ip link set lower0 mtu 1400:
-
-  macsec0 is clamped to 1368
-  vlan10 is clamped to 1364, since real_dev is macsec
-  vlan20 is clamped to 1364, since real_dev is vlan10 and not macsec
-
-A full-size double-tagged frame from vlan20 reaches macsec as
-1364 + 14 + 8 = 1386 bytes, and the SecTAG, SCI and ICV bring it to 1418.
-
-macsec_encrypt() then compares 1418 - 14 = 1404 against the lower MTU of 1400
-and drops the frame. The usable limit for vlan20 would be 1360.
-
-The one-level check in the helper predates this patch and also affects
-creation and manual MTU changes, but the propagation paths now rely on it as
-the effective limit.
-
-Could vlan_max_mtu() or netif_reduces_vlan_mtu() account for a macsec device
-further down the VLAN stack?
-
-> +	}
->  
->  	if (events & VLAN_WORK_FEATURES)
->  		vlan_transfer_features(real_dev, vlandev);
-
+diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
+index 4843d474538f..a377b8137d6e 100755
+--- a/tools/testing/selftests/net/rtnetlink.sh
++++ b/tools/testing/selftests/net/rtnetlink.sh
+@@ -1396,12 +1396,6 @@ do_test_address_proto()
+ 		return $ksft_skip
+ 	fi
+ 
+-	ip address add dev "$devdummy" "$addr3"
+-	check_err $?
+-	proto=$(address_get_proto "$addr3")
+-	[[ "$proto" == null ]]
+-	check_err $?
+-
+ 	ip address add dev "$devdummy" "$addr2" proto 0x99
+ 	check_err $?
+ 	proto=$(address_get_proto "$addr2")
+@@ -1420,29 +1414,35 @@ do_test_address_proto()
+ 	[[ "$proto" == 0x11 ]]
+ 	check_err $?
+ 
+-	count=$(address_count)
++	count=$(address_count proto 0x11)
+ 	check_err $?
+-	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
++	(( count == 1 )) # just $addr
+ 	check_err $?
+ 
+-	count=$(address_count proto 0)
++	count=$(address_count proto 0xab)
+ 	check_err $?
+-	(( count == 1 )) # just $addr3
++	(( count == 0 ))
+ 	check_err $?
+ 
+-	count=$(address_count proto 0x11)
++	ip address add dev "$devdummy" "$addr3"
+ 	check_err $?
+-	(( count == 2 )) # $addr and $addr3
++	proto=$(address_get_proto "$addr3")
++	[[ "$proto" == null ]]
+ 	check_err $?
+ 
+-	count=$(address_count proto 0xab)
++	count=$(address_count)
++	check_err $?
++	(( count >= 3 )) # $addr, $addr2 and $addr3 plus any kernel addresses
++	check_err $?
++
++	count=$(address_count proto 0)
+ 	check_err $?
+ 	(( count == 1 )) # just $addr3
+ 	check_err $?
+ 
++	ip address del dev "$devdummy" "$addr3"
+ 	ip address del dev "$devdummy" "$addr"
+ 	ip address del dev "$devdummy" "$addr2"
+-	ip address del dev "$devdummy" "$addr3"
+ 
+ 	if [ $ret -ne 0 ]; then
+ 		end_test "FAIL: address proto $what"
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225095644.186852-1-xiaolinkui%40126.com
+2.98.0
+
