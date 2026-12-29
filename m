@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518041;
-	b=ivRdv9FEsHnB3jjkuqRPXUrIuIKECEjRz5Yw9yEyPxDlu+mwgthtHbUCHE2GjwyTn/ra
-	 5hXYunUmK0D1zE07qYGp5Uz53l/s+Vxl4zYdAc1hY4B1JD3fbtOGwezAS45tGKLbCpwdd
-	 FN9flkSXgC+9rOKFqb6L20LipL44YPH0WNbMxri0g+sOwujhdz8A4COy6/GzfVcEcwi/0
-	 hdhE9C7V9tR2wG9JUr2AQjgZe/gULXWoDBGfv1VEEGF5aDwAAGJEVu+QnZidcxsNEULR/
-	 C0iqcBJw/FOXx9W0+PH/I+JqZJIOo6D3mKPvTK1MSPX1g+YDmoNPNjWmRBxppN4z+Vg==
+	t=1798518200;
+	b=SxESLENul5wcEMaoO0sZ01cENVu0R3xHa98xYtXbL6F/tqq8D0PKZszWu61OVueQLf1m
+	 7ErwVgbktJ9qV8qg4fUtZCmA7KPHzK10sEHwp5xKxc3CLUWaKBkd9Aa+MdT0JYyxdYTxw
+	 wIeqsK2UAXBI2hb5ejvVfIlPyKRL8u2/nvRdAC5Jm1EvmTcb9bxwIkkqrIa7bsFK4/2hl
+	 Xia9jeXH5v0Unf7V3fryyreei00MY0eULwYXh/hKj1DrqDKd5lUsruVohyLItqrs+wGye
+	 10dUNvynPufhZJDMM1BvE9mbFgQHxaWF8LMU0fczw3iZjhPkShkjqN6nwJIPcgs7j4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518041;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=P863IhJzgyy0N7+EiM8nztN27xvzgjkFUfSdaD4iegM=;
-	b=hWHpuba2MJ4nraGVMgGjIly9+gLAOPMopNDoIlAN3Yh4U3+EwWvV/jmmLb6RRGaSyLon
-	 PLO3Mcr0q0FpV4bTk+ym73H3BnYdLjlAMHPSpyZMDhk03kCLuHNlV6HTMNxayoDXtKigX
-	 Sugz7SjWCRsShiactOJ0hjEx22cS6gR0PckYmGcYuZNWo7bYR3yIKQyRsrD8uteMSnupy
-	 10gqG/IBVY7jc5xG6jCyiJANjHv7sOYusEM+rQ8yQUmRG5jMky9axq+FzIRwybIQOcufV
-	 HovFNXKAhev3MNyMa3U33Uqiv0B5crExUQ35+AFJrKlS3/V/wauJUtC2BEGoJ4+uppw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518200;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GXewkHFXOY4eREKquvaT3ZfmvF+WZuedA3ueuD8SZfo=;
+	b=konYpCmLxxRlPPqM5vguQMFfuTMK7KXa2zilLTrdlUkRMPKb2AlO3cGc2VRZW3BMhfD3
+	 BPGvKYhyzu7i6Z9pHAlDLHgRM1ipBjYtItcXZfPvaff8t/J20DBE/8soAMBjc4HJuNTAW
+	 lnWYnFVfYGj9tz2JHl/0kbNKfQTh2Z7wJEdCOUaaqLVZoG/nfojpu9JWNkbReMuaC1UcB
+	 JqI6i5s0Hptp91UJu3iXs/d43ee+L+90Dkuy7dnZvpjylZzdEGaUftCpwrtwqkK3ahCUN
+	 4uJ2qNPD0L3wCSYB2KPGKfK2tTJPq+Dr8FwGoOQfmtzAAaA4GrUyAdIjm04UnUmnutw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PilIfjJe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=dY8YgATX;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB31606A31F;
-	Tue, 29 Dec 2026 04:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD11606A31F;
+	Tue, 29 Dec 2026 04:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CD11606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PilIfjJe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4008D1F000D9;
-	Tue, 29 Dec 2026 04:20:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798518040;
-	bh=P863IhJzgyy0N7+EiM8nztN27xvzgjkFUfSdaD4iegM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PilIfjJegicqdhLUYhxPzpN6f6++dZ7MLEItioMObBUcBAZOmleA/n36wp3Z3UkLy
-	 Gm9tTTXThsy4n91kYCLS8fZQqeWjBRkbMrvfWF4DOvgyejLtgCrl5ZwpOYn9na1dqt
-	 HUfM235E27z3wqLn6Ei0uj7Hy1Odf3zyoCD8kbmhTVW5L6yHKhhwaOJv8wygPtT+zG
-	 F4GAUeelANtkJ6zGYTLUgtWl5JXqr9iM5+cF+SYcapXzTgiSlJwamHj4cgy1tig3Qy
-	 uJv4fbBDLbHdZs13emr7F87YVjOoVVDtMVb/85rR5LYtQ5cShTk1kuU6+wuE68f04J
-	 dwmW5j4fHiXEQ==
-Content-Type: multipart/mixed; boundary="===============8355989027495959687=="
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=dY8YgATX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=GXewkHFXOY4eREKquvaT3ZfmvF+WZuedA3ueuD8SZfo=; b=dY8YgATX03mr
+	tHeQubDYLM+/aoOMUH7MU7Z4wnMMrRXhMt8i16NsG7lc0c9hdNS9DS76mMM7Jz+H9Bpy+vNMy1HWL
+	0gFsnkWqCRUTOcAIlTEIrZ5gJrAp1KkAp7dBOCIUrCvmOdHESwhk7bMFIfgxFt3zjbEPb5CstMaar
+	KSjawpnBOKCiEyhn+/nGieWn+hKUtBy9odxhfgBTnks2VXFG6G1Fa70DJSXhoqKJd7iugSVYqvwxF
+	GUsM1dt9wXAH285su1thQSI3DGswtEleUDUBFMTuD0/IvEBErQw4sSU96IOYP7xktWFTIXeZOrFP0
+	7qx/Z02pSEojkNfCAnz0Ug==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xiOjc-00FNHm-0D;
+	Tue, 29 Dec 2026 05:23:02 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: Hugh Dickins <hughd@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mike Kravetz <mike.kravetz@oracle.com>
+Cc: linux-kernel@vger.kernel.org,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/memfd: fail run_hugetlbfs_test.sh when a test fails
+Date: Tue, 29 Dec 2026 06:22:27 +0200
+Message-ID: <20261229042234.4184020-2-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,91 +68,41 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <bf4fe410fbad46f638b7fbe58358021bd34f2016ac8dd5a1e111781d38af0df9@mail.kernel.org>
-In-Reply-To: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-2-c4e6a5139a95@gmail.com>
-References: <20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-2-c4e6a5139a95@gmail.com>
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test tracing helper permissions across tail calls
-From: bot+bpf-ci@kernel.org
-To: pavee.zheng@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,shuah@kernel.org
-Cc: bpf@vger.kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,pavee.zheng@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 29 Dec 2026 04:20:37 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============8355989027495959687==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+The script runs memfd_test and the fuse test on hugetlbfs, puts the
+huge page count back and exits with the status of whatever ran last,
+so a test that failed or aborted was reported as passed. Exit with a
+failure when either test did.
 
-> selftests/bpf: Test tracing helper permissions across tail calls
-
-TL;DR: Test issue: the tailcall_tracing_dst_prog subtest may fail in the GCC
-BPF test_progs flavor, since it loads tailcall_bpf2bpf2 (LD_ABS in a subprog),
-which is denylisted elsewhere. Denylist it or use another program?
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-> --- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-
-[ ... ]
-
-> +static void test_tailcall_tracing_dst_prog(void)
-> +{
-> +	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-> +	struct tailcall_tracing_helpers *caller2_skel = NULL;
-> +	struct bpf_program *callee_prog = NULL;
-> +	struct tailcall_bpf2bpf2 *skel_tc = NULL;
-> +	struct bpf_link *link = NULL;
-> +	int err, key = 0, map_fd = -1, tgt_prog_fd, callee_fd;
-> +
-> +	skel_tc = tailcall_bpf2bpf2__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel_tc, "tailcall_bpf2bpf2__open_and_load"))
-> +		return;
-
-[ ... ]
-
-> @@ -2138,4 +2459,10 @@ void test_tailcalls(void)
->  		test_tailcall_bpf2bpf_fexit_links();
->  	if (test__start_subtest("tailcall_large_stack"))
->  		test_tailcall_large_stack();
-> +	if (test__start_subtest("tailcall_tracing_d_path"))
-> +		test_tailcall_tracing_d_path();
-> +	if (test__start_subtest("tailcall_tracing_sk_storage"))
-> +		test_tailcall_tracing_sk_storage();
-> +	if (test__start_subtest("tailcall_tracing_dst_prog"))
-> +		test_tailcall_tracing_dst_prog();
->  }
-
-Will tailcall_tracing_dst_prog fail in the GCC BPF flavor of test_progs?
-
-test_tailcall_tracing_dst_prog() starts with
-tailcall_bpf2bpf2__open_and_load().  progs/tailcall_bpf2bpf2.c calls
-load_byte() (LD_ABS) inside the static subprog subprog_tail(), and under GCC
-bpf_legacy.h maps that to __builtin_bpf_load_byte(off), which relies on R6
-already holding the skb.  That is not true on entry to a subprog.
-
-The tree already records this in progs/plain_c_tailcall_bpf2bpf2.c, which
-marks the same classifier_0 -> subprog_tail program with:
-
-    __skip("GCC does not keep the skb in R6 for LD_ABS")
-
-Also, every existing subtest that loads tailcall_bpf2bpf2.bpf.o is listed in
-ci/vmtest/configs/DENYLIST.test_progs-bpf_gcc (tailcall_bpf2bpf_2,
-tailcall_bpf2bpf_fentry, tailcall_bpf2bpf_fexit,
-tailcall_bpf2bpf_fentry_fexit, tailcall_bpf2bpf_fentry_entry and
-tailcall_bpf2bpf_fexit_links).
-
-If the object fails to load there, tailcall_bpf2bpf2__open_and_load()
-returns NULL and the subtest fails on every run.  The denylist has no entry
-covering tailcall_tracing_*, and this series does not touch it.
-
-Could the subtest target a program that GCC can load (for example
-tc_bpf2bpf / subprog_tc, as the tailcall_freplace* subtests do), or should
-tailcalls/tailcall_tracing_dst_prog be added to
-DENYLIST.test_progs-bpf_gcc together with this series?
-
-
+Fixes: 8eecdd4d0402 ("selftests: memfd: split regular and hugetlbfs tests")
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+ tools/testing/selftests/memfd/run_hugetlbfs_test.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52443289753
---===============8355989027495959687==--
+diff --git a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh b/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
+index fb633eeb0290..083bd72d9d41 100755
+--- a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
++++ b/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
+@@ -57,8 +57,9 @@ fi
+ #
+ # Run the hugetlbfs test
+ #
+-./memfd_test hugetlbfs
+-./run_fuse_test.sh hugetlbfs
++ret=0
++./memfd_test hugetlbfs || ret=1
++./run_fuse_test.sh hugetlbfs || ret=1
+ 
+ #
+ # Give back any huge pages allocated for the test
+@@ -66,3 +67,5 @@ fi
+ if [ -n "$nr_hugepgs" ]; then
+ 	echo $nr_hugepgs > /proc/sys/vm/nr_hugepages
+ fi
++
++exit $ret
+-- 
+2.56.1
+
