@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573883;
-	b=JJdmVWnXChkn7slKucccasvBaV+OVcperIAsmaWfX6tba8vtmRCDo9aK3EuJVQf9q3uY
-	 mILbvHNZzWJi+YNWdCXX+y896Z0MqKnPG4XDN/0+6CYFIPCayPlJ3Pv8BomYdorRLUIm3
-	 ICSg8SGzNcUWHJcsd+6AbWynV6WgTiEZD9j1kZ9/qsq9jmPjHvvDaAgj3n7JgbMtADTf/
-	 qPOI2WuhyZTDUXdKTMWXiGLu2FmwpZZycfjrY7JSb4XgNUMVexXfMe8bVVf/yhLVrk27M
-	 TjREuK9s0X6RCb8q2amC/OIHSVwyxNYAt4fW8L5W3nXhyT3pKeOECFth3jLpI/dd0gA==
+	t=1798577409;
+	b=pEIDa3mMVAXIZTKjV8frg+wfh3+DX6PsU7fAD+yz4Y1ZRYOf4lY/u6j0ZYOkPQVmv5/p
+	 TDwMmG78332OHzo2Xu64iVttx76Iu2Idli3iH6Z9btcR50ngB/7SkRLa9Xdlg6sd8JPSW
+	 zglGVZJb7b8O0AoNJk5/P+Jx6ZwKTkFzNJVWDeEEKV2VMxO8O2wJigJRCQwwaZEESQSfA
+	 EPfa1TnJZJPZi8lnM5oPxTas6kilARXCSacYvvgwFpOQlZ+Eh3cKFiSrdpg8px9YlgxNl
+	 j8SLW/hSrm1lCfT4S2EBvrGN+zTk/DvCVIrVhdJl15Of5OGmBnJq/3WaFhLT/0XubAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-	b=br2/3XPZHG+uGPu/gTa7SuQ/BgfjqVD4NtTBEb+Pw4D2guas3nJTlXxZe8ig6kMQ3gIx
-	 GcWqWX/BoCfILuSRa1CT7+CWI64sUesYXXN0+87mQOeaosEagci2/soQdo6btOXTKSaXu
-	 n9aMKth83lblJ/LnBBAC7OGQh8Tu0pJeSFxSt0Ri0SB3lzVFeANCAixFXe+4MO/WuTWi6
-	 liZJ4ZaaBIiN84Vq1uhcgjitDCPtY/Fw48aAbgRJH95dBDfhKnSg71OxkscuG0EIYFTVy
-	 YGP8BawHud8Bq9LOUdCXyij/Ew4uQi5PkHD6Ay7pk0bYh0mhT+my/Cm724mPU3AHAuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577409;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
+	b=E1Poa1X6ACCPjwN6tZiOEsTupahAxgvuevgDwqyc0RoS6bQUj8rDL20MZcHHU4t+FTKJ
+	 eFvgjSEow0maICv0w6aWmvulhm9hyP+0gW7SXcjcb8ZswRdH9iuPcAmKWPLjBVr2sRjCo
+	 4qaQOB0WlR8vmGQcKII8nw7bI5XNG1X2xTBZA5KF302yi7UTXZu970OWEq3tn9Maxm9rq
+	 lDsjtUtqZe2orqEy+iMjOpL46Z3FXQwWRUZzCEPufiAVDbT/QRNOL3ybbfvbZLoDOHq/O
+	 Fh07EuTCDWHbnOgxYr6thLbBQqJjKNj2Ln+1CBxweXJM66xGEDiUxdjldWJNI0eB/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7019F606A682
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 19:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7019F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0128B606A31F;
+	Tue, 29 Dec 2026 20:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38d1f92f073so3464466eec.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 11:51:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573882; x=1799178682; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=la2mz8W1uml7NZeMLmO6D3pZjf5MgJYkrNNnVnW0ZyzWdkr7s0K4XpfHuhOxOmSrPj
-         FotZ1VZZHhJP+gk6n8EK6zv2gGeIEjLJ4jgQA7FsANJfUaEgFmMvT+K7edkkdIX0kgN0
-         wUqWH9qYSt9QRMJ1kOuVcMDP3G5UrXpX5mflPWdvjUN4+p8xZ3cpdTYzRt+givEkNxfi
-         FkWUq3iAZ18DiXiGKuAEfYHrlxYaejZ4MzzCXy73RGUo4oiTXSNovAckAp1gV3aUrDuH
-         2HoKO2UKV4T6XHaODWQIuqpRQBp+g7DrFGiIOyJ1ZezKMzeWZQM4zfM/QzZZGWdOaIwH
-         7zYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573882; x=1799178682;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=2pSZcD7eL9dRl1cLPzP/4lXp+Pmgzv1gayxPYk/GEWg77fo/RWik2NGcuNXDHQaLnv
-         fgTgLdM24uN2z1GqGGluT3QYTJdhHHn3VlYPqsiozUdIuy+zggp4qrh7xTnDt94iRGlv
-         npaQ4fMHLQKQ0llqmcbYPZOAtekDLNWP7AEookwpu94i2A8xyP556tj5jSZ8dOTEzqVV
-         qRXaCOhNgo2vfN/9DMNrJPdDsEGMx9iCmffWbZOZ9USRPtBs7G4e6Zpkzf5epUKYIeXz
-         LAT00vnwnNlGj/636IjgSMxJx7Ufj+1DAtk8nB2uHFYGgI0vgxbA3Qn4h6KNu85Tf6xo
-         4aUA==
-X-Forwarded-Encrypted: i=1; AL+hErFbRdN9CvnnA8BYoKmUW1PKbLhEI2VqZ3NLHRx1L7WNtYjmMsG8x8bcOx0hxipPfU3S4Va+X9YPP18hjIOPNEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgRHx/pl07624gi8zzZPUrL1SRzedXeGCJN4CC7QjEDHpb30V0
-	pokuk3Pjz9rr9djW/vLzXsjmZNjbhf9l3rfBti84Nf7i0ko4hTALUxt7
-X-Gm-Gg: AZFdTZeuf2umV9+o3IRJyO/eLyXmkbWnJvVxTJDGWdGTlAmXDYkhxQwmMIftJuVJ+m5
-	bqZHix1+3nUoavZk0l+7Vp6p11b4KFfutYJRZ0keV19/L/awgJeGiEBJvW6hsZAE96hzfSt0RpR
-	HoKb8gB/m9JdKFedCmrw/RfSuKT9/UrqP6SHnKhbO941yKKcXSwZR2ufX7XjI+zjWVQRJQfEf+R
-	zunU6RMKByThLy/purchVLLjeBonQuy3mMyaW/QvRL4laOG1i30TonSTT0Tj6i69RuHTMhQQhtz
-	0xTtlFnmyxeFr39qcq934nVmL5FR1X6oFyOAMyNkiG2cx65ytad4uQZFw4GA6zXXfuwzJY4MPhx
-	guwtjzpn63uaeKhpl448p+P8GTBwT/QrCPwLRy+U8ph3HvnMi6EgsHwrzOPtI1tw4QwrUFKG+QZ
-	eDJxWI4dowsE6wKXtlqJ2M052MYN66jAbXhh8AB6bul9HdS3CKDMGdk2PdBiMOs0PnUzM1ORk8e
-	X4RTz47quIoRBUCYQ9V+qSdzb4XxclICd9FbGkklcOB3CIwy7A6mVD/VPPwvyhIVPc5u4+bW/Vw
-	T5s6kaC3dW3UijEPKcobQLmTKFGUU8NQ/VEmdNTOGLR1zOOQmGjMmmdUNE0kEPZa8nXCmi5rxf7
-	6L+08mc0=
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr27785457eec.4.1798573882298;
-        Tue, 29 Dec 2026 11:51:22 -0800 (PST)
-Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm95699754c88.5.2026.12.29.11.51.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:51:21 -0800 (PST)
-Message-ID: <c7eee567-abf7-435a-96bc-f640751283d6@gmail.com>
-Date: Tue, 29 Dec 2026 11:51:19 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50D41F000DA;
+	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798577408;
+	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=RBEjcy22jnJIriyPn9ejuuUpgcou4yj2yXjwIGhiwwB0ClE+J2e497g3HNunpY4uU
+	 QsY/icdh+sl2WxkLZidgmDcq2q15fQzK9phXGIwKUg2Fjzf9IcTD2WcKtLUI2VCXAJ
+	 irKQLOTARY3V10zBiDbSsAf/2bpVXSml6Sm4dd0i3D8pEpw5dTrdpkzHh0nVZUBBPH
+	 A4/K+M05KNwL48ibXsAz20hXbSDtmFpz65qlrZvm79Y4/tkWdE7QtqtLp1A03Ipktg
+	 1vAzGcj4Y2c+ecggUEM2bX+jMseEL2rIhOLSGcX4A/GrJM4o17DNuriT58T46JSJNe
+	 k/5c0N6EQCngQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D60380820F;
+	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,73 +53,61 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while
- XDP is attached
-To: Valentin D'Emmanuele <valentin@devling.xyz>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
- Toshiaki Makita <toshiaki.makita1@gmail.com>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-References: <20261228224107.3297441-1-valentin@devling.xyz>
- <20261228224107.3297441-4-valentin@devling.xyz>
- <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
- <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v8 0/3] net: keep the TCP fixed-ID flags on the
+ header they describe
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179857740754.3055600.1532059384588519377.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 20:50:07 +0000
+References: <20261218102241.3268842-1-julius@bairaktaris.de>
+In-Reply-To: <20261218102241.3268842-1-julius@bairaktaris.de>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+
+Hello:
+
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Fri, 18 Dec 2026 11:22:38 +0100 you wrote:
+> GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+> change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+> headers correctly") the flag describes the outermost header and
+> SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+> removes a header would have to move the flags. None does, and a TCP
+> stream that GRO merged and that crosses a tunnel boundary is segmented
+> with the fixed-ID state of the wrong header.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next,v8,1/3] xfrm: make the head private before the output path writes to it
+    https://git.kernel.org/netdev/net/c/edcc88a1805b
+  - [net-next,v8,2/3] net: keep the TCP fixed-ID flags on the header they describe
+    https://git.kernel.org/netdev/net/c/2ae9a9d8d17b
+  - [net-next,v8,3/3] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+    https://git.kernel.org/netdev/net/c/ca21d9d56d6a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-
-On 12/29/26 11:06 AM, Valentin D'Emmanuele wrote:
-> On Tue, 29 Dec 2026 09:27:13 -0800, Mohsin Bashir wrote:
->> I was wondering that the software cost (as you noted) may be too high
->> for certain use-cases which may work fine without this fix such as
->> XDP_PASS. Should this patch be sent as RFC?
-> 
-> Hi Mohsin,
-> 
-> True, a program that only returns XDP_PASS works today and just gets
-> slower. But with XDP_TX or XDP_REDIRECT these packets are dropped, TCP
-> doesn't even connect! And if the program removes an outer header before
-> XDP_PASS, a wrong inner checksum can be accepted. veth can't know the
-> verdict when the peer sends, so the patch does it for every program.
-> 
-> The other way is to complete the checksum in veth, just before the program
-> runs. With XDP_PASS in a KVM guest, compared to net:
-> 
->                            this patch    in veth
->    sendfile(), MTU 1500       -41%         -16%
->    sendfile(), MTU 9000       -32%         -13%
->    send(), MTU 1500            -3%         -11%
->    send(), MTU 9000           -16%         -18%
-> 
-> send() gets a bit slower, but the worst case is much better. I'm happy to
-> switch to that one, or to resend as RFC if the maintainers prefer. What do
-> you think?
-> 
-> Valentin
-
-Hi Valentin,
-
-Thanks for sharing the details, this is informative. But the original 
-patch is more aligned with the current design where veth already turns 
-off GSO on the peer. I'll wait for other reviewers/maintainers to chime in.
