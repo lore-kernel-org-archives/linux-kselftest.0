@@ -1,67 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798553587;
-	b=5ilO8inLrz3AaSUKKt0dOuUiLGYyzCRQ1DHT3QfpMxBLeXVdtLafS+A85GHUWWlfWXvn
-	 8F9haGb0bvAt8Qa2vWJp9NgrlEkcm+elYMyzSnhDNBFBkPGvWwvnIo/Th2/1czLKDBLgJ
-	 NV9p/SXTfLCkao64eNVM6WS11yiWy3z5nsqun2eEFecU/GDbyRGgoXxhQg4NgWv8fDQmT
-	 QPSzdh4XQsJylNOm8KZozLV7a4G6dIWKzq9M3zK76DcnLoTFCFxwloKnBkHWFNPIedG7V
-	 dWTlqNd2hcNNOND4TOYLiFezjP7xxcY/aGScmQ1nfpYU2xsHHanMz64kj4KYctCWWIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553587;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=4eM1jpR5AZSPzbogozyC/KJiafsPommT4VK4zO5G5TQ=;
-	b=Xoiz1ntlHKiZ622SV1xlT5ZKTsfxLS0vEG3KxbeaXNsZB52WDwTRUDUHigiz0Qi17fix
-	 cqsJp4krFFCoVH7lYzXtj9GWj5/6v3wl8WEYqZHkJX0rTVf2nDw999pUxd951wofq4Niq
-	 QLFKrklvDatoWjoXqcmUcRlKO7BSyDZSXCJfXE/xm1wkxokAbT5BL8cx5Mp8+WNcXOkVc
-	 a3r3jPdgffFMKyfTNKc/wyZoTX8d+An72fdxORxMbpcFtcVN9iHlzuRW0MSWUwatkMqg9
-	 xJ1XKphmk0eRc1iFjU1adH8sBQ9YWJJolxnhBK1SPbP9cFlcLrAeGCa6JWlLz+KQ+FQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=SfzHEypQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798555431;
+	b=5eARuGWXqaUHo2JZVgzbOmdeUhTbIUfRsmjxHO+5O6+HhCkZ82D5YuuCqmuRspSlhJRw
+	 zN9hvseu/lU1VR5OTr/hiFeQe41nNrUnWMbmdMAZxAxVdbszV2HA+oJVn4BlPsTG8mtqr
+	 UMbZ0ZuArvz2AjU/9q/mhxpiIpCPMqLIELcmBp+pkiTMKePskAShnOtVmmo7ALG2aWt8o
+	 aMfeltePiLN/QM9yt9zWpr5CK/Xnfeim4Hl5hygJnYzN5Pg67l2VtqT9Cv+iCK73WdXq0
+	 a9CWmarKI4mZBT3UaUb6REHcOKZer/UgnABLFamKAXBLYXEm38QxTEuvsyJCNhWbg8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555431;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eC0DataF9oSWpz7bJKfS2gpAzH+eXHoCpqe2dNFnlwQ=;
+	b=cx6hJCxFYRYWeNU/ge/nfFfUb5OGsJZOAiCUpmzqchi7TFKYmh+rYvV+vXVcMH/j48x+
+	 7OYDPPqHNLsORjwxCEyqYaV3g5Mp+VnjsWIqKbkds1kYUOgrH0dwqSi7B1W/yFLtWjRaY
+	 VdXyqkaQO4zfwH5pTFOmoHBXwCdooH6vXFJc+4OQT6Pb1c61kcDiYTFqmE8E5O+f3iIlw
+	 2a0+rFfQDwjTglkHwfOuDR6IUsMh72JAjEDZL41vDgqFJ2WTYBxhuLxJj3FEE7b3XEDgJ
+	 8kMSx1D8RqH9d1zgL1/3sUmmGrTSUBhGUHShCu3XDUMSXqlzCPIyWussLvJd5x3nriQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TKygyCYU;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD032606A335;
-	Tue, 29 Dec 2026 14:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD032606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDAE606A31F;
+	Tue, 29 Dec 2026 14:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEDAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=SfzHEypQ
-ARC-Seal: i=1; a=rsa-sha256; t=1798553525; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=H+0Y9hQGeZyhHs8JG+Tm3MwJmieV16dc1+4RfUGCI5vnQjd36Je+VGodl+fX/J6zK7AmKbEuhHFXZ8wJrShht+HNhrzMgK2PSIDPGwjPvOBX3Bzq6QFkR99qKAoxegv8q4OmgY7VY67bWyKE8C6gpYSOJzFq8Ip5h9sBe3o+5OY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798553525; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=4eM1jpR5AZSPzbogozyC/KJiafsPommT4VK4zO5G5TQ=; 
-	b=QTx04VVdc61t73dICRsGznW359V9jGqfjeC9xtU6TBHv/xqVJSxxGw1aNjpo6WHaKyrMrjnYP67+Zhtld2O4Xp4q/Oes3IiG7bix5D+eIpEARcpvQNJwc3iTPXdRwE7oVPnnwBoDsq42vo+sSoYQ2cRZFv14Xt7WaS0WgYIBCg0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=SfzHEypQ7AXkcDuoCb4+gVtVjrsMtldA5EEnpz2Z8lemGclJ+eqF5TmKgLMU/DOCylsUPIgh5hHyc5p9ZJuNVAkKRH6VFEGehoYIR2R/6XRkiGtRiYpk8aNzG7Rs6BIxHh9ziMsjD37qAIC/Ou26sNtjj1ujoLlDpxf0PQ3/sWA=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=4eM1jpR5AZSPzbogozyC/KJiafsPommT4VK4zO5G5TQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798553521651177.06096957920965;
-	Tue, 29 Dec 2026 06:12:01 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	coreteam@netfilter.org,
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TKygyCYU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798555417;
+	bh=eC0DataF9oSWpz7bJKfS2gpAzH+eXHoCpqe2dNFnlwQ=;
+	h=From:To:Cc:Subject:Date;
+	b=TKygyCYUPn3qzHZnjCWCebO83QWd0W4Bgi35dCiTXOqq3/lEQ/VTzctQuPECpHIAU
+	 U8a52F8QI4QxrG2C1WPxyOrwKBjuYwxhxMgKq3rHJvRNVlg5Sre1Aqz5CEgWMmf3af
+	 qEXHn7umZ+O7dXzb05MITAgZxhwl6O3DCISWBOsg=
+Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id AE11F649; Tue, 29 Dec 2026 22:43:33 +0800
+X-QQ-mid: xmsmtpt1798555413tmelf4fqe
+Message-ID: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com>
+X-QQ-XMAILINFO: N7h1OCCDntujjvYbp+xSb8clRiCI+CpDQU9+oldisWSn6UHvnw5lBIaxglbQZH
+	 tjPvx0p4tStr4vxQHk7VnhU8tLv6kHGHUvlWHTDQpkQ5C9Uzc9yMoyRL+hsI6ewPRLgIo+nH7qlh
+	 IaeBxx2LP32kygwET6dEWsqN3MHpmcyEZBvcGk79B/TM1NMC5oN0KWLbU/K8bOVhWodiMPxmokPh
+	 one1mTaIp4jsYobgbWUNbEzVtBVGDdjY7zoYwumlmBsXJeGIAGSMbp5+hcPH86caeT+tYhI2QQ0x
+	 8Zt+8B2wYjZ1Y9mjoW4k1/bJZGcZFh2+1U1a8WU1+wH/85Z9Lv6G9HhUyZ3ZbWYda2oEOQqd5K2D
+	 cpIF5yUYkQjd3rj9YDkPGTQAUFeWFKBVbNm5KqCEyaVR+1r2yTKZpQw3z8HPwjNY0crNW3tkrQQC
+	 EC2BguNKv2fkKwpIaZVWlO2qYzF5wZtC9TMfwv8wdiaBaG+AGn2Xs6BVpzkBCQhcMEziITclVuk/
+	 EAA/4dHUUECWfXSFHPaZKUot8I0Pvu04eHkv+Bf4Y0XbxqLk8HmVGO55kvHP4wOCZlQLbialN8Ga
+	 382HzPv4GtUE6mGBH+XeuKSxpgfuE7btWhLPvhmL4m/ctQuDqhUEbO01VQKAuMDSpVUrQXWV3bLL
+	 00ybqPIT+rfuPGOTzwLHl1hUgz/axeU3ghz8boEhNUjch0np0fHVciWiPRF5A5I/tTZeEmu+dXVS
+	 CDQewpTJMgfiWIkNclaxwBwcFhV2SHJ1KL0z4379nACMASGzxWEs3pp3wUOerSFf7LgjtvFzGGL2
+	 qLkOxA+crIzkqR/gGaswMzets7UXZe/Jn5Co/7cvE90N+2FjBtkXHPMh9MLM4JCxBERCDVv7Cfmd
+	 HHkBN4zb5FPRf33y+u5qmO2nqC+w+gswKpgJbmzS8b9yo7cpgU1B476LZEqdhK4P44EX7lzuwyiy
+	 ZsJUOlDtsr6IUjmNiAy731UcOeQ+ZISafv+XtbKDKbADtPZTa3sqBlJM+RWgJpjFLUTnsMQt60xr
+	 8fDkXsyM0ajW50y0yqD8Nb1EkY3QKwyKxOJf/BehF44mmaOkef8QE2rwHE9B1nO6ewqiHaNHwRol
+	 ctmFW7DoKFocBwGn2AtXxpBOcMGF0FjZWuQflhlnNQt5xgZ9jxXbRfUy45jq/lYjd4BXNq/SGe5K
+	 hs78u4wH0ZQX/cY1LjV/VZLpmU
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-USESPAMBG: true
+From: Hao Chen <pikaball@foxmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
 	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	Zhiling Zou <zhilinz@nebusec.ai>,
-	Oxunjon Ubaydullayev <oxunjonub@gmail.com>
-Subject: [PATCH nf 2/2] selftests: netfilter: add a test for nft tcp header writes
-Date: Tue, 29 Dec 2026 06:11:57 -0800
-Message-ID: <10194e0c849076e81e41dde7818f45f14a0e6902.1798268583.git.laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1798268583.git.laveeshb@laveeshbansal.com>
-References: <cover.1798268583.git.laveeshb@laveeshbansal.com>
+	linux-kernel@vger.kernel.org,
+	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Hao Chen <pikaball@foxmail.com>
+Subject: [PATCH net v4 0/2] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+Date: Tue, 29 Dec 2026 22:43:33 +0800
+X-OQ-MSGID: <20261229144333.e35d2328-0-pikaball@foxmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,158 +91,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Add a test for nft writes to the TCP header. Writes that keep the data
-offset must be applied. Writes that change it must be refused. Checksum
-offload is turned off so that a connection only succeeds if the checksum
-is right.
+This series fixes state-desynchronization bugs in sch_qfq's
+qfq_dequeue() caused by synchronous reentrant qfq_qlen_notify() during
+child peek operations (both in qfq_peek_skb() and in agg_dequeue()'s
+qdisc_peek_len() for nested qfq), and adds tdc regression tests covering
+all three crash paths.
 
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
- .../testing/selftests/net/netfilter/Makefile  |   1 +
- .../net/netfilter/nft_payload_tcp.sh          | 119 ++++++++++++++++++
- 2 files changed, 120 insertions(+)
- create mode 100755 tools/testing/selftests/net/netfilter/nft_payload_tcp.sh
+Changes in v4:
+- Drop the non-crash agg->budget and q->V accounting reorder from
+  agg_dequeue() so it can be handled separately after merge, and remove
+  the redundant cl_is_active() check in agg_dequeue() (Victor Nogueira).
+- Carry Victor Nogueira's Reviewed-by tag on patch 2/2.
 
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index 1bc7f7a75f1e2..25cfe759d2362 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -36,6 +36,7 @@ TEST_PROGS := \
- 	nft_nat.sh \
- 	nft_nat_zones.sh \
- 	nft_offload.sh \
-+	nft_payload_tcp.sh \
- 	nft_queue.sh \
- 	nft_synproxy.sh \
- 	nft_tproxy_tcp.sh \
-diff --git a/tools/testing/selftests/net/netfilter/nft_payload_tcp.sh b/tools/testing/selftests/net/netfilter/nft_payload_tcp.sh
-new file mode 100755
-index 0000000000000..a618c9157f26e
---- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/nft_payload_tcp.sh
-@@ -0,0 +1,119 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# nft payload writes to the TCP header: writes which keep the data offset
-+# are applied, writes which change it are not.
-+#
-+# ns1 ---- nsr (forward chain, policy drop) ---- ns2
-+
-+source lib.sh
-+
-+checktool "nft --version" "run test without nft"
-+checktool "socat -V" "run test without socat"
-+checktool "ethtool --version" "run test without ethtool"
-+
-+trap cleanup_all_ns EXIT
-+
-+setup_ns ns1 ns2 nsr
-+
-+ip link add veth0 netns "$ns1" type veth peer name veth0 netns "$nsr"
-+ip link add veth0 netns "$ns2" type veth peer name veth1 netns "$nsr"
-+
-+ip -net "$ns1" addr add 10.0.1.99/24 dev veth0
-+ip -net "$ns2" addr add 10.0.2.99/24 dev veth0
-+ip -net "$nsr" addr add 10.0.1.1/24 dev veth0
-+ip -net "$nsr" addr add 10.0.2.1/24 dev veth1
-+
-+# no checksum offload, so that nft has to update the checksum
-+for dev in "$ns1 veth0" "$ns2 veth0" "$nsr veth0" "$nsr veth1"; do
-+	read -r ns name <<< "$dev"
-+	ip -net "$ns" link set "$name" up
-+	ip netns exec "$ns" ethtool -K "$name" tx off > /dev/null
-+done
-+
-+ip -net "$ns1" route add default via 10.0.1.1
-+ip -net "$ns2" route add default via 10.0.2.1
-+ip netns exec "$nsr" sysctl -q net.ipv4.ip_forward=1
-+
-+# SYN with ECE and CWR set, and MSS as the only option (doff 6).  No ECN
-+# fallback: a retransmitted SYN without ECE and CWR would hide a bad checksum.
-+ip netns exec "$ns1" sysctl -q net.ipv4.tcp_ecn=1 net.ipv4.tcp_ecn_fallback=0 \
-+	net.ipv4.tcp_timestamps=0 net.ipv4.tcp_sack=0 \
-+	net.ipv4.tcp_window_scaling=0
-+
-+ip netns exec "$ns2" socat -u TCP4-LISTEN:12345,fork,reuseaddr /dev/null 2> /dev/null &
-+wait_local_port_listen "$ns2" 12345 tcp
-+
-+ret=0
-+
-+# $1: netns, $2: counter which must have seen a packet
-+counted()
-+{
-+	ip netns exec "$1" nft list counter ip t "$2" | grep -q "packets [1-9]"
-+}
-+
-+# $1: statement, $2: match which ns2 has to see, empty if the write is refused
-+check()
-+{
-+	local stmt="$1"
-+	local match="$2"
-+	local connected=false
-+	local passed=false
-+	local syn="tcp dport 12345 tcp flags & (syn|ack) == syn"
-+
-+	ip netns exec "$nsr" nft -f - <<-EOF || exit 1
-+	flush ruleset
-+	table ip t {
-+		counter before {}
-+		counter after {}
-+		chain forward {
-+			type filter hook forward priority 0; policy drop;
-+			$syn counter name before $stmt counter name after accept
-+			tcp dport 12345 tcp flags & (syn|ack) != syn accept
-+			tcp sport 12345 accept
-+		}
-+	}
-+	EOF
-+	[ -z "$match" ] || ip netns exec "$ns2" nft -f - <<-EOF || exit 1
-+	flush ruleset
-+	table ip t {
-+		counter seen {}
-+		chain input {
-+			type filter hook input priority 0; policy accept;
-+			tcp dport 12345 $match counter name seen
-+		}
-+	}
-+	EOF
-+
-+	ip netns exec "$ns1" socat -u /dev/null \
-+		TCP4:10.0.2.99:12345,connect-timeout=2 2> /dev/null && connected=true
-+
-+	counted "$nsr" after && passed=true
-+
-+	if [ -n "$match" ]; then
-+		if $passed && $connected && counted "$ns2" seen; then
-+			echo "PASS: applied: $stmt"
-+			return
-+		fi
-+		echo "FAIL: not applied: $stmt"
-+	else
-+		if counted "$nsr" before && ! $passed && ! $connected; then
-+			echo "PASS: refused: $stmt"
-+			return
-+		fi
-+		echo "FAIL: not refused: $stmt"
-+	fi
-+	ret=1
-+}
-+
-+check "tcp flags set syn" "tcp flags == syn"
-+check "tcp reserved set 1" "tcp reserved 1"
-+check "tcp doff set 6" "tcp doff 6"
-+# covers doff from an odd offset, writes back what is there
-+check "@th,88,16 set 0x0060" "tcp doff 6"
-+
-+check "tcp doff set 7" ""
-+check "@th,96,8 set 0x70" ""
-+check "@th,88,16 set 0x0070" ""
-+
-+exit $ret
+Link: https://lore.kernel.org/r/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com [v3]
+
+Changes in v3:
+- Move qdisc_qlen_dec(sch) after agg_dequeue() so a nested qfq does not
+  transiently reach q.qlen == 0 during agg_dequeue()'s qdisc_peek_len()
+  while still holding a dequeued packet (Victor Nogueira).
+- Add tdc case 7e33 in patch 2/2 covering the nested-qfq agg_dequeue()
+  scenario and assert setup preconditions across 7e31-7e33.
+- Use real name for Author and Signed-off-by (Jakub Kicinski).
+
+Link: https://lore.kernel.org/r/tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com [v2]
+
+Changes in v2:
+- Add DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before returning NULL when
+  qfq_choose_next_agg() returns NULL (Victor Nogueira).
+- Add tdc regression tests (7e31, 7e32) in patch 2/2 (Victor Nogueira).
+
+Link: https://lore.kernel.org/r/tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com [v1]
+
+Hao Chen (2):
+  net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+  selftests: tc-testing: add qfq reentrant qlen_notify tests
+
+ net/sched/sch_qfq.c                           |  29 +++--
+ .../tc-testing/tc-tests/qdiscs/qfq.json       | 118 ++++++++++++++++++
+ 2 files changed, 137 insertions(+), 10 deletions(-)
+
 -- 
-2.43.0
+2.98.0
 
