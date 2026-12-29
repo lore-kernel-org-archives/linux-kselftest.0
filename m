@@ -1,60 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.142.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531191;
-	b=3uaaV9UaUTWFaB5jgF9ygL4An3Bt1hwLGnMRP+oTqYMQRHhNEVmbAgxX27XkkUbBagER
-	 BqMwjQ6Xo+KyEH72FbOJKOEuULyIH6xFYWlCoNy2SrxctgoOuw2hEwj12QH6N5ONIObxu
-	 RcRdfzriszSN98QavLI8ZZKMBVT27fPqlPd6hjvU+o0tVq7ehVlWqT/+vgZCSCiGADwS8
-	 Qe0HuM4tf3ZR+Nfsv3fqA64ue/VQyJt82yEG0W5gG/u0DVm7ksyrUE6GRrBm1Q2GtNT3y
-	 qwF0THGMdrogPP+ZnyfQirFo0clg+IvXJ9wv3gQsynUGg6fwFfxtSZZBFDUIWHah0UQ==
+	t=1798532359;
+	b=NhdG3/5chaWy6p7Lk1pDbikFz51wTHak10FUssc0BpAeQUzbwWtDfkYgifhRH04nvA9t
+	 vbG3soIDdNQqdaj9Mv+5qvRq9o9C2G3nJ3W8hQbXEtoXZ0deKJAa3ciW+1B2nFRmlCojE
+	 m/rDDCqClkB4xXY48IdcmlUGLz/Ql2vQKrnE+RYmbs4eCYoa3ZZhfY2z0t+eNAUwPC+I8
+	 +C4Vg5XzxLEEC2xFAztc0/V9ayDLCAqToesrMB0KfHTw40hZxvV6oRkJpmaCDG1JasZ9T
+	 1oPL12BqVhVFSZ7WDwzIL8A/DucihjVt057duEEXk/6yun7wfeXmhgWB26dBNyznTbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531191;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RDVlMEJoixqNqVaZCesc2/01NEvjy9tP6xAE/4122vU=;
-	b=3F7po+H8aSW+lP92vwu/jDs3AJ5Wr6ZJgov92M9RrSDkTDcHtK7An3HLnb2/CWEIb4NS
-	 9qBg+W7Os/7qjFHfBl+RsgIbAItDJI7yfLpROLlrQoAtdmVWEHjSt2dZ/UuWrWuop17/k
-	 dHKZHp1Iy4nWg+RaUR13bovtakF8J634LyNdqA4XLY3xvTRMxcUM2nO8gNyp0S78voCJP
-	 Ox2Dhuf+EHsVVWXXZ55JUU7egFjV2D4Lga2uWMSTQOAznH9dh4VscaEUUmni3JZjS3Avj
-	 aG9ZpEU2rmSbWO6MJaIlat40RiMiC+MBA13ii8xlPNcgSapVg8GNakDxlNeUaU2Kx5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532359;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=wim0vcMBps/KWlIxOeHGe1+sWpCGfB3sD4DW0pXv2Mo=;
+	b=wx5KKs9hRiZdv1r69yske/fM672Dji6cmV1Tqfzh9gIPQqKptKuphUQBJtsgALAdjKQZ
+	 bqV5IUE6bKygDwbam05SxtBn5V83at42YMaTl1CUoNGAbWFbrSNfFVHBU27yDvxgDwhQM
+	 TZL9hcrvYZxMV3t3BopuCdQ5HP60PgLZa670OloIAS13dtV3IqjWhz7Kc7U45GOwMT3kF
+	 xXDSYbq8WJe6DVQRiW+YHozaehMnhGdAKodCYwAiRGmg+HNQ/EEXnYauKx1OhuuJ2s7Wn
+	 t88DgvFwywu+YepZF8qmv2nIqk0oia7QGJLXNPKLhMJ+aYT7dWknxOO5jMFi7XFFeaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Owfv2Fdj;
-	arc=none smtp.remote-ip=79.135.106.104
-Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23A0606A335
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 07:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23A0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Owfv2Fdj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798531186; x=1798790386;
-	bh=RDVlMEJoixqNqVaZCesc2/01NEvjy9tP6xAE/4122vU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Owfv2FdjSsl41qvliPWgTng/PnQXJinkpubemY6CR6i0Eh+WAdJFR6v1+empdWx3V
-	 uBcP9a0+hjpv3qUiZPN/XG52UhkGRHb1UKClLwrEoblrTUqWKcdh+sFHcduBJqSzso
-	 foqGjGboK2re5MUl17bsvu67w54/t2+zuao5uxo3AOAZbLkT2oO/IzgYiqWWXoV4p7
-	 CA+g+8v/aqh26sVRcjCOFaFb+5iuadz8LURoGr/En56SKX+DTEWfJSr6ihzV7mZB+1
-	 BJNjbABrhKP3KzwCcIkshJhXEgmWV7+zhnbkp79NXWK39TORapkvuvH/lCPZbt4WmM
-	 oZp4uuSHwGn9g==
-Date: Tue, 29 Dec 2026 07:59:39 +0000
-To: netdev-bot+sashiko@kernel.org
-From: miaomingc <miaomingc@proton.me>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org, dsahern@gmail.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 2/2] selftests: net: check IPv6 prefix route selection in fib_tests.sh
-Message-ID: <ZyZplQ5NH-CYnkG7UcbJST8wXcbOVLYtROo8gSRmHCrmZE2aoz0BoCd0z_i33cMf6md68UP772arteW7f0uvA4rQEvMKeX2YP-Mm4O1ZyEM=@proton.me>
-In-Reply-To: <179779046085.3147.16562281594383690975@kernel.org>
-References: <20261217-fix-ipv6-prefix-route-type-v1-2-069e2edcc502@proton.me> <179779046085.3147.16562281594383690975@kernel.org>
-Feedback-ID: 194061664:user:proton
-X-Pm-Message-ID: 6134a14193d92a3f48be5e9e7750c1dec1301233
+	dmarc=none header.from=ncti-gba.cn;
+	spf=pass smtp.mailfrom=ncti-gba.cn;
+	arc=none smtp.remote-ip=13.76.142.27
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.142.27])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 515AB606A31F;
+	Tue, 29 Dec 2026 08:19:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 515AB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowEAGjxjpbDNrr3M1AA--.64234S2;
+	Tue, 29 Dec 2026 16:19:01 +0800 (CST)
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+To: dmatlack@google.com,
+	kvm@vger.kernel.org
+Cc: alex@shazbot.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	jrhilke@google.com
+Subject: [PATCH] vfio: selftests: Restore driver_override before rebinding devices
+Date: Tue, 29 Dec 2026 16:18:45 +0800
+Message-Id: <20261229081845.1907213-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,16 +50,116 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:MgGowEAGjxjpbDNrr3M1AA--.64234S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF1UWw18Aw4rJw15tF17GFg_yoW5KryUpa
+	4rua4F9r10qF4ktr1Du3WUZFWrJa1kAFWI9rW8Jrya9r13ArZaqrWSyF15tr13u39aq3Za
+	kFySyry0gF1Uu3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
+	MxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
+	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
+	14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyT
+	uYvjxUkS4iDUUUU
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMSAmszYmwCAgABsH
 
-> Can this check run before the kernel has installed the local route?
+For a device bound to vfio-pci via driver_override, cleanup.sh clears
+the override before trying to bind the device back to vfio-pci. The
+device no longer matches the driver, so the bind fails with ENODEV
+and cleanup leaves the device unbound.
 
-Yes, I overlooked that the local route is installed asynchronously
-even with IFA_F_NODAD set.
+Save the original override in the existing per-device marker file
+and restore it before rebinding the original driver. Save an unset
+override as an empty string so that cleanup clears it instead of
+writing the literal sysfs placeholder "(null)".
 
-I'll use busywait() and log_test() for the route checks in v2,
-as suggested by Ido, and limit set -e to the setup commands.
+Quote the saved value and use printf so that whitespace and values
+such as "-n" survive the round trip.
 
-Thanks,
-MiaoMing
+Verified with QEMU pci-testdev devices and an emulated Intel IOMMU.
+
+Developed with assistance from OpenAI Codex.
+
+Fixes: fd134b0f2f8e ("vfio: selftests: Add a script to help with running VFIO selftests")
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+ tools/testing/selftests/vfio/scripts/cleanup.sh |  2 +-
+ tools/testing/selftests/vfio/scripts/lib.sh     | 10 +++-------
+ tools/testing/selftests/vfio/scripts/setup.sh   |  9 ++++++++-
+ 3 files changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/tools/testing/selftests/vfio/scripts/cleanup.sh b/tools/testing/selftests/vfio/scripts/cleanup.sh
+index 69c922d8aafb..ddec26440659 100755
+--- a/tools/testing/selftests/vfio/scripts/cleanup.sh
++++ b/tools/testing/selftests/vfio/scripts/cleanup.sh
+@@ -15,5 +15,5 @@ function cleanup_devices() {
+ 
+ 		if [ -f ${device_dir}/driver_override ]; then
+-			clear_driver_override ${device_bdf}
++			set_driver_override ${device_bdf} "$(cat "${device_dir}/driver_override")"
+ 		fi
+ 
+diff --git a/tools/testing/selftests/vfio/scripts/lib.sh b/tools/testing/selftests/vfio/scripts/lib.sh
+index 9f05f29c7b86..557d8d9e6b75 100755
+--- a/tools/testing/selftests/vfio/scripts/lib.sh
++++ b/tools/testing/selftests/vfio/scripts/lib.sh
+@@ -6,6 +6,6 @@ function write_to() {
+ 	# Unfortunately set -x does not show redirects so use echo to manually
+ 	# tell the user what commands are being run.
+-	echo "+ echo \"${2}\" > ${1}"
+-	echo "${2}" > ${1}
++	echo "+ printf '%s\\n' \"${2}\" > ${1}"
++	printf '%s\n' "${2}" > ${1}
+ }
+ 
+@@ -35,8 +35,4 @@ function get_sriov_numvfs() {
+ 
+ function set_driver_override() {
+-	write_to /sys/bus/pci/devices/${1}/driver_override ${2}
+-}
+-
+-function clear_driver_override() {
+-	set_driver_override ${1} ""
++	write_to /sys/bus/pci/devices/${1}/driver_override "${2}"
+ }
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 7eacd301f0c7..d0a3a5a1d628 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -21,4 +21,5 @@ function main() {
+ 	local numvfs
+ 	local driver
++	local driver_override
+ 	local opt
+ 
+@@ -59,5 +60,12 @@ function main() {
+ 		fi
+ 
++		# sysfs reports an unset driver_override as "(null)".
++		IFS= read -r driver_override < /sys/bus/pci/devices/${device_bdf}/driver_override
++		if [ "${driver_override}" = "(null)" ]; then
++			driver_override=""
++		fi
++
+ 		mkdir -p ${device_dir}
++		printf '%s\n' "${driver_override}" > "${device_dir}/driver_override"
+ 
+ 		numvfs=$(get_sriov_numvfs ${device_bdf})
+@@ -74,5 +82,4 @@ function main() {
+ 
+ 		set_driver_override ${device_bdf} vfio-pci
+-		touch ${device_dir}/driver_override
+ 
+ 		bind ${device_bdf} vfio-pci
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.34.1
+
