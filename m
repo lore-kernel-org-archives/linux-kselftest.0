@@ -1,58 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518260;
-	b=IeWnUgwWrgVStB8TK4Gz0mCARWoa/WBE0OS8Z8YKPU6JVsJsFTTbrqQhPS5/MYq4yr2N
-	 tQKvwy0buA+o/Oh4L6wBHjoneyEWjuteHU3/QsFZoAX9MlpptCpCYUL6D1cnTwAR10o7m
-	 hjNC5kBInd8n0OCnnbW6PetfR80KcD/rJm41gqNEgtj+xoxCZugv6iNIjgcIrmnOTyBcl
-	 W5vZkquXyOcFvZrG8zJ0W9gCLTyY6q9gFClUr3x65CEXt6q14ptXK5cKRLkEfgL24w6mH
-	 TQXkzsKRoI6njIJ/WSFFvUOT8drbWBmRM2OqkYfCcub3J6CSj19TEsrI1DGwRLR1KWw==
+	t=1798518400;
+	b=mRdm3O6gQawwxRlWNkHwXdwrhYjDX6hVQsxRrI9QkBwaatpfLxJgjcgZr0ACnrxNN9kM
+	 FYVsDI3Hd6diZ1mHdck4EVRsHMFN2S8a+R2xqVXYHbyT5fgg6khYPPGQQo8BC8I1tEsSZ
+	 IRN5IijEZS0NkiC4E7s2CVnTj34w+8cv9ECW+lO7sGbXWLuKv02YQrOKt2iOtDKsblKCX
+	 83TwOgGCGDWNtApTtRKlT5P5ymVl6xeulckc37xqvazfMto5O4C62gaIfwbEYg5J5qIry
+	 dqAQcXJSw7XJnD51AZsM8jLZqbFfQVJn7R2vTCgjKzhAkRlIGXOTjxGtD9Zq0a4Sbiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518400;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Or58Icoi0lEl3S0t2/bO4pqT8mznRY/cMaZo4gldU+0=;
-	b=jU0b3pHKJF6WaaGRLMaJtIJuxTm04Rk8qj6SVDCpcKWESTy2D2MCfvlmcV9v6rniSFsB
-	 j0+FjSUWKCS9HHGo5siZ4DWcEvF6dxrLN4nsQ9uHpUdVRR8OQQV6C1Mj5s+ebAe4PEkMR
-	 BWUk6wsPU5ppXYlaL76nqpW4T6lXApAoY6WUAuR4WYS6ZegbVWka3TSdKBFLvWXUTKSdg
-	 x6P690Ppj19WMOJ+tHVoMZTyaEVaG3y/rBAa66PBsgWbQviFXb/xjhGEIEZrlooQtTIMi
-	 CoVv/NnxIEBosbklsw0nlyD69lWE6ngprHbQk2S9PHVV/otKQ8TjocUDcaluMflzfPA==
+	bh=xPH20MLhfEf0NL32vp8diikm0aTg8K7TRZ+x4PYe1fs=;
+	b=vuCI35t8lvaOR4C1u41DcEI1//uCqfWNgU/Ub8yGdbtBofCAnkSeFGV2HKDohQKx+RHI
+	 5z0IlkKaWgZXKFStcBD1y/uo1HeUUqJh2whe/o+XPwl9f2k/5C1E53U8EGA9zE64e1Tlm
+	 /GjaLmwn9sNPAk+O4oHVA7Dxe9U7SzylTuoiToA/FGsFP3nkbk83BTHwndQOfV8b/PhrT
+	 6W0jPx5gdKH93pU6go7HRvVNWPdONxAlcPQVdTEwQWVf8fKQjYb6v3PZjVnw1sEtgyUDf
+	 G4R3DkkHklFF4yZ6VAuQTRyENY2zP7KGtKHaj0Md/XsdylKR2XfhNMIGdhzYPRU27wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=virtuozzo.com;
 	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=J4hrctWR;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b="TfP/UFJU";
 	arc=none smtp.remote-ip=130.117.225.111
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7578E606A330;
-	Tue, 29 Dec 2026 04:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7578E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49914606A31F;
+	Tue, 29 Dec 2026 04:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49914606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=J4hrctWR
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TfP/UFJU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=Or58Icoi0lEl3S0t2/bO4pqT8mznRY/cMaZo4gldU+0=; b=J4hrctWRYirs
-	P7N2sm5rJEGJF8wN4R5laTbQhWxI/qxnWidLZrXK2OMOu5iep9AIGjYO55HG/TLTaRMqwbCwTwgXj
-	+4SQXXC0ylLwv0B9CTmCfJPV//29qGF2gtcMoejgpzVoIxVjHaKKmkWKWYXbFq8zx7Sjk9B6bA7jk
-	IGVYA3kNA3LdgHBrHdG9fCzLwd0k0e5LTQrNh9uXeQtQoa8aACw1yQHvMWVh322FTpr1vjfgaDjX8
-	U1dH3WEaC5ZkmlAmf/2483iwWzr3WeiLVMrS+cZMLIN2A65LuFgSJzzRA6Kpijb20rVVX2PR3t4E9
-	S9kLqOdwNDAtTkk1A+Vs1A==;
+	Content-Type; bh=xPH20MLhfEf0NL32vp8diikm0aTg8K7TRZ+x4PYe1fs=; b=TfP/UFJUATWk
+	v+Axesn+XtvSIx1W1oEBFch7+h0SiV9JV9YprxLybi6u1PrFaTwgbEXWasJqscBVNFBKsmWhoBSc7
+	NyG5NzUvNig5hPsZ1SbLx+BnREoubIyHU41IYzPDchPkiq4msCYXajFxpTjiokRj3yMxmxJYXCPKs
+	BJvj2q4oCBpYk2NeM83FehtNfDsVydEzm1FOx9VUXbc1z0IeiaE0iEFLp6gtbJUBPI0+5pMKUP/P9
+	lpXc2gTIfcfqv5OTKo0lSVb07kuymvLkSxxYKjLuh6Ijpax03iibpktNQOdzvUIVHkCfNvepg1mcW
+	joNzpOH9MVKOykjtcsBpcQ==;
 Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOkg-00FOVn-2t;
-	Tue, 29 Dec 2026 05:24:09 +0100
+	id 1xiOml-00FQy5-2m;
+	Tue, 29 Dec 2026 05:26:18 +0100
 From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Shuah Khan <shuah@kernel.org>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	"Hans J. Schultz" <netdev@kapio-technology.com>
 Cc: linux-kernel@vger.kernel.org,
 	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests: signal: report the failures the sigaltstack handler records
-Date: Tue, 29 Dec 2026 06:24:02 +0200
-Message-ID: <20261229042413.4184360-1-eva.kurchatova@virtuozzo.com>
+Subject: [PATCH net-next] selftests: forwarding: Flush neighbours in the locked port MAB test
+Date: Tue, 29 Dec 2026 06:25:56 +0200
+Message-ID: <20261229042603.4184895-1-eva.kurchatova@virtuozzo.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -65,29 +77,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The handler records a failed check with ksft_test_result_fail() and
-the test goes on, then ends with ksft_exit_pass() whatever was
-recorded, so a failed check was reported as a pass. End by the
-recorded results.
+locked_port_mab starts with the neighbour entry for 192.0.2.2 that
+locked_port_ipv4 left behind, and the locked bridge port then drops
+h1's traffic for two pings, long enough for that entry to time out.
+The locked ping starts a broadcast resolution, which the port drops as
+well. When it fails after the FDB entry is replaced, the next ping has
+already queued its first packet and gets "Destination Host
+Unreachable", and since ping runs with a deadline, it stops at that
+error. The check "Ping did not work after replacing FDB entry" then
+fails.
 
-Fixes: 5ec8d6ce615b ("selftests: sigaltstack: convert to use TAP13 ksft framework")
+Flush h1's neighbours after replacing the FDB entry, so that the ping
+starts a fresh resolution.
+
+Fixes: 4a331d346996 ("selftests: forwarding: Add MAC Authentication Bypass (MAB) test cases")
 Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 ---
- tools/testing/selftests/signal/sas.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ tools/testing/selftests/net/forwarding/bridge_locked_port.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/signal/sas.c b/tools/testing/selftests/signal/sas.c
-index 306b996ab365..4ca01b7349c3 100644
---- a/tools/testing/selftests/signal/sas.c
-+++ b/tools/testing/selftests/signal/sas.c
-@@ -192,6 +192,5 @@ int main(void)
- 	ksft_test_result_pass(
- 			"sigaltstack is still SS_AUTODISARM after signal\n");
+diff --git a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
+index c62331b2e006..e0bf223d5f46 100755
+--- a/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
++++ b/tools/testing/selftests/net/forwarding/bridge_locked_port.sh
+@@ -201,6 +201,7 @@ locked_port_mab()
+ 	check_err $? "Locked FDB entry not created"
  
--	ksft_exit_pass();
--	return 0;
-+	ksft_finished();
- }
+ 	bridge fdb replace `mac_get $h1` dev $swp1 master static
++	ip neigh flush dev $h1
+ 
+ 	ping_do $h1 192.0.2.2
+ 	check_err $? "Ping did not work after replacing FDB entry"
 -- 
 2.56.1
 
