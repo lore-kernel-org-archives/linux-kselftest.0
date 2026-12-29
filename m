@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548889;
-	b=y72aGPULQzQjgitHNPAuc6rlquFlLZ4BBjEtY8J6KfuLtd7jQefhWWFG+zQ0LaAHhF1N
-	 THyc1OSa4bh+jC8cZOYJn7VTKUgdA8m8akDRd60cgebwJ/uc0006IO+PMuVBG7jMh4ItS
-	 qDcqBqrSoFRLtDdE76h8octilPiXXR9I13R47CbQjYAnzSLEX4j/rQcVNhJp9ueLw2N+s
-	 i6aO72w2xvFOpH92mtH4CNijB76y41S7hg1L7br1iJJyOMoIbSbIJZzRJzaP5L1/SV5cB
-	 YxR1upNK4mt+qDSOI+3Qnh99rcLzFHFrsiWO9VO47e0DcHTMgUq3GC82BB4DQkzDOEw==
+	t=1798548890;
+	b=0PAHODM7hxNRisJHLa4IwYn8F6kN5aSIMsasDi6rlfeJGtdZagURVF8oPqXwyx8hgLGd
+	 CbhRGCyFJsIICSFrnaHo8sjAPAgzZOZTs/WIopAUB2MdQ/YI4/dyQlTOyJf0itRrFM1R4
+	 xwhzgc3zWXEVVKMi/hHqygBMcRx3sDhG3J0SyX/dSB9KOYV0jsVCW0flA6n1HLBDdYSbs
+	 E69f4wEalp2ar1I1SQfhqKJzLXTfdD4ddh8AORARrq6sI0cxs2Dgr91Lls6uhjyzSgCQQ
+	 Y00YffwM8r3szmuf91KQxeRF+GqYocz96af72HEvfoV0TT8lENiM7XhZBrhvci1k+bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
-	b=D6B9ZaknVxr2py4QeBKsVXhC7Tukpvh334nzdAAxcUiJASvfCX4BDzL7hkcFabxWY+6O
-	 3Xs4z5KIx2XDpEI4ZNN0PdR7CymSZlyP3/mut15s7r+CdUY8QXSVv7sjwMIkflQB2oENm
-	 0TDpON3e8hgIWZ/Sggpr1maedFl+5iQgUl1WaKDD4bK0OO2PBvlkFSwtExl//o1MqGNzt
-	 ekyS3tGNAKQXSHzQbWSSsdTnf3oh3HRRGFZDvwIR0lIfRifcD8yJmfGXO0JiLKKIB+roL
-	 eBCqO475BuNv4SUa0Crl/1KvLb0ihtgoL+Wg9lXdcDBeQ8Cp9837/fWc+ny//3RUfZA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=dm08kz+Wewyx7IfsW6xoYFP1Px7ZyKcfBWHSvC6WWwc=;
+	b=3dKG7MiiflO4dE/NmdCO7ec3bcxNX68KRzrDUsNghKftKsNAhhN4bo0Jwq/Et11GHzsw
+	 IOWsy0GN4P3BHt8hwAGnVELANWj4D5GAn/Kxtw6kiS/IAsSuERQCgIl8sDQHuv+GK6NrD
+	 5zgcuCkASboh57CncY9AwRyabawL3/bKyWhRwj54aMTWHUWfzp2bkIdLeXed8aRbyxfXV
+	 xCZKxiMneZbKDHhxJA49hgelq1byn9TLeyQ5q7OIB+ZdGB2JXpi46WMLbAYIOYswbd3fB
+	 z6s5SNXxhOx/lVCfvuS54dWZi5YPU20IVSrCWsmX2r7WPEKcvjRGK9TlD5D6G8u3t0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nYE55+xI;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CtBf64jz;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCD1606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 12:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCD1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D35606A683
+	for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 12:54:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D35606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nYE55+xI
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bdb38a4f5eso54408575e9.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 04:54:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CtBf64jz
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c55d3b13b11so612048666b.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 04:54:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798548887; x=1799153687; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
-        b=nYE55+xII5vRxRWnWjzo8bwbbM3Lfs7sZ3WIU1bmjrNPznI8YjnlAOSg5qgBlsR0+d
-         LxwmfNsLeH2ay/u8vP1b2rDotjzZ7mBFA6cwIYgdOWaU2pXh4+TTq3zD6cIUFAQcqcgz
-         c86YtpYH7wQhUlmfLVMRCljCGwz2LZTChxFIYy+p5d3GQ4y0wGftZiwtH7oAxeZ0fslE
-         w4LLM72k79b+AUsgPW+6hzO8fc5+ANRQTfBB8JZVY9t62CoQoJC8LImcnTh/sRORvq1c
-         rFcG/ikS8dM7SL6/6tzwOoxmYFChF+dV2g/uH3zsn+mjFliPpwrWE9+WQXc4oHbXprZb
-         eb8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548887; x=1799153687;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798548888; x=1799153688; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RxBVR4PtF5GgO2/vT+GR9clXrohqqv0Bl5SVPDyx+2s=;
-        b=vGWEu/nMVkjxA9Jm6wFg8OSANQiD1l4Dn4U8Oh7tuCtBn0wokVIO+xmYEE+1h2y6Di
-         4BIBwR5wO5jpbTlySQ3TogFPTlWFb//VlemcICUs4H2imlTBg4O4vYnaJbWz5+QIhswN
-         hHSt2YXciI6ENTH3kSsgztc270028roZLy9B48b3G3l+CoP2afGY45UjTsh4bctMFTA4
-         VODDEIe85EDFvvTkme74U75ihwnI1ydV6e5nznaE2LNftNAilQHqmZ00ShxYh+6bp8XI
-         /JvChzPKmW9U0qkaqgGfzT3gs/MvAdO4cVl+k2KyJ0BE8ICaemYfKEASufXQoNA+FwvD
-         uLfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjE7yCfjqTUS9IHAhE9VQ5mnZeR17kTUkXfIGFmL1pKK2UE247SMD0MtOGilX70qhxOsJyXkgH10lOco/ClsE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRxxxHwnP/cpdt3dpyZUmA2gZY31os3F8qKXmsPk3cdHjcewRm
-	KY/I1j8Eq8B8lnOnWa4SrObgFXkP0zpQqm7OQIYw0HP8lOuNC8vYo+tUWSpFa73qVhVeGoe+if9
-	M4M0Z3q0G41iQzA==
-X-Received: from wrvs8.prod.google.com ([2002:a5d:4ec8:0:b0:4ef:6c6f:22f])
+        bh=dm08kz+Wewyx7IfsW6xoYFP1Px7ZyKcfBWHSvC6WWwc=;
+        b=CtBf64jzd9DeztaddUZZpDIyoqBP0u9/FT/Tqf7iJsinRpoktQtXs1ZNfc+5tKh5rt
+         QgF4F4EHqgPkd8LJNyYO+4HNo0iAYlff62dXl0++WXuQNiBgB1h5eOPHTE6nfCtW9ZFi
+         Sl2fp8Lu7BcMEqhEy1MlkMlyd3Sh9hxYt6o8Z4/EEBLgxvKPlEOEgVr332FQ5X/yaoEc
+         wsoJuOJZ+bSvhQZDQsztM2n3Tzo8MFFL/nfNaUmHS2AR6qkc2beU04hTyBaQlMkJJi+y
+         cXO/wGN/Hsm45tbYnmEv34jvi+YKyJkF+IsWJ0imicmF/HlF9C/NPAlQZw09z8KmEcxf
+         4c6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548888; x=1799153688;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dm08kz+Wewyx7IfsW6xoYFP1Px7ZyKcfBWHSvC6WWwc=;
+        b=Z6xUaPyqRokaUy+e1O5W7DIRaIBWik4eY2PSUivwlvgoc8wUddasjxWlf7EMpvJk/S
+         55TuwNtJKusy3KtwaVbPvpCKrahjPuyou4KKDtEWUEgIf36H4Vs5bCAZgAWvBaH55IsX
+         qtkHbToRboqzRAHUfb2+K6mx+4QwtvgPtopaPFAXKjfN0uC7YlDT4pYwNWbP/hqWxlri
+         jBr26iBbIfY3Va6ODbAF0oF+FLsmC2SlnbIcjGmAsRNr5ZLZ+EWNCgcmEXMV2zoj9v2Y
+         m5eJXd1DL6SNwPSzpQacndzjyxy/dk3gtH+ulLHlHcV2YDRKbqgp8s9rq5zBtJNALxIo
+         TThQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBKRXOwz5GqUdxftf1HGyGdnJjXOJkjh1Iczz3wJQPcFol2zXkTaNVvTCevaWFAHiMYTgdoHl3pFcuOhftFZo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+fGESo/UvrLxv05WliprU234gwMxUzBsT/jPIXEM2Q/X3PGKE
+	/nGtBFYerDNiwJXeKz42K9w17dz0RowYwse/CTWworUlLONnC+ZchS+TJeV09XxfHSbUpC+serJ
+	mh9myXdedD1XC3Q==
+X-Received: from edpm26.prod.google.com ([2002:aa7:c2da:0:b0:6cc:b30e:6c55])
  (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr398408185e9.8.1798548886984;
- Tue, 29 Dec 2026 04:54:46 -0800 (PST)
-Date: Tue, 29 Dec 2026 12:54:15 +0000
+ 2002:a05:6402:1ecf:b0:6d1:acb4:fb98 with SMTP id 4fb4d7f45d1cf-6d2ffabd01dmr12195052a12.14.1798548888165;
+ Tue, 29 Dec 2026 04:54:48 -0800 (PST)
+Date: Tue, 29 Dec 2026 12:54:16 +0000
+In-Reply-To: <20261229125417.3639792-1-smostafa@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261229125417.3639792-1-smostafa@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229125417.3639792-1-smostafa@google.com>
-Subject: [PATCH 0/2] KVM: arm64: vgic-v3: Fix missed irqfd resample notifications
+Message-ID: <20261229125417.3639792-2-smostafa@google.com>
+Subject: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not
+ seen active
 From: Mostafa Saleh <smostafa@google.com>
 To: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
 	linux-kselftest@vger.kernel.org
@@ -86,34 +91,101 @@ Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
 	joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, 
 	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
 	suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, 
-	shuah@kernel.org, Mostafa Saleh <smostafa@google.com>
+	shuah@kernel.org, Mostafa Saleh <smostafa@google.com>, 
+	Punit Sharma <punitsharmas@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Punit reports that level interrupt latency in VMs for VFIO-platform
-has regressed after
-1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
-due to the new deactivation logic.
+When a level-triggered SPI is injected into a VM, the guest can ack and
+deactivate it within the same vCPU run. This raises a maintenance
+interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
+vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
+in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
+calls kvm_notify_acked_irq() to lower the virtual line and trigger
+resampling, so that VFIO unmasks the physical interrupt.
 
-To keep this short, patch#1 has the details and the fix.
-Patch#2 adds a test for level interrupt resampling that would have
-caught this issue.
+KVM decides whether the interrupt was deactivated with:
 
-With the test and without patch#1 it fails:
+  deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
 
-$ ./vgic_irq -l 1 -e 0
-==== Test Assertion Failure ====
-  arm64/vgic_irq.c:715: !ret
-  pid=292 tid=292 errno=11 - Resource temporarily unavailable
-  Missing resample notification for SPI 32
+However, the LR state is only copied to irq->active when the LRs are
+folded, so KVM misses that the interrupt was briefly active during the
+last vCPU run. The notification is then skipped, so the virtual line
+stays asserted and KVM injects the same interrupt again after each EOI.
+This repeats until an unrelated exit, such as a host timer tick, lands
+between the guest's ack and EOI and lets KVM see the interrupt active.
+Until then, VFIO keeps the physical interrupt masked, so the next
+device interrupt is delayed.
 
-Mostafa Saleh (2):
-  KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
-  KVM: arm64: selftests: Test irqfd resampling in vgic_irq
+Also treat an interrupt as deactivated if it was in an LR that now
+signals an EOI maintenance interrupt. Emulated deactivations, such as a
+trapped DIR write, still check irq->active. Add an argument to
+vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
+is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
+another vCPU can load the interrupt into an LR in between and cause a
+spurious notification.
 
- arch/arm64/kvm/vgic/vgic-v3.c                | 16 +++--
- tools/testing/selftests/kvm/arm64/vgic_irq.c | 65 +++++++++++++++++++-
- 2 files changed, 74 insertions(+), 7 deletions(-)
+Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
+Reported-by: Punit Sharma <punitsharmas@google.com>
+Signed-off-by: Mostafa Saleh <smostafa@google.com>
+---
+ arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
+diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+index 65b77fb35be3..38cd21171bcb 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-v3.c
+@@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
+ 	       !(lr_val & ICH_LR_HW);
+ }
+ 
+-static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
++static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
+ {
+ 	struct vgic_irq *irq;
+ 	bool is_v2_sgi = false;
+@@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+ 		/* Always preserve the active bit for !LPIs, note deactivation */
+ 		if (irq->intid >= VGIC_MIN_LPI)
+ 			val &= ~ICH_LR_ACTIVE_BIT;
+-		deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
++
++		/*
++		 * The guest can ack and deactivate an IRQ between two folds, so
++		 * one that was in an LR may never have been seen active.
++		 */
++		deactivated = (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
++			      (from_lr && lr_signals_eoi_mi(val));
+ 		irq->active = !!(val & ICH_LR_ACTIVE_BIT);
+ 
+ 		/* Edge is the only case where we preserve the pending bit */
+@@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+ 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+ 
+ 	for (int lr = 0; lr < cpuif->used_lrs; lr++)
+-		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
++		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
+ 
+ 	cpuif->used_lrs = 0;
+ 	if (!irq)
+@@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+ 		if (lr & ICH_LR_HW)
+ 			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+ 
+-		vgic_v3_fold_lr(vcpu, lr);
++		vgic_v3_fold_lr(vcpu, lr, false);
+ 		eoicount--;
+ 	}
+ }
+@@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 val)
+ 	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
+ 		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+ 
+-	vgic_v3_fold_lr(vcpu, lr);
++	vgic_v3_fold_lr(vcpu, lr, false);
+ 
+ put:
+ 	vgic_put_irq(vcpu->kvm, irq);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
