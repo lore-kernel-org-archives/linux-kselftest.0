@@ -1,83 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=138.2.182.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526332;
-	b=VyefbN/7Gfczda7791j3XZYLart7vEjlV3RIbZ6als4KJsQ/T+DE0w4o+uec+vVeM5Ii
-	 JmV8RyJZiLT0L0I+CdkCz/XBEW5yEziPZCymkd0bnLXYvPNhAC8Z7pDJgt2KmEwkZ2psI
-	 aop+WOgOClBY0z59kX1Ovz53m3n70D4WtVDIvcAJXEtQ3PuBsIZ6wXUvm62Gr5GBiLsZ5
-	 DkOkVoB46GpK0hi2+jNG+aOcNc/zIYfdjUwn5u/uAJNZDvkQdtgVuuMBJJqMPpsdLklk/
-	 Du0lrU2yTHkAg67MCH35LTjfczQeMKaX8Mcn7CdP1OxbZ/rmUVBsBxj/vLLs4NDuDSA==
+	t=1798530393;
+	b=mIijU6PItEb5qKdB3CyjYGtCHJHn/kacBj2MogsXMlnZ08Qsh1NCdwQiXtFZWQLbol8k
+	 NDq3pbKFnisZVbDpoa8RmYukqjJl5fWfVU5JOyCcyjARvBoR4bCP/64rT0geUQRq91s5F
+	 STcbaub/mi/wZhxburDOJC/+oWoKmwHHNx5+2wGHeeaPUX2MPgfhATYd4jvRbHzROTaur
+	 ztqd9T5eC4NCp6ZLzo2paXwoS+N1A8U8SAqOCKc2/5/4W3xhAyOQ4QiaovH90AtVukVtA
+	 1MiFVvPtPAEjKK+7yyItUPeqZoRpsmLKGs/O9k+AWj8bA5nQsij3prXXLU700MW3JkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526332;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID;
-	bh=HXMYsxyY7DoTD1DL/bh8a4cyAlpD8cLOCCAi4uf68W0=;
-	b=1+ZwgtgXnKUwvMrKnK0cIXMz5w54K8UNy7aRz1srgQiuLW3wKSPtAEy1Yf6ywZ25UJX0
-	 PeduhT/goVFTS3MqJA9kzcL8k9dRr1tnbXRTh+OOKkn0rIjLuNBmIsmm76vLgrKy0TCHM
-	 z5WrfEd1hUjyTxcCdehPkUj4qLlB5QCJelXBHDk7vEVJAFYnfsZySVQeUbaqvL3IDhgnO
-	 fO2+x3M7wXPKxjaCCCvd4yt8ar18SKU4EdaVg0K07oUC6ljtz3Td5Y8AkGzm56Hez2mYI
-	 DyerV9E0yR158QToVJFzBXB8VM0mw7vAEqNQTu9TetKY9ohHleGSAhU8vRQmOG5ORaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530393;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=O3pnskEcRVDXla8NQB3quu9zgsO5f7DHCjaXH2RCo5c=;
+	b=jP0NofGn+TqN/8RlN7pj2X9zCf7ml1jwi4vK1DE9v0BtVM7Se28bHFK7Vggc9QJ0Nx9r
+	 O3ELFMm97G3NrhvG9NFxkYW8cRxGghlhXUck9jHcG5ilEU3bjrDDwNU1bO1P/YgCyXqxI
+	 1A8gGQ78dcSEL2djd4YIn3ChzDpp8PMdp6ROErE5bLhr4GFZqXNWivj+YHnsMJTOLU2Yj
+	 7b5llTUpBgbrbmJVpl+W9sZ1wH1lqdni5qaQ0oEwNr44KUGdhekEhPqi6CsK8Uovx+WtY
+	 MD0uGT7C1BiAvx1KUVq4g9QGwNP0mjXDcvDn1MIL8I4nADIdv6TlAS3XVmjIS4LJw0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=ukYqBDLg;
-	arc=none smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD040606A31F;
-	Tue, 29 Dec 2026 06:38:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD040606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=ukYqBDLg
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSNo2hv279259;
-	Tue, 29 Dec 2026 06:36:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=HXMYs
-	xyY7DoTD1DL/bh8a4cyAlpD8cLOCCAi4uf68W0=; b=ukYqBDLggurs3HT3W1lWY
-	HBGgZMmjTOr8zwJNQgzExOkmJRbioyY9gMnnxhY2TMBR6EacLUMNZuS6IwATZ7Q1
-	AK8UNndlpk2zLzzC905pal88h71+4dXMVRpyWpSy/QoXdcr6nFE+4eMSuDuR0Fm0
-	hKpk18w1vJkPwzSFnAtR9G5QJ9d7t5F+c6ximR1Wj9AxEgCuTTJFJEyHsWStiryT
-	wZdVmhyx5EniYu7C+X34GPQb3CYNTL2Y7mId0jARiYp5cW2yziEoKzhBiLGCUB8n
-	YFlfucxSWs5uDN8F//rjyhaXVVN9sy+pwAFBvGxDA3v1Qhq0JTF2aSY2EGqYQREk
-	Q==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt56rjaxd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 29 Dec 2026 06:36:07 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJKg4114553;
-	Tue, 29 Dec 2026 06:36:06 GMT
-Received: from pssatapa-ol8-test.osdevelopmeniad.oraclevcn.com (pssatapa-ol8-test.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.175])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-2;
-	Tue, 29 Dec 2026 06:36:06 +0000 (GMT)
-From: Partha Satapathy <partha.satapathy@oracle.com>
-To: Partha Sarathi Satapathy <partha.satapathy@oracle.com>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Lorenzo Stoakes <ljs@kernel.org>,
-        "Liam R . Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@suse.cz>, Mike Rapoport <rppt@kernel.org>,
-        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-        linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] drivers/base: memory: Guard state changes during removal
-Date: Tue, 29 Dec 2026 06:36:02 +0000
-Message-ID: <20261229063605.3697802-2-partha.satapathy@oracle.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
-References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+	dmarc=none header.from=ncti-gba.cn;
+	spf=pass smtp.mailfrom=ncti-gba.cn;
+	arc=none smtp.remote-ip=138.2.182.238
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [138.2.182.238])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 667C3606A31F;
+	Tue, 29 Dec 2026 07:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowECGj+tAZTNrn1k1AA--.63959S2;
+	Tue, 29 Dec 2026 15:46:20 +0800 (CST)
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+To: dmatlack@google.com,
+	kvm@vger.kernel.org
+Cc: alex@shazbot.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	jrhilke@google.com
+Subject: [PATCH] vfio: selftests: Continue setup after an already configured device
+Date: Tue, 29 Dec 2026 15:46:06 +0800
+Message-Id: <20261229074606.1905234-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,178 +51,62 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
- bulkscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0 suspectscore=0
- malwarescore=0 adultscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612290025
-X-Proofpoint-ORIG-GUID: BFu8_fOWZjuwadsHSEL5xXuKJunP-rBB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfXz48FDfw+yryf
- 4yvjLVvHaNLS9e93J1PCQw5FCs37NHZW+4LvPL0ZHLO0xK7tJgExvzEwHFCrj0NpTnqK0pgbTqg
- ELRM9t/NMcfsehNRUX5b3A68pDSnttDPkNwKyEA031kXzOit9vUL/eWz0WMTz9L7hWIGdqqtyW+
- nX88lrwdwhvg1a9Cor7BeVphUWUqXGKnerGMVb2q9/6TE65Hyv7bnvC6GvCSTWA5ydxuDCcR+4Y
- qUhNUKMMswD99cH/gZ/UmbHXbQLaRHbwZF6FyN3d9qTwhXJCWWovkiA+O55ooFqg6hZHnRRwTzV
- PqnQfZV+0wQXu32TLNecgmR/cP39qRpiMnx56VTDCUyb6i2X64xHWl9MClsUA/E0URkAiJc2gCu
- JzPyTOdQ3RYfeuH1lxu7RP4WJ9lVEp8QuQcfSjOEGUwrCvwzNwiZ9sO0B2f00LkWcQHJDt/yKRg
- uUM3D4UCFzdFyLW544LJqS4Q600g8lvBl+wtUGeM=
-X-Authority-Analysis: v=2.4 cv=D7DSufRj c=1 sm=1 tr=0 ts=6b3354d7 b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=3I1J8UUJPc9JN9BFgKH3:22 a=yPCof4ZbAAAA:8 a=b2idSU_D8k5VutqvwfQA:9
- a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12035
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX1yULLeybQPFt
- PHcgBEsVvZf1FLQ6u0b5SkbCCmWxQy7dOcgAT88+x8nvtQMEVEZDK9h+NqRu7GDiWs3EV64kwTL
- Eu9nJ1I+kH+6ZZqMWJD4QvZeia40OIG/VeE+8LkA9G8Th0mbM8R+
-X-Proofpoint-GUID: BFu8_fOWZjuwadsHSEL5xXuKJunP-rBB
+X-CM-TRANSID:MgGowECGj+tAZTNrn1k1AA--.63959S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxGryrGw18Cr15Ar1UJrb_yoW8Xr1kp3
+	4ru3sY9rn7WF1xK3Wj9r4rCFW5Krs7AF1rC3yDGrnFgr1vqrWftrWaya1DA343Gay8AF15
+	A342ya4F9rWUGaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
+	MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
+	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
+	14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyT
+	uYvjxUyK0mUUUUU
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMSAmszYmwCAgAAsG
 
-From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
+When setup.sh encounters a device that has already been set up, it
+exits successfully without processing the remaining devices. For
+example, with two initially unbound devices, running
 
-A memory device can be removed by a driver after its blocks have been
-offlined.  Allow that driver to reserve an offline block under its
-device lock.  A concurrent state change then either completes before the
-reservation or fails with -EBUSY afterwards.
+  bash setup.sh 0000:00:05.0
+  bash setup.sh 0000:00:05.0 0000:00:06.0
 
-Add helpers to identify memory block devices, convert their device
-objects, and acquire and release a removal reservation.
+leaves 0000:00:06.0 unbound and missing from the list used by run.sh.
 
-Signed-off-by: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
+Skip only the current device so that subsequent devices are still
+bound to vfio-pci. Keep the initial validation of all devices intact.
+
+Developed with assistance from OpenAI Codex.
+
+Fixes: fa246a1d06d7 ("vfio: selftests: Split run.sh into separate scripts")
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
 ---
- drivers/base/memory.c  | 70 ++++++++++++++++++++++++++++++++++++++++--
- include/linux/memory.h |  9 ++++++
- 2 files changed, 77 insertions(+), 2 deletions(-)
+ tools/testing/selftests/vfio/scripts/setup.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/base/memory.c b/drivers/base/memory.c
-index 751f248ca4a8..27c71e20959a 100644
---- a/drivers/base/memory.c
-+++ b/drivers/base/memory.c
-@@ -47,8 +47,6 @@ int mhp_online_type_from_str(const char *str)
- 	return -EINVAL;
- }
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 7eacd301f0c7..3847e84cf6cb 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -54,8 +54,8 @@ function main() {
+ 	for device_bdf in "${device_bdfs[@]}"; do
+ 		device_dir=${DEVICES_DIR}/${device_bdf}
+ 		if [ -d "${device_dir}" ]; then
+-			echo "${device_bdf} has already been set up, exiting."
+-			exit 0
++			echo "${device_bdf} has already been set up, skipping."
++			continue
+ 		fi
  
--#define to_memory_block(dev) container_of(dev, struct memory_block, dev)
--
- int sections_per_block;
- EXPORT_SYMBOL(sections_per_block);
- 
-@@ -348,6 +346,9 @@ static int memory_block_change_state(struct memory_block *mem,
- {
- 	int ret = 0;
- 
-+	if (mem->removing)
-+		return -EBUSY;
-+
- 	if (mem->state != from_state_req)
- 		return -EINVAL;
- 
-@@ -360,6 +361,71 @@ static int memory_block_change_state(struct memory_block *mem,
- 	return ret;
- }
- 
-+bool memory_block_is_device(struct device *dev)
-+{
-+	return dev->bus == &memory_subsys;
-+}
-+
-+/**
-+ * memory_block_prepare_remove - Prevent an offline memory block from onlining
-+ * @dev: Memory block device to reserve for removal
-+ *
-+ * This function may sleep and acquires the memory block's device lock
-+ * internally.  The caller must keep @dev alive, must not hold its device
-+ * lock, and must pair a successful call with memory_block_cancel_remove()
-+ * if removal is abandoned.
-+ *
-+ * Return zero after reserving an offline memory block for removal.  A state
-+ * change racing with this operation either completes before the block is
-+ * reserved or fails after it has been reserved.  The reservation does not
-+ * replace the device_hotplug_lock requirement for __remove_memory().
-+ *
-+ * Return:
-+ * * 0 on success.
-+ * * -ENODEV if @dev is not a memory block device.
-+ * * -EBUSY if the block is online or already reserved for removal.
-+ */
-+int memory_block_prepare_remove(struct device *dev)
-+{
-+	struct memory_block *mem;
-+	int ret = 0;
-+
-+	if (!memory_block_is_device(dev))
-+		return -ENODEV;
-+
-+	mem = to_memory_block(dev);
-+	device_lock(dev);
-+	if (mem->state != MEM_OFFLINE || mem->removing)
-+		ret = -EBUSY;
-+	else
-+		mem->removing = true;
-+	device_unlock(dev);
-+
-+	return ret;
-+}
-+
-+/**
-+ * memory_block_cancel_remove - Release a memory-block removal reservation
-+ * @dev: Memory block device to release
-+ *
-+ * This function may sleep and acquires the memory block's device lock
-+ * internally.  The caller must keep @dev alive, must not hold its device
-+ * lock, and must have successfully reserved @dev with
-+ * memory_block_prepare_remove().
-+ */
-+void memory_block_cancel_remove(struct device *dev)
-+{
-+	struct memory_block *mem;
-+
-+	if (!memory_block_is_device(dev))
-+		return;
-+
-+	mem = to_memory_block(dev);
-+	device_lock(dev);
-+	mem->removing = false;
-+	device_unlock(dev);
-+}
-+
- /* The device lock serializes operations on memory_subsys_[online|offline] */
- static int memory_subsys_online(struct device *dev)
- {
-diff --git a/include/linux/memory.h b/include/linux/memory.h
-index faeaa921e55b..f85ae27d2a5d 100644
---- a/include/linux/memory.h
-+++ b/include/linux/memory.h
-@@ -77,6 +77,7 @@ enum memory_block_state {
- struct memory_block {
- 	unsigned long start_section_nr;
- 	enum memory_block_state state;	/* serialized by the dev->lock */
-+	bool removing;			/* serialized by the dev->lock */
- 	int online_type;		/* for passing data to online routine */
- 	int nid;			/* NID for this memory block */
- 	/*
-@@ -95,6 +96,11 @@ struct memory_block {
- #endif
- };
- 
-+static inline struct memory_block *to_memory_block(struct device *dev)
-+{
-+	return container_of(dev, struct memory_block, dev);
-+}
-+
- int arch_get_memory_phys_device(unsigned long start_pfn);
- unsigned long memory_block_size_bytes(void);
- int set_memory_block_size_order(unsigned int order);
-@@ -158,6 +164,9 @@ void remove_memory_block_devices(unsigned long start, unsigned long size);
- extern void memory_dev_init(void);
- extern int memory_notify(enum memory_block_state state, void *v);
- extern struct memory_block *find_memory_block(unsigned long section_nr);
-+bool memory_block_is_device(struct device *dev);
-+int memory_block_prepare_remove(struct device *dev);
-+void memory_block_cancel_remove(struct device *dev);
- typedef int (*walk_memory_blocks_func_t)(struct memory_block *, void *);
- extern int walk_memory_blocks(unsigned long start, unsigned long size,
- 			      void *arg, walk_memory_blocks_func_t func);
+ 		mkdir -p ${device_dir}
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.43.7
+2.34.1
 
