@@ -1,62 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648565;
-	b=PEO2q7IlHQ2OaO+sL+WAX1+RKnC6gkdqcMOYf55HJVm4KzPG2O01vgL/anY+6d0QKvg/
-	 sBpN2HJffR451BGDJ6X8azRs7CpcHpVUWOnIak7CUfAthZhI+PcYn3w04tjtWr7Vq/PVB
-	 L1MNDV10sU4YucLqtUPOjfjeT4Vy86uVM1FtJu35Q91PYiJ7tFmE1lo0ijCRO0rfMKc+i
-	 HhzuDaFIwqaO/E0m8GLcA3Z5KAHFj58wIg8hooPiLq2H8AYogJmO1yBn/ZnveuknwITis
-	 2tjoMMXOf7689lV7nWaKQqf2nXJlBIUGvCt6nLcgoQPZFO7c5Dmfl20ao0I51yn2WIQ==
+	t=1798651451;
+	b=HvZuFdSXmHkUG4fo7JdxkWQOkPXaSrgrkFDH6aoIelWI8zOV+K4Cc4w6vpdDlXYtd6D2
+	 NnfjDYR0gP46YU6EUXCEStMMpPdOCPTnNA8KN6LOaBakJYEq3eJYVW2XQJ2TK3heoO1xP
+	 WVOo2Sz62HIt3npaKmXeHjRIAiNvgbaKARJVGI0Xi3XfknrA8JerwIfEiS2shmCJYgOmr
+	 nvqWrkbH+0BH29EJ1PpMKIlUZUdZozHi5JGNxCDb5OQpWB0hjhTLG5rsReXWY0+UaEsrb
+	 pHO8FDSKSqzs9Sp72c98rKeB+Qy4c8l03CoCrUpsNbFBw4ka73xIdm5/KTLVYMqI3PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648565;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KUqKBzz2aEyFHJUPZD00BNpJWQcoO/L/1M3Vgs8lktU=;
-	b=4+mcGCpWbdQcWtLmLZKj9QpwtVt7iz/GdQh5rc9PXg0ovp4swm10Ry+NqQSQaBJ8MK6Y
-	 eSyATUNtRzB5GWJ1nz4+DJBmeI+xOL6mLq/Bkke7nw/LAl/ChDDOTipVAnXsmoOxZwhO+
-	 AVDCGeWWxp0D3jm01p3athqQ6W7soCms5MkRu0qFUBn7cfZUNPkjd+Wzxlk+o9OS62cGX
-	 uoTzcg/PqoBnsEeFJ1+FgKaYGJRSHr4mHRryDsXYxIb4Q+8X+YSjzEoJ+d9MhK5pVpu0S
-	 qbqolp24m2u0ex+zR92NI/ERRvRhRUZcaLSdlJOYjfzVlyiWUN4YuSJMp0cNBh0vGDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651451;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=vN0ZrH5Nyt9fk/K9NQDka9ldfNoe5f1HOWEjUQ5lfB4=;
+	b=SFbPW0Tq9WregYfIf9KCp9ywfmPk9uFO48dsO3ze2/NH/myZXTifmq8FS9fJt23zLUj/
+	 7GgX1QlxFpZUjcXo1Q9338XGq1/4YplBzzJr7+I2lrGl1jb1NAnoDu+NbvSsgg7aI+wKU
+	 TULb7jdUE15sL34TVXI12btCsL4mWZANkalu/BB4BJ0FV1IoRPj/ivZQVpBAxObwHflsG
+	 Pn52mkeVKz28HfE8NXT7YSA/4iZtS2JhNureVggqIcI/krswc+uESq9jEXxlf5Wapzg+6
+	 U8y3/Pusk7B6GT6ZS2oGKudfEBd9+7UcKFw9WeoCpoMkoujLdFUEqvrFwPeLYX8uhPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VceeIFlA;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x3siiydo;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B94606A31F
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 16:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B94606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA405606A31F
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 17:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA405606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VceeIFlA
-Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xiweW-00DKND-4h; Wed, 30 Dec 2026 17:35:52 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector2; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=KUqKBzz2aEyFHJUPZD00BNpJWQcoO/L/1M3Vgs8lktU=; b=VceeIFlAEdd+X29U4phnMgLWfk
-	nXEMQvrBpS0K/E7NE8y1E0m9S8/YRe0BUborCYY4tRYDSKnQdXAIlTePVXileYdrK0hhLM0d28L8o
-	H1O49nU08pfZyfq83UDwyYmmGhiWBKixcH4OBuiMWZ+KtAyEGT+jrEomvK1eRvy0FEdViiMKUZNZt
-	4SI1pJMCS+7Ll0xuO2V8G/RZtHdeIbaQSfY3SABhgimuASlFbCIfzDiYWuVhr1h+MOdISYNY5V+Il
-	U3UXsC9Yt666viecfHzlod7YUs0UuF4UCQkomMH2QJ2W4SlGj9+LK1rdPewsgj0AuUQbOJGgwVpVP
-	n3SCfksA==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xiweP-0002hb-Oa; Wed, 30 Dec 2026 17:35:45 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xiweB-008fC0-Da;
-	Wed, 30 Dec 2026 17:35:31 +0100
-Message-ID: <6861e5c1-bfc2-4c42-a2a2-82afe3bf2580@rbox.co>
-Date: Wed, 30 Dec 2026 17:35:25 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x3siiydo
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2580883f8f.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:24:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798651449; x=1799256249; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vN0ZrH5Nyt9fk/K9NQDka9ldfNoe5f1HOWEjUQ5lfB4=;
+        b=x3siiydoEimK8PzWczffuaH2j6b+0CqTN3MXqkqPUNom4N9SO++7/RCHvnnYJw3UcG
+         dEh80tj/ghY0Wovq2MnMfAnJpA8WvR9DohmPoD2IozMqbQ2qOQaSwlNIAuTMZUuX7zxt
+         O7iwTdXhnnpGTh9H3pey2z0XoyCkKtDQxVm7X63b4gc7J67LHUsicTJ6d+MQgkv3YEGh
+         fn/9Xr7CoN4nOl3csbZwrFCOp+wDeh8YgKt5mBNX8ylND5TkfinkN5Mi5bATKAZLegNW
+         bwCmlZK9MgdmZS6ZlEecE8YwuH1+2/ta+GnNjiG418ThQs+hfyiwdmB5nBFIlpkhdKwj
+         CafQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798651449; x=1799256249;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=vN0ZrH5Nyt9fk/K9NQDka9ldfNoe5f1HOWEjUQ5lfB4=;
+        b=bRWxk+/CsC3aQCr0cXY87vhIrXA0BOPWBBEhTISQ4ZdPC/pGrO4mi6qaWAQ5STZyRl
+         FOJPSO6q2abJmcZxj51P327HZgpC2KyoBSxJ6zOavXWt1NV2R9FJQgCjudd040YYJacM
+         adsQnos/BzpvuZlgmTgvb37a9Rw1Bb2/sKd6TuRH/Qclz8Bac0A4cY4+lTpleRuqGH0f
+         9tdGYRXkx3XJUU7uQ2mRyx3m0EJ4DX1RI+IPz4vDyRsO7GXjsTKyBxkrpVV0Z5UpR8In
+         0vNBqPHqGkVhOaLHRnqiCYWlDjJvTSQqNl1jsWf5Jo+pMMj0BxrOrN0APHfjCh/UUwqQ
+         hNwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZNZR2l40pOdYRZjcb2SXFJdmA4qNJrokN60rQtm63dBWCD4JZ7/A4/n94fspYsJEd1BUa65BQZiRa3p9fjvg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+4qLDivfWYo7zN6c0WckB/qgxBkkeafsARrsoDELGBVTU0Tjo
+	fU1gRINlxU6tWSwXoKpFESqQm60Q3BQgxxusrBr4oMX9YzmmE5PxCih+
+X-Gm-Gg: AZFdTZcdcH343VsA0aFpQwPw2YpL2diqabLOZ6Iavu7JQFbqC23GEQJK1AuOXXXp2LS
+	wRU4Xl56+F2LK5rs2uhcG7j1BhnPvbMo4NmUtGp6igHFlhOnwBY4sGDOySfx5eEjfUo8IWzE2kO
+	2YSkgmK1MXQjhEmNs9U4XF3ICKbIu3iIyJZC4pKKZpom9V8b8sMFMDoxQeKNym81gdkA97gpJ5D
+	dd/5ZxG5wZOIKlg/xJMcTGVKyW5+51FZaBSEHden9tDsq3Ei5H5dJ44Lhe+WoTVzT+3BgJ+SFfc
+	lyntIyodTNIxo/VY9EwzwjgyA0mPvhhMkmtwACh5nmVIESVFJGZYORf71EMKQI5pFE2r+jKxQxv
+	HwYcotTjn2oVo69BS9IbnReyUogcLR/wI2PCZrR8U5GKfl8PAunkQvdC/7C4lCk8fISOqoyrkg4
+	tDTjoFu5Cqj3Y6NYIpgYTPU5zOLiMuBawetRQxVfNmBgZq7HNnx44MDGbFL0SYClWwK+IGccYZF
+	ID48eVYZOe3pPsWi2FiIqcc7Uy/PLS7lx1YQgLsfWQUrehN+Mt4nJQQM7gS0H+eaOgoNK7wrlQu
+	Zp22lTVz1MIsAWiodF2Hr5g+sIWzq+/JNw17iehWgWp6F//yv6wcYSUqQO8zDdbJPWXyutVk8AB
+	K72O5qgPJODg0ltkrMNtizbXLhRCJ2gC+
+X-Received: by 2002:a5d:5f83:0:b0:4eb:b329:ea72 with SMTP id ffacd0b85a97d-4f00ddf4d7fmr46448167f8f.21.1798651448838;
+        Wed, 30 Dec 2026 09:24:08 -0800 (PST)
+Received: from [127.0.1.1] (55.red-83-35-21.dynamicip.rima-tde.net. [83.35.21.55])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm47560000f8f.35.2026.12.30.09.24.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:24:08 -0800 (PST)
+From: Antonio Arias <antonio.arias@gmail.com>
+Date: Wed, 30 Dec 2026 18:22:41 +0100
+Subject: [PATCH] riscv: selftests: Skip pointer masking test when
+ unsupported
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,49 +92,64 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net v2 2/5] selftests/vsock: make terminate_pids()
- synchronous
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- "Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261217-vsock-ns-loopback-seqpack-v2-0-27b740ab40e6@rbox.co>
- <20261217-vsock-ns-loopback-seqpack-v2-2-27b740ab40e6@rbox.co>
- <ayxMjdPpS8euv88v@devvm29614.prn0.facebook.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <ayxMjdPpS8euv88v@devvm29614.prn0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-pointer-masking-test-skip-v1-1-aad4b1bcf993@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOA9NWsC/x2MwQqDMBAFf0X23IUkDSr9ldKD6FMXMYZskELw3
+ w3eZg4zhRRJoPRpCiWconKEKvbV0LgOYQHLVJ2cca11b8PxkJCReB90k7BwhmauGLlH5ydnjR9
+ 7UO1jwiz/5/39XdcNG/fV2msAAAA=
+X-Change-ID: 20261230-pointer-masking-test-skip-8e74d2104c8e
+To: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>, 
+ Samuel Holland <samuel.holland@sifive.com>
+Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-kselftest@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Antonio Arias <antonio.arias@gmail.com>
+X-Mailer: b4 0.14.2
 
-On 12/23/26 23:34, Bobby Eshleman wrote:
-> On Thu, Dec 17, 2026 at 10:33:46PM +0100, Michal Luczaj wrote:
->> Cleanup kill()s socat and returns immediately, without reaping it. Between
->> the signal and the actual exit, socat may still hold some shared resources
->> (e.g. port number), so the next iteration can fail. Fix that theoretical
->> flakiness: wait for the process to exit.
->>
->> Signed-off-by: Michal Luczaj <mhal@rbox.co>
->> ---
->> Note: one unusual user of terminate_pids() is `vm_ssh ...` cleanup in
->> check_ns_delete_doesnt_break_connection(). Should it be handled solely by
->> terminate_pidfiles()?
-> 
-> I can't remember exactly anymore, but I vaguely recall there being a
-> reason for its usage of terminate_pids(). Very possible
-> terminate_pidfiles() would handle whatever issue was being solved too,
-> but not sure.
+Pointer masking is an optional feature. When the kernel does not support
+it, the test skips all the PMLEN checks, but then bails out with "Failed
+to enable pointer masking" and is reported as a failure. This is also
+seen on real hardware without Ssnpm, such as the SpacemiT K1 [1].
 
-For "vm_ssh ... &" terminate_pids() sends signal to subshell that executes
-vm_ssh(), not the ssh itself, right? Subshell dies, ssh gets re-parented to
-init. It terminates later when qemu goes down and connection is lost. So I
-guess it's all good after all.
+Query PR_GET_TAGGED_ADDR_CTRL before setting the test plan, and skip the
+whole test if it fails with EINVAL. Failing to enable pointer masking
+when it is supported is still reported as a failure.
 
-thanks,
-Michal
+Tested on QEMU: the test is skipped without Ssnpm, and all 61 checks
+pass with it.
+
+Link: https://lore.kernel.org/linux-riscv/20261201181104.1436476-1-frederic.mahe@cirad.fr/ [1]
+Fixes: 7470b5afd150 ("riscv: selftests: Add a pointer masking test")
+
+Signed-off-by: Antonio Arias <antonio.arias@gmail.com>
+---
+ tools/testing/selftests/riscv/abi/pointer_masking.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/tools/testing/selftests/riscv/abi/pointer_masking.c b/tools/testing/selftests/riscv/abi/pointer_masking.c
+index 2d540af7b558f0d39aa5cf8399fb0b1ba9d98a85..06083c5f00699eb8b17739996aacce44bf2658b7 100644
+--- a/tools/testing/selftests/riscv/abi/pointer_masking.c
++++ b/tools/testing/selftests/riscv/abi/pointer_masking.c
+@@ -336,6 +336,10 @@ int main(int argc, char **argv)
+ 
+ 	ksft_print_header();
+ 
++	ret = prctl(PR_GET_TAGGED_ADDR_CTRL, 0, 0, 0, 0);
++	if (ret < 0 && errno == EINVAL)
++		ksft_exit_skip("Pointer masking not supported\n");
++
+ 	for (int i = 0; i < ARRAY_SIZE(tests); i++)
+ 		plan += tests[i].nr_tests;
+ 
+
+---
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+change-id: 20261230-pointer-masking-test-skip-8e74d2104c8e
+
+Best regards,
+-- 
+Antonio Arias <antonio.arias@gmail.com>
 
