@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663176;
-	b=yCWmkX/nFi4o/OjTMmiRHfYkQ8f4TbJ3IovrcRGvFEMmcXDWz1vycJ2D/REtCwFxjGrN
-	 aAGgGRm5PL1To5GgbCMgwvXYrQKzsPSqIYV/3CNOQTSXabtrV0eKLJVsr5WwZ543wP5GI
-	 Qu8OOLrH7tc8Cp6+I/v8u/GJovbXXmyw0Krd/V0n9G0Jaz4gE9ltiU5PPkbmOjYfeCBzy
-	 /zf9uSOZIzye4MhUgI6GRZ5lSWRIBB5HijiEQuACk2e9yAlZrPKd52BtV15BqSUnuKWpO
-	 +F+F44EeP7i8xvLctjhzLq4/DMbfxHUZMbIN0aalyjC5bFdTPBqtMJ/h7mC6typlViw==
+	t=1798663267;
+	b=hush+RKjU8YUtITleqG4kOGetRY3ety55ATQqWaxh/8NHHUUXqcCG9vgz7E9dK/pMV47
+	 tjluqRk6Uw5jWyLNuswkKerj/6TkDgp43FagLs4FbXrN1mYDNygSZb8Uvgwvwkpgp18zp
+	 WmjoqT1RkH9zGFq/P8olA4C4kRmedTxMH14Nz+DIeFF9uchZasD+nM+1JINij8Wv8DkmW
+	 tH40IDsowoxQe9FHQm8hIwRAm6GhzhrgppKAxZaioTHApzVSTDCNtwAKkyljaVD+b7XWo
+	 AZU/ArZ+o3Vl2aVpqh/kjWvul+LZsKS39Yk8SbTKxfsLtSopTYTULP4J4LVg4hT2iZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663267;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=duzqOpP9tJxnITml/JG4DQVoAOTAy/tOnq9ax8jZoHU=;
-	b=5RnAfT6JHdh68ZsnAF8ZOtIMf1V87/6dO45+zYkAAPi1uSHF1gW4j/52F+wCkOPVhzyB
-	 6r53zCLurfBVXOd2t/yZCQkktHu4ukPQH/jd172DEFSui9JkEmiTgQAQU/XIx40KUbm56
-	 /xp2HvsiCljamNAIFkFs7tD66rwN2Z8zIh1X3PTEO5v90FQZs2m37Z1G+JDnX/D1kiFyG
-	 VK9WiNPvxFeCa41RIAXsaoXgfp/R1DxUAnzaiFJmQ/32skbWgHsOUPDPqa6KDYGeSwK1l
-	 IWVJME7ExSTglSmtkYumQLXZ33QR+kw+qbnMGVjEcuNg8xErG6ARVGex2XVsg9/Da7A==
+	bh=Y6VwuffeyzM1eDnFdQ1ex+x9v199QM+Vz3eNPyFG3gk=;
+	b=jh86hmd01ZY2OOrG9pKC85Pwhq0quBPwKe4zzBVGzw5SDz3v9t8S7N5+w6qJpcDjYeNX
+	 I+D9qKHlYdX1b4k6Q9JAtehs7jeBX4V1q3fPY8DwDxnthS0HOtr4L/6GdmGZDDqRwftYI
+	 k1slohDA5sGimjf4iY2/zJ5UcFSkfSeLgOJ7Zu+GIDKODgySV0ZVvGd6WvIeVWYVQqaMN
+	 pCa1pqPH42fBh0IrUYRArijTV1LnHMdLsv2p8es3EI9vWlhTwftnakL1OdTI7A9YwqZDh
+	 MDDs4PY4LRRDfdCyOA3wKNeNJm72mA35Ofz5ScVuDyvirvgzygUSGJco8WjoId8Myxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpSvKfSo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqYPljF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F802606A683;
-	Wed, 30 Dec 2026 20:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7A6606A31F;
+	Wed, 30 Dec 2026 20:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpSvKfSo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C592E1F000E8;
-	Wed, 30 Dec 2026 20:39:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqYPljF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E822F1F000DA;
+	Wed, 30 Dec 2026 20:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663176;
-	bh=duzqOpP9tJxnITml/JG4DQVoAOTAy/tOnq9ax8jZoHU=;
+	s=k20260515; t=1798663267;
+	bh=Y6VwuffeyzM1eDnFdQ1ex+x9v199QM+Vz3eNPyFG3gk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bpSvKfSoWDZy8p9bj2pKuhW1yU5gcXzxzVP6s16gHY4R07wVtSn79bgpI2XoUrkKu
-	 UirJvFZKNqznTCGVi6ZiRfrgXoFSHxJVdeQHTf5Zaq8L2095nK1FmitH63BaoM/TBO
-	 SXyytheZR6qdooymcModycpm0GqV5xrFBuNtZHa2AG3NZXDqlC2cqsbs105VP6ljGi
-	 kfB4+84kuaQP1Fi8Dr/zFlHjWGiB+jzE0OL0YOv5o3PmpzC1ZaDCBFYaUKKm1Hv+fB
-	 mt3rPsTBqlPhtEadglUVRm4WW/4WvdeOVnYU1c6mSeuk7vvONQWnrwGuJJZFbrplYQ
-	 zQqdAaN4dp3iQ==
-Date: Wed, 30 Dec 2026 12:39:35 -0800
+	b=LwqYPljFJEtQb26/y9o5w63R+BIo4MnE6gF4KOSra9f+UdPAlVG48xobQV9EeRu02
+	 6oXj/0zts/i+XJo2r4DCSMr7VR80GMtCVYhP53fPkjXBvODoAFoaiDRcq6ZAj6c/PG
+	 qdAp4BT+9rSx9/WyxwfhFT/xLRe3uX4cHVXioBYfO0rkqPpHTSPEWB6OFQMfqK7T/D
+	 BcUfZtVHpRuOLyt286QlrVdXea6VFG+uH/TO2d4ff0NLSXS18oL7qjaVgqVqGrvzbg
+	 m/IhaqluWLH2q5oT1b7kmr97289xiCHZFiEB6AUPCcEEzNFHC6a1khvNicZgpyo3gj
+	 Iz4ZfjalnKLAQ==
+Date: Wed, 30 Dec 2026 12:41:06 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Minxi Hou <houminxi@gmail.com>
 Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
@@ -50,12 +50,12 @@ Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
  matttbe@kernel.org, pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org,
  stable@vger.kernel.org, tgraf@suug.ch, willemb@google.com,
  zoltan.kiss@citrix.com
-Subject: Re: [PATCH net v9 1/4] net: openvswitch: read the datapath features
- once when sending an upcall
-Message-ID: <20261230123935.3f78be55@kernel.org>
-In-Reply-To: <20261224065246.3615325-2-houminxi@gmail.com>
+Subject: Re: [PATCH net v9 2/4] net: openvswitch: do not record user
+ features when the change fails
+Message-ID: <20261230124106.5f013ed0@kernel.org>
+In-Reply-To: <20261224065246.3615325-3-houminxi@gmail.com>
 References: <20261224065246.3615325-1-houminxi@gmail.com>
-	<20261224065246.3615325-2-houminxi@gmail.com>
+	<20261224065246.3615325-3-houminxi@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,19 +68,9 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 24 Dec 2026 01:52:43 -0500 Minxi Hou wrote:
-> +	/* Keep the hlen decision and padding test on the same feature value.
-> +	 * hlen is the number of bytes skb_zerocopy() copies into user_skb's
-> +	 * linear area. If the value changes before padding, pad_packet() can
-> +	 * extend a nonlinear skb.
-> +	 */
-> +	features = READ_ONCE(dp->user_features);
+On Thu, 24 Dec 2026 01:52:44 -0500 Minxi Hou wrote:
+> Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> Link: https://lore.kernel.org/netdev/998d522f-e61d-420f-9834-6bdcbaab1361@kernel.org/
 
-Would be great to get OvS maintainers ack on this so lets respin for
-some nit picks...
-
-here: I think you should drop this comment. It's obvious that we're
-doing a READ_ONCE() because the value may change, and usage of
-the local variables indicates what flags we need to keep consistent.
--- 
-pw-bot: cr
+I don't think the exchange here warrants adding Reported by and Link
+tags to the patch, it's a distraction.
