@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603520;
-	b=4yyrlaKFvVlM8OJC3mrU651IToS57Tl7BHQhyTX7aVo9giSzd8YwP1tx8TNwPyrRF5zR
-	 kjvLRTViXcIqUW0RhfODHIJDkQczCDWEc2otrwpkkLYYv/9vtEo4HuALP9NXTUYpYqp4e
-	 wpq5JWjuKkJOtd/G/ibhYxpsTvt+nTZJR2ZCT+8FNlNWVRHAqTdHL4Zh7B94tVYQTVMS/
-	 3K75roM/7FIPvIoNC+UFwJlSOxHQdUC9IeCN0Eup8T0WmD5JzXaVOGjy7XABs1yWIdARk
-	 84GhFhUMQLlrAC29jeGZQ3seFksnwpHEutQi/pS5Mjnq2/QtbMZLLizDDaKTMzo4xDQ==
+	t=1798603525;
+	b=4VjZZHuIEBkEOZRO6IOxe0N7nyKmo8Tkve5RPKZlw7eCksxMpVxfNK6xfWWn+aojpHjf
+	 8KPJGPSeGuSTKPFb61nlicxOBWasiBKHKbMloyIuJj2hElkq4uw5pi497jQhRuKyTfVJz
+	 syMWPd1PbsETj0xoCrw+mwx1aMrWDB1hCATkRvQ1Wq2v7nBpH43ged+0HEboLa8V6Mn+l
+	 G5z6aTj8/ljUiblxJ2/SuoAzJolteqySifC7lm+B22vAaonH/HsSH0nJJKXNhc0nfoKKK
+	 Cf489BHYMQUa4qlR4+UEU5RC+FdGbz1aTEa+0GnnMhWkaTqdeT3WICFQmupJ5CIDYrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603525;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RfYoGZCHBoBJfqnZNPf4Eos+0WzRlfCMZ+vCiVET3e8=;
-	b=QbmWt6XiUph3z9pWcjvkz0xjvjaJ/iZxnckf6aRbBwVEQthzDmolYfeP/7MQuBrMv9JO
-	 58Df8ZBM4hg3a9rxR6yzIXoeg4zsiG7fvkDc8Reou+ZMiCBt2TebVuFwqzuajwRGNC5aS
-	 xV48IUE6LcAhLUcM6h08UI39GDSrR/uSs2nN/o2tYjqkd4JuLK9eYoukISdWjErTuu4fj
-	 reOXJ97iiiJDPcNl1O57jiOTpmXYRvM+kzQhsrAM7JSewV/QZM45o6K5E2nS2uDXHe4CR
-	 WoDKCeL0KNzEILa4g7igo93zzmOx8jlnfIWFPzr6B0wbuzwNO1sz+WoQCZ/mHk0xO6g==
+	bh=rsza3egzVS74scovHd2yJ2srLhMufo7W+q24bCwn9oE=;
+	b=X76/lAqH26sXZ6lG+FtnNUy2Lq85E7M2aMZgVDQ787fotEkSOfuGp4fgPqst5Q+lk/lK
+	 fKLtebeNgURsFNYn4bFItTmlXJdr4r2TzCh7Fu68m0WgcrmbIp66QMu1odLcaV/ugVbr9
+	 Pa7t0mpeGf+1cVjD3wULkkQOkV7fzzWGI8toz1g7dvaay8DqhE6U68D3rnZdvuNJ/L5k3
+	 whRycasBCc3vI4YYoqQcUZ/JpoqCRXUIjh+e50SI76sGN6nuQ83aAwa0fPW6PDqgGDIOB
+	 TpshcTj5ZyO5pWydAlwOMR+ifCnGE/Game42vNlSelegwEey0tlCJDdCKKDjknHuovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z/8yB7g4";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFeuAgJw;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552C1606A335
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 04:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 552C1606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA850606A31F
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 04:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA850606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/8yB7g4
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa699ce1cso11475867eec.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 20:05:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFeuAgJw
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1d854b2c2bbso1145974c88.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 20:05:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798603519; x=1799208319; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798603524; x=1799208324; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RfYoGZCHBoBJfqnZNPf4Eos+0WzRlfCMZ+vCiVET3e8=;
-        b=Z/8yB7g4MEPifORprZPYKjzhz9EnVvc+SCFQHHPv8uLIChHfF6YK6zNbxAcd715lHy
-         2pjnowyObCNfJOi37Qgge8ViOiYS7RMsagkwQhyrCsGZJwtLS3RU+sI4COq93kxSWiNG
-         FzGHPDcErK1aPzF2H/gwBDwLTxzXAuervZzaj3qUYNt73UoLnmIVaEINLk23g9oj83zb
-         eRwc3ZcV90VZ9IIjzbELWNtVTKwfQ22LmqNK0k/iBL6nyhaTR938rni3AWP1ptqbIzXb
-         U66PMrMdI7qYoDifv8ncnkxeTwGCCjK/EQk2YBmV4lv2Ike27cHa9JyQgpTO2Wg1L5EZ
-         9bFw==
+        bh=rsza3egzVS74scovHd2yJ2srLhMufo7W+q24bCwn9oE=;
+        b=kFeuAgJwNCtlaeyumy5PEKDUehrnP3gltiNYKAuPTgE8R1tlyoAZPhPLURYAajM+y/
+         wCWlV16PSOjJYHXF0oz2Mzt7mnUB6JThR504lxeXxtXP+MGEu4t+31lqXfyJI2yggEEJ
+         6z9lq1KRajjBp+pEpe1vywdMjkgHvmi6w4O9t3F6Nz6tPPA0uThqdYqxT0uTnOYmRSqm
+         LieoHhQ3wWQSHC6MoXGy5nvboI3Ug/RRYJ5ojvQhf4tcS5uzgwBGoi07/uOhWiSn4Skt
+         JiOihj5mzs33bTGonmih0scQzs5gOOdxEjq/kQVXOqZSBl4zC8+wRQX8b6+Tf0AFJhkZ
+         yw+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798603519; x=1799208319;
+        d=1e100.net; s=20260707; t=1798603524; x=1799208324;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RfYoGZCHBoBJfqnZNPf4Eos+0WzRlfCMZ+vCiVET3e8=;
-        b=fCzkTlCCqPThKyc9SwGtJKBOvpGIrRvNQRGtvaimCRw0R4s3mOScjaNmFfj0Y3Svu4
-         Kv0QCSNvoHOAhxtrdMngzgEyTC5YdcazeENn8zqsMFnKElAOtmCyeEDoomh+CIkhTKkB
-         vknHtd0CEBPocV2i8QNzXMF3RsDlmUyv59kF8JNz7mC7l8IIpP3ZkJvUcvBp3ZFyXBdH
-         uu9a0iAn78xsPGL4Jv0Loa+MMiR0VGHk4q1abWF0Qr9qcSJsm5YsfVVXIuvvGmmHNSse
-         GNURhsH+NHBRfa43Cz398We/91LAAM2FLCUZ2LBOutVx8zKQkcmTZtzq4bUBMmHwwiOd
-         H+cg==
-X-Forwarded-Encrypted: i=1; AL+hErHTSKgPT8HzqbRR/8qzSr3DC13JL7KxXDjZT193fRIV8y42uVoksVvZna8yyb555n0RCibOZM5pCr9jLAYpZT4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcPBhn4Ys+GKORHr4t3hGbFit2440BWVO2RUt+NIwua5fUBAH2
-	2s1DEkFyE3re8xigxOAyogyJkKZAyjcEzxNHxUW+WhBfrYFZliudGvkU
-X-Gm-Gg: AZFdTZdzpE5Q6beTOTMRWVeIINK8LRbPfBnTGhw3YYBT2N1OWLHTHxEhin24pyyQznI
-	cgn3eH8xNGXYaHK5ZHILDwBQTxqgtyljHc1S6EPWKbatyDSpwfOHGk1MKBcGlVIzD3zdAdsIXGg
-	3Mprf5Y8CNz/HzzEMWjnU8nsYDZ0ThoFDCEIKcXmr6TSfqPU91fdwEBhi92qDR3H3Ve50PsFobO
-	DodmbEUzhYlZ9kMiX37bVsTlzMRnoLGrYGeTTQWj+mCR1fsy1ttWjuoBH2NThPq6+La6k3MZI/S
-	6Bsmk5G7LOvSI9pP0meq450aee3+UfHdw5bfcxjGS7pLFAq18VMk0jtscwdNcwqm7XIL/dHM9C+
-	cOH93KrQ/P4hH3yi4FnvrTHXHeeTfjlHFjJDps4x079p3sTYsg/Rp+1FHZPbMOJ905Kpk1Ci6io
-	K0XuJnMnDTq+0e5veOHeiZZN/zGnEMxB/HMprlkiL7FtZTXW09dgy+s8fQQXASNYZ4Gis9keVjT
-	+TRKLSSZuNmRAs+r9f32JdyjcvezDHqVeAoNx1x942Zib0rzGS9/JRF2tQH5LcamWEyoiQBDqFJ
-	B85QWRVPfU//SPj2yF4OiDkg5RYW49GsI6cyz6VUfuO32Iic4VRDQKpq52Y0lDizLr0qqM5kvNh
-	PnuxFCjngoUl2Huge3Lw+OeFI6Tn0fg==
-X-Received: by 2002:a05:7300:fd09:b0:38d:185e:880 with SMTP id 5a478bee46e88-38d185e0cdemr26688764eec.25.1798603519344;
-        Tue, 29 Dec 2026 20:05:19 -0800 (PST)
+        bh=rsza3egzVS74scovHd2yJ2srLhMufo7W+q24bCwn9oE=;
+        b=Ea0PysLtmnx6uJSzG4KdxE61Wup7tU3fbcuU6P7XUz7i3QlQBIHvILlCjHkMPgAvkH
+         hmxytUMkZEMpl3aa/Cb9uf55joX4aHJ58dbwZSkJ0tdNmFxuYOIoedeykchXwVcfDgrn
+         C+ORQg2mXjmwzneU733QKMpSDpQTZMLW8DSb9E6cOLW2jw1SzL5eaGvYDSCWH+hERDgE
+         Tsrfl/MeBThZvXFOFa3EbPgGfFxP/3oaB66oKxP+cLk04xI2qbuHsMNmWMbc5HHCD94D
+         mOhYtHMI4Qw5DVaf0QI5QOq3n1WxH9VtUDvr7nGqRdd9b79wPKlh1PJ1/Tdxuo+bsJW3
+         +RXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcYmWaOp0Kp4gjN///raKoTlS9tNP18T6tMnEZa+RfLBaNOThYVFzQO4w7JqFlJaQHFKX1sFIu8H6jQ4d9vXs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgIemDt6CoTvF/wZ3IA1RlIiKO8aw5NN9Tpte9dnOkBbNpMDNp
+	LkNK1KNI8iuixw+Nbz7owsNm0vOB94g+0TTlZrDsWJVIYat0K7wOwAAY
+X-Gm-Gg: AZFdTZf9w5uwA/dLGYj61FdQ8mDQaxZvlNmwuRZIxPQKMZvNLPmLTBgV7XZgN1VE3My
+	HEi68wQ0lZ5hfyOxRpW6+G+egis4f6NEQvO3F80HG5VtK/b/23qMksX9uQ4lHI2veRvql5Bmlzn
+	ayT4+jTYXle1S+UmVeGCFBUpRAHkoEOkkOf1zsV9BPE43MG9lZ8LBXAOz0lKou/ELnjXX56zFkR
+	dvgQpFphs/RFiWJ54/ttQlmdEnRm6WBbR+UOIOitn1iSI7bWNncsKy/KQ5RE5sp2SFr8lpCN+ZH
+	hCpft/0OpbFZrSWunjPeXy/MjzDnEqM4dxItVvdLLNHVLdcuiixWN+A0qjrMWCiMZoCNu/sP57g
+	EsFhbPbFQXLqarDL0rmX5GGghWINvwYOUfp7pZiLtPrAihfR0aGxNLOKMTcLjHH/5NjxAuikk6v
+	CfEgjuMZMovwhNZ+R6DqMN7gVHnZ2PhR4dDWyDDZOHvlQ2tVVNFbjxTNDVuVhTjVkNTf7NoweFg
+	OoU4TnSm66+679nmGAOuGYgGMnT4vuI2myUIpTFE//Bd22JtBICZUFR1Of5xRYJslQm/qqTeMoG
+	D85M9jLNPdcuJGqHLFWSGZ9EiiDWq7+vrEo5rLciUpDX6w3OKDAMeB8tQZ36FAw4QNVOX7QjgiZ
+	ikWaYb/51mS5aeq9KfTPf1rw21Th/+g==
+X-Received: by 2002:a05:7300:7b8a:b0:386:9e9c:867 with SMTP id 5a478bee46e88-38b2795e64dmr43245332eec.10.1798603523778;
+        Tue, 29 Dec 2026 20:05:23 -0800 (PST)
 Received: from localhost.localdomain (177.137.5.47.net11.com.br. [177.137.5.47])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm55421170eec.2.2026.12.29.20.05.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm55421170eec.2.2026.12.29.20.05.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 20:05:19 -0800 (PST)
+        Tue, 29 Dec 2026 20:05:23 -0800 (PST)
 From: Augusto Cesar Perin <augustocesarperin@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -97,9 +97,9 @@ Cc: ast@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	priya13swarn@gmail.com,
 	Augusto Cesar Perin <augustocesarperin@gmail.com>
-Subject: [PATCH bpf 1/2] bpf: Use smax for the largest offset of a memory access
-Date: Wed, 30 Dec 2026 01:04:58 -0300
-Message-ID: <20261230040459.1171-2-augustocesarperin@gmail.com>
+Subject: [PATCH bpf 2/2] selftests/bpf: Test accesses through a pointer that is moved back
+Date: Wed, 30 Dec 2026 01:04:59 -0300
+Message-ID: <20261230040459.1171-3-augustocesarperin@gmail.com>
 X-Mailer: git-send-email 2.48.1.windows.1
 In-Reply-To: <20261230040459.1171-1-augustocesarperin@gmail.com>
 References: <20261230040459.1171-1-augustocesarperin@gmail.com>
@@ -114,133 +114,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 022ac0750883 ("bpf: use reg->var_off instead of reg->off for
-pointers") the bounds of a pointer include the constants that were added
-to it. The offset in the register can be negative while the offset of the
-insn brings the access back into the object:
+The offset in the register is or can be negative, and the offset of the
+insn makes the access valid. Test the last byte of a map value and of a
+packet, the byte after it, and for the map value a byte in front of it.
 
-  r7 += -8                ; R7=map_value(ks=4,vs=800,imm=-8)
-  *(u64 *)(r7 +8) = r3
-  R7 unbounded memory access, make sure to bounds check any such access
+A write that can reach a bpf_spin_lock has to be rejected. That test fails
+if only check_mem_region_access() uses smax.
 
-The write is at offset 0. check_mem_region_access() rejects it, because
-umax of -8 is above BPF_MAX_VAR_OFF. Before that commit it was accepted.
-
-clang emits such code for a loop over an array. Built from the source
-before [1], 21 of the 77 programs of Elastic's quark don't load on 7.3,
-the ones for fork and exec among them. [1] masks the index to avoid this.
-
-Use smax. smin + off was checked before and is not negative, so smax + off
-is the largest offset. When smin is not negative, smax and umax are equal.
-check_stack_access_within_bounds() and bpf_trim_pkt_range() use smax as
-well.
-
-The code that runs after check_mem_region_access() computes the end of the
-access again, so it has to change too. With umax
-
-- check_map_access() doesn't see a bpf_spin_lock that a variable offset
-  can reach, and the program can overwrite it.
-- max_ctx_offset is too small, and a syscall program can read after the
-  end of its context.
-
-max_pkt_offset and check_func_ptr_read() have the same problem.
-
-An index that can be negative is accepted now too, e.g. -8..7 with an insn
-offset of 8. The verifier already accepts this access when the 8 is added
-to the register instead. Documentation/bpf/verifier.rst says that with
-CAP_PERFMON only an access has to be in bounds, not the pointer.
-
-Fixes: 022ac0750883 ("bpf: use reg->var_off instead of reg->off for pointers")
-Reported-by: Swarn Priya <priya13swarn@gmail.com>
-Closes: https://lore.kernel.org/bpf/20261225214850.419544-1-priya13swarn@gmail.com/
-Link: https://github.com/elastic/quark/pull/360 [1]
 Signed-off-by: Augusto Cesar Perin <augustocesarperin@gmail.com>
 ---
- kernel/bpf/verifier.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../bpf/progs/verifier_direct_packet_access.c | 33 ++++++++++++
+ .../selftests/bpf/progs/verifier_spin_lock.c  | 29 +++++++++++
+ .../bpf/progs/verifier_value_ptr_arith.c      | 52 +++++++++++++++++++
+ 3 files changed, 114 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab4..93eba303839a 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -4887,26 +4887,26 @@ static int check_mem_region_access(struct bpf_verifier_env *env, struct bpf_reg_
+diff --git a/tools/testing/selftests/bpf/progs/verifier_direct_packet_access.c b/tools/testing/selftests/bpf/progs/verifier_direct_packet_access.c
+index bcc2630e02ba..37a6b167b131 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_direct_packet_access.c
++++ b/tools/testing/selftests/bpf/progs/verifier_direct_packet_access.c
+@@ -1363,4 +1363,37 @@ __naked void pkt_refined_id_after_end(void)
+ 	PKT_TWO_OF_AN_ID(16);
+ }
  
- 	/* If we haven't set a max value then we need to bail since we can't be
- 	 * sure we won't do bad things.
--	 * If reg_umax(reg) + off could overflow, treat that as unbounded too.
-+	 * If reg_smax(reg) + off could overflow, treat that as unbounded too.
- 	 */
--	if (reg_umax(reg) >= BPF_MAX_VAR_OFF) {
-+	if (reg_smax(reg) >= BPF_MAX_VAR_OFF) {
- 		verbose(env, "%s unbounded memory access, make sure to bounds check any such access\n",
- 			reg_arg_name(env, argno));
- 		err = -EACCES;
- 		if (bpf_diag_enabled(env))
- 			proof = bpf_diag_fmt(
--				env, "the maximal bound for a memory access is %llu and exceeds maximum allowed offset of %u",
--				reg_umax(reg), BPF_MAX_VAR_OFF);
-+				env, "the maximal bound for a memory access is %lld and exceeds maximum allowed offset of %u",
-+				reg_smax(reg), BPF_MAX_VAR_OFF);
- 		goto report_error;
- 	}
- 
--	err = __check_mem_access(env, reg, argno, reg_umax(reg) + off, size,
-+	err = __check_mem_access(env, reg, argno, reg_smax(reg) + off, size,
- 				 mem_size, zero_size_allowed);
- 	if (err) {
- 		verbose(env, "%s max value is outside of the allowed memory range\n",
- 			reg_arg_name(env, argno));
- 		if (bpf_diag_enabled(env)) {
--			max_start = (s64)reg_umax(reg) + off;
-+			max_start = reg_smax(reg) + off;
- 			max_end = max_start + size;
- 			proof = bpf_diag_fmt(
- 				env, "the maximal bound for a memory access is %lld: start %lld + access_size %d, beyond object_size %u",
-@@ -5253,7 +5253,7 @@ static int check_map_access(struct bpf_verifier_env *env, struct bpf_reg_state *
- 	rec = map->record;
- 	/* If any part of a field can be touched by load/store, reject this program. */
- 	for (i = btf_record_first_field(rec, reg_smin(reg) + off);
--	     i < rec->cnt && rec->fields[i].offset < reg_umax(reg) + off + size; i++) {
-+	     i < rec->cnt && rec->fields[i].offset < reg_smax(reg) + off + size; i++) {
- 		struct btf_field *field = &rec->fields[i];
- 		u32 p = field->offset;
- 
-@@ -5351,14 +5351,14 @@ static int check_packet_access(struct bpf_verifier_env *env, struct bpf_reg_stat
- 		return err;
- 
- 	/* __check_mem_access has made sure "off + size - 1" is within u16.
--	 * reg_umax(reg) can't be bigger than MAX_PACKET_OFF which is 0xffff,
-+	 * reg_smax(reg) can't be bigger than MAX_PACKET_OFF which is 0xffff,
- 	 * otherwise find_good_pkt_pointers would have refused to set range info
- 	 * that __check_mem_access would have rejected this pkt access.
--	 * Therefore, "off + reg_umax(reg) + size - 1" won't overflow u32.
-+	 * Therefore, "off + reg_smax(reg) + size - 1" won't overflow u32.
- 	 */
- 	env->prog->aux->max_pkt_offset =
- 		max_t(u32, env->prog->aux->max_pkt_offset,
--		      off + reg_umax(reg) + size - 1);
-+		      off + reg_smax(reg) + size - 1);
- 
++/* 8 bytes are in the packet, r2 is moved to 8 bytes in front of it */
++#define PKT_MOVED_BACK(off)						\
++	asm volatile ("							\
++	r2 = *(u32*)(r1 + %[__sk_buff_data]);				\
++	r3 = *(u32*)(r1 + %[__sk_buff_data_end]);			\
++	r0 = r2;							\
++	r0 += 8;							\
++	if r0 > r3 goto l0_%=;						\
++	r2 += -8;							\
++	r0 = *(u8*)(r2 + " #off ");					\
++l0_%=:	r0 = 0;								\
++	exit;								\
++"	:								\
++	: __imm_const(__sk_buff_data, offsetof(struct __sk_buff, data)),	\
++	  __imm_const(__sk_buff_data_end, offsetof(struct __sk_buff, data_end)) \
++	: __clobber_all)
++
++SEC("tc")
++__description("direct packet access: pointer moved back, last byte")
++__success __retval(0)
++__naked void pkt_moved_back_last_byte(void)
++{
++	PKT_MOVED_BACK(15);
++}
++
++SEC("tc")
++__description("direct packet access: pointer moved back, after the end")
++__failure __msg("invalid access to packet, off=8 size=1")
++__naked void pkt_moved_back_after_end(void)
++{
++	PKT_MOVED_BACK(16);
++}
++
+ char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/verifier_spin_lock.c b/tools/testing/selftests/bpf/progs/verifier_spin_lock.c
+index 6853b0de0c89..1205ac31a6cb 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_spin_lock.c
++++ b/tools/testing/selftests/bpf/progs/verifier_spin_lock.c
+@@ -556,4 +556,33 @@ int bpf_loop_inside_locked_region(void)
  	return 0;
  }
-@@ -5450,7 +5450,7 @@ static int check_ctx_access(struct bpf_verifier_env *env, int insn_idx, struct b
- 		err = __check_ptr_off_reg(env, reg, argno, fixed_off_ok);
- 	if (err)
- 		return err;
--	off += reg_umax(reg);
-+	off += reg_smax(reg);
  
- 	err = __check_ctx_access(env, insn_idx, off, access_size, t, info);
- 	if (err)
-@@ -7687,7 +7687,7 @@ static u32 count_read_offsets(struct tnum offs, u64 min_off, u64 max_off, u32 li
- static int check_func_ptr_read(struct bpf_verifier_env *env, struct bpf_reg_state *reg, int off,
- 			       int size, int value_regno)
- {
--	u64 min_off = reg_umin(reg) + off, max_off = reg_umax(reg) + off;
-+	u64 min_off = reg_smin(reg) + off, max_off = reg_smax(reg) + off;
- 	struct tnum offs = tnum_add(reg->var_off, tnum_const(off));
- 	struct bpf_reg_state *regs = cur_regs(env);
- 	struct bpf_map *map = reg->map_ptr;
++/* The offset of the write is 0..7, the lock is at 4. The offset in r0 is -1..6. */
++SEC("tc")
++__description("spin_lock: write through a pointer that is moved back")
++__failure __msg("bpf_spin_lock cannot be accessed directly by load/store")
++__naked void write_lock_moved_back(void)
++{
++	asm volatile ("					\
++	r6 = *(u32*)(r1 + %[__sk_buff_mark]);		\
++	r1 = 0;						\
++	*(u32*)(r10 - 4) = r1;				\
++	r2 = r10;					\
++	r2 += -4;					\
++	r1 = %[map_spin_lock] ll;			\
++	call %[bpf_map_lookup_elem];			\
++	if r0 == 0 goto l0_%=;				\
++	r6 &= 7;					\
++	r0 += r6;					\
++	r0 += -1;					\
++	r1 = 0;						\
++	*(u8*)(r0 + 1) = r1;				\
++l0_%=:	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_map_lookup_elem),
++	  __imm_addr(map_spin_lock),
++	  __imm_const(__sk_buff_mark, offsetof(struct __sk_buff, mark))
++	: __clobber_all);
++}
++
+ char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/verifier_value_ptr_arith.c b/tools/testing/selftests/bpf/progs/verifier_value_ptr_arith.c
+index 3deafc3a9e0e..322a297436d7 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_value_ptr_arith.c
++++ b/tools/testing/selftests/bpf/progs/verifier_value_ptr_arith.c
+@@ -1531,4 +1531,56 @@ l0_%=:	r0 = 0;						\
+ 	: __clobber_all);
+ }
+ 
++/*
++ * r1 is 0..31. The pointer is moved back by 8, thus the offset in the register
++ * can be negative. The offset of the insn makes up for it. The value has 48 bytes.
++ */
++#define VALUE_MOVED_BACK(off)						\
++	asm volatile ("							\
++	r6 = *(u32*)(r1 + %[__sk_buff_mark]);				\
++	r1 = 0;								\
++	*(u32*)(r10 - 4) = r1;						\
++	r2 = r10;							\
++	r2 += -4;							\
++	r1 = %[map_array_48b] ll;					\
++	call %[bpf_map_lookup_elem];					\
++	if r0 == 0 goto l0_%=;						\
++	r1 = r6;							\
++	r1 &= 31;							\
++	r0 += -8;							\
++	r2 = *(u64*)(r0 + 8);						\
++	r0 += r1;							\
++	r2 = *(u8*)(r0 + " #off ");					\
++l0_%=:	r0 = 0;								\
++	exit;								\
++"	:								\
++	: __imm(bpf_map_lookup_elem),					\
++	  __imm_addr(map_array_48b),					\
++	  __imm_const(__sk_buff_mark, offsetof(struct __sk_buff, mark))	\
++	: __clobber_all)
++
++SEC("tc")
++__description("map access: value_ptr moved back, last byte")
++__success __retval(0)
++__naked void value_ptr_moved_back_last_byte(void)
++{
++	VALUE_MOVED_BACK(24);
++}
++
++SEC("tc")
++__description("map access: value_ptr moved back, after the end")
++__failure __msg("R0 max value is outside of the allowed memory range")
++__naked void value_ptr_moved_back_after_end(void)
++{
++	VALUE_MOVED_BACK(25);
++}
++
++SEC("tc")
++__description("map access: value_ptr moved back, before the start")
++__failure __msg("R0 min value is negative")
++__naked void value_ptr_moved_back_before_start(void)
++{
++	VALUE_MOVED_BACK(7);
++}
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.98.0
 
