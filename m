@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615986;
-	b=ZZKOD+qV95WfluhkRLYtuH2FxmaycsobCydkh17TU4M0ITJ+P0s5gWx7rIEKw6If0sVr
-	 Ah+KAk8hzsUFxE6pjziNCChC87sSBJNnkV3ODYELXMGaKHy7CNpNdvZTU3kDpfv31BLWG
-	 UJ26ZTc3Lppeo255UsE8j7rkTJs3kN3N2/tnKHeogDvddbrNufKkFQWcLvBbRJ9Uh6mL8
-	 IJFfOLWf7AguyvUQiFSrWCLtckrqogyB1d+ZQe/LN1eLHjdE2uEM0QSTV1gzRZwE2aJVF
-	 GCmCjaWDJ4M32wPPG3OBEvRQi1g3KJrBDM8Pby1h8NBuOl03DwaV5qR9cALp3StijmA==
+	t=1798615993;
+	b=460Pk3TQVuU0uWE42GV8byhyFRAru+UVLnMoekenwfverLl6jEHBbqTRprz2ZnPvbzeS
+	 3zcif1oaK/0x6lBejEFj4yQkYnSQkkBMOeo4C++rRfEoSUuCWQfXoUT0ggAPYSMDZuP/e
+	 XCpIyam27ZHDyC43bI/nh+AwDNsMghr6prxNMRqXtLzARVDqvYlbx7Y6DMtplLRjOe8cH
+	 N3me7bDuqnxDyHpoOJ8CbE3MJhL4l/3oaTgTKWkRCVKPRJNRuRa4OwvvTPDqhFO7QxQ0B
+	 38RmFBctZxztuWDtKTpXy5iAjkRYxf/qlyYaipp2AcF2qmDWoUsgdvncL4Ao+EcxJAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WLmU0s4s6NBagnj7aRzg8G9iM01zr49+7YE6dsnjB24=;
-	b=w822iL33wIit6IbmYB49HfEGRrnNnYln/9bGko/b5LL63DVbDl0/H8D6Mj2fTliBFWBq
-	 X3xv+VFiqjSHiTmWw8OfaWwAuWgw8VmsAvmG/XyDjhJYTZ4Twl8arNrnrwzEC1aDTtXNq
-	 iMvb8CwGScGDjgiwZhr5P25c1wTmNBmJepgCEH2GnNebbhc9ZGcqHXZG8JF6gjS2Je52v
-	 KuYvq+k9AkeH+PBRUSQASz2mQ0/Lh9zkuBxqeMr8M6aUfPk1xLDwy97neJ0pxrAuIF9x6
-	 yyV+9SHsdKV/l0rxC8WBrPHNBiRciElH56UKFGEjTvSgVPkjF01WGcyIFAsOxdESF9A==
+	bh=pTewqNVc1ujycamXXLqTGE/5RI1jXOnTzPqDlo6RsDo=;
+	b=svfM6h6G3mCcpmOuYfd8MoXoO0rxkYcwceMUQ+h7WkBF4ZJIJPLtSlcNpl73U9vu8Ejz
+	 JlVsGRv3fxOpAUiTyP8NjGCavNhZlADuNhr98oRHLina4ZpS77ZAO+JcZ0rADdT03zGHr
+	 OXMgKwD/C4ft84kg2CxyyRT1CopbS7uNsHp74PX1VgbQyqdfmSRnrpHq4CUy6JN6A+GyT
+	 lnALwfb0qV2NJfhRhk57+qRd9gbhaq6Ey6GYPunbHpV3cKx1z0lBCducTCdy0cAiNL9vn
+	 zNZNRtABLF1thj+7rECG59GPxePoEnmsQEkvjw+Bqr5RQtfhzIPa1UjyfyprPJYe2fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BzBUuJ77;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/mA1lhX";
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAA7606A683
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 07:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CAA7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29893606A335
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 07:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29893606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BzBUuJ77
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bca4bb8f23so1090452a91.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 23:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/mA1lhX
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f2da990424so727795b3a.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 23:33:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798615985; x=1799220785; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798615992; x=1799220792; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WLmU0s4s6NBagnj7aRzg8G9iM01zr49+7YE6dsnjB24=;
-        b=BzBUuJ77H+l/4pdQCtJeDtINcXn1NlKzNzDvxETih70uIsT2odGxPpCMRzKmAcEuIx
-         M1wseo85MItTA9+BcSYttJPrFoxcA1DqcTxHhsoNI9FsGbd1eUX3x71k6CrJYwsk7nsH
-         q23A9bpbJ9zOHtNNuwIh1Q42H+B4xcJHwsGDAz05w6y5q8GlJYdDYZGwvFGkbsYGticL
-         sLyO+XcZ2tpjW5CTO2Y/Nvar4NFbeEG2LnvazPq5AEzY8L/Q2avnx12drht2Sknq1aml
-         jLbGjTRIOYFTFxJlR0PgnfZuk32pn+s1b5q1wfDN0pDvSguRtJUEaB39BxHhxoP7dd0W
-         Z7CA==
+        bh=pTewqNVc1ujycamXXLqTGE/5RI1jXOnTzPqDlo6RsDo=;
+        b=D/mA1lhXIOyxyOYjAmd3/bEswzTR5uPf6ghhnyL+QyEVZqrOiTV4LiBOOVGrLM/5eV
+         MiB5eA5lx60U2EREq0ctjRWgGUwWT/p8j/fk2QZ3Q54/IrjipXoB4kN5zWSPrxHGQCim
+         p/9G3HyZB6aMpVpLKPUWboBnoX99gO9318jfAeW27YWEGl8C3tD6CISp8wbV/MBXZsgZ
+         33r/h4/Djcb+/dMf4HkSWyftv88wsfuAKELMF7M1IOEuBjqDnYAataAcT2AV2qh9S3hl
+         AnKuVMQvfq8cv8PCleX76kk7HlQget+8Jf4dFirqPpkGYw7OXF+aRyMjv5KcoFixgRsX
+         ShSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798615985; x=1799220785;
+        d=1e100.net; s=20260707; t=1798615992; x=1799220792;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WLmU0s4s6NBagnj7aRzg8G9iM01zr49+7YE6dsnjB24=;
-        b=PPQYya0jIWRdW/rmhfhwzqtTITfHrA+OxN7atMCU++fYbXwdA4l0L/hw80AucoTA5T
-         W/6vMWGrV3NdfkUaWZyuHR8Uo8IWG9tgfnmfXmbXyZwF4qYq+LJEm0UtrnaPclyEyGiC
-         v8Vjc+RJg3sStloLDlln/byK0HyyQRdHzNEe3dpnAVB2DrXhTgEe7SwoAtblRnBeZEz5
-         xR4VcZ7Yv9klIX1qGnVHHobrmluiKUonujYYKua5idzNglV0kAVZTBf8uxCDjCCv8KgF
-         zOD/6DpRjsrtQdtnXce095kNCSDY2iOyc1wv/0wHIGLwgxXT+Gg7w+ueTd3dD/ojk05P
-         89Ng==
-X-Forwarded-Encrypted: i=1; AL+hErHzSUWsOl8H8WwI8pFGjhXPx0cf0AG9hyMwyEy/JxG/eLaE/2OqvTN9RYDCgHZoXhklLFdoVk1vxjEJOvsCiE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQPIy9lJjqXbm28eWto6BZBXYK/ElaWK+JbuwrFgQjXl5+zUq2
-	lntNnt5nBTZFmGpjKVYruD7125WC0ykKjJVd9kDihwt980OkcYR3FzWX
-X-Gm-Gg: AZFdTZfs+UpsxTkFD2xCimYjkdmaMP8OBCIVC+E6HtdSOO9mKhMOMy4tPgYkOtpLSf3
-	w3cm7nRcMkxfhoU6qSx7h/+5gHNxiirbxfqNINyTGIy27bBFyu9YasyVPVmm0o5FWpCX+17DlVn
-	GIOm2CHtWTH5cbmwDjvlM3ChP6jp41JBbZ13u1bVaC2g+FwUN32kSjCGtWQP6/2I7ilaX4p2Bfl
-	/Hk4eZRSwKcXn+GnLN/1x33MZ8FjjLSl84BHR3b0uEt5xbf01KVV/ovpYUeVnBEMgkQcl3MX4s5
-	ccpRVGnu2AKhtotfNxsWEO0FwWJVrIE+YDbWNJxK2bemGd94I4fkAI7whzLqIQ62vZlOP2L6LBI
-	vrA1kFrAuEjqdAdWZCPaw+BFlM/6qIwuM6PHW9stNRf90VtmYiNbqJ8H9IDvLMLZpPv23c/DBXC
-	//xgIXM2Lnik4GEvPcztLmy8jRcD1cJKUwoLc8KwRrj5Mp3RoE7eEDBKZXJ6NuprGOPiWU+xsM4
-	G7PQLd22XtCBJv0MLeiakkyIn40KDTVUzhUoO46nPcB1DnK68Z6NnmtEkglelptPFhqYU+93Sv1
-	g0Nx9lWVhDRqwrBEdDEeaZLBLep2LTcZKH4e9L0PDxr7olG4NPY1izPkJf6Iz311ynuFd4PXWu2
-	0srBn9mqxtuoyp7MezfrNhCinEjnc9G4v4S36ZFpDQ+HX
-X-Received: by 2002:a17:90b:3f87:b0:3bb:8751:43db with SMTP id 98e67ed59e1d1-3bbbaead3bdmr14146889a91.2.1798615985382;
-        Tue, 29 Dec 2026 23:33:05 -0800 (PST)
+        bh=pTewqNVc1ujycamXXLqTGE/5RI1jXOnTzPqDlo6RsDo=;
+        b=Kuzf8P3oN23JP9q6wnULPJS2+kylsn0N8jngtPGFphpEYEBv/sTqs3MApdU8ArO4ZI
+         HZNvx+GvY4aZW62hy22zwZ+8ww6130NcxhMbP73O7AcODBlQcVwHY2rvQC6BzTPZrvja
+         mmKT52A9DFNGSJ3xvXJOmpTtwL07PDKRA6SJzYcRb0fIg1i77ikpIya+bYJ7D8DCPbTL
+         yhBAsGGVULi5DVt+LbEfbN03eunMqJTRZn4fAbmCrfaEI6sQxDtRDAG2+mGxjRtKi0PB
+         jzV3AITyInuYcv7pqNOHm4+4ma2BO4URhb80DWDiSTM4cE1nPzeglxzZEWTS66kOh0l3
+         g2yg==
+X-Forwarded-Encrypted: i=1; AL+hErFAh6SZeDlmgLR8yjjr98+w7BAk+kchN3rT4Dg0OloI4G8JJJRZk2mL1VlmjyRuNSk0YlhITFkMXNwX8mJUmHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGDyl5Ux0FMJI7NLkfg6NCz5U5Jks6Q2lRyA8qEy200dMhqt3y
+	hsbMxdQyU0u6JCVgrVQFoRc6Nw9c4gEsJAH4BVD00nbnv/uVo/A/wqMf
+X-Gm-Gg: AZFdTZcLtdC9aPhlPMAyBHW0FJvZSejEv7soGT9AM6Tpy/yf4/jVDxoT/zDDgHkMCYB
+	H3r0D/VwjAx+WXIzyOgfBjLv3UJ73EatBc/OnzhR4RW3z5cVWWvuWfEOJtVeQ3yHKXmAyeivwF7
+	hf8erw2SruRQxwSeOa5sfBvCmYQmLV3WTJXlbRo7C798NSkulu0Macuzg9CymFeZ6UnN5zljAWc
+	e7HhmvfgqgO3qvISzocMsFNMm2IhZe+owmyBTT3pHkd7GybK3Y8lZB01wi5tene872d2RahREyr
+	EyLCQ/iyw8qWiF/y6dSZ+ubL84SUJmrmmm4LdFrEw1iz/ocUqgLst+7zQubjDnO0BfO37t9PW3I
+	T5xac9xDtbOvUzJTRXF0jMcb4cvewfuJTTKHl4ZJeFGNdAyJgf/pS9lnTG3FceZyInUxand6Fmv
+	jSiXJNevJrxvc3TOaUhudt/65HbGDEUUpOPCsvEUedbw462tOauFVS52mebn7vHYwBGO31qU4Mx
+	hM96jmMGnce6/Jy/rJgufpuXom5uhEjUxxiIO+v5uxlkVarCMSJJJYhgr654GtJcDS+ytQ6JYzx
+	kCUxgtR8KtHPu29F2Fy4lg9g2xOX9Ga2BTfmiHCsWLFCg6CtbNJaouOIDtn2kGbwtYUF5vYqT48
+	ZTEb+dK8rIEAgSFrDboNM2xs=
+X-Received: by 2002:a17:90a:da90:b0:3bc:5228:73cd with SMTP id 98e67ed59e1d1-3bc52287454mr10613068a91.41.1798615992357;
+        Tue, 29 Dec 2026 23:33:12 -0800 (PST)
 Received: from LDYT9Q2G2M ([2a09:bac5:cad0:3705::57b:1d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm51345725a91.14.2026.12.29.23.33.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm51345725a91.14.2026.12.29.23.33.05
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 23:33:05 -0800 (PST)
+        Tue, 29 Dec 2026 23:33:11 -0800 (PST)
 From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	netdev@vger.kernel.org
@@ -95,10 +95,11 @@ Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4 1/3] net/sched: cbs: fix 32-bit overflow in packet transmission time
-Date: Wed, 30 Dec 2026 15:32:37 +0800
-Message-ID: <7028fc2b3ff71847bf5d43c0cbe0de34c93f4edb.1798609869.git.zhiqizhangg@gmail.com>
+	stable@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net v4 2/3] net/sched: cbs: update all instances on link changes
+Date: Wed, 30 Dec 2026 15:32:38 +0800
+Message-ID: <e9293282585a3cd425ae4f9fe5350c09e482174b.1798609869.git.zhiqizhangg@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <cover.1798609869.git.zhiqizhangg@gmail.com>
 References: <cover.1798609869.git.zhiqizhangg@gmail.com>
@@ -113,62 +114,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In cbs_dequeue_soft(), len is multiplied by NSEC_PER_SEC before being
-passed to div64_s64(). Because NSEC_PER_SEC is 1000000000L, on 32-bit
-kernels the product is evaluated in 32-bit arithmetic and overflows for
-any packet of 3 bytes or more. For a 1500-byte frame, the dividend
-wraps from 1,500,000,000,000 to 1,056,413,696, collapsing the estimated
-transmission time and breaking software CBS shaping (at 10 Mbit/s or
-100 Mbit/s with 50 Mbit/s slopes and -750 byte locredit, both measure
-near 100 Mbit/s).
+cbs_dev_notifier() stops at the first CBS instance attached to the
+notified device. Since new instances are added at the head of cbs_list,
+only the most recently created instance refreshes its port_rate on
+NETDEV_UP or NETDEV_CHANGE. Older instances continue to calculate
+credits and packet transmission times using the previous link speed.
 
-Sashiko's automated review of v3 identified this pre-existing overflow
-because the new CBS notifier selftest in patch 3 relies on the packet
-transmission time to distinguish stale and refreshed port rates.
+Found by manual source inspection. Reproduce with two software CBS
+children under a prio root on a TAP device: cache a 10 Mbit/s link speed,
+change the advertised speed to 100 Mbit/s, then bring the device up or
+toggle its carrier. With a 50 Mbit/s idleslope, the older instance shapes
+at about 8.6 Mbit/s until identical CBS parameters are reapplied.
 
-Change len to unsigned int to match qdisc_pkt_len() and
-credits_from_len(), and cast len to s64 before multiplying by
-NSEC_PER_SEC so the multiplication uses 64-bit arithmetic on all
-architectures.
+The CBS instance list is updated by cbs_init() and cbs_destroy(), and
+traversed by cbs_dev_notifier(), while RTNL is held. Drop cbs_list_lock,
+mirroring the taprio list handling, and walk the list once under RTNL.
+Query the port rate lazily when the first matching instance is found,
+then store that same rate in every CBS instance attached to the notified
+device.
 
-Verified with ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- W=1
-compilation of net/sched/sch_cbs.o (no warnings) and objdump
-inspection showing cbs_dequeue_soft() now uses a 64-bit umull before
-div64_s64() instead of a truncating 32-bit mul + asr. Also verified
-with arm64 W=1 Image and allmodconfig sch_cbs.o builds (no warnings)
-and the arm64 QEMU selftest run in patch 3. No 32-bit runtime boot
-test was performed.
+Match the device through the CBS qdisc in q->watchdog.qdisc. The child
+qdisc can be noop_qdisc if cbs_graft() fails to allocate its default
+replacement; using the child's device would skip that CBS instance.
+Sashiko's automated review identified this allocation-failure case by
+source inspection.
 
-Fixes: 961d0e5b3294 ("net: cbs: Fix software cbs to consider packet sending time")
-Link: https://lore.kernel.org/netdev/179860216610.2435140.13179778943101452279@kernel.org/
+Keep cbs_set_port_rate() as the helper that stores the rate for an
+individual instance, and add cbs_get_port_rate() for the notifier path
+that needs to reuse one link-speed query across several instances.
+
+The regression selftest in the next patch fails both NETDEV_UP and
+NETDEV_CHANGE cases on the unpatched net base and passes both with this
+fix in arm64 QEMU. Both instances then shape at about 50 Mbit/s, while
+the unrelated-device control stays near 5 Mbit/s. The original regression
+was reproduced without kernel instrumentation or error injection.
+
+A separate failslab run forces the default-child allocation in cbs_graft()
+to fail and verifies the noop child through rtnetlink. With that child in
+place during the notification, restoring only a FIFO child afterwards
+leaves both tests passing. Reverting only the notifier device lookup to
+the child makes both tests fail.
+
+Fixes: e0a7683d30e9 ("net/sched: cbs: fix port_rate miscalculation")
+Link: https://lore.kernel.org/netdev/179809838966.179043.3670436986782052813@kernel.org/
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 ---
- net/sched/sch_cbs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/sched/sch_cbs.c | 44 +++++++++++++++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
 diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-index 9ef31ecdaa..b4da23bbc4 100644
+index b4da23bbc4..85efb7cc4b 100644
 --- a/net/sched/sch_cbs.c
 +++ b/net/sched/sch_cbs.c
-@@ -180,7 +180,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 	s64 now = ktime_get_ns();
- 	struct sk_buff *skb;
- 	s64 credits;
--	int len;
-+	unsigned int len;
+@@ -65,7 +65,6 @@
+ #include <net/pkt_sched.h>
  
- 	/* The previous packet is still being sent */
- 	if (now < q->last) {
-@@ -222,7 +222,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
- 	if (unlikely(atomic64_read(&q->port_rate) == 0))
- 		q->last = now;
- 	else
--		q->last = now + div64_s64(len * NSEC_PER_SEC,
-+		q->last = now + div64_s64((s64)len * NSEC_PER_SEC,
- 					  atomic64_read(&q->port_rate));
+ static LIST_HEAD(cbs_list);
+-static DEFINE_SPINLOCK(cbs_list_lock);
  
- 	return skb;
+ struct cbs_sched_data {
+ 	bool offload;
+@@ -320,27 +319,34 @@ static int cbs_enable_offload(struct net_device *dev, struct cbs_sched_data *q,
+ 	return 0;
+ }
+ 
+-static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
++static s64 cbs_get_port_rate(struct net_device *dev, int *speed)
+ {
+ 	struct ethtool_link_ksettings ecmd;
+-	int speed = SPEED_10;
+-	s64 port_rate;
+ 	int err;
+ 
++	*speed = SPEED_10;
++
+ 	err = netif_get_link_ksettings(dev, &ecmd);
+ 	if (err < 0)
+ 		goto skip;
+ 
+ 	if (ecmd.base.speed && ecmd.base.speed != SPEED_UNKNOWN)
+-		speed = ecmd.base.speed;
++		*speed = ecmd.base.speed;
+ 
+ skip:
+-	port_rate = (s64)speed * 1000 * BYTES_PER_KBIT;
++	return (s64)*speed * 1000 * BYTES_PER_KBIT;
++}
++
++static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
++{
++	s64 port_rate;
++	int speed;
++
++	port_rate = cbs_get_port_rate(dev, &speed);
+ 
+ 	atomic64_set(&q->port_rate, port_rate);
+ 	netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
+-		   dev->name, (long long)atomic64_read(&q->port_rate),
+-		   speed);
++		   dev->name, atomic64_read(&q->port_rate), speed);
+ }
+ 
+ static int cbs_dev_notifier(struct notifier_block *nb, unsigned long event,
+@@ -348,26 +354,30 @@ static int cbs_dev_notifier(struct notifier_block *nb, unsigned long event,
+ {
+ 	struct net_device *dev = netdev_notifier_info_to_dev(ptr);
+ 	struct cbs_sched_data *q;
+-	struct net_device *qdev;
+ 	bool found = false;
++	s64 port_rate = 0;
++	int speed;
+ 
+ 	ASSERT_RTNL();
+ 
+ 	if (event != NETDEV_UP && event != NETDEV_CHANGE)
+ 		return NOTIFY_DONE;
+ 
+-	spin_lock(&cbs_list_lock);
+ 	list_for_each_entry(q, &cbs_list, cbs_list) {
+-		qdev = qdisc_dev(q->qdisc);
+-		if (qdev == dev) {
++		if (qdisc_dev(q->watchdog.qdisc) != dev)
++			continue;
++
++		if (!found) {
++			port_rate = cbs_get_port_rate(dev, &speed);
+ 			found = true;
+-			break;
+ 		}
++
++		atomic64_set(&q->port_rate, port_rate);
+ 	}
+-	spin_unlock(&cbs_list_lock);
+ 
+ 	if (found)
+-		cbs_set_port_rate(dev, q);
++		netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
++			   dev->name, port_rate, speed);
+ 
+ 	return NOTIFY_DONE;
+ }
+@@ -428,9 +438,7 @@ static int cbs_init(struct Qdisc *sch, struct nlattr *opt,
+ 	if (!q->qdisc)
+ 		return -ENOMEM;
+ 
+-	spin_lock(&cbs_list_lock);
+ 	list_add(&q->cbs_list, &cbs_list);
+-	spin_unlock(&cbs_list_lock);
+ 
+ 	qdisc_hash_add(q->qdisc, false);
+ 
+@@ -456,9 +464,7 @@ static void cbs_destroy(struct Qdisc *sch)
+ 	qdisc_watchdog_cancel(&q->watchdog);
+ 	cbs_disable_offload(dev, q);
+ 
+-	spin_lock(&cbs_list_lock);
+ 	list_del(&q->cbs_list);
+-	spin_unlock(&cbs_list_lock);
+ 
+ 	qdisc_put(q->qdisc);
+ }
 -- 
 2.54.0 (Apple Git-157)
 
