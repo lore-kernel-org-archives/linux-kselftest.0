@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798665457;
-	b=TG0bjk/L0/tp0V3+AGr7Po/zP6DgXK/b2yKr03H2RfLzV1Mi6PuioIIQ5OZ4650waiRT
-	 KBvw3CLfRYKd8wGnc1p6CyMPoNCCaJkvxGVgdiiyAID/qskl6CVgeo3WiHOly8i3uMwKL
-	 WvaISUejYrC2R4GJEBHSIJqE+LiZgkUII0dskifX4CuavZCY5yB6nNQk4MoE9jTMB7VHj
-	 cBEkyc6Vk91XZp+SIPn5t3Yh1cRB7xA3dDhkI+cES6oFxiDYBwfNGtI3kVpq9NAzW2DWe
-	 sFkaV7MFQzBqL+efoRhDLnLEXops3TKc5MpTO9tDClf/zPQh9bWccIwrwWEDKQFycRg==
+	b=LNmtVTSKbQfWV0VdxbTsUNGb0QHfKVBENNHS0Tq6gbT6ERkCwSNk07KVbGf8DjqmsE19
+	 2q7yMwUbxJ1bSeVQv/vN8PAHOMNGdhio1TKLWBr0sKKaDJlE0EQNO8Lm0n7DnaqYx0F9R
+	 Fzxic8PKZWzJNUO0YBV53XVnfvpX12S4mWvY3+jfvt6vPmMmZ+tfzRaM2WVHe5U6x57Co
+	 ZhourKBdPJ9rJQ1lxVOz8QdkF7naAXZSAYhJxUCZHA8CRrShJuqGDUdSjyDa6PDW/VPnm
+	 GRu3sSyuLYmNsA0sO9eohuI+SWsoYsmCbVkFplEWECh/ip3YAIsvv8wyXB7EBkHNciw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798665457;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Last-TLS-Session-Version;
-	bh=ukLNJO5CaQLpqoAVQt93NYKBVrRqu6rvvvtbmAAmxLs=;
-	b=35uE6gPjoiqQeByyAf0Zr405dA64omAte31iDP9cvuIjNaRlGkyrsCT9A4FkGkG4WAuk
-	 /8WdGaL/jBu2L52EfzgHHRsRm1gW81xGX9Rt+NuhqH4+2XfXmO/agvDnsV/BL4e27oFLk
-	 Ju7IVu0rlWpbdWk5Lif6WEvhvfFDQEGOmwmgWIlryaZ1q60p5F9O9ZhMAXkWz7XTRgPIJ
-	 Udju4FkTqTCp2hkELPLmhbYCGQxkbT9EbqAFawPSepF3jnEwDEr3Qpy7WyOGTUJn9Tzro
-	 feNT9gsigWxwpW3uYrLnHHuSb7xwyEnVOXpNQeBjgjxuKnYvWJAB9Agq7OluRYjTrSA==
+	bh=43/pIjm6TTh95wOwfjQB5QPhL75br4kcm5sFnwexLeU=;
+	b=z0Oc4K0FV5bgu4nGHkshG35wHj1SGJ2AUsODRLMedeiY6A1h0AQ8CDh7YZmfF/Kc21pP
+	 SyXHyBH05gvuBgosng0+jEVKKH9mdV8c01sjxzxO8zAew/IBpZjdL4Wz5NMy4fCC1xCQf
+	 7PBlohbWTyL7nLFvNz50IiX8l9ftuMMwH0rlut6Pxnqi8mCLYTxzbYR4rVsvFulUJ3fDk
+	 Fsg/l+X2ifywu915Gv0B6InXlCvP0/Tpf6JoYkfALurLYjTRmhsY4CVGmuHLmqO9BTUs3
+	 0XfJG2aP81fRRX28U3qso15IowE1FHJkh2unNPm+b8WShiL+bpvIme4Ovvu75WFOlXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marliere.net;
 	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=Izo8g0oz;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=guETF0iw;
 	arc=none smtp.remote-ip=189.12.113.213
 Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB328606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB33A606A683;
 	Wed, 30 Dec 2026 21:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB328606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB33A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=Izo8g0oz
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8265BE34C7;
-	Wed, 30 Dec 2026 20:11:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=guETF0iw
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E7E6E34CF;
+	Wed, 30 Dec 2026 20:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1798661481;
+	s=dkim; t=1798661482;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ukLNJO5CaQLpqoAVQt93NYKBVrRqu6rvvvtbmAAmxLs=;
-	b=Izo8g0ozLgqnIzM+D5xLscxDzIr1oRfsDB1+raGksgDLdKFtZm+ZZx5LgQ4Ae+zq0mSc2R
-	HTF6AZNLIlG+Pu7C+BJh2EIz+qJORr1oqKCbyTuTIZadqiQEcV/CrrbvldxZahWt9ZVwtR
-	XAQo73lklysHhZ4vdy9d20NIPdtd3utaEEkQOppkmFuXM3ToGytyil7dLb7LXC2LaWFOU4
-	ZEV7uhPxTlf19m2woJfGRaCaA9n5fbf6Rrt6PY1mbuwpem0XBGkDCWk4m0aawyImJdWWXQ
-	xwJb7r2eXF9yDTitVq6nQd2IHrCa5Z3IVkU0v9GqN/ZJDfHtho0YYXdKkpSIxg==
+	bh=43/pIjm6TTh95wOwfjQB5QPhL75br4kcm5sFnwexLeU=;
+	b=guETF0iwzrM+VQtjKJhObQEQuR9++8PQ/4Rs3TI+OjU6YKpEddn/5h6IsKt2m7BZczq9Kf
+	d+/3jYg31w8UtdgFL4zCkeL3cX8iX0veXS8w1N4vH/L/fLgjmqK+6KNqdk5jrIp7OsG/+n
+	dWHSQEID4KeYsH9+As4hGmEKrCkp5kLB8TnCnBkjucJFVtZ6durPwvUn+QZ58frgbGoIR8
+	hI9g65xE7I7fQy3VO94eJ08bynn8J0/I7OG7wKwSL5ezdUu66FzSSvllKF6XPm5OCW8QZB
+	2kzr0rZ5YDydMdlfeWRGSrfGN+hN9ShY8/eXXHwqgtEiCfcMvKAOaU3AFevsxA==
 From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-Date: Wed, 30 Dec 2026 17:11:10 -0300
-Subject: [PATCH 3/6] selftests: forwarding: dual_vxlan_bridge: Disable IPv6
- autogen on w2
+Date: Wed, 30 Dec 2026 17:11:11 -0300
+Subject: [PATCH 4/6] selftests: net: gre_gso: Wait for IPv6 DAD
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-selftests-net-sporadic_fixes-v1-3-9ab985826116@marliere.net>
+Message-Id: <20261230-selftests-net-sporadic_fixes-v1-4-9ab985826116@marliere.net>
 References: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
 In-Reply-To: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
 To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
@@ -72,57 +71,73 @@ To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
 Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=1750;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=2063;
  i=ricardo@marliere.net; h=from:subject:message-id;
- bh=5ij5Ai6pKfQRmomJksfWPjjV24ZTAp01KH5ijbd6qBE=;
+ bh=dkMU/fnDqRL9B9Yx+q7tHsEaZMdpMCsWJUvH+yB/gmM=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
  x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QN7iI8Z8MFsJ79st4R3R+xTapUHhbc2P3PlUbB/KDQDHW6UplOoqRMFWy8aujULZyfcFUvtqrPP
- uWqyVWTWSvAA=
+ QEnYHIngbHI+85eN5Z65Hp/gz6LxytoGNM2XmFZdUjxsGkURj/e61UKyuE6zrgx2zxTGBkKDMrA
+ 62z2XXHEx6ws=
 X-Developer-Key: i=ricardo@marliere.net; a=openssh;
  fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
 X-Last-TLS-Session-Version: TLSv1.3
 
-In ns2, w2 and its VLAN upper w2.20 share a MAC address. On the other side
-of the veth pair, w1 and its VLAN upper w1.20 are both ports of br3. Only
-w2.20 has an IPv4 address.
+gre_gso.sh builds its GRE tunnel on top of the IPv6 link-local addresses of
+veth0 in both namespaces. These addresses are subject to DAD, and
+ip6_tnl_xmit_ctl() rejects a tentative local address, so the tunnel drops
+packets until DAD completes.
 
-w2 still autogenerates an IPv6 link-local address, so it sends untagged
-IPv6 frames (router solicitation, neighbor discovery, MLD). br3 then
-sometimes learns the shared MAC on the untagged port w1 instead of w1.20.
-If that happens before the second ping test, the echo requests are
-forwarded untagged to w2, which has no IPv4 address, and are dropped
-(IP_RPFILTER). No reply is sent, so the FDB entry is not corrected, and the
-ping fails:
+DAD starts up to rtr_solicit_delay (1 second) after the link comes up and
+then takes retrans_time (1 second), so the fixed "sleep 2" the test relies
+on leaves no margin. On a loaded machine the first transfer then misses its
+1 second timeout:
 
- TEST: ping: local->remote 2 through VxLAN with an 802.1d bridge     [FAIL]
+ [ 2253.199818][  T213] ip6_tunnel: gre1 xmit: Local address not yet configured!
+ ...
+ TEST: GREv6/v4 - copy file w/ TSO                                   [FAIL]
 
-The first test is not affected, since ns1 has no VLAN-upper port in br3.
+This was seen in a CI run, where only the first check failed.
 
-Disable IPv6 address autogeneration on w2, like
-commit c801533304ca ("selftests: forwarding: dual_vxlan_bridge: Disable
-IPv6 autogen on bridges") did for br1.
+Replace the sleep with a wait for the veth0 addresses to leave the
+tentative state in both namespaces.
 
-The test failed in 4 out of 60 runs before the change and in 0 out of 120
-after it.
+Tested by stretching DAD to about 6 seconds with dad_transmits=3 and neigh
+retrans_time_ms=2000 on veth0. The unmodified test failed 10 of 10 runs,
+the fixed one passed 10 of 10.
 
 Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 ---
- tools/testing/selftests/net/forwarding/dual_vxlan_bridge.sh | 1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/net/gre_gso.sh | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/dual_vxlan_bridge.sh b/tools/testing/selftests/net/forwarding/dual_vxlan_bridge.sh
-index 68ee92df3e07..f5fcf4429b76 100755
---- a/tools/testing/selftests/net/forwarding/dual_vxlan_bridge.sh
-+++ b/tools/testing/selftests/net/forwarding/dual_vxlan_bridge.sh
-@@ -242,6 +242,7 @@ ns_init_common()
- 	ip link set dev br3 up
+diff --git a/tools/testing/selftests/net/gre_gso.sh b/tools/testing/selftests/net/gre_gso.sh
+index 4ebe1ed6e9c9..9cff97e2606e 100755
+--- a/tools/testing/selftests/net/gre_gso.sh
++++ b/tools/testing/selftests/net/gre_gso.sh
+@@ -70,6 +70,14 @@ get_linklocal()
+ 	return 0
+ }
  
- 	ip link add name w1 type veth peer name w2
-+	ip link set dev w2 addrgenmode none
++# The tunnel underlay uses the veth0 link-local addresses, which are
++# unusable while DAD is in progress.
++veth0_dad_done()
++{
++	[ -z "$(ip -6 addr show dev veth0 tentative)" ] &&
++	[ -z "$($IP -6 addr show dev veth0 tentative)" ]
++}
++
+ gre_create_tun()
+ {
+ 	local a1=$1
+@@ -127,7 +135,7 @@ gre6_gso_test()
+ 	ip  -6 addr add 2001:db8:1::1/64 dev gre1 nodad
+ 	$IP -6 addr add 2001:db8:1::2/64 dev gre1 nodad
  
- 	ip link set dev w1 master br3
- 	ip link set dev w1 up
+-	sleep 2
++	slowwait 10 veth0_dad_done
+ 
+ 	gre_gst_test_checks GREv6/v4 172.16.2.2 4
+ 	gre_gst_test_checks GREv6/v6 2001:db8:1::2 6
 
 -- 
 2.98.0
