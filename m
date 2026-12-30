@@ -1,53 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652037;
-	b=Eq8fmFAPWPRlketjIIIckIdckBZT+YaNCGdH9kk9ukZK/ozX8cR+7Nt0XxMUldTziaJz
-	 LZVjQoXm/LJGGAkMypPqWE6rGN6LQ8UhBSUsvnymYK50afbMp9SkXgsj13r1aAu9un1jV
-	 vHCw7YG1UDYaBoNti/Kk+FRDfN/hDOPE3VN1Z6qk6qnaTi61WfidkDpJ4L0hENj3FvLwV
-	 3RPyhG6xYADGIxdA34qunM7rG6Jqzb9kIlVUBzTP9rUgrkS5o/a7hgAs5BQhCDBaproL0
-	 ZCsuzzZQcYJsczz1e9+3KWHcj/ujC+keZyEWDh5SMfvNGjkpRqCIWYxEfVcE89AgUbA==
+	t=1798652148;
+	b=y0d8KoEG2gzUxyMkrudTdw/1PRi/J2qtWtHFGXC2dk8/wrdbAxXz2ijyvf+aAePSrMM/
+	 1b94+C3hOXMNeIbvGp8/sABvVA7Es/dC7RVrQ5gU02e5EHy7RZSLX7CasF2PtvI8T9/Tq
+	 nANdsJv2NNylE6dcR5Fg/8xmKBoSBMCIHrnxRiMijKFcdjHfqWIB7asDxsaeuSt2ik61J
+	 ehL3VeRN3KCXK4CfDcZwwcrBWAT6tWJPMEkgZ99F00KyTVp3ix0G4ht+yskN9WT5mkoQ0
+	 Qlep5Hz3ymtaAg6IVckf5wdZr0IMFSmsemOwEdT1xSpvcUDrV0Vp88LeZfGPs3FBxqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652037;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3xZjaZFyN4JcVrQZIKlPCte+kkXqkC+1inVymlfoTo8=;
-	b=oEGd0Ej9Sd81ISLzFr6OJhTK0RRYOaPZSV4pFKLGhivbcXJJGdJUR5/Rwgii4BLmqoun
-	 zFK6lVn/bN2K4v5Z22K5rb3AgFQ6LXpyw+IsWMx/qVTUcpIbomzohNPb2/Vt50IHz0ccc
-	 1/dc/WXwWj49bgg3BL7XGjm08OxWdo9mJMjsw5GsduNi4esrspyRwuqd4y/eX+Ora+B+/
-	 IpFojtF5KDOTqfbMi81LVtO9wdn+lEpFKyuRYkmGegf2rMvPrvfuQoeqpKfo9kUnHjcA5
-	 FqqeFO+W5E5WYgYhFDoWdV3GbztzJJRMaf1VaIN8EIcbmDGx5R5IL8DQ4k4/4AuB8fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652148;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=He8E9gD45lHkdjegtfDtkHAr7/QLGiEa6R6F3zEOTfE=;
+	b=wBiUGsQJKSYguntpXyNDNYfhKSL+tKN74GOs/jrZGmjLDCpPKSTcwoyixgfr2KmFe0c+
+	 K/9sfRpvnH+co90qQ6wUvNvaA9iCnTQzcWb6/M+S2evnQMFHOh1PKq1YfgaCr9YxEV3P2
+	 7OWg2I7k7QtLJIfibe7T/Hw+ssGSxOr1bghogadKnMOF5tspnXw8GV8K0yJGbAEN26/eu
+	 wzXmycRKKGLIUfkTx3RrHb1CJqYhuh5GFN9XZxa7iLpJI50aDTtDQdgxM0plJknCaldrz
+	 34uBwep15EQohL8tgk6RMHpJIyvXKod/DcN3DkcHGXM46VXZZsPEz86LbQcwChNXQLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzDg0T30;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ci5r7hbh;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3BB606A683;
-	Wed, 30 Dec 2026 17:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BAC606A683
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 17:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BAC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzDg0T30
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71EF01F000C2;
-	Wed, 30 Dec 2026 17:33:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652037;
-	bh=3xZjaZFyN4JcVrQZIKlPCte+kkXqkC+1inVymlfoTo8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MzDg0T30Xbnd7JHqHXy3y0pJ8k1wkzIH9Poeqsf62NbvYD4WF9nqJ6FWTniMo5orE
-	 xYia8pWY5wsVUz5+xn/nIEvXC/BO7XJ00l8hHzY99Jh4lPArSYMxxX+1ipIo9adbjB
-	 qci8OJCf+naiynu/d3b7gmAlFRqTdUu5NDZlfZ/aLzWyo5Eu2FjrT+qgF7/w/dsheY
-	 CHguEb2m8oD5NsCrYOXCzLUtjAR/4tDfgRprTOG08cSQ5rWjNAy9A9sl159Xy7pUwv
-	 FXtoLi/o7eaMAZVCC6TwWZCkw3KI7SqXa4XpbrmdlH5nUCU+UuSJafJW8oP+T+MEQr
-	 NlL++4GqagHxA==
-Date: Wed, 30 Dec 2026 18:33:50 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Ng Tian Xun <luckilystar08@gmail.com>
-Cc: linux-fsdevel@vger.kernel.org, axboe@kernel.dk, 
-	viro@zeniv.linux.org.uk, jack@suse.cz, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	Ng Tian Xun <tianxun.ng@bytedance.com>
-Subject: Re: [PATCH] eventfd: Preserve batched vectored writes
-Message-ID: <20261230-unentbehrlich-salbe-endrunde-a4f6a727b116@brauner>
-References: <20261222033709.28786-1-luckilystar08@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ci5r7hbh
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5608cd83b20so124750001cf.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:35:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798652146; x=1799256946; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=He8E9gD45lHkdjegtfDtkHAr7/QLGiEa6R6F3zEOTfE=;
+        b=Ci5r7hbhOacZFipkSH29VFNhr2PxsXv9FqSGj81herwIjnzZVyco/6gW2lt8T3vdft
+         +pwbrUATJ52OWhfQlnqqR84IDyfkSUT2L7+celS7oWRDmgBMTCQKGMzoE/StF/YmHpkB
+         k2WVlpwoqOmBME33LT/dxi1EMk2YTLlYIHFnb4KZtsBRd/nWd718GtvE3H/eudNCbzHj
+         1Z+zJFnpsPki+GCURb0QyfE7+4TKlxZPQ8IwPmB1EPUaSXgXWgZqqN76pKM3awh/I8cm
+         BW0U/4Wj0eYv9yDioK5Ly3micu0OEQ5teKiqTm7xVNfleJnNP1YjiJvfumv6APjGhUAl
+         hgiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798652146; x=1799256946;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=He8E9gD45lHkdjegtfDtkHAr7/QLGiEa6R6F3zEOTfE=;
+        b=QxT+VTw28djqy5Mz0bZ4pu2g0qeGmfXU+v6qXW11qi+QloUYA9kZiqvZmOnrj9DovA
+         ce4L7z7Gyp7PUZjQXKIUo5g2fS3bWCXctRKvy55HssFjlVrXLjob283WX33+bx1SwUK4
+         8cCAU5s1pSFSAzW3JkEmwv1sN+18rp7Tu4v1mSPE2PwRZIm1/+p8FhTmC/q43AFk0vp9
+         IChxo5ZO1cJpJ8BYDD/1JFWiOGhyFaqHUpfjMwWnqo0ttn4cjwdGjoK1L95YuqKqb/U+
+         1bPCaRSTlwB3xAJnp9n1ZZfv/gE3KGZkSuuH2GQm4YH6AKDzLGEABObHFuCRvQn9LrH5
+         DefQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbtn1qR0g/PI0FB1ibItvfoYqHO3iDuHlE3SllZvbecIWXsh4tF9z3FIXb28ZHPzSecNEw/eR58G3D0O3qJs8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6YYVVDaHUAOmO33Md4gKMCymoYZaVQj8JiqWhGBAOv/XPf6N9
+	xKEJqMLnsarfhvvZlwxDL5VCjeKxKRr+w431EXyy3ow8dpfMrLL1dDihOMJ+KcfzXOwubwqw4PM
+	eaxM2cKa+6w==
+X-Received: from qtcoz4-n1.prod.google.com ([2002:a05:622a:e3c4:10b0:560:7838:9dff])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1649:b0:560:70d0:99a0
+ with SMTP id d75a77b69052e-5608f4d7a0bmr459106671cf.36.1798652146013; Wed, 30
+ Dec 2026 09:35:46 -0800 (PST)
+Date: Wed, 30 Dec 2026 12:35:45 -0500
+In-Reply-To: <20261222143944.586571-1-a879650736@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,37 +77,53 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222033709.28786-1-luckilystar08@gmail.com>
+Mime-Version: 1.0
+References: <20261222143944.586571-1-a879650736@gmail.com>
+Message-ID: <willemb.1237da85d9cf9@google.com>
+Subject: Re: [PATCH net v4] udp: gso: preserve outer pseudo-header checksum
+ for non-partial GSO segments
+From: Willem de Bruijn <willemb@google.com>
+To: SiyunaSun <a879650736@gmail.com>, netdev@vger.kernel.org
+Cc: alexanderduyck@fb.com, bpf@vger.kernel.org, ast@kernel.org, 
+	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com, 
+	sdf@fomichev.me, Siyuan Sun <a879650736@gmail.com>, edumazet@kernel.org, 
+	davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	stable@vger.kernel.org, steffen.klassert@secunet.com, 
+	alice.kernel@fastmail.im
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 22, 2026 at 11:37:09AM +0800, Ng Tian Xun wrote:
-> From: Ng Tian Xun <tianxun.ng@bytedance.com>
+SiyunaSun wrote:
+> From: Siyuan Sun <a879650736@gmail.com>
 > 
-> Before the write_iter conversion, writev() submitted each iovec
-> separately to eventfd_write(). Two eight-byte entries therefore
-> updated the counter twice. The iter callback instead requires eight
-> bytes across the entire vector, rejecting previously valid batches
-> before changing the counter. For example, entries of 2 and 3 now
-> return -EINVAL instead of writing 16 bytes and leaving a counter of 5.
+> When forwarding TCP traffic over Geneve through a bond, a second round
+> of software segmentation can produce packets with incorrect outer UDP
+> checksums. The receiver drops these packets.
 > 
-> For larger userspace vectors, process complete eight-byte segments
-> and return any progress if a later segment fails. Skip empty segments
-> after a complete write, as the VFS fallback did. Keep support for a
-> single eight-byte value split across segments and retain NOWAIT
-> handling. Revert the iterator only for the value that was not written.
+> skb_segment() can return a UDP tunnel child that remains GSO without
+> SKB_GSO_PARTIAL. If the inner checksum is CHECKSUM_PARTIAL,
+> __skb_udp_tunnel_segment() calls gso_make_checksum() and overwrites
+> uh->check. Non-partial GSO segments need the pseudo-header sum in this
+> field for a later software segmentation pass or hardware UDP tunnel GSO.
 > 
-> Add selftests for complete and partial batches and for a split value.
-> The patched kernel passes both tests on x86-64 and arm64. The stock
-> kernel fails the batch test, and the pre-conversion control fails
-> the split test.
+> Keep the pseudo-header sum on such segments. Continue calculating the
+> checksum for non-GSO and partial GSO segments.
 > 
-> Fixes: 6f4eb6962bef ("eventfd: convert write to write_iter")
-> Signed-off-by: Ng Tian Xun <tianxun.ng@bytedance.com>
-> ---
+> Add a veth/bond/Geneve forwarding selftest that exercises the two-pass
+> software segmentation path for IPv4 and IPv6. Disable TX checksum
+> offload on the bond slave so that the receiver checks the outer UDP
+> checksum in both cases.
+> 
+> Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
+> Cc: stable@vger.kernel.org
+> Cc: steffen.klassert@secunet.com
+> Cc: alice.kernel@fastmail.im
+> Assisted-by: OpenAI Codex <noreply@openai.com>
+> Signed-off-by: Siyuan Sun <a879650736@gmail.com>
+> 
 
-Sashiko complained but please also resend and split semantic changes
-from selftests.
+The fix LGTM, but please resubmit as a series with the selftest in a
+separate patch. That should not be backported to stable. (see also
+maintainer-netdev.rst).
 
-Thanks!
+pw-bot: cr
