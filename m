@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643791;
-	b=A8XsHjwvJqU9kfNDxyKYXxY7ciWNwzvvZgzcYKWn0XGD15RK/Uto1yIcMxG2Y6lLpMOc
-	 qlPXcdaTJq+X3FPS+B1hxta5vjfSXnefoN4JOKYbwRPYTB2WmFSHJipi5sMO80vl1nD+w
-	 JP37/xlWYDOrnsooYjWzH9dvtprF8nXZSMh76iCeil/hK2UEj506rGmK+c5z84bmgBVtX
-	 7P2cf36zRof4qYCbF6fie4ONp1Z2BJ+x526Gb29gUz+zEdsofez7eB++TtRNbP1/Ee7xx
-	 sh6IQkC+vOFt4W2ugu75TvYgncxMfSZHL85kVscKSPVRdwIcILoRGTEr+V3IrBXzTSA==
+	t=1798643787;
+	b=E6J8onfZhHEziRhRH16aIdxqu6GwYHgvqZt6VRNLdzOBMua+E0N0NTGY34ayLeAKLpa9
+	 KpTBJ731lobruvhoMPOdubrn3rLQoeTk79OZ1UxZg7NtGmpOA77uOMjSdP3g0go1GqIuI
+	 uCh6UhNqEK/L2gA3o454tYXb/UVounreWKpARCc4qZjS4aKufSdHo1nHscCRvfROVDLDu
+	 KYl/MNNShK0dhd9n/edo67f7bejHG/fXicIkyr/y0r/V1yFHNtvMs9dXp5hIb1KGclp+Z
+	 Wg5lz4fHLuncHbmzznhFxjhXnHwrwwG5By66lSBHc+x2Kd7IJDXC40dmY8aQS5HKWag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643787;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LiVejelwML5KRJq9eVnh+pXV7riv6VT/T0OuXr+tOos=;
-	b=ypCNR93hGRRCudVbikpUVHwWCu+d2jdiaPZLTyS61H1+pr548edI/s/ulYu2KaORWLD4
-	 NYB/0fbHMAdudDR+8bZbRWtjADyDlnGywB1pXrFaeKJ/ckwlhFK57YzAcExEIW6wqETvL
-	 BIXHdxPI3tsRXQevi5ro56wDmm21amHxzW4RIEMVTRFyZqKnyy/nQ3QyqxVK7kxtV9glg
-	 TPniWQRAUqctF3NTAgq4mi7DVBaf9zwqnysYpNaVQZQaEfTWf0wuwIe/ZKM/jlpQhMPhR
-	 cnntqJW9Pmu10UHw2IK6iBkrm9GJEtrMbkMBqxpRh6/r7O+/px5xiLeiE4y2ikmjLog==
+	bh=R+Uz78dL/+xG73d23p3/8XazOmd4Bs07r/7jloKC4Tc=;
+	b=OQ7JMJYf8r8lPJUB/xhrGIiegAEnDhiyCaO7cDZN8mk6oCF3tC4/Z64WtUaaUatp001L
+	 QVUSe7UvsWTjAj+iVLin1tEEA5LYFn5pf/zIchOIAAOTZ0+iBQVVRhzpt9EZJmfK6w3gW
+	 lyM5Gz4Y8lVqsAYipxdZIp6YfQVHD8QxWXkmAIJt/X5qV5gJjr4ultF7QD8ao4tK7eWDB
+	 XuIqYvCE3G+it8o4J4smdrhfrpxXl7GCpbbog1YnmEqRZEx0yGFxcY3eg9Zi45ArDb65M
+	 QmM3lYmeMN9WsjUMYtOteaR4AMmE/+oCq7D29lOazp3cjyV9gt/cK5TtEnR84gHH1Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9X2CtzL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0RYcANC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5900606A69E;
-	Wed, 30 Dec 2026 15:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DB0606A684;
+	Wed, 30 Dec 2026 15:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9X2CtzL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C120C1F000DA;
-	Wed, 30 Dec 2026 15:16:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0RYcANC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9E61F000DE;
+	Wed, 30 Dec 2026 15:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643791;
-	bh=LiVejelwML5KRJq9eVnh+pXV7riv6VT/T0OuXr+tOos=;
+	s=k20260515; t=1798643787;
+	bh=R+Uz78dL/+xG73d23p3/8XazOmd4Bs07r/7jloKC4Tc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P9X2CtzLHFNc2UILDlWIxo2+EES9VEVW3kkI32KBIVQGq5rWHE5tDxQP6Ml1oRQz+
-	 wko+teHw7ahiSO/2MNJeriC5zHUMx8AGCNo7AoSTThLIOL/7V+5IT56et9gan9BO5i
-	 10oTY0rKgn/A+wZSApfwo1lppiUwSbbUHpL23oA6Yv5bsdL7jpA0vIfLdqRIiHn0/U
-	 +DLyhuxsapeRxzy/fGuIKLrVSE4DTbvNMvHYsXZbmRHmBDUtDFb3JiLMPRFM7Qv+WN
-	 aX62IcGMSiS8uoRiDi+5fg3jtAPh0rGzcFuLcDJ5x8syBJE+Yk5K0y5VNAEXYEqFNE
-	 IQTG2r4yaoxRA==
-Subject: Re: [PATCH net v3 04/10] sctp: deliver the lobby first when partial
- delivery ends
+	b=j0RYcANCefvspHuGRxSmisuV/HndQ6zb5TeFjdk9RAPEOiW1+0C94CfX/6kx+KXFl
+	 mNhRRjIUHw5ZlfT3Mri+qtPtYnJAfGcWxaGRrmqdkO1doapi6LAJ9DqAt1h6W61vYF
+	 /PR85Uv6AR0n6f7cATDQGGym8+cKSGZkVK29PTWcSylIUnelONn/CcAd8BqaMvH6J+
+	 0ch4zyJxfeMlHaVe5RAGTBUVgYTGayv5me+hvKNnx/BxoxuO0QOP+iiRH6slPuFyKr
+	 oDtXp1F1rdkcjCngX+KAlBOuZxCGr2qpoHF3b5OlduBnKI8XNDZExR5Sk4tdl4WIQS
+	 qMCnYUbIpXJTw==
+Subject: Re: [PATCH net v3 01/10] sctp: send a FORWARD TSN for the unsent rest
+ of an abandoned message
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,11 +49,11 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:30 +0000
-Message-ID: <179864379036.2435140.17121132150833603844@kernel.org>
-In-Reply-To: <20261226231437.304988-5-austin.linux@gmail.com>
-References: <20261226231437.304988-5-austin.linux@gmail.com>
-X-sashiko-severity: Medium
+Date: Wed, 30 Dec 2026 15:16:26 +0000
+Message-ID: <179864378601.2435140.9560117402699088000@kernel.org>
+In-Reply-To: <20261226231437.304988-2-austin.linux@gmail.com>
+References: <20261226231437.304988-2-austin.linux@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 (2) · Low: 1 (1)
+Critical: 0 · High: 2 (1) · Medium: 4 (2) · Low: 3 (3)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,283 +78,481 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] With only this patch applied, a drained message can still
-  overtake the partial delivery lobby on its own stream.
-- [Low] The commit message justifies flushing the lobby first with "they
-  all arrived before what the drain delivers".
+- [High] The stall this patch sets out to fix remains when the skip TSN
+  lies across the 32-bit TSN wrap from the cumulative TSN.
+- [High] When __sctp_outq_flush_rtx() finds every chunk on q->retransmit
+  expired, it assigns the skip TSN, but no FORWARD TSN is generated and…
+- [Medium] In sctp_prsctp_prune_sent(), the unsent tail is now taken off
+  msg_len as soon as the first sent fragment is visited.
+- [Medium] In SHUTDOWN_PENDING, abandoning the unsent tail during SACK
+  processing lets shutdown start while the skip TSN is still…
+- [Medium] If allocating the FORWARD TSN chunk fails after the last
+  outstanding DATA has been acked, nothing schedules a retry.
+- [Medium] sctp_outq_abandon_unsent() runs a full
+  unsched_all()/sched_all() cycle for every partly sent message it…
+- [Low] The changelog presents changed behaviour as preserved behaviour.
+- [Low] The changelog says the patch gives one unsent fragment a TSN and
+  will "free the others".
+- [Low] Abandoning a partly sent message resets the round-robin position,
+  so the same stream can be served twice in a row.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  sctp_cmd_assoc_failed() can start a new partial delivery that can…
-- [High] This problem wasn't introduced by this patch, but
-  sctp_ulpq_abort_pd() queues the SCTP_PARTIAL_DELIVERY_ABORTED event on…
+- [High] This problem wasn't introduced by this patch, but sctp_wfree(),
+  the skb destructor for outbound DATA chunks, calls…
+- [Medium] This problem wasn't introduced by this patch, but PRIO pruning
+  does not notify the application when a wholly unsent message is…
 - [Medium] This problem wasn't introduced by this patch, but
-  sctp_sock_migrate() ignores the return value of sctp_clear_pd(oldsk,…
-- [Medium] This problem wasn't introduced by this patch, but enabling
-  SCTP_FRAGMENT_INTERLEAVE while another association is in partial…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  block above sctp_clear_pd() does not match the function.
+  sctp_check_transmitted() tests sctp_chunk_abandoned() before checking…
+- [Low] This problem wasn't introduced by this patch, but
+  asoc->sent_cnt_removable is not decremented on the normal ack path.
+- [Low] This problem wasn't introduced by this patch, but
+  sprstat_abandoned_unsent uses different units depending on the PR-SCTP…
+- [Low] This problem wasn't introduced by this patch, but a fragment that
+  never reached the network can still be reported as SCTP_DATA_SENT.
 
 --
 
-sctp: deliver the lobby first when partial delivery ends
+sctp: send a FORWARD TSN for the unsent rest of an abandoned message
 
-This commit moves an association's messages out of the partial delivery lobby
-before sctp_ulpq_clear_pd() drains the reassembly queue, so that drained
-messages no longer overtake earlier SSNs when fragment interleave is on. It
-also makes sctp_clear_pd() report messages moved out of the lobby while other
-associations are still in partial delivery, so that sctp_ulpq_abort_pd() wakes
-the reader.
+When a partly sent PR-SCTP message is abandoned, this patch also abandons its
+unsent fragments, giving the first of them a TSN so that a FORWARD TSN can
+skip the message. The new helper sctp_outq_abandon_unsent() is called from the
+four places where sent fragments are abandoned. SCTP_SEND_FAILED events now
+report sent or unsent based on sent_count rather than has_tsn.
 
-> Move the association's messages out of the lobby first: they all arrived
-> before what the drain delivers.  sp->pd_mode stays set for the drain as
+> The rest of the message already has its SSN or MID, so one TSN above the
+> cumulative TSN is enough for a FORWARD TSN to skip it: give it to the
+> first unsent fragment, put that on the abandoned list, and free the
+> others.
 
 [Severity: Low]
-Is the statement that "they all arrived before what the drain delivers"
-accurate?
+This isn't a bug, but is "free the others" accurate? In
+sctp_outq_abandon_unsent() in net/sctp/outqueue.c, the other fragments only
+lose their queue reference.
 
-During partial delivery, sctp_ulpq_reasm() in net/sctp/ulpqueue.c only calls
-sctp_ulpq_retrieve_partial(), so another fragmented message that completes
-stays in ulpq->reasm.
+The fragment kept on q->abandoned holds a reference on the datamsg, and
+msg->chunks holds a reference on every fragment until sctp_datamsg_destroy()
+runs. Until the peer acknowledges the skip TSN, these all stay pinned:
 
-An unfragmented message on a different stream, an unordered message or a
-notification can arrive after that and be placed on sp->pd_lobby by
-sctp_ulpq_tail_event(). sctp_ulpq_clear_pd() then delivers that later arrival
-first.
+  - the skbs of the whole message
+  - their send buffer charge, which is only dropped in sctp_wfree()
+  - the SCTP_SEND_FAILED events for the message
 
-The change still looks right for ordered data, but for a different reason: a
-message only reaches pd_lobby after sctp_ulpq_order() has accepted it, so a
-drained ordered message on the same stream always has a later SSN.
+When all sent fragments were cumulatively acked, the whole message used to be
+released while that SACK was processed. It is now held for at least one more
+round trip, or a T3-rtx period if the FORWARD TSN is lost.
 
-Could the changelog use that argument instead, and mention that with fragment
-interleave on, the relative order across streams, of unordered data and of
-notifications can change?
+Could the changelog mention this?
 
-> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-> index 04c2c56fcd981..968d73725cce9 100644
-> --- a/net/sctp/ulpqueue.c
-> +++ b/net/sctp/ulpqueue.c
-> @@ -118,6 +118,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
->  	return event_eor;
->  }
+> When the message is pruned, the unsent fragments still count towards the
+> space pruning frees and in the PRIO statistics, and are still reported
+> in SCTP_SEND_FAILED events, as when sctp_outq_flush_data() freed them.
+
+[Severity: Low]
+This isn't a bug, but does "still" describe the old behaviour correctly? No
+single path in net/sctp/outqueue.c seems to have done all of this before the
+patch.
+
+If sctp_prsctp_prune_unsent() freed the rest, the PRIO counters and the
+pruning budget were updated, but sctp_chunk_fail() was never called, so no
+SCTP_SEND_FAILED event was generated.
+
+If sctp_outq_flush_data() freed the rest, events were generated, but
+abandoned_unsent[PRIO] and sent_cnt_removable were not touched.
+
+With sctp_outq_abandon_unsent() and the new accounting in
+sctp_prsctp_prune_sent(), both now always happen. Applications can see new
+events in the first case and different counters in the second.
+
+Could a sentence be added to say that this is a user-visible change?
+
+> diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
+> index bdd716b79ad06..b23a47822af96 100644
+> --- a/net/sctp/chunk.c
+> +++ b/net/sctp/chunk.c
+> @@ -89,7 +89,8 @@ static void sctp_datamsg_destroy(struct sctp_datamsg *msg)
 >  
-> +/* Move @asoc's messages from the partial delivery lobby to the receive
-> + * queue.  Returns whether there were any.
-> + */
-> +static int sctp_pd_lobby_flush(struct sock *sk,
-> +			       struct sctp_association *asoc)
+>  		asoc = chunk->asoc;
+>  		error = msg->send_error ?: asoc->outqueue.error;
+> -		sent = chunk->has_tsn ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
+> +		/* Abandoned fragments can get a TSN without being sent. */
+> +		sent = chunk->sent_count ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but can
+sctp_datamsg_destroy() still report SCTP_DATA_SENT for a fragment that never
+reached the network?
+
+__sctp_packet_append_chunk() in net/sctp/output.c increments sent_count when
+the chunk is added to a packet. sctp_packet_transmit() can still fail after
+that, for example when the transport has no dst or the head allocation fails:
+
+	if (!head)
+		goto out;
+
+Those exits don't undo the increment. If the message then expires before a
+retransmission succeeds, the fragment is reported as sent, while the uAPI
+defines SCTP_DATA_SENT as data that was put on the wire.
+
+The old has_tsn test gave the same answer in this case.
+
+>  
+>  		if (sctp_ulpevent_type_enabled(asoc->subscribe,
+>  					       SCTP_SEND_FAILED)) {
+> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+> index 3dafa6e6cab3b..2bb803a83c8f0 100644
+> --- a/net/sctp/outqueue.c
+> +++ b/net/sctp/outqueue.c
+> @@ -342,6 +342,58 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
+
+[ ... ]
+
+> +static int sctp_outq_abandon_unsent(struct sctp_outq *q,
+> +				    struct sctp_datamsg *msg, int *pruned)
 > +{
 
 [ ... ]
 
-> +	sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
-> +		event = sctp_skb2event(skb);
-> +		if (event->asoc == asoc) {
+> +	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
+> +		stream->out_curr = NULL;
+> +
+> +	q->sched->unsched_all(stream);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but can turning on
-SCTP_FRAGMENT_INTERLEAVE while another association is in partial delivery
-misorder an ordered stream?
+How expensive can this get when many partly sent messages are abandoned in one
+pass? sctp_outq_abandon_unsent() does a full unsched_all()/sched_all() cycle
+for each of them.
 
-sctp_setsockopt_fragment_interleave() in net/sctp/socket.c changes the policy
-without handling messages already in the lobby:
+With I-DATA interleaving, many streams can each have a partly sent message at
+the same time. If they have all expired, one SACK in sctp_check_transmitted()
+or one T3-rtx expiry in sctp_retransmit_mark() rebuilds the whole schedule
+once per message, in softirq with the socket spinlock held.
 
-	sctp_sk(sk)->frag_interleave = !!*val;
+With the FC, WFQ and PRIO schedulers, each insertion can also walk the list of
+scheduled streams or priorities, for example in sctp_sched_fc_sched():
 
-On a one-to-many socket that starts with interleave off:
+	list_for_each_entry(pos, &stream->fc_list, fc_list)
 
-association A enters partial delivery
-association B's complete SSN 0 is queued on sp->pd_lobby
-setsockopt() turns interleave on
-association B's SSN 1 goes straight to sk_receive_queue
-association A's partial delivery ends
-  sctp_pd_lobby_flush() moves only A's messages
-  sctp_clear_pd() splices B's SSN 0 behind B's SSN 1
+For C queued chunks and M active streams, one rebuild can then cost
+O(C + M^2), and abandoning M messages O(M*C + M^3). This is an estimate from
+reading the code, not a measurement.
 
-> +			__skb_unlink(skb, &sp->pd_lobby);
-> +			__skb_queue_tail(&sk->sk_receive_queue, skb);
-> +			ret = 1;
-> +		}
-> +	}
-> +	return ret;
-> +}
-> +
->  /* Add a new event for propagation to the ULP.  */
->  /* Clear the partial delivery mode for this socket.   Note: This
->   * assumes that no association is currently in partial delivery mode.
+sctp_prsctp_prune_unsent() uses one unsched_all()/sched_all() pair around its
+whole loop. Could the callers batch in a similar way, or could only the
+affected stream be unscheduled?
 
 [Severity: Low]
-This is a pre-existing issue, but could the comment above sctp_clear_pd() in
-net/sctp/ulpqueue.c be corrected while this function is being changed?
+Does this also reset the round-robin position, so that the same stream can be
+served twice in a row?
 
-The first line, "Add a new event for propagation to the ULP.", describes
-sctp_ulpq_tail_event().
+Take the RR scheduler without I-DATA, where stream A has a partly sent message
+that expires, plus another message A2 queued ahead of a message on stream B.
 
-The note says no association is in partial delivery mode, while the else
-branch rewritten below handles the case where sp->pd_mode is still nonzero.
+Previously, sctp_outq_flush_data() passed the abandoned last fragment to
+sctp_sched_dequeue_done(), and rr_next advanced to B:
 
-The return value now reports moved messages in both branches, but neither
-this comment nor the one in include/net/sctp/ulpqueue.h documents it.
+sctp_sched_dequeue_done()
+  sctp_sched_rr_dequeue_done()
+    sctp_sched_rr_next_stream()
 
-> @@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
->  		 * associations that is exiting PD (all of its notifications
->  		 * are posted here).
->  		 */
+Now out_curr is cleared, unsched_all() leaves rr_next as NULL, and sched_all()
+rebuilds the list in out_chunk_list order. A2 comes first there, so A is
+chosen again before B.
+
+> +	list_for_each_entry_safe(chunk, tmp, &msg->chunks, frag_list) {
+> +		if (chunk->has_tsn || list_empty(&chunk->list))
+> +			continue;
+> +
+> +		sctp_sched_dequeue_common(q, chunk);
+
+[Severity: Medium]
+Can this let shutdown start while the skip TSN is still unacknowledged?
+
+If the association is in SHUTDOWN_PENDING and the partly sent message is the
+last data, the SACK that abandons it empties out_qlen here. The skip TSN goes
+on q->abandoned, which sctp_outq_is_empty() does not look at:
+
+	return q->out_qlen == 0 && q->outstanding_bytes == 0 &&
+	       list_empty(&q->retransmit);
+
+sctp_cmd_process_sack() in net/sctp/sm_sideeffect.c then raises
+SCTP_EVENT_NO_PENDING_TSN and the association moves to SHUTDOWN_SENT.
+
+In that state T3-rtx is ignored and SACKs are discarded, and those are the
+only triggers for generate_ftsn(). The FORWARD TSN and the SHUTDOWN are queued
+together, so one lost packet can drop both, and sctp_sf_t2_timer_expire()
+resends only the SHUTDOWN.
+
+The peer may then never learn that the partial message was abandoned. The
+changelog says the FORWARD TSN goes out "again with every SACK until that TSN
+is acked". Does that hold in this case?
+
+> +		n++;
+> +		sctp_chunk_fail(chunk, 0);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but should
+sctp_prsctp_prune_unsent() call sctp_chunk_fail() as well?
+
+When a higher priority message prunes a wholly unsent one,
+sctp_prsctp_prune_unsent() in net/sctp/outqueue.c marks the message abandoned
+and frees its fragments without that call. send_failed stays 0, and
+sctp_datamsg_destroy() skips both event types:
+
+	if (!msg->send_failed) {
+		sctp_chunk_put(chunk);
+		continue;
+	}
+
+A subscribed application gets neither SCTP_SEND_FAILED nor
+SCTP_SEND_FAILED_EVENT for the dropped message. The unsent tail of a partly
+sent message is now reported, so the two pruning paths differ.
+
+> +		if (pruned)
+> +			*pruned -= chunk->skb->truesize +
+> +				   sizeof(struct sctp_chunk);
+
+[Severity: Medium]
+Can taking the tail off msg_len this early make sctp_prsctp_prune_sent() stop
+before it has counted the other sent fragments of the same message?
+
+Take a PRIO message with two transmitted fragments and an unsent tail, and a
+deficit larger than the first fragment's charge but no larger than that charge
+plus the tail's. The first iteration abandons the tail, counts one sent
+fragment plus the tail, and exits here:
+
+	if (msg_len <= 0)
+		break;
+
+The second transmitted fragment stays on its queue with msg->abandoned set.
+The next SACK or T3-rtx moves it to q->abandoned, but sctp_chunk_abandoned()
+returns early without any accounting:
+
+	if (chunk->msg->abandoned)
+		return 1;
+
+Unless another prune runs first, sent_cnt_removable is never decremented for
+it, and abandoned_sent[PRIO] is too low for both the association and the
+stream. Those are visible through SCTP_PR_ASSOC_STATUS and
+SCTP_PR_STREAM_STATUS.
+
+The loop could already exit early when the first charge alone covered the
+deficit, but for the deficit above it used to reach the second fragment.
+
+> +		if (skip) {
+> +			sctp_chunk_free(chunk);
+> +			continue;
+> +		}
+> +		sctp_chunk_assign_tsn(chunk);
+
+[Severity: High]
+What happens when the TSN assigned here is on the other side of the 32-bit
+wrap from the cumulative TSN?
+
+sctp_generate_fwdtsn() in net/sctp/outqueue.c and sctp_generate_iftsn() in
+net/sctp/stream_interleave.c both decide whether to send with a plain unsigned
+comparison:
+
+	if (asoc->adv_peer_ack_point > ctsn)
+
+Suppose the last sent fragment has TSN 0xffffffff and is cumulatively acked,
+and the first unsent fragment then gets TSN 0. adv_peer_ack_point advances to
+0, the test 0 > 0xffffffff is false, and no FORWARD TSN is built.
+
+TSN 0 was never transmitted, so only a FORWARD TSN can move the peer past it.
+ctsn stays at 0xffffffff, later data can only be gap-acked, and the same test
+fails on every later SACK and T3-rtx. That looks like the stall this patch is
+meant to fix, but permanent for the association.
+
+The comparison itself is older than this patch, but the skip now depends on
+it. Should both checks be the following?
+
+	if (TSN_lt(ctsn, asoc->adv_peer_ack_point))
+
+> +		/* Newest TSN, so it goes last. */
+> +		list_add_tail(&chunk->transmitted_list, &q->abandoned);
+
+[Severity: Medium]
+Is there anything that retries if the FORWARD TSN chunk for this fragment
+can't be allocated?
+
+sctp_make_fwdtsn() and sctp_make_ifwdtsn() allocate with GFP_ATOMIC and can
+return NULL. sctp_generate_fwdtsn() and sctp_generate_iftsn() then queue
+nothing:
+
+	if (ftsn_chunk) {
+
+If the SACK acked the last outstanding data, sctp_check_transmitted() has
+already deleted T3-rtx because flight_size reached 0. sctp_outq_flush_ctrl()
+re-arms it only after a FORWARD TSN chunk has been submitted.
+
+On an otherwise idle association, the peer then stays stuck on the partial
+message. The fragment kept on q->abandoned also pins the whole message and its
+send buffer charge until another SACK arrives or the association is torn down.
+Before the patch, that memory was released in this case.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+freeing chunks from q->abandoned do a sleeping allocation in softirq?
+
+sctp_wfree() in net/sctp/socket.c, the skb destructor for outbound DATA, does
+this when the last chunk using a deactivated shared key goes away:
+
+	ev = sctp_ulpevent_make_authkey(asoc, shkey->key_id,
+					SCTP_AUTH_FREE_KEY,
+					GFP_KERNEL);
+
+The gfp argument goes straight to alloc_skb(). With SCTP-AUTH in use for DATA,
+and the key deactivated while DATA using it is outstanding, this can be
+reached from the timer with bh_lock_sock() held:
+
+sctp_generate_t3_rtx_event()
+  bh_lock_sock()
+  sctp_do_sm()
+    ...
+      sctp_generate_fwdtsn()
+        sctp_chunk_free()
+          sctp_datamsg_destroy()
+            sctp_wfree()
+
+SACK processing in softirq can reach it the same way, as can
+sctp_generate_iftsn(). The fragment this patch gives a TSN is now freed on
+this path too.
+
+Should the allocation use GFP_ATOMIC?
+
+> +		skip = true;
+> +	}
+> +	q->sched->sched_all(stream);
+> +
+> +	return n;
+> +}
 
 [ ... ]
 
-> +		if (asoc)
-> +			return sctp_pd_lobby_flush(sk, asoc);
->  	}
+> @@ -360,11 +413,15 @@ static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+>  		list_del_init(&chk->transmitted_list);
+>  		sctp_insert_list(&asoc->outqueue.abandoned,
+>  				 &chk->transmitted_list);
+> +		unsent = sctp_outq_abandon_unsent(&asoc->outqueue, chk->msg,
+> +						  &msg_len);
 >  
->  	return 0;
+>  		streamout = SCTP_SO(&asoc->stream, chk->sinfo.sinfo_stream);
+> -		asoc->sent_cnt_removable--;
+> +		asoc->sent_cnt_removable -= 1 + unsent;
 
-[Severity: Medium]
-This problem wasn't introduced by this patch, but should sctp_sock_migrate()
-in net/sctp/socket.c also use the return value of sctp_clear_pd()?
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but is
+sent_cnt_removable ever decremented on the normal ack path?
 
-	if (assoc->ulpq.pd_mode)
-		sctp_clear_pd(oldsk, NULL);
+sctp_outq_tail() increments it according to the DATA chunk's own sinfo_flags.
+When sctp_outq_sack() in net/sctp/outqueue.c frees acked chunks from
+q->sacked, it tests a different chunk:
 
-If the association being peeled off was the last one in partial delivery,
-sctp_clear_pd() splices other associations' messages from the old socket's
-pd_lobby onto oldsk->sk_receive_queue and returns 1. The return value is
-dropped, and nothing on this path calls oldsk->sk_data_ready().
+	if (asoc->peer.prsctp_capable &&
+	    SCTP_PR_PRIO_ENABLED(chunk->sinfo.sinfo_flags))
+		asoc->sent_cnt_removable--;
+	sctp_chunk_free(tchunk);
 
-With fragment interleave off, can a thread already sleeping in
-sctp_wait_for_packet(), or waiting in poll or epoll on the old socket, miss
-the wakeup for those messages?
+Here chunk is the received SACK, which carries no PRIO policy in sinfo, so the
+decrement does not run. Should this test tchunk instead?
 
-> @@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
->  /* Clear the pd_mode and restart any pending messages waiting for delivery. */
->  static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
->  {
-> +	struct sctp_association *asoc = ulpq->asoc;
-> +	struct sock *sk = asoc->base.sk;
-> +	int ret;
-> +
->  	ulpq->pd_mode = 0;
-> +
-> +	/* The lobby is already ordered and goes ahead of what the drain
-> +	 * delivers, which with fragment interleave on bypasses it.
-> +	 */
-> +	ret = sctp_pd_lobby_flush(sk, asoc);
+sctp_outq_flush_data() also frees abandoned PRIO chunks without decrementing.
+The effect looks limited to the early exit in sctp_prsctp_prune() no longer
+being taken once a PRIO chunk has been acked.
 
-[Severity: Medium]
-With only this patch applied, can a drained message still overtake the lobby
-on its own stream through sctp_ulpq_renege()?
+>  		asoc->abandoned_sent[SCTP_PR_INDEX(PRIO)]++;
+>  		streamout->ext->abandoned_sent[SCTP_PR_INDEX(PRIO)]++;
+> +		asoc->abandoned_unsent[SCTP_PR_INDEX(PRIO)] += unsent;
+> +		streamout->ext->abandoned_unsent[SCTP_PR_INDEX(PRIO)] += unsent;
 
-That function in net/sctp/ulpqueue.c drains the reassembly queue without
-checking ulpq->pd_mode:
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but which
+unit is sprstat_abandoned_unsent meant to use?
 
-	else if (retval == 1)
-		sctp_ulpq_reasm_drain(ulpq);
+For PRIO it counts fragments, both in sctp_prsctp_prune_unsent() and now in
+sctp_prsctp_prune_sent().
 
-Suppose partial delivery of message Q started above a TSN gap, a different
-fragmented message M is complete in ulpq->reasm, and an earlier SSN of M's
-stream is waiting in sp->pd_lobby.
+For TTL and RTX, sctp_chunk_abandoned() in net/sctp/chunk.c counts once per
+message, and for a partly sent message it increments only abandoned_sent. The
+three non-PRIO callers of sctp_outq_abandon_unsent() discard its return value.
 
-If the receive queue is empty and an unfragmented chunk at ctsn+1 arrives
-under receive window or memory pressure, sctp_eat_data() selects
-SCTP_CMD_RENEGE:
+Abandoning a partly sent message with N unsent fragments therefore reports N
+unsent for PRIO and 0 unsent for TTL or RTX, and SCTP_PR_SCTP_ALL adds up the
+mixed units.
 
-sctp_ulpq_renege()
-  sctp_ulpq_tail_data() returns 1
-  sctp_ulpq_reasm_drain()
-    sctp_ulpq_tail_event() for M
-      clear_pd = event->msg_flags & MSG_EOR;
-      M is spliced onto sk_receive_queue
-      sctp_ulpq_clear_pd()
-        sctp_pd_lobby_flush()
+[ ... ]
 
-The flush runs after M is already on the receive queue, so the earlier SSN is
-delivered after M. Partial delivery of the unfinished Q is also cleared,
-which strands Q's remaining fragments.
-
-This appears to be resolved later in the series by "sctp: only start partial
-delivery when the message can finish" and "sctp: only abort the partial
-delivery a FORWARD TSN skips", so it is not a problem in the final tree.
-
-Would it make sense to order the patches so that this one doesn't depend on
-the later ones, or to note the dependency for stable?
-
->  	sctp_ulpq_reasm_drain(ulpq);
+> @@ -642,6 +700,7 @@ static int __sctp_outq_flush_rtx(struct sctp_outq *q, struct sctp_packet *pkt,
+>  			list_del_init(&chunk->transmitted_list);
+>  			sctp_insert_list(&q->abandoned,
+>  					 &chunk->transmitted_list);
+> +			sctp_outq_abandon_unsent(q, chunk->msg, NULL);
+>  			continue;
 
 [Severity: High]
-This is a pre-existing issue, but can this drain start a new partial delivery
-that never finishes when the association has failed?
+If every chunk on q->retransmit is found expired here, what sends the FORWARD
+TSN for the skip TSN that was just assigned?
 
-sctp_cmd_assoc_failed() in net/sctp/sm_sideeffect.c calls abort_pd() while the
-reassembly queue is still populated. With fragment interleave on, and an
-incomplete message that has reached pd_point at the head of ulpq->reasm:
+generate_ftsn() is called only from sctp_retransmit(), before
+sctp_outq_flush(), and from the end of sctp_outq_sack(), before the flush at
+uncork. A message that expires between that call and the flush is missed.
 
-sctp_cmd_assoc_failed()
-  sctp_ulpq_abort_pd()
-    sctp_ulpq_clear_pd()
-      ulpq->pd_mode = 0;
-      sctp_ulpq_reasm_drain()
-        sctp_ulpq_retrieve_reassembled()
-          sctp_ulpq_set_pd()         sp->pd_mode 1 -> 2
-      sctp_clear_pd()                sp->pd_mode 2 -> 1
+This branch also does continue, so timer stays 0 in __sctp_outq_flush_rtx(),
+and sctp_outq_flush_rtx() does not arm T3-rtx:
 
-ulpq->pd_mode is set again at this point, so sctp_ulpq_tail_event() puts the
-SCTP_COMM_LOST notification on sp->pd_lobby with no wakeup. The association
-is then freed without adjusting sp->pd_mode.
+	if (start_timer) {
+		sctp_transport_reset_t3_rtx(ctx->transport);
 
-Does the stranded notification then keep its association reference and its
-receive buffer charge until the socket is closed?
+For example, on a T3-rtx expiry:
 
-The later patch "sctp: only start partial delivery when the message can
-finish" closes the case caused by a TSN gap. The problem still looks reachable
-at the end of the series if the peer sends a first fragment of at least
-pd_point bytes on one stream, another one on a second stream, and then an
-ABORT.
+sctp_generate_t3_rtx_event()          T3-rtx is no longer pending
+  sctp_retransmit()
+    sctp_retransmit_mark()            jiffies == expires_at, not expired yet,
+                                      chunks go to q->retransmit
+    generate_ftsn()                   nothing is abandoned yet
+    sctp_outq_flush()
+      __sctp_outq_flush_rtx()         jiffies has advanced, all abandoned
 
-Could the abort path flush the reassembly queue or skip the drain when the
-association has failed? The I-DATA path already calls sctp_ulpq_flush() in
-sctp_intl_abort_pd().
+sctp_sf_do_6_3_3_rtx() does not restart the timer either.
 
-> -	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
-> +	return sctp_clear_pd(sk, asoc) | ret;
->  }
+The SACK path looks similar. sctp_check_transmitted() deletes T3-rtx when
+flight_size reaches 0, even with chunks left on q->retransmit, and those can
+expire before the uncork flush.
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does sctp_ulpq_abort_pd(), the
-caller that uses this return value, leak the association and socket when it
-runs after sctp_close() has purged the receive queue?
+If nothing else is outstanding or queued, no SACK or timer follows, and the
+peer stays stuck on the partly received message until the application sends
+more data. The changelog names this path as one it fixes.
 
-sctp_ulpq_abort_pd() in net/sctp/ulpqueue.c queues the
-SCTP_PARTIAL_DELIVERY_ABORTED event without checking sk->sk_shutdown:
+Could this function generate the FORWARD TSN, or arm T3-rtx, when it abandons
+chunks?
 
-	if (ev)
-		__skb_queue_tail(&sk->sk_receive_queue, sctp_event2skb(ev));
+>  		}
+>  
+> @@ -1466,6 +1525,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+>  		if (sctp_chunk_abandoned(tchunk)) {
+>  			/* Move the chunk to abandoned list. */
+>  			sctp_insert_list(&q->abandoned, lchunk);
+> +			sctp_outq_abandon_unsent(q, tchunk->msg, NULL);
 
-If the association is in partial delivery, SCTP_PARTIAL_DELIVERY_EVENT is
-subscribed, and the socket is closed with unread data, a non-empty reassembly
-queue or a zero linger timeout:
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but should
+sctp_check_transmitted() look at sctp_acked() before sctp_chunk_abandoned()?
 
-sctp_close()
-  sk->sk_shutdown = SHUTDOWN_MASK;
-  sctp_queue_purge_ulpevents(&sk->sk_receive_queue);
-  sctp_queue_purge_ulpevents(&sctp_sk(sk)->pd_lobby);
-  sctp_primitive_ABORT()
-    sctp_cmd_assoc_failed()
-      sctp_ulpq_abort_pd()
-        __skb_queue_tail(&sk->sk_receive_queue, ...)
+Under the PR-SCTP RTX policy, a fragment that was delivered within its
+retransmission limit is treated here as having exceeded it. With a limit of 0,
+sent_count is already 1 after the first transmission, so this test in
+sctp_chunk_abandoned() is true:
 
-The event holds an association reference that only sctp_ulpevent_free()
-drops, and nothing purges the ulpevents on this queue again. The skb
-destructor, sctp_sock_rfree(), only undoes the memory accounting.
+	chunk->sent_count > chunk->sinfo.sinfo_timetolive
 
-sctp_association_destroy() is then never reached, so its endpoint and socket
-references are not dropped either. An ABORT from the peer after close()
-reaches the same code.
+The first SACK then abandons any message too large to be fully sent before it,
+even with no packet loss. The new call discards the unsent tail at this point,
+which sctp_outq_flush_data() did before the patch.
 
-sctp_intl_stream_abort_pd() in net/sctp/stream_interleave.c has the same
-unconditional enqueue for I-DATA associations.
-
-Could both skip creating the event when the socket is shut down, or apply the
-same shutdown check as sctp_ulpq_tail_event()?
+>  
+>  			/* If this chunk has not been acked, stop
+>  			 * considering it as 'outstanding'.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
