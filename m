@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661491;
-	b=jzYTS7JlKchE1bfzI4veAbBm7rtkh9HFQRvdfbXYfQn4R+6Ynt75BSePlmrqW9xOa0Rm
-	 hRVMhGrvl9MMGiHV2/kZUDumVfKSEkx7Aeb9iiCdJf9TPu4/zmM1E1nKC0NCIL1eJZHHB
-	 YF4EoUsPOEUG1yHJX4ElexfrQQNd05vzqzIB4kpD7u39ONiPSiCOcNHFtVHgjzwVjitcf
-	 8tHx8b5DpUzFFxIyfnAGWp1XSzGVnzfDjoOCM2eJ4VPHhbP8QpL2vTb+2IxV3udHEjAFo
-	 gtBcGzaGCVezhiFdDVtywMqM/PnB92e2kwJHWhYkEqhEFqCdULsQEVx84PibgZQxkzA==
+	t=1798661910;
+	b=CEekjUMh54pwOLLMJ6+2gzN8b1I4Qt8+tP4JQgItTJIoPz9uIMldfQV+G0YcrgbKPWTX
+	 XlSrUrJgWd8SEN6f9fNYU18owjg08VpAWyFHN/aRbXaICaTDE3YVyXKtyC6R1zntdtGI7
+	 UB6+SJW+xCmYjIRId+SJTnjpDsMI8L4iQBqrgAAupNnwVG3+7pkIBcmDk+6/DPQFdFFD0
+	 Qd9hEFbvEU2UECQINLOVkebuQ+WTloJpfB9Oiptc8iIBgsqznoTQqcrphpJa4x/Biruoj
+	 uIqwjK1FQS9vzBuoeLk/CD8c7XZaqmqGZz5HaY0wznj3/jC4cdfgOzsPU18jD7UCJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661491;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661910;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Last-TLS-Session-Version;
-	bh=3SztWcOtzOifoi2GOnkjKWwJsNvj7zDbVcooUvMYMFA=;
-	b=P/bs7hVkNybxrPzab0+kSl/BlMYbDtgVuJ7/ub8wi0bEUcD/5W13XBfE8aqTtA4pwe97
-	 u9nmkCuFckape4GyhcYJq/QGcGLU6ORWYSRTiILIp9k+YoynafnAfkFuiI9RylDYDaf+f
-	 8Q3tkr+OOPQY0CJasVrxvpUV20FTRgGeTUvi4cwkME6+4vu2sxt12g26qt8D/F7eeyzY8
-	 HstolWAfPu3h3aIwjC39ruXBLQYzqlIWvwk7fONNwlzGSjRQtH1l3rj6DBFs+B3mQvFGg
-	 N1sO8ssJcItJAkVRqzK6Qk2sj0loWevrfu1bf7po9uHdsqxtRuB3DEhezFCE1iTnKgA==
+	bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
+	b=o1UO1+F4FJzsLWPR/5IDi8chc2E3Ss8zQHWSff/gDNDdMvD5WJo2q+nAV93hWjcruHIb
+	 DfonUjqQTsiJv0QdjhsBCkmlbUMO1KC+RrACwdauIHJU6GJzue+yuE09LtzKcpfrYMY6h
+	 eDUfRtsNplqFpc7WfSBy7d7OU5Olt6VjtVD3ROFb6wadntCTaljajKT2Z9GbPxBtwgOTb
+	 XIBZdduuamgrZQgZN6aG5FrxMbIau/wjtv3lrtwkr/tcKrhhIeX33lotuRZmtA0NWPfen
+	 6OLgk0NcnkikwuGhZmUhsbhdpJnQQTBV/UrOZtwefgEU37g/7kM0IfHhkfifEayUhUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marliere.net;
 	spf=pass smtp.mailfrom=marliere.net;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lQEEe8MK;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1;
 	arc=none smtp.remote-ip=189.12.113.213
 Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D7606A31F;
-	Wed, 30 Dec 2026 20:11:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0D5606A31F;
+	Wed, 30 Dec 2026 20:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0D5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lQEEe8MK
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 21C43E33F9;
-	Wed, 30 Dec 2026 20:11:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=lxjlRzy1
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5140E34E5;
+	Wed, 30 Dec 2026 20:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1798661479;
+	s=dkim; t=1798661906;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=3SztWcOtzOifoi2GOnkjKWwJsNvj7zDbVcooUvMYMFA=;
-	b=lQEEe8MKulN02Okw2nSXnuHJs3GWe5LsoYuXBMtVbv8KAnPpfDxOumdRAHL11ZHKz00865
-	5TauB9TnwXQ2PJNyDcSGX500Z1fA9B01rsHBAOpVcD4KRULdS5EtqRL+E7CgaZedCg+men
-	CedI3VIJ39doYIOWWVrJWASQxQfniFM1uUmQ8IjsQ/aaA6TK7JxFYoxhUrmRrF5LTSrC3+
-	ddc9t/9Enm9PSqZm3Lt1I5+rv8wIq3YX6r4u4wkog1/yql0zFbIH8gaOq3gFkQhdAmEggh
-	O9fbGyZzYWcvyPINMnXD+2JNqqxiDdawxHJgsToFUDlSgvHMy6NL1xmgMJLMXQ==
+	 content-transfer-encoding; bh=46jUhQzoPXiZObfKZwPJjUDqC4BlbrRGxeAZtj4o1Gs=;
+	b=lxjlRzy11z+0hS/1bRqWCuVNEgWNBvQQu+4Hd1nVAYHHR+5lsw2YwVKRxTNED1Cqbn0PXL
+	CVT2kQ14fBTeTtM/FOHZj2AU0xOf8F4K2z+M7rouCRJFxt5bHAhImzsFR5e6ZZxb1tT2aA
+	1sUCiD4hGYGJn4Kf+VRVIu9fU0nzKqcZ57NEvrXYhLUSpmYnbRr/JuVTG+yiP4IJtElZyT
+	b5nbGx8JKa4yStBoV3AlLxGCLhutoMYvCT/tDFOZ2Rv+H5eSkvGwOycXa2uaZHaifg+whQ
+	mThT0nKtT1m3V3XC0Bi+d/fiFmazu4wxy//JKQHBkWFcOxqKGFbnkKgvKowKaA==
 From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
-Subject: [PATCH 0/6] selftests/net: A few LLM fixes for sporadic issues
-Date: Wed, 30 Dec 2026 17:11:07 -0300
-Message-Id: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
+Date: Wed, 30 Dec 2026 17:18:21 -0300
+Subject: [PATCH] selftests: mptcp: diag: Wait for all listeners
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,54 +59,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAFtlNWsC/yXM0Q6CMAyF4VchvXYRBkr0VYgxZRykRgdZpzEhv
- LubXv7tybeSIgiUzsVKAW9RmX2KaleQm9jfYGRITba0x8rWpVE8xgiNajyi0WUOPIi7jvKBmgb
- ccns61A0sJWIJ+D2S0F3+ra/+DhezmRc9K0wf2Lspn5K5f7J42rYvCozweZsAAAA=
-X-Change-ID: 20261230-selftests-net-sporadic_fixes-4ea7a79534e2
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+Message-Id: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
+X-B4-Tracking: v=1; b=H4sIAAxnNWsC/yXN3QrCMAyG4VsZOTa4djrBW5Eh/cm2yKylqSKM3
+ bvtPHw/wpMVhBKTwLVZIdGHhV+hhDo04GYTJkL2pUG3ule6a1FoGTNJFgyU8Rmzi+jZTPeFJVO
+ gJOjU6eL6TrVnb6BAMdHI3/3Jbfi3vO2DXK5yvbBGCG0ywc112tVj8WHbfnGAMd2iAAAA
+X-Change-ID: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
+To: Matthieu Baerts <matttbe@kernel.org>, 
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, 
  =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=1474;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798661904; l=2551;
  i=ricardo@marliere.net; h=from:subject:message-id;
- bh=xoec5iKLPn+wKftfmHs+YlNwU+7CDNZljhpRmfag6i8=;
+ bh=/Cs/VhxVbZob+8Z5/uZEQZ+2Xgh/unLhf1HGjVJh10M=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
  x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QKRVpmE4WRiaQfQIG8AOcFc6r5rNiFsPsA4hspPKzQMCcsvZ6a7JIEd+43Extk8Hp+0M9XGcvsF
- Nd1+qu4JYkQU=
+ QHsJmyyLjNCvaIZf4QR+qPc2P00raQkaYf8txT9tBzEpFfSfBnoK8GtiCVmU/MZtXrIUYKxU8F0
+ gdB1qltIY5go=
 X-Developer-Key: i=ricardo@marliere.net; a=openssh;
  fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
 X-Last-TLS-Session-Version: TLSv1.3
 
-This series was prepared with LLMs, but with extensive testing. The issues
-were found through openSUSE and SUSE CI. For now we ignore the issues but
-the tests have room for improvement. Please consider merging, thank you!
+The "many listener sockets" check starts 100 mptcp_connect servers in the
+background and only waits for the last port to listen before counting the
+listening sockets. The servers are independent processes, so the earlier
+ones are not guaranteed to be listening when the last one is. On a loaded
+or low-CPU machine, ss then reports fewer than 100 sockets and both "many
+listener sockets" subtests fail, e.g.:
+
+  31 many listener sockets - mptcp      [FAIL] expected 100 found 88
+  32 many listener sockets - subflows   [FAIL] expected 100 found 98
+
+Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
+replaced a wait for each port with this wait for the last one, since
+listing all sockets once per port is slow enough on debug kernels for the
+listeners to reach their poll timeout.
+
+Instead, count the listening TCP sockets with one ss call every 100 ms
+until all servers are listening, for at most 10 seconds.
+
+This was reproduced in a VM with a single vCPU and CPU load, with 2
+failures in 10 runs. With the script and three busy loops pinned to a
+single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
+15.
 
 Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 ---
-Ricardo B. Marlière (SUSE) (6):
-      selftests: forwarding: [ip6]gre_custom_multipath_hash: Use more flows
-      selftests: forwarding: bridge_locked_port: Flush neighbours in MAB test
-      selftests: forwarding: dual_vxlan_bridge: Disable IPv6 autogen on w2
-      selftests: net: gre_gso: Wait for IPv6 DAD
-      selftests: net: icmp: Wait for IPv6 neighbour resolution
-      selftests: net: fib_tests: Wait for the mangle test server
+ tools/testing/selftests/net/mptcp/diag.sh | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
- tools/testing/selftests/net/fib_tests.sh           |  6 ++--
- .../selftests/net/forwarding/bridge_locked_port.sh |  5 +++
- .../selftests/net/forwarding/dual_vxlan_bridge.sh  |  1 +
- .../net/forwarding/gre_custom_multipath_hash.sh    | 40 +++++++++++++---------
- .../net/forwarding/ip6gre_custom_multipath_hash.sh | 40 +++++++++++++---------
- tools/testing/selftests/net/gre_gso.sh             | 10 +++++-
- tools/testing/selftests/net/icmp.sh                |  8 +++++
- 7 files changed, 73 insertions(+), 37 deletions(-)
+diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/selftests/net/mptcp/diag.sh
+index 27cbda68144e..f4773d4c5dfd 100755
+--- a/tools/testing/selftests/net/mptcp/diag.sh
++++ b/tools/testing/selftests/net/mptcp/diag.sh
+@@ -92,6 +92,18 @@ chk_listener_nr()
+ 	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
+ }
+ 
++# The servers start in the background, wait until all of them are listening.
++wait_listener_nr()
++{
++	local expected=$1
++	local i
++
++	for i in $(seq 100); do
++		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
++		sleep 0.1
++	done
++}
++
+ wait_msk_nr()
+ {
+ 	local condition="grep -c token:"
+@@ -433,7 +445,7 @@ for I in $(seq 1 $NR_SERVERS); do
+ 	ip netns exec $ns ./mptcp_connect -p $((I + 20001)) \
+ 		-t ${timeout_poll} -l 0.0.0.0 >/dev/null 2>&1 &
+ done
+-mptcp_lib_wait_local_port_listen $ns $((NR_SERVERS + 20001))
++wait_listener_nr $NR_SERVERS
+ 
+ chk_listener_nr $NR_SERVERS "many listener sockets"
+ 
+
 ---
-base-commit: 14fad56fae1997855d9dc227ba62e4c2a6b36416
-change-id: 20261230-selftests-net-sporadic_fixes-4ea7a79534e2
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+change-id: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
 
 Best regards,
 --  
