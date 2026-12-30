@@ -1,91 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651667;
-	b=oa6hPi32a1fgNEML2mPo0LQJ38O4ASmoesk3d8+UcycHqbQjCMZifTmC8ThNj5hSntDK
-	 z2HA2rwnZ0tD5YE8+f5+D/QWyiqJiJ0zou4wfMoWQxe2LosHTnA8ogq0DysIzCkeaBHAk
-	 cK62GN2Dn4YrFrK/ehDOLN/B18VWaPY+Wl87VIKMv5ISqwdwISv8VDWk7f+RZuNHKSL+q
-	 JL8hx8rn92BG50eNe3DRyAX9GoRmJo6FycSP0G9/+CppGy376jgIaZuc0SIW1lXoiUvtK
-	 xn6u0aaKgywG12YwGYQQdgkRPgxRTddTQD7Z23gHCVFpYOVVJ0PUnox7f/QGVxbJdXQ==
+	t=1798651681;
+	b=rvMPS6CN+daqc338BWPRqyqyPkYMv9tGBRPow+DTk7juRn/ZkU8q6Sgq2GxNZBWOkBLA
+	 bxunikFebQTE5YP30cXz/UnWVOdJdvQ38/HmdOnuY+fsQFeuCjt7+zfw/qcMcHezLikea
+	 Hh7Fk1sYaaEQ0C6+8BPbsZDIs8tZY1kU95oVRbmCRPYkMYP0BenPQAevZV4GlNDxaPXYE
+	 X7MDPpfGIjG82+2+OYNpCR+Bh0FWkSsT/y1QnB8D9OdiJegJZDM2b3ejfTokB+zIxxp1R
+	 iEHSzQVL3wztcTG/alJ/WmA/4bqIjbLuk0a06JQBQTmsELApxffG4x9lYBoHqJcRHqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651681;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
-	b=vuk9pqJWwH9ixTEN7CKlE0Y25P0K7S13GfGH62jR1ZlomA2yIGlo5ZDxzw1BWE8lc1oC
-	 gLcBglvbTd38O0CJmx9GJf8g3naKOJBNTtq1XUehuhmzadvJ44p058fmYDQK/1/qtEU8K
-	 L0AyBM15iCBJyFiM0/rYC2R8kXIjou/GDIXjrqaoWYzjJNspypCiw48mPoO/NblmIqvSZ
-	 nNP+ELArLvKGEO7HLs4xRcE4VqoznV7ZRGrWDF6bXpGnm5PGdMhhmM2eWzoe/S1QGR22j
-	 z5B3RSlCrOqM2gcjsmSyFUY9CVLSx5eiebBSAoxif5a0/aUEwUY47HgSkV9Lflp+1SQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L+0lR0cOlJhLshhOLm6/cRvsVqPHRackXjTxQTskGVE=;
+	b=Wf5gAtwcStth4EFZv+og7XUHZrmksqtWSwvEH/m/cz3KN5vjHtzHOrXkotdrkQ099G8j
+	 ceRhQjuhu87og4YbQky2kx4Nw+Nq6ZOMBASJJ0/omp/Scg8HX5bg0LGTRbM8lCLjPPMnP
+	 kilTmCW5wyu9cW80of+6eQhfUiquIBH8KVXw6Gc4HKWNgiw5v68mrTfn6+CnS8ROC3dzp
+	 iKqfBPiXFzakEtuzn5xf2XqnyUSsGhiZRls/PiUjXQrjEi2gxfNbW+DaMiUToJUxvCbMC
+	 gpr1LMZYAQqm8doiE5U8CWENMTYPbu0QC27uY5DATGfaVVnqSDwPg1FPMWuqFX2tbpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Hvx3NA;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOAlBrZ4;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BC0606A683
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 17:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1BC0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0EE606A685
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 17:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0EE606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8Hvx3NA
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso4848620b3a.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:27:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOAlBrZ4
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso3149307a91.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:28:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798651666; x=1799256466; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
-        b=Y8Hvx3NAgb++be91UDdahV/dovzlRcZoR2w+5MTE//AXU4q5EScDv6sh+3IKaDsq9M
-         uiWJO+cEHw9NlGAZXDrLOndGLwwf3RMlH6yktpHXD0SLJ2kV9Ez+BxVYEHoDWfqJXGOa
-         JuqJjzFkcUm5GmNNK23w3uYCm3M8q33m8jMgkYLf6sSy0dYecm8MaWRTZIrp62KGPXjq
-         tThObFtRZyQfT+e+9t9GV8Kh0jvy2YHXZGVHoyejRfc3B/F3mFN1uC7CctfURYYD2TFZ
-         ozMBjQ6wmIYYfrhjmgrjM2Wo7brKysp0qI//uxVAt324zTcO8kcPFE/8OGiPqIv9wM3j
-         5ULg==
+        d=gmail.com; s=20260707; t=1798651680; x=1799256480; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L+0lR0cOlJhLshhOLm6/cRvsVqPHRackXjTxQTskGVE=;
+        b=zOAlBrZ4TVub+KY5rL+9jcJklKciVac36kWcjb8sX5Xoetl7TAS7LjZI/QddJLt31k
+         RbR8auZTpCQhJCscQMsVsQdmFPfjtjN1v2tscK3UJ8ju9yWamtNceE9cIsOWU+/Jf4Tw
+         +s7DDvNEIR9kpHe0sRHRcl591zcp8hGnkeX7k2vyXX8BX4pYyj+XUulCv84HWELW5673
+         pjMaQk+T71YRNEPMi8aA7WV1dNH6E/5HmYNSH999jjF+PVvJU2C9XhNx7XQk+0IR3hLD
+         flkJah3oY/+3OKs6xGbc90+Nv8NuhiiSBj5ZfqzFvhEH5zM7zepjbQSeAxas34norBok
+         wtew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798651666; x=1799256466;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tp4yRq/J8uBj+xlMNl47mMeERAiprClvNyY5lCB7fTA=;
-        b=nipSUSzoRIit66uiAl82AxkDxwFmUe4QAhqciQm0TPdqjeyFW/XxRSod/rsebrsz1A
-         nCqrbmxvnb6kXzSJcXC3ZhzlgHHJl/zJlhDTk/gYtwdRoh9m1beQY8ZaAgBZEqYeQPAu
-         RzFn+WHFHNGTmsbh+EpMRLBrt1nCGzCXogRPDqZSFTQH+gUS+Y0rS9kU9lxdHZeHAO6V
-         525vTt4vWslnzogGzeJdRPA2mZBK4cQzTr4p7HW9QtsH/vnwstjRoyIoL5Qo+Sj/Z/VA
-         NKL6AhOEgDHMA27COsTC0+bfPZBqDPvxCzojJ23A9UuuuS98bHEY9vI4G1zr4IHqtutF
-         DvSA==
-X-Forwarded-Encrypted: i=1; AL+hErEnK0C82yFEcH1EDZMJQJt3saBKN3hulYmdDsY81jJfVvY+C7ppTHolWB/eavXB9/ml2WMMjwbns5h7VjYCYew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdey2/ToglphKjH3TaLAhl91sJopQu6VlHnnFcLgLqKPIES2oR
-	0jSBdgfnIxkrR33coiYy+KJszKYlwfspgM54pS7iKmEiq57aQHoNhcXg
-X-Gm-Gg: AZFdTZfYCuPDnnx2jSvgShxch/T0v5dCfdO9kN2eedWNG6IEIkvUsfQq7zLRVsE4bYk
-	QDTWc5KKO7V8atDf/W5ISPg0oImthin8+qlyLfOpU0LUImRzwsnT+sgQOgDDxJLec8JxdIHl74+
-	5yLY0+/cFZj9ooYrhQ0MKmu5yI+Awb9ZYgKEvDUvIoxBKhU1hUDagDVT1MaUZTlTekDfvgKcpJm
-	BqZ2Hr1hgMeDYWybCgYlobsTGb/UlD1764wE+dvRifMNEF2TZINj2lQyyfm5IdmOr0Qy2k++CET
-	gquU9GesU5bb0DygLWEx1WBc3mSZ7keV0Vnkby+1hgu9wYqczUJy4KgIwsnBdG5WaHWLvOARvuL
-	y5C3bnHkHU2uRGf7u2/PHcjvCpkFbV99MgVPA2IAtBaLEt0K1bYpPDDGb6FCbL+AY+jXzybnNqa
-	0cdevegfayR9zo0B6gpYrvHKIciW2ymGcMht+p1cRp02e9H4q0f7k5JpnmIXsrXanKeaVR5ILz/
-	YBK7WnMcx5yNT5xFd9rVtZda8Ww2/c1adAm0eZljc4vBuUuesA8EN503DXeZQZHWzsLS/2xVEQD
-	+osFOyYxbQZwp19edJQKPWI03sT8Im3e0mcBgsPf8XkfSI9PY6RKaUI8gMtGde6yvXs068c0+Q=
-	=
-X-Received: by 2002:a05:6a00:2e15:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8f274e26772mr21632774b3a.51.1798651665892;
-        Wed, 30 Dec 2026 09:27:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798651680; x=1799256480;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L+0lR0cOlJhLshhOLm6/cRvsVqPHRackXjTxQTskGVE=;
+        b=ulA8cWrkZWT/Qye4fy6Pp9W7F9nfWrWVRO/Bc+7PZpxX7wpko/Y3SEGKWt93BVMLHP
+         ZWjPYeKj88K1Cpz+TlliHIU7fJtsFgzTwuv8XGMhKqkmp3JqjMczK/I2z0XixR5sP51O
+         J02NGAAuRcr/wDtImH0ntVQQntDA8Y7ndySjHxA6OISDGOoFzm25omPEYdKB7URl82aA
+         SBAon0W3BkUFvNmR03pNgEgr98itPklILeFvOYy0D2Fv6PTrlWpeisrGlvaMHId0dmOd
+         Qvx3nAPZC2VzzpyDaDE/u2bFChIlfpTZWZ8M4o9SS8J7gaKKMd/8IKIasTdJW3k5yLf/
+         ly8Q==
+X-Forwarded-Encrypted: i=1; AL+hErH0dNfGpgzPPHKhwoVXiIkw6JAC9Lxg/Qsa1GJ031b6HP/kBOavMXthVzGNQGtP+DYh0UyMgye/b801vVm0s4E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYywc39pLbN+f/fheUXx1HkNdViZl8Blm488dg8h9U3LPoDKto
+	/OXNbeX1Ocjh9mn7Ls/mIuCOAGxUn6H/IPOGXsLwhWQ3nkZqVzjMYLcB
+X-Gm-Gg: AZFdTZeeo1Wwfn2Ok2wyLRxBYvq3n9TADFhXaV+kAPCI97BEs9/eq6sqDIJddWiofqx
+	8wAIi/Aq5dMZTq7RG5gDm/GhWatvFJQ0fi4ZAx1EnipPAgHRithIZMvDUTRvp4JLq9jxbe6jOSx
+	xGzQEcQMwa54D8TrLO8QAGLXtLKn8uGxXl92wtXdwVaYp9WyBHqUuhmfrtTdi1CVOwmCuqr1dOe
+	med/CwEHeX0VJRi0lPHxnqTZW6Gyb8NcRERY8UdPVKzAVWo95MUQ86POVhaFoefvNNELZSv8qNQ
+	ahgHFWKTmQpt7uFAqZQQmEcCmffszTFC0fIIYcSTzifkJxFRdYyNXJqDEj0S+TYF1vfDsphpuiD
+	9a34tmW+YTBMPmZUHgoDyE8t12P/oaecIAMik691dWDBOeDxBpari9WjCJYh74X1EF5IwJQ/DUq
+	fhb0tlXcyUpYt+5Em06KNVpk3XypyCzaohaJfk6UY78p9jpw49nYhynUlk9hu+bUbcubPvOncT0
+	D6e/VmSLcD43XTUBqmlxiynBkIsuYpxPxQQMtsjnSV/jS9V7cEi4H8vEctMd9Si7CbgUEiIi2qK
+	NuqxKYys+YN1nF+q0bWmg0Bu/6MvI0KPmlUQF8LTQU+6kUqTQfaB
+X-Received: by 2002:a17:90b:1847:b0:3bb:71fe:c159 with SMTP id 98e67ed59e1d1-3bbbb8e2c22mr21447991a91.57.1798651680245;
+        Wed, 30 Dec 2026 09:28:00 -0800 (PST)
 Received: from cc-lxf.w453y.xyz ([59.164.88.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0f5csm23784993b3a.57.2026.12.30.09.27.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcdd41d7d7sm6853644a91.16.2026.12.30.09.27.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:27:45 -0800 (PST)
+        Wed, 30 Dec 2026 09:27:59 -0800 (PST)
 From: Abdul Wasey <w453y.me@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
 	Xin Long <lucien.xin@gmail.com>,
 	netdev@vger.kernel.org,
-	linux-sctp@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
+	linux-sctp@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
@@ -95,12 +92,10 @@ Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>
-Subject: Re: [PATCH net 1/2] sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
-Date: Wed, 30 Dec 2026 17:27:38 +0000
-Message-ID: <20261230172738.26542-1-w453y.me@gmail.com>
+Subject: [PATCH net v2 0/2] sctp: fix restart on a closed socket in SHUTDOWN-RECEIVED
+Date: Wed, 30 Dec 2026 17:27:50 +0000
+Message-ID: <20261230172752.26618-1-w453y.me@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179864434605.2435140.6438205901320207074@kernel.org>
-References: <20261227172253.4105668-1-w453y.me@gmail.com> <20261227172253.4105668-2-w453y.me@gmail.com> <179864434605.2435140.6438205901320207074@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,25 +107,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 15:25:46 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Can SEND_SHUTDOWN be set here on a socket that is still open and usable?
+If a peer restarts an association in SHUTDOWN-RECEIVED state after the
+socket has been closed, it goes back to ESTABLISHED: the peer is
+connected to a socket that nobody can use. This was fixed for
+SHUTDOWN-PENDING in 2014, and for SHUTDOWN-SENT in 2020 [1].
 
-Right, it can on a one-to-many socket which is not listening: shutdown()
-returns ENOTCONN, but sets the flag. v2 only checks it on TCP-style
-sockets, and has a test for this case, which fails with v1.
+Patch 1 does the same for SHUTDOWN-RECEIVED, patch 2 adds tests for it.
 
-> [Severity: Medium]
-> What happens in SHUTDOWN_RECEIVED if the GFP_ATOMIC allocation in
-> sctp_make_shutdown() fails here?
+Found in a long test sending SCTP traffic between netns, which ended
+with this message:
 
-The association stays in SHUTDOWN_RECEIVED, where it went back to
-ESTABLISHED before. It's not worse, so I left it as it is.
+  IPv4: Attempt to release TCP socket in state 8 000000006c59a49a
 
-> This is a pre-existing issue
+Tested with virtme-ng, KASAN and lockdep enabled: 3 of the 5 new tests
+fail without patch 1, all pass with it. sctp_ifwdtsn.sh, sctp_vrf.sh and
+the functional tests of lksctp-tools pass as before.
 
-I'll look at these two separately, after this one.
+v2:
+- patch 1: only check sk_shutdown on TCP-style sockets, shutdown() on a
+  one-to-many socket can set it without shutting anything down (Sashiko)
+- patch 2: test one-to-many sockets too, check the state of the
+  association, and don't take every error for a shutdown (Sashiko)
+- rebased on current net
 
-The comments on the selftest are fixed in v2.
+v1: https://lore.kernel.org/netdev/20261227172253.4105668-1-w453y.me@gmail.com/
 
-pw-bot: cr
+[1] https://lore.kernel.org/netdev/20200520151531.787414-1-jere.leppanen@nokia.com/
+
+Abdul Wasey (2):
+  sctp: start shutdown on restart in SHUTDOWN-RECEIVED if closed
+  selftests: net: sctp: test a peer restart in SHUTDOWN-RECEIVED state
+
+ net/sctp/sm_statefuns.c                     |   8 +-
+ tools/testing/selftests/net/.gitignore      |   1 +
+ tools/testing/selftests/net/Makefile        |   2 +
+ tools/testing/selftests/net/sctp_restart.c  | 244 ++++++++++++++++++++
+ tools/testing/selftests/net/sctp_restart.sh | 100 ++++++++
+ 5 files changed, 353 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/net/sctp_restart.c
+ create mode 100755 tools/testing/selftests/net/sctp_restart.sh
+
+-- 
+2.53.0
+
