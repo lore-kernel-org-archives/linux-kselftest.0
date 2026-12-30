@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660781;
-	b=YXAClrSD7G+gpptM3aiFDAzyDy+AjK4KJAZkTVY7K5uhfGQPjf/GofBu7ugdXyZ2d0CM
-	 7YAqBGhKlmKyVjpwcd+o5A6y9S9qB9j/J0SjeWXSfObnKP4ek64TzoCrKdD0njEqqKTSB
-	 gazoUBCzrqeDRTauHMdRQByso57zQpX94a8XannzTNGvE4qbn6uCWp527+po2tVdYc1Bd
-	 UD7H8EnsOAecTBqAcE7JUbJLmXFMLqvUEvE0ldxT0hDsFsnIFhV3P4kHgis7M1jfQipII
-	 EuOPfPDQJ6i59owucgyhrmKg49oMLLxPYnc3rIL1vDWLtU5mD0xbdsbyUmRB/8+YMbQ==
+	t=1798660819;
+	b=T/jfaxXklwSOxw8A3oPvHLEvZaJ0w+fTN7xssd2axIcWE0woLIhcaLXarsFBVZqqSevs
+	 7SA6craoaH1VGMEUF3w6YIiJfXHTyghpUkgzC/u5fHidxSdDIbTFk4fk39FI11DJEpVqi
+	 NpelKWaGWzVPGMIjcYSodJSO5OyaEWcP0FmJyXxW5XmISez0zjUfLkC2RNshSH4+vuv4j
+	 INT94CXv68NZTPzMtYsPUbugdXYfE7wf95cwj3mEqp8CALLGP/L+MApVjuEPTHvpUyANZ
+	 OPXIcTsrKj/r7SWW/whILuxGoogab0PV83XCesJQRQUsNzuwXtN1p6VCxHCh9YLgp9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660819;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
-	b=siKcbX/gG1hpHWDfAYhROqc3sUHNGz/kG/SUabF4aENxyh+c8j/SfrSOh2FA/RnWhCF0
-	 QDQKXhoWWwYeNMq9wufhZkKiit6dvdhyF0FgM3IuGI7BU8JkgZoLRs7xFhfR4Bg1spxdB
-	 ZtfVSWcHNfYp2bPgUz6QzCSlAEqD22H5xNONiqbCj722Gi9l4e2JGay9xuCIm1MRfIWVY
-	 NuUQmQ6Aon9rSAp6sXLTtAcv6h0rtioiZEjLh7DvbmmrCuUq+qP4U2oo36fVFZ709LqPm
-	 t4CewSLC6hGdhcKmA/qMXAx9Adho9yN1NUNjY4DGLEJ+HsI+O3zDzIzqRO2IGywi69w==
+	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
+	b=sJ8zbct8ZdEmjayvXtsbAbNqs8pZ+FPSSvZ8EMPAYOSMj0iJEz16QDsuLo0oSiSKlGzN
+	 W1Yd4HoyhjSrswCW8lUx9hl0rcglh436QfCD9yyxZ8R/JzzWeZ7ACvtMxx8FSEigkDGyG
+	 otbCDY6tayS+URZdRp7tovm3BeqoExaEp68c5Ayr331pgt7wtji6nA6MvckxuD4t3+5UB
+	 FcOTgcenW8S4iNgz0NRnvSaAxo5sjdkdHWEJOVuYsdJk/ZMVpdsPTGdyKSDyD1gN3enLm
+	 FGOQbftnQafpxs5Q761UoIhcwcE7s4QgAHFPx976HlVFCvHSxeWihRPnnhhnyz5nFfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6yHo1db;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvOvAxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2D9606A686;
-	Wed, 30 Dec 2026 19:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3233606A687;
+	Wed, 30 Dec 2026 20:00:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6yHo1db
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B501F000DA;
-	Wed, 30 Dec 2026 19:59:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvOvAxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5157B1F000DB;
+	Wed, 30 Dec 2026 20:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660781;
-	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
+	s=k20260515; t=1798660819;
+	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=A6yHo1dbPGNYqvn8q8kHZBC2/oKf9Sm1iIHJqkzw0SrntI5WRSjVWBr/2xi9AiW3g
-	 BLDT1g/eAVzbBSROBcGopy5eruHsIu9PQNm5hMQL99RueSPHhWCFSSCxIajjN7qYCe
-	 lXef7BAPwjRya8fBobkqmhp6VwpLIU6aAeTO0t9Lu4mUH1iXbFrXnuc2ZVvKXIE86V
-	 vkoVsDOxDrbXSncOWiuDHipWZ/YqMz1STuq+KLmxSkakBEMXz3F+lOLKrySn/5g+5p
-	 pgo03lvNvbmaYFpGNQJxd2vb1T9M1yW8Hbkj6M8SqB/D/GLW4yfrYdiEw+t1jBL9ff
-	 5P28z2A7e38qg==
-Message-ID: <e72d26ce-db55-42ba-876a-b69832661485@kernel.org>
-Date: Wed, 30 Dec 2026 20:59:33 +0100
+	b=cUvOvAxAdh148bmKDKI150Y8tSPUZWOuf4GdqopObHf6ax47+d3GPhFmFkqClpDZL
+	 NMC9c4rjccuNI3ZWLj1Fe9LPHZwvm2/4ixEfO8CkwxclFgEZcjB0LIKkh68q4ylX0G
+	 FrvAERnmlaESSgYtu25njmo9+YR707K7d8/rcyCd/JukpgkfOWpCUz0PIaQqtc7U78
+	 L/bXpPl/iQBmBLNg6GqUkf2qYqlLPQqWQR37toLaoxP39OkFgdTPFfhIMA0f1Pk4o6
+	 fSbhJL63MVFe13It3wckGc0Uk0MYjUz8H8TGaHY0ffd/UAswYiMIEcM7Q9DKDyS1bW
+	 5e1gaPGpQeuHQ==
+Message-ID: <d2e74404-f30d-4d09-a4b8-09696b72ed2e@kernel.org>
+Date: Wed, 30 Dec 2026 21:00:13 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,23 +52,16 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [External] : Re: [PATCH 0/4] ACPI: prevent memory onlining during
- dock undock
-To: Partha Satapathy <partha.satapathy@oracle.com>,
- "Rafael J . Wysocki" <rafael@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.cz>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
- "linux-mm@kvack.org" <linux-mm@kvack.org>,
- "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
- <8efaa3e2-e73a-44a9-a27f-d08128aba088@kernel.org>
- <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
+Subject: Re: [PATCH 0/2] mm/mremap: keep soft-dirty when moving whole page
+ tables
+To: i@dz.ax, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -115,31 +108,69 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
+In-Reply-To: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/30/26 12:38, Partha Satapathy wrote:
-> Oracle Confidential
+On 12/29/26 06:41, David Zhuang via B4 Relay wrote:
+> An incremental CRIU dump can restore stale data after a process moves
+> memory with mremap(). If source and destination are both PMD- or
+> PUD-aligned, mremap() relinks whole page tables and, unlike when it moves
+> individual entries, does not mark the moved pages as soft-dirty. The
+> destination then reads as clean although its contents changed.
 > 
+> Patch 1 marks the destination VMA soft-dirty when a page table was moved.
+> The page table is still moved as a whole. Patch 2 adds a selftest.
 > 
-> Hi David,
-
-Hi,
-
+> A small reproducer populates the source, clears soft-dirty, calls mremap()
+> and counts the moved pages that pagemap does not report as soft-dirty:
 > 
-> Thanks for the question.
+>                                               pages   missed   missed
+>                                                       before   after
+>   8 MiB, PMD-aligned                           2048     2048        0
+>   8 MiB, PMD-aligned, MREMAP_DONTUNMAP         2048     2048        0
+>   8 MiB, not PMD-aligned (control)             2048        0        0
+>   3 MiB, PMD-aligned                            768      512        0
+>   1 GiB, PUD-aligned, one page per 2 MiB        512      512        0
 > 
-> This was reproduced with a synthetic QEMU/ACPI test fixture. I do not
-> currently have evidence of shipping hardware that implements a notebook
-> dock containing a DIMM, or otherwise makes an ACPI memory-hotplug device
-> a dock-dependent device.
+> The trade-off: VM_SOFTDIRTY covers a whole VMA. If the destination was
+> merged with an adjacent VMA, the clean pages of that neighbour are reported
+> as soft-dirty too, until soft-dirty is cleared the next time. The next
+> incremental dump can therefore be larger than necessary, but it is not
+> missing any data. Marking the moved entries one by one would be precise,
+> but it would bring back the walk that moving the page table avoids. Moves
+> that do not relink a page table are not affected.
+> 
+> UFFDIO_MOVE had similar gaps, which were recently fixed in commit
+> 0d6153c3e4af ("userfaultfd: mark zero pages moved by UFFDIO_MOVE
+> soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark THPs moved by
+> UFFDIO_MOVE soft-dirty"), with mremap() as the reference behaviour.
+> 
+> Testing, on x86-64 in a KVM guest, on the base commit with and without
+> patch 1, with PROVE_LOCKING, DEBUG_VM and PAGE_TABLE_CHECK enabled:
+> 
+>  - soft-dirty: the two new PMD-aligned cases fail without patch 1 and pass
+>    with it, in 3 out of 3 runs each. All other cases pass on both kernels.
+>  - mremap_test: no failures on either kernel.
+>  - With allocation failures injected into mremap() after it had moved a
+>    page table, the move was reverted and the adjacent, merged VMA stayed
+>    clean.
+>  - No lockdep, DEBUG_VM or page table check reports.
+>  - mm/mremap.c also builds with CONFIG_MEM_SOFT_DIRTY=n.
+> 
+> Not tested: other architectures, and soft-dirty after moving file-backed or
+> shared mappings. Performance was not measured.
+> 
+> Use of tools: AI coding assistants (Pi among them) were used to
+> find the problem, to write the reproducer, both patches, the changelogs and
+> this cover letter, and to build and test the kernels as described above.
+> 
+> Note for stable trees: trees without commit 6707915e030a ("mm: propagate
+> VM_SOFTDIRTY on merge") need that commit as well, because a later VMA merge
+> can otherwise drop the flag again.
+> 
 
-Having a DIMM be part of a dock would be horribly broken hardware we wouldn't be
-willing to entertain.
-
-If there is no sane use case, not even real hardware, why should this deserve
-any reviewer+maintainer time?
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
