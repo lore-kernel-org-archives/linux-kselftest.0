@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=189.12.113.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666477;
-	b=jEaPEWanJAKsbzP4LwgnW6sebBUyjU8wGZdDkRRuMYHMKHO6Ri+ILukV9kK6CQsRpZt/
-	 v1BPLi11g9TouSSosrqXlBMYMij6xwKPwUoM2OVrpAUjLytK2oBn29wzIn2TgdoX7PIBY
-	 r2Y0EEDaUKUrYw+BpRGkgqwVQ4PWsrQ3B7rvk+csnWxH4Fo2jLvHDOFA/Q+SV1uJy3Ccu
-	 NMZanTlQ2ZP2O0Q9M9xBV1PVNUHrvTlFMD1b7nf4T6pnDh0pwO1ZtPbYhjAvN1vWETuJR
-	 BTfQNRkCWecLDsgH/Jtc23XzEEkiPSchFfzkv+Ey4Wn8d/Uf1Z8pK7B+65SjNKgbeKQ==
+	t=1798667556;
+	b=IPwLi9ybErt8UvhXSr88lqwBaITcISFqUsNlysAZ2svUQsQjg2sEkbpjkj4Xhe4NfwAE
+	 avO3v6eg7KERZUwFhBfbfupJVC757DWvAbUXpnYzgOZfAKYVG6x8UU5XDbNSIK19nqYeV
+	 ncWo4imRtq66lJd/cATCOBuDRnZNAq3wGft8tISWaY4lUNvqwddpUSeg0Piv3QHydUAdR
+	 1ZksUS3LkPJF/5ecOo2yHSsDfERb1sN/Zv+erSRGzhQWKz27DIDe4PHUMYdDSMMgKu+WP
+	 E/hVueXVdTmIgLICQH71pI1ud6PSqewNuns5EUIPGZs0sAx7teB1YslypDYJDc+OPfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=O9eijXKMzUXUW83nAcsGmyGTAFMyG5gsvt+Tfxy+YaI=;
-	b=qvwECmlKS4IP+XFUShg57mN+1KnrUzU7yGVe7hLv3ouxtxrjC7iYUqfTzTr1jKXVQ1cA
-	 ANS6PA+IaT7I426xELZn685sqBqwZP3d8W9W9HuX5GeIpj8Y1W27Ptv6pCTLnWtc0I/mB
-	 yACIxWtmwBFj19CItcJ0SvgF/klX72BQnNSve6zQL8+uEuJlo2nc5XBWt4CteXRzdkOyA
-	 55j+zV26pCUVzg1r2d0jY/uqfAlArqSyBkqCb+YZL6kDl51d2jNd/FZROsfD6i59lqZoQ
-	 Cay83iNHcE/MpWTciV/e2bJF744Gj/DzZo+xVE2zk2xGEpyn2eO0yXD486pIdf5dSJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798667556;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Last-TLS-Session-Version;
+	bh=XUHNVM8rNY3VSBF2gmmSFuCWpoXCkSvU6Ib7z2vzxH8=;
+	b=GPcv3oKQEbmB+RZF3hhPb0bQGzKRHoUbHgb3UjPiOg9DLqdEGbNTZCsahETmTQyyC6x7
+	 vKe3Yl31+vDBK6tlRfp+zhG+CNKg8+VWCLUqPRVmAQWgLzOKgx+aUMiojfR3w50W76qy1
+	 REF4UkL5z2nHl2tksacJr0BYQChkOv0zJqIESC/EJ4pzTTxvUg1sGYLpGPac60SNQuGFe
+	 JNTn3Y4SpxoY6R/jKt0DnkOwXryZ/50zFsB6IN6wJmulURVcVK3abqRCU30u+lVnxH6yg
+	 StHAKfpZCDxRDb9j5HPpaCbDNB6PUPILMMjumJN/TZW216njt5wp1vJaEDtTgO20Zfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0YmN28f;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=marliere.net;
+	spf=pass smtp.mailfrom=marliere.net;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jTDtqB3G;
+	arc=none smtp.remote-ip=189.12.113.213
+Received: from mail.marliere.net (srv2254331.hstgr.cloud [189.12.113.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAC3606A68D
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 21:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EAC3606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F9B606A31F;
+	Wed, 30 Dec 2026 21:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F9B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marliere.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0YmN28f
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94b0361b7cfso722216785a.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 13:34:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798666475; x=1799271275; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O9eijXKMzUXUW83nAcsGmyGTAFMyG5gsvt+Tfxy+YaI=;
-        b=A0YmN28fRuLmkgwMRNVFSr9Ykq0gIeko26PEfv0xnJdesskQTR0p/2gfBa6LIxKq80
-         otTVp9xnW+h0JgPzCOtfdDf5egFb7sc3uKS5/uyd7wZvkuZtB8vvxof7MujC8bsUxE8b
-         BTm1a0qvX+F64PEcVvkfy4cawQEnjFqJIJuoo3dry0m8ZR4Nq3aDm0drpAclzX7qG6gn
-         4Nng/YWkk99fPu1HWhmY/Svn0iWVHIR54N+UMuMmNqgKwC0bG/E4UiXzJsiCPD4byWiN
-         /sEkVmn6j51k5HzxVyD8lNOGKotZ4joVnep0hgPOZ2mHz1AQylG7eXQEr+qu1P292Eim
-         GqOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798666475; x=1799271275;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O9eijXKMzUXUW83nAcsGmyGTAFMyG5gsvt+Tfxy+YaI=;
-        b=gu4CuLwYLxMi1poq5iZeWf7zo1BhZo/s1vxn0iQFMhar/yeNvQ9EW59b5GyeFfR4+8
-         1XUclz94wvIeRnF5G/EX38cThNRoJJrRIof8iChew275zie0yE/OZprS8MMFbHbtfpE5
-         NBdn2gcsikSsf2m5uJsdotwnc+e3iHnQUnZcB+Z+JvZhyoTNrcxYugN4Sx2rYizUyESf
-         BEJ5dsLRfWu0gsmt9TJnZfkFzQV671jCwzKCmVY+2tBMTtKDaiIpwoDZd9IsSk19cRyV
-         MLOEBlHCbrRt8pPb2GObJWfvjzoyzNAVWPUArKjmueu5cRAH3QqyDPy97D/oo9NjmU30
-         +8HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZZFFrQRUAXMWAmDZIlPAnSwzQfK4uPq456rfpoAjt+fZTaDLSeOFnS6fHpYZqxnWYqAL7djrSl+TngV4rKbU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeRfkmrG7UxZ3LD8MR55qBD1kOJBI8VZz34VonCUqEL2hgIoaE
-	ebhrwqCFS99hnG6oWknuVcSC6G9uQ1Qud+FWWaVW7I2Y89D0Xx7ux4nJ7C9thg==
-X-Gm-Gg: AZFdTZfhxRhNt+LwqhUCvE0/xsNMMHSrz7tHNKERG3iAGmxlh3RVS2T3lb2ZZDxVOhD
-	a8fjDoxWOsmFISqG2MD2WBL4FUAqMU3vPmMpUi4k/9bX3uccfPcWbqqtG82X0OemoJHf++UKZ4o
-	ToOAR8gym6eJ792M+SeRZKCa5BTP6HD6LVvlTZ4/Lv8thkhZSKpUO8c2htL1+1v3T0GGrQyqslV
-	rqcFUrtSKk2QYHOWJtaJn8C9U1YCsODxSlqdrwpJBnNUeC9ecm/Fu/SWxWqw931R0Cyp6X+WLKP
-	jnxfWXwbCEKNnFtU4153z/hca9Z0zq71VYc7R/pOyEbdYUTKROGux2uH/zUJvyDIcyPuamZfs6R
-	rJGSkHhsmd6KlBWRQxatZJnOwhZNOgywNe8d7okAJQ9tRi97o/XJ1Kqo53SDYopEQjKSFO9gNex
-	l/nnI77Tdqkp7/Fd3nr4UvkC0j4GLvJMmKRA/ZOIKeWiD4VQN1xATwkQQn8gIN0EpGMbulWUAKP
-	p+bu4C1vFeofLkuOcfcs5WR7OMnX/1WeuzP0v87nE/KIIBFE4SrMRINHBeGTnzxf5e7Qoorss/b
-	fTvVZyKAH5o7p3E6gU0IlYI9hIR4qZwkHQwylPaknQrZbeDEpE+gFw==
-X-Received: by 2002:a05:620a:a501:b0:94c:9869:262e with SMTP id af79cd13be357-9562bc24616mr3827654385a.79.1798666475326;
-        Wed, 30 Dec 2026 13:34:35 -0800 (PST)
-Received: from [127.0.1.1] ([187.15.141.74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-952f9580240sm2581754985a.40.2026.12.30.13.34.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 13:34:34 -0800 (PST)
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Wed, 30 Dec 2026 16:34:17 -0500
-Subject: [PATCH bpf 3/3] selftests/bpf: Test that kfuncs writing to an skb
- dynptr unclone the skb
+	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=jTDtqB3G
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23E74E34D0;
+	Wed, 30 Dec 2026 20:11:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
+	s=dkim; t=1798661483;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=XUHNVM8rNY3VSBF2gmmSFuCWpoXCkSvU6Ib7z2vzxH8=;
+	b=jTDtqB3GmLDMMzxyX7Atq9zerVpNjJ1lRFXNnJqHc1VT8Im7gs1sgmohHo8efDyrdursyb
+	Jetrr4HIvupZYAH9beekaAGugoQYjxSW76sOg1E8GSknL03+qpopmhNd0KGQ/5tjLBT914
+	AMNva93um9gmvLDPbfQSKSswj/5Uq0Eps7OYG9+QVxBAjemX6DJwCCWchaSzVUAdutb1BG
+	TAOGkaXmKfrdQiH+S0eVGoB2P4sExhOQHLVlSrysK9UIfFkMuzAkCgUKJVTKtu9SYNNwjU
+	SR6lWbVnnvWOJ6q/XvYjrz1j6dzkqweWCHxR3K+F2G85jRHJprVWk9npgXDM1g==
+From: =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
+Date: Wed, 30 Dec 2026 17:11:12 -0300
+Subject: [PATCH 5/6] selftests: net: icmp: Wait for IPv6 neighbour
+ resolution
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,217 +60,85 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-bpf_crypto_kfunc_skb_unclone_20261229-v1-3-cf9b6eb8bce1@gmail.com>
-References: <20261230-bpf_crypto_kfunc_skb_unclone_20261229-v1-0-cf9b6eb8bce1@gmail.com>
-In-Reply-To: <20261230-bpf_crypto_kfunc_skb_unclone_20261229-v1-0-cf9b6eb8bce1@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@kernel.org>, 
- Vadim Fedorenko <vadim.fedorenko@linux.dev>, Tejun Heo <tj@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- Song Liu <song@kernel.org>
-Cc: John Fastabend <john.fastabend@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Nicholas Dudar <main.kalliope@gmail.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261230-selftests-net-sporadic_fixes-v1-5-9ab985826116@marliere.net>
+References: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
+In-Reply-To: <20261230-selftests-net-sporadic_fixes-v1-0-9ab985826116@marliere.net>
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?Ricardo_B=2E_Marli=C3=A8re_=28SUSE=29?= <ricardo@marliere.net>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798661473; l=2656;
+ i=ricardo@marliere.net; h=from:subject:message-id;
+ bh=yyyaUvcf2okoc/ziXpz/OTmHiOyPAbTgjl2xBgp3Ki0=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgguRCc5X8/UX9M40lkMnr//aFGOhce
+ x5ezt8MFNUFlqYAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QOAEA3sBasfJcexV57Gg1YVHmCjMdnPDmsmpuBXm4JGe9xR1YFe7vt4aoUZ5pCGIMOvzlHkt8va
+ ZmEsHGUIDRQg=
+X-Developer-Key: i=ricardo@marliere.net; a=openssh;
+ fpr=SHA256:pzhe0fJpYLz+3cZ33FFPhIfaUElk9CXPFFXmalIH+1g
+X-Last-TLS-Session-Version: TLSv1.3
 
-Check that a tc program gets bpf_unclone_prologue() if its only packet
-write is bpf_crypto_encrypt() or bpf_crypto_decrypt() with the dynptr of
-the skb as destination or as IV, or bpf_cgroup_read_xattr() into the
-dynptr of the skb. One test passes an IV that is not in the skb after
-the destination, and one reads through a packet pointer after the call.
+The IPv4 route to the ping target goes via an IPv6 nexthop, so the single
+ping sent by icmp.sh depends on ns1 resolving 2001:db8:1::2 via NDP. Since
+commit c6b97e579ea3 ("selftests: net: fix race condition in icmp.sh causing
+CKI sporadic failures") replaced the 3 second tcpdump run with a single
+"ping -c 1", the test fails sporadically:
 
-Without the two fixes the four new tests fail. With the first fix, only
-the bpf_cgroup_read_xattr() test fails.
+ FAIL - expected 1 ICMP unreachable from 192.0.0.8, got 0
 
-Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
+The neighbour solicitations for the queued IPv4 packet are not sent while
+the link-local address of veth0 in ns1 is tentative. ndisc_solicit() only
+uses the packet's source address if it is an IPv6 address of the device,
+which an IPv4 header never provides, so ndisc_send_ns() falls back to
+ipv6_get_lladdr() and returns without sending anything when no
+non-tentative link-local address exists.
+
+DAD of that address starts up to rtr_solicit_delay (1 second) after the
+link comes up and then takes another second. The skipped probes still
+count, so if DAD outlasts all of them, the entry fails, ns1 generates its
+own host unreachable and ns2 never sees the echo request.
+
+This was seen in about 2% of runs (6/300 and 9/500) in a virtual machine,
+and in CI runs. With the same setup, an IPv4 ping sent right after the
+addresses were configured left the entry INCOMPLETE with no neighbour
+solicitation sent after 0.3 seconds, while an IPv6 ping from 2001:db8:1::1
+resolved it immediately.
+
+Wait for the nexthop to become reachable with an IPv6 ping before sending
+the IPv4 one. Its solicitations are sourced from the nodad address
+2001:db8:1::1, so they are sent right away. With this change 1000
+consecutive runs pass.
+
+Signed-off-by: Ricardo B. Marlière (SUSE) <ricardo@marliere.net>
 ---
- .../bpf/progs/verifier_kfunc_packet_access.c       | 155 +++++++++++++++++++++
- 1 file changed, 155 insertions(+)
+ tools/testing/selftests/net/icmp.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_kfunc_packet_access.c b/tools/testing/selftests/bpf/progs/verifier_kfunc_packet_access.c
-index 88009566d92f..f0b4d28c2d13 100644
---- a/tools/testing/selftests/bpf/progs/verifier_kfunc_packet_access.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_kfunc_packet_access.c
-@@ -3,12 +3,17 @@
- #include <vmlinux.h>
- #include <bpf/bpf_helpers.h>
- #include "bpf_misc.h"
-+#include "bpf_kfuncs.h"
-+#include "bpf_experimental.h"
-+#include "crypto_common.h"
+diff --git a/tools/testing/selftests/net/icmp.sh b/tools/testing/selftests/net/icmp.sh
+index 0714e8b34d12..f1340d536cf8 100755
+--- a/tools/testing/selftests/net/icmp.sh
++++ b/tools/testing/selftests/net/icmp.sh
+@@ -56,6 +56,14 @@ ip netns exec $NS1 tc filter add dev veth0 ingress \
+ 	src_ip 192.0.0.8 ip_proto icmp type 3 code 0 \
+ 	action pass
  
- struct nf_conn *bpf_skb_ct_lookup(struct __sk_buff *skb_ctx,
- 				  struct bpf_sock_tuple *bpf_tuple,
- 				  u32 tuple__sz, struct bpf_ct_opts *opts,
- 				  u32 opts__sz) __ksym;
- void bpf_ct_release(struct nf_conn *nfct) __ksym;
-+struct cgroup *bpf_cgroup_from_id(u64 cgid) __ksym __weak;
-+void bpf_cgroup_release(struct cgroup *cgrp) __ksym __weak;
++# The IPv4 ping below cannot resolve its IPv6 nexthop while the link-local
++# address of veth0 is tentative. Resolve it first with an IPv6 ping, whose
++# solicitations are sourced from the nodad address.
++if ! slowwait 10 ip netns exec $NS1 ping -6 -c 1 -W 1 $H2_IP6 >/dev/null 2>&1; then
++    echo "FAIL - $H2_IP6 not reachable from $NS1"
++    exit 1
++fi
++
+ # Send ping to trigger ICMP unreachable from ns2
+ ip netns exec $NS1 ping -c 1 $PINGADDR >/dev/null 2>&1
  
- char _license[] SEC("license") = "GPL";
- 
-@@ -45,3 +50,153 @@ int kfunc_packet_write(struct __sk_buff *skb)
- 		bpf_ct_release(nfct);
- 	return 0;
- }
-+
-+char crypto_buf[16];
-+char crypto_iv[16];
-+
-+SEC("tc")
-+__description("bpf_crypto_encrypt() to an skb requests writable skb")
-+__success
-+/* bpf_unclone_prologue() */
-+__xlated("r6 = *(u8 *)(r1 +{{[0-9]+}})")
-+__xlated("...")
-+__xlated("w6 &= {{(1|128)}}")
-+__xlated("...")
-+__xlated("if r6 == 0x0 goto")
-+__xlated("r6 = r1")
-+__xlated("r2 ^= r2")
-+__xlated("call")
-+__xlated("if r0 == 0x0 goto")
-+__xlated("w0 = 2")
-+__xlated("...")
-+__xlated("exit")
-+__xlated("r1 = r6")
-+int crypto_encrypt_to_skb(struct __sk_buff *skb)
-+{
-+	struct __crypto_ctx_value *v = crypto_ctx_value_lookup();
-+	void *data_end = (void *)(long)skb->data_end;
-+	__u8 *data = (void *)(long)skb->data;
-+	struct bpf_dynptr src, dst;
-+	struct bpf_crypto_ctx *ctx;
-+
-+	if (!v)
-+		return 0;
-+	ctx = v->ctx;
-+	if (!ctx)
-+		return 0;
-+	if ((void *)(data + 1) > data_end)
-+		return 0;
-+
-+	bpf_dynptr_from_mem(crypto_buf, sizeof(crypto_buf), 0, &src);
-+	bpf_dynptr_from_skb(skb, 0, &dst);
-+	bpf_crypto_encrypt(ctx, &src, &dst, NULL);
-+	/* The kfunc does not move the head: the packet pointer is still valid. */
-+	return *data;
-+}
-+
-+SEC("tc")
-+__description("bpf_crypto_decrypt() to an skb requests writable skb")
-+__success
-+/* bpf_unclone_prologue() */
-+__xlated("r6 = *(u8 *)(r1 +{{[0-9]+}})")
-+__xlated("...")
-+__xlated("w6 &= {{(1|128)}}")
-+__xlated("...")
-+__xlated("if r6 == 0x0 goto")
-+__xlated("r6 = r1")
-+__xlated("r2 ^= r2")
-+__xlated("call")
-+__xlated("if r0 == 0x0 goto")
-+__xlated("w0 = 2")
-+__xlated("...")
-+__xlated("exit")
-+__xlated("r1 = r6")
-+int crypto_decrypt_to_skb(struct __sk_buff *skb)
-+{
-+	struct __crypto_ctx_value *v = crypto_ctx_value_lookup();
-+	struct bpf_dynptr src, dst, iv;
-+	struct bpf_crypto_ctx *ctx;
-+
-+	if (!v)
-+		return 0;
-+	ctx = v->ctx;
-+	if (!ctx)
-+		return 0;
-+
-+	bpf_dynptr_from_mem(crypto_buf, sizeof(crypto_buf), 0, &src);
-+	bpf_dynptr_from_skb(skb, 0, &dst);
-+	/* The IV comes after the destination and is not in the skb. */
-+	bpf_dynptr_from_mem(crypto_iv, sizeof(crypto_iv), 0, &iv);
-+	bpf_crypto_decrypt(ctx, &src, &dst, &iv);
-+	return 0;
-+}
-+
-+char crypto_dst[16];
-+
-+SEC("tc")
-+__description("bpf_crypto_encrypt() with the IV in an skb requests writable skb")
-+__success
-+/* bpf_unclone_prologue() */
-+__xlated("r6 = *(u8 *)(r1 +{{[0-9]+}})")
-+__xlated("...")
-+__xlated("w6 &= {{(1|128)}}")
-+__xlated("...")
-+__xlated("if r6 == 0x0 goto")
-+__xlated("r6 = r1")
-+__xlated("r2 ^= r2")
-+__xlated("call")
-+__xlated("if r0 == 0x0 goto")
-+__xlated("w0 = 2")
-+__xlated("...")
-+__xlated("exit")
-+__xlated("r1 = r6")
-+int crypto_iv_in_skb(struct __sk_buff *skb)
-+{
-+	struct __crypto_ctx_value *v = crypto_ctx_value_lookup();
-+	struct bpf_dynptr src, dst, iv;
-+	struct bpf_crypto_ctx *ctx;
-+
-+	if (!v)
-+		return 0;
-+	ctx = v->ctx;
-+	if (!ctx)
-+		return 0;
-+
-+	bpf_dynptr_from_mem(crypto_buf, sizeof(crypto_buf), 0, &src);
-+	bpf_dynptr_from_mem(crypto_dst, sizeof(crypto_dst), 0, &dst);
-+	bpf_dynptr_from_skb(skb, 0, &iv);
-+	bpf_crypto_encrypt(ctx, &src, &dst, &iv);
-+	return 0;
-+}
-+
-+SEC("tc")
-+__description("bpf_cgroup_read_xattr() to an skb requests writable skb")
-+__success
-+/* bpf_unclone_prologue() */
-+__xlated("r6 = *(u8 *)(r1 +{{[0-9]+}})")
-+__xlated("...")
-+__xlated("w6 &= {{(1|128)}}")
-+__xlated("...")
-+__xlated("if r6 == 0x0 goto")
-+__xlated("r6 = r1")
-+__xlated("r2 ^= r2")
-+__xlated("call")
-+__xlated("if r0 == 0x0 goto")
-+__xlated("w0 = 2")
-+__xlated("...")
-+__xlated("exit")
-+__xlated("r1 = r6")
-+int cgroup_read_xattr_to_skb(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr value;
-+	struct cgroup *cgrp;
-+
-+	cgrp = bpf_cgroup_from_id(1);
-+	if (!cgrp)
-+		return 0;
-+
-+	bpf_dynptr_from_skb(skb, 0, &value);
-+	bpf_cgroup_read_xattr(cgrp, "user.bpf_test", &value);
-+	bpf_cgroup_release(cgrp);
-+	return 0;
-+}
 
 -- 
-2.53.0
+2.98.0
 
