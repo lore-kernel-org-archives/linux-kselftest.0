@@ -1,116 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622066;
-	b=rj7BGvnb7VeK3y4glP3zPwage6jZ2AjOvDV60JPDmaUMupKINGtXaMLyikBRBjhxRDhh
-	 3BDdtC8EeU8AsY2KGxcy/+6qjsTewASpUCgrDs/av/jfozvWX6PBCOTRLdjdfdr+V9auh
-	 eqI1jaG022moh2P1m+JJq0E6KhS1xw0hquXlNGa5Bwt2m90Axp1+pbQqeMXt+1sY9GuRc
-	 4bObfSCa1XjYS2bnQbu0u111GyXvQ22PRq+xY8mmpx23W751zTO+n+lwEFDnHGvzV0er+
-	 AQ8GY/B2V0F1EJOoGT0HFCTI7TOt+bRokELs6jM4vgBZi+tMqyn7EIRpQjJ8DHKe9cg==
+	t=1798622224;
+	b=0kzgfdOPFefxm6MGu9jsjNIxxtz5KMhjuwvGlLMiajmjTlJAZBu18Grn2+BcoaDGvT6w
+	 Qgd3wZbmjFH9IiIesiavhITY3I25ffNmYyfJC68/enVvcuTHXB2OSjapKnZUXIJkzl5Qh
+	 5JzgyDAbNaJWshWEEjllq7qoSAPaPmdy4bxRRSqGC2gwDBWhF6jrLjpQ8i4ui2eFSOL0E
+	 pYTuw2toGI2I96/6yn5jYj1iJCdWFv49bmGRaI9k0bkDLTmMLZyyRKg0bNAsJLymtL0eT
+	 NLIToCRvvLDHgIvLoTyjdTJYQucky8ZwDCC6+ES8y2mImk/tZ8hPnd1TWQqfOKKiQUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-	b=OeOX257Lsu/tylk0wz7pJgUAgqsLrCEGElmtO+eGaLYOcsQ4vwuvxWLDt0nM1K//JmCD
-	 OmNHgcTEc7R4GckJSTgfYymRm37uWHpoQzIh60Egca6oajhDJjVrKnNGIb6ER6iBrAOhh
-	 JGrEgh9HcckOaFnZN4fzLJ9xUDzgSQBGuI9zSWbdy8e6KquLWfipi8P3vTsRbW1VaIL9D
-	 qT8Jqd72vFy/yFe5xX6CRNIMlUPrpKekQ0ZSxMBljOEd9q6KK8nw3oTu5aCVfjG/RfqG2
-	 AyKUSUW5uIKrQbOpGrNxbyZzbFEELO57Ip9NX/IYjgy9CI6eQ5KILYuZL6pdQSMDn8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622224;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rVXsmZJOthDRXqQ3lbFRUcMvksdA+ujfdn3tjyXvKTc=;
+	b=rxAf7BiDPdv4Xz8geo/vvlQHrXB6soiipsXpBCexHVTYBThqk03bhvEQd5qTpySjoMw+
+	 kXRBbuj2bXqDroQr2g2BrjaZJzzlPqe/IdIsx4qU2gACmo+xzczM+4TJOfvHVnfX0aC0V
+	 5QOcmYetgl4Jf/BJTjKSOTSY2veBvh8KAkW90eMOLUA0KKGJ/WSWmcqNOvpyASc8z1sSJ
+	 1bRyinow/dSiW4sRoD5gD2ikWIOGuETZmNwr59Ci0xKbeAhAPh0/T9Y9xCX8AZydvH6Uc
+	 WQCwZru3wYAb1vASBmksCgZw4+mJrL99L+nNIrh5QL9srhrbR64quy54iL1PiNOWNpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t1bP5lFz;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=feJcU1Z7;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rsxOTa69;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB0C606A683
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB0C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8018D606A687
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 09:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8018D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t1bP5lFz
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so45826365e9.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 01:14:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=feJcU1Z7;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rsxOTa69
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798622222;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rVXsmZJOthDRXqQ3lbFRUcMvksdA+ujfdn3tjyXvKTc=;
+	b=feJcU1Z7CMijh2kNAuPbV3TWsG2f56bEB2qBs1eiRXi28+u/BjQyzw41upCL48ZvDm2V54
+	KT6e02i0BezzOIxxexcal9dtuKmshErSYPBg6qJZGdOB2xPIzNH+cGjfbqWdutQmwWcH5D
+	ngVfF+3mOFQHlbtnW1DQA18YCHK5178=
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-694-rQvgn47kOFucaEnxLFehyA-1; Wed, 30 Dec 2026 09:17:00 +0000
+X-MC-Unique: rQvgn47kOFucaEnxLFehyA-1
+X-Mimecast-MFC-AGG-ID: rQvgn47kOFucaEnxLFehyA_1798622220
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso4479969b3a.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 01:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622064; x=1799226864; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-        b=t1bP5lFzpa2tsSJO/ITm8OaYx4MBuTWj7spkmWwvW/bXTBRiDxa4vvIF9z2PiRjFCt
-         f6eMgm1G/ea78RvOYSALsaFx/G1Jcz8HaTx1OZGRi7pk19v8rLceNbVRLSyWxg04qKAQ
-         rjhzwMZ6zQrjST3JfR/bq1zgU+JSX1X2wXnGKOdcAno40j5aGsIK7NUJNEuXCOZQ2rAR
-         RxNt7iewQX+gDpiovhlivzyaWE8cwEmUPzaRHl895X26Mj5PEoxxXBCknuNSEYU0Nrlb
-         xypw3B3+BBzlMeFGQQ4o15FwbSlOT71bzxn/rcpejkoi3T0BX6LCyYjopeIWuoqlMK+V
-         ZZlw==
+        d=redhat.com; s=google; t=1798622220; x=1799227020; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rVXsmZJOthDRXqQ3lbFRUcMvksdA+ujfdn3tjyXvKTc=;
+        b=rsxOTa69PBS+t4NPAqb+4/ThLehv7JShPyx97jKqpq4lIDcefggrfgitDsuKtyYmMV
+         Yo/JQ2ilNSTG/CkwhAxEnmlS4CK/G6LMQ8TT0GeGIYCIMUPiYeZ9ua7tTzcB+PRgSVMd
+         tCzHHIrvQgC+J9TKsUeK8g7eQ2VrK0TSwXMwQ8QeDLnVtR+5FPXhYKeY3hTOZCpZLojZ
+         kB2jlL596Sy30xEMHWCRCG/+EinTt6DOIVL+Rgtn0lEq+fCobtNrf3Ty3/5JcABd6rvB
+         ZqubcmIzb7PMfLPdG6+m1tOsnu1479+L7UwgmdKH8xv1kLKxWAwGTRskQiEK3i9RrTeH
+         cxDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622064; x=1799226864;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bubXTICFrrHQFox4pPHzvBCwF7XbaAp6BCMy8OSRJk0=;
-        b=hSs8Axz6YBmDIVQ6Fa3jMi+spOtUFf4UNFFFj3ReP6MZWHvaKchRYxmTode65wjVON
-         zaRWV2970rGdcOqbICbWS34aKDCPKc6udPEOztSnBlfct/r+kSAdNdYAAhPoJ9t88v3a
-         g9XfK7i0AFgA07SoqsSpHdLTk8HsGxLcITAGT+7ZuoEExvQ8WgI275hvKBR27WOumzXT
-         4KlZwUjs9adC45MHHYaftbVMCM+ldChh850+7KNQEUsOq+SvrZhUgvfTkNVdeB38Fm0n
-         sGdK9Ts8L/GJcj/3K7zFq0VIma+69zadLXlLKWAdwKxRCq3/gnTzO96Uxa9gZeeRPvFn
-         Ykvw==
-X-Forwarded-Encrypted: i=1; AL+hErGupXJF5YgCFBpokeDo322Htn9mzPCgS988HbtMW7LdW3K0MayaSSZGFB0aBACtH9wpxcKuJpSDXngKw4qbQww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYI2NGGOSkrEQaCeXKf9TCm7MSH3VfuWRJ2EYMxt0ga/16oWRp
-	pYGS43MaSY1cpIWAK4WF57ZCvFDQOh4i1ZgOFFGGcNcAnmeSRF1h2US5
-X-Gm-Gg: AZFdTZeGYXz2A0Bx1YjRve9zGg7Aoaaae2c+KlcKSIrLqa2byLnEmct/CzpvYRA5nLD
-	HzOrwrKBLJcqL7Wxp87fmQ1wPETWf6WcX7mEYUZYGP1VOSRImNCpbqOY8ndM/YAhbgRPShnv71k
-	DPfl/o1WgD2gc/LEmXocfzP9XyLfHorRSRy2g42E92F7a/BvvGCZvcrU8CyXFgUOC7PqxSzx7U8
-	fs128Gz8/nKnG2UgcWjnGIOaXTKWx8ejt7wwMwASrghIKebSo3rLLeXW42OYjxcYLnb5x1TMsOx
-	m1XYr8zrj48+XMpqp4SlW1ToqdaWXj0RfPtsvSexKJ+kakj57m92DWirCa+888SmorcxCfdch0G
-	vLAzC+CcFiLHnOLYTUKaUKvDiZnKNs7cKlEHwaohVjg2HJ6AseXpvS+scnIumg3iIWky73IMm3N
-	yTrzucg1+Pd8PX0iY4LRlFFNrFgBorqyq1A2n+nwszLUYEw0pPQYzZGK/5imHuX+CaQn39RI2N5
-	u4dA0WS24UCAKyarcy8nwLVL3EfCJ1m+u7lnzzjPxI3yySAhmUuffOHfPsMLvqp72/Sp8YMbFy0
-	Sx/5+/OhFCwWjIPHYazSvooGuSmT9ShekDwu6VpjavgrfWZdDwxoj28MxcSxUBnTT2Mr/uzxXwZ
-	0df4+1JDU3qHu59E=
-X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr386911975e9.20.1798622063920;
-        Wed, 30 Dec 2026 01:14:23 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.39.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm346351305e9.0.2026.12.30.01.14.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:14:22 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3 4/4] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Wed, 30 Dec 2026 14:13:47 +0500
-Message-ID: <20261230091347.346701-5-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230091347.346701-1-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+        d=1e100.net; s=20260707; t=1798622220; x=1799227020;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rVXsmZJOthDRXqQ3lbFRUcMvksdA+ujfdn3tjyXvKTc=;
+        b=wfPByEiUM/fEzkqKOUHRWFDAZe5kPplKbcRmkLZuIW5W3lB72HG9hn0HBO5Fueq6Fr
+         mMt9hlVDRuo32u71ckIPCyOztuJyv+85704GGNj1AXSTQL7ymexb165uKfKZy01nY8QT
+         KycAuaI6n4NYBkZJkzlxh/NRKUjFQqX6PrbX7NlU7jJqaTf7aGbWvev5kHDFxy0+Cpjq
+         vuGsjBwpHaiyatV1bwetiATt9gOkF7DQ5FXeC5u/0YW4wprCSdKXhyOSfeMVs6DhnxKt
+         uvHnB2+H0xPy3U3A9Bo/GYISY+LqNS4wAYuQCcUxfTWzG2ZJBqeFhoM3rDBNWMSSAD8O
+         quMw==
+X-Forwarded-Encrypted: i=1; AL+hErFCjledkHRT7Ycj34Ve/4rz8hmSnjxeB5qbkP4OyGlno0D1DiIwEvd/9nIhneKM06HdhJqlp/Yy/pM0hOaYuHk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsOZ3sCOGMQF/HgIeli4bAh8qkKjFeBcHIyoKtEZKI7pchUOG4
+	wZ1uCFkMykAe5n1CfWu3mB0bTKZf9Uq0pAOuAEorqeONg6VbkIOP4FxhivTaKGV1akqbOaENWOa
+	a/5xCwA47rLDPUg3I1WXpHFuTFKxg8uRKjBJ7DDGZgboQI+NTFZund0nyZcZiRUsUWj9+Zg==
+X-Gm-Gg: AZFdTZd8k3JDKW62TaR5zX2AtFzG5BBXh6rVJj20bNn6s5+P8yw8/dT1sEAFdkp7xY3
+	aRe6WhIZwUBnZ2TwqTAr/ze3VxoPUo6QHmTQsw24Kxjl67tEHxjQi1jm2CXfpx300uRGy6cP45q
+	udA7SSxpcIGB4gyd/b9H46bOAX07Na7BwYLOuFRXCC6pZuexHVyVoSuShvJHYXP2oASik/ZIek9
+	nxC0bioAgRXSRaFXxepmUj3AEHkq06YcNvb3+WSo552nxoZ0clsWTtTiHHTf5p7ad3gHT0Uef4O
+	9RMjoPWcPYYWHmQiEV1BC2h+vQSvgwL0JfwIRTSfWM0wm2h03Jf8xJ/N4D75CCqqIbbkTEX5yCH
+	R8xAGcUKClS94HIVDcWJz9YfbC4d8R2VxwLYxkD/tvM4kuqNKPz+OS8ZVANNTztTBVkyfl0CNpa
+	gUxcTAwkwrSSO/s9Pc6PS38gCt4lJl5CcYZwNf0bRh7RiDpPhSfhkzgRc=
+X-Received: by 2002:a05:6a00:4c12:b0:8dd:856:c8a5 with SMTP id d2e1a72fcca58-8f274dadf1emr17352712b3a.47.1798622219755;
+        Wed, 30 Dec 2026 01:16:59 -0800 (PST)
+X-Received: by 2002:a05:6a00:4c12:b0:8dd:856:c8a5 with SMTP id d2e1a72fcca58-8f274dadf1emr17352674b3a.47.1798622219306;
+        Wed, 30 Dec 2026 01:16:59 -0800 (PST)
+Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm24893122b3a.37.2026.12.30.01.16.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 01:16:58 -0800 (PST)
+Message-ID: <95ac1b67-5ee0-4475-8148-abff90c3b957@redhat.com>
+Date: Wed, 30 Dec 2026 14:46:49 +0530
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,107 +112,65 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/8] kho: reclaim the metadata page left reserved after
+ kexec
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
+ liveupdate@lists.linux.dev, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+ sashiko-bot@kernel.org
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <39349d86eec8884abdb57b536e71d4156ec73f30.1798561164.git.chris@chrisdown.name>
+Content-Language: en-US
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <39349d86eec8884abdb57b536e71d4156ec73f30.1798561164.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at 2^55. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+On 29/12/26 9:50 pm, Chris Down wrote:
+> After a KHO kexec, the new kernel keeps the page holding the previous
+> kernel's kexec metadata reserved for as long as it runs. It only needs
+> the page once, since kho_in_kexec_metadata() copies the previous release
+> and the kexec count out of it at boot, and nothing reads it again.
+> 
+> Free it with kho_restore_free() once copying is complete.
+> 
+> Tested-by: Breno Leitao <leitao@debian.org>
+> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+> Reviewed-by: Pratyush Yadav (Google) <pratyush@kernel.org>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
+> ---
+>  kernel/liveupdate/kho_core.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 055e0fa3e604..22e4d11052cc 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -1826,6 +1826,8 @@ static void __init kho_in_kexec_metadata(void)
+>  
+>  	pr_info("exec from: %s (count %u)\n",
+>  		kho_in.previous_release, kho_in.kexec_count);
+> +
+> +	kho_restore_free(metadata);
+>  }
+>  
+>  /*
 
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
----
- .../kvm/arm64/arch_timer_edge_cases.c         | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..0681e8d 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -605,6 +605,63 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- 	local_irq_enable();
- }
- 
-+/* Enable the timer with 'cval', which must not be met, and check it holds */
-+static void check_cval_unmet(enum arch_timer timer, u64 cval)
-+{
-+	set_cval_irq(timer, cval, CTL_ENABLE);
-+	isb();
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+	/*
-+	 * Exit and reload the timer on another physical CPU. A HW timer that
-+	 * wrongly fired is injected on the way back, and taken as soon as IRQs
-+	 * are unmasked.
-+	 */
-+	local_irq_enable();
-+	userspace_migrate_vcpu();
-+	isb();
-+	assert_irqs_handled(0);
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+	timer_set_ctl(timer, CTL_IMASK);
-+}
-+
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	/* Valid counter values for any counter width */
-+	u64 cnts[] = { 0, BIT_ULL(55) };
-+	u64 cval;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		/* Just below 2^63 counts ahead */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		cval = timer_get_cntct(timer) + BIT_ULL(63) - margin;
-+		check_cval_unmet(timer, cval);
-+
-+		/* Just above */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		cval = timer_get_cntct(timer) + BIT_ULL(63) + margin;
-+		check_cval_unmet(timer, cval);
-+
-+		/* All ones */
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		check_cval_unmet(timer, UINT64_MAX);
-+	}
-+}
-+
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
-@@ -831,6 +888,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
 -- 
-2.43.0
+Regards,
+Mukesh Pilaniya
 
