@@ -1,49 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585209;
-	b=ZN0uVI8X6BrWiormKx0DIiFeHw6+JGdEAThYSUAIsQf6alBUzkuHmSOFU+3Cp32iuKPZ
-	 hZsoRQpAJn6ngr8mTuKbouaulOWwICEPGXNCkwvJmKJlamz8FvB8dmWpq/QQfMNwf7lpV
-	 Z1xn7td4A4udkDEn3CUO7GuXyuRExW+F+oGg7oMxX9bDzeAq6T7JlQ0GdVPoPVQysyaWl
-	 8X9HjHRZ7lAPXVOUk4BQP5g3/H872l1MMIZ10OVoaEPugV1R4nNWTscEDH1H8b/Q+O0Rl
-	 zohfDen9k1f6ULVhKk/xpnjVFZB8GCgQPkxn2Mmrry/ff81NwLSp4LZeLlji0nsLXVQ==
+	t=1798589473;
+	b=qUhdV4wTAgYkAehohAk0TPNN4v4Y8+QxZfZC0xwJhGlDsg+Ogiex2vXBzB/qHs/kI1JF
+	 UMBE68Qa45bgMmUBTOINg1slTmmjynQJ20LYChFYU/Apnb5SHOMbh1+Qdrt8bVzUa0jDt
+	 sjewIiUpebjEqePVIeEaQZCG5Ba5cc6DGqnIu9Sgv3X2/VBLkC5sNK/z3aEFY0u2bfHsU
+	 ur7OYhQ1ai7tl9w69BrNAG6jHnnyVCvQhWPbABSa6Swg9SsEv43n0qU0cdep9WD/KaqPb
+	 2/gl2xdQs454KNGvTaaEf4+97IGAjBFM2k8ydx6wXznfzaxJfE0GJz6GLZVrYgd2H+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=O0k+ic5OE9vRoIMF26TzbU/Y884hayYzWyWhxi44pjM=;
-	b=qE36N/5TvV99uQQ4UKOudkFEsXTDeUPaH79ccZtVQF2uJdmMILB8zXFQIqPIg+Wq6vni
-	 VYido6F7ZPh6edeSS4qfKELP47Bb+wr4rvXNMdNpEe0uEvHqZ4kua+SfTkPusyAeUAqax
-	 D+3QhYWup6AqcVNgc15u9ifmXgnOsJpVDGRoZbcr38Gcr+M3n26voO+U62nKxZ7V0hWnR
-	 WF+vHmMybb9dRqodJe8tFjk6qiuaaCJi0o/O5JXDNsRETp+nFZ3dogtdsMH91gcGEdIWg
-	 1AkmF9xJwyOVXYOnpjuhtvT7TMrGvqjkuJYWkFyO+wZzDFT8yZX28KSObUS8XCEuYkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589473;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Gtg9nKgTFlWhXZJ2hRUbI36a9LLmm1/a5039exfB/MQ=;
+	b=30ipj4xzEIxDiDCN/loGCfoCcDPedCIhjad9SrmTZjil/yDCHOV8pH/ImUTTn1BxgccR
+	 7/m0EbDwVb1leinD8HZATIUpP6oExl3TGUlmH4TekyyOp6mhtsuuhh9Onb8X6IQQeQO/7
+	 2w1qXgH2RmOSLDGV8PpaqTvtUUXLMGrRTFuBi2d1Fe07PORed+qZ1IU7+wyKJGdjEZ57J
+	 Kz3kU+TBTvtZp+qpvcKHA7ab0AafBwmqo9idZs0xt5kF2QwgxINBPn4cPSTUnZSt7MmSk
+	 cPEzuDCEMiH73RVc3ql3mIt3fx2Vey13vGH2iWPuCNSJSHiM4D6u3b9hkx7F5Ei6T4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHSEvpy1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=udw9mr9H;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CF5606A68F;
-	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3D1606A335;
+	Wed, 30 Dec 2026 00:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B3D1606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHSEvpy1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5681F000E4;
-	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585209;
-	bh=O0k+ic5OE9vRoIMF26TzbU/Y884hayYzWyWhxi44pjM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XHSEvpy1cFogP/vmG4HFIz4UKz0hYw71rQrQEaLBXyjkvKnrSxR4vLJK7xGWvezBy
-	 Egz6jdamVtv6GeZi+NLFzCwT1OM6FqK0ztNE9O3CdE2PfMdEkNOoZdF1RhfyBbPiy6
-	 SrpOCGdlRd+wAZOu4ic4BsWCfDqKTZEL+luhdLrHPPt0NBZxE4EJAZl4rV/FcJqvr0
-	 SR+rLJVNzlHJcWPuMzyxHxLkSvc2l7NSyvECc7yc8wXIq3o9ss6V2dS+MzA7g8Xkrl
-	 X0nP+mKquhein2OTlyzEbA+lvW6bDbdxlFb1PuRcmecBGL25GVmXf3jnpOORPi6jYI
-	 Up8Xffk1z9jAA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3EF30380820F;
-	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=udw9mr9H
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=Gtg9nKgTFlWhXZJ2hRUbI36a9LLmm1/a5039exfB/MQ=; b=udw9mr9HIUWu
+	lYMyvJGt/EJqC0Lx73mv/WBezVQmO/A0kFYmPexXVhHGMFB4owpAtVTtUhsK1LIGGnrly6DtXrBve
+	51DOseC3s1nwsslJxTcpdsfP62+3Z7HfDdB9Sgu6xpTkh0yZFwof088zpgANT6WVhjS/nRidBVuIA
+	/0xhpqGGh/k8ae32Y/Cbmkgaxp9wOmISlb8py8NK3+dAkuCee2jJAM62m1nclp/jyYqJoH67DrAG3
+	0bHfiFW/Xeoe9DZgQYeG4gaPeTR68WIx5W8M7tWRutFJ4DJtghUJizm8cqBnfu926brLV4gWzWqzC
+	3dm5zVC+v6pJ3SIjXkVz4g==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xihGv-003fCM-2O;
+	Wed, 30 Dec 2026 01:10:40 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Makarand Sonare <makarandsonare@google.com>,
+	Jim Mattson <jmattson@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 0/2] KVM: nVMX: Expire a VMX-preemption timer whose deadline has passed
+Date: Wed, 30 Dec 2026 02:10:28 +0200
+Message-ID: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,45 +74,37 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] selftests: openvswitch: flush the upcall
- listener's
- first line
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179858520778.3100008.12703972894367349789.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 23:00:07 +0000
-References: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
-In-Reply-To: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: aconole@ovn.org, echaudron@ovn.org, i.maximets@ovn.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org, amorenoz@redhat.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org, dev@openvswitch.org,
- linux-kselftest@vger.kernel.org
 
-Hello:
+vmx_calc_preemption_timer_value() lost its check for a deadline that
+already passed in commit 8d7fbf01f9af ("KVM: selftests: VMX preemption
+timer migration test"). A deadline that passes while L2 isn't running,
+in SMM or before KVM_SET_NESTED_STATE restores it, later wraps into a
+bogus hrtimer timeout of up to an hour or more, and L2 runs on.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Patch 1 restores the check, patch 2 adds a selftest that restores the
+passed deadline and checks that L1 gets the VMX-preemption timer exit
+before L2 executes another instruction. The test is fully separate, as
+it edits the nested state in place and does not depend on timing.
 
-On Tue, 29 Dec 2026 06:28:44 +0200 you wrote:
-> openvswitch.sh waits for "listening on upcall packet handler" in the
-> output file of the ovs-dpctl.py upcall listener, but the line stays in
-> the stdout buffer until a MISS upcall, printed with flush=True, flushes
-> it. test_tunnel_metadata thus fails its 5 second wait unless some other
-> packet reaches the listener first.
-> 
-> Flush the line when it is printed.
-> 
-> [...]
+Tested on kvm-x86/next 692aec42b449 (Intel host). The new test fails
+without patch ("L2 ran after its VMX-preemption timer deadline passed")
+and passes with it.
 
-Here is the summary with links:
-  - [net-next] selftests: openvswitch: flush the upcall listener's first line
-    https://git.kernel.org/netdev/net/c/c169d9028775
+Test vmx_preemption_timer_test passes without the patch only when the
+guest TSC is stable, otherwise vmx_preemption_timer_test fails with the
+TSC marked unstable unless patch 1 is applied. AMD was not tested, the
+change is VMX-only. and the AMD path was not yet excercised.
 
-You are awesome, thank you!
+Eva Kurchatova (2):
+  KVM: nVMX: Expire a VMX-preemption timer whose deadline has passed
+  KVM: selftests: Test restoring an already expired VMX-preemption timer
+
+ arch/x86/kvm/vmx/nested.c                     |  3 +
+ tools/testing/selftests/kvm/Makefile.kvm      |  1 +
+ .../x86/vmx_preemption_timer_expired_test.c   | 91 +++++++++++++++++++
+ 3 files changed, 95 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/x86/vmx_preemption_timer_expired_test.c
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.98.0
 
