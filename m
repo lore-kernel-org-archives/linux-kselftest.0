@@ -1,73 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589473;
-	b=ki9JqPfk/m6yYZ7AC1tHZFO+pvM9I1XdTPY2uUlmjnZsJNtZW7DtX9eZCMginu27p+zn
-	 w37lduy23RbGCNqJDT/9rEIq7XLMF4OdPmvv4CHI9pcn+6KpE2fDOtTfKrsftJZkmrVWq
-	 OwHAFLW8YXbTkbt8Dd74TEiCdl49WXpcEoGZusqjZTnMJ5fmKa0BOpxnNNMztzyTiDQ/N
-	 mnytAl9WFeXDkfqYjTLCKUeqSGqjKpmDGjl7IdzP7XDgUg+2rtudlLNNw2S/PxY7SLoqg
-	 jBOERtqSYdfTvMh3/zPuY8eaAXxb+feHWs1pm+31cpC42pbZchrffyFdjtRIM3KEp9A==
+	t=1798592260;
+	b=TyV/UTGzx0RnXCiTr77VC4NW81wGjqK5GmFWKCHZojHptCLIn5AYIDP6Fo+DPkF9Lnlj
+	 ChHhHjdIkmeRwVEE5EzK7S1DPUKkLq/TeipH/tqGaD2Yl/6/VwfOVbcCAa8mj2A9mdvrc
+	 KresmrwL47saCAyuzk6YZzFruN6U2Zi4cq3NjojEIJ9H4yabUqDu+VKigVnwJHXtAiRt+
+	 TgShZfdTqi9wOOGOqRyRDpnWNk0Ma8XsTgBGDMib3RCicZU5faMtWK8ISwWRAFEHkwzSQ
+	 XhlSPZnEF75gtZ6fMUN3SzupDYtMVi3DYPndYMN6/XseT5cVRlVC/4NT5jzRKcNgDgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589473;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592260;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8J2QUeiD2pY9G9qA+ezw5bbOx3n35QkarBoSQoHUX1E=;
-	b=r8kHbPekrknjbN37kLMbc39GIidWZtIFg1GD8TiHqUz217a6HJ0sEm6/HH0kDe7ofqN/
-	 mJisc+/MIEYxVU5wzi/mq9gIXFlDOWDDZlcmRQVezR3vEfnt4FH4td690iR1BMOdvS0K2
-	 wJJmW4Fr/01nwOg9aOAXhBfnuyOs1MBtkmch6ij0KOoCnKMyeA2dN6A7wbncY9hpMmcaa
-	 zCmTs0V874EcV06J0trirSaFFxc3LpWc6h2QwjbyJklIpwWMXlZRDR948kMvmcwVzbT51
-	 KzBllRb8IBWlXfcOfTb/w88Gz0XG8LC8hqlFkXQb8unzGLhoNK1NFgvS8u96CVZtlDw==
+	bh=pM9NuVjizB4mnfqWd3FSBywX3Jf+E+8RYWfKV5m/Cjk=;
+	b=uxQGFJ6r3mZt+zqCv2Qu9EFRGn9+qWjKuIhOdVk2d1IYE+uun1etJorA+rpUDhs0R4eV
+	 9Omg8PWDulWnG1065CIP77+RG7OMtRQpYc86zAssoKr3c9LUIoQo9nPl3fZ+MBSSH10tv
+	 1hzBALYrstkBwfMC2rbwBoWfsO8dbOTvmGmzA/qHum2cxPX7XBvf8FoRnehZCwXkbnsNg
+	 ZiPEpytOGgPDl1zlu9y+aRErBjVDQcuHQa72P4OHLNuOJL9R2R1mwXEz1H9VEc8VSrRNs
+	 xhbwdWxQrZgEUiE0R2TlxtzxMXZX7N9j9T/UrDl1UD8zgPj1FUBqRktfx/0c5wH2/7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aKts1jeX;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB4GCaWp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B385606A31F;
-	Wed, 30 Dec 2026 00:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B385606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AD5606A31F;
+	Wed, 30 Dec 2026 00:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aKts1jeX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=8J2QUeiD2pY9G9qA+ezw5bbOx3n35QkarBoSQoHUX1E=; b=aKts1jeXbwP7
-	A18pRL1c6bWdtBK4dl42uRPGOEykZtsQqEoNcKU/ROkyy54AtbVztUGQrDCKCivLaXJjHps/MO5QZ
-	BJNpxvHFf7DVHy48Hah4BtlG+dQhHYtDd5xyED0dGS8vr9O4oxusPVJ13IPFMT7zebk8ak6ExWWw5
-	IuNpysvcDmu5rdsK3rahA+mCWpbkRO4v7TO5rxH/Wbm3WvpqcTRY5cZyDPAd/bycBuK6fFH0P8VmT
-	4T9SEX4aWsZQASong+FqIzjZonz1j0jaC2rvvUenLSaiqisVLZ/bgKMKt0JGLsHKclYDNm6AchsGS
-	2VBy72qM6c9aoT/lAhlt7g==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xihGw-003fCM-37;
-	Wed, 30 Dec 2026 01:10:41 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Makarand Sonare <makarandsonare@google.com>,
-	Jim Mattson <jmattson@google.com>
-Cc: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] KVM: nVMX: Expire a VMX-preemption timer whose deadline has passed
-Date: Wed, 30 Dec 2026 02:10:29 +0200
-Message-ID: <20261230001043.484219-2-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
-References: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB4GCaWp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D65D1F000D9;
+	Wed, 30 Dec 2026 00:57:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798592259;
+	bh=pM9NuVjizB4mnfqWd3FSBywX3Jf+E+8RYWfKV5m/Cjk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KB4GCaWpSrxoPGORtAtE8igdWk7JB4eU8T3JJWtr90517ACPJVhFLihLu29P1hn8l
+	 fXfSVzfXkFfblkumzdNnlBqmYQoeH6iStKGNIRluCQMC03O/YtTjiTEluVO19pxbAN
+	 PgmXJA60oLx8Wr2KBMPdgb4u33xDPNMT9u6lR1OaUKmR7uSKg5mp1OGGyMkP5Dc7g3
+	 +dcAaFv4ONrzQUmnBCDfdOyiUDm56vxMWfeIHX2HYPYim2pofEADZsJpmQjOX1+Wr5
+	 kyPf3M8EAxF+MpeO11PHROQe6qx2878A3oHXUZsq2bSpf0qmTPH1gcm1FHGFhjiHrY
+	 aEuqQJrhHZLyQ==
+Date: Tue, 29 Dec 2026 16:57:38 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Victor Nogueira <victor@mojatatu.com>
+Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Willem
+ de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, Simon
+ Horman <horms@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, sashiko-bot
+ <sashiko-bot@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v5 0/6] net/sched: bound the deficit-refill
+ dequeue loops
+Message-ID: <20261229165738.2ae09ed4@kernel.org>
+In-Reply-To: <QDISC-TIAE.v5.r0.20261218103652@mojatatu.com>
+References: <QDISC-TIAE.v5.r0.20261218103652@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,42 +63,17 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Return '0' from vmx_calc_preemption_timer_value() if L1's TSC is already
-past the deadline of the emulated VMX-preemption timer, so that the timer
-expires before L2 runs, instead of returning a wrapped timeout. Commit
-850448f35aaf ("KVM: nVMX: Fix VMX preemption timer migration") added the
-function with this check, and commit 8d7fbf01f9af ("KVM: selftests: VMX
-preemption timer migration test") dropped it.
+On Mon, 21 Dec 2026 09:55:10 -0300 Victor Nogueira wrote:
+> DRR, sfq, fq, fq_codel and fq_pie refill the head entity one quantum at a
+> time until it can send. With a size table that inflates packets to 1 MiB
+> and a quantum of 256, a single dequeue over N entities can loop N * 4096
+> times under the qdisc lock. This series skips the rounds in which nothing
+> can send, so a stalled round costs O(N).
 
-The deadline is kept across a nested VM-Enter that is not a VMLAUNCH or
-VMRESUME by L1: on RSM back to L2, and when KVM_SET_NESTED_STATE restores
-it. If L1's TSC has passed the deadline by then, e.g. because the timer
-ran out while the vCPU was in SMM, the subtraction wraps and
-vmx_start_preemption_timer() arms the hrtimer with a bogus timeout of up
-to an hour or more instead of forcing a VM-Exit to L1 at once.
-
-Fixes: 8d7fbf01f9af ("KVM: selftests: VMX preemption timer migration test")
-Cc: stable@vger.kernel.org
----
- arch/x86/kvm/vmx/nested.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c416..e22a992c8e25 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -2263,6 +2263,9 @@ static u64 vmx_calc_preemption_timer_value(struct kvm_vcpu *vcpu)
- 			vmcs12->vmx_preemption_timer_value + l1_scaled_tsc;
- 		vmx->nested.has_preemption_timer_deadline = true;
- 	}
-+	/* The deadline can pass while L2 isn't running, e.g. while in SMM. */
-+	if (vmx->nested.preemption_timer_deadline <= l1_scaled_tsc)
-+		return 0;
- 	return vmx->nested.preemption_timer_deadline - l1_scaled_tsc;
- }
- 
+Doesn't apply as is, but this is probably genuinely net-next material
+so let's wait until after the MW.
 -- 
-2.98.0
-
+pw-bot: cr
