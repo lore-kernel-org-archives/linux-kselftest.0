@@ -1,83 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594404;
-	b=Td6pi/m55uQPWNs1fmG0a+OPqceh2Bog9c/tUXDRz0BMRSaLfgHZzqnw4V0YbEAIi4Yx
-	 3drgopQmb+D9CngOmxbq4R4eBiY44GLDcfHqB3k60k0wH2cZJGXYUyImEdcdKfdhu/bQW
-	 dSNqlUXYDrFVU0zQVtCLF+lmPUzibmTgGZ/2S9QNM5Lw6sjvg9NBDWhnRCJyYxQ7snZQt
-	 I9MjtJQgOVEO8cblN4L2nD+Kt5lPANLJ+MMMyJlngGjDnZHr7UBE1XRfqV3eLNTMsv1sM
-	 h0xHreULB1ziTuwrnKXMfFKzQsGXI1ecMdc9ol09cfzqpEIJ65oCIHne9cAa1HrIc2g==
+	t=1798598156;
+	b=zpBTIqXwTTTKOzkWYEfdEtRbqcDHEe1az3nZzkK6dsnEesCRiUN6Qay29vhskXVSnbYx
+	 RvcjISipLUMzrR8DRVBvVHcZ7HjiXIyAzvi6cfQxgCM8SxtmNrpA9EIEG2CHRa3nPy1HZ
+	 DuKpqoM7pcpzT7lL3isxVC6m9pErKNNUhhYFBceYGkgNv+TJbb/SivbL+KllNd04QIV/f
+	 DbcGOtq/59S+ZeXVxCynxzdGPCAQarRSQH1g3FiK4vCdOUK4R+qHnBPNS15M9sUN087F8
+	 iMS5HKbifUfUcojpKVsCX9CF4jIVCWvisIsTdLLgtSbO5294cDuctqaSswStY/lV/EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594404;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=uL0xc5q3tH6pnExI8FiI+lFNvJ7PIoxIZHpThz5M5ns=;
-	b=atsrA/ZEIizuSMvf0KeJATl/hjO3F3iccnBkABDijIMtpCrwaJUVCefYvts27w0geWXv
-	 B0iwHWyZIZ3SWPaCBhl+THaOAjex8xhIo0YX9IgZb3L5UPDM/jQUReQ6kU1OjourfRTz8
-	 xBfS3yBnJSsmVFfSrEjRBx+wsvHVXJ8c2CiBRgLuRT7A5QmziupcInOk7UixXHnkLxUn7
-	 nzpibpYf73SPZhqJ69usdzYGfE/sXObw70DLTZFfguhuK16kVDDy5TadTUH/dG7MTUxLz
-	 JIYf9uhMuEpk69QdLTZhUF5k8fAWUTMMm5SCpOisO0ijVjYu5V4pChhgVdRZd5WUrDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Og2LP9Pbc+WB+N71YrKp/zx/w0mJjUth5JCdKDiscZE=;
+	b=f5J/G+Lc8ULcLMJgkIltComfWWGoCoww+laQZWJ5ksMy7O8thJ5ceEY11tzFgPheG0fy
+	 8bUSXBML4qonqasKDhJEHaoE7aZvGLUNXDfok467BVIZGITR0DXDjvpK92ydeWv6lShqh
+	 r/HHSTBt0C/a20oixBWo6fXhBYfbwUS1lXieKbGE3aeGZEUH3eR0lQrAsEzWVsKu2V+Fq
+	 xubH8LfkJrd5zNQ84F8Rjl/TSK8/uiaHYdOViKeq1fBQkhIoXr1hZnv+9AzvmU5/dbbEK
+	 cUqtcUwN5MyHD8kLkvD7pr7RVJ6Oljk7HmjX2GaEAtCvxAgNmccDp5QSZu7R0AYA7SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nk88VXaj;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035C4606A335;
-	Wed, 30 Dec 2026 01:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 035C4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: f5168edc03f011f29a56ed5b684f684d-20261230
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_LANG
-	HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN
-	HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:39331759-13f3-4039-bfe3-24b9c5edecb5,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:39331759-13f3-4039-bfe3-24b9c5edecb5,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:d641bc263b3f85cb75f0bca17602ebb3,BulkI
-	D:261230093308KO98763L,BulkQuantity:0,SF:17|19|64|66|78|80|81|82|83|102|12
-	7|153|841|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
-	e:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,D
-	KR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f5168edc03f011f29a56ed5b684f684d-20261230
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(36.106.123.253)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 853983463; Wed, 30 Dec 2026 09:33:04 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Heath Luke Sims <sims39@hotmail.com>
-Cc: Guicai Ma <maguicai@kylinos.cn>,
-	=?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D57606A682
+	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 02:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D57606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nk88VXaj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3282db206d3so11446990eec.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 29 Dec 2026 18:35:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798598154; x=1799202954; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Og2LP9Pbc+WB+N71YrKp/zx/w0mJjUth5JCdKDiscZE=;
+        b=Nk88VXaj1Gh9qtWioh+zaPAdSw00bCHJ3wiuKNkzLWIm/XZi8WooTDwiQs7bIhmR8d
+         sj/aGKmGExiDBjnDJojJ1EgQkg2WVpD3PzUmkVIn+AANXxvusVSYUfrwN9udHhCHYsp/
+         DprZFn+lz0C5QUVO7j++eWTIdTcAJkqpoiYrb1+mPs0sBGSIvsh9wt8QSk820Iqyd0Uo
+         GFfw1zK7Y21XRaIDxuJinPICENWtEjR3Ain2ZJci2p65/UT0b/NPBL8pCw9UQP49kOK9
+         KUWHil5EtIwo+UCedlar3shIjgM+ncCTGRyu7yOuEA1JHJxi3mKR1IpBeRqc7LlW6l+N
+         xRhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798598154; x=1799202954;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Og2LP9Pbc+WB+N71YrKp/zx/w0mJjUth5JCdKDiscZE=;
+        b=1yR+WpXnrBEx469iprweL/S4P8XnQJw3bz/AmWA5xmeryM/pUnYr5+P4Y72vzIdRtw
+         SiHgLXvwkoX7T0E0hkg3T4QvjNcaEpZDfBx4HSiAno+PQGxH3t+2NhiSFj4OFUq4Ja6T
+         qCFREObUF7aYZav6EXKgHmTpBMGG+DejqWD+MQj+2GXyISUbmpan9aAtFVb0/CXPshU4
+         2sMsC0SOx4LbXEMeBMQSF00Ozbpo2ke0crEWQYnsr1rNLhbDcQmwn11vjlFYrRHXatO8
+         rFwAty8FYsqBVvaUJ1ElZ+9NxScGSRgZeKER6bilXx8xuw/XxeVv5WIpsr0z2FMMb7tC
+         XRlA==
+X-Forwarded-Encrypted: i=1; AL+hErETafMOh64Kl2vyNFnAGnV9FbJj18FxB5vYkGHy8kANqsoyV4lZW1ok1Pbuf5xEP8K/mS4+myoF3n3xOBLF9AE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvlcZHgVpQ/5LJETnbBjak9Mm6JnXbdF+0yKPfqQYU8RoDoYQ7
+	GCnN5A3UKVP1soRt5Mq2AavKpa2l7Zo4+5m4GV2NnPkLvgTKJHlOSdNU
+X-Gm-Gg: AZFdTZcH8ffrrvvHhsiFBqOBDA1RWu0RA/U81rp5tfKCVq65zX8vb4m1mO/98oCJYuO
+	t5UeW2eV8a1nO7IiBqvjXbp7QEd3IDlDmeINYh2vwMJ5C5OytqfbBAHBDt/GXloEzzafTXVAOJk
+	jp2JVCa5cgvrA8dupjiNdlcoXnuGPjfR1xNvee+k7/ibatk0d6/UTiW0rRkbPNBPPZ+1sUGTrjo
+	WBtRa6gG6Qu7PNmzcV/itMSbu9ZUntLCSPVVSBFjSwoShIByLjiYmjzZ6i62mRpb//oEd0l47bB
+	+D2Fq0GkaOwZzLxG8PO83PvgWL/Lj1vfZAImNlZUw1lTSrKSv8fjkyOB3VY8DjnN9y/Yfy6RJyi
+	gMSQKwZ23+h0ZJHLYlgE95rGH/VmJV3jsX0hBVfFNSBJFAdMt3+TGMP1HQMpWu+IG5VzmBL8n28
+	sbD3MMZhx8529duUgN0F3KKKh85/axf0rxbeRGrnSykVyP5KHVW7EoIPGrVrodJlcqvecWZNNg9
+	LoX9XcBU74E//cVSQ8d9T8WIfz0rn05rOJ8Xge7KBCs2XNXhww2eWXZNOVquoVa/pUKLIdPT/7+
+	arAsHoJY8zREoVTtSpZnDrACOePPLiI9ce0O8NjgNHsPoGCs5O13jMV+SypH6DmPmTEY0PvRc+T
+	JmVGsgbBSoHRCuaFBz6XHEvmQfSLIMZclebULky2Ia7dczBSX4eDql/qPCrA8nui47tykLdEoWF
+	xla75F1FSthb3WRidlYj7/bFl/8Ky2DwCrYOz28ZBancc=
+X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr38140366eec.14.1798598154324;
+        Tue, 29 Dec 2026 18:35:54 -0800 (PST)
+Received: from DESKTOP-4GB49L2 ([124.70.231.58])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm47312081eec.26.2026.12.29.18.35.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 18:35:53 -0800 (PST)
+From: Qipeng Ding <goodmandqp@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Hangbin Liu <hangbin.liu@linux.dev>,
 	linux-kselftest@vger.kernel.org,
-	landlock@lists.linux.dev
-Subject: Re: [PATCH] selftests/landlock: Avoid overmounting /tmp in cap_test
-Date: Tue, 29 Dec 2026 20:33:01 -0500
-Message-ID: <20261230013301.497894-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <SY7P300MB019826E4796393551CCA3D32C121A@SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM>
-References: <SY7P300MB019826E4796393551CCA3D32C121A@SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM>
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org
+Subject: [PATCH net v3] selftests: net: propagate arp/ndisc test failures
+Date: Wed, 30 Dec 2026 10:35:34 +0800
+Message-ID: <20261230023534.1853-1-goodmandqp@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,37 +105,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 16:06:43 +1100, Heath Luke Sims wrote:
-> Replace the /tmp overmounts in both cap_audit.noaudit_probe_not_logged
-> and exercise_cap_trace_denial() with a shared
-> create_tmpfs_trusted_xattr_file() helper backed by memfd_create()
-> (MFD_CLOEXEC).  memfd_create() allocates a tmpfs/shmem inode (enabled
-> via CONFIG_TMPFS -> select MEMFD_CREATE and already used unconditionally
-> in fs_test.c), preserving the exact shmem_listxattr() ->
-> simple_xattr_list() -> ns_capable_noaudit(CAP_SYS_ADMIN) test path
-> without modifying the mount namespace or adding headers.  If fsetxattr()
-> fails, the helper logs the error and closes the memfd before asserting.
+The ARP and NDISC tests print [FAIL] when verification fails, but
+the script can still return success. The kselftest runner then
+reports a pass.
 
-Looks good to me.  Both call sites hold CAP_SYS_ADMIN, and the memfd
-still reaches ns_capable_noaudit(CAP_SYS_ADMIN) via shmem_listxattr() ->
-simple_xattr_list().  Avoiding the /tmp overmount lets audit_cleanup()
-delete the exe filter rule again.
+Record verifier failures in EXIT_STATUS and return it after all
+requested tests have run.
 
-One nit: checkpatch.pl --strict warns about a From:/Signed-off-by: name
-mismatch ("Heath Luke Sims" vs "Heath Sims").
+A later setup abort or the help selector can bypass the final exit.
+Use an EXIT trap to give a recorded failure precedence on those paths
+and preserve the original exit status when no verifier has failed.
 
-Tested on arm64 KVM (2 vCPU, KASAN, PROVE_LOCKING, UBSAN), base
-19ccdec18fd3, with cap_test run from /tmp/ll/cap_test and the audit
-state read back over NETLINK_AUDIT:
-- before: cap_audit.noaudit_probe_not_logged passes (1/1) but leaves
-  audit_rules=1 behind; a second run (cap_audit.denied) fails with
-  -EEXIST
-- after: both pass, the full cap_test suite passes 37/37, and the
-  audit state is audit_enabled=0 with audit_rules=0 after each run
-- with vm.memfd_noexec=2: cap_audit.noaudit_probe_not_logged and
-  cap_trace.noaudit_probe_not_traced pass 1/1 each, and a full cap_test
-  run passes 37/37, all with audit_rules=0
-- no KASAN/UBSAN/lockdep warnings
+Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+---
+Changes in v3:
+- Preserve verifier failures across a later setup abort or help.
+- Drop the v2 Reviewed-by because v3 changes the exit handling.
 
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Found by comparing structured protocol data with the selftest code.
+ChatGPT assisted with the comparison, patch, tests and changelog.
+
+An isolated fixture forced each of the eight checks to fail in turn.
+The original script returned 0 each time and v3 returned 1. All eight
+unmodified test cases passed in a QEMU guest with real namespaces.
+
+In separate runs, an ip wrapper injected an ARP verification failure
+followed by help, an NDISC setup skip or a setup command returning 2.
+v2 returned 0, 4 and 2 respectively. v3 returned 1 in all three cases
+and retained 0, 4 and 2 without the preceding failure.
+
+v2: https://lore.kernel.org/netdev/20261224065001.652-1-goodmandqp@gmail.com/
+- Shorten the discovery and test notes and move them below the
+  separator. No code changes.
+v1: https://lore.kernel.org/netdev/20261223020359.543-1-goodmandqp@gmail.com/
+
+ tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+index eef5cbf6eeccab48acdb08842b9c763893980b7b..fcb6d2c5ce97f961b4886296b39dc567533d774d 100755
+--- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
++++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+@@ -151,6 +151,7 @@ arp_test_gratuitous() {
+ 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+ 	else
+ 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
++		EXIT_STATUS=$ksft_fail
+ 	fi
+ 	cleanup
+ 	set +e
+@@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+ 		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+ 	else
+ 		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
++		EXIT_STATUS=$ksft_fail
+ 	fi
+ 
+ 	cleanup_v6
+@@ -268,6 +270,11 @@ if [ ! -x "$(command -v arping)" ]; then
+ 	exit $ksft_skip
+ fi
+ 
++# Preserve a verifier failure if a later setup step or help exits early.
++trap 'if [ "$EXIT_STATUS" -eq "$ksft_fail" ]; then
++	exit "$ksft_fail"
++fi' EXIT
++
+ # start clean
+ cleanup &> /dev/null
+ cleanup_v6 &> /dev/null
+@@ -281,3 +288,5 @@ do
+ 	help) echo "Test names: $TESTS"; exit 0;;
+ esac
+ done
++
++exit "$EXIT_STATUS"
