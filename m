@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798677356;
-	b=iLLBFd39fH391ugEfMraD63XcDMRp54X75urWU/iBEjJKKuhLPQ/q8NGkvryebHAU8Z7
-	 oZWIb0mNzdgf/lghyLNXPHEUyrUou6pzG0u8wT/M9RzRhPGE8trO/gMyOHzzUyfCrFAJZ
-	 r1sXQLt+c2hr8VXQ848zP2fN1pu1Bx6r4ltbznc9CpOYLhFgWXcFoZFPrUJ0Y8fst4oYg
-	 Y3NRISOkkP1IevVSiEhymx91+GtLVKfaKFgTWVmyjft4t19p/m1kJ8PqcICL8HtnUushO
-	 eATa/MAh34P8ENGxvCfY34ltqNGijWNOIR/ZyvThBzYKCUfJCuoSASy4ztEe8YYuEFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677356;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	b=JQfHQO7E3DHxtX5Lwu8nllK5hQLEd8OKrD/ryA9Il9M/Q5W/S0nAwNzobdqtYxq/Llv2
-	 NYNh9YcuMcuNjiEGVas9i1TlD27bOcXpORcTSJR6FzLj5HUrCMTdjKdR9UTjg5BO6srpV
-	 mclko7eO4cMPPJ7xrA8DXtmkakrJRYJwUZHS6iXb4W0eOoU6NoyF/y5j2yFsW94sjOsJK
-	 XeWP4xNZseMu+GBde0qLoi4t1k/pEWCikIRwSMkyfyQBGkVHiUuEuNB93E5SvjFdtHLoJ
-	 iAWvis45BmQxGT0sM41ZZ48/cSpevk5z8nkDlyrS4N5ynKGsJuv4H/v8HFCygt3F7cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8emBf7x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.219
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798679890;
+	b=oZM7eWUNOopIPVw9SYKmpjkBe0Ltd2lBW+cpGparVg55kSC1iEVZcxPv9yfeSPZOmQhk
+	 2fGmUG5YYnkbb7w7IF8nIeX8hPhTmhWMSvp42ED5De3KLb/8HE5kcQkj2EUu/CO8QiBgd
+	 Nq1CMZhb3I+8oxVughIQ9jzc5GxE2IUB95Fp1c/ENETQy5G+NK1Kl8YrtXU0HAZNAlJqT
+	 /vkOIsAu4FpGXADYOpKj8slnaeA3+xi+5k6er/c8I4eAncwuqbp7Aga25kEE7/K/hoc1i
+	 ka7RJoSfGLeu/JAC8Oot+b+5JejJLday1wxJL5BYaHgNWBd2DzR9hXHeBlMKQlrXe6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679890;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rG+SISka/sEIllqQ572SJWFwHMWojKFI1AZKcEttUcs=;
+	b=DS5ZV9NuY3XlZWJskyHK0q42VyKJZJ2eU8VEyb9xcDC59JTSZTy43LF1VayuQRR7hh73
+	 MpTC3wv8ZzKDPQzwCmp7CWNaz4Oy2Dvs40AVyUwTWmC0Kzpc17UWghXwLM9lU/0RJ1kcT
+	 +LYTDoQ2ez3V1/aOVw2KTj+OYIlZAu45bccySvQJxCdmFLspWGJHxFBMqI09aTxzlK/Af
+	 FAcqoPEAcPEWVqTH8e7lzhpJiGza8Q/HD5ulbAiJoYGTXR0zcOHW6sxm57OQbJqwNoirS
+	 nP3D7gzhd6LGc8zBoCe41wXbWatqyKUK7JeBz7p9ExE3kozKiweEVZq0PVTeQYoLxbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cmaYMlZj;
+	arc=none smtp.remote-ip=95.215.58.219
+Received: from out-219.mta1.migadu.com (out-219.mta1.migadu.com [95.215.58.219])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72671606A698;
-	Thu, 31 Dec 2026 00:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEA3606A695
+	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 01:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEA3606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8emBf7x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798677356;
-	b=HW6bd9/9VYBmt2sBtkeuSTFQu37299fZeMDiNO2AxHCV9bBhpKhKz2c1CbSPAOTJHu1X
-	 saB9WP7bIlxj26XfmmvGoFF1GT+FG3iqS/RDO3poRjATzLw/jtDdqiTy+5r8rtHKSZNh8
-	 AF7ez4MPjTWLoaQewPs3oTN186XwwNUTYmclGZSygx3QUj6VDtyveS/P+nvOymaWGUi+e
-	 qljrkFwTldtaw2HJBZa9SGuPE6fFcV7HT3W5h843T3atxYhnLM04+aoerqAZheBIq6hFb
-	 U9vneCSu0205GM69DeKvR7wejVnX+PNVrBpjWxINV9nVOzHSQ2WJmhE/SxIW/5KqwHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798677356;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	b=HFXPmLijj/0gnnz2+rGisHqAcjPQBtxejwAbO1GXgyRLJ6uHrz09J5lDKjj7nUKYsoDH
-	 cuYJV+8vJwMnPM3jepG3Xb4+Lp8lLcHNiQfJSvVK2yyX0DAaNMGdTn8+Hr6oB1xoSafMf
-	 Ig16cdEFJa2ZZWgp0jmPx6fcDhr/3k1mdr7yIBfe9imxgBKATiKCO0ngI+Fcr7Ki/qkBB
-	 TmpEbQPG88IJ+bROyi6nxQ6HOA+vrkBCNltW6VVDi9/9Jme6bTy5Vnh2sFBsye7/3xWi+
-	 3+6SOyn8OjhkCKmkvCateAt3mooywmWpL7taAUyaaE+TqnJsE0QBsqm4lvxfBgZPuyA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 526861F000E4;
-	Thu, 31 Dec 2026 00:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798677356;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=D8emBf7xBQNObPZll8hU6HRzS00bnXneOuAg/GV10Kv/uqP1F9oVchm6KdMQRg/mO
-	 ug/LSWRx9EsiKOLRH6K+NkbxehhFix3XnJJ/pMKtmYFCEn7l6GgKcHKenNRgN0LJnv
-	 E66Z7jZVbT8PPqHtvCkKaaw6njhF6hVJegbznl/hzzBRLhnTbnu36QQjVjHvRzVBBU
-	 9+CWaf9yYVhBTd0GYEIug4OHN5AX/9gGL9z7r5hxF/tmK0nEc+gGpwGjob95pb/R5r
-	 rjgerEhS2UDMK+PcNaZOKrg6oTqDIlTZ1ycXN3+thfssYBhpMWN3MKeRvQe5/hvOz0
-	 baAo5d3rMd2Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D311758CEB;
-	Thu, 31 Dec 2026 00:35:53 +0000 (UTC)
-From: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>
-Date: Thu, 31 Dec 2026 00:35:55 +0000
-Subject: [PATCH RFC 3/3] selftests/sud, docs: add
- PR_SYS_DISPATCH_TRAMPOLINE_ON tests and docs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cmaYMlZj
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HbwJS6Q8H0tesHRf/7Dn/Z9Z5n4w5f0EXnZkdjnSJvg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798679886; v=1; x=1799284686;
+ b=cmaYMlZjdpOTAo2z9I1xHfo8E+eM5APS06er+mqj8lYz9MMxPG89AvtbSMnLRlspEEmdDD7u
+ ZbL88QmkE5X52FDYLEyXPKa8W+Ei8voyuiMsKGcXdK821ENVYd1lzRBHNnIZXUGKCBRK9n7z4IG
+ edqZTDwNXmprO7hrhAtjnOZU=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id dee3bdc885ae9df2;
+	Thu, 31 Dec 2026 01:18:06 +0000
+X-Mizu-Trace-ID: dee3bdc885ae9df2
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 09:17:50 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qipeng Ding <goodmandqp@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net v3] selftests: net: propagate arp/ndisc test failures
+Message-ID: <azWtPgUi7kYdpllS@fedora>
+References: <20261230023534.1853-1-goodmandqp@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,672 +65,104 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-sud-trampoline-v1-3-450f07bf57c2@icloud.com>
-References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
-In-Reply-To: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
-To: Gabriel Krisman Bertazi <krisman@suse.de>, 
- Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
- Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, 
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
- Kees Cook <kees@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Elizabeth Figura <zfigura@codeweavers.com>, 
- Paul Gofman <pgofman@codeweavers.com>, x86@kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-doc@vger.kernel.org, Alexander Arnold <alexanderjarnold@icloud.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798677352; l=21662;
- i=alexanderjarnold@icloud.com; h=from:subject:message-id;
- bh=CNhW56FmVD6U8DK7ZvPXjYQvImLBZNA3Nes66A8wMfQ=;
- b=csbweoQ79LDCWesnJoNXe3Tnwf+mnWzjpZvTd8Hd0L9Nhm1ah7p76ehejnSCgTJv4864wbY7D
- LxpTduH96VeDEhouUaBsD+hHxxX2lQJmIzn5JM2EximQKv5vlBiS+IS
-X-Developer-Key: i=alexanderjarnold@icloud.com; a=ed25519;
- pk=tzFBo81ORhridbhPGaRQw86eHYpxfRuXgYGoQB1JCKQ=
-X-Endpoint-Received: by B4 Relay for alexanderjarnold@icloud.com/default
- with auth_id=2056
-X-Original-From: Alexander Arnold <alexanderjarnold@icloud.com>
-Reply-To: alexanderjarnold@icloud.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230023534.1853-1-goodmandqp@gmail.com>
 
-From: Alexander Arnold <alexanderjarnold@icloud.com>
+On Wed, Dec 30, 2026 at 10:35:34AM +0800, Qipeng Ding wrote:
+> The ARP and NDISC tests print [FAIL] when verification fails, but
+> the script can still return success. The kselftest runner then
+> reports a pass.
+> 
+> Record verifier failures in EXIT_STATUS and return it after all
+> requested tests have run.
+> 
+> A later setup abort or the help selector can bypass the final exit.
+> Use an EXIT trap to give a recorded failure precedence on those paths
+> and preserve the original exit status when no verifier has failed.
+> 
+> Fixes: 0ea7b0a454ca ("selftests: net: arp_ndisc_untracked_subnets: test for arp_accept and accept_untracked_na")
+> Signed-off-by: Qipeng Ding <goodmandqp@gmail.com>
+> ---
+> Changes in v3:
+> - Preserve verifier failures across a later setup abort or help.
+> - Drop the v2 Reviewed-by because v3 changes the exit handling.
+> 
+> Found by comparing structured protocol data with the selftest code.
+> ChatGPT assisted with the comparison, patch, tests and changelog.
+> 
+> An isolated fixture forced each of the eight checks to fail in turn.
+> The original script returned 0 each time and v3 returned 1. All eight
+> unmodified test cases passed in a QEMU guest with real namespaces.
+> 
+> In separate runs, an ip wrapper injected an ARP verification failure
+> followed by help, an NDISC setup skip or a setup command returning 2.
+> v2 returned 0, 4 and 2 respectively. v3 returned 1 in all three cases
+> and retained 0, 4 and 2 without the preceding failure.
+> 
+> v2: https://lore.kernel.org/netdev/20261224065001.652-1-goodmandqp@gmail.com/
+> - Shorten the discovery and test notes and move them below the
+>   separator. No code changes.
+> v1: https://lore.kernel.org/netdev/20261223020359.543-1-goodmandqp@gmail.com/
+> 
+>  tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> index eef5cbf6eeccab48acdb08842b9c763893980b7b..fcb6d2c5ce97f961b4886296b39dc567533d774d 100755
+> --- a/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> +++ b/tools/testing/selftests/net/arp_ndisc_untracked_subnets.sh
+> @@ -151,6 +151,7 @@ arp_test_gratuitous() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  	cleanup
+>  	set +e
+> @@ -211,6 +212,7 @@ ndisc_test_untracked_advertisements() {
+>  		printf "    TEST: %-60s  [ OK ]\n" "${test_msg[*]}"
+>  	else
+>  		printf "    TEST: %-60s  [FAIL]\n" "${test_msg[*]}"
+> +		EXIT_STATUS=$ksft_fail
+>  	fi
+>  
+>  	cleanup_v6
+> @@ -268,6 +270,11 @@ if [ ! -x "$(command -v arping)" ]; then
+>  	exit $ksft_skip
+>  fi
+>  
+> +# Preserve a verifier failure if a later setup step or help exits early.
+> +trap 'if [ "$EXIT_STATUS" -eq "$ksft_fail" ]; then
+> +	exit "$ksft_fail"
+> +fi' EXIT
 
-Add kselftest coverage in sud_test.c for PR_SYS_DISPATCH_TRAMPOLINE_ON:
-- trampoline_bad_param: validates NULL/unmapped control blocks, non-zero
-  reserved fields, invalid flags, NULL-page/non-canonical trampoline_rip,
-  bad selector_ptr, and range overflow checks.
-- trampoline_ptrace_config: verifies legacy 32-byte GET/SET returns
-  -EOPNOTSUPP / -EINVAL while trampoline mode is active, and verifies
-  48-byte struct ptrace_sud_config_v2 CRIU checkpoint, disarm, and
-  restore round-trip with live trampoline dispatch in the tracee.
-- trampoline_fork_reset: verifies fork() clears trampoline state in the
-  child.
-- trampoline_dispatch_and_return (x86-64): verifies zero-SIGSYS SYSRETQ
-  dispatch, selector auto-ALLOW on arrival, RAX/RCX ABI, and live XMM0
-  preservation across kernel entry/exit.
-- trampoline_async_signal_no_restart (x86-64): verifies pending
-  SA_RESTART SIGALRM signals during RAX == -512 (-ERESTARTSYS) do not
-  rewind trampoline_rip by 2 bytes.
-- trampoline_ptrace_syscall_no_spurious_exit (x86-64): verifies
-  PTRACE_SYSCALL with PTRACE_O_TRACESYSGOOD receives zero unpaired
-  syscall-exit stops for trampoline-dispatched syscalls.
+Usually we use a callback function for trap. Maybe 
 
-All new tests probe support first and cleanly SKIP on older kernels,
-architectures without trampoline support, or x86-64 tasks with CET User
-Shadow Stack enabled.
+cleanup()
+{
+	local ret=$?
+	cleanup_all_ns
+	EXIT_STATUS=$(ksft_exit_status_merge "$EXIT_STATUS" "$ret")
+	exit "$EXIT_STATUS"
+}
 
-Also document PR_SYS_DISPATCH_TRAMPOLINE_ON, struct
-syscall_user_dispatch_trampoline, struct ptrace_sud_config_v2, x86-64
-SYSRETQ register semantics, and fork()/execve() reset in
-Documentation/admin-guide/syscall-user-dispatch.rst.
+trap cleanup EXIT
 
-Signed-off-by: Alexander Arnold <alexanderjarnold@icloud.com>
----
- .../admin-guide/syscall-user-dispatch.rst          |  50 +-
- .../selftests/syscall_user_dispatch/sud_test.c     | 503 +++++++++++++++++++++
- 2 files changed, 552 insertions(+), 1 deletion(-)
+The cleanup and cleanup_v6 could also be replaced by cleanup_all_ns.
 
-diff --git a/Documentation/admin-guide/syscall-user-dispatch.rst b/Documentation/admin-guide/syscall-user-dispatch.rst
-index c1768d9e8..968eb088c 100644
---- a/Documentation/admin-guide/syscall-user-dispatch.rst
-+++ b/Documentation/admin-guide/syscall-user-dispatch.rst
-@@ -82,6 +82,54 @@ Additionally, a tasks syscall user dispatch configuration can be peeked
- and poked via the PTRACE_(GET|SET)_SYSCALL_USER_DISPATCH_CONFIG ptrace
- requests. This is useful for checkpoint/restart software.
- 
-+Zero-SIGSYS Trampoline Dispatch (PR_SYS_DISPATCH_TRAMPOLINE_ON)
-+---------------------------------------------------------------
-+
-+On supported architectures (currently x86-64), a thread can opt into
-+zero-SIGSYS trampoline dispatch by passing ``PR_SYS_DISPATCH_TRAMPOLINE_ON``
-+(3) as ``<op>`` and a pointer to a per-thread
-+``struct syscall_user_dispatch_trampoline`` control block as ``[selector]``::
-+
-+  struct syscall_user_dispatch_trampoline {
-+      __u64 flags;           /* PR_SYS_DISPATCH_EXCLUSIVE_ON or INCLUSIVE_ON */
-+      __u64 selector_ptr;    /* Userspace per-thread selector byte */
-+      __u64 saved_rip;       /* Written by kernel: return PC (syscall + 2) */
-+      __u64 saved_rflags;    /* Written by kernel: saved RFLAGS */
-+      __u64 trampoline_rip;  /* Canonical userspace trampoline address */
-+      __u64 reserved;        /* Must be 0 */
-+  };
-+
-+``flags`` selects whether ``[<offset>, <offset>+<length>)`` is evaluated as an
-+exclusive or inclusive memory region.  ``reserved`` must be zero.  On
-+architectures without trampoline support, or on x86-64 when Intel CET User
-+Shadow Stack (SHSTK) is active, registration returns ``-EOPNOTSUPP``.
-+
-+When a blocked native 64-bit syscall traps on x86-64 with ``TF`` and ``RF``
-+clear and standard 64-bit user ``CS``/``SS`` segments:
-+
-+- The kernel rolls back ``orig_ax`` into ``RAX`` and clears ``orig_ax`` to
-+  ``-1`` so pending asynchronous signals cannot trigger Linux syscall restart
-+  rewinding on ``trampoline_rip``.
-+- The kernel writes the exact return ``RIP`` (``syscall + 2``) and ``RFLAGS``
-+  into ``saved_rip`` and ``saved_rflags``, and sets
-+  ``*selector_ptr = SYSCALL_DISPATCH_FILTER_ALLOW``.
-+- The kernel redirects ``RIP`` and ``RCX`` to ``trampoline_rip`` with
-+  ``R11 = saved_rflags`` and returns directly via hardware ``SYSRETQ`` without
-+  constructing a ``SIGSYS`` frame or clearing FPU/AVX/AVX-512 register state.
-+
-+If any hardware ``SYSRETQ`` precondition is not met (for example single-step
-+``TF``/``RF``, 32-bit compat syscalls, or CET SHSTK enabled after
-+registration), the kernel transparently falls back to standard ``SIGSYS``
-+delivery.
-+
-+Legacy 32-byte ``PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG`` rejects
-+``PR_SYS_DISPATCH_TRAMPOLINE_ON`` with ``-EINVAL``, and 32-byte
-+``PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG`` returns ``-EOPNOTSUPP`` while
-+trampoline mode is active on the tracee.  Checkpoint/restore tools such as
-+CRIU may pass ``sizeof(struct ptrace_sud_config_v2)`` (48 bytes, adding
-+``trampoline_tls`` and ``trampoline_rip``) to both ptrace requests to inspect
-+and restore ``PR_SYS_DISPATCH_TRAMPOLINE_ON`` state directly.
-+
- Security Notes
- --------------
- 
-@@ -96,4 +144,4 @@ address and modify the selector value.  If the use case requires any
- kind of security sandboxing, Seccomp should be used instead.
- 
- Any fork or exec of the existing process resets the mechanism to
--PR_SYS_DISPATCH_OFF.
-+PR_SYS_DISPATCH_OFF and clears any registered trampoline control block.
-diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_test.c b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-index b855c6000..f6907e9f4 100644
---- a/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-+++ b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-@@ -6,12 +6,19 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <linux/types.h>
- #include <sys/prctl.h>
-+#include <sys/ptrace.h>
- #include <sys/sysinfo.h>
- #include <sys/syscall.h>
-+#include <sys/time.h>
-+#include <sys/user.h>
-+#include <sys/wait.h>
- #include <signal.h>
- #include <stdbool.h>
-+#include <stdint.h>
- #include <stdlib.h>
-+#include <unistd.h>
- 
- #include <asm/unistd.h>
- #include "kselftest_harness.h"
-@@ -28,6 +35,40 @@
- # define PR_SYS_DISPATCH_INCLUSIVE_ON	2
- #endif
- 
-+#ifndef PR_SYS_DISPATCH_TRAMPOLINE_ON
-+# define PR_SYS_DISPATCH_TRAMPOLINE_ON	3
-+
-+struct syscall_user_dispatch_trampoline {
-+	__u64 flags;
-+	__u64 selector_ptr;
-+	__u64 saved_rip;
-+	__u64 saved_rflags;
-+	__u64 trampoline_rip;
-+	__u64 reserved;
-+};
-+#endif
-+
-+#ifndef PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG
-+# define PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG	0x4210
-+# define PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG	0x4211
-+#endif
-+
-+struct sud_ptrace_config {
-+	__u64 mode;
-+	__u64 selector;
-+	__u64 offset;
-+	__u64 len;
-+};
-+
-+struct sud_ptrace_config_v2 {
-+	__u64 mode;
-+	__u64 selector;
-+	__u64 offset;
-+	__u64 len;
-+	__u64 trampoline_tls;
-+	__u64 trampoline_rip;
-+};
-+
- #ifndef SYS_USER_DISPATCH
- # define SYS_USER_DISPATCH	2
- #endif
-@@ -377,4 +418,466 @@ TEST(dispatch_range)
- 	SYSCALL_DISPATCH_OFF(glob_sel);
- }
- 
-+static bool probe_trampoline_support(struct __test_metadata *_metadata,
-+				     unsigned long tramp_rip)
-+{
-+	struct syscall_user_dispatch_trampoline cfg = {
-+		.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON,
-+		.selector_ptr = (uintptr_t)&glob_sel,
-+		.trampoline_rip = tramp_rip,
-+	};
-+	int ret;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ret = prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+		    PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg);
-+	if (ret != 0) {
-+		if (errno == EINVAL || errno == EOPNOTSUPP) {
-+			SKIP(return false,
-+			     "Kernel or CPU mode does not support PR_SYS_DISPATCH_TRAMPOLINE_ON (errno=%d)",
-+			     errno);
-+		}
-+		ASSERT_EQ(0, ret);
-+	}
-+
-+	EXPECT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+	return true;
-+}
-+
-+TEST(trampoline_bad_param)
-+{
-+	struct syscall_user_dispatch_trampoline cfg;
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+	char sel = SYSCALL_DISPATCH_FILTER_ALLOW;
-+
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	/* NULL or unmapped control block */
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, NULL, EFAULT);
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, (void *)-1, EFAULT);
-+
-+	/* Non-zero reserved field */
-+	memset(&cfg, 0, sizeof(cfg));
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	cfg.trampoline_rip = valid_rip;
-+	cfg.reserved = 1;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* Invalid flags */
-+	cfg.reserved = 0;
-+	cfg.flags = PR_SYS_DISPATCH_OFF;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+	cfg.flags = PR_SYS_DISPATCH_TRAMPOLINE_ON;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* Missing selector_ptr or trampoline_rip */
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	cfg.selector_ptr = 0;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	cfg.trampoline_rip = 0;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* NULL-page and non-canonical / kernel trampoline_rip */
-+	cfg.trampoline_rip = 0x100;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+	cfg.trampoline_rip = ~0ULL;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+
-+	/* Invalid selector_ptr address */
-+	cfg.trampoline_rip = valid_rip;
-+	cfg.selector_ptr = ~0ULL;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+
-+	/* Bad range bounds under EXCLUSIVE and INCLUSIVE modes */
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 1, -1L, &cfg, EINVAL);
-+	cfg.flags = PR_SYS_DISPATCH_INCLUSIVE_ON;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 1, 0, &cfg, EINVAL);
-+
-+	/* Valid registration followed by clean disarm */
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	prctl_valid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg);
-+	prctl_valid(_metadata, PR_SYS_DISPATCH_OFF, 0, 0, NULL);
-+}
-+
-+#ifdef __x86_64__
-+struct syscall_user_dispatch_trampoline tramp_cb;
-+unsigned long tramp_hits;
-+unsigned long tramp_seen_rax;
-+unsigned long tramp_seen_rcx;
-+unsigned char tramp_seen_sel;
-+static sig_atomic_t tramp_sigalrm_hits;
-+
-+static void handle_tramp_sigalrm(int sig)
-+{
-+	(void)sig;
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	tramp_sigalrm_hits++;
-+}
-+
-+static __attribute__((naked)) void sud_test_trampoline(void)
-+{
-+	__asm__ volatile("incq tramp_hits(%rip)\n\t"
-+			 "movq %rax, tramp_seen_rax(%rip)\n\t"
-+			 "movq %rcx, tramp_seen_rcx(%rip)\n\t"
-+			 "movq tramp_cb+8(%rip), %rcx\n\t"
-+			 "movzbl (%rcx), %eax\n\t"
-+			 "movb %al, tramp_seen_sel(%rip)\n\t"
-+			 "movb $1, (%rcx)\n\t"
-+			 "movq tramp_cb+16(%rip), %rcx\n\t"
-+			 "movq tramp_cb+24(%rip), %r11\n\t"
-+			 "movl $0x1337c0de, %eax\n\t"
-+			 "jmp *%rcx\n\t");
-+}
-+#endif
-+
-+TEST(trampoline_ptrace_config)
-+{
-+#ifdef __x86_64__
-+	unsigned long valid_rip = (uintptr_t)&sud_test_trampoline;
-+#else
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+#endif
-+	struct sud_ptrace_config pcfg;
-+	struct sud_ptrace_config_v2 pcfg2, saved2;
-+	pid_t pid;
-+	int status;
-+	long ret;
-+
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+#ifdef __x86_64__
-+		struct syscall_user_dispatch_trampoline *cb = &tramp_cb;
-+		unsigned long sret;
-+#else
-+		struct syscall_user_dispatch_trampoline local_cb;
-+		struct syscall_user_dispatch_trampoline *cb = &local_cb;
-+#endif
-+
-+		memset(cb, 0, sizeof(*cb));
-+		cb->flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+		cb->selector_ptr = (uintptr_t)&glob_sel;
-+		cb->trampoline_rip = valid_rip;
-+
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL) != 0)
-+			_exit(2);
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, cb) != 0)
-+			_exit(3);
-+		raise(SIGSTOP);
-+
-+#ifdef __x86_64__
-+		/* Verify CRIU-restored trampoline actually dispatches */
-+		tramp_hits = 0;
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(sret)
-+				 : "a"((unsigned long)MAGIC_SYSCALL_1)
-+				 : "rcx", "r11", "memory");
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (sret != 0x1337c0deUL || tramp_hits != 1)
-+			_exit(4);
-+#endif
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	ASSERT_TRUE(WIFSTOPPED(status));
-+
-+	/* Legacy 32-byte GET_CONFIG must fail with -EOPNOTSUPP */
-+	memset(&pcfg, 0, sizeof(pcfg));
-+	errno = 0;
-+	ret = ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(pcfg), &pcfg);
-+	EXPECT_EQ(-1, ret);
-+	EXPECT_EQ(EOPNOTSUPP, errno);
-+
-+	/* Legacy 32-byte SET_CONFIG must reject TRAMPOLINE_ON with -EINVAL */
-+	memset(&pcfg, 0, sizeof(pcfg));
-+	pcfg.mode = PR_SYS_DISPATCH_TRAMPOLINE_ON;
-+	errno = 0;
-+	ret = ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(pcfg), &pcfg);
-+	EXPECT_EQ(-1, ret);
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	/* Extended 48-byte GET_CONFIG returns full trampoline metadata */
-+	memset(&saved2, 0, sizeof(saved2));
-+	ret = ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(saved2), &saved2);
-+	ASSERT_EQ(0, ret);
-+	EXPECT_EQ((__u64)PR_SYS_DISPATCH_TRAMPOLINE_ON, saved2.mode);
-+	EXPECT_EQ((uintptr_t)&glob_sel, saved2.selector);
-+	EXPECT_EQ(valid_rip, saved2.trampoline_rip);
-+	EXPECT_NE(0ULL, saved2.trampoline_tls);
-+
-+	/* Disarm via v2 SET_CONFIG, verify OFF, then restore via v2 SET_CONFIG */
-+	memset(&pcfg2, 0, sizeof(pcfg2));
-+	pcfg2.mode = PR_SYS_DISPATCH_OFF;
-+	ASSERT_EQ(0, ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(pcfg2), &pcfg2));
-+
-+	memset(&pcfg2, 0, sizeof(pcfg2));
-+	ASSERT_EQ(0, ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(pcfg2), &pcfg2));
-+	EXPECT_EQ((__u64)PR_SYS_DISPATCH_OFF, pcfg2.mode);
-+	EXPECT_EQ(0ULL, pcfg2.trampoline_tls);
-+	EXPECT_EQ(0ULL, pcfg2.trampoline_rip);
-+
-+	/* Restore saved trampoline state (CRIU restore flow) */
-+	ASSERT_EQ(0, ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(saved2), &saved2));
-+
-+	ptrace(PTRACE_CONT, pid, NULL, NULL);
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+}
-+
-+TEST(trampoline_fork_reset)
-+{
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+	struct syscall_user_dispatch_trampoline cfg = {
-+		.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON,
-+		.selector_ptr = (uintptr_t)&glob_sel,
-+		.trampoline_rip = valid_rip,
-+	};
-+	pid_t pid;
-+	int status;
-+
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg));
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		struct sysinfo info;
-+
-+		/* Child must not inherit trampoline SUD after fork() */
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		if (syscall(__NR_sysinfo, &info) != 0)
-+			_exit(1);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+}
-+
-+#ifdef __x86_64__
-+TEST(trampoline_dispatch_and_return)
-+{
-+	uint64_t xmm_in[2] = { 0x1122334455667788ULL, 0x99aabbccddeeff00ULL };
-+	uint64_t xmm_out[2] = { 0, 0 };
-+	unsigned long ret;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	memset(&tramp_cb, 0, sizeof(tramp_cb));
-+	tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+	tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+	tramp_hits = 0;
-+	tramp_seen_rax = 0;
-+	tramp_seen_rcx = 0;
-+	tramp_seen_sel = 0xff;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb));
-+
-+	/* Allowed syscall bypasses trampoline */
-+	EXPECT_EQ(-1, syscall(MAGIC_SYSCALL_1));
-+	EXPECT_EQ(0UL, tramp_hits);
-+
-+	/* Blocked syscall lands at trampoline with live XMM0 preserved */
-+	SYSCALL_DISPATCH_ON(glob_sel);
-+	__asm__ volatile("movdqu (%[in]), %%xmm0\n\t"
-+			 "syscall\n\t"
-+			 "movdqu %%xmm0, (%[out])\n\t"
-+			 : "=a"(ret)
-+			 : "a"((unsigned long)MAGIC_SYSCALL_1),
-+			   [in] "r"(xmm_in),
-+			   [out] "r"(xmm_out)
-+			 : "rcx", "r11", "xmm0", "memory");
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+	EXPECT_EQ(0x1337c0deUL, ret);
-+	EXPECT_EQ(1UL, tramp_hits);
-+	EXPECT_EQ((unsigned long)MAGIC_SYSCALL_1, tramp_seen_rax);
-+	EXPECT_EQ((unsigned long)&sud_test_trampoline, tramp_seen_rcx);
-+	EXPECT_EQ(SYSCALL_DISPATCH_FILTER_ALLOW, tramp_seen_sel);
-+	EXPECT_EQ(xmm_in[0], xmm_out[0]);
-+	EXPECT_EQ(xmm_in[1], xmm_out[1]);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+}
-+
-+TEST(trampoline_async_signal_no_restart)
-+{
-+	struct sigaction sa;
-+	struct itimerval it;
-+	unsigned long erestartsys_nr = (unsigned long)-512L;
-+	unsigned long i;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	memset(&sa, 0, sizeof(sa));
-+	sa.sa_handler = handle_tramp_sigalrm;
-+	sa.sa_flags = SA_RESTART;
-+	ASSERT_EQ(0, sigaction(SIGALRM, &sa, NULL));
-+
-+	memset(&tramp_cb, 0, sizeof(tramp_cb));
-+	tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+	tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+	tramp_hits = 0;
-+	tramp_seen_rax = 0;
-+	tramp_sigalrm_hits = 0;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb));
-+
-+	/*
-+	 * Arm a periodic SA_RESTART SIGALRM while trapping RAX == -512
-+	 * (-ERESTARTSYS). Because the kernel clears orig_ax = -1 after
-+	 * syscall_rollback(), pending async signals must not rewind
-+	 * trampoline_rip by 2 bytes.
-+	 */
-+	memset(&it, 0, sizeof(it));
-+	it.it_interval.tv_usec = 200;
-+	it.it_value.tv_usec = 200;
-+	ASSERT_EQ(0, setitimer(ITIMER_REAL, &it, NULL));
-+
-+	for (i = 0; i < 200000; i++) {
-+		unsigned long ret;
-+
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(ret)
-+				 : "a"(erestartsys_nr)
-+				 : "rcx", "r11", "memory");
-+		EXPECT_TRUE(ret == 0x1337c0deUL ||
-+			    ret == (unsigned long)-ENOSYS);
-+		if (i >= 4000 && tramp_sigalrm_hits >= 5)
-+			break;
-+	}
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+	memset(&it, 0, sizeof(it));
-+	ASSERT_EQ(0, setitimer(ITIMER_REAL, &it, NULL));
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+
-+	EXPECT_GT(tramp_hits, 2000UL);
-+	EXPECT_EQ(erestartsys_nr, tramp_seen_rax);
-+	EXPECT_GT(tramp_sigalrm_hits, 0);
-+}
-+
-+TEST(trampoline_ptrace_syscall_no_spurious_exit)
-+{
-+	int sys_stops = 0;
-+	int spurious_stops = 0;
-+	pid_t pid;
-+	int status;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		unsigned long ret;
-+
-+		memset(&tramp_cb, 0, sizeof(tramp_cb));
-+		tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+		tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+		tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+		tramp_hits = 0;
-+
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL) != 0)
-+			_exit(2);
-+		raise(SIGSTOP);
-+
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb) != 0)
-+			_exit(3);
-+
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(ret)
-+				 : "a"((unsigned long)MAGIC_SYSCALL_1)
-+				 : "rcx", "r11", "memory");
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_OFF, 0, 0, 0) != 0)
-+			_exit(4);
-+		if (ret != 0x1337c0deUL || tramp_hits != 1)
-+			_exit(5);
-+		raise(SIGSTOP);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	ASSERT_TRUE(WIFSTOPPED(status));
-+	ASSERT_EQ(0, ptrace(PTRACE_SETOPTIONS, pid, NULL,
-+			    (void *)PTRACE_O_TRACESYSGOOD));
-+	ASSERT_EQ(0, ptrace(PTRACE_SYSCALL, pid, NULL, NULL));
-+
-+	while (waitpid(pid, &status, 0) == pid) {
-+		if (WIFEXITED(status) || WIFSIGNALED(status))
-+			break;
-+		if (WIFSTOPPED(status)) {
-+			int sig = WSTOPSIG(status);
-+
-+			if (sig == (SIGTRAP | 0x80)) {
-+				struct user_regs_struct regs;
-+
-+				if (ptrace(PTRACE_GETREGS, pid, NULL, &regs) == 0 &&
-+				    (regs.rip == (unsigned long)&sud_test_trampoline ||
-+				     (long)regs.orig_rax == -1L ||
-+				     regs.rax == (unsigned long)MAGIC_SYSCALL_1))
-+					spurious_stops++;
-+				sys_stops++;
-+				ptrace(PTRACE_SYSCALL, pid, NULL, NULL);
-+			} else if (sig == SIGSTOP) {
-+				ptrace(PTRACE_CONT, pid, NULL, NULL);
-+			} else {
-+				ptrace(PTRACE_SYSCALL, pid, NULL, (void *)(long)sig);
-+			}
-+		}
-+	}
-+
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+	EXPECT_EQ(0, spurious_stops);
-+	EXPECT_EQ(0, sys_stops & 1);
-+}
-+#endif
-+
- TEST_HARNESS_MAIN
+Not tested, please re-check with your AI bot.
 
--- 
-2.56.1
+Thanks
+Hangbin
 
-
+> +
+>  # start clean
+>  cleanup &> /dev/null
+>  cleanup_v6 &> /dev/null
+> @@ -281,3 +288,5 @@ do
+>  	help) echo "Test names: $TESTS"; exit 0;;
+>  esac
+>  done
+> +
+> +exit "$EXIT_STATUS"
