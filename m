@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798724184;
-	b=Os0TdRC0m2rktuLjfSzIx+kS5fQGkTK+KEHt9cSudD8oYlPgvN4DjxiTITg30JPcE8za
-	 LR6WNuuDlFq045RjsPsKtnns8iHWWNWUzQSiY8S5XCfnLrMd6xgoB5nEyysMuin8+pTKK
-	 a4HuOklrfA7bYlprvELhQH4Crlj2s+6vm4f1dWWAeEWfSxGKoAycfrimbon6qdmdB57ht
-	 ru6AtjL8rjJzxqzQwIP0kmXHtuAU2jiLZP58squhSkObZIUliSFlw/W4RMaZMp5897fPe
-	 qBMArZImWPRqLDoQaTeAPrSi7B2y3/xPugIJbIE0M/q8MgeCtPnY+IOczqnnvGsZdhA==
+	t=1798726060;
+	b=otMYe2vl5CcRrpAAYGlu3Zb6PkHVDGplJ3/XDElr7cp65OHtb48bwleqRjloN97nMHa6
+	 dTB1J8fiA8jRayDcRQKoCoSP2sArwjY+vmEgHtdY7GRtGxAZ5TLVR0ddtMbazAxizEYh4
+	 Dsqx25Lr+pPDF3zc/WOfvzlPMt9dYaKIPQmpUBeANJpTg1RsazfNZZ8nQubGMmjWohH/1
+	 FvpstJnN9DNLC7vHMHe4dgP6babX2L6++Q1t3ld6mdfzlm5ovxx798eKfMUtB7LucHOvy
+	 /RONCIWtBzzboGJN0KmsRCGPxGdEKqfgSbU4sdIr4DeMwtwDqlaJ0yn0Fwwa++jqSHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798724184;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=P65+JIXVI+7fpk6j9tF+Yfq+2f1leJEjulkjGNAsZzk=;
-	b=ZH8yMUh9IjWukp/b5ILinABHHskK3UUNAa5Bfr/0ZuUmEp/Ja8EHnJM07NsCyFr635MP
-	 cv823owxUpAZv00xlTrVC7I2EQWY5x57awE0vNTeXXKnjJZCfxlhMG0K71FscCHMG7S5G
-	 vhnQUELggrGl7dh/tAxYv2vi3isoN1RVFyOkbS7+xg+fi1cDAAjtETVveVZGtA0aNc+Nv
-	 yuxg+oQdCKimqRVr5gwaegwwmtOJwS5scXY7vAOTWHYNP6DST2mdb0BzdI0EDBJ9fGMUS
-	 o14Qjzz6OObJABdJH1VvKnq3Na7dGxAC7Fa49XQPnvwlyDdRCo3jscSGNUdbmEn6h4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726060;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
+	b=HWYtJMlaqQ2t3YsX2trysoDs0JdMHM0GNHZTS4Hd5Yom45Cc0OtC5IUezN8mvD3nlLkb
+	 zAAVsHuFcpZTFQ18iI0UPSBlfi839LbnStAnPpv0o6L0d0xfGKUpUDPGI/aQUGXBjDZ/k
+	 ruqQhrx44iy6JJzeDp6kTmIKZgs3AU6DyEgFaU8CdXvj90mRhSNADmISZQ66U9lvsHvbA
+	 MPe1C0J+/auMvn+/2vES1zKs4sNHWUvfdMMkIbVc1/PaJkTjbzEtTUQ0rEFPiwPRQxeIA
+	 Weny8QrmcvGrjDpljzT+He60bOTojCTHEzG6MUSTYYOb0cINZoGunuojU9EJ2LrGMNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pQEIghDQ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m83Jo4V5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36CD606A683
-	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 13:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B36CD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356D9606A31F;
+	Thu, 31 Dec 2026 14:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pQEIghDQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=P6
-	5+JIXVI+7fpk6j9tF+Yfq+2f1leJEjulkjGNAsZzk=; b=pQEIghDQXan8Ql994d
-	dd4CNBLQUOTi/AGZMQzGqH60yO/hx2Egb2EMdMSfk9463oVWuUj5mUF2+LCavA8t
-	VmBH7YAKShEWZnw5YLXslZKdvVjGL2Qk9YXzaNJl2G96y+cIaHxNvSmcux3HZ+km
-	QY3Db/Lg/iXY2YCYOC8yQg3Fc=
-Received: from colol4bi5.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3f4YxWjZr1RmgSw--.8202S2;
-	Thu, 31 Dec 2026 21:35:46 +0800 (CST)
-From: Binbin Deng <18983559317@163.com>
-To: linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com
-Cc: brendan.higgins@linux.dev,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	Binbin Deng <18983559317@163.com>
-Subject: [PATCH v1] kunit: Free the warning suppression handle via RCU
-Date: Thu, 31 Dec 2026 21:35:43 +0800
-Message-ID: <20261231133543.746426-1-18983559317@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m83Jo4V5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84C01F000DB;
+	Thu, 31 Dec 2026 14:07:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798726059;
+	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=m83Jo4V5xNjzPJQS9hBFkexm7ixjnhIJHh9mYRLWnoZla2S0+DwInMn7DH1WLBHe0
+	 yc6Npn3gpHH5rFhH8T8++HEN2rqv91/lT8bjYYNQ0VV8bS7PjGmo3nstU499KDJNuL
+	 9vXQidWnf8EVq4eAf2cqiMy78kBq9TOQtbnfAAOcbduI+Z9XrlMUgevcwLGbROPhyH
+	 troYhzFK+p7jv1Yvb5ydDFyXiJ5PBL6gc0o1hedKskYD5PG6BPpbni250M20/rd9qr
+	 ygwAXa5akg9KqAwYHqV3B2S3Z4GY6LCpYEe/JeDf4a1ocravrq+/uzvFlfk59mFTZk
+	 VvgZzS290ojVA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjGmz-0000000Ghme-3R1R;
+	Thu, 31 Dec 2026 14:07:37 +0000
+Date: Thu, 31 Dec 2026 14:08:09 +0000
+Message-ID: <87sdzdfsqe.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,	linux-kselftest@vger.kernel.org,	oupton@kernel.org,	fuad.tabba@linux.dev,	joey.gouly@arm.com,	seiden@linux.ibm.com,	yuzenghui@huawei.com,	catalin.marinas@arm.com,	will@kernel.org,	mark.rutland@arm.com,	suzuki.poulose@arm.com,	seanjc@google.com,	pbonzini@redhat.com,	shuah@kernel.org,	Punit Sharma <punitsharmas@google.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
+In-Reply-To: <20261229125417.3639792-2-smostafa@google.com>
+References: <20261229125417.3639792-1-smostafa@google.com>
+	<20261229125417.3639792-2-smostafa@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,94 +67,192 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f4YxWjZr1RmgSw--.8202S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXr1DJF18Zw47AFWrGF13twb_yoW5KFykpa
-	98KFyvkrs8AF1vgw4kJF4xKF1Skr1fJFW3try7W3y5W3y5Wrnava9Fkry3Zw4Yyrs3Ca1j
-	qrWUK34UCFZ8ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piYhF7UUUUU=
-X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC-BIL7ms2WjLiRgAA3a
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-kunit_start_suppress_warning() allocates the struct kunit_suppressed_warning
-handle with kunit_kzalloc(), which registers a plain kfree() as the
-release action for it, and publishes it on the global suppressed_warnings
-list with list_add_rcu().  __kunit_is_suppressed_warning_impl() walks
-that list under rcu_read_lock() on any CPU that hits a WARN() or BUG(),
-via report_bug(), warn_slowpath_fmt() and __warn_printk().
+On Tue, 29 Dec 2026 12:54:16 +0000,
+Mostafa Saleh <smostafa@google.com> wrote:
+>=20
+> When a level-triggered SPI is injected into a VM, the guest can ack and
+> deactivate it within the same vCPU run. This raises a maintenance
+> interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
+> vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
+> in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
+> calls kvm_notify_acked_irq() to lower the virtual line and trigger
+> resampling, so that VFIO unmasks the physical interrupt.
+>=20
+> KVM decides whether the interrupt was deactivated with:
+>=20
+>   deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
+>=20
+> However, the LR state is only copied to irq->active when the LRs are
+> folded, so KVM misses that the interrupt was briefly active during the
+> last vCPU run. The notification is then skipped, so the virtual line
+> stays asserted and KVM injects the same interrupt again after each EOI.
+> This repeats until an unrelated exit, such as a host timer tick, lands
+> between the guest's ack and EOI and lets KVM see the interrupt active.
+> Until then, VFIO keeps the physical interrupt masked, so the next
+> device interrupt is delayed.
+>=20
+> Also treat an interrupt as deactivated if it was in an LR that now
+> signals an EOI maintenance interrupt. Emulated deactivations, such as a
+> trapped DIR write, still check irq->active. Add an argument to
+> vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
+> is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
+> another vCPU can load the interrupt into an LR in between and cause a
+> spurious notification.
+>=20
+> Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymm=
+etric deactivation")
+> Reported-by: Punit Sharma <punitsharmas@google.com>
+> Signed-off-by: Mostafa Saleh <smostafa@google.com>
+> ---
+>  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
+>  1 file changed, 11 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+> index 65b77fb35be3..38cd21171bcb 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v3.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v3.c
+> @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
+>  	       !(lr_val & ICH_LR_HW);
+>  }
+> =20
+> -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
+>  {
+>  	struct vgic_irq *irq;
+>  	bool is_v2_sgi =3D false;
+> @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64=
+ val)
+>  		/* Always preserve the active bit for !LPIs, note deactivation */
+>  		if (irq->intid >=3D VGIC_MIN_LPI)
+>  			val &=3D ~ICH_LR_ACTIVE_BIT;
+> -		deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> +
+> +		/*
+> +		 * The guest can ack and deactivate an IRQ between two folds, so
+> +		 * one that was in an LR may never have been seen active.
+> +		 */
+> +		deactivated =3D (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
+> +			      (from_lr && lr_signals_eoi_mi(val));
+>  		irq->active =3D !!(val & ICH_LR_ACTIVE_BIT);
+> =20
+>  		/* Edge is the only case where we preserve the pending bit */
+> @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+>  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+> =20
+>  	for (int lr =3D 0; lr < cpuif->used_lrs; lr++)
+> -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
+> +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
+> =20
+>  	cpuif->used_lrs =3D 0;
+>  	if (!irq)
+> @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+>  		if (lr & ICH_LR_HW)
+>  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> =20
+> -		vgic_v3_fold_lr(vcpu, lr);
+> +		vgic_v3_fold_lr(vcpu, lr, false);
+>  		eoicount--;
+>  	}
+>  }
+> @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 va=
+l)
+>  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
+>  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> =20
+> -	vgic_v3_fold_lr(vcpu, lr);
+> +	vgic_v3_fold_lr(vcpu, lr, false);
+> =20
+>  put:
+>  	vgic_put_irq(vcpu->kvm, irq);
 
-kunit_suppress_warning_remove() unlinks the handle with list_del_rcu(),
-but the handle itself is freed with kfree() and no grace period in
-between:
+This doesn't feel quite right. There is no reason why the folding
+process should be any different based on how we deactivate an IRQ, be
+it by trapping or normal handling.
 
-- If the suppression is still active when the test ends (a failed
-  KUNIT_ASSERT_* makes the test thread exit through kunit_try_catch_throw()
-  without unwinding, so the __cleanup() of the kunit_warning_suppress()
-  block never runs), kunit_cleanup() releases the resources in reverse
-  order: the cleanup action that does the list_del_rcu() is immediately
-  followed by the kfree() action registered by kunit_kzalloc().
-- If the block is ended with kunit_end_suppress_warning(), the unlink
-  happens right away and the kfree() at test end still does not wait for
-  a reader that obtained the node pointer before the list_del_rcu() and
-  got preempted inside its RCU read-side critical section.
+I think the correct way to deal with this is to not take the
+transition into account at all when it comes to performing the
+notification. After all, having the LR in an invalid state with the
+EOI bit set is a clear indication of the need for notification.
+Funnily enough, this is exactly what GICv2 does already. In this case,
+it is the handling of active_spi that is totally wrong. See below for
+what I think is the correct approach.
 
-list_del_rcu() only keeps the node reachable for such a reader if the
-memory backing the node stays valid until the end of the grace period.
-Here the reader keeps using the handle after the kfree(): it reads
-w->task to compare it against current, and the list_for_each_entry_rcu()
-loop continues through the freed node's ->next pointer.  This is a
-use-after-free read that triggers whenever a WARN() on another CPU races
-with the end of a suppression block.
+Additionally, the use of MMIO-based deactivation should result in the
+same notification process.
 
-Allocate the handle with plain kzalloc() and release it with kfree_rcu()
-in kunit_suppress_warning_remove(), after the list_del_rcu(), so that it
-stays valid until every reader that may still hold a pointer to it has
-left its RCU read-side critical section.  The lifetime of the handle is
-still tied to the test: kunit_add_action_or_reset() runs the cleanup
-action if registering it fails, and kunit_release_action()/kunit_cleanup()
-run it when the block ends or the test ends, and that action now owns the
-free.
+I've pushed out a branch at [1] with both fixes. It'd be great if you
+could update the test to deal with both deactivation paths.
 
-Fixes: 85347718ab0d ("bug/kunit: Core support for suppressing warning backtraces")
-Signed-off-by: Binbin Deng <18983559317@163.com>
+Thanks,
+
+	M.
+
+[1] https://web.git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.g=
+it/log/?h=3Dkvm-arm64/vgic-notify-fixes
+
+=46rom 4a2511f97a154fc996d8abb9b2e4e3d296b742a7 Mon Sep 17 00:00:00 2001
+From: Marc Zyngier <maz@kernel.org>
+Date: Thu, 31 Dec 2026 10:49:06 +0000
+Subject: [PATCH] KVM: arm64: vgic-v3: Correctly handle notification of a
+ deactivated interrupt
+
+The conditions gating the notification of an interrupt being deactivated
+are wrong, and result in missing resamplefd signalling.
+
+The core issue is that 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to
+handle asymmetric deactivation") introduced a new variable to handle asymme=
+tric
+deactivation, and mostly the tracking of in-flight active SPIs. This variab=
+le
+also gates the notification of deactivated interrupts, which is wrong. It
+should solely gate the active_spi predicate, and nothing else.
+
+Fix the brain fart.
+
+Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmet=
+ric deactivation")
+Reported-by: Punit Sharma <punitsharmas@google.com>
+Reported-by: Mostafa Saleh <smostafa@google.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Cc: stable@vger.kernel.org
 ---
- lib/kunit/bug.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/vgic/vgic-v3.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/lib/kunit/bug.c b/lib/kunit/bug.c
-index 8579235..0926bef 100644
---- a/lib/kunit/bug.c
-+++ b/lib/kunit/bug.c
-@@ -11,12 +11,14 @@
- #include <linux/rculist.h>
- #include <linux/sched.h>
- #include <linux/sched/task.h>
-+#include <linux/slab.h>
- #include <linux/spinlock.h>
- 
- #include "hooks-impl.h"
- 
- struct kunit_suppressed_warning {
- 	struct list_head node;
-+	struct rcu_head rcu;
- 	struct task_struct *task;
- 	struct kunit *test;
- 	atomic_t counter;
-@@ -33,6 +35,7 @@ static void kunit_suppress_warning_remove(struct kunit_suppressed_warning *w)
- 	list_del_rcu(&w->node);
- 	spin_unlock_irqrestore(&suppressed_warnings_lock, flags);
- 	put_task_struct(w->task);
-+	kfree_rcu(w, rcu);
- }
- 
- KUNIT_DEFINE_ACTION_WRAPPER(kunit_suppress_warning_cleanup,
-@@ -57,7 +60,7 @@ kunit_start_suppress_warning(struct kunit *test)
- 		return NULL;
+diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+index 65b77fb35be37..117830c4614e5 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-v3.c
+@@ -124,10 +124,12 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u6=
+4 val)
  	}
- 
--	w = kunit_kzalloc(test, sizeof(*w), GFP_KERNEL);
-+	w = kzalloc(sizeof(*w), GFP_KERNEL);
- 	if (!w) {
- 		KUNIT_FAIL(test, "Failed to allocate suppression handle.");
- 		return NULL;
+=20
+ 	/* Notify fds when the guest EOI'ed a level-triggered SPI, and drop the r=
+efcount */
+-	if (deactivated && lr_signals_eoi_mi(val) && vgic_valid_spi(vcpu->kvm, in=
+tid)) {
+-		kvm_notify_acked_irq(vcpu->kvm, 0,
+-				     intid - VGIC_NR_PRIVATE_IRQS);
+-		atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
++	if (vgic_valid_spi(vcpu->kvm, intid)) {
++		if (lr_signals_eoi_mi(val))
++			kvm_notify_acked_irq(vcpu->kvm, 0,
++					     intid - VGIC_NR_PRIVATE_IRQS);
++		if (deactivated)
++			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
+ 	}
+=20
+ 	vgic_put_irq(vcpu->kvm, irq);
+--=20
+2.47.3
 
+--=20
+Jazz isn't dead. It just smells funny.
