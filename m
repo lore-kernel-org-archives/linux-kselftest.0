@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.125.11.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743606;
-	b=ZkINsqSN+YKsB+Wb8WaEcie4SfPMhJeIaEczb4Vi3kgD4JuNrrR4ggHDFFMI+iti0JA5
-	 fUjGOgf6+eGjchGx+v/i2Y7luxp2HWgZRZ5HuZfzrW47ng3GhmzmK6FE/ifnus81Nfn6s
-	 q1laQ/2m7rHRxAp1PSVkPNMNVekKM0QzjCyHzhkZufUC6tGnJjcoUTY4LlXblREkwtoN5
-	 EEWQZ3BAyALXOwx9WCKamgw0f6XuIZzFcgnsVKzt8Sq3+NzRPDWIWOY0Hx7RS1tqMtQtq
-	 fpCDTKgXRSpljiIqPnHjAEsBhtORS5jBVQmZ+t3Q0fQndVTzPOI0c1hnTmdXsLAYRdg==
+	t=1798744437;
+	b=TlKTzoYrffS4IRDq9KnBNod8xLr9Ih13xILLyz1mKN9retOfSFIm1GzyP7HxNJtymvvE
+	 Dm4YL9B0w6kJSz8+CryeNvsm8yNLke3L5229Oc2LIGzO5Q57n6/DmPTrIRZnkc0wFnwM/
+	 mez6WXEm6brH/ZD4ReP37UBQsCvXxkTNyv1f1fNbUWS6LXnaoVpaogqjcI1qgjEo2awH5
+	 k3Ghq+cXk7EdaJVDLWMAUWNBMNHaah5xIoPP7Ey/JnyaUFLSpq1deaCfKXcb79wVdzHZi
+	 nLzdW2ylSKip0JXUuwUpEp+tCgZ4tVL87hrCjdHLuqKwMVr9moyrzVx/Zk411BK7QnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=k9DSWhM78SXsl/yavt/JunuucGoLTZcx4ZJFRvtNh8s=;
-	b=qTkcX/YZguzQdj8QB2dY2F1RSd0rg24fSiadYgmPqktJASXbheNcEUKphdnuvnscnNdj
-	 PxQdp54cocOPNx+9Y42OaPT68R4A8rGO1xQ7pntAuPAZGl+ISv8qqv4ByaaLOAxshWbjY
-	 m6g+kuCIufX4haUQAENZAqlPKc0LwgI2ah7T4Xcz1/nJuOp5qZnvvYangZgsDG4prZ4Jn
-	 KEk7PnZDeJateOerDen8IRn1H1TcbgLgm8jpjOd04YQCi+WcsZ+54s8d+qaROMs829n1y
-	 ZGz1Soovwj1Y5VGcWVoro+1zYpSIwUMaQGHeLeIR0foLW0zPK3gFSty02Gay1pr8fZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744437;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=XszCRQ3xz2gL14YDYa8ajchI0fa8b1w3N6bC+cTx8V0=;
+	b=LAQ3yo0S3xEB2KIZ0wGb2H6FpAr4Zj5msndzkwl1423g0+Vf6qRc8KUs2SQ3rpjJyLyI
+	 ym2I38iTKe3i3/xbPZkPeD7xtsN3ivfhR1T5nf7OxgNFNLIOOUx1KGFzvWs/GcKzw5yQ8
+	 sHl7CxvQPeFc4PUtUL9q49iZzdj98FkdkzhGd4h3KTe+XHgTT7I5a1aI88b3tjGCaIn0p
+	 USuwAvA2R4oTTjGQ6o42jYuoAzJhS1MALcy2JiD325s13cs6jwUGBx23FCbxdfgBMbH5C
+	 ApNbJ/V9x5e6zqTTw6a+gwoHbN4NXchkhipPA719/fFzMKnD/MA/Um0dzqG/n+eC2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVhesFn+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nathan2.com;
+	spf=pass smtp.mailfrom=nathan2.com;
+	dkim=pass header.d=nathan2.com header.i=@nathan2.com header.a=rsa-sha256 header.s=dkim header.b=knmRTcHa;
+	arc=none smtp.remote-ip=50.125.11.159
+Received: from mail.nathan2.com (unknown [50.125.11.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AA3606A683;
-	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1234606A31F;
+	Thu, 31 Dec 2026 19:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1234606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nathan2.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nathan2.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVhesFn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8007F1F000CA;
-	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743605;
-	bh=k9DSWhM78SXsl/yavt/JunuucGoLTZcx4ZJFRvtNh8s=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SVhesFn+osmYCXHdyazBoZN7Vfywpfs0Xvsi1Jc8WHpK4mCG4RlNT6zsus4hUwSSQ
-	 mKO/jC37sUNrRXGxN+bAIufgakH4xBMqqNUrx/2PMRhEaDq7/UDQLfI37b6X6gidjZ
-	 u01IK8qqdHXaC81WjFhaXNxZ05LnUnw95R4M4yLXPx1JDZgzfHYt6rOXwCdLAjncCk
-	 /2f7FOkk+QZtJaLFw5ANnJjALXu2LTBFXiStuexgMl/iw330/xxanFUjbqes8KmDSH
-	 w6/CtlXmwGXzvcz+Yqnud97y9fotuEJt0c4MZQFlU2mlOhH9u7xV1T4E0ktJSkH53P
-	 a8pwz6mSeAEMg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79B61380820F;
-	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=nathan2.com header.i=@nathan2.com header.a=rsa-sha256 header.s=dkim header.b=knmRTcHa
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A604B246928;
+	Thu, 31 Dec 2026 19:13:42 +0000 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nathan2.com; s=dkim;
+	t=1798744430; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=XszCRQ3xz2gL14YDYa8ajchI0fa8b1w3N6bC+cTx8V0=;
+	b=knmRTcHajqjF2ygHyunRLDBxdzwzuiWSep54X14EDcMEkHfq3lqxHsxfLLowKJmfmHUbEg
+	YCFYALYfnlbs5wv3yKTCbsqhKqBy51HtdXLGdPF/j4HVok0hHErulj0/e2cnNCoD2AgEpQ
+	ojTnm7yTu04n+6jxBRaRevpQgBGK8pSxKpR9ACgZkjpEAgOn7yu9IBqsLpdH/HDsWhxZVo
+	aSvkNTiKEbNYThKb5ao23gqq0mSQAnml677Jw0u+kG+YaQUXxGwtjrpuLha4AphqcZ7yfg
+	rRm6X1+zoInAbmKIUjCm+j49pyNBblrDfI4xPg9o02D/PfSf2iXufyzIJldGdg==
+From: Nathan Sawyer <nathan@nathan2.com>
+To: pbonzini@redhat.com
+Cc: bp@alien8.de,
+	chao.gao@intel.com,
+	corbet@lwn.net,
+	dave.hansen@linux.intel.com,
+	dennis@reusswig.codes,
+	hpa@zytor.com,
+	jon@nutanix.com,
+	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	mingo@redhat.com,
+	mlevitsk@redhat.com,
+	panayotis@panayotis.com,
+	rdunlap@infradead.org,
+	seanjc@google.com,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	tglx@kernel.org,
+	vkuznets@redhat.com,
+	x86@kernel.org
+Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
+Date: Thu, 31 Dec 2026 19:13:41 +0000
+Message-ID: <20261231191341.2875-1-nathan@nathan2.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214100850.34619-1-pbonzini@redhat.com>
+References: <20261214100850.34619-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,43 +83,19 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] selftests: rtnetlink: Fix address proto test with new
- iproute2
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179874360403.4146000.14500228677940708866.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:00:04 +0000
-References: <20261229104403.734220-1-idosch@nvidia.com>
-In-Reply-To: <20261229104403.734220-1-idosch@nvidia.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, willemb@google.com, horms@kernel.org,
- dsahern@kernel.org, petrm@nvidia.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, dev.kurt@vandijck-laurijssen.be
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
+On Mon, 14 Dec 2026 11:08:49 +0100, Paolo Bonzini wrote:
+> I will review v3 once it's ready.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Hi Dennis, 
 
-On Tue, 29 Dec 2026 12:44:03 +0200 you wrote:
-> The test counts the addresses that are returned when filtering by
-> protocol. The expected values rely on iproute2 always returning
-> addresses without a protocol, regardless of the requested protocol.
-> 
-> This is no longer the case since iproute2 commit 1df57655998f ("ip
-> address: proto filters rejects items without proto"), resulting in test
-> failures.
-> 
-> [...]
+Just checking in, are you planning on posting v3 with KVM_PF_SS_MASK/
+ACC_SSS_MASK/permissions[32] rework soon?
 
-Here is the summary with links:
-  - [net] selftests: rtnetlink: Fix address proto test with new iproute2
-    https://git.kernel.org/netdev/net/c/f5bd6445fe80
+I have an amd  prototype with nSVM SSSCheck working on windows 11 hyper-v
+ zen3+. I was able to spin up a nested windows 11 vm on Proxmox, and I 
+would like to base my submission on your shared MMU changes.  
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks!
+Nathan Sawyer
