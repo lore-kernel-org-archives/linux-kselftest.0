@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732922;
-	b=piW1nGLAIwO3hPtwFval2v3L1M87tlYrcaFSniwRR/8uD1lfDlebK6POG4aAiZ6W4kK4
-	 P46u+oUuVoRFpezAVJ//xEm3engMpYVWXs7fua5gEIYbJCxzzQcLsEMRef7TxHcWZs7OJ
-	 BsilCaM1rrVzw2vU3XYJhDNS0MZucCRs0QRahngLOCicnCkX6Z3GEPvAqXroZYZrFBTPy
-	 0uGmLsrj7k/ST0awLhEWUiLz5spVVTQBXP5KC1emF9o36Lh4xPWAiAcicnqi2C+4Y2Qfc
-	 BDlcHW+rM/w1RtP+s9nbxT1Ba2rJwR8xggPJCxRerTDntAURRmqF/l9PM7XLP17Im+g==
+	t=1798736216;
+	b=xgwXZdnST+IF5qEe4pNEgy2I7LR/ik/i+GxaJF/7ym1i/rNVwdpsl09AYR/Um/w+WL5E
+	 Qy0dtn0a/sXfZrJtVToQPUFaUIJEc0JHWt47hwfjFDJrPqPo8/rEj/v9fdUcM8GQAjMJQ
+	 mfLAmzFOiQp8cAM7/pZ3DsKCjAfZ+AqcMiOM4z7NLIf4AKydQvhAvb12jv6YC4FVEm8dZ
+	 B4X0h3pGFEr7MXYyByZPPcASjYtjL85HEkgJXgEh2+5Z4Ah8wvdRHpIjWlHULmDY0bWtY
+	 HoKxnt6/ltb2JNh/215zWS6VU397qSlHRFG9r8neuZq2hLe/zgiIj03JvQ21SS4h2Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732922;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Zva9a5hg9M0qEehAesxjSGe4TQvtXMwJuaDQYhecLno=;
-	b=yIhYmHQGIPI5R14CBtDJpuVbP6kPQzzesvSM1tY/S9kV+BqU/gprUGepjUQgZtJVNtKT
-	 g/lj0s5w6Gv+YB4zlvLxkVSEeogmTvSsXR20BlrPltKO321+G395IYOsJUYS8+4qOx5ox
-	 pWMIqrFaOYw2m1IWQndat2kYS1i2HsCTBC7EgtG33a1Dzz5GvdscU3T4EMxTQrVGYY7um
-	 Ic2mbugMYLAA6LZS1m5+af1zYeG1FnafmH37GhpjCIIt294SukLZmzK0RGuNOgk3G/E8O
-	 +QCK+xWXpYwmfcVfw3Y8EQ7evN5BxMFD25du0oy95q/qXRPwUXUVmNcD3ejFSVeBXpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736216;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
+	b=PJZ0R4tQvGfbiDybMFSlULulC/xDn1gdzQZJDYABlPP2ZFixQhXDDWZceEbXaihpj8j9
+	 +jcP7bRoF3DB+LsAE88xcfd+EHYbLh0YYC8C3fkc3RGQ6Vg+wKdpaxLxxgVhJgsGDpPkx
+	 TzHb83UuwSHDGREczpMlIZHHpaNQBhNkKPEnRn82z4TTTbPTUsbVe2OgPQg/Srg19cH+P
+	 fxmOx0RBzCUoagVEaxkXKZ9opBLTf5fAuPpOlWVt2Dk6N3D4IeytYRsOhhqS5hgcswecg
+	 MA7amFqQpSUXqGwZeafvy0yGamYVi6lUUlxGaEul+LGBE1KbwqU3QnQe7mn3EdZSkHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=GSKrs5Oj;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EE606A31F;
-	Thu, 31 Dec 2026 16:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4283D606A683;
+	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=GSKrs5Oj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1798732919; x=1798992119;
-	bh=Zva9a5hg9M0qEehAesxjSGe4TQvtXMwJuaDQYhecLno=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=GSKrs5OjcWlSlVXc6cjXQ0IK7ggwQwE6vBTVwTyCdrCbGpC4tYFsKgH/ic7+2UnWz
-	 +1TIWoAj/+0CWoyxBFCqW+0M0zBtXF6YvyFwWp9+6s+gDnOlfz9rsVrDEE+IsvyRGT
-	 OOCS5o2znZJa5WAV4YU/FhdS76DXDjB+vIoMbg86A8dSpNH9I48ECQVI/SUY1X7PER
-	 WHaNLcAZkR90MhHSHir06wtiMt1OdaM5o/Kkyv12Hof0mZOg8z/DDWeRaruTlCbsWm
-	 E8QbHhsRd7Vj2IadEH/ZXf8w+vZRmSbmyPq/oKXNonmO7szlAGzHgEltfRuQkqkxEs
-	 //OSp6lWsX+eA==
-Date: Thu, 31 Dec 2026 16:01:52 +0000
-To: bpf@vger.kernel.org
-From: Ananta Srikar Puranam <anantasrikar@pm.me>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, shuah@kernel.org, linux-kselftest@vger.kernel.org, swarn.priya@wsu.edu, basavesh.shivakumar@wsu.edu, Ananta Srikar Puranam <anantasrikar@pm.me>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Check that the fixed up verifier log stays terminated
-Message-ID: <20261231160020.264536-3-anantasrikar@pm.me>
-In-Reply-To: <20261231160020.264536-1-anantasrikar@pm.me>
-References: <20261231160020.264536-1-anantasrikar@pm.me>
-Feedback-ID: 205594559:user:proton
-X-Pm-Message-ID: 384a9f176af38a51febaf8396514a63897769daf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170231F000C4;
+	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798736216;
+	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BwGCJ1ILqhqCfi/VCaiGq4JN8kJjd2xlBcdZCVHg70F+G3Q8PyMS12mGWckUHt4uH
+	 1JGxS6fh9uO+1J35WQhfIKOuvDtWCaDNnUvz+NWtDhJfLaQJWKD5522Y6eJG7LMcNK
+	 72mLUQWoGkLjZJaV2k4xP1YZJljf1YoihObER+BNrOysy61XI+KMFM+otGlnhPj3p6
+	 Pop8nCpyNLwzu+OmN9+U306Q0sMfmR4g+0Lry7OT4oahVRr7D9+318oLrTCprn8+Tg
+	 a2+b7mK2Pwrs5EIa5X5MNwy/snF/FccY/FH+EDAjD+6SvXTbebGSe+3miZpy0gxseG
+	 5aEqTCKgc3gOg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjJSP-0000000GjNy-2qY2;
+	Thu, 31 Dec 2026 16:56:53 +0000
+Date: Thu, 31 Dec 2026 16:59:09 +0000
+Message-ID: <87mrplfkte.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	WeiLin.Chang@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261228020945.1175235-3-justin.he@arm.com>
+References: <20261228020945.1175235-1-justin.he@arm.com>
+	<20261228020945.1175235-3-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,43 +85,73 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-bad_core_relo() gives libbpf 240 or 300 bytes of a zeroed 8KB array,
-so the string checks read past that size into zeroes and cannot notice
-a missing terminating zero. Check that the log has a zero within the
-size given to libbpf.
+On Mon, 28 Dec 2026 02:09:45 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
+> 
+> Each LR gets its own SPI vINTID in [32, 47]. When HW is set, LR bit 41
+> is pINTID[9] instead of EOI, so testing HW=1 with bit 41 clear and set
+> uses two SPI ranges: [32, 47] and [544, 559]. Configure the vGICv3 with
+> 576 interrupts to cover 559 while meeting the 32-interrupt alignment
+> requirement.
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
+>  2 files changed, 252 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 000000000000..47f99cd44bbf
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,251 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS			16
+> +#define HCR_IE_MASK		GENMASK_ULL(7, 1)
 
-Claude (an AI assistant) helped me write this test change. I reviewed
-it and checked that bad_core_relo_trunc_partial fails without the
-previous patch and passes with it.
+nit: it'd be (again) far more readable to build this mask by ORing the
+individual enable bits. Other than that:
 
-Signed-off-by: Ananta Srikar Puranam <anantasrikar@pm.me>
----
- tools/testing/selftests/bpf/prog_tests/log_fixup.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Acked-by: Marc Zyngier <maz@kernel.org>
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/log_fixup.c b/tools/tes=
-ting/selftests/bpf/prog_tests/log_fixup.c
-index 57c6751a0e..cf6d4ea101 100644
---- a/tools/testing/selftests/bpf/prog_tests/log_fixup.c
-+++ b/tools/testing/selftests/bpf/prog_tests/log_fixup.c
-@@ -30,6 +30,10 @@ static void bad_core_relo(size_t log_buf_size, enum trun=
-c_type trunc_type)
- =09if (!ASSERT_ERR(err, "load_fail"))
- =09=09goto cleanup;
-=20
-+=09/* the rest of log_buf is zeroed, so check the terminator explicitly */
-+=09if (!ASSERT_OK_PTR(memchr(log_buf, 0, log_buf_size ?: sizeof(log_buf)),=
- "log_buf_nul"))
-+=09=09goto cleanup;
-+
- =09ASSERT_HAS_SUBSTR(log_buf,
- =09=09=09  "0: <invalid CO-RE relocation>\n"
- =09=09=09  "failed to resolve CO-RE relocation <byte_sz> ",
---=20
-2.98.0
+	M.
 
-
+-- 
+Jazz isn't dead. It just smells funny.
