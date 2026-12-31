@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739138;
-	b=NPaRVF6gUDbY95HdnlotvvIhAx6cNP3rjtPP+aLmdJTEudQAjIkFnuJMY+0mMrteglgU
-	 UzKG9PPctjHj++iwORrt95LTNJtXuyorfVGKJ8dAZ2aJZY4JSI/SqCsitXMLdELOKv2dy
-	 0C5gRiMC9V+WZEXc3AlA/0QjPckH6mIpJPiQS3KOupU8ly0onPOq+KO7KdkJAttuJA8JJ
-	 ej/BlQvqbPcnqBOf3WPlLJD2K0G1NVy7aEI9T+RRkiT2h6IYlwg+ngc4jgQjB1hoft9FB
-	 Y7LoQb68WXF8RIK8ZAqHrQ1s/zbbdL7bmJ/OGLUaoMzFNpPyi+W3XopnDwOxttEExMw==
+	t=1798741770;
+	b=V2eea5eqdS7dVwpfaBa0ak5zxneKRlAgtBxPkJR21abASY6f6PoC12VSnsJM1rDFHtIu
+	 aDqqHvg0bK+HbfMZ5oV8VNsa/3TqqKsBX6PNpSUe7+AO3iTCO65U/K3YfMSsjXdvrU3bl
+	 bOqrhp2BYUxJIlIMwBCfUzfjGCy+0RMGdHTMSlqOp7F4Zwalq+cKoChRsIKlOzJF8bld/
+	 T93aZwIXJb14+u1P1qvSoKxueo720k9n73dwnotfFwy2Ua/+6SwQEMmUAGJL93aBHGtRd
+	 Owi5tkr6oVso7Ve2kB0Qf0Kx5u4Rn/FG1KYr8V06zRVx7XLaQeWN4GZqLBt5toB/1dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739138;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u+jMgNF2SGdS7W9UqZzFeBW7iN9Z4R4bEgjO5lnBb7A=;
-	b=XfrHCyV5oceDfY4xV4B8fwbBCGtTy/OCGtoFLYTmDlv7vCV0jk6xGzZHoroSg6Z7fflt
-	 AYBQOWPcqBXoiWN5m5pMqdpyT3vkBSC6yQwA0vADqiCOdh1cwNj9ufbN6/HcCo7GA/Au3
-	 cW3e1zvLvQLaY504Q7RtgRVSF8LKy/BQZfqyoUeSfDgUoLSYi2bJY//vaMoVr5HMGk9iG
-	 3/tLyqex+7U78ZKLfe8hJdU/HRTu4T2dEoOdD59WbI7796LuXladSWXkczrOLRTg/610y
-	 IDRwNJ4ijcXzFvFp8fIF7G5DIMM06HCcMskjSh3HmiEiLhIC0vr8Z0Gck8TPIWip1zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TK8fRq6M+sJ5domx0EYfu6K8tcPFTkkOHPaxyQwlpMg=;
+	b=J7mWMKEfN+t6o2/4YF89tqQCSdUbiu+0sqzwXTW/eV8EjH7upOvRXEH2ZHrQ71yvJJHL
+	 NFLx38uUyVidSuwAUXYbsV+ybX6VGvBE6OyYWkIeURw77wATwsX5ux+wM90ZDD5/nTkiF
+	 NvYEvY7QlaQbwNajWtQt8Xg2Mkfi6cyT5nUzSOziZlaUTjoYbRP46FVKOEJiBQUEOwYZB
+	 9FK8BQzENRpwQDhLlnOk1lRRFNC+PvkwgGj4Oyx/lWqZFzxVoVnczC+LTmAPiCGeCTH1c
+	 G/7V55z+DDNOOB5skYysLhyt7QCfsM045uxcBkCmVLOmdN3qEvqqR1QgWquvrTFMTlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VBzUegDJ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D30E8606A31F;
-	Thu, 31 Dec 2026 17:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQBr+IrN;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B48C606A683
+	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 18:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B48C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VBzUegDJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F369B497;
-	Thu, 31 Dec 2026 09:45:32 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.83.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 98C663F85F;
-	Thu, 31 Dec 2026 09:45:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798739135; bh=7kNlK3HlE3ppJmAJWJjXDxqWXu7siyxqBJCQLj7UmYI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VBzUegDJEzmTpiLKWwuzeRLU8hd/jXRHg0Z1wO/Su103j9vWrMcp8ueuAN8SVw649
-	 koNTSEx51gKdtsqyez5h64F/nOJPfVyHDmMzgSOlsAuQexus/fwvGNmXYmHu0Bgodh
-	 ILzCjpV6sdL8IAAeWQgX0wSEbwe9QUHQ4wacCTdY=
-Message-ID: <8f328f4d-7a11-4150-b5b7-56ac64735c87@arm.com>
-Date: Thu, 31 Dec 2026 17:45:28 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kQBr+IrN
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdbac6d6ebso510795e9.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 10:29:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798741767; x=1799346567; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TK8fRq6M+sJ5domx0EYfu6K8tcPFTkkOHPaxyQwlpMg=;
+        b=kQBr+IrNM3SCzL+lcRJP6grEFSIeCgmn2+9gtRyuMUGbwAx3BlJO/ZFvcUhXDc3NuS
+         JNSOMq517wLXoAEHdh1QsVmKNXWdFaMjvmhYYOh7NbOaOQyLI3uiVZ4BF8Eqj8BjwW5k
+         0NlqVUex0GUUw+8FZ98THN9Oa6/VOXuqcLZUEqdNr9QK9M7ao2nZlpadomTEzX23THV2
+         5YkpWznmipW6Xtnk3dqdvyRzMCW2v4IbeUs6RP9zvE8X3lFU/4pRRfCwUOK+rNSXqcC8
+         nkEblqvFv+W5x2ZR6yIFsxejcM7IVeeVicFi0iZH+1BFwzjAt+oA0liJkL3UgBoCbPxF
+         +8aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798741767; x=1799346567;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TK8fRq6M+sJ5domx0EYfu6K8tcPFTkkOHPaxyQwlpMg=;
+        b=v5bY680IX5wnvp+gCin8ff19RkUr0Rz+X7ZvqULfv6JxzOZCc8G6Kj/O+svRSqxmbK
+         OzFMGmGkIEJCz1ne0juszhVKSvKueVQkTqDVwlvrZZNiq4xUDqVgI9M+g3WyXLynHPPn
+         xsmTjWUED7I1ELsosUNOP2V//lLW+RW7ap99DIpheVmjiaI8/MRR4b0DJddi8EfZCnhK
+         T+g8O6B7aldC2Gs4HVvWo1Gv9hlvfp5RQ22pha0jViBf4IcSHJV1TA9qs8MstjYPKTuz
+         sp3kPQNR6JyK3jWnM35mgOImvtsb0QakoyRtWmnQca6iAa+2B/6XzOa0ZHfNhvOPUPL4
+         Za/A==
+X-Forwarded-Encrypted: i=1; AL+hErFdKlbWHENKKQArA50CzgvNRA/ZNeKuNrNeSasu2guMKFPcF2i32zYPEvsnD0ovkMLSgw1BMxB+FRIVucl8Pxs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyQ5EoY+diW9My5l/60PiBHyyVU9qRf2IfqNQAqGUeMkHN4Lad
+	OF7IQdYi+ebnDhK9XGZhe8T4Vl+r1nrqq3RE4KF9VnjXtMtC5WKfdH2o1lCv0QQiCQ==
+X-Gm-Gg: AZFdTZfr4BZTShB3Vz36Rqy3FLuVVnwT+5v/+EkT+hY2yTEBBf1oLFqqOblBPi415P4
+	qOwAc1pnKLNN12sQZZ1HPtTDYSkRYJtFnhIV6EJrYsISBAHNLp45bS8GSsupz4vfK2T0Jc/4uX/
+	7fiVvf5Y7/7iMpADE4AL2/Y8X/3HLC0FFXB1UW1ohYrQh7QHQDFfqH9EQ0x/Cr39bJfwympjfx/
+	itQHm8YV0AqJXrKF/zobPkNQFZxiHW20KBBdoSQDnM/cEEEgJdklR6ynzk3K0KvlUMeTiqPVoqp
+	QhvzK0lX1Gkh6pXD3VAUGu6M0PYgX8qho92W/skflssD96cI/OyswddxdDnn0rXIpR6XJlzksG1
+	2IwFXQ0buWgNFTNbeXZ6mj8HznsmF1CrRGTjkI49Umz1CBr0D1vO9SUKjLuaT0HpIGq3Tzh6QkC
+	1udaBIZR8/HtfItqSXD7IgJRFjCHfowtzoIvNHoy1YOAqKJDNisuslNpDjw+1rpWsT6CsgM2FB0
+	ulSwUKnnPDZkNVCUySFpUBHl9+Tu7c1mAuG2ZCE1p3LxUVWXSJVYLPA53GAXdxISt5ehbXV8LVg
+	kO/lDdQvjrk/UBT4QBWZ80NIF1FjeFDa7iHXVhFOUfGmJxJek8gUvXKMLvObA4TpZbWvfV+fhH1
+	gG59cbdQNlztIKXbu
+X-Received: by 2002:a7b:c34c:0:b0:4bd:bae4:b9b9 with SMTP id 5b1f17b1804b1-4bdceadb517mr4999195e9.16.1798741766901;
+        Thu, 31 Dec 2026 10:29:26 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm492022175e9.4.2026.12.31.10.29.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:29:25 -0800 (PST)
+Date: Thu, 31 Dec 2026 18:29:21 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kselftest@vger.kernel.org, oupton@kernel.org,
+	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com,
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org,
+	mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com,
+	pbonzini@redhat.com, shuah@kernel.org,
+	Punit Sharma <punitsharmas@google.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if
+ not seen active
+Message-ID: <azafAQ32iHoLMS6M@google.com>
+References: <20261229125417.3639792-1-smostafa@google.com>
+ <20261229125417.3639792-2-smostafa@google.com>
+ <87pkuhfsn6.wl-maz@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,261 +105,239 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [RFC PATCH v2 00/25] resctrl: Introduce named allocation policies
-To: Yunhui Cui <cuiyunhui@bytedance.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, james.morse@arm.com
-Cc: Dave.Martin@arm.com, babu.moger@amd.com, fustini@kernel.org,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- shuah@kernel.org, skhan@linuxfoundation.org, corbet@lwn.net,
- rdunlap@infradead.org, brendan.higgins@linux.dev, david@davidgow.net,
- raemoar63@gmail.com, x86@kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
- linux-doc@vger.kernel.org
-References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87pkuhfsn6.wl-maz@kernel.org>
 
-Hi Yunhui,
-
-On 23/12/2026 03:38, Yunhui Cui wrote:
-> This series lets resctrl control groups select named allocation policies.
-> Multiple groups can use the same resource settings while retaining
-> independent task and CPU assignments and monitoring.
+On Thu, Dec 31, 2026 at 02:10:05PM +0000, Marc Zyngier wrote:
+> On Tue, 29 Dec 2026 12:54:16 +0000,
+> Mostafa Saleh <smostafa@google.com> wrote:
+> > 
+> > When a level-triggered SPI is injected into a VM, the guest can ack and
+> > deactivate it within the same vCPU run. This raises a maintenance
+> > interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
+> > vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
+> > in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
+> > calls kvm_notify_acked_irq() to lower the virtual line and trigger
+> > resampling, so that VFIO unmasks the physical interrupt.
+> > 
+> > KVM decides whether the interrupt was deactivated with:
+> > 
+> >   deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > 
+> > However, the LR state is only copied to irq->active when the LRs are
+> > folded, so KVM misses that the interrupt was briefly active during the
+> > last vCPU run. The notification is then skipped, so the virtual line
+> > stays asserted and KVM injects the same interrupt again after each EOI.
+> > This repeats until an unrelated exit, such as a host timer tick, lands
+> > between the guest's ack and EOI and lets KVM see the interrupt active.
+> > Until then, VFIO keeps the physical interrupt masked, so the next
+> > device interrupt is delayed.
+> > 
+> > Also treat an interrupt as deactivated if it was in an LR that now
+> > signals an EOI maintenance interrupt. Emulated deactivations, such as a
+> > trapped DIR write, still check irq->active. Add an argument to
+> > vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
+> > is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
+> > another vCPU can load the interrupt into an LR in between and cause a
+> > spurious notification.
+> > 
+> > Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmetric deactivation")
+> > Reported-by: Punit Sharma <punitsharmas@google.com>
+> > Signed-off-by: Mostafa Saleh <smostafa@google.com>
+> > ---
+> >  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
+> >  1 file changed, 11 insertions(+), 5 deletions(-)
+> > 
+> > diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+> > index 65b77fb35be3..38cd21171bcb 100644
+> > --- a/arch/arm64/kvm/vgic/vgic-v3.c
+> > +++ b/arch/arm64/kvm/vgic/vgic-v3.c
+> > @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
+> >  	       !(lr_val & ICH_LR_HW);
+> >  }
+> >  
+> > -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> > +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
+> >  {
+> >  	struct vgic_irq *irq;
+> >  	bool is_v2_sgi = false;
+> > @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
+> >  		/* Always preserve the active bit for !LPIs, note deactivation */
+> >  		if (irq->intid >= VGIC_MIN_LPI)
+> >  			val &= ~ICH_LR_ACTIVE_BIT;
+> > -		deactivated = irq->active && !(val & ICH_LR_ACTIVE_BIT);
+> > +
+> > +		/*
+> > +		 * The guest can ack and deactivate an IRQ between two folds, so
+> > +		 * one that was in an LR may never have been seen active.
+> > +		 */
+> > +		deactivated = (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
+> > +			      (from_lr && lr_signals_eoi_mi(val));
+> >  		irq->active = !!(val & ICH_LR_ACTIVE_BIT);
+> >  
+> >  		/* Edge is the only case where we preserve the pending bit */
+> > @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> >  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+> >  
+> >  	for (int lr = 0; lr < cpuif->used_lrs; lr++)
+> > -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
+> > +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
+> >  
+> >  	cpuif->used_lrs = 0;
+> >  	if (!irq)
+> > @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
+> >  		if (lr & ICH_LR_HW)
+> >  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> >  
+> > -		vgic_v3_fold_lr(vcpu, lr);
+> > +		vgic_v3_fold_lr(vcpu, lr, false);
+> >  		eoicount--;
+> >  	}
+> >  }
+> > @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 val)
+> >  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
+> >  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
+> >  
+> > -	vgic_v3_fold_lr(vcpu, lr);
+> > +	vgic_v3_fold_lr(vcpu, lr, false);
+> >  
+> >  put:
+> >  	vgic_put_irq(vcpu->kvm, irq);
 > 
-> Motivation
-> ----------
+> This doesn't feel quite right. There is no reason why the folding
+> process should be any different based on how we deactivate an IRQ, be
+> it by trapping or normal handling.
 > 
-> Resctrl normally uses the same ID to identify a control group and index
-> its hardware allocation settings. Consider an MPAM controller that
-> accepts 256 request PARTIDs and has 32 internal entries. Giving each
-> group its own entry limits the number of groups to 32, even when several
-> groups need identical settings. PARTID narrowing lets those groups
-> retain distinct request IDs and share an internal entry.
+> I think the correct way to deal with this is to not take the
+> transition into account at all when it comes to performing the
+> notification. After all, having the LR in an invalid state with the
+> EOI bit set is a clear indication of the need for notification.
+> Funnily enough, this is exactly what GICv2 does already. In this case,
+> it is the handling of active_spi that is totally wrong. See below for
+> what I think is the correct approach.
+
+Thanks Marc! And sorry for the mess before the new year.
+
+That fixes the regression here. I had looked into the same approach,
+but Sashiko reported locally that a duplicate DIR write for an SPI that
+is already inactive, but still on an ap_list, sends a spurious
+notification. That is why I added the bool argument.
+
+Here the exact report:
+  Can removing the deactivated check here cause vgic_v3_deactivate() to
+  deliver spurious ack notifications for an already-inactive level SPI?
+  Under irq->irq_lock, vgic_v3_deactivate() checks irq->vcpu and !irq->on_lr
+  but not irq->active.  If a non-HW level SPI is still on target_vcpu's
+  ap_list after a prior deactivation (before target_vcpu processes
+  KVM_REQ_VGIC_PROCESS_UPDATE to prune it), a duplicate ICC_DIR_EL1 write
+  synthesizes an LR via vgic_v3_compute_lr() & ~ICH_LR_ACTIVE_BIT.
+  Because vgic_v3_compute_lr() always sets ICH_LR_EOI for non-HW level
+  interrupts, lr_signals_eoi_mi() returns true and vgic_v3_fold_lr() calls
+  kvm_notify_acked_irq() -> irqfd_resampler_ack().  That extra line
+  de-assertion can race with a device re-asserting the line and drop a real
+  interrupt.
+
+Sashiko also flagged on:
+
+> +		if (deactivated)
+> +			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
+
+With an edge SPI that is raised again while
+active, a DIR write from another vCPU no longer deactivates the second
+instance. I haven't repro this one though, but I can look into it
+further:
+
+Here is the exact report:
+  Can decrementing active_spis on every deactivated SPI fold drop the
+  refcount prematurely and clear ICH_HCR_EL2_TDIR while SPIs are still
+  active?
+  vgic_queue_irq_unlock() only increments active_spis when an SPI is first
+  added to a vCPU's ap_list (when irq->vcpu is NULL).  Re-injecting an SPI
+  already on an ap_list returns early without incrementing active_spis
+  again.
+  If an edge-triggered SPI is activated and re-triggered while still on the
+  ap_list, vgic_v3_compute_lr() loads it as Pending+Active.  When the guest
+  deactivates the first instance, vgic_v3_fold_lr() sees deactivated == true
+  with ICH_LR_PENDING_BIT still set and decrements active_spis even though
+  the SPI stays on the ap_list.
+  Repeated cycles while on the ap_list decrement active_spis multiple times
+  for a single increment, which can drive active_spis to 0 while this or
+  another SPI is still active.  Other vCPUs in vgic_v3_configure_hcr() then
+  clear ICH_HCR_EL2_TDIR, so asymmetric ICC_DIR_EL1 deactivations in
+  EOIMode=1 stop trapping to EL2 and leave SPIs stuck active.  Pairing the
+  decrement with ap_list removal under the same
+  vgic_model_needs_bcst_kick() && vgic_valid_spi() predicate would keep the
+  refcount balanced.
+
+
 > 
-> From RFC v1 to v2
-> -----------------
+> Additionally, the use of MMIO-based deactivation should result in the
+> same notification process.
+
+Sashiko reports an out-of-bound access in:
+KVM: arm64: vgic: Notify deactivation from a write to GICD_ICACTIVER
+notify is only masked in the last branch of vgic_mmio_change_active(),
+so it stays set for the HW-mapped timer PPI, and kvm_notify_acked_irq()
+is called with pin = 27 - 32.
+
+Which I can repro by running a VM:
+[  309.584079] Unable to handle kernel paging request at virtual address fff00004c1453fec
+[  309.584140] Mem abort info:
+[  309.584150]   ESR = 0x0000000096000005
+[...]
+[  309.594203] pstate: 21402005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  309.594759] pc : kvm_irq_map_chip_pin+0xc/0x14
+[  309.595719] lr : kvm_notify_acked_irq+0x3c/0xa8
+[  309.596072] sp : ffff8000848eb800
+[  309.596352] x29: ffff8000848eb800 x28: 0000000008040000 x27: 0000000090000000
+[  309.596959] x26: fff00000cb99e9b8 x25: 0000000000000001 x24: fff00000c145a360
+[  309.597503] x23: 0000000000000000 x22: 0000000000000000 x21: 00000000fffffffb
+[  309.598074] x20: 0000000000000001 x19: fff00000cb99e000 x18: 000000000000002d
+[  309.598786] x17: 000000000000002e x16: 000000000000000c x15: 000000000000000f
+[  309.599396] x14: 0000000000000000 x13: fff00000c11f5880 x12: fff0800172fe3000
+[  309.599999] x11: ffffc1ffbf757c50 x10: 0000000000000001 x9 : 0000000000000000
+[  309.600581] x8 : fff00000c1454000 x7 : 0000000000000000 x6 : 0000000000000008
+[  309.601162] x5 : fff00000c145c270 x4 : ffff8000800b1fb4 x3 : 0000000000000000
+[  309.601739] x2 : 00000000fffffffb x1 : 0000000000000000 x0 : fff00000cb99e000
+[  309.602485] Call trace:
+[  309.602844]  kvm_irq_map_chip_pin+0xc/0x14 (P)
+[  309.603602]  vgic_mmio_change_active+0x178/0x190
+[  309.604071]  vgic_mmio_write_cactive+0xc8/0x158
+[  309.604458]  dispatch_mmio_write+0x14c/0x188
+[  309.604828]  __kvm_io_bus_write+0x16c/0x1b4
+
+This diff fixes it:
+
+diff --git a/arch/arm64/kvm/vgic/vgic-mmio.c b/arch/arm64/kvm/vgic/vgic-mmio.c
+index f9b5c4a2615c..c7c37bdb547c 100644
+--- a/arch/arm64/kvm/vgic/vgic-mmio.c
++++ b/arch/arm64/kvm/vgic/vgic-mmio.c
+@@ -551,6 +551,8 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+
+        raw_spin_lock_irqsave(&irq->irq_lock, flags);
+
++       notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
++
+        if (irq->hw && !vgic_irq_is_sgi(irq->intid)) {
+                vgic_hw_irq_change_active(vcpu, irq, active, !requester_vcpu);
+        } else if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
+@@ -564,7 +566,6 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+                u32 model = vcpu->kvm->arch.vgic.vgic_model;
+                u8 active_source;
+
+-               notify &= !active && irq->active && vgic_valid_spi(vcpu->kvm, irq->intid);
+                irq->active = active;
+
+                /*
+
+
 > 
-> RFC v1 separated group IDs from hardware entries. A group could use a
-> private entry on a controller it configured and the default entry on
-> another controller. Each explicit allocation still used a private
-> entry on the affected controller. [1]
-> 
-> Ben Horgan pointed out that allocating an entry on a write to the
-> existing schemata file could make that write fail when entries ran out.
-> He proposed exposing the settings separately and letting users choose
-> which groups share them. V2 introduces an opt-in interface for that
-> choice. [2]
+> I've pushed out a branch at [1] with both fixes. It'd be great if you
+> could update the test to deal with both deactivation paths.
 
-Thanks for considering my comments.
-
-> 
-> [1] https://lore.kernel.org/all/20261130022929.71748-1-cuiyunhui@bytedance.com/
-> [2] https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
-> 
-> Named allocation policies
-> -------------------------
-> 
-> The -o policy mount option exposes named policies under policies/ and
-> groups that select them under policy_groups/. A policy uses the
-> existing schemata format. A group can select several policies, with each
-> resource and domain pair specified by at most one selected policy.
-> 
->     /sys/fs/resctrl (-o policy)
->     |
->     +-- policies/
->     |   +-- cache/schemata           L3:1=f;2=f
->     |   `-- bandwidth/schemata       MB:0=60
-
-How many L3 resctrl domains and MB resctrl domains are in your example system? The resctrl domains for L3 and MB are
-both identified by the L3 cache ids and so have the same number of domains. If the MB resource is backed by the same
-MPAM class as the L3 resource then they necessarily have the same intPARTID mapping and so it doesn't seem right for
-them to have different policies. MB may be backed by a separate MPAM class from L3 only if there is a single L3
-instance.  Once NODE scope is introduced [1] then MB_NODE and L3 resources will be able to have different numbers of
-domains.
-
-For MPAM the scope and domain together, rather than the resource and domain, determine which mapping is used. Once we
-can distinguish MB_L3 and MB_NODE then we can consider having different policies for them.
-
-I think the policy files could do with some more structure rather than just allowing any domain and resource. Otherwise
-it could be quite difficult for the user to know what can go in the file and if a new file with a given set of resources
-and domains can be created.
-
-Perhaps info/policies/<scope>/<domain>/<policy_name>/schemata? This is in info/ so it can't be confused with a control
-group.
-
-On creation of <policy_name> the schemata file would have all the controls with that scope populated with defaults. It
-would be simpler to not have domain in this hierarchy but there has been talk of supporting systems where the properties
-of the controls differ between caches and so different domains would need different policies. If we consider a setup
-where multiple controls per resource are supported [2] then this could look something like:
-
-Here there are two L3 instances and a single memory node. Both have MAX bandwidth controls. The default policy for each
-scope domain is shown in a schemata file at info/policies/<scope>/<domain>.
-
-info/policies/L3/0/schemata: L3_MIN:0
-                             L3_MAX:128
-                             L3:FFFF
-			     MB_L3_MAX:256
-
-info/policies/L3/0/other/schemata: L3_MIN:50
-                                   L3_MAX:75
-                                   L3:FF0F
-	                           MB_L3_MAX:132
-info/policies/L3/0/...
-
-info/policies/L3/1/schemata: L3_MIN:0
-                             L3_MAX:128
-                             L3:FFFF
-                             MB_L3_MAX:256
-info/policies/L3/1/other/schemata: L3_MIN:60
-                                   L3_MAX:66
-                                   L3:F0FF
-                                   MB_L3_MAX:256
-info/policies/L3/1/...
-
-info/policies/NODE/0/schemata: MB_NODE_MIN:0
-                               MB_NODE_MAX:256
-
-info/policies/NODE/0/other/schemata: MB_NODE_MIN:40
-                                     MB_NODE_MAX:200
-info/policies/NODE/0/...
-
-
->     |
->     +-- policy_groups/
->     |   +-- g1/policy                cache bandwidth
->     |   `-- g2/policy                cache
->     |
->     `-- ordinary/schemata            per-group settings
-> 
-> Editing cache updates both groups. Editing bandwidth updates only g1.
-> Omitted settings use the defaults. A group can clear its selection by
-> writing "default" to its policy file.
-> 
-> Ordinary groups continue to configure their own allocations through
-> schemata. Selecting policies or editing a policy in use can return
-> ENOSPC if the operation requires a free hardware entry.
-
-I still think this kind of -ENOSPC behaviour for "ordinary" groups is undesirable. Even if it is hidden behind a mount
-option. Also, the distinction between ordinary groups and policy groups seems overly complicated to me. I'd hope that we
-can keep to just one kind of control group. Can we make the only difference between new control groups that support
-indirect configuration and the current control groups just be different schemata in the schemata files. Users will need
-to learn about new schemata anyway with the introduction of multiple controls per resource [2]. These new schemata could
-be named something like POLICY_<scope> for a system with PARTID narrowing supported and enabled at the L3 and MB but not
-at L2 the schemata in the control groups could look like:
-schemata: L2_MAX:0=128;1=85 # works as normal
-          L2_MIN:0=0;1=0
-          L2:0=FF;1=FF
-          POLICY_L3:0=;1=other # domain 0 uses the default policy and domain 1 a user chosen policy
-	  POLICY_NODE:0=other # a user chosen policy for the only domain
-
-My thoughts are all from an MPAM point of view and I don't know how this would adapt to RISC-V.
-
-[1] https://lore.kernel.org/linux-arm-kernel/20260831172245.42253-1-fenghuay@nvidia.com/
-[2] https://lore.kernel.org/lkml/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
+Sure. The test is already on the branch, do you want the other case on
+top or folded into the existing patch?
 
 Thanks,
-
-Ben
-
-> 
-> Architecture support
-> --------------------
-> 
-> On hardware with direct indexing, each group gets its effective
-> settings at its own CLOSID.
-> 
-> On Arm MPAM, an MSC shares its request-to-internal PARTID mapping table
-> across its narrowing RISs. A resource component can span multiple
-> MSCs, which must use the same internal index for that component. The
-> driver groups the linked components and MSCs into a policy scope.
-> Each scope selects its internal index independently.
-> 
-> The diagram follows g1's request PARTID across the two L3 domains in
-> the example. MSC A and MSC B use entry 7 in scope A. MSC C uses entry 5
-> in scope B.
-> 
->                        g1 (request PARTID 32)
->                                     |
->                    +----------------+----------------+
->                    v                                 v
->     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
->     : Scope A (L3 domain 1)       :   : Scope B (L3 domain 2)       :
->     : MSC A   32 -> 7             :   : MSC C   32 -> 5             :
->     :   +-- RIS 0                 :   :   `-- RIS 0                 :
->     :   `-- RIS 1                 :   :                             :
->     : MSC B   32 -> 7             :   :                             :
->     :   `-- RIS 0                 :   :                             :
->     + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
-> 
-> Where g1 and g2 have identical effective settings within a scope,
-> their request PARTIDs can select the same entry. Editing their shared
-> cache policy can update both groups' mappings. The driver prepares
-> the entries and saves the affected mappings before changing them.
-> It verifies the writes before publishing the new bindings and attempts
-> to restore the previous mappings if a write fails.
-> 
-> RISC-V CBQRI controllers with RCID mapping could use the same resctrl
-> interface in a follow-up.
-> 
-> Reviews and feedback are welcome.
-> 
-> Yunhui Cui (25):
->   resctrl: Prepare CLOSID selection for policy groups
->   resctrl: Introduce named allocation policies
->   resctrl: Extend the CLOSID range for policy groups
->   resctrl: Allow groups to select multiple named policies
->   resctrl: Support named policies on direct-indexed hardware
->   resctrl: Enable named policies with -o policy
->   resctrl: Report errors when group allocation reads fail
->   arm_mpam: Record MSC request PARTID limits and RIS entry counts
->   arm_mpam: Build policy scopes for shared PARTID mapping tables
->   arm_mpam: Use the smallest internal PARTID count in each scope
->   arm_mpam: Set the request PARTID limit for policy groups
->   arm_mpam: Add a per-scope allocator for policy entries
->   arm_mpam: Bind a request PARTID to a policy entry
->   arm_mpam: Write policy settings to internal PARTID entries
->   arm_mpam: Unbind a request PARTID from a policy entry
->   arm_mpam: Reset and restore policy state on MSC hotplug
->   arm_mpam: Map one request PARTID across multiple policy scopes
->   arm_mpam: Read and write allocation settings using the mapped PARTID
->   arm_mpam: Reuse entries with matching policy settings
->   arm_mpam: Map multiple request PARTIDs in one update
->   arm_mpam: Wire up named resctrl allocation policies
->   Documentation: resctrl: Document named allocation policies
->   selftests: resctrl: Add a test for combining named policies
->   resctrl: Add KUnit tests for named policies
->   arm_mpam: Add KUnit tests for policy entries and PARTID mappings
-> 
->  Documentation/filesystems/resctrl.rst         |   58 +
->  drivers/resctrl/mpam_devices.c                | 1422 +++++++++++++++--
->  drivers/resctrl/mpam_internal.h               |   65 +
->  drivers/resctrl/mpam_resctrl.c                |  478 +++++-
->  drivers/resctrl/test_mpam_devices.c           |  898 +++++++++++
->  fs/resctrl/.kunitconfig                       |    7 +
->  fs/resctrl/Kconfig                            |   12 +
->  fs/resctrl/Makefile                           |    2 +-
->  fs/resctrl/ctrlmondata.c                      |   45 +-
->  fs/resctrl/internal.h                         |   32 +-
->  fs/resctrl/monitor.c                          |   28 +-
->  fs/resctrl/policy.c                           |  976 +++++++++++
->  fs/resctrl/policy_test.c                      |  865 ++++++++++
->  fs/resctrl/rdtgroup.c                         |  172 +-
->  include/linux/resctrl.h                       |   42 +
->  tools/testing/selftests/resctrl/policy_test.c |  301 ++++
->  tools/testing/selftests/resctrl/resctrl.h     |    6 +-
->  .../testing/selftests/resctrl/resctrl_tests.c |   16 +-
->  tools/testing/selftests/resctrl/resctrlfs.c   |   49 +-
->  19 files changed, 5171 insertions(+), 303 deletions(-)
->  create mode 100644 fs/resctrl/.kunitconfig
->  create mode 100644 fs/resctrl/policy.c
->  create mode 100644 fs/resctrl/policy_test.c
->  create mode 100644 tools/testing/selftests/resctrl/policy_test.c
-> 
-> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-
+Mostafa
