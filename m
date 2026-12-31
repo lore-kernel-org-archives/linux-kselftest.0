@@ -1,104 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798750646;
-	b=slP/vFBLIAerkimb8PXLEZGTt2JeZfvIZx+RTFf6a79Glw+Q0Zlu+3COx+KPtFuLRtbl
-	 JDe6hItIBaf05x2R4EUXqS/3JO/pNnsm0z8ALah2E32fuYO8+hZG7i29kPdwiOxhuM8gA
-	 9errlGGQx+dYXd8g7HsCMKUwG2Xv1f4QzX7uRgKOWqXAIEzy7S5Bs4YFVopVbIFIzvS3x
-	 JHHzYaPKtK5XfydiUGA4vjSm9oPM0JIusGQP2ef1TSVPnL2GvgiE4R/WZhfE7q54CUXi6
-	 m/Myeb3UbErURObPL/YfrUA9oJhmRzeMi+RhhEIIvv/1gT59Ta0O8i97pO2CbRs4qKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750646;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798754820;
+	b=uJXTPDiUmbNAX7piYJZdD7wW1rKGim6hILXK9z3/s+3ikTwVyJOnS1sut/zGbqK4G866
+	 ViSxgu52NNc5A2kxrZJNhE17o03oeejSqTw3/kLQiITqE2r4d7GNe1/vEz/8FIFCIz6be
+	 db2s4eFbFzDPDQPSoDwTa8w22RUwNWhYi+3XZxKJFzXN0aDmQYb4rmTtB8STu66dXz/6L
+	 /++AE40/nB0Njzl8nr8iK3dbhJOdE8JStVkmMVaC6iMudXQ2IKhbo7JMT5S6D3aAFU7k2
+	 sD6XA56NJO036qvjgbxG4Iu5c1NkDb6yAMfDnxf6bBCygRZLOIwBl1zKKeo2WR80CQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754820;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
-	b=4uk5THazFrgjrKprnvRoM3Tuaa12J0dQFFEJZuaNK+xwzJg5AEVYUcCjRE6gzyUn76FX
-	 Xzl9+8V1GDxQApvbkRpTVVmI3MECy2j/5ReaUi7hca73u0Ahh+gx1cLe77qlIM76Bq+Kl
-	 4ytTdkrmZ0jI8ncS3fneNi3Z8TtFLMbBJ1VI5AIQoJxbS5uuB4jjAc9oIjR4U+lI2dChz
-	 8TL3hlIqjPDLphVR2CFPgCypKbLa6KV7Of005ZvnmyL8ovR7zY0qUkev3PQdGcc9VtKOL
-	 QKd7Pi446sRBv1jfIDjsV3PnK2LgFyKY7JCmpIMvv0xmAdYE/2c3nEIte78XeVY9WSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmNr+aAR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xeyZ1nRtGFC8dMIzpqY+1bWNE6Kfjm+9E5NFWcJAor0=;
+	b=CNnkeOgK7SSR4L2qfZRSk8oR9tXp0zUDA3CWwswMAZnYlAQ34KVMTrvFHUr00aZKnOKL
+	 s/z5evpx5hcNj3Y8msXkCSnCCfLR2UiV4v6DJP42THmAfzOj+CjAf+J9xu1LvEc4c3f4d
+	 BiF2ZuITFPYGWrYzGQclxEuzjQIonLiFufBSHSrXR5jJnakh5QdYZN4ru/6qJCbBiYpFW
+	 te+Dq5ICdVVcJgz997XdLurAZ4qTO6ZKtOcbu+OHHAtqRNoEYaomUp/pNaaEwOK3azmnZ
+	 +dKWrXdcOYpI41lxME7h0tYCcBL9vLAMmksvotdkiTtIem5xHcCnk+buP/EotMraUQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=WiStabs1;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8555606A683
-	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 20:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8555606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48423606A685
+	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 22:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48423606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmNr+aAR
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68226988f6cso5579399d50.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 12:57:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798750645; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SqjIzrngzsPcZurDn0HcXtUNBmAPHbZCbk9cTc9DefDbvv72TOCEbj5gh70q+khJeC
-         ruF5jdJ2PFW9o2m/Y4lgNQcnqpBXSHcdqYWLF5SUrfyEHAXtchovqyz4WIrmZGzxu2dO
-         IrbmoydTu1+H9P9Y0pFuNkFrTaz3ZXoGAyD5SWPZQvplSHsPYHkaByMqBeTpFq/aeqoO
-         Q+n8/uoio6McKn65p/KiI4leCY+y5IsicbfR+CxkkNRNOCfwLd3WhRFj0u4PthesfZEc
-         aRlOO7SV+rJ0OMVhGS+5UavovBBmznHJA9lZ6RjXX1hGEfsX1uX96ny/mU8tcbcQFtLj
-         GTQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
-        fh=UQPfbJwe5qybWk9ZPzcWq+j/4XpuuWY1WlODRpL1oRk=;
-        b=sM7opAhnc38r9QKBpxh4JpKFxwt0naii8bSM2EU0dXEbRHby+anDVJ/nttrUXtF0Yt
-         LBZFjjBlFbwc2XBnAzHzznEdU/RMt7MuZqw3wtlWxdO3+muKOfRekllTPdGO2DxhfKPb
-         704jM2h2AHYdooRv0//j8YdjbEmYEtGNLVV4wG6tIaP5si48wtWGaaLUwQSsBPtzvzEC
-         GqzXzTCN7Hny/CWciRKwQj6cihxCRpAQIinUOGT49IdK/tstU3hzZbbZertomqVM5WEE
-         yljB2gXmHzxcjhA8Wc6d/oOvHNMEiHGvAzqiOS0xMoNuNUQDE5IUEUn8zquEadCkrz9A
-         SOjg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=WiStabs1
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bbd5501dd9so3442850a91.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 14:07:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798750645; x=1799355445; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
-        b=PmNr+aARSUh4unrVI5RQFEwqYYV3tNB65NbZVjoKz0QWJdEX7JZ33qQPDnPg8m/PQm
-         kLkhq4NEJ5sX59kuJfkk4yQC/yvOKIApPXILq5hhGmuhycY7fE9jUkdR4OJ1aG2iNQm5
-         2dqJFTK9yyj6TJ77PXwu/9KXd5mBnzR1HO1K0NiRMaD8fMXgHlOtUO0fzMYf6IA4HWD7
-         FmANpdKaXC/stGP1uSp+51h+pTfON8yZwxftJPAHDKBMR5Qd1gaPNt3oVGPxTomBO0la
-         tj4uQFApEtrrKTsXK42LBbwAG5uLZyeLlXc6Q/iwvJGnRHPZ3J8ppaNJ67aaCZ79yeuu
-         7Wpw==
+        d=purestorage.com; s=google2022; t=1798754818; x=1799359618; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xeyZ1nRtGFC8dMIzpqY+1bWNE6Kfjm+9E5NFWcJAor0=;
+        b=WiStabs1dQtSTqsiup6aUw+tBdLZHRadFWdZurJ7lHpHwSgXww5eEEn2bWU1GPhk2S
+         iMzd1H+6J/jfZ8Px08S5SinVkulQxHN6KwfsTL6QPGmIuHevnY0lsJzKEf+PppYZXcq/
+         lTcQXSPVp6tSTeKrxKEPZjJuxRZjRMEmQZC43RlMOwxl1yMHe1Kj+M0HDROOulmI55yL
+         vIuFF2WPo3mwcsaV0DLltmys4m3c/BN8oDPivAKKAQwsRwrw9Yw2Qg5e2sdWW3hd8Guv
+         tQpm/oefITwgP02gqf0nAf3v7BzDqdlJ8zZRfhsU5e89ep92fU2oleZbeaRqizeZlP8j
+         l7/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750645; x=1799355445;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qokEvV7ARPxX91iQ8/mPMLkdDM0MtnBi0RIguZ70Dug=;
-        b=bm+f2OGCI3DqjaYA+PANmg9mbPbe8sqTI3mPfk7F0auRNiyhf406r3L5pGX+C0nZeb
-         UXzfFbu+ytUWig0V/jRbEpLs3PZ+3o7Z7VmY7Fxhe6vnaYOxT00uxCXdhCMwxrnZL9hl
-         ZUQ9eeT+eLn4JZll8kATzJ4W8W+56yoY8hGVMCiEYNY8XEI6tbr+qEWH82B85V7sYuFu
-         Ux+3bcajRMbv4bPcI3V3U3xeyZ3XmGrfJx2oFdJnl7UEOATyhq/ulprPMV2C2hIhoFOR
-         201KbD4PPdewBgvrDKRuAf2sHzg+a2QGBI6PiiFetmeOuvshO08EXL0ra50zMG2n9ziX
-         BOBw==
-X-Forwarded-Encrypted: i=1; AL+hErEDx0U8BL1swJasileLPAbmdEhwTRD4XDWi9zBp0HOsw0Qt2+3+YoZ9JPUd94nM9omb4SlLk8wWvezDcUW7r1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4W7br32WZ5NEEx4LtciIjRcKJ180881bB7fp09cs9Krbk+4YE
-	TvVy+pOL5ib2pny8Hrm/9eYfV2Ml7FTK5neCeugQsg+ls2CuWz+CF0LN1LoVsj7jcdOziNrLqGQ
-	6lTfKlYC86EtgZtca1JUC5b8M/mNegA4=
-X-Gm-Gg: AZFdTZcVaDXpU7WjwVk7dUF7iqIZqaqZ1agR5qvQwGrrJJFBi9R5n/GUAWglAmzFPvz
-	2kGQmj/32JElYqrbbdotZznwib19z9E1pBGcCuDFYs2LjNygS1+GWHRYD+Olggc5/4HRU14i4BY
-	+DLKWnbST2fvtOQD+EtI5JaJrr6MOsXnbw4OnnRHHIp0Vi5sYRlNYM5G4IZbO0CXTGn9qIJmpg5
-	8Ba17Ro264v3MQky0O86vaK+rjLuXsym+eL2uWp7UYMWzKKa1boPcdRtl4ekUfCNDe/5xXFQXei
-	GP/BTYZXjACZ4E4v06nHAqI1+1qAIqzWhSpp7rYHDAHuNJZ4IQQzef2kd6G2I9AS3DTq5DGPAiz
-	78usEdcbsDNxo0zeb4cKQgDQ/vctWHzjYq6JBOwklJRKYmgY9b8oxMswmbmw/csJUngB6kJXqsY
-	NrifZAPIIeE3JYXuPkWe/EJeTktaULpWH3yAlaEFK9Na+woMhwdP9MuW+lOoFLLp8k+dq9/vdpo
-	NfVtGQ6DrIJCXstBGZH2jlgk7A9bHNtsWU=
-X-Received: by 2002:a05:690e:80f:20b0:67c:1268:ca92 with SMTP id
- 956f58d0204a3-6820e9a15cbmr4551918d50.2.1798750644825; Thu, 31 Dec 2026
- 12:57:24 -0800 (PST)
-Received: from 797543243927 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 14:57:23 -0600
-From: EJ Campbell <ej.campbell@gmail.com>
+        d=1e100.net; s=20260707; t=1798754818; x=1799359618;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xeyZ1nRtGFC8dMIzpqY+1bWNE6Kfjm+9E5NFWcJAor0=;
+        b=VVNNfVdZN6pQkBRcaPiXyod3qpmtdHU5NWjk4YATAMb7aW8cRPhbt2S5M1pqo3T8dr
+         jhtSnmQ3qiDKVlja7ZP0nQ9L7anDRd5IrsknVevk5bBtdlsPgJ2bHGfU8ZT4V8nGVUaj
+         yEQ0ZAqbCvavb9tisqzuWSOprsCFdaRepfrGoO3ih2x44wBB+n5gL+erVNMC1i4M+61h
+         DJTGIRngPF8Zmu048rrkQdUw5ZOWrwa+6nw49BOeaorq8uD5GTwu9bfuqhxUKC0gRc+9
+         Dodq8QrvVJ5dwHj3lr+j9i/t3JWuYKaex+OrhXSuKjI9o9HWscDTzL3GPTeQWZQnyNWm
+         9xhQ==
+X-Forwarded-Encrypted: i=1; AL+hErH7Qlq5rMNwqGVsMw517F6lYE2MDpD4NoLCJUELOhYtIGoHXUi7XCSOwMSwHP1nRS0GWKFfWVFThlWskNQbra0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/LuMbrIt9NKOB1ku/uKr+0165vxXqRuL9KiC0K982Rr28PeJL
+	YhQAkd3zsRuLDkwJ/1CETfuV2fl4mVBjgaD+0nYosUkdh/GExmVY+B1dxbNskqPZJtOv0i+isvg
+	XFNNV7vJYDjU2Qxh7NoiPAb4K71SBcp3GO8k4
+X-Gm-Gg: AZFdTZfGGwdURBYrwCwAcn8KzRhYz3lDMBlO7loZX+AiPrjCOiya/OxGhB98sZxXkW/
+	KAlb2bg3xRO5T30Bx4RCrOGGhbEINen7Fs2OzhynXOhyrouWBzfCv/D+HMRniHs8EFIWCMwJKus
+	pA7LqD1JeJm3SrbPHgpFbaRy4PSInN9uViKOaN1l5pug0OOu+LNMd2yxQ9l2b9f18X5Qd/94CHh
+	WH+t/LvkRS+0pKyCP9D/quHUaP0dvvuUX/d/5RqjtI7UhkDeQ44QuNt7vhGwnC5D38qsaIhisBF
+	UPAWM0d0vfz/mnAJ9aUhOgQgqZdtXu+fkKFOSp8ANrTunQZtrHrn2XCWl28leLMf461Hhktf3L9
+	5cy9H+khc4yNoxptVt0E3wg3vBkudMKAKQU+EZBNl2HMEJw==
+X-Received: by 2002:a17:90b:4c0d:b0:3b7:e592:979a with SMTP id 98e67ed59e1d1-3bbbaed24dcmr24054087a91.8.1798754818429;
+        Thu, 31 Dec 2026 14:06:58 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8beb564sm27164974a91.2.2026.12.31.14.06.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:06:58 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 4135640115;
+	Thu, 31 Dec 2026 15:06:57 -0700 (MST)
+Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
+	id 38089DC08EA; Thu, 31 Dec 2026 15:06:57 -0700 (MST)
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
+To: netdev@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Joe Damato <joe@dama.to>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Rishikesh Jethwani <rjethwani@purestorage.com>
+Subject: [PATCH net v6 00/10] tls: device: don't put offload plaintext on the wire
+Date: Thu, 31 Dec 2026 15:03:37 -0700
+Message-ID: <20261231220634.2990932-1-rjethwani@purestorage.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,229 +115,164 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CABXAF11EZz-DpuSU1Va5ZcSMVAWO+VT1MkeQsabvPV+5qEnWkg@mail.gmail.com>
-References: <CABXAF11EZz-DpuSU1Va5ZcSMVAWO+VT1MkeQsabvPV+5qEnWkg@mail.gmail.com>
-Date: Thu, 31 Dec 2026 14:57:23 -0600
-X-Gm-Features: Aa3M54qTThKmy22g09pKodj_DcArFVHJLx5wm_GMMxpJTs4--cgZbc_pBUYrwVc
-Message-ID: <CABXAF11ewUhLkPQtzJ4WQGH99ZJSPANvju0NX6q9FQ4cKnEAiw@mail.gmail.com>
-Subject: [PATCH 2/2] KVM: selftests: Test that a PV kick survives an async page-ready
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, x86@kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Jim Mattson <jmattson@google.com>, Shuah Khan <shuah@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Kick a vCPU while a page it touched is missing in the host, and then
-provide the page. The vCPU then executes HLT with interrupts disabled,
-and the kick must keep that HLT from blocking.
+On TX, skb->decrypted marks data that still needs device crypto.
+Patches 1-3 make sure that data only reaches the wire encrypted:
 
-The bug only shows if KVM handles the completion before the vCPU executes
-HLT, so the test tries 100 pages to hit that order.
+  1. Stop plaintext writers in tcp_sendmsg_locked() once TLS device
+     offload owns TX. A send() racing with setsockopt(TLS_TX) could
+     queue data after the write queue fence. TLS records could then
+     join it in an unmarked skb, or its bytes could land inside a TLS
+     record whose bounds were already set. tls_sw_fallback() then
+     sends part of that record's plaintext unchanged.
+  2. Make kTLS software fallback encrypt only marked skbs and clear the
+     mark on its output. A second pass at a bond slave then leaves the
+     ciphertext alone.
+  3. Require the mark for NIC TLS offload so the NIC does not encrypt
+     fallback output from an upper device a second time.
 
-Without the previous patch, the vCPU stays halted at the first or second
-page in each of ten runs on an Intel Xeon Platinum 8259CL. With it, all ten
-runs pass.
+Patch 1 relies on commit f9114ce75b59 ("net/tls: don't use the TX
+software fallback for RX-only sockets"), already in net.
+Before that commit, device-down could make RX-only and software-TX sockets
+look like hardware TX sockets to the new check.
 
-Signed-off-by: EJ Campbell <ej.campbell@gmail.com>
----
-Claude wrote this test. I reviewed all of it.
+Patch 2 depends on patch 1, on commit 7a4b2f431908 ("net: don't
+fragment decrypted skbs") and on commit fc6d80eb5044 ("tcp: prevent
+collapsing skbs across boundary in rtx queue"), both already in net.
+Without them, TLS records can reach the fallback unmarked and leave in
+the clear.
 
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/x86/pv_kick_async_pf_test.c | 165 ++++++++++++++++++
- 2 files changed, 166 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
+Patches 4-10 add the regression tests and the helpers they need, and
+patch 6 documents in the README the dedicated port its bond tests
+need. The tests use the bond and ipvlan options added to
+drivers/net/hw/config.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm
-b/tools/testing/selftests/kvm/Makefile.kvm
-index 68da5c6cdc43..29bc4f935520 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -121,6 +121,7 @@ TEST_GEN_PROGS_x86 += x86/pmu_counters_test
- TEST_GEN_PROGS_x86 += x86/pmu_event_filter_test
- TEST_GEN_PROGS_x86 += x86/private_mem_conversions_test
- TEST_GEN_PROGS_x86 += x86/private_mem_kvm_exits_test
-+TEST_GEN_PROGS_x86 += x86/pv_kick_async_pf_test
- TEST_GEN_PROGS_x86 += x86/save_restore_pf_stress_test
- TEST_GEN_PROGS_x86 += x86/set_boot_cpu_id
- TEST_GEN_PROGS_x86 += x86/set_sregs_test
-diff --git a/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
-b/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
-new file mode 100644
-index 000000000000..8755e643babf
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/pv_kick_async_pf_test.c
-@@ -0,0 +1,165 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Completing an async page fault must not clear a pending PV kick.
-+ *
-+ * The waiter touches a page that is missing in the host, and the kicker kicks
-+ * it before the page arrives.  The waiter then halts with interrupts disabled,
-+ * and the kick must keep that HLT from blocking.
-+ *
-+ * The waiter can also reach HLT before KVM handles the completion.  That HLT
-+ * consumes the kick and nothing is lost, so try with many pages.
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/kvm_para.h>
-+#include <linux/userfaultfd.h>
-+#include <pthread.h>
-+#include <semaphore.h>
-+#include <sys/ioctl.h>
-+#include <sys/syscall.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "kvm_syscalls.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall_common.h"
-+#include "userfaultfd_util.h"
-+
-+#define MISSING_GPA		0xc0000000ul
-+#define MISSING_SLOT		1
-+#define NR_PAGES		100
-+#define TIMEOUT_SEC		30
-+
-+static sem_t fault_pending, kicked, waiter_done;
-+
-+static void guest_waiter(void)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_PAGES; i++) {
-+		/* KVM only does async page faults if interrupts are enabled. */
-+		sti_nop();
-+		READ_ONCE(*(u64 *)(MISSING_GPA + i * PAGE_SIZE));
-+		cli();
-+		asm volatile("hlt");
-+	}
-+	GUEST_DONE();
-+}
-+
-+static void guest_kicker(u64 apic_id)
-+{
-+	for (;;) {
-+		GUEST_ASSERT_EQ(kvm_hypercall(KVM_HC_KICK_CPU, 0, apic_id, 0, 0), 0);
-+		GUEST_SYNC(0);
-+	}
-+}
-+
-+static int provide_page_after_kick(int uffd_mode, int uffd, struct
-uffd_msg *msg)
-+{
-+	static char page[PAGE_SIZE] __aligned(PAGE_SIZE);
-+	struct uffdio_copy copy = {
-+		.dst = msg->arg.pagefault.address,
-+		.src = (unsigned long)page,
-+		.len = PAGE_SIZE,
-+	};
-+
-+	sem_post(&fault_pending);
-+	while (sem_wait(&kicked))
-+		TEST_ASSERT(errno == EINTR, "sem_wait() failed, errno = %d", errno);
-+	TEST_ASSERT(!ioctl(uffd, UFFDIO_COPY, &copy), "UFFDIO_COPY failed,
-errno = %d", errno);
-+	return 0;
-+}
-+
-+static void run_to_ucall(struct kvm_vcpu *vcpu, u64 expected)
-+{
-+	struct ucall uc;
-+	u64 cmd;
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+	cmd = get_ucall(vcpu, &uc);
-+	if (cmd == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(cmd, expected);
-+}
-+
-+static void *waiter_thread(void *vcpu)
-+{
-+	run_to_ucall(vcpu, UCALL_DONE);
-+	sem_post(&waiter_done);
-+	return NULL;
-+}
-+
-+/* Wait for something that the waiter only does if its last HLT returned. */
-+static void wait_for_waiter(sem_t *sem, int nr_halts)
-+{
-+	struct timespec deadline;
-+	int r;
-+
-+	clock_gettime(CLOCK_REALTIME, &deadline);
-+	deadline.tv_sec += TIMEOUT_SEC;
-+	do {
-+		r = sem_timedwait(sem, &deadline);
-+	} while (r && errno == EINTR);
-+
-+	TEST_ASSERT(!r || errno == ETIMEDOUT, "sem_timedwait() failed, errno
-= %d", errno);
-+	TEST_ASSERT(!r || nr_halts, "No fault on the first page after %d s",
-TIMEOUT_SEC);
-+	TEST_ASSERT(!r, "No progress after kick %d for %d s",
-+		    nr_halts, TIMEOUT_SEC);
-+}
-+
-+/* KVM resolves async page faults in a worker, so user mode only
-isn't enough. */
-+static void require_uffd_for_kernel_faults(void)
-+{
-+	int uffd = syscall(__NR_userfaultfd, O_CLOEXEC | O_NONBLOCK);
-+
-+	__TEST_REQUIRE(uffd >= 0 || (errno != EPERM && errno != ENOSYS),
-+		       "userfaultfd isn't available for kernel faults, errno = %d", errno);
-+	if (uffd >= 0)
-+		close(uffd);
-+}
-+
-+int main(void)
-+{
-+	struct kvm_vcpu *vcpus[2], *waiter, *kicker;
-+	struct uffd_desc *uffd;
-+	pthread_t thread;
-+	struct kvm_vm *vm;
-+	int i;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_KVM_PV_UNHALT));
-+	require_uffd_for_kernel_faults();
-+
-+	vm = vm_create_with_vcpus(2, guest_waiter, vcpus);
-+	waiter = vcpus[0];
-+	kicker = vcpus[1];
-+	vcpu_arch_set_entry_point(kicker, guest_kicker);
-+	vcpu_args_set(kicker, 1, (u64)waiter->id);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, MISSING_GPA,
-+				    MISSING_SLOT, NR_PAGES, 0);
-+	virt_map(vm, MISSING_GPA, MISSING_GPA, NR_PAGES);
-+
-+	sem_init(&fault_pending, 0, 0);
-+	sem_init(&kicked, 0, 0);
-+	sem_init(&waiter_done, 0, 0);
-+	uffd = uffd_setup_demand_paging(UFFDIO_REGISTER_MODE_MISSING, 0,
-+					addr_gpa2hva(vm, MISSING_GPA),
-+					NR_PAGES * PAGE_SIZE, 1,
-+					provide_page_after_kick);
-+
-+	kvm_pthread_create(&thread, NULL, waiter_thread, waiter);
-+	for (i = 0; i < NR_PAGES; i++) {
-+		wait_for_waiter(&fault_pending, i);
-+		run_to_ucall(kicker, UCALL_SYNC);
-+		sem_post(&kicked);
-+	}
-+	wait_for_waiter(&waiter_done, NR_PAGES);
-+
-+	kvm_pthread_join(thread, NULL);
-+	uffd_stop_demand_paging(uffd);
-+	kvm_vm_free(vm);
-+	return 0;
-+}
+We found the bond issue by manual inspection. Sashiko raised the
+upper-device case during review, and we confirmed it by inspecting the
+TX path. Chris Mason's review bots found the setsockopt() race and
+reproduced it with a module that makes veth claim TLS offload.
+Sashiko pointed out that the racing writer can also take sequence
+space inside a TLS record being pushed.
+
+On two mlx5 hosts with TLS 1.2 AES-GCM-128, before the fixes the idle
+bond-bounce and ipvlan reroute tests returned mismatched echoes and the
+in-flight bond bounce made the peer fail decryption with EBADMSG. All
+three passed with the series. Plaintext exposure is inferred from the
+code, not a wire capture. On the same hosts, patch 8's race test, which
+repeats the race five times per execution, failed in 5 of 5 executions
+without the TCP fix and passed all 25 runs with the series. Each
+execution requires at least one run where TCP stopped the plaintext
+send() on a hardware TX socket. Without the device-down fix, patch 10's
+writes after the bounce are refused. PSP and other drivers were checked
+by inspection only.
+
+Backport 7a4b2f431908, the device-down fix and patches 1-3 together,
+in order. Patch 2 needs fc6d80eb5044, already in all supported stable
+trees. Patch 3 relies on patch 2 clearing the mark on fallback output,
+so do not split them. From v6.5 through v6.9, tcp_sendmsg_locked()
+does not mark the skbs it allocates, so TLS offload data is never
+marked and patches 2 and 3 would send it in the clear. Backport commit
+a535d5943237 ("net: tls: fix marking packets as decrypted"), or an
+equivalent, before patches 1-3 there. The PSP condition in patch 1
+goes away before v6.18. Before v6.5, TLS offload data goes through
+do_tcp_sendpages() and userspace can pass internal flags, so patch 1
+must refuse any tcp_sendmsg_locked() caller once TLS device TX is set
+and check MSG_SENDPAGE_DECRYPTED in do_tcp_sendpages() instead. Before
+v6.10, check skb->decrypted under CONFIG_TLS_DEVICE. Before v6.5,
+the TLS offload helper takes a socket, so patch 3 must check the skb
+at its callers.
+
+Changes in v6:
+- Patch 1: replace the skb split with refusing plaintext writers once
+  TLS device offload owns TX. Splitting skbs kept TLS data out of the
+  racing writer's skb, but the writer could still take sequence space
+  inside a TLS record being pushed (Sashiko).
+- Patch 2: document fc6d80eb5044 as a prerequisite. It is already
+  present in supported stable trees, so only 7a4b2f431908 is listed
+  in the stable prerequisite trailers.
+- Patch 6: bound the wait for a killed link-up helper.
+- Patch 8: accept the short send() that patch 1 now returns. The
+  client reports the plaintext length on the control socket, and the
+  server reads only leading plaintext until it arrives. Require at
+  least one run on hardware TX where send() stopped short.
+- Add patch 9: run small_buf for 1000 iterations, so a NIC that arms
+  its RX rule late still decrypts some records.
+- Add patch 10: test RX-only offload sockets, with plaintext and with
+  software kTLS TX, across device-down.
+
+Changes in v5:
+- Add patch 1: a send() racing with setsockopt(TLS_TX) could put TLS
+  records in an unmarked skb, which patch 2 then sent in the clear
+  (Chris Mason), and patch 8 to test it.
+- Drop v4 patch 3, the start marker bypass removal. It changed no
+  behavior, its warning could be triggered by the same race, and a
+  cleanup belongs in net-next.
+- Patch 4: also reap a command still running when an exception aborts
+  its bkg() context, with SIGKILL after the timeout and without resuming
+  it, so that TimeoutExpired no longer replaces the exception.
+
+Changes in v4:
+- Rebase on net and drop v3 patches 1 and 9. The fragmentation fix
+  (7a4b2f431908) is now in net; patch 1 lists it as a stable
+  prerequisite.
+- Document which skbs bypass NIC TLS offload after patch 2.
+- Keep ordinary background commands in the runner's process group so
+  they still receive its signals. Give the bond link-up worker its own
+  group so the test can stop it and its child on timeout or interruption.
+- Require a dedicated port for the bond tests. Restore the configured
+  addresses and check peer reachability from each one instead of
+  replaying host routes.
+- Cap the client's RTO only for the in-flight bounce. Skip that case if
+  TCP_RTO_MAX_MS is unavailable.
+
+Changes in v3:
+- Add patch 1: IP fragmentation can strip the mark before TX
+  validation, so patch 2 needs it, also in stable.
+- Patch 2 (v2 1/3): code unchanged apart from comments. Say how the
+  bug was found, and correct the stable prerequisite to 5.10.x.
+- Add patch 3: the NIC re-encrypting fallback output from an upper
+  device (Sashiko).
+- Add patch 4: remove the start marker bypass that patch 2 makes
+  unreachable.
+- Replace v2 2/3 with patches 5 and 6: kill the whole process group
+  of a command that times out or fails to report ready, not only the
+  direct child (Sashiko), and add the bkg() timeout as its own patch.
+- Patch 7 (v2 3/3): wait for slave and bond carrier and for the peer
+  after a bounce (Sashiko); check IPv4 before building the bond
+  (Sashiko); fix the -T help text (Sashiko); verify that the NIC's
+  routes come back on cleanup; run the bond tests last.
+- Add patches 8 and 9: tests for the upper device reroute and the
+  fragmentation fixes.
+- Add this cover letter.
+
+Rishikesh Jethwani (10):
+  tcp: stop plaintext writers once TLS device offload owns TX
+  tls: device: keep tls_sw_fallback() from encrypting its own output
+  tls: device: don't let the NIC encrypt fallback output again
+  selftests: net: py: reap helpers on readiness and exit failures
+  selftests: net: py: make the bkg() exit timeout configurable
+  selftests: net: test TLS offload across bond link flaps
+  selftests: net: test TLS fallback after rerouting through ipvlan
+  selftests: net: test TLS_TX racing with a blocked send()
+  selftests: net: tls_hw_offload: run small_buf for 1000 echoes
+  selftests: net: test RX-only TLS offload across a link flap
+
+ Documentation/networking/tls-offload.rst      |  20 +-
+ drivers/net/bonding/bond_main.c               |   4 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |   2 +-
+ include/net/tls.h                             |   7 +-
+ net/ipv4/tcp.c                                |  22 +
+ net/tls/tls_device.c                          |   4 +-
+ net/tls/tls_device_fallback.c                 |   6 +
+ .../testing/selftests/drivers/net/README.rst  |  13 +
+ .../testing/selftests/drivers/net/hw/Makefile |   2 +
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../selftests/drivers/net/hw/tls_hw_offload.c | 628 +++++++++++++-
+ .../drivers/net/hw/tls_hw_offload.py          | 783 +++++++++++++++++-
+ tools/testing/selftests/net/lib/py/utils.py   | 102 ++-
+ 13 files changed, 1518 insertions(+), 77 deletions(-)
+
 -- 
-2.43.0
+2.50.1
+
