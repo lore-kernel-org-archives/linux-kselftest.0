@@ -1,91 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798711695;
-	b=mlt2sAAnO9ijtMzHM1ch4fmfqZCOMm2EN/ui+wkXr6kEoauPg8/6JhjdykocXeX8KQGN
-	 cjQ9JxQGBo0LfhhmyYsnevtw1wlki0vDQInRDt6gLzcs6PdFt2JstK55lw3x+U7db+SdM
-	 3EOAYAhC1ZpoF+ETUz5HaCNsrbW7q+9RobQS1P8KOyzmDYSK5Z7FWdRACtdDGS+Cez3EI
-	 fBZadHZ5hNWsRKd+CvIb247EsYTdmod50rPBb9teVe24ox8Ao9Fvn13yN12wKOYTsTBoM
-	 8Bo6G46jLL8Nlfrh7QC6omYCtayH08uzG6iQFRX67YcARdreD1/iwLCnD9iC9XrooEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711695;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2cVe19OpLazv64Q/WRyhYpgleQZW+xRcYmioqDmS7sw=;
-	b=uvOVOPTqcUoz+eiebqKO0R1WaKfwtIW4+L+ODE8RmxyHRCHQASY90pp8rfoG5YfSyhEf
-	 D7wMFO8Hbv+QJVuKPm7FHDhMa6jclmJ0TMizeZYvAPBSUXTiAy/DdVoGIvQlE1ZYrqIT4
-	 dE1/Uqk7eCQs5o8IdITp72nl3SldGHf+3ld9jm7VtisvQsXHSAzg2Do27TsCpurcMH7F5
-	 atOyzHPPP4zuDuyCkzIFfADiSsF+WWmwdjhB0wgfWZGDE8MGFYWPzHKBbTsvPdjrYco2C
-	 3SU/StCzDuV8yDaNmeCRP9iQ/6ckdf2cTS87pXtStwru1GuF2EYeDwR4rMX48vDLPEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XJYPTTBu;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=MTOPKYil;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.167])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798713822;
+	b=uUysiNSh00D17DyyOAU+hNuXMZajN19t3gKMqhH1to2RT8EgUQk632rwpdl7IdutTpCv
+	 Z71smHDs/Cv8m3tXURUgpw/vNyNq1qmsU2VpHFakXcq/oco8yS+k7As3wT4dKpNjfwRRK
+	 gyoJ+2ZUwotVVp7MYi6uuALQ9nnZsbffm30PBvfKZ9McrUIQQeyFXsFAJ8dCV8wPAoxn/
+	 5qFOIb63VJhhz2nRlL53GnXzya0UF/nidcW/4i8cTXzRaor0OtWFXpnFjJtlxZfCFaa6V
+	 BT9AY64jfSFX8TY4lZ9w/Ynn7mUgRv/g6pAE2uezbZUfALAYy3lzpsfoa5s1cGKYAcw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713822;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zdIgxAkSklc71pfzcwvwnib+Mma9bRK2mESie2IuTHY=;
+	b=v8D+lY0pLRem16R4nCHRTKfIHkDUzpi/FARNl6Vr9WyVRZ6ZYzRKjXN22bhgSQeAi/7b
+	 iwsfSoz9dXffBPZLEcPQsLUf0EiTDV4SJrx6EJj3BHoHXZlthlhtFbkpgGtH9FN9lrEsL
+	 MZLfJfPBxUYJMuJDp/Gjntud11W4FyNRYjGxndmcrDSAf6F/bZhKEggChUQAAkGhBmXf0
+	 AL67cdYqjieEsyJUYEyTgKIaXHNR77qJzyYCgojehKTWfZOmn52fiQw0IpjkgfEM3Mx9F
+	 Wcq3bhGGjWVD2+sjM0LXB+tKX3fdMfR9K+pak02A8ZwiY6OKRBpCXpAGh0lCnruh8kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0xKu8G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33027606A684;
-	Thu, 31 Dec 2026 10:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33027606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DDC606A69F;
+	Thu, 31 Dec 2026 10:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XJYPTTBu;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=MTOPKYil
-ARC-Seal: i=1; a=rsa-sha256; t=1798711684; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=dJHV61RN5xVoIVYzeYCaDE3VDRUPq3Y3spQNs9XacKGr9SQJHT5j8+gjPAas1eRPlH
-    MsqAWnMpkh/JK5XqSysHpfm8jLL8M0ZzycjEQu8Jh9PBqwkreTRqFl2hQHX3/eP0ihjl
-    RBCsP1O9iy08qTKsjwGFMpvEi1b58t/VZySygHq9wbdJ1kMM9FrQs8YRhcvWg9Rc11ko
-    3jURF4MhuY74kODZx0OxpwRxwTufgQK5OGonu0pxENzsFx6OkyMynZAqxVU4qSMuVtPh
-    dRG5u3qeyEACVQMBK0F3n35X5Z6q9CVGdMOX06wBkmn1+ppm/KxAxiZP2jNwf4QqO4k0
-    su5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798711684;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2cVe19OpLazv64Q/WRyhYpgleQZW+xRcYmioqDmS7sw=;
-    b=cgcsYGA37zzvXLzA7+sSVNOFQfzrAc29iwCUZyZiamG8QVxGZPFDtjoMz7IlEZr5xn
-    pZ2BYOlS3Uyn6zQLqUNqTqYBHHxBvxw5XkFT7ZtbJX8n8d+bD+UUYK4bXdB6bDUAmf08
-    RFpgUvyU+fO0EA50f2OlaaFgaKlZxzx1/vp66bhnCh4rz0o8BLmD5l95eFoj58R5jykG
-    W2CpwGPij1RB92VH01mPStSxI3+8o066qi4E8peuAf2L9WsKL7FVwRf3wiYBzBVSrB5K
-    alIrA2XZaot42XVGZbFztGmyFTNf7+VXNww8ii8dOExELtA4tkoXUOlJdI1hVVzpnwJE
-    l9hA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798711684;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2cVe19OpLazv64Q/WRyhYpgleQZW+xRcYmioqDmS7sw=;
-    b=XJYPTTBuKOi0Ia0G7SzF+znp5GFnfJ+OP96YaWneMc/lRat5UQB9jEI9FUPL9CgBra
-    IQxNq3PDQh6S25dskOuTGAqid2AmmvOdZ4DsKXqngXzSiowdIstenHYZyfJR+HL9df9E
-    WPO43J1AR9KYFFW6FoRZeRn4iEX8e2K5sZzSVppHJW5MnJtnsm5MSk7O1jPJlXq/Cg44
-    D0QTuyBNp7/qhgnaMCaAHlaUGZqWZLAIwTpFxvF0Od30EiIAp3XDydQKza5T3CureLE2
-    YhJg0Eqa/qOucW9CuiZwdFUkVnoTfdnHTX+sf9/cPXTQjVmI/ddP9qUIQsLjFEBobAlU
-    AZ6w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798711684;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=2cVe19OpLazv64Q/WRyhYpgleQZW+xRcYmioqDmS7sw=;
-    b=MTOPKYilWGDA7Ma3PFkFXa7xvhltQG7iarXrwBJjC58eBsFxA2tTQmid5gzXxXdfLt
-    Yu1VB8YZ8N9saFqFPNCA==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.9 AUTH)
-    with ESMTPSA id K2124d2BVA84Xru
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Thu, 31 Dec 2026 11:08:04 +0100 (CET)
-Message-ID: <386e7180-d4a5-4461-bf2e-9a613d49171a@hartkopp.net>
-Date: Thu, 31 Dec 2026 11:07:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0xKu8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290351F000E4;
+	Thu, 31 Dec 2026 10:43:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798713821;
+	bh=zdIgxAkSklc71pfzcwvwnib+Mma9bRK2mESie2IuTHY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hu0xKu8GoIdezD/GO6tPWodyBJDiKrptXPpFdDGEifR3a1wsiMDQSXYy1a0skTbO7
+	 Z8c7k5eV3ua0OtO7rIj66pMBNZ+xppvMLpGKLDC4BW5wCELBddIJ0GJQqFeACry90z
+	 H52ahmPuQT9rsZfdLeDy0OD5LhGSo7g5MNE8X+H6r2+UkGOsR73sR7MDBoiuamGoFx
+	 Km/fxnbSZruL1ed5zqGpG9uFCqimTc/iv5sNiGPZLJ3YgDPGRmkDZgIJfjJP8WjRNA
+	 qh1Woh0CiMgSzfWArIjtGnv2HPDTRMPRf34WsisCprvwpmzyqLywdfpbGL7v3UFp/u
+	 z5ammz3zbz+aQ==
+Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes
+ the header length
+From: netdev-bot+sashiko@kernel.org
+To: valentin@devling.xyz
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ makita.toshiaki@lab.ntt.co.jp, toshiaki.makita1@gmail.com, lorenzo@kernel.org,
+ tianyi@cloudflare.com, vladimir.oltean@nxp.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:43:39 +0000
+Message-ID: <179871381972.2435140.1568587232622044105@kernel.org>
+In-Reply-To: <20261228224107.3297441-2-valentin@devling.xyz>
+References: <20261228224107.3297441-2-valentin@devling.xyz>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,232 +69,205 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH can v5 0/3] can: vxcan: fix can-gw routing across network
- namespaces
-To: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
- Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-can@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261228120629.2800847-1-benjamin.aregger@kognetwork.ch>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261228120629.2800847-1-benjamin.aregger@kognetwork.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Benjamin,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-thanks for the update and your patience! All my remarks are addressed and
-the series looks good to me now.
+Critical: 0 (1) · High: 1 · Medium: 0 (1) · Low: 1
 
-For patch 2 and 3:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
+- [High] The fix keys the reset in veth_xdp_rcv_skb()
+  (drivers/net/veth.c:902-908) only on the net movement of xdp->data, so…
+- [Low] The changelog justifies the reset with "as bpf_skb_adjust_room()
+  does", but that helper lets the program opt out and XDP does not.
 
-Both Sashiko reviews of v5 have arrived. As expected, they contain nothing
-that needs a change IMO.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  veth_convert_skb_to_xdp_buff() (drivers/net/veth.c:803-812) can cause…
+- [Medium] This problem wasn't introduced by this patch, but
+  veth_xdp_rcv_skb() (drivers/net/veth.c:902-908) also leaves…
 
-The remarks rated 'Medium':
+--
 
-- Patch 1, loops across namespaces are not detected: This is intended, as
-   each namespace starts with a new incoming interface and hop counter. 
-It is
-   described in the commit message and documented in patch 3. Creating such
-   jobs requires CAP_NET_ADMIN in the initial user namespace.
+veth: reset a verified checksum when XDP changes the header length
 
-- Patch 2, reloading can-gw may remove jobs in unnamed namespaces or jobs
-   that are added between the check and the removal: This is acceptable 
-for a
-   system under test and documented in the script. Without the reload the
-   check for returned frames would always be skipped in a normal run.
+This commit makes veth_xdp_rcv_skb() clear CHECKSUM_UNNECESSARY when an XDP
+program returns XDP_PASS with a moved packet start. The aim is to stop the
+stack from accepting an unverified inner checksum after the outer header has
+been removed.
 
-The remarks rated 'Low':
+Link: https://lore.kernel.org/20260721183256.6f49d6e1@kernel.org [1]
 
-- The data race on peer->ifindex has no functional impact, as the frame is
-   dropped in enqueue_to_backlog() when the peer is not running.
+> Reset it when the header length changes, as bpf_skb_adjust_room() does. A
+> header replaced by one of the same length goes unnoticed. Other drivers
+> still have this bug [1], and so does generic XDP.
 
-- Frames which are still in the backlog while the peer is moved to another
-   namespace: This only affects the few frames that are in flight at this
-   moment. Moving an interface sets it down anyway, so nobody can rely on
-   these frames.
+[Severity: Low]
+Is the comparison with bpf_skb_adjust_room() complete here? In
+net/core/filter.c, that helper lets the program opt out of the reset:
 
-- The comments in vxcan_xmit() and include/net/can.h and the description of
-   CGW_LIM_HOPS were left unchanged on purpose, see my review of v3 and v4.
+bpf_skb_adjust_room() {
+    ...
+	if (!ret && !(flags & BPF_F_ADJ_ROOM_NO_CSUM_RESET))
+		__skb_reset_checksum_unnecessary(skb);
+    ...
+}
 
-- The remaining remarks on the selftest only affect unusual test setups or
-   aborted test runs.
+A tc program can then fix the level with bpf_csum_level(). An XDP program has
+no equivalent, since bpf_xdp_adjust_head() has no flags argument and
+bpf_csum_level() only takes an sk_buff.
 
-So there is no need for a v6 from my side.
+With this change, a program that only pops or pushes a VLAN tag and returns
+XDP_PASS also loses CHECKSUM_UNNECESSARY in veth_xdp_rcv_skb()
+(drivers/net/veth.c). The verified L4 checksum is still correct in that case,
+and the stack has to checksum the packet again in software.
 
-Thanks for your contribution and the good work on the tests!
+Could the changelog mention this cost and the missing opt-out, given that the
+Fixes: tag makes a backport likely?
 
-Best regards,
-Oliver
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index 482100bce2374..9dcc723b072ba 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -904,6 +904,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
 
-On 28.12.26 13:06, Benjamin Aregger (HESS AG) wrote:
-> Hello,
-> 
-> this is v5 of my first kernel submission. It is AI assisted (details at
-> the end), so please keep telling me what I get wrong in the process. I
-> found the problem at work at HESS AG (Bellach, Switzerland), in a setup
-> that bridges the CAN interfaces of a host into containers with vxcan
-> pairs and can-gw jobs.
-> 
-> can-gw does not send a frame back to its incoming interface and limits
-> the number of hops. vxcan handles both values wrongly. It keeps the
-> incoming interface when a frame enters another network namespace, where
-> that index has no meaning, and it resets the hop counter also when both
-> ends of a pair are in one namespace. So frames are dropped or routed
-> back to their sender, and a frame can loop forever. Every kernel with
-> vxcan has this, since v4.12.
-> 
-> Patch 1 is the fix, with the code Oliver proposed in the review of v1.
-> Kernels up to 6.19 need a variant of it. I will send that one for the
-> stable lines when this patch fails to apply there.
-> 
-> Patch 2 adds a selftest that fails without patch 1. It loads can_gw
-> again with two hops when it finds it with one.
-> 
-> Patch 3 documents CGW_FLAGS_CAN_IIF_TX_OK: the incoming interface, and
-> with it the check that the flag turns off, is only valid within one
-> network namespace, so routing loops across namespaces are not detected.
-> Such a loop is documented and not stopped. The patch is not for stable
-> and can go through can-next once patch 1 is there.
-> 
-> The selftest changed in v5, so the tests were run again with it. All
-> in QEMU/KVM on x86-64 with vcan and vxcan, without CAN hardware; all but
-> the last on kernels built from the net tree (base commit below):
-> 
->   - test_vxcan_gw.sh fails without the fix and with v1. With the fix it
->     passes with can_gw not loaded, loaded with 1 hop (it is then loaded
->     again with 2 and put back) and loaded with 2 or 6 hops, and 20 times
->     in a row with can_gw not loaded. With a job of somebody else in place
->     the module is left alone: the check for returned frames is skipped,
->     the others pass and the job is still there.
->   - The six existing net/can selftests pass on the kernels without the
->     fix, with v1 and with the fix, also with can_gw loaded with two hops
->     before them.
->   - Under "run_kselftest.sh -n" the six existing tests pass next to each
->     other and the new one is skipped. This holds when the runner runs
->     under bash. Under dash it does not start every test: its "&>" puts
->     the test in the background, and the runner removes the name of the
->     namespace, often before the test enters it.
->   - Oliver's script from the review [1] shows the three problems without
->     the fix and passes with it.
->   - When the vxcan pair cannot be created, the six checks of the new
->     test are skipped. When it exists but cannot be set up or gets no
->     carrier, they fail. An "ip" wrapper that refuses or leaves out these
->     commands was used for this.
->   - On the kernel with the fix and with lockdep, PROVE_RCU, KASAN and
->     UBSAN, no selftest fails and the kernel log stays clean. The new
->     test took 52 to 69 seconds there in this round and 35 to 51 in the
->     round of v3. That can be more than the default time limit of 45
->     seconds of the selftest runner, so patch 2 gives each test of the
->     directory 180 seconds.
->   - The code of vxcan.c is unchanged since v2, so the runs of v2 on
->     released kernels stand: with only vxcan.ko rebuilt on the mainline
->     builds from kernel.ubuntu.com, all three problems show as released
->     and none with the fix (7.4 and 7.3.11 with patch 1; 6.18.70,
->     6.12.123, 6.6.166 and 6.1.196 with the variant for <= 6.19).
-> 
-> The fix has not run in the original setup with real CAN interfaces yet.
-> That setup runs a distribution kernel and now avoids the problem by
-> creating each vxcan pair with the same interface index on both ends;
-> this runs on two machines.
-> 
-> Checks: vxcan.o builds without a warning with W=1 under allmodconfig and
-> allyesconfig, and with sparse. checkpatch --strict reports a Reported-by
-> without a link on patch 1 (the report is not public) and asks whether
-> MAINTAINERS needs an update for the new files of patch 2 (the CAN entry
-> already covers the directory).
-> 
-> Both Sashiko reviews of v4 have arrived. Their remarks are answered in
-> Oliver's mails on v3 and v4 or addressed by the changes of v5, except
-> three new points, the first raised by both bots. v5 leaves these as
-> they are:
-> 
->   - Patch 1: a frame that is still in the backlog while the peer is moved
->     to another namespace is delivered there with the hop counter from
->     before the move, and with the old can_iif as before patch 1.
->   - Patch 2: the config fragment does not set CONFIG_MODULE_UNLOAD, which
->     the reload of can_gw needs.
->   - Patch 2: when "ip netns" does not work, a test that loaded can_gw
->     itself leaves it loaded with two hops.
-> 
-> v4 => v5, as Oliver asked:
->   - Patch 1: Acked-by and Tested-by from Oliver, no other change.
->   - Patch 2: a vxcan pair that exists but does not come up makes the test
->     fail instead of skipping it, a trap for HUP, INT and TERM, and a
->     corrected comment.
->   - Patch 3: only the documentation in gw.h is left, without the words
->     "without counting them".
-> 
-> v3 => v4, as Oliver asked:
->   - All patches: shorter AI notes.
->   - Patch 2: shorter description, no change in the files.
->   - Patch 3: reduced to CGW_FLAGS_CAN_IIF_TX_OK and the comment in
->     vxcan_xmit(). The sentence on CGW_LIM_HOPS and the change in
->     include/net/can.h are dropped. New subject.
-> 
-> v2 => v3:
->   - Patch 1: shorter description, no change in the code.
->   - Patch 2: skipped as a whole when it is not in the network namespace
->     of init, as under "run_kselftest.sh -n". The check for returned
->     frames has a control for the echo, and a new check guards the can_iif
->     that stays as it is in one namespace. The helper uses typed netlink
->     structures and checks the answers. A settings file sets the time
->     limit of the directory to 180 seconds. The remarks of sashiko-bot on
->     v2 and of netdev-bot on v1 and v2 are addressed.
->   - Patch 3 is new. Besides the flag and can_iif it documents the first
->     hop rule of CGW_LIM_HOPS and updates a comment in vxcan_xmit().
-> 
-> v1 => v2:
->   - Patch 1 is Oliver's version: the hop counter is reset only when the
->     namespace changes, and the peer's namespace and index are read with
->     dev_net_rcu() and READ_ONCE().
->   - Patch 2: the six remarks of Sashiko are addressed, and two checks
->     are new: the hop limit in one namespace, as Oliver suggested, and
->     the fresh hop counter in another namespace.
->   - New subjects, based on the net tree.
-> 
-> v4: https://lore.kernel.org/linux-can/20261226213526.238269-1-benjamin.aregger@kognetwork.ch/
-> v3: https://lore.kernel.org/linux-can/20261225212533.1586186-1-benjamin.aregger@kognetwork.ch/
-> v2: https://lore.kernel.org/linux-can/20261224205231.1118914-1-benjamin.aregger@kognetwork.ch/
-> v1: https://lore.kernel.org/linux-can/20261223182614.3041744-1-benjamin.aregger@kognetwork.ch/
-> 
-> About the AI assistance: the problem was found by people. I first ran
-> into the missing frames about a month ago. Now a colleague saw them
-> again on a running system, and together we narrowed it down to the
-> interface indexes. From there I used Claude Code (models Claude Fable
-> 5.2 and Claude Opus 5.6) as a tool: to trace the code path, and to
-> write the reproducer, the first fix, the selftest, the tests and most
-> of these texts under my direction. The change in vxcan.c is Oliver's.
-> Other Claude models reviewed the patches and the texts. I reviewed the
-> patches and the test results, I understand the change and I take
-> responsibility for it.
-> 
-> [1] https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-> 
-> Benjamin Aregger (HESS AG) (3):
->    can: vxcan: set can_iif and reset the hop counter only across
->      namespaces
->    selftests: can: add a test for vxcan with can-gw
->    can: gw: document CGW_FLAGS_CAN_IIF_TX_OK
-> 
->   drivers/net/can/vxcan.c                       |  12 +-
->   include/uapi/linux/can/gw.h                   |   8 +
->   tools/testing/selftests/net/can/.gitignore    |   1 +
->   tools/testing/selftests/net/can/Makefile      |   1 +
->   tools/testing/selftests/net/can/config        |   2 +
->   tools/testing/selftests/net/can/settings      |   1 +
->   .../testing/selftests/net/can/test_vxcan_gw.c | 375 ++++++++++++++++
->   .../selftests/net/can/test_vxcan_gw.sh        | 404 ++++++++++++++++++
->   8 files changed, 801 insertions(+), 3 deletions(-)
->   create mode 100644 tools/testing/selftests/net/can/settings
->   create mode 100644 tools/testing/selftests/net/can/test_vxcan_gw.c
->   create mode 100755 tools/testing/selftests/net/can/test_vxcan_gw.sh
-> 
-> 
-> base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can
+veth_convert_skb_to_xdp_buff() in drivers/net/veth.c, called from
+veth_xdp_rcv_skb(), lead to a use-after-free of page_pool pages?
 
+When the skb needs copying, its new head and fragments come from
+rq->page_pool, but the xdp_buff is set up with &rq->xdp_rxq:
+
+veth_convert_skb_to_xdp_buff() {
+    ...
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+			goto drop;
+    ...
+	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
+    ...
+}
+
+At that point rq->xdp_rxq.mem.type is still MEM_TYPE_PAGE_SHARED, as
+registered in veth_enable_xdp_range(), or a value left behind by
+veth_xdp_rcv_one().
+
+If the program then calls bpf_xdp_adjust_tail() with a shrink that consumes a
+whole fragment, the fragment is released using that type:
+
+xdp_buff_shrink_tail()
+  xdp_frags_shrink_tail()
+    xdp_buff_shrink_data()
+      __xdp_return(netmem, mem_type, false, zc_frag)
+        page_frag_free()
+
+page_frag_free() in mm/page_frag_cache.c only looks at the page refcount:
+
+	if (unlikely(put_page_testzero(page)))
+		free_frozen_pages(page, compound_order(page));
+
+This bypasses pp_ref_count and the inflight accounting of the pool. If the
+fragment was sub-allocated by page_pool_alloc_frag_netmem(), pool->frag_page
+and any other live fragments still point to the freed page.
+
+Should mem.type describe the page_pool memory before bpf_prog_run_xdp() is
+called on the converted skb?
+
+>  		__skb_push(skb, off);
+>  	else if (off < 0)
+>  		__skb_pull(skb, -off);
+
+[Severity: Medium]
+This is a pre-existing issue, but does veth_xdp_rcv_skb() in
+drivers/net/veth.c also leave skb->csum stale for CHECKSUM_COMPLETE packets
+when bpf_xdp_adjust_head() moves the packet start?
+
+The head is moved with bare __skb_push() and __skb_pull(), and the helper
+added below only handles one state:
+
+__skb_reset_checksum_unnecessary() {
+	if (skb->ip_summed == CHECKSUM_UNNECESSARY) {
+		skb->ip_summed = CHECKSUM_NONE;
+		skb->csum_level = 0;
+	}
+}
+
+So skb->csum still covers the removed bytes, or lacks the added ones.
+
+One way to get here is a CHECKSUM_COMPLETE skb that a tc ingress program
+redirects to veth, where the XDP program strips UDP + VXLAN + inner Ethernet
+and returns XDP_PASS. If the removed bytes don't sum to zero, a valid inner
+packet fails the fast check. The software recomputation then succeeds, and
+netdev_rx_csum_fault() reports a false "hw csum failure".
+
+bpf_skb_adjust_room() avoids this on shrink, because bpf_skb_generic_pop()
+calls skb_postpull_rcsum(). The mlx5 driver disables CHECKSUM_COMPLETE while
+XDP is attached.
+
+At this patch, CHECKSUM_PARTIAL has a similar gap when csum_start lies in the
+removed header. The later patch "veth: turn off the peer's checksum offload
+while XDP is attached" resolves that part, but the CHECKSUM_COMPLETE handling
+is unchanged at the end of the series.
+
+Could CHECKSUM_COMPLETE be adjusted or cleared here as well?
+
+> +	if (off)
+> +		__skb_reset_checksum_unnecessary(skb);
+
+[Severity: High]
+Is the net movement of xdp->data enough to detect a removed outer header in
+veth_xdp_rcv_skb() (drivers/net/veth.c)? There seem to be two ways for an XDP
+program to remove one, return XDP_PASS and still have off == 0.
+
+In the first, the program replaces the outer header with one of the same
+length that has no L4 checksum of its own, for example IPv4 + UDP (28 bytes)
+with IPv4 + GRE with a key (28 bytes). The changelog mentions the same-length
+case.
+
+In the second, the program copies the inner packet forward over the outer
+header and trims the end with bpf_xdp_adjust_tail(-N). The packet is shorter,
+but xdp->data has not moved. The changelog doesn't mention this case.
+
+The length change is seen further down in veth_xdp_rcv_skb(), but the
+checksum state isn't touched there:
+
+	off = xdp->data_end - orig_data_end;
+	if (off != 0) {
+		skb_set_tail_pointer(skb, xdp->data_end - xdp->data);
+		skb->len += off; /* positive on grow, negative on shrink */
+	}
+
+The same applies to fragment length changes, which are picked up through
+xdp_frags_size.
+
+In both cases the CHECKSUM_UNNECESSARY mark set for the outer UDP checksum
+survives and is consumed by the inner L4 header:
+
+__skb_checksum_validate_needed() {
+	if (skb_csum_unnecessary(skb) || (zero_okay && !check)) {
+		skb->csum_valid = 1;
+		__skb_decr_checksum_unnecessary(skb);
+		return false;
+	}
+    ...
+}
+
+Doesn't the stack then accept an inner checksum that nobody verified, which
+is the failure described in the changelog?
+
+This code is the same at the end of the series, and the later patch "veth:
+turn off the peer's checksum offload while XDP is attached" itself says that
+a same-length replacement on a second veth, after GRO, hides a wrong inner
+checksum.
+
+Would it work to also reset when the tail or fragment length changes for the
+second case, and to use a reset that doesn't depend on off for the first,
+at the cost of more software checksumming?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228224107.3297441-1-valentin%40devling.xyz
