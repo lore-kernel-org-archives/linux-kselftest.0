@@ -1,64 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726078;
-	b=aWUhm8nfHBtyV21uFfvmXXFx/t9CpgJyzy35Eq0QZH6VN1SizFNAuNzctLdLau2SkUOi
-	 5Q3Ob1wHJ8ANlbACO6+7SWPp77kMPl06Uh8Sm+RX9IWy3nXjV0TnYgwNKTChAT7kYvJMk
-	 PBkB81HHfQix+oI9z3Xko/PVQdmbxgEbp5x0MQivXHE4v1nhgzaedWeVhuIJPN249Qz+M
-	 Hpq2fxla7Tdrq7bzMAxnrMzi1jtQX3tiof+hoOW3UVXITcg713Pz9iLAkfTqLsG3HORPf
-	 Na2qp5h8oNtARbP2EMk3pivMUaQQarJLvuXIuvJ58iAEoQg4zSN5c/X+kb7QyMSxZog==
+	t=1798728227;
+	b=yYAzVEpqsMkeNSoWUJjhqD9NKCOde/MlF0dy1P8NAdXj6LUjLVjIgeIA9U0jsIPQH81S
+	 EGqCjD7Ud2sYsSt7VMQ7o+5ycRUm7YAkPnKlFbszKZWkSmia1IyVrOYTh0dRiACXBAfA7
+	 cc7fdBdDQd4161MyA9nToRbzmj7Js/YN22rCvWjecUiNkLMK3l5L43oxWVYbVxoxGEZgy
+	 5EPdHc1ZpctQg8FU7f6fFPDX5QTzV8IkxZFyYd7nXB9fnyl6+sCkiHLX5JKP5kah6s+UX
+	 3dmD2jQm2m65jXmRfih1Qfywsfpf0HyZ7fsS4NkXWcJHY21hbXhPwJFMvZPiN8wgg6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726078;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
-	b=iQkUSPFGQli9FoP3BO/9uG1Tu52CU8D/AGhQS7ePfPvYxEu2sYqAOFA7nnGXsTLXKBGQ
-	 SOE/yQaLu9B4NeDTX+NlVstT0jfn7iOrkMB/Bn9YGFDGZhQk+q5h/dnDLaBsn3Kfm0K+E
-	 JG/5L209u4YbiXNdZ/K0B/0Fk7TkoIDcCOHcF9Oy0xg0DXaZj14LR4r9ioMD9XmRoFIn/
-	 cV15dx6eK2PBzcWPdHi3tRNd5dA3aWMXZytFCKW0XQmrZYnae9QM93vOYgvx1pfi8KKT1
-	 t5ZYc/pMg/J4fdHLHf5BbQHz9XTyw1td5968ass05vvrzNyfnc9Zgc8Aes3Z6aPLyBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+	b=BvPDKYmOjxhaZ2r76f1wW0HPbx8w2EbM6uGFngEQC4GWcPs0yRggarNZhWDiXGZA+nIM
+	 hszMWPCvFejuQk268gq6WzK4PC7J8FZNXFJkjLQdhTqknVQnzQEhYbzFws51XqUH+4AYg
+	 Bv3Z5GFKrGB+kdkHA2oBCWvPbjtmkvM4qokc9XqSyyWyVLPqQ74bk6oIfMYTMlfUW2g+h
+	 j73RLnY6qPzeovtwHGyHSgSAX3IqFhmgIUpVESi6S2ysvQHwQuuSVdxJR3gUXO4Oluj00
+	 sc277adgut1GMlpbyp+Iq0zRJsMBg6meDVUnsK5jP4aL2QyLyPYaxjlfIxFXaACaysg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRrXMQYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaSDQ66X;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCFC606A31F;
-	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C9A606A684
+	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 14:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C9A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRrXMQYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE2B81F000DB;
-	Thu, 31 Dec 2026 14:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726077;
-	bh=CdnTAqmVC/lqM1UQ4i0+v/h2ZSAB5gZInUgQbQUVE2A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CRrXMQYDh5el3UaJIu/czkWtGsrJ5SC+f9lTBrxYAd6FQL17v/+ftT08p3zJAKMDL
-	 iDrq8H6l8FQz4vByzQtTxAtE5xefNig/v8QkupL5u5X4azSeYQWAyn087AvBKm+iG0
-	 62oyWT39QvDS+46nXLccQ/l68W4Ng5mPLKjK+Oc/ODAVsovKb/mXjhFiU4snI8ChTY
-	 WmmNSEPfnC6xTGk9rOuqaAEi8uZlCcE2/0tH5rC0VSCqYj0T+rYI+qzDh5zxGXcqMF
-	 RngYGkc5O1vsdOCOBlmDnQpNi6GRl6eLS1G6t398xcDZ0+VsezPqsmuUnBiqIkKrm2
-	 TEbCyCXG7StyQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjGos-0000000Ghnf-2dX9;
-	Thu, 31 Dec 2026 14:07:55 +0000
-Date: Thu, 31 Dec 2026 14:10:05 +0000
-Message-ID: <87pkuhfsn6.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: linux-arm-kernel@lists.infradead.org,	kvmarm@lists.linux.dev,	linux-kselftest@vger.kernel.org,	oupton@kernel.org,	fuad.tabba@linux.dev,	joey.gouly@arm.com,	seiden@linux.ibm.com,	yuzenghui@huawei.com,	catalin.marinas@arm.com,	will@kernel.org,	mark.rutland@arm.com,	suzuki.poulose@arm.com,	seanjc@google.com,	pbonzini@redhat.com,	shuah@kernel.org,	Punit Sharma <punitsharmas@google.com>
-Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Notify irqfds on EOI even if not seen active
-In-Reply-To: <20261229125417.3639792-2-smostafa@google.com>
-References: <20261229125417.3639792-1-smostafa@google.com>
-	<20261229125417.3639792-2-smostafa@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaSDQ66X
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2875519b3a.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 06:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798728226; x=1799333026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+        b=XaSDQ66XthZKUQs9+cVX19h1aZHOnvbDB4n3uElyBbGyrrmNJAFyNv+4jBY6GvsMA7
+         mgL9Ez+oAea8fdzrIMxuzpBZK2BGNI7pLmvAZVRWIjWP38q06+vIFMlsuXwRzqc7or9m
+         tbyjgXjYedJ56k0ZF9UDWT+IvnVgr9dGWHuJxIvXkj09ywOVRDPP8cl9PiPyEQyF/5pu
+         vppf2PcLuFhOR2AiHeR3ErK7DWCbVNpBxPhGjsIwg58RZAivPdpw1UzBBL6xA3M0IS2Y
+         ETkHKc+b9bf/7HlGSafw11uU1c2M8jA9iSjhyR6SJKEUtzPb+VgUqkgv6X5vd4Uqu5DC
+         +NFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798728226; x=1799333026;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aNbtNNqfVqeyDe1h3wWk8Nfd8nmyi40BnxVu9QZk0rM=;
+        b=zs0J5mhHQ7ACcSLkkjcQQwAGVx0kvSOPrQdJvuwWnVfU0yOgZiMrvUWHjHYCCVh4UC
+         PSp0iNehZF1m1h/g1p480BRdQREYrScPBzU+bHcVZrfAlReJy6Fj+owcMWq3ECVkbiZY
+         6DO2X25tNQmEP8vXDp0x4U8TPblhOvwRnv2NatJ4bufPz3EGP32/3alvtEX8U/r5OBxm
+         85R8qWGlxI50wcgrE9k9z7+ghSDjYQsamFAFLc00OaI7J/NwR9Izj0x0syhZjd3hV4BF
+         PQlRwHb2YO3eWu+cAq2k8u12f3XN6xyPABXsX6c10s8CYZNqwnrAxzomrpy6z7JtR1OC
+         ylZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHsnOND/SlFh5eTaBdefw05kz3CuKAwzW4MxT102oeVQ1RuL8jfvC/nEOCLIereo43krJ+GTOuu8xyfSo0dYl0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKDFSPrbeseekC8xzbLCRHx6ClL4EyDri8KaHWK+wGf25T6CYH
+	p19SFxlx6YHatWssFpO7o2LDdxY0NekwXPQ6X2gPl2sTe9uYcpSKFGgr
+X-Gm-Gg: AZFdTZf4bn61Gv4Ryy737Y9fK7SAWyO6de/Rb5CmgHwxouaGv+y4+OmL2yDejmnYwnX
+	KHxmhg1mUKv4SizyiZlbVuiIIpnlqI0oldTKTuEYaOhIVYEjQOjRGa5hxYbnyepNyh9nKZ2fEfM
+	akcL272k9g30TsBLC6f9yGZuhPH/GtNL+HCMs7yt0bhj+oxnrgCqsRhkXI1moT1yU9STEA+ISvf
+	T6dCK1zOj/YO05VmjpfzCFsOYD2lqe5Srkj2d1tOAHykOKPWLPeuPtLWuwZDmcagAyPVwqVS2vM
+	qjTkVq97s9usEb/vvE/kePoxT5EKFuvjkoGq9mvq0M4SpaEmoHSoKOnh13JAfEBXZVf1UEddFBD
+	B3Rjynen7URKO4k2m4NStpyL3RbS80f4/95dDUNTctOZuKJ9BECxYOVwSHEhkTmRcz+UifjglcP
+	/KnyEMfDT9a+QDhYmhWTG3cK484Sxqmo/nFHU5wcfOVHBtYgnp4xPZoidm8LK/WMptOxqLrXNbp
+	91HQ3jphFIYY3kKQl7sEFj6cRycbZk3qmdv2rh/L0mVbnF/N3aMfBf46yd7pPML0XT3dbQTAH5i
+	MfO5ZjzMJHwx/BExGdyn+E9QF0Ve+8m2Y+kwrKg1l7uJujzNi2DgwPNn9NJfu1IgTwF7BfhKtyr
+	hneMwDq41
+X-Received: by 2002:a05:6a00:f97:b0:8e0:89a7:201e with SMTP id d2e1a72fcca58-8f274e29aa7mr27236017b3a.52.1798728226125;
+        Thu, 31 Dec 2026 06:43:46 -0800 (PST)
+Received: from DaejunLaptop.localdomain ([112.150.6.156])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm27501477b3a.44.2026.12.31.06.43.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:43:45 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: houwenlong.hwl@antgroup.com
+Cc: seanjc@google.com,
+	pbonzini@redhat.com,
+	mingo@redhat.com,
+	mtosatti@redhat.com,
+	avi@redhat.com,
+	vgoyal@redhat.com,
+	borntraeger@linux.ibm.com,
+	frankja@linux.ibm.com,
+	imbrenda@linux.ibm.com,
+	seiden@linux.ibm.com,
+	gra@linux.ibm.com,
+	hca@linux.ibm.com,
+	gor@linux.ibm.com,
+	agordeev@linux.ibm.com,
+	svens@linux.ibm.com,
+	nsg@linux.ibm.com,
+	freimuth@linux.ibm.com,
+	maz@kernel.org,
+	david@kernel.org,
+	tglx@kernel.org,
+	x86@kernel.org,
+	shuah@kernel.org,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	dingel@linux.vnet.ibm.com,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	zyr_ms@outlook.com,
+	daejun7.park@samsung.com
+Subject: Re: [PATCH 0/3] KVM: Don't treat guest reads as writes in the async #PF worker
+Date: Thu, 31 Dec 2026 23:43:35 +0900
+Message-ID: <20261231144336.444400-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261231035628.GA98324@k08j02272.eu95sqa>
+References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com> <20261231035628.GA98324@k08j02272.eu95sqa>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,192 +127,34 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: smostafa@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, suzuki.poulose@arm.com, seanjc@google.com, pbonzini@redhat.com, shuah@kernel.org, punitsharmas@google.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 12:54:16 +0000,
-Mostafa Saleh <smostafa@google.com> wrote:
->=20
-> When a level-triggered SPI is injected into a VM, the guest can ack and
-> deactivate it within the same vCPU run. This raises a maintenance
-> interrupt, which exits the guest. kvm_vgic_sync_hwstate() then calls
-> vgic_fold_state() and vgic_v3_fold_lr_state(), which inspects each LR
-> in vgic_v3_fold_lr(). If the guest has handled the interrupt, this
-> calls kvm_notify_acked_irq() to lower the virtual line and trigger
-> resampling, so that VFIO unmasks the physical interrupt.
->=20
-> KVM decides whether the interrupt was deactivated with:
->=20
->   deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
->=20
-> However, the LR state is only copied to irq->active when the LRs are
-> folded, so KVM misses that the interrupt was briefly active during the
-> last vCPU run. The notification is then skipped, so the virtual line
-> stays asserted and KVM injects the same interrupt again after each EOI.
-> This repeats until an unrelated exit, such as a host timer tick, lands
-> between the guest's ack and EOI and lets KVM see the interrupt active.
-> Until then, VFIO keeps the physical interrupt masked, so the next
-> device interrupt is delayed.
->=20
-> Also treat an interrupt as deactivated if it was in an LR that now
-> signals an EOI maintenance interrupt. Emulated deactivations, such as a
-> trapped DIR write, still check irq->active. Add an argument to
-> vgic_v3_fold_lr() to tell the two apart, as checking irq->on_lr instead
-> is racy: vgic_v3_deactivate() drops irq->irq_lock before folding, so
-> another vCPU can load the interrupt into an LR in between and cause a
-> spurious notification.
->=20
-> Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymm=
-etric deactivation")
-> Reported-by: Punit Sharma <punitsharmas@google.com>
-> Signed-off-by: Mostafa Saleh <smostafa@google.com>
-> ---
->  arch/arm64/kvm/vgic/vgic-v3.c | 16 +++++++++++-----
->  1 file changed, 11 insertions(+), 5 deletions(-)
->=20
-> diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-> index 65b77fb35be3..38cd21171bcb 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v3.c
-> @@ -71,7 +71,7 @@ static bool lr_signals_eoi_mi(u64 lr_val)
->  	       !(lr_val & ICH_LR_HW);
->  }
-> =20
-> -static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val)
-> +static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64 val, bool from_lr)
->  {
->  	struct vgic_irq *irq;
->  	bool is_v2_sgi =3D false;
-> @@ -93,7 +93,13 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u64=
- val)
->  		/* Always preserve the active bit for !LPIs, note deactivation */
->  		if (irq->intid >=3D VGIC_MIN_LPI)
->  			val &=3D ~ICH_LR_ACTIVE_BIT;
-> -		deactivated =3D irq->active && !(val & ICH_LR_ACTIVE_BIT);
-> +
-> +		/*
-> +		 * The guest can ack and deactivate an IRQ between two folds, so
-> +		 * one that was in an LR may never have been seen active.
-> +		 */
-> +		deactivated =3D (irq->active && !(val & ICH_LR_ACTIVE_BIT)) ||
-> +			      (from_lr && lr_signals_eoi_mi(val));
->  		irq->active =3D !!(val & ICH_LR_ACTIVE_BIT);
-> =20
->  		/* Edge is the only case where we preserve the pending bit */
-> @@ -153,7 +159,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
->  	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
-> =20
->  	for (int lr =3D 0; lr < cpuif->used_lrs; lr++)
-> -		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr]);
-> +		vgic_v3_fold_lr(vcpu, cpuif->vgic_lr[lr], true);
-> =20
->  	cpuif->used_lrs =3D 0;
->  	if (!irq)
-> @@ -189,7 +195,7 @@ void vgic_v3_fold_lr_state(struct kvm_vcpu *vcpu)
->  		if (lr & ICH_LR_HW)
->  			vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> =20
-> -		vgic_v3_fold_lr(vcpu, lr);
-> +		vgic_v3_fold_lr(vcpu, lr, false);
->  		eoicount--;
->  	}
->  }
-> @@ -286,7 +292,7 @@ void vgic_v3_deactivate(struct kvm_vcpu *vcpu, u64 va=
-l)
->  	if ((lr & ICH_LR_HW) && !vgic_state_is_nested(vcpu))
->  		vgic_v3_deactivate_phys(FIELD_GET(ICH_LR_PHYS_ID_MASK, lr));
-> =20
-> -	vgic_v3_fold_lr(vcpu, lr);
-> +	vgic_v3_fold_lr(vcpu, lr, false);
-> =20
->  put:
->  	vgic_put_irq(vcpu->kvm, irq);
+Resending as plain text, the lists rejected the HTML version. Sorry for
+the noise. The question about a Fixes tag is new.
 
-This doesn't feel quite right. There is no reason why the folding
-process should be any different based on how we deactivate an IRQ, be
-it by trapping or normal handling.
+On Thu, Dec 31, 2026 at 11:56:28AM +0800, Hou Wenlong wrote:
+> For a read-only memslot, kvm_vcpu_gfn_to_hva() always
+> requests write access and thus returns KVM_HVA_ERR_RO_BAD even for a
+> read. As a result, KVM falls back to synchronous GUP before it can
+> queue the async page fault.
 
-I think the correct way to deal with this is to not take the
-transition into account at all when it comes to performing the
-notification. After all, having the LR in an invalid state with the
-EOI bit set is a clear indication of the need for notification.
-Funnily enough, this is exactly what GICv2 does already. In this case,
-it is the handling of active_spi that is totally wrong. See below for
-what I think is the correct approach.
+Thanks for catching this. You are right, the series misses that case.
 
-Additionally, the use of MMIO-based deactivation should result in the
-same notification process.
+> If you're planning to post a v2, could you include it in the series?
+> Alternatively, I can post the fix separately first if you prefer.
 
-I've pushed out a branch at [1] with both fixes. It'd be great if you
-could update the test to deal with both deactivation paths.
+I will include it in v2 as patch 4, with you as the author. It changes
+the same kvm_setup_async_pf() arguments as patch 1, so it is easier to
+keep them together.
 
-Thanks,
+I would also like to add this tag to your patch, if that is fine with
+you:
 
-	M.
+Fixes: 4d8b81abc47b ("KVM: introduce readonly memslot")
 
-[1] https://web.git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.g=
-it/log/?h=3Dkvm-arm64/vgic-notify-fixes
+Have you had a chance to test it on x86? If so, I would be happy to
+mention that in v2.
 
-=46rom 4a2511f97a154fc996d8abb9b2e4e3d296b742a7 Mon Sep 17 00:00:00 2001
-From: Marc Zyngier <maz@kernel.org>
-Date: Thu, 31 Dec 2026 10:49:06 +0000
-Subject: [PATCH] KVM: arm64: vgic-v3: Correctly handle notification of a
- deactivated interrupt
-
-The conditions gating the notification of an interrupt being deactivated
-are wrong, and result in missing resamplefd signalling.
-
-The core issue is that 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to
-handle asymmetric deactivation") introduced a new variable to handle asymme=
-tric
-deactivation, and mostly the tracking of in-flight active SPIs. This variab=
-le
-also gates the notification of deactivated interrupts, which is wrong. It
-should solely gate the active_spi predicate, and nothing else.
-
-Fix the brain fart.
-
-Fixes: 1c3b3cadcd69 ("KVM: arm64: GICv3: Add SPI tracking to handle asymmet=
-ric deactivation")
-Reported-by: Punit Sharma <punitsharmas@google.com>
-Reported-by: Mostafa Saleh <smostafa@google.com>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/vgic/vgic-v3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
-index 65b77fb35be37..117830c4614e5 100644
---- a/arch/arm64/kvm/vgic/vgic-v3.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3.c
-@@ -124,10 +124,12 @@ static void vgic_v3_fold_lr(struct kvm_vcpu *vcpu, u6=
-4 val)
- 	}
-=20
- 	/* Notify fds when the guest EOI'ed a level-triggered SPI, and drop the r=
-efcount */
--	if (deactivated && lr_signals_eoi_mi(val) && vgic_valid_spi(vcpu->kvm, in=
-tid)) {
--		kvm_notify_acked_irq(vcpu->kvm, 0,
--				     intid - VGIC_NR_PRIVATE_IRQS);
--		atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
-+	if (vgic_valid_spi(vcpu->kvm, intid)) {
-+		if (lr_signals_eoi_mi(val))
-+			kvm_notify_acked_irq(vcpu->kvm, 0,
-+					     intid - VGIC_NR_PRIVATE_IRQS);
-+		if (deactivated)
-+			atomic_dec_if_positive(&vcpu->kvm->arch.vgic.active_spis);
- 	}
-=20
- 	vgic_put_irq(vcpu->kvm, irq);
---=20
-2.47.3
-
---=20
-Jazz isn't dead. It just smells funny.
+Best regards,
+Daejun
