@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743230;
-	b=QDsqfJBVrmdHm9v3gFjCExHf23MhD+oqcBog4mH0sW6XfnUBCe1V7QcaJfSPRiRT4KAY
-	 Y1Zt4/BpOGy3/9XfRCSA0et4fOKFoIbbmR6nze6fekuZFqeUkE3Jfggz/W6jZA6c5GzbI
-	 VvOBG0hGn8iDwZ1Gw36zHVP+Ar0QQNfnms6VqzrqNRRiVvU0OsNsiBYxbATURIVY64Adh
-	 1VaA4qI60cpW2mJLu+sB3Pob/nyFDuQTpsQVCfBu+HufNCdw6MIl74O+sp/vR4mXydKvv
-	 4odOTMC8s8fQlLLlD4bp7esRzFK5TMuLDzAsZraHIHkU5ji1L6ePxz/Q5onFes+WMdg==
+	t=1798743606;
+	b=ZkINsqSN+YKsB+Wb8WaEcie4SfPMhJeIaEczb4Vi3kgD4JuNrrR4ggHDFFMI+iti0JA5
+	 fUjGOgf6+eGjchGx+v/i2Y7luxp2HWgZRZ5HuZfzrW47ng3GhmzmK6FE/ifnus81Nfn6s
+	 q1laQ/2m7rHRxAp1PSVkPNMNVekKM0QzjCyHzhkZufUC6tGnJjcoUTY4LlXblREkwtoN5
+	 EEWQZ3BAyALXOwx9WCKamgw0f6XuIZzFcgnsVKzt8Sq3+NzRPDWIWOY0Hx7RS1tqMtQtq
+	 fpCDTKgXRSpljiIqPnHjAEsBhtORS5jBVQmZ+t3Q0fQndVTzPOI0c1hnTmdXsLAYRdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743230;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EPQBz0cHX5Q3NsxPWXXfAmOucbQriDO7w0dFGEXaYk4=;
-	b=PPF23oBKqD5l72nCw7KsPiX8Z7xNyn6aOjyAO9rg8lmjnjbonWMNIyTPbIQnGP49UoNg
-	 QMJHUyQvnSHbr/0cF6OOTNJSEz+Ij7kWHAau2hjEXda+3tQ5YEEAnGCuoF8haGG8hoa/n
-	 2+47k3U6CxfVb7WM2BMHOnal0HXpmE9d0h+Jf8nGOSWUraFwh5LwBNAx6nqq7tNvszr5V
-	 gG9WQCpmNDFFQf2RJ4ncb4zrOHZ2K9coLTbfTe54e6dXZ90C3xSWbhptNl12fndlU0tyz
-	 2hDgml1+7dsy+YmCzSFSA8Y/uMQdPGVLCsTTuuhS2eue+qMeoVVzgZ3LYm8n/VJV7DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=k9DSWhM78SXsl/yavt/JunuucGoLTZcx4ZJFRvtNh8s=;
+	b=qTkcX/YZguzQdj8QB2dY2F1RSd0rg24fSiadYgmPqktJASXbheNcEUKphdnuvnscnNdj
+	 PxQdp54cocOPNx+9Y42OaPT68R4A8rGO1xQ7pntAuPAZGl+ISv8qqv4ByaaLOAxshWbjY
+	 m6g+kuCIufX4haUQAENZAqlPKc0LwgI2ah7T4Xcz1/nJuOp5qZnvvYangZgsDG4prZ4Jn
+	 KEk7PnZDeJateOerDen8IRn1H1TcbgLgm8jpjOd04YQCi+WcsZ+54s8d+qaROMs829n1y
+	 ZGz1Soovwj1Y5VGcWVoro+1zYpSIwUMaQGHeLeIR0foLW0zPK3gFSty02Gay1pr8fZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h58n5qca;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVhesFn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA72C606A31F;
-	Thu, 31 Dec 2026 18:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AA3606A683;
+	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h58n5qca
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D931F000C4;
-	Thu, 31 Dec 2026 18:53:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVhesFn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8007F1F000CA;
+	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743229;
-	bh=EPQBz0cHX5Q3NsxPWXXfAmOucbQriDO7w0dFGEXaYk4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=h58n5qcaSfLYH0A6ya1FMWmlLhaTgfPwpww+heN4ZBQt//nhc7Hinkbb8oYr5evbR
-	 BXhiwLa1ts3CJWsFKIaT0jnIo5hidgwJWszCFsbqcvhO2iDqHWdgWZFqfIj1vXCmev
-	 vXGVbLfmVCRF4b6Ez6XS/RfKXW9f6Z9S11ezFvCpfhx98xVR7foYkU5/GyF71xEEQI
-	 M+sHLBmhVpF2QRpbqVIqoOUSZpdRgh9RXanxN7Uiez2p8n6QwVHaKQ1X1aXkAWUKO/
-	 F3Qp1arNp6d1o+i+nXaS60gUL2uv/0S7OxKTZDt/gQIx0+rehmdJhVy3SQulpvvZE2
-	 AcxreyTyv/bSw==
-Date: Thu, 31 Dec 2026 10:53:48 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: "Ricardo B. =?UTF-8?B?TWFybGnDqHJl?= (SUSE)" <ricardo@marliere.net>, Mat
- Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2] selftests: mptcp: diag: Wait for all listeners
-Message-ID: <20261231105348.57d0924f@kernel.org>
-In-Reply-To: <8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
-References: <20261231-selftests-net-mptcp-diag_listeners-v2-1-98a3b5511f28@marliere.net>
-	<8648a31e-c9fc-4cf3-b4fa-171e97eb9f04@kernel.org>
+	s=k20260515; t=1798743605;
+	bh=k9DSWhM78SXsl/yavt/JunuucGoLTZcx4ZJFRvtNh8s=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=SVhesFn+osmYCXHdyazBoZN7Vfywpfs0Xvsi1Jc8WHpK4mCG4RlNT6zsus4hUwSSQ
+	 mKO/jC37sUNrRXGxN+bAIufgakH4xBMqqNUrx/2PMRhEaDq7/UDQLfI37b6X6gidjZ
+	 u01IK8qqdHXaC81WjFhaXNxZ05LnUnw95R4M4yLXPx1JDZgzfHYt6rOXwCdLAjncCk
+	 /2f7FOkk+QZtJaLFw5ANnJjALXu2LTBFXiStuexgMl/iw330/xxanFUjbqes8KmDSH
+	 w6/CtlXmwGXzvcz+Yqnud97y9fotuEJt0c4MZQFlU2mlOhH9u7xV1T4E0ktJSkH53P
+	 a8pwz6mSeAEMg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79B61380820F;
+	Thu, 31 Dec 2026 19:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,12 +53,44 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] selftests: rtnetlink: Fix address proto test with new
+ iproute2
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179874360403.4146000.14500228677940708866.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:00:04 +0000
+References: <20261229104403.734220-1-idosch@nvidia.com>
+In-Reply-To: <20261229104403.734220-1-idosch@nvidia.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com, horms@kernel.org,
+ dsahern@kernel.org, petrm@nvidia.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, dev.kurt@vandijck-laurijssen.be
 
-On Thu, 31 Dec 2026 12:42:29 +0100 Matthieu Baerts wrote:
-> @Net maintainers: please apply this directly in net-next (I suppose,
-> even if it would help other CIs to have it in -net to avoid flaky
-> results for a few months :) ), and ideally add:
+Hello:
 
-net-next is closed, please take this..
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Tue, 29 Dec 2026 12:44:03 +0200 you wrote:
+> The test counts the addresses that are returned when filtering by
+> protocol. The expected values rely on iproute2 always returning
+> addresses without a protocol, regardless of the requested protocol.
+> 
+> This is no longer the case since iproute2 commit 1df57655998f ("ip
+> address: proto filters rejects items without proto"), resulting in test
+> failures.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] selftests: rtnetlink: Fix address proto test with new iproute2
+    https://git.kernel.org/netdev/net/c/f5bd6445fe80
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
