@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705611;
-	b=wdxA9AtIa90ezts5Q4m33fIWnGoX/uzHQPhuI2L55wd+5mGTDWDCrBv1+V5O1WWIGjOo
-	 U/JGAA0HON9GmCFrvDz6Bt4ccD8IXwgVz64BoLMGj0e7MGb/aLoIPbW2A9Cy+pqSYChm6
-	 sez5aeIHXpXX+2oxjzp936vaAlv/znNJY4jgZpCD6F8198HIaD93PhWXXgUb/qZTBTm6t
-	 74rVJCitUnOiJrNHica/4dPOUDCR0wZYd690rLP750TRJX4uGTcB26FmK96Wf2b8SNUfw
-	 Td/lylBRng3rZzLoH7VLrsZU1vv5PDFuNtFsXzblYp2G8AB8n4F6CZ4nIIoSJMEmNKw==
+	t=1798705613;
+	b=p1uKzkZhGllwBf4gC0SQvJFENE4pD9m20ueFr3A0YgbvGoRqD1MOg9N4snHGa0sbeHA0
+	 /mocXm4EgscVKeBts+AbDj+J2aXCoIxHAmlX1rZbJwIEGa/galzmyWSZug7uorFujRDEq
+	 +sgRB1vLbWx02NZFuKgHP7LgjiEdnKudOzj7uiGCl1nyPZMbQmEAhZxUOTmKtlKvE7IP6
+	 9+B8IoJtHEgjVD4BEZjxmw30Mz8fDyn42HvXion6Z3N5qNuuBrJl6vhIgYzetibOYH3cZ
+	 dxisInRpnx+j/9c8lKYoHq1C20iKqQmd+sVPj/u4D17qd3Yo0S7vxN+izx1ZMWIoItw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705613;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=F5kIEjhwiuCo7XUEGiJwHH/fi6fBkxSR09MRglNSJWg=;
-	b=SVeMNOs9jsWVaeyWaZYo4ht3l88BT4EsHVe5DwqZmjK9Qm3RbRaaesy1qzs4UMjItGeP
-	 5jyODOfRBRUus+7SeGLkOMlsWQyCJhYmiVpf3P4+Q4g/EhQo3HOrhMSqyUMOc059YlKow
-	 FtHW8umPQBonkJTdSZiYhYNZCLRGciRNVhI+Bj6uOrnU1xd6HR4QvMI+CtVcGTYwyHdSL
-	 CZCNt8yJEnhBs5vN3f88vK3IYKKcb+xuVSRLsdnunv8pWjWZ2pzuBrcpc7j1h/uvPaRmh
-	 2FhJBgR1IrG2I30n2TeC89g2EysTAIvflBIl6MI8gt8/l0lVeaBGoG1e7TLU26O95Cg==
+	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
+	b=u0Ce2TMPQxBdaKS1Y91i7zYo07dvj4T12YghXD5hWcT5i8Xif1bbujKlRXU2Rm7K0dDT
+	 pSlaOuWleLlZ2M5CCTKuBB5fad5+oRalkXwhqyIHBTvT8nleZzmXYGdW3OQl3wFrZFk8Q
+	 UcAeDbqGS8srfqS5NMAt5NF3Cp94wJMneM/3avOHb2AjoclYLz46tGOMZmx1hDMlgcAp9
+	 3jn3ebLwVfMNYah596RTsY/XRYh3SYRiUFznAhemRdyYXk+Ph/yPCF7FkKMkNOmn6YQge
+	 /JE8mxwCm1GfJuDbtQ1vttf2k6JbJ1tlYYCORgRTVlL45oVZkCwVI+lIBfR3dlNFGng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFpQTBKz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD77606A691;
-	Thu, 31 Dec 2026 08:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CEC606A683;
+	Thu, 31 Dec 2026 08:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFpQTBKz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800F21F000E7;
-	Thu, 31 Dec 2026 08:26:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229811F000E7;
+	Thu, 31 Dec 2026 08:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705611;
-	bh=F5kIEjhwiuCo7XUEGiJwHH/fi6fBkxSR09MRglNSJWg=;
+	s=k20260515; t=1798705613;
+	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dFpQTBKzusSTmFWZLmR8fLuvvslCpoP5LhrWHqv5K1z7m4lR9hP5Vrxijdtv0FPyv
-	 JsXOgyG9bUDmJxtGrU7lixvtnJoqaB5WkGSaION4CUevpvglAdBxUt5yOMXFzfdm88
-	 Gv2DJb2NI97D/ADIf+g/py64tiKmWv+JeRH92Q1hCHUZDHOTk2xaV26dBrxTIRc3tN
-	 Gc6XHZMljpKgarE15TeHAAquqNF2ipySQAlQknh/mrv0uOtnFlE1kcgCYKTi9KJJfY
-	 qGjvUFe8iW5Fgt2mLjSqpbkl9IWgLVjbIZpv65KT4VrzJO1BffqqMHXiy5bH5AQx3W
-	 6/enEJXP78oDg==
-Subject: Re: [PATCH ipsec-next v4 2/3] xfrm: do not take a decapsulated packet
- for an encapsulated one
+	b=atL0bYjf7eaZhwZaQWMpf853vYmBw1lkUw362XMZwDOfYUhta1lSEpAHi0+Nh2YWk
+	 Y8V6Yqob4sb+VlgCn5sNDuT+yReAz6zw+iCn4Xf74zTYouGFyQ5DSVIoPjbFoAYwQ9
+	 GOXcP/8vhOO4p+qB5iLVtH3rCloP4y1FDkZVEXu1htgIkAcTGzGBWqxT1DcDNpO+fe
+	 1ok5p72Bzvie+NiNgvB/6+WVF1AjbaSc8EXLRQXimqZC5vhE5e+F8/WTpziqcbWRgd
+	 sbkhFo1wjEvvsyjn1BBmC5a+1T482zeOqm4mmEjy/0lgbZXvUUXPHajnD3aXhKnVn5
+	 BLyCbAgcM5O/A==
+Subject: Re: [PATCH ipsec-next v4 3/3] selftests: net: xfrm_state: test TCP
+ GSO forwarded into an SA
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
@@ -50,11 +50,11 @@ Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  z2ad0nam@gmail.com, antony@phenome.org, lucien.xin@gmail.com,
  netdev@vger.kernel.org, ipsec@lists.linux.dev,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 08:26:50 +0000
-Message-ID: <179870561007.2435140.5523586749923281007@kernel.org>
-In-Reply-To: <fd6a8d88ffa3fd810e4d8df31b6edb3ea8930e54.1798466595.git.julius@bairaktaris.de>
-References: <fd6a8d88ffa3fd810e4d8df31b6edb3ea8930e54.1798466595.git.julius@bairaktaris.de>
-X-sashiko-severity: High
+Date: Thu, 31 Dec 2026 08:26:51 +0000
+Message-ID: <179870561167.2435140.11844356761581139984@kernel.org>
+In-Reply-To: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
+References: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 (2) · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 1 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,188 +79,309 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] The fix in xfrm_output() (net/xfrm/xfrm_output.c:816) only
-  clears inner_protocol when skb->encapsulation is 0.
-- [Low] The comment added in xfrm_output() (net/xfrm/xfrm_output.c:815,
-  "A removed tunnel leaves inner_protocol set.") and the changelog treat…
+- [Medium] In tools/testing/selftests/net/xfrm_state.sh, vxlan_gso_ipv4
+  and vxlan_gso_ipv6 can report PASS when no VXLAN tunnel exists.
+- [Medium] esp_gso() in tools/testing/selftests/net/xfrm_state.sh
+  requires tx_dropped on s1's eth0 to be exactly 0.
+- [Low] selftests: net: esp_gso_check() skips built-in ESP offload
+  without modprobe
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  iptunnel_pull_offloads() (include/net/ip_tunnels.h:672) clears…
-- [Medium] This problem wasn't introduced by this patch, but for packets
-  that are still encapsulated (skb->encapsulation == 1, inner_protocol…
+- [Low] This problem wasn't introduced by this patch, but it affects the
+  new cases.
 
 --
 
-xfrm: do not take a decapsulated packet for an encapsulated one
+selftests: net: xfrm_state: test TCP GSO forwarded into an SA
 
-This commit makes xfrm_output() clear skb->inner_protocol when
-skb->encapsulation is not set. The aim is that a decapsulated GSO packet
-forwarded into a tunnel mode SA with ESP offload is no longer segmented
-before ESP.
+This commit adds four cases to xfrm_state.sh in which gateway s1 forwards a
+TCP GSO stream into a BEET SA or, after VXLAN decapsulation, into a tunnel
+mode SA. A case passes when b receives all data, s1 eth0 reports no tx drops
+and the average packet counted by the SA is larger than the MTU. It also
+enables CONFIG_INET6_ESP and CONFIG_INET6_ESP_OFFLOAD for the IPv6 cases.
 
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 3a0e8ab44b388..2a5c3a853c8a8 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -812,6 +812,9 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  		sp->xvec[sp->len++] = x;
->  		xfrm_state_hold(x);
+> diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
+> index f6c54a6496d71..3b1b51669ec6d 100755
+> --- a/tools/testing/selftests/net/xfrm_state.sh
+> +++ b/tools/testing/selftests/net/xfrm_state.sh
+
+[ ... ]
+
+> @@ -390,6 +399,40 @@ setup_xfrm_mode() {
+>  		sel src "${s1_src_net}" dst "${s1_dst_net}" dir in
+>  }
 >  
-> +		/* A removed tunnel leaves inner_protocol set. */
+
+[ ... ]
+
+> +vxlan_add() {
+> +	local ns=$1
+> +	local laddr=$2
+> +	local raddr=$3
+> +	local addr=$4
+> +
+> +	run_cmd ip -n "${ns}" link add vxlan0 type vxlan id 1 dstport 4789 \
+> +		local "${laddr}" remote "${raddr}"
+> +	addr_add "${ns}" "${addr}/${prefix_len}" vxlan0
+> +}
+> +
+> +# a reaches b through a VXLAN tunnel to s1, b answers past it.
+> +setup_vxlan() {
+> +	local a="${prefix}${s}1${S}1"
+> +	local s1="${prefix}${s}2${S}2"
+> +	local net="${prefix}${s}10${S}"
+> +
+> +	vxlan_add "${NS_A}" "${a}" "${s1}" "${net}1"
+> +	vxlan_add "${NS_S1}" "${s1}" "${a}" "${net}2"
+> +	run_cmd "${ns_a[@]}" ip route replace "${dst_net}" via "${net}2" src "${a}"
+> +}
+
+[Severity: Medium]
+Can vxlan_gso_ipv4 and vxlan_gso_ipv6 pass when no VXLAN tunnel exists?
+
+The device, its addresses and the replacement route are all set up without a
+check that they succeeded. The two run_cmd() calls here cannot report a
+failure, because run_cmd_err() always returns success:
+
+tools/testing/selftests/net/xfrm_state.sh:run_cmd_err() {
+	...
+	out="$($cmd 2>&1)" && rc=0 || rc=$?
+	...
+	return 0
+}
+
+run_cmd() {
+	run_cmd_err "$@" || exit 1
+}
+
+If the ip link add for vxlan0 fails, for example because the CONFIG_VXLAN=m
+module is not installed, the route replace via ${net}2 should fail as well.
+setup() still returns 0, so the skip in test_vxlan_gso_ipv4() and
+test_vxlan_gso_ipv6() is not taken.
+
+The route to b that setup_network() installed then stays in place, and the
+stream is forwarded natively into the tunnel mode SA. Plain forwarded GSO
+traffic can meet all the conditions checked at the end of esp_gso():
+
+	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
+		[ "${dropped}" -eq 0 ] && \
+		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
+
+Such packets were never encapsulated, so they would not exercise the stale
+inner_protocol handling in xfrm_output():
+
+	/* A removed tunnel leaves inner_protocol set. */
+	if (!skb->encapsulation)
+		skb->inner_protocol = 0;
+
+Could setup_vxlan() return an error when vxlan0 or the route cannot be
+created, or could the case check the vxlan0 rx counters on s1?
+
+[ ... ]
+
+> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
+>  	return "${rc}"
+>  }
+>  
+
+[ ... ]
+
+> +esp_gso() {
+
+[ ... ]
+
+> +	dropped=$(ip netns exec "${NS_S1}" \
+> +		cat /sys/class/net/eth0/statistics/tx_dropped)
+> +
+> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
+> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
+> +	out="${out} s1 eth0 tx_dropped ${dropped}"
 
 [Severity: Low]
-Is this comment complete? Packets whose tunnel header is still present can
-also reach xfrm_output() with encapsulation == 0 and inner_protocol set.
+This is a pre-existing issue and was not introduced by this patch, but is
+this summary lost when a GSO case fails with -v or -vv?
 
-For a non-GSO skb without CHECKSUM_PARTIAL, iptunnel_handle_offloads() in
-net/ipv4/ip_tunnel_core.c does:
+log_test_error() calls show_icmp_filter() before it prints cmd and out:
 
-	if (skb->ip_summed != CHECKSUM_PARTIAL) {
-		skb->ip_summed = CHECKSUM_NONE;
-		...
-		skb->encapsulation = 0;
-	}
+	if [ "$VERBOSE" -gt 0 ]; then
+		show_icmp_filter
+	fi
+	printf "TEST: %-60s [ FAIL ]  %s\n" "${desc}" "${name}"
+	[ -n "${cmd}" ] && printf '%s\n\n' "${cmd}"
+	[ -n "${out}" ] && printf '%s\n\n' "${out}"
 
-vxlan_build_skb() in drivers/net/vxlan/vxlan_core.c then still sets
-inner_protocol through udp_tunnel_set_inner_protocol(). It also clears
-encapsulation itself in its non-GSO remote checksum offload branch.
+show_icmp_filter() runs nft list ruleset through run_cmd(), which overwrites
+both globals. The socat exit code, received size, SA counters and tx_dropped
+value collected here would then only be shown when the test runs without -v.
 
-For these live VXLAN-over-ESP packets, inner_protocol is now zeroed in every
-SA mode. That changes the result of checks such as this one in
-xfrm4_tunnel_encap_add():
+Would it make sense for log_test_error() to save or print cmd and out before
+it calls show_icmp_filter()?
 
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-	}
-
-The inner offsets now describe the VXLAN packet's own IP/UDP headers instead
-of the headers inside VXLAN. Drivers such as mlx5 program these offsets into
-hardware in mlx5e_ipsec_set_swp().
-
-No harm was found from this, and for mlx5 the new offsets look like an
-improvement. The changelog only describes forwarded, decapsulated GSO packets
-in tunnel mode, though.
-
-Could the comment and the changelog also mention the still-encapsulated
-non-GSO case?
-
-> +		if (!skb->encapsulation)
-
-[Severity: High]
-Can a decapsulated packet still get here with skb->encapsulation set? The
-changelog says "A tunnel that decapsulates a packet clears
-skb->encapsulation", but the netfilter flowtable IPIP/IP6IP6 fast path does
-not appear to do that.
-
-nf_flow_ip_tunnel_pop() in net/netfilter/nf_flow_table_ip.c only does:
-
-	skb_pull(skb, ctx->tun.hdr_size);
-	skb_reset_network_header(skb);
-
-	if (ctx->tun.inner_proto == IPPROTO_IPIP)
-		skb->protocol = htons(ETH_P_IP);
-	else
-		skb->protocol = htons(ETH_P_IPV6);
-
-For a packet built by GRO, ipip_gro_complete() or ip6ip6_gro_complete() has
-set encapsulation, and inner_protocol is set as well. Both survive the pop,
-as do the SKB_GSO_IPXIP4/6 bits.
-
-If the egress of the flow is an xfrm dst, the skb then goes through:
-
-nf_flow_queue_xmit4() or nf_flow_queue_xmit6()
-  nf_flow_xmit_xfrm()
-    dst_output()
-      xfrm_output()
-
-It arrives with encapsulation == 1 and inner_protocol != 0, so the new check
-does not fire. With a tunnel mode SA accepted by xfrm_dev_offload_ok(), this
-condition still selects segmentation before ESP:
-
-	if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
-		return xfrm_output_gso(net, sk, skb);
-
-Should nf_flow_ip_tunnel_pop() reset the tunnel offload state the way
-iptunnel_pull_offloads() does? Otherwise, could the changelog limit its claim
-to tunnels that decapsulate through iptunnel_pull_offloads()?
-
-> +			skb->inner_protocol = 0;
+> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
+> +		[ "${dropped}" -eq 0 ] && \
+> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
+> +}
 
 [Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but would
-it make sense to clear inner_protocol in iptunnel_pull_offloads()
-(include/net/ip_tunnels.h) instead? That helper clears skb->encapsulation and
-leaves inner_protocol stale, and xfrm_output() is not the only place that
-trusts the value.
+Could requiring tx_dropped to be exactly 0 in esp_gso() make these cases fail
+intermittently, even when the ESP GSO code is correct?
 
-skb_mpls_push() in net/core/skbuff.c rejects packets with encapsulation set,
-but then does:
+eth0 on s1 is a veth device, and veth_xmit() also counts a drop when the
+receive path of the peer returns NET_RX_DROP:
 
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_protocol(skb, skb->protocol);
-	}
+drivers/net/veth.c:veth_xmit() {
+	...
+	case NET_RX_DROP: /* same as NET_XMIT_DROP */
+drop:
+		atomic64_inc(&priv->dropped);
+	...
+}
 
-Take a GSO packet that was VXLAN-encapsulated on the same host, crossed a
-veth and was decapsulated. It still has inner_protocol == ETH_P_TEB. If
-act_mpls or Open vSwitch then pushes a label, the stale value is kept.
+enqueue_to_backlog() returns NET_RX_DROP when the per-CPU backlog is full:
 
-When the egress device needs software MPLS segmentation, mpls_gso_segment()
-in net/mpls/mpls_gso.c does:
+net/core/dev.c:enqueue_to_backlog() {
+	...
+	if (unlikely(qlen > max_backlog) ||
+	    skb_flow_limit(skb, qlen, max_backlog))
+		goto cpu_backlog_drop;
+	...
+}
 
-	skb->protocol = skb->inner_protocol;
+Each forwarded GSO packet becomes up to about 45 ESP packets on s1 egress,
+and each of those is queued separately. With the default max_backlog of 1000,
+about 23 full-size GSO packets segmented before the backlog drains would be
+enough to exceed the limit.
 
-skb_network_protocol() would then read an Ethernet header where the inner IP
-header is. Does that leave skb_mac_gso_segment() without a matching handler,
-so that the packet is dropped? This was traced in the code and not
-reproduced.
+TCP would recover and b would receive all 4000000 bytes, but the case would
+still fail on the tx_dropped check.
 
-skb_mpls_pop() already clears inner_protocol for a similar reason. Doing the
-same in iptunnel_pull_offloads() would cover the MPLS case, and also the
-xfrm_output() case for tunnels that use that helper.
+This comes from reading the code and was not reproduced. Congestion control
+may keep the number of segments in flight well below that limit.
 
->  		xfrm_get_inner_ipproto(skb, x);
+Would a small tolerance, or a comparison with the number of GSO packets the
+SA counted, still catch the BEET bug without depending on queue drops?
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the inner L4 type and the
-inner header offsets describe different headers for packets that are still
-encapsulated?
+[ ... ]
 
-Consider a locally generated CHECKSUM_PARTIAL TCP packet sent over VXLAN into
-a tunnel mode SA with crypto offload on mlx5. Here encapsulation is 1 and
-inner_protocol is kept.
+> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
+>  	return "${rc}"
+>  }
+>  
+> +# An SA takes the ESP offload type of its family when it is added, without
+> +# loading the module, so the type must be registered before the SAs are.
+> +esp_gso_check() {
+> +	local mod=$1
+> +
+> +	if ! command -v socat > /dev/null; then
+> +		echo "  socat not found"
+> +		return "$ksft_skip"
+> +	fi
+> +	if ! modprobe -q "${mod}"; then
+> +		echo "  ${mod} not available"
+> +		return "$ksft_skip"
+> +	fi
+> +}
+> +
+> +# a sends TCP as GSO packets and veth passes them on whole, so s1 forwards
+> +# GSO packets into the SA. With the ESP offload type registered, they take
+> +# the ESP GSO path in software, without an offload device. All data must
+> +# reach b through the SA, s1 must not drop packets on its egress, and the SA
+> +# must count GSO packets, which are larger than the MTU of 1500 on average.
+> +esp_gso() {
+> +	local listen=$1
+> +	local connect=$2
+> +	local len=4000000
+> +	local dropped
+> +	local pkts
+> +	local recv
+> +	local pid
+> +	local sa
+> +
+> +	gso_tmp=$(mktemp)
+> +	ip netns exec "${NS_B}" timeout 60 socat -u "${listen}:8000,reuseaddr" \
+> +		"OPEN:${gso_tmp},creat,trunc" &
+> +	pid=$!
+> +	wait_local_port_listen "${NS_B}" 8000 tcp
+> +
+> +	run_cmd_err "${ns_a[@]}" timeout 30 socat -u \
+> +		"OPEN:/dev/zero,readbytes=${len}" "${connect}:8000"
+> +	[ "${rc}" -ne 0 ] && kill "${pid}" 2> /dev/null
+> +	wait "${pid}"
+> +	recv=$(stat -c %s "${gso_tmp}")
+> +	rm -f "${gso_tmp}"
+> +	read -r sa pkts <<< "$(ip netns exec "${NS_S1}" \
+> +		ip -s xfrm state list spi 1 | \
+> +		sed -n 's/^[[:space:]]*\([0-9]*\)(bytes), \([0-9]*\)(packets).*/\1 \2/p')"
+> +	dropped=$(ip netns exec "${NS_S1}" \
+> +		cat /sys/class/net/eth0/statistics/tx_dropped)
+> +
+> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
+> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
+> +	out="${out} s1 eth0 tx_dropped ${dropped}"
+> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
+> +		[ "${dropped}" -eq 0 ] && \
+> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
+> +}
+> +
+> +test_beet_gso_ipv4() {
+> +	esp_gso_check esp4_offload || return "$ksft_skip"
+> +	setup ns_set_v4 namespaces network xfrm_beet || return "$ksft_skip"
+> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
+> +}
+> +
+> +test_beet_gso_ipv6() {
+> +	esp_gso_check esp6_offload || return "$ksft_skip"
+> +	setup ns_set_v6 namespaces network xfrm_beet || return "$ksft_skip"
+> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
+> +}
+> +
+> +test_vxlan_gso_ipv4() {
+> +	esp_gso_check esp4_offload || return "$ksft_skip"
+> +	setup ns_set_v4 namespaces network xfrm vxlan || return "$ksft_skip"
+> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
+> +}
+> +
+> +test_vxlan_gso_ipv6() {
+> +	esp_gso_check esp6_offload || return "$ksft_skip"
+> +	setup ns_set_v6 namespaces network xfrm vxlan || return "$ksft_skip"
+> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
+> +}
+> +
+>  test_mtu_ipv4_r2() {
+>  	setup ns_set_v4 namespaces network icmp_filter xfrm || return "$ksft_skip"
+>  	run_cmd "${ns_a[@]}" ping -W 5 -w 4 -c 1 10.1.6.2
 
-xfrm_get_inner_ipproto() in net/xfrm/xfrm_output.c records the protocol of
-the VXLAN outer IP header, which is IPPROTO_UDP:
+[Severity: Low]
+Can this skip all four new cases on a kernel where the ESP offload type
+is in fact available?
 
-	xo->inner_ipproto = ip_hdr(skb)->protocol;
+esp_gso_check() treats a failing modprobe -q as proof that the offload
+type is missing. However, tools/testing/selftests/net/config builds both
+implementations in:
 
-xfrm4_tunnel_encap_add() and xfrm6_tunnel_encap_add() skip updating the inner
-offsets because inner_protocol is set. The offsets keep pointing at the
-innermost IP and TCP headers.
+CONFIG_INET6_ESP_OFFLOAD=y
+CONFIG_INET_ESP_OFFLOAD=y
 
-mlx5e_ipsec_set_swp() in
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c then combines
-the two:
+In that case esp4_offload_init() and esp6_offload_init() register the
+offload types at boot and there is no module to load. modprobe only
+reports success for a built-in module when it can find it in
+/lib/modules/$(uname -r)/modules.builtin.
 
-	case IPPROTO_UDP:
-		eseg->swp_flags |= MLX5_ETH_WQE_SWP_INNER_L4_UDP;
-		fallthrough;
-	case IPPROTO_TCP:
-		/* IP | ESP | IP | [TCP | UDP] */
-		eseg->swp_inner_l4_offset = skb_inner_transport_offset(skb) / 2;
+If that file is not there, for example with CONFIG_MODULES=n or in a VM
+booted from a bare kernel image without the modules directory installed,
+modprobe fails. The same can happen with a modprobe implementation that
+does not look at modules.builtin, such as the one in BusyBox.
 
-mlx5e_ipsec_txwqe_build_eseg_csum() also requests MLX5_ETH_WQE_L4_INNER_CSUM
-based on inner_ipproto alone.
+beet_gso_ipv4, beet_gso_ipv6, vxlan_gso_ipv4 and vxlan_gso_ipv6 then
+report "not available" and return $ksft_skip, although the software ESP
+GSO path could have been tested. This does not hide a failure as a pass,
+but the coverage is lost on such setups.
 
-If the device follows these fields literally, could it write a UDP checksum
-into the TCP header before encryption? The mismatch is visible in the code,
-but the effect on hardware is inferred and was not tested.
-
->  		skb->encapsulation = 1;
->
+Could esp_gso_check() use a second check before it skips when modprobe
+fails? Looking for esp4_offload_init or another symbol of the module in
+/proc/kallsyms might be one way, but init symbols may be gone after
+boot, so is there a more reliable way to detect that the offload type is
+registered?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798466594.git.julius%40bairaktaris.de
