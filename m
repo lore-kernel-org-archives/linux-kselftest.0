@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798677354;
-	b=kPR0xX0Cg0UnJaotPCZM3frys5FK+cNXDatUvFcnrs+mF8p7WLBkakENNYIfVcnMRFuV
-	 f6KZK9RgpNPcZMsW72FXS3+oL5vyFJ1m2BjUmzYzhsJn+Z72n9aPeWaB84J6myVqxS9Vn
-	 us7i5smPs5Gomn1hkO0EnJkrHY8LFL4qPsGhbBpi+fjQcFndNRZ3B4JT0NrvJ3M4Yfq9u
-	 nMdcdnpGEWKt3yDQkK0JV9d8KG5V/TvSPfFly6DcvOH2tDZnMOdGZqbjsowALAiYcLx3K
-	 eWNM/y6EdlfU/cFiL/+fZFVugcQcKryyRXHHJpF6mxDCloaQey5SMX+PY3vVePAE3qw==
+	t=1798677355;
+	b=nPX8rBnHtoJ0H3JkeXnpvV5VP8lzsCvyK6jU8aaldUzgdePQIxBhwGpOpnKJxZmJl9W3
+	 G3LSZbmb5E1mPY98YMNoGV1cYwyAjkkWxgFvNzbZvpghfcnqJgB/udDXmdnUpe421ewFH
+	 /FfYTWdJ36r4bOthmB2rSGMCCdzC7ABdYDFkok2H3LsvrBu3jM7H3bbRrl75Cc3zN6znb
+	 PsbALrTb8pxN7BbSaGtv05z0bLeGTPoTDVwIrgMidUMJQa7i2SZf+k9VOfPWS9tgTqXEQ
+	 bRHBlBizwFamfBfqob4u5VNK94nxG8GGBCl8A6tpIn+oF+f1EqpdBR6Mz4vGvbu//dQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677354;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
-	b=TETd5qlzLdeDSNxdACKB3Lw7ZBpxI/Lbc0bVMOPoHLxDqJyLSCKGW+YumCBPWFTs6EOm
-	 rjy/ACLA1gIoWPV+olQz5xOW5BFMvyQLisWlJcJIbXey9m3A7K/JTlY/liyX+7VE0XB4K
-	 +fpahvsNOsAdQeaP2W1zmoHWW/gua+O8buDv3stDn2sN0EtMpvhOJ3r0QgSRufTANlKy6
-	 LkgqCGemKUyS9nju9fgN04oWXms84rZNFveZJ67AN1jXolippJx4ddEnJcsor+0t6c/3u
-	 YyWPMUOt3uqjOKxlOPrhwDr4eJlrKyCh5ikUANdFxXpqKzSI6EhkH+1EkRLnk38oQgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798677355;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qNFkNLIHZvWnaDvUqactMhji4hNAXvXUWmAx4SVAqe0=;
+	b=Pjon1LwYSjOxLkyH1dS4iXdymCpeknBv5KY4xKrSICPSJiw9w0YnnUtPHXPqCWpileNR
+	 HcIaZMl/T2wQ+rSRb1Tq19jRbO4eJ2+IPhOwZzB7VVMdfn+QS+nHPqoFH19d5ur1vcSqw
+	 5UMMN/068ZWg2zHz45TII6lgO0KT/aIJCEYlhNk/ESdsIRvX7/xULRuS+kG29m2dM7iLp
+	 aSGz96cByWkvzikPWNOcrFE7azHwj6e3Icf4gn8CqVfx0X7g4quab4+jm2WhSFt6cIEoM
+	 ccgMxHl5i1fnZqhb3slENZA9xbMJNHrSmxqmEeHvTKmf6/GLVLiyNvyfTHaxPDGibWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7TCDN4A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBNdJNFs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB29606A68D;
-	Thu, 31 Dec 2026 00:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3745E606A683;
+	Thu, 31 Dec 2026 00:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7TCDN4A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBNdJNFs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798677354;
-	b=Pf0UMSY413z4UgYMB//O/MYIb+Na2//X75R1fHXiDHM0Y03aUPQrCYQ2FhV2NE8hUi60
-	 4QK+r4MbQiiKi5jz3JZaUNvfvgpHV4bb6MOu8WdUjXEZzS1RcjqWBjQAtBio/5p5REvDc
-	 lMnU5qVQs/F06618Mc11NtF2+K6bcP+mxch+TFOTJG5yM6bQtcBw+Uuu+6Ec9NT5BteS5
-	 ViLRYvrq+9RdJVMf+n0voU2DJWG6QidTSzoiModIRZTRx6C6bPXEEb1pGTvydtPrv8oTc
-	 ur935TiIoPryc9skXYDLkxBpSUPrzep4sVORQeRpw/lEu1xEqLCmAYEfElTIVYp+zug==
+	t=1798677355;
+	b=3BA49b+O2+IDVxsXsmvKJLlb2QJrQH8B1pg0oKQBL76DqtqgLuCPLAQTnnYA3qqmT6gP
+	 e4ofapBiL/2rupssVY7Llp/Le4hpskuDfe87JfMcZ8pB3YxvqOni/PG00xfbCLYmKWkoS
+	 2+o1/DA2sX7mF7T+aD9/w3nmCIqVYL2x42w1FDHmeTdkgYzXEvMmRJtBUaxQXY8YUrrnF
+	 wYE5Rirhip7s3nCRLm51e2qBH1Lz17EzmP6sdsItR3qBQWqCqh5b2uq89IxahCGDt8Fu+
+	 8/7zR6JeDiLe2JTaUvislxBhi33twuiQMqepdWxbZafbtgjtXe6zRP4w+/7Cw6osf0g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798677354;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1798677355;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
-	b=tVILNVN06pVRJWxOCDF+B+l35VSCsGhsu2NJ+L+CHR+J9FovEfdPhnbxGG7cXhwYylWK
-	 br3vHlUO4nIHcAPzGNGFzAIfhA9fVsesNhjpokAnNEF0Zedmby0NZ2zBLw8x2fSBXCIsL
-	 6K1pdl71mVn+7gDNtuwKzh4dai5fyKhikrXioHm9asxrZmJvNoRMOUAts4Oc9NCOkTr7U
-	 MU64HGko4Z0HpKrjlS98O7sr1Ff4sTY/JGu48TTyYpikgi87Y5asXGjtnfPqNGBVm6ZWp
-	 gvA8eDJN9xKUthdAxEjD/jTi5/yOUdgu7hq68bBIrnyddOXa0R3kUnbmW/0zAsKs1SA==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qNFkNLIHZvWnaDvUqactMhji4hNAXvXUWmAx4SVAqe0=;
+	b=q/T+FBzcHXvR8WTSggfGTcok+5EGpm9gty026GhEnJO0bbB4cze5X4+2xMKi8HmDKN0q
+	 xi7zzn3mEV6HrO47ddGl/ssDK3dtrZo3UUx8lqyKGvfFOZHWIs/KefDQBHJE1rKkM3KLa
+	 thjw1miixMVxfimh/oPu+SUfNEqBXNeeTogbDrP1nZOGtNpQcQuJxsNOINf8HnVmvX3gH
+	 /6lrIeffiLIivmriu9QAErJghbeTdI8tiPYXMTtEnc8rM/qNZGeDFhhF8DoffoLfl2vZ2
+	 /KQSj4820cdgDAIVTRfrwwL+2DNM8cxv/VlY9y/9H1V11Plp4usxZo8QC8+EpdHhrmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7C9891F000DA;
-	Thu, 31 Dec 2026 00:35:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C2C81F000DD;
+	Thu, 31 Dec 2026 00:35:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798677354;
-	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=g7TCDN4ACbCACabh9mjo10BxoErA5KRnVwnIHQ0Q3nxnQw8m8ZfIdGCOMivNdjOJ6
-	 MVvq4rxVmptWSX5PviVmJD6sXP/iDgj8KbRTZH9f55sEcdiUdKVuRzA/r+W3LK3He1
-	 XoTrjLpa7DJeZxlsM1PKzHEn5NTqi/3INXEN/+j6OFjQ9GXMmgeJtyVODnPQ4V7EvE
-	 Z22rDvEQIEkdFerymESVbSgjqPtnV+ivjzPnJBu/g4rH3tr0meQxPV0akfvVja6ArL
-	 B5S4cINVZj1vxp26r+IpbvWvDT66Ch/ZBoGFrlGO9qKreNYhnVL33HhZboo/ITF8Vb
-	 0/eyOxXnQNfDg==
+	s=k20260515; t=1798677355;
+	bh=qNFkNLIHZvWnaDvUqactMhji4hNAXvXUWmAx4SVAqe0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mBNdJNFsSxzO8DSaWqVmxRDeNq6ITjM/GEuJlD2EnTis1Sh0VNE2ByZWl/RWxBjUO
+	 CCwDDljyWl4uCo0SVbWPX+cull4lEjuD9Ub2JkamugTFGwEYYjtpDrx6rykI5BV0M0
+	 xbwaQxsTUOFBJHodi642MBoY4xZJd0HRH+/A3Xl5OMIfMNpWGTCFB2r9eBYRZCsNeq
+	 j2fhyDsuzBPEx29r2Sb+XNbxZfyBtd0NuGl/O3cnq7WT0DpN1peK3HSq+G/38Qf5/o
+	 QBRsGzAviwsNJDhsIDM02KjKymkwm01Z6jqSh5WdI5yCpMpN/F8DT6UPOp8QaG91Oo
+	 VABQo+rq7+/TQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1EEA58CE3;
-	Thu, 31 Dec 2026 00:35:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8FC4D58CE7;
+	Thu, 31 Dec 2026 00:35:53 +0000 (UTC)
 From: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>
-Subject: [PATCH RFC 0/3] entry/sud: add direct SYSRETQ trampoline dispatch
- mode
-Date: Thu, 31 Dec 2026 00:35:52 +0000
-Message-Id: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
+Date: Thu, 31 Dec 2026 00:35:54 +0000
+Subject: [PATCH RFC 2/3] x86/entry: implement SUD SYSRETQ trampoline
+ dispatch
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,10 +84,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGijNWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI2MD3eLSFN2SosTcgvyczLxU3VTj1ERLE2MLwxRDMyWgpoKi1LTMCrC
- B0UpBbs5KsbW1AJkDwZNlAAAA
+Message-Id: <20261231-sud-trampoline-v1-2-450f07bf57c2@icloud.com>
+References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
+In-Reply-To: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
 To: Gabriel Krisman Bertazi <krisman@suse.de>, 
  Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
  Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
@@ -102,147 +100,204 @@ Cc: Ingo Molnar <mingo@redhat.com>,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  linux-doc@vger.kernel.org, Alexander Arnold <alexanderjarnold@icloud.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798677352; l=6461;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798677352; l=7108;
  i=alexanderjarnold@icloud.com; h=from:subject:message-id;
- bh=vUXDe55jk3pd/FZLWOAbeMFbJLk9yuqJwwZ1a9f33Ps=;
- b=hTpIy3Z7c3Ri1NECwbmvrpnGQeDWgq/2J/bzew5iu0iC0wHsIH4JRNOTd/BGPxVBP4KtOo2T/
- ZC+Ko7S5+g4D50tfWNpI+9+UXrnMOGCm51Z+bRfN/tfJV0YH7iNMXdc
+ bh=4qcetVIItaK/JnrcxqwCJf3yGZLHXYZSvUY5pGX3NKw=;
+ b=W+ESUEW5/TXEGw/PnPMVMzUwxBohFTzONHTwfHVD7CKuE1cLytd0l6WrLNRrLS7xAt59vCJyb
+ 96APgZstrPpDUMqoZRsaCzlpL2aHpt8toT1Y3z4xjkkMUuxAmzrng38
 X-Developer-Key: i=alexanderjarnold@icloud.com; a=ed25519;
  pk=tzFBo81ORhridbhPGaRQw86eHYpxfRuXgYGoQB1JCKQ=
 X-Endpoint-Received: by B4 Relay for alexanderjarnold@icloud.com/default
  with auth_id=2056
 X-Original-From: Alexander Arnold <alexanderjarnold@icloud.com>
 Reply-To: alexanderjarnold@icloud.com
+Content-Transfer-Encoding: 7bit
 
-This RFC series introduces a fast-return user-space trampoline mode for
-Syscall User Dispatch (SUD) on x86-64.
+From: Alexander Arnold <alexanderjarnold@icloud.com>
 
-Motivation
-==========
+Implement arch_validate_sud_trampoline() and
+arch_syscall_user_dispatch_trampoline() out-of-line in
+arch/x86/entry/sud.c for x86-64 builds with
+CONFIG_SYSCALL_USER_DISPATCH enabled.
 
-A lightweight user-space syscall thunk alternative to SIGSYS delivery
-was discussed when SUD was originally introduced, and postponed for
-later work. Today, every trapped call still delivers a SIGSYS signal,
-building a full signal frame (xsave of vector registers) and requiring
-an rt_sigreturn syscall (xrstor) to resume. Across architectures, this
-signal round-trip makes trapped syscalls roughly 100x slower than
-native Windows syscall transitions.
+When a blocked 64-bit native syscall traps under
+PR_SYS_DISPATCH_TRAMPOLINE_ON:
+1. Validate hardware SYSRETQ preconditions (regs->cs == __USER_CS,
+   regs->ss == __USER_DS, !in_ia32_syscall(), !shstk_is_enabled(),
+   !TIF_SINGLESTEP, !TIF_BLOCKSTEP, and TF/RF clear); otherwise fall
+   back to standard SIGSYS delivery.  (Do not check in_x32_syscall(),
+   which inspects orig_ax bit 30 and would falsely reject foreign
+   syscall numbers with bit 30 set.)
+2. Write the exact return RIP (syscall + 2) and RFLAGS into the
+   per-thread struct syscall_user_dispatch_trampoline control block and
+   clear *selector = SYSCALL_DISPATCH_FILTER_ALLOW (using untagged_addr()
+   for Intel LAM compatibility), terminating with SIGSEGV on fault.
+3. Clear regs->orig_ax via syscall_set_nr(current, regs, -1) after
+   syscall_rollback() so a pending asynchronous signal delivered in
+   syscall_exit_to_user_mode() cannot misinterpret the foreign syscall
+   number in regs->ax as -ERESTARTSYS and rewind trampoline_rip by 2.
+4. Set regs->ip = regs->cx = trampoline_rip and regs->r11 = saved_rflags
+   so do_syscall_64() exits directly via hardware SYSRETQ with zero
+   SIGSYS frame setup and zero FPU/AVX/AVX-512 state clearing. Leave
+   sd->on_dispatch set so syscall_exit_work() consumes and clears it via
+   syscall_user_dispatch_clear_on_dispatch(), suppressing spurious
+   unpaired PTRACE_SYSCALL, audit, and tracepoint exit events.
 
-In discussion with Wine developers (Paul Gofman), three concrete
-upstream motivations highlight why closing this gap matters:
-
-1. Real-world Proton regressions from direct/invalid syscalls:
-   Games that issue large volumes of direct syscalls (even invalid
-   ones) suffer severe penalties under SIGSYS-based SUD. For example,
-   "The Finals" experienced a ~120 -> 70 fps drop on Proton compared
-   to only a few fps on Windows before the game reverted the behavior.
-   A general kernel trampoline handles arbitrary and invalid syscalls
-   without needing per-syscall user-space shortcuts.
-
-2. Exact hardware syscall stub bytes on ARM64EC (CEF / MS Edge):
-   On Wine arm64ec, ARM builds of Chromium/CEF and MS Edge currently do
-   not work without sandbox-disabling workarounds because they expect
-   exact syscall thunk bytes containing a real `svc #n` instruction.
-   Emitting real `svc #n` instructions is not performance-feasible
-   through SIGSYS today, but becomes practical with a lightweight
-   trampoline dispatch mode. This RFC implements x86-64 first while
-   keeping the UAPI and generic kernel hooks arch-agnostic so arm64
-   can adopt the same interface in a follow-up series.
-
-3. Future-proofing x86-64 ntdll syscall thunks:
-   Wine's legacy non-SUD x64 syscall path skips emitting a real
-   `syscall` instruction in ntdll thunks. As software increasingly
-   validates exact syscall thunk bytes, having a low-overhead SUD
-   trampoline lets Wine emit real trap instructions consistently.
-
-Design Overview
-===============
-
-1. New prctl mode (PR_SYS_DISPATCH_TRAMPOLINE_ON = 3):
-   Accepts a 48-byte arch-agnostic configuration struct specifying the
-   filter flags (EXCLUSIVE or INCLUSIVE), selector pointer, per-thread
-   saved_rip/saved_rflags output slots, and user-space trampoline_rip.
-   Task state resets cleanly across fork(), clone(), and execve().
-   PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG / SET adds an extensible
-   48-byte v2 struct for CRIU checkpoint/restore while preserving the
-   existing 32-byte ABI.
-
-2. x86-64 SYSRETQ trampoline path:
-   Implemented out-of-line in arch/x86/entry/sud.c. On an intercepted
-   64-bit syscall, the kernel rolls back orig_ax to ax, writes the
-   post-syscall return RIP and saved RFLAGS into the per-thread TLS
-   control block, clears *selector = SYSCALL_DISPATCH_FILTER_ALLOW,
-   clears orig_ax to -1 so pending async signals cannot corrupt
-   trampoline_rip with -ERESTARTSYS (RIP -= 2), leaves sd->on_dispatch
-   set so syscall_exit_work() suppresses spurious unpaired
-   PTRACE_SYSCALL/audit/tracepoint exit events, and sets
-   regs->ip = regs->cx = trampoline_rip and regs->r11 = saved_rflags
-   so do_syscall_64() exits directly via hardware SYSRETQ with all
-   syscall argument registers (RAX, R10, RDX, R8, R9) and live
-   FPU/AVX/AVX-512 state intact.
-
-3. Safety fallbacks to standard SIGSYS:
-   The fast path transparently falls back to normal SIGSYS delivery
-   whenever strict architectural invariants are not met:
-   - Intel CET user shadow stacks enabled on the current task
-   - Non-64-bit CS/SS (IA32 compat), active debugger stepping
-     (TIF_SINGLESTEP / TIF_BLOCKSTEP), or TF/RF flags (does not inspect
-     bit 30 of orig_ax so foreign syscall IDs are never misclassified
-     as x32)
-   - Non-canonical user addresses under active 4-level or 5-level
-     (LA57) paging, NULL/top-guard-page straddling, or LAM tag-only NULL
-     pointers on trampoline_rip, trampoline_tls, and selector_ptr
-
-Verification & Benchmarks
-=========================
-
-- Static & compiler checks: Passes checkpatch.pl --strict with zero
-  warnings or errors; builds cleanly with W=1 on both x86_64 and
-  ARCH=i386.
-- Selftests: Adds 6 new test cases to
-  tools/testing/selftests/syscall_user_dispatch/sud_test.c covering
-  parameter validation, ptrace v2 round-trips, fork/execve resets,
-  live XMM0 preservation across trampoline return, and async
-  SA_RESTART signal delivery. All 13/13 sud_test cases pass under
-  QEMU (0 skip, 0 fail).
-- Performance (QEMU TCG, 20,000 trapped NtQueryPerformanceCounter
-  calls on patched Linux 7.4.0+): Drops per-call latency from
-  41,302.5 ns (SIGSYS + rt_sigreturn) to 1,763.4 ns -- a 95.7%
-  (23.4x) reduction, with 20,000/20,000 direct trampoline hits and
-  zero rt_sigreturn calls.
-- Reference consumer: An open-source evaluation runtime (~50 lines of
-  assembly trampoline glue) and reproducible QEMU E2E test harness are
-  available at:
-  https://github.com/m1m1k4tz/open-gaming-integrity
-
-Feedback on the arch-neutral UAPI struct layout (with an eventual arm64
-backend in mind), ptrace v2 CRIU handling, and CET/LAM edge cases is
-very welcome.
+arch_validate_sud_trampoline() inspects the target task's CET User
+Shadow Stack feature bit (ARCH_SHSTK_SHSTK) and enforces strict non-NULL,
+non-wrapping < TASK_SIZE_MAX bounds on rip, the 48-byte trampoline
+control block, and the selector byte so neither prctl() nor cross-task
+CRIU ptrace restore can accept LAM tag-only NULLs, guard-page straddling,
+or non-canonical addresses.
 
 Signed-off-by: Alexander Arnold <alexanderjarnold@icloud.com>
-
 ---
-Alexander Arnold (3):
-      entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON core plumbing
-      x86/entry: implement SUD SYSRETQ trampoline dispatch
-      selftests/sud, docs: add PR_SYS_DISPATCH_TRAMPOLINE_ON tests and docs
+ arch/x86/entry/Makefile |   4 ++
+ arch/x86/entry/sud.c    | 122 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 126 insertions(+)
 
- .../admin-guide/syscall-user-dispatch.rst          |  50 +-
- arch/x86/entry/Makefile                            |   4 +
- arch/x86/entry/sud.c                               | 122 +++++
- include/linux/syscall_user_dispatch.h              |  19 +-
- include/linux/syscall_user_dispatch_types.h        |   4 +
- include/uapi/linux/prctl.h                         |  12 +
- include/uapi/linux/ptrace.h                        |  25 +
- kernel/entry/syscall_user_dispatch.c               | 248 +++++++++-
- .../selftests/syscall_user_dispatch/sud_test.c     | 503 +++++++++++++++++++++
- 9 files changed, 967 insertions(+), 20 deletions(-)
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261230-sud-trampoline-e3ea94381d16
+diff --git a/arch/x86/entry/Makefile b/arch/x86/entry/Makefile
+index 83b4762d6..239f55132 100644
+--- a/arch/x86/entry/Makefile
++++ b/arch/x86/entry/Makefile
+@@ -24,3 +24,7 @@ CFLAGS_REMOVE_entry_fred.o	+= -pg $(CC_FLAGS_FTRACE)
+ obj-$(CONFIG_X86_FRED)		+= entry_64_fred.o entry_fred.o
+ 
+ obj-$(CONFIG_IA32_EMULATION)	+= entry_64_compat.o syscall_32.o
++
++ifdef CONFIG_X86_64
++obj-$(CONFIG_SYSCALL_USER_DISPATCH)	+= sud.o
++endif
+diff --git a/arch/x86/entry/sud.c b/arch/x86/entry/sud.c
+new file mode 100644
+index 000000000..0561d3ecb
+--- /dev/null
++++ b/arch/x86/entry/sud.c
+@@ -0,0 +1,122 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * x86-64 Syscall User Dispatch (SUD) zero-SIGSYS SYSRETQ trampoline support.
++ */
++#include <linux/compat.h>
++#include <linux/errno.h>
++#include <linux/prctl.h>
++#include <linux/ptrace.h>
++#include <linux/sched.h>
++#include <linux/sched/signal.h>
++#include <linux/syscall_user_dispatch.h>
++#include <linux/uaccess.h>
++
++#include <asm/page_types.h>
++#include <asm/prctl.h>
++#include <asm/processor-flags.h>
++#include <asm/ptrace.h>
++#include <asm/segment.h>
++#include <asm/shstk.h>
++#include <asm/syscall.h>
++#include <asm/thread_info.h>
++
++int arch_validate_sud_trampoline(struct task_struct *task,
++				 unsigned long rip,
++				 unsigned long untagged_tls,
++				 unsigned long untagged_sel)
++{
++	const unsigned long tls_len =
++		sizeof(struct syscall_user_dispatch_trampoline);
++
++	/*
++	 * CET User Shadow Stack requires kernel-maintained shadow stack
++	 * frames across asynchronous control-flow redirection; reject
++	 * trampoline registration when SHSTK is active so userspace stays
++	 * on standard SIGSYS delivery.
++	 */
++#ifdef CONFIG_X86_USER_SHADOW_STACK
++	if (task->thread.features & ARCH_SHSTK_SHSTK)
++		return -EOPNOTSUPP;
++#endif
++
++	/*
++	 * Enforce runtime canonical user bounds (4-level or LA57) and
++	 * exclude the NULL page and top guard page so hardware SYSRETQ
++	 * can never #GP in Ring 0.
++	 */
++	if (rip < PAGE_SIZE || rip >= TASK_SIZE_MAX || rip > __VIRTUAL_MASK)
++		return -EFAULT;
++	if (!access_ok((void __user *)rip, 1))
++		return -EFAULT;
++
++	/*
++	 * x86-64 __access_ok() optimizes size <= PAGE_SIZE to
++	 * (ptr <= USER_PTR_MAX) without checking (ptr + size).  Enforce
++	 * strict non-wrapping bounds below TASK_SIZE_MAX for both the
++	 * control block and selector byte so neither can land on or
++	 * straddle the top guard page (or non-canonical space under LAM).
++	 */
++	if (!untagged_tls || !untagged_sel ||
++	    untagged_tls + tls_len < untagged_tls ||
++	    untagged_tls + tls_len > TASK_SIZE_MAX ||
++	    untagged_sel >= TASK_SIZE_MAX)
++		return -EFAULT;
++
++	return 0;
++}
++
++bool arch_syscall_user_dispatch_trampoline(struct syscall_user_dispatch *sd,
++					   struct pt_regs *regs)
++{
++	struct syscall_user_dispatch_trampoline __user *tls =
++		untagged_addr(sd->trampoline_tls);
++	unsigned long saved_rip = instruction_pointer(regs);
++	unsigned long saved_rflags = regs->flags;
++
++	/*
++	 * Fall back to standard SIGSYS delivery for 32-bit/compat CS/SS,
++	 * CET User Shadow Stack enabled after registration, debugger
++	 * single/block-stepping, or when TF/RF flags require a real trap
++	 * and cannot exit via hardware SYSRETQ.
++	 */
++	if (unlikely(regs->cs != __USER_CS ||
++		     regs->ss != __USER_DS ||
++		     in_ia32_syscall() ||
++		     shstk_is_enabled() ||
++		     test_thread_flag(TIF_SINGLESTEP) ||
++		     test_thread_flag(TIF_BLOCKSTEP) ||
++		     (saved_rflags & (X86_EFLAGS_TF | X86_EFLAGS_RF))))
++		return false;
++
++	if (unlikely(put_user(saved_rip, &tls->saved_rip) ||
++		     put_user(saved_rflags, &tls->saved_rflags) ||
++		     put_user((char)SYSCALL_DISPATCH_FILTER_ALLOW,
++			      untagged_addr(sd->selector)))) {
++		force_exit_sig(SIGSEGV);
++		return true;
++	}
++
++	/*
++	 * Clear orig_ax after syscall_rollback() so a pending asynchronous
++	 * signal delivered during syscall_exit_to_user_mode() cannot treat
++	 * the rolled-back foreign syscall number in regs->ax as a
++	 * restartable Linux errno (-ERESTARTSYS) and rewind trampoline_rip
++	 * by 2 bytes.
++	 */
++	syscall_set_nr(current, regs, -1);
++
++	/*
++	 * Match regs->cx == regs->ip and regs->r11 == regs->flags so
++	 * do_syscall_64() exits directly to sd->trampoline_rip via hardware
++	 * SYSRETQ without signal frame construction or FPU/AVX clearing.
++	 *
++	 * Leave sd->on_dispatch set so syscall_exit_work() consumes and
++	 * clears it via syscall_user_dispatch_clear_on_dispatch(),
++	 * preventing unpaired PTRACE_SYSCALL, audit, or tracepoint exit
++	 * events for a syscall that skipped syscall_trace_enter().
++	 */
++	instruction_pointer_set(regs, sd->trampoline_rip);
++	regs->cx = sd->trampoline_rip;
++	regs->r11 = saved_rflags;
++	return true;
++}
 
-Best regards,
 -- 
-Alexander Arnold <alexanderjarnold@icloud.com>
+2.56.1
 
 
