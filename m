@@ -1,68 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680962;
-	b=TEqVV7D4pfS8AbGtaWRUtFx8u9jezyDW2AjRgfz9LjvUgeivCW2OnJkPZIBD9N1HHO5t
-	 uvz5FdG+UEGWqy85FHCD3NLUCtrDZhcIrolhjOSPWdalrZ8u7MTHviHMBtjEWOAxkhC0p
-	 LzZUacuUKFDuF6kiNxqbyChiwBfUwDy8zSmwengkRJFoNpvl7nP1DHXtVlawQD83934z2
-	 94OcQirtMDYf6WpsPJHdHWRdAkA7uI0e0V8bTdJ5Up4thSWhYpTHc8Vuzo4CCBQ1UR8kZ
-	 YN8UVxKoFpd+BRSGmQ2uipCP+R4t1L2oJsk9tYM8aMjEooLwKTbwovhof7vxFzq3JOw==
+	t=1798684096;
+	b=KCdREfoETGOAFh1+tdvG2xI1npgryX8noub9Q57xK+E4AoIj+nw5kJ/pNlnlZyfHUwBN
+	 rArhmpzxn4Mjy//4vRW8ou78r5LEyla1OGqa2RsvW1NIg+sguYP/W85YKwdRrndJm36c7
+	 rZJWO90nIvoDe1aOwyi77v4EgQqdXZFZaKbfdjiVUoJcXOUxZxN4f0Pz0RRCaesRj8TAd
+	 m5lr0o6yXYj+tE807d1/Aa+6OZlMyELSSsG0qtsalRBF8aZkeTsh7OIBqiSNKuE/z66ZD
+	 XXT6ZWs+2ZYipbeej/ObEXq4J66tbNC6ZeEvZVRCsQbrRZh4rfeCUxsCaIY/O4pm+/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680962;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=s8YaErImm11+AXNq4YEY2oeQ+fZIIyJQaJBZD7VgZIo=;
-	b=Kz3bf345p382mpmhoDqiglgMde4ZyFjk2ysj24W9RlWPmkIa9zDrTB6+TBRRFQVLaL9k
-	 hGcE5QnSKrAq0TqnM6wpPdh65KniZvC5Gn+9/XFXtvvzurJrqI2w/JP3H7Rl1fmmTs3k+
-	 MXrBS98huN6Uedr7k28loJblQG54USb5UlMRD7W0dtIsjpI5fH5Du4q9Wir8KJIMgmk7P
-	 6AzB5tdKlQGmKDbH33tDoVfLU/ITZsk65T1j/ySskGoNJDPOm9SjP0bOvG7hdBFj3pXIX
-	 vns+csv0kQpJuvEKLQoCUZga3ouux16OtX2szimBYD2BBn4/R9Mx6JCQj7d7PtIVS+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684096;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
+	b=LJvh47aMBTxGd1VvRLDkFd/mYjLJlArmcuR/xeQbxuBBMgvo5CwtdlbsDYJiUGNW3/ea
+	 slHgbrzIjp55IijHd4WvZDoSPxRcRU8EMeAVBBumS8MEhpr763FoQK3niQ6OL2qPRd/VA
+	 l6qvm5qGVcAjqZmJavKSiB9ZgGHGpecfc16kGoqMMy4zTwZH8VSDt4mb+vc86qSW13AOo
+	 PDlGy4B7Eji7Ab5ANCs7k+UzAqBTIdCHgcAiwP0V7INyKEs+6vG9ArAgBA+dV/57OXqL9
+	 fWCKzCu9DUUtbqz/KlHADCpSM+XRbQiM65+6KbOgRLZcuc99qyuhe5Ox3IW/zx2+bmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BNlZdv05;
-	arc=none smtp.remote-ip=91.218.175.133
-Received: from out-133.mta0.migadu.com (out-133.mta0.migadu.com [91.218.175.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8F6606A683
-	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 01:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D8F6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E811606A686;
+	Thu, 31 Dec 2026 02:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BNlZdv05
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=F7oliltyEFfdymr/tgZUxptP12WVqzbtVMlWMa3QiM8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798680960; v=1; x=1799285760;
- b=BNlZdv05F63mbcfi6XaPBpqezaJhnS9ebVQ2mLHpfpmbBic9pd8f+DH//WP0E3fM1I3ywKGD
- PrWvcnO3AQ7/o+Q6QyCdZcxs5DMiyruC2XgkfAW0F9YQ/qElGhfINXGDdd+QdE7COdijtiy9DDj
- jBTOEXdVjDlTj3dXRVG8rZt0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 863e3c042aa99e29;
-	Thu, 31 Dec 2026 01:36:00 +0000
-X-Mizu-Trace-ID: 863e3c042aa99e29
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 09:35:43 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Ricardo =?iso-8859-1?B?Qi4gTWFybGnocmUgKFNVU0Up?= <ricardo@marliere.net>
-Cc: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests: mptcp: diag: Wait for all listeners
-Message-ID: <azWxb0DxK7ybjZzG@fedora>
-References: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9DE1F000DB;
+	Thu, 31 Dec 2026 02:28:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798684096;
+	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LYb6re9cnD+wvT3MkqK1r49MNi/7gFAbvqvc5IWWH/mS0eYl3kIUowTtrfil63opn
+	 YUUL/gm9wBU0qUKCOH/Sxj7/SndI+O48C4PwCKleH/+oWLpsSvMdUriptigjXJIBh1
+	 skD//3CKY+dIwuqnYGkcnf5eN/Y73La51RQqdA5lLMRpBqjCwj+O1WQw1s+jpFg1MP
+	 HtYQNQiFBq4p4JZ/xpe/X11QE/UZsJ7bipd+7brS6zSal5VEkF3whCJml4Qhbj+m3O
+	 R7yuba9eh+aIG/TXc/rm2R/iwYjqWYjrCbQVTfXax6hMutYdQS7gnjAtckQuUszZ9c
+	 GgsjUuOg6SNKQ==
+Subject: Re: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant
+ qlen_notify tests
+From: netdev-bot+sashiko@kernel.org
+To: pikaball@foxmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, victor@mojatatu.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy.Jean@oss.cyber.gouv.fr
+Date: Thu, 31 Dec 2026 02:28:14 +0000
+Message-ID: <179868409497.2435140.15824820272233738375@kernel.org>
+In-Reply-To: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
+References: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,83 +65,190 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230-selftests-net-mptcp-diag_listeners-v1-1-8d1c0549a848@marliere.net>
 
-Hi Ricardo,
-On Wed, Dec 30, 2026 at 05:18:21PM -0300, Ricardo B. Marli�re (SUSE) wrote:
-> The "many listener sockets" check starts 100 mptcp_connect servers in the
-> background and only waits for the last port to listen before counting the
-> listening sockets. The servers are independent processes, so the earlier
-> ones are not guaranteed to be listening when the last one is. On a loaded
-> or low-CPU machine, ss then reports fewer than 100 sockets and both "many
-> listener sockets" subtests fail, e.g.:
-> 
->   31 many listener sockets - mptcp      [FAIL] expected 100 found 88
->   32 many listener sockets - subflows   [FAIL] expected 100 found 98
-> 
-> Commit f05d2283d111 ("selftests: mptcp: diag: avoid extra waiting")
-> replaced a wait for each port with this wait for the last one, since
-> listing all sockets once per port is slow enough on debug kernels for the
-> listeners to reach their poll timeout.
-> 
-> Instead, count the listening TCP sockets with one ss call every 100 ms
-> until all servers are listening, for at most 10 seconds.
-> 
-> This was reproduced in a VM with a single vCPU and CPU load, with 2
-> failures in 10 runs. With the script and three busy loops pinned to a
-> single CPU, the old check failed 1 of 5 runs and the new one passed 15 of
-> 15.
-> 
-> Signed-off-by: Ricardo B. Marli�re (SUSE) <ricardo@marliere.net>
-> ---
->  tools/testing/selftests/net/mptcp/diag.sh | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/net/mptcp/diag.sh b/tools/testing/selftests/net/mptcp/diag.sh
-> index 27cbda68144e..f4773d4c5dfd 100755
-> --- a/tools/testing/selftests/net/mptcp/diag.sh
-> +++ b/tools/testing/selftests/net/mptcp/diag.sh
-> @@ -92,6 +92,18 @@ chk_listener_nr()
->  	__chk_nr "ss -nlHtON $ns | wc -l" "$expected" "$msg - subflows"
->  }
->  
-> +# The servers start in the background, wait until all of them are listening.
-> +wait_listener_nr()
-> +{
-> +	local expected=$1
-> +	local i
-> +
-> +	for i in $(seq 100); do
-> +		[ "$(ss -nlHtON $ns | wc -l)" -ge "$expected" ] && return
-> +		sleep 0.1
-> +	done
-> +}
-> +
->  wait_msk_nr()
->  {
->  	local condition="grep -c token:"
-> @@ -433,7 +445,7 @@ for I in $(seq 1 $NR_SERVERS); do
->  	ip netns exec $ns ./mptcp_connect -p $((I + 20001)) \
->  		-t ${timeout_poll} -l 0.0.0.0 >/dev/null 2>&1 &
->  done
-> -mptcp_lib_wait_local_port_listen $ns $((NR_SERVERS + 20001))
-> +wait_listener_nr $NR_SERVERS
->  
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Does mptcp_lib_wait_local_port_listen $ns $((NR_CLIENTS + 10001))
-needs the same update?
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
->  chk_listener_nr $NR_SERVERS "many listener sockets"
->  
-> 
-> ---
-> base-commit: a522a9955927556602df5ed2d8be68cd72531f16
-> change-id: 20261230-selftests-net-mptcp-diag_listeners-c147c63105da
-> 
-> Best regards,
-> --  
-> Ricardo B. Marli�re (SUSE) <ricardo@marliere.net>
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [Medium] tdc case 7e33 is named 'Nested QFQ agg_dequeue preserves outer
+  active state on inner drop-on-peek', but it never checks that state.
+- [Medium] tdc cases 7e31, 7e32 and 7e33 put traffic-dependent assertions
+  in the 'setup' list ('tc -s qdisc show ... | grep -q ...' at lines…
+- [Low] tdc case 7e33 in tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/qfq.json can pass without reaching the inner…
+
+--
+
+selftests: tc-testing: add qfq reentrant qlen_notify tests
+
+This commit adds three tdc regression tests to qfq.json for synchronous
+qfq_qlen_notify() reentrancy during qfq_dequeue(). Cases 7e31 and 7e32 cover
+drop-on-peek in qfq_peek_skb() with one and with multiple remaining
+aggregates. Case 7e33 covers a nested qfq where qdisc_peek_len() in the inner
+agg_dequeue() drops a trailing oversized packet.
+
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> index c956439298414..4785b1012a2c2 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> @@ -276,5 +276,123 @@
+>          "teardown": [
+>              "$TC qdisc del dev $DUMMY handle 1: root qfq"
+>          ]
+> +    },
+> +    {
+> +        "id": "7e31",
+> +        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
+
+[ ... ]
+
+> +            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
+
+[Severity: Medium]
+What happens to the rest of the test batch if this grep -q in the 7e31 setup
+list doesn't match?
+
+The same question applies to the netem 20: and netem 30: backlog checks in the
+7e32 setup, and to the bfifo 5: 'dropped 1,' check in the 7e33 setup.
+
+When the expected backlog or drop count is absent, grep -q returns 1 and
+prepare_env() raises PluginMgrTestFail. run_one_test() in tdc.py has no
+try/finally around the setup call:
+
+    pm.call_pre_case(tidx)
+    prepare_env(tidx, args, pm, 'setup', "-----> prepare stage", tidx["setup"])
+
+so the exception skips all of this:
+
+    prepare_env(tidx, args, pm, 'teardown', '-----> teardown stage', tidx['teardown'], procout)
+    pm.call_post_case(tidx)
+    ...
+    # Restore names
+    NAMES['NS'] = ns
+    NAMES['DEV0'] = dev0
+    ...
+
+test_runner() then catches the exception and breaks out of its loop, so the
+remaining tests in the batch are reported as skipped.
+
+In multiprocess mode, a worker that picks up another batch would also keep the
+already suffixed NAMES entries. From reading the harness, the next test would
+then derive device names such as v0p1id7e31idXXXX, which are over the 15
+character limit, so device creation could fail as well.
+
+The missing cleanup is existing tdc behaviour, but these checks depend on
+packet timing and delivery rather than on configuration.
+
+Could this state be checked through verifyCmd/matchPattern instead, so that a
+mismatch is an ordinary test failure and cleanup still runs?
+
+> +            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
+> +        ],
+
+[ ... ]
+
+> +    {
+> +        "id": "7e33",
+> +        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
+
+[ ... ]
+
+> +            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
+
+[ ... ]
+
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
+> +            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
+
+[Severity: Low]
+Can 7e33 pass without reaching the inner agg_dequeue() drop it was written to
+cover?
+
+All the pings are masked with '|| true', and the only traffic check is that
+bfifo 5: shows 'dropped 1,'. The 1200 byte packet exceeds the 1100 byte limit
+on its own, so bfifo_enqueue() rejects it whether one or two 1000 byte packets
+came before it.
+
+>From reading the code, with both 1000 byte packets present the drop happens in
+the intended place:
+
+    inner qfq_dequeue()
+      agg_dequeue()            <- takes the second 1000 byte packet
+        qdisc_peek_len()       <- drops the 1200 byte packet
+
+If one of the two '-s 958' pings emits no packet, the drop moves to:
+
+    inner qfq_dequeue()
+      qfq_peek_skb()           <- drops the 1200 byte packet
+
+and the inner agg_dequeue() is never reached. The drop count is still 1, and
+the final match on 'qdisc qfq 2: parent 1:1' still succeeds. In that sequence
+a kernel without the fix would appear to pass too.
+
+Would it make sense to also check that both 1000 byte packets were sent, for
+example by matching 'Sent 2000 bytes 2 pkt (dropped 1,' on bfifo 5:?
+
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc qfq 2: parent 1:1",
+
+[Severity: Medium]
+Does this pattern verify the behaviour in the test name, "preserves outer
+active state on inner drop-on-peek"?
+
+It matches whenever the outer qfq is still attached, so it doesn't show
+whether class 2:1 stayed active. The test would catch the original list
+corruption oops, but a silent loss of the outer activation looks like it would
+go unnoticed.
+
+For example, suppose qfq_dequeue() went back to calling qdisc_qlen_dec()
+before agg_dequeue(), while this recheck in agg_dequeue() stayed:
+
+    else if (cl->deficit < qdisc_peek_len(cl->qdisc) &&
+             cl_is_active(cl)) {
+
+>From reading the code, the sequence would be:
+
+    outer agg_dequeue()
+      qdisc_peek_len(qfq 3:)
+        inner qfq_dequeue()        <- qlen decremented early, now 1
+          inner agg_dequeue()      <- takes the second 1000 byte packet
+            qdisc_peek_len()       <- drops the 1200 byte packet
+              qdisc_tree_reduce_backlog()
+                qfq_qlen_notify()  <- deactivates outer class 2:1
+
+The second 1000 byte packet is then stored in the gso_skb list of qfq 3:, so
+class 2:1 is inactive with a packet still queued.
+
+The later delete of parent 2:1 returns early from qfq_qlen_notify():
+
+    if (list_empty(&cl->alist))
+        return;
+
+so tc exits 0, the pattern still matches once, and the test passes.
+
+Could the test match the qfq 2: backlog after the delete instead? By my
+reading, the working case leaves the second packet held in qfq 2:, showing
+'backlog 1000b 1p', while the regressed case has no backlog there.
+
+> +        "matchCount": "1",
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A%40qq.com
