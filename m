@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704611;
-	b=WrwzhpEIhaWxyxh0oPnvxfQ15RCN+Lt2LW+Xkbwi5xFOGVOAGebmYnNS7y/aRmooXPTp
-	 9MGmC73GwNdX/YVOPsgKqO6YsNrCT9hXHnA10+nE8OMZrUoo+tYYPasyMHbXQ+4tcN1Rg
-	 fbT02KjuxhDMyT9nn9vEoXQkWi2lUL+W/jKlFTom5BOtgDtyBCF09o91PXClVc2BNjoWk
-	 5AhHKhjmdFZc3ufrvEg/d68yfrg8SLvDLw5M1DtTTcUgMlnZ/bLpPu9sB5pCQJSh3at6F
-	 1aWnLBN4VCf20q6+N4iAPs7xLGOzFLKZ4d3Wf7YCDwq30SEXwnZauIf+cj+yL+1gchw==
+	t=1798704624;
+	b=wkGOLT/MgXpL8m/hWqNwie6UhjVOpP9nQweZL7hLsjDO3lyTpGB4pBSkltAj/3DrkKOZ
+	 DMPUGmTM01DWh870xNGbQPoSfoCRrp794qIakV0iQGLOC2QuS2guEqqyYtm89we9IpfiH
+	 gyjB++Yzs8nz6yCi8mqS5ZrVJMVMz/fFGDPhNPO9yCf8Vfkz9rLV2n0kqLMdXTlD2yood
+	 i8zumnhMm1QwQVIi5ZG7QYlpIYjfjK9qeqbMywkD09ydEyti4ZZtKpqsIsEPuwm/m2TM4
+	 TUZ/dABqmBjwOtipTQT18RRhrFzh47e4SfEjmZj8/CoAR7MwD2F/mZkQ7pbvxCnRINw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704624;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RoEl7a4QHNezUYD57aXwV9BXzhJqApQGTlucmGPQUNQ=;
-	b=m72AgX4k/Tbkun/Dpo8YGFtVdW7murJU9irjzhXR9OATQ4LGbzNAYkwR/lZ3L6hTP2rc
-	 kpyLXEqkJE2z+P8kwgBZJ1iNaimM7SduQTd6ARHCQQY9eQ6sBluSzLyPZhAjkkf2tXayY
-	 k/Qb1jwYYWBKBMUPJmOnY12dfvqpyVaex6pCFcCTigQyJpR2CCiOj9hSe53gj+/ovgGPa
-	 Ps1LUwRGwG2soJB0PttXLZFEK1h9QO7bmwipsWbXZ8LEoWwQ8hpZJP7UxRGvvbqS3cQQC
-	 32lhTpWG/SD/T1ALqFpCy7ktU9OQpPmJN7HBc9W4mkuU4+KZHzfou8lS5rLTG5TN+Eg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TojsCz1n5QiXYBa/+bn38FRn7M6TIzr8GpgYl9Uxp94=;
+	b=xo0rKE4/SsUhfjAh/s55cuqYVDrNCNf20e03Z8wikCuFk3C+Q12YLlZMFbp+E5oTcXtl
+	 EdZfdubJVZy8/0kahrlXEooVZuP3pdXJH+wdOp1iFXwfcnBE5caJBycrixLE15MLzZBUC
+	 IA+AiJn7Y5TWijK3zKeVkJjJhcfKVokTLdA6vJLDASBlK1dpU4Nc51Ks3mySepskL7m+b
+	 thxNH/AEWAg9wVx0Nu5U+sqCL4vliiKlRlabfI6BSP/mVCY8YMIeaNo27QDjZJZNZ9bHC
+	 tVrHyDzoF5F/Q+Jo7sTBjzGNlfe8ct+za1lv47+p0Fl1YEqqzkR+y79ScxYpvXst6aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJcWot1O;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HH2FVe6o;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED52606A683
-	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 08:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED52606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5F4606A692
+	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 08:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5F4606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJcWot1O
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a456f1491so4614323eec.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 00:10:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HH2FVe6o
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso17393688eec.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 00:10:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798704610; x=1799309410; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RoEl7a4QHNezUYD57aXwV9BXzhJqApQGTlucmGPQUNQ=;
-        b=BJcWot1OrJQtjYiJZIZJxxAi4pk/H7+8+1hkRzkTjookZrgVrlXdXpL+22+DKCqMlE
-         ERgbdf4k4FbNw1CCJT9+VhABxIBPSfTcWhXY7EmsPhwN4GeW1BADJC7IS95mfPgqxLWs
-         ulOVcdqiE2N/Ood8Rego0zb4EPp4+k83k8Hrk/chON5JLnKuEBGePzWKYoeSOGPVvgbp
-         YTJWPqI3/cayM3KkMlKRVhNNXVkdZjC+K1vKO0dqOBigQbe3y6LnnSfSKczmr8JLzsol
-         1xJjtz8kzLQZRsFvHsbNVyuiJNCZyRFwYvyCngyI8+TJ9hZiLcWz8wN0kTcSTz3dgevs
-         M6aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798704610; x=1799309410;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798704623; x=1799309423; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RoEl7a4QHNezUYD57aXwV9BXzhJqApQGTlucmGPQUNQ=;
-        b=HK5w59cTveSnSNUNhSjfBqljKRVdorkXA0m8H4Sv64r78n4xnT2m9OIYDhXDKmVTWx
-         Pl+pjwxnEx8UkZBmtZ/jHQvZvpRV3Q55gAABEPo4nIKbIZlGHhAOFsPCBX56ERtYN/CY
-         ScwFUbUa5PWSaQfv5F6z7q9LCFLZAVisI0l/dJLRvzRNvYo5++dMI2WphoUm4Y3XMGg4
-         y+AiCLFdiBqxweqDXv0k8HMmGrK45/eV07htBtVJEAT+TF+XMLAM4LOstVYqImNs9Pqp
-         v/W6F6+/TaV5OuSSPDi20dgHHiF/wn5EKWR2yQzap5y70H2l9M8ZVC7aEEmLQ00j1NQY
-         ibsg==
-X-Forwarded-Encrypted: i=1; AL+hErF5KVLQ6atCnbvNyda/kxDrlEjktX0JwGbMLhLO7EUT2BXtyqdOLJpFjlhkKn09eVOsZiJPSPrfIUhYnBWSde8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgy/CCG0YwcpuVM7VNr0QXUKsTrbuSlqRI22TbTg0cWRW4qKMs
-	CKToTUq/aHLV4unGRQy05SY6Jnx7w1qAVRY5wMgwwnIOjxgtW7ej8pr/
-X-Gm-Gg: AZFdTZepsxPIBThuFTLY+h7MHF4kZ2+1zJgSTkaMRytFcCtWGJuFsHMy3QB6qukcyqt
-	jKA1i5GBhPJeLKY5A24+izt6xavMXPbtbgPhbO/2szQ9AJPsB6mzve4DhkWWwhgk8gBKcisWQtE
-	0Bp1CJcH/dMY3AIp2N+nXzcVyGpf/p4NF/5GmBVxaFuNTeK+oFz4PhrNP2GoD4QdFEx9OtTFvce
-	Zuryojalvq7RkSK9ShwgsIC/dbFrBWKUUvY0boWnrljmWNm7wji9Y55yhAyGWgewfvgW/SjxCDe
-	cS9NjH6ugXcIiYxX48OBpDQVluoXIXBWwBG/E/fDC2luY/GQwFPbh3Gy2YdFXzma9t1c2NvwiV0
-	qj60mIdZfh/M6xhyknP3aKcFDuy/HHg/eBw3cqRr66RCMWoiFU5s1QaPsFV0+7PuHNR7Z3j4inC
-	IxGOe72fpgdl7aaRxc8JBU7ncNPGtP9OQ/h26RUJD/czqxyUxRbg4k49hZtH6nbqPhbdNAk/dRN
-	PLrH2+ixw8yvKwhfAZrmuH0Ts4TrIs4/1JDseuUylTxXNO7UuU4wrzui5bH4dEAxUJ4ayUuTXDd
-	LLQjJWPinaZXbgDDZ2F1wmGAT8MrEWgcBSkZrF2x4GqVIfIes+V9Vv60BwdYoVJZzQY0l/gBrTv
-	9IMjAL84epHe/3OYtjV4GKL04LYVN5E1N81/hYB7j4gd8lyyYeh9s
-X-Received: by 2002:a05:7300:5b88:b0:38a:b324:3aac with SMTP id 5a478bee46e88-38b1830a543mr41672769eec.20.1798704610187;
-        Thu, 31 Dec 2026 00:10:10 -0800 (PST)
+        bh=TojsCz1n5QiXYBa/+bn38FRn7M6TIzr8GpgYl9Uxp94=;
+        b=HH2FVe6oLFp6mvBSZkxiKWI9tzfg1COHy+2l3aG2emdQi7FP3U5fRtZR10H/+AHY+7
+         CiyJlsM/g7f5xeGYJpK2Fmf17UtHKYvyUesaGwOOgJTNg2Eysqu1M/B3BARqaKF0Ub2b
+         BT9fuvL2QAkq02OyJ06RfQK7ZspOTrUWSwjL/VG6wrpnWhKes5rSJ6gCNgZpQslmp7Xq
+         o5rpcbWA1ZbtToAj97uYovNAYbp4xzDppmgcCVxRCmOpbwpPU3v/T2hoZ7xw/vdVSK7t
+         MNVUWobLlmZFe2FqGISj885qhBIzEoG7O5BU5KVYeB6nIJ48aQux7hbf8yQ0sh0Qencb
+         cM8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798704623; x=1799309423;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TojsCz1n5QiXYBa/+bn38FRn7M6TIzr8GpgYl9Uxp94=;
+        b=Kz+VhtQme8y0P33wTSG7q+MJOajpLd8/uIIUDtGlkoD8RxVDRCEfkxGcx9RqcXdOMV
+         kc5aVeIijSpCdanyczbYG36a+5kVQ7CNHjCpVcvwG9VNEV9qMzYd2pZHTdHIiW59zCIx
+         V+c4m/FxrslmvffomjgMpizdVx2mfqEL0lxVyOzCT0kaanyEHtf5Ol1Plo0IWIoSXf8R
+         +4dmpzZnYtHLAW0TBhFIbYLRKa8aB8MKBR8db8abphNlsOF/eyU87UyjZ+3bgkkh2gE/
+         W9289dSkfUI/mStohNYrCGVB0UlMlvZHSCHghmfRbfSYD/BNTMrJO8MXk6ZPEkcvybUC
+         6opw==
+X-Forwarded-Encrypted: i=1; AL+hErFrf9fdtyH+OvCvtYEC/5JwwMes98y+Dls1LNMjGq8nptgg/GjysWSoHYD37Hs7K08QPamR01YwkvCsYQNirtg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEz5kZtu57RkgxPXzPCAGcKOYbq3ZjDiuX/KRL0YMCIVWTBVi9w
+	T1ZP2BzL40FsCeUnzbsKdyXpSe5+TWMB/Ztgw3RrLFzHiIS9YjDBhwvG
+X-Gm-Gg: AZFdTZeoZDREhQnlT5duHwMwhSy+4zRcCEhVNKvz348NFxkxFcjmliZG13JwV2sZGpf
+	gUBxCMkG0rTJ4EpTmM9iAKd1c8vTRPEKjHT9skASbs/W7Ig+BVrlD9eyjRZhDK5n8tAZtBwCqFY
+	+bA8/xJebbCDSxrOJyDvymlhpDt+M9ojNrMcoQI8R79NVubJL7k9tCbWaxmKZxNEhr9wLLg7xmE
+	9oT5nYPDny+9LvBH9n0JFx28sltYZK99XWyCDpfHMS6so8T7vk9VjJFWEwi9zBYOzlgDFd2CetG
+	s5l0mrtq7eu7tL55bW7Gi6SFcgyLbH6OuOvSJcsocMszcbZYnrBoFGEN83AGcnuAkMUEyRJIit0
+	XHETE24QVWiSb8gekKArGSvw2QO/BNn7Cw/1AR9dX+YFRy6OiRJgqOLsvkfl/RnCrSqt2Tf6MAF
+	ncluCmPkaMDFRpky67FzdPNQulSSMgArnynPetAPZdcFqUUwcXg4mym7QKyAFsPLxvUV05GwOdX
+	4Ev+Ev75jzefEaD7KzonhIUNO2AfFTc3XAFvwdLD1g+2oWq8vHlH6lbo+gUMavqPkRhhdaBI5XI
+	aIQJjSHmGsXki4+5Rku7oCXVbV2wosZXlqA+4iNNaggvl8cWcRn4SWdrofSFn3G4szPJ00CZjt4
+	yvoz+KhKGx1EJgVmfTpoJtFcTQPbFD7A=
+X-Received: by 2002:a05:7301:e81:b0:38a:7078:1c21 with SMTP id 5a478bee46e88-38b277ea270mr46967948eec.20.1798704622904;
+        Thu, 31 Dec 2026 00:10:22 -0800 (PST)
 Received: from sohail.tailed9083.ts.net ([2406:7400:125:ed4:e521:96be:848:1c81])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm59332968eec.9.2026.12.31.00.10.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm59332968eec.9.2026.12.31.00.10.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:10:09 -0800 (PST)
+        Thu, 31 Dec 2026 00:10:22 -0800 (PST)
 From: Mohammed Sohail <mohd.sohail.biz@gmail.com>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -90,10 +91,12 @@ Cc: dsahern@kernel.org,
 	horms@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 0/2] icmpv6: Keep echo replies in the ingress VRF
-Date: Thu, 31 Dec 2026 13:39:49 +0530
-Message-ID: <20261231080951.172391-1-mohd.sohail.biz@gmail.com>
+Subject: [PATCH net 1/2] icmpv6: Keep echo replies in the ingress VRF
+Date: Thu, 31 Dec 2026 13:39:50 +0530
+Message-ID: <20261231080951.172391-2-mohd.sohail.biz@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231080951.172391-1-mohd.sohail.biz@gmail.com>
+References: <20261231080951.172391-1-mohd.sohail.biz@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,19 +108,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+An IPv6 echo request can arrive through a VRF and reach an address
+assigned to lo outside that VRF. As reported in kernel Bugzilla
+222148, the reply can then leave through the main routing table.
 
-Please review this fix for kernel Bugzilla 222148. A ping can reach a
-local IPv6 address through a VRF, but the reply can leave through an
-unrelated interface in the main routing table.
+For an L3 master, icmp6_iif() uses the device from the destination
+route. That device can be lo, so the reply loses the ingress VRF.
+Use the master ifindex for replies that do not need a scope ID.
+Keep the existing interface selection for link-local destinations
+and the special handling for ::1.
 
-Patch 1 keeps the VRF for replies that do not need a scope ID. Patch 2
-tests the case where an explicit rule permits local delivery.
+Reproduce this with a veth pair between two network namespaces.
+Put the receiving end in a VRF and the target address on lo. Keep
+the local rule ahead of the VRF rule. Route the sender prefix via
+a dummy device in the main table and via the veth in the VRF.
 
-I used an AI coding assistant to investigate the public report, draft
-the fix and selftest, run targeted tests and prepare this series.
-The tests used User-Mode Linux at f69035c81d74 before and after the
-fix. The affected files match net/main at 32e1a480465c.
+On unmodified User-Mode Linux, one ping incremented the dummy
+device's Icmp6OutEchoReplies counter and timed out. With the fix,
+the counter stayed at zero and the sender received the reply.
+The new selftest case passed in isolation. The full networking
+selftest suite was not run.
 
-Thanks,
-Mohammed Sohail
+Fixes: 24b711edfc34 ("net/ipv6: Fix linklocal to global address with VRF")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222148
+Cc: stable@vger.kernel.org
+Signed-off-by: Mohammed Sohail <mohd.sohail.biz@gmail.com>
+---
+ net/ipv6/icmp.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
+index 7bba9d393295..cc2b816075ec 100644
+--- a/net/ipv6/icmp.c
++++ b/net/ipv6/icmp.c
+@@ -999,9 +999,15 @@ static enum skb_drop_reason icmpv6_echo_reply(struct sk_buff *skb)
+ 	fl6.daddr = ipv6_hdr(skb)->saddr;
+ 	if (saddr)
+ 		fl6.saddr = *saddr;
+-	fl6.flowi6_oif = ipv6_addr_loopback(&fl6.daddr) ?
+-			 skb->dev->ifindex :
+-			 icmp6_iif(skb);
++
++	/* Keep the ingress VRF unless the reply needs a scope ID. */
++	if (ipv6_addr_loopback(&fl6.daddr) ||
++	    (netif_is_l3_master(skb->dev) &&
++	     !__ipv6_addr_needs_scope_id(ipv6_addr_type(&fl6.daddr))))
++		fl6.flowi6_oif = skb->dev->ifindex;
++	else
++		fl6.flowi6_oif = icmp6_iif(skb);
++
+ 	fl6.fl6_icmp_type = type;
+ 	fl6.flowi6_mark = mark;
+ 	fl6.flowi6_uid = sock_net_uid(net, NULL);
