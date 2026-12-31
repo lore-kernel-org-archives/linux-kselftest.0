@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705613;
-	b=p1uKzkZhGllwBf4gC0SQvJFENE4pD9m20ueFr3A0YgbvGoRqD1MOg9N4snHGa0sbeHA0
-	 /mocXm4EgscVKeBts+AbDj+J2aXCoIxHAmlX1rZbJwIEGa/galzmyWSZug7uorFujRDEq
-	 +sgRB1vLbWx02NZFuKgHP7LgjiEdnKudOzj7uiGCl1nyPZMbQmEAhZxUOTmKtlKvE7IP6
-	 9+B8IoJtHEgjVD4BEZjxmw30Mz8fDyn42HvXion6Z3N5qNuuBrJl6vhIgYzetibOYH3cZ
-	 dxisInRpnx+j/9c8lKYoHq1C20iKqQmd+sVPj/u4D17qd3Yo0S7vxN+izx1ZMWIoItw==
+	t=1798708998;
+	b=IzUxLgxE+msWJ/sQoJHM9HqqD5ffQHfzSY2bra7d5g/56EY97P/8R8Z8h25WAS/furtM
+	 La3NIbqP2nssI6TsIdacULPLox341BHEukfCcjzOpplsAtcZtbPn7feGrcxYryQqVioZl
+	 x47BQfd0jKFFeMSPNWQHblbnY5HU/elRPu/JEiOWeH5DBVljDPKVb44HIjDywVYl6LQSa
+	 S8htRRivHq3XbCfHB0wDFuCwuwhIDdq+HFjbaVDdu1kmC3iW69mrWC3yQ1nvQHMrlus2R
+	 tsiiTyYxaOdyqwex8qMIyQEjfh3CTAHNQJvdakQjBZk5IIcWhO2tBVqzKOCx/dhv25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705613;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
-	b=u0Ce2TMPQxBdaKS1Y91i7zYo07dvj4T12YghXD5hWcT5i8Xif1bbujKlRXU2Rm7K0dDT
-	 pSlaOuWleLlZ2M5CCTKuBB5fad5+oRalkXwhqyIHBTvT8nleZzmXYGdW3OQl3wFrZFk8Q
-	 UcAeDbqGS8srfqS5NMAt5NF3Cp94wJMneM/3avOHb2AjoclYLz46tGOMZmx1hDMlgcAp9
-	 3jn3ebLwVfMNYah596RTsY/XRYh3SYRiUFznAhemRdyYXk+Ph/yPCF7FkKMkNOmn6YQge
-	 /JE8mxwCm1GfJuDbtQ1vttf2k6JbJ1tlYYCORgRTVlL45oVZkCwVI+lIBfR3dlNFGng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=OHXOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=;
+	b=EIA9tKG14CAfwwfhnHO2AbbVYJS6i6Pw20iwVObq3zYpxSwNLNAWfg65OmPhfWMnBQ6h
+	 jYBYRiQb2dzhT+1pKZl6srrf4aq52m3NyPBaIGb4d9su8C7tXfb7Y4mPHIv5vlHIoMXgI
+	 6092wbZpagcYAlASPkC3JKXFqQrjOSMNdyiUpka/cwZKlOpH8aR/Fcjf0G8F0LytIW19A
+	 lZM/pGuBZsHGaIiYSeJqZ+rZMxfEn2yl79ktb+qFJ2c80S5UsLxrpSPXv9kKJXFgtKBOj
+	 2GMzVbKnOeQYq+KLKFZOeVk4qelx1pnBru6VTVLDD44/fg2oUJMw7+EWupo3sfWTT5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CEC606A683;
-	Thu, 31 Dec 2026 08:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B9E606A31F;
+	Thu, 31 Dec 2026 09:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B9E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229811F000E7;
-	Thu, 31 Dec 2026 08:26:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705613;
-	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=atL0bYjf7eaZhwZaQWMpf853vYmBw1lkUw362XMZwDOfYUhta1lSEpAHi0+Nh2YWk
-	 Y8V6Yqob4sb+VlgCn5sNDuT+yReAz6zw+iCn4Xf74zTYouGFyQ5DSVIoPjbFoAYwQ9
-	 GOXcP/8vhOO4p+qB5iLVtH3rCloP4y1FDkZVEXu1htgIkAcTGzGBWqxT1DcDNpO+fe
-	 1ok5p72Bzvie+NiNgvB/6+WVF1AjbaSc8EXLRQXimqZC5vhE5e+F8/WTpziqcbWRgd
-	 sbkhFo1wjEvvsyjn1BBmC5a+1T482zeOqm4mmEjy/0lgbZXvUUXPHajnD3aXhKnVn5
-	 BLyCbAgcM5O/A==
-Subject: Re: [PATCH ipsec-next v4 3/3] selftests: net: xfrm_state: test TCP
- GSO forwarded into an SA
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, shuah@kernel.org, cratiu@nvidia.com,
- z2ad0nam@gmail.com, antony@phenome.org, lucien.xin@gmail.com,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 08:26:51 +0000
-Message-ID: <179870561167.2435140.11844356761581139984@kernel.org>
-In-Reply-To: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
-References: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=OH
+	XOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=; b=neIcERmEXoaJCWSmA8
+	5REQTLgUAm95EiEwKSmlVSn/xEwjcaG8hX2oDBad+q69bvxYjigKsDJY+0Zwk2mD
+	j7SF5CqgX+0Tuw2ATI/7bbb4iJvfgARIk3e0NHZHD08bfirFJevv1ZnOmp4ObQ6C
+	Fjk4i6jfAhg/f4SWUu+fziugQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3LwDQHjZrjO_PFw--.55515S3;
+	Thu, 31 Dec 2026 17:22:27 +0800 (CST)
+From: Linkui Xiao <xiaolinkui@126.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	sd@queasysnail.net,
+	horms@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	xiaolinkui@kylinos.cn,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net v4 1/3] vlan: fix MTU limit and propagation over macsec
+Date: Thu, 31 Dec 2026 17:22:18 +0800
+Message-Id: <20261231092220.3157792-2-xiaolinkui@126.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261231092220.3157792-1-xiaolinkui@126.com>
+References: <20261231092220.3157792-1-xiaolinkui@126.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,322 +72,201 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3LwDQHjZrjO_PFw--.55515S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW5AF17AFW5WryxXrWxXrb_yoW3WrWrpF
+	W0kF9rKrWktasY9F1v9w48WF1Fqw4kJw4IkrnYy3WFk3y5XFyfZrW0ga9xGFy8ZFWvyFy5
+	tFsrZr4DKF4DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UVrWwUUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlBMk+ms2HtOkVQAA34
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1 (1)
+vlan_dev_change_mtu() and vlan_newlink() compute the largest MTU a VLAN
+may use over its lower device as real_dev->mtu - VLAN_HLEN when the
+lower device cannot offload the VLAN header (macsec). The subtraction
+is unsigned and does not saturate.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+macsec sets min_mtu to 0 and macsec_change_mtu() only checks the upper
+bound, so the lower MTU can legitimately end up at or below VLAN_HLEN:
 
-New issues:
-- [Medium] In tools/testing/selftests/net/xfrm_state.sh, vxlan_gso_ipv4
-  and vxlan_gso_ipv6 can report PASS when no VXLAN tunnel exists.
-- [Medium] esp_gso() in tools/testing/selftests/net/xfrm_state.sh
-  requires tx_dropped on s1's eth0 to be exactly 0.
-- [Low] selftests: net: esp_gso_check() skips built-in ESP offload
-  without modprobe
+  ip link set macsec0 mtu 2
+  ip link add link macsec0 name v type vlan id 10
 
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but it affects the
-  new cases.
+v then gets MTU 4294967294 (0xfffffffe), above its own max_mtu of
+ETH_MAX_MTU, and "ip link set v mtu 9000" passes the -ERANGE check as
+well. Both values were confirmed on an unpatched kernel.
 
---
+The automatic MTU shrink propagation does not enforce the limit
+either: vlan_device_event() only schedules VLAN_WORK_MTU when
+vlandev->mtu > dev->mtu, and vlan_dev_work() clamps to real_dev->mtu.
+For a macsec lower device that target is rejected by
+vlan_dev_change_mtu() with -ERANGE, the error is ignored, and the VLAN
+device keeps an MTU that the lower device can no longer carry,
+blackholing full-size packets:
 
-selftests: net: xfrm_state: test TCP GSO forwarded into an SA
+  ip link add lower0 type dummy
+  ip link set lower0 up mtu 1500
+  ip link add link lower0 name macsec0 type macsec encrypt off
+  ip link set macsec0 up
+  ip link add link macsec0 name vlan10 type vlan id 10
+  ip link set vlan10 up
+  ip link set lower0 mtu 1400
+  # macsec0 clamps to 1368, vlan10 stays at 1464 instead of 1364
 
-This commit adds four cases to xfrm_state.sh in which gateway s1 forwards a
-TCP GSO stream into a BEET SA or, after VXLAN decapsulation, into a tunnel
-mode SA. A case passes when b receives all data, s1 eth0 reports no tx drops
-and the average packet counted by the SA is larger than the MTU. It also
-enables CONFIG_INET6_ESP and CONFIG_INET6_ESP_OFFLOAD for the IPv6 cases.
+Add a vlan_max_mtu() helper in vlan.h that performs the
+netif_reduces_vlan_mtu() check and saturates the subtraction at 0, and
+use it in vlan_dev_change_mtu(), vlan_newlink() and both propagation
+paths, so all four sites compute the limit the same way. A VLAN
+created over such a macsec device gets MTU 0, oversized manual MTU
+changes are rejected with -ERANGE, and the propagation paths clamp to
+vlan_max_mtu(real_dev) whenever the VLAN MTU exceeds it.
 
-> diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
-> index f6c54a6496d71..3b1b51669ec6d 100755
-> --- a/tools/testing/selftests/net/xfrm_state.sh
-> +++ b/tools/testing/selftests/net/xfrm_state.sh
+When the macsec MTU drops to VLAN_HLEN or below, the saturated limit is
+0, which is a valid VLAN MTU: vlan_setup() sets min_mtu to 0. Clamping
+existing VLANs to 0 keeps creation, manual changes and propagation
+consistent, and preserves the pre-existing clamp-to-0 behavior for a
+macsec device at MTU 0. Lower devices that do not reduce the VLAN MTU
+keep following real_dev->mtu, including down to 0.
 
-[ ... ]
+The limit enforcement and the propagation paths are changed in a
+single patch on purpose: converting only vlan_dev_change_mtu() first
+would make the propagation clamp fail for macsec MTUs 1 to 3, which
+used to succeed through the wrapped limit, leaving a bisection window
+with an oversized VLAN MTU.
 
-> @@ -390,6 +399,40 @@ setup_xfrm_mode() {
->  		sel src "${s1_src_net}" dst "${s1_dst_net}" dir in
->  }
->  
+The netif_set_mtu() return value in vlan_dev_work() stays ignored:
+with the propagation paths and vlan_dev_change_mtu() computing the
+same limit, the -ERANGE failure described above can no longer occur.
+A clamp can still fail silently, e.g. when a notifier vetoes the change
+(netif_set_mtu() only logs errors that carry an extack message), and
+the VLAN then keeps its old MTU as before. Do not add a print here: an
+unratelimited one could be triggered repeatedly from userspace. Update
+the VLAN_WORK_MTU comment to match the new behavior.
 
-[ ... ]
+Both issues were confirmed with the reproducers above on an unpatched
+kernel. The fix was developed with the help of an AI coding assistant
+(Codex CLI). Build tested; the selftest in patch 3 covers these cases
+and fails on an unpatched kernel.
 
-> +vxlan_add() {
-> +	local ns=$1
-> +	local laddr=$2
-> +	local raddr=$3
-> +	local addr=$4
-> +
-> +	run_cmd ip -n "${ns}" link add vxlan0 type vxlan id 1 dstport 4789 \
-> +		local "${laddr}" remote "${raddr}"
-> +	addr_add "${ns}" "${addr}/${prefix_len}" vxlan0
-> +}
-> +
-> +# a reaches b through a VXLAN tunnel to s1, b answers past it.
-> +setup_vxlan() {
-> +	local a="${prefix}${s}1${S}1"
-> +	local s1="${prefix}${s}2${S}2"
-> +	local net="${prefix}${s}10${S}"
-> +
-> +	vxlan_add "${NS_A}" "${a}" "${s1}" "${net}1"
-> +	vxlan_add "${NS_S1}" "${s1}" "${a}" "${net}2"
-> +	run_cmd "${ns_a[@]}" ip route replace "${dst_net}" via "${net}2" src "${a}"
-> +}
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+Closes: https://lore.kernel.org/netdev/179854006632.2435140.7600000369400430933@kernel.org/
+Fixes: 18d3df3eab23 ("vlan: use a valid default mtu value for vlan over macsec")
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+---
+ net/8021q/vlan.c         |  7 +++++--
+ net/8021q/vlan.h         | 12 +++++++++++-
+ net/8021q/vlan_dev.c     | 13 +++++++------
+ net/8021q/vlan_netlink.c |  3 +--
+ 4 files changed, 24 insertions(+), 11 deletions(-)
 
-[Severity: Medium]
-Can vxlan_gso_ipv4 and vxlan_gso_ipv6 pass when no VXLAN tunnel exists?
+Tested on v7.4-rc6 (x86_64 VMware VM): the four bug-detecting selftest
+cases fail without the fix and all five cases pass with the full
+series. The full selftest output is included below the --- line of
+patch 3, and the manual verification of the legacy ioctl creation
+path in patch 2.
 
-The device, its addresses and the replacement route are all set up without a
-check that they succeeded. The two run_cmd() calls here cannot report a
-failure, because run_cmd_err() always returns success:
-
-tools/testing/selftests/net/xfrm_state.sh:run_cmd_err() {
-	...
-	out="$($cmd 2>&1)" && rc=0 || rc=$?
-	...
-	return 0
-}
-
-run_cmd() {
-	run_cmd_err "$@" || exit 1
-}
-
-If the ip link add for vxlan0 fails, for example because the CONFIG_VXLAN=m
-module is not installed, the route replace via ${net}2 should fail as well.
-setup() still returns 0, so the skip in test_vxlan_gso_ipv4() and
-test_vxlan_gso_ipv6() is not taken.
-
-The route to b that setup_network() installed then stays in place, and the
-stream is forwarded natively into the tunnel mode SA. Plain forwarded GSO
-traffic can meet all the conditions checked at the end of esp_gso():
-
-	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-		[ "${dropped}" -eq 0 ] && \
-		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
-
-Such packets were never encapsulated, so they would not exercise the stale
-inner_protocol handling in xfrm_output():
-
-	/* A removed tunnel leaves inner_protocol set. */
-	if (!skb->encapsulation)
-		skb->inner_protocol = 0;
-
-Could setup_vxlan() return an error when vxlan0 or the route cannot be
-created, or could the case check the vxlan0 rx counters on s1?
-
-[ ... ]
-
-> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
->  	return "${rc}"
->  }
->  
-
-[ ... ]
-
-> +esp_gso() {
-
-[ ... ]
-
-> +	dropped=$(ip netns exec "${NS_S1}" \
-> +		cat /sys/class/net/eth0/statistics/tx_dropped)
-> +
-> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
-> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
-> +	out="${out} s1 eth0 tx_dropped ${dropped}"
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but is
-this summary lost when a GSO case fails with -v or -vv?
-
-log_test_error() calls show_icmp_filter() before it prints cmd and out:
-
-	if [ "$VERBOSE" -gt 0 ]; then
-		show_icmp_filter
-	fi
-	printf "TEST: %-60s [ FAIL ]  %s\n" "${desc}" "${name}"
-	[ -n "${cmd}" ] && printf '%s\n\n' "${cmd}"
-	[ -n "${out}" ] && printf '%s\n\n' "${out}"
-
-show_icmp_filter() runs nft list ruleset through run_cmd(), which overwrites
-both globals. The socat exit code, received size, SA counters and tx_dropped
-value collected here would then only be shown when the test runs without -v.
-
-Would it make sense for log_test_error() to save or print cmd and out before
-it calls show_icmp_filter()?
-
-> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-> +		[ "${dropped}" -eq 0 ] && \
-> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
-> +}
-
-[Severity: Medium]
-Could requiring tx_dropped to be exactly 0 in esp_gso() make these cases fail
-intermittently, even when the ESP GSO code is correct?
-
-eth0 on s1 is a veth device, and veth_xmit() also counts a drop when the
-receive path of the peer returns NET_RX_DROP:
-
-drivers/net/veth.c:veth_xmit() {
-	...
-	case NET_RX_DROP: /* same as NET_XMIT_DROP */
-drop:
-		atomic64_inc(&priv->dropped);
-	...
-}
-
-enqueue_to_backlog() returns NET_RX_DROP when the per-CPU backlog is full:
-
-net/core/dev.c:enqueue_to_backlog() {
-	...
-	if (unlikely(qlen > max_backlog) ||
-	    skb_flow_limit(skb, qlen, max_backlog))
-		goto cpu_backlog_drop;
-	...
-}
-
-Each forwarded GSO packet becomes up to about 45 ESP packets on s1 egress,
-and each of those is queued separately. With the default max_backlog of 1000,
-about 23 full-size GSO packets segmented before the backlog drains would be
-enough to exceed the limit.
-
-TCP would recover and b would receive all 4000000 bytes, but the case would
-still fail on the tx_dropped check.
-
-This comes from reading the code and was not reproduced. Congestion control
-may keep the number of segments in flight well below that limit.
-
-Would a small tolerance, or a comparison with the number of GSO packets the
-SA counted, still catch the BEET bug without depending on queue drops?
-
-[ ... ]
-
-> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
->  	return "${rc}"
->  }
->  
-> +# An SA takes the ESP offload type of its family when it is added, without
-> +# loading the module, so the type must be registered before the SAs are.
-> +esp_gso_check() {
-> +	local mod=$1
-> +
-> +	if ! command -v socat > /dev/null; then
-> +		echo "  socat not found"
-> +		return "$ksft_skip"
-> +	fi
-> +	if ! modprobe -q "${mod}"; then
-> +		echo "  ${mod} not available"
-> +		return "$ksft_skip"
-> +	fi
-> +}
-> +
-> +# a sends TCP as GSO packets and veth passes them on whole, so s1 forwards
-> +# GSO packets into the SA. With the ESP offload type registered, they take
-> +# the ESP GSO path in software, without an offload device. All data must
-> +# reach b through the SA, s1 must not drop packets on its egress, and the SA
-> +# must count GSO packets, which are larger than the MTU of 1500 on average.
-> +esp_gso() {
-> +	local listen=$1
-> +	local connect=$2
-> +	local len=4000000
-> +	local dropped
-> +	local pkts
-> +	local recv
-> +	local pid
-> +	local sa
-> +
-> +	gso_tmp=$(mktemp)
-> +	ip netns exec "${NS_B}" timeout 60 socat -u "${listen}:8000,reuseaddr" \
-> +		"OPEN:${gso_tmp},creat,trunc" &
-> +	pid=$!
-> +	wait_local_port_listen "${NS_B}" 8000 tcp
-> +
-> +	run_cmd_err "${ns_a[@]}" timeout 30 socat -u \
-> +		"OPEN:/dev/zero,readbytes=${len}" "${connect}:8000"
-> +	[ "${rc}" -ne 0 ] && kill "${pid}" 2> /dev/null
-> +	wait "${pid}"
-> +	recv=$(stat -c %s "${gso_tmp}")
-> +	rm -f "${gso_tmp}"
-> +	read -r sa pkts <<< "$(ip netns exec "${NS_S1}" \
-> +		ip -s xfrm state list spi 1 | \
-> +		sed -n 's/^[[:space:]]*\([0-9]*\)(bytes), \([0-9]*\)(packets).*/\1 \2/p')"
-> +	dropped=$(ip netns exec "${NS_S1}" \
-> +		cat /sys/class/net/eth0/statistics/tx_dropped)
-> +
-> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
-> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
-> +	out="${out} s1 eth0 tx_dropped ${dropped}"
-> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-> +		[ "${dropped}" -eq 0 ] && \
-> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
-> +}
-> +
-> +test_beet_gso_ipv4() {
-> +	esp_gso_check esp4_offload || return "$ksft_skip"
-> +	setup ns_set_v4 namespaces network xfrm_beet || return "$ksft_skip"
-> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
-> +}
-> +
-> +test_beet_gso_ipv6() {
-> +	esp_gso_check esp6_offload || return "$ksft_skip"
-> +	setup ns_set_v6 namespaces network xfrm_beet || return "$ksft_skip"
-> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
-> +}
-> +
-> +test_vxlan_gso_ipv4() {
-> +	esp_gso_check esp4_offload || return "$ksft_skip"
-> +	setup ns_set_v4 namespaces network xfrm vxlan || return "$ksft_skip"
-> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
-> +}
-> +
-> +test_vxlan_gso_ipv6() {
-> +	esp_gso_check esp6_offload || return "$ksft_skip"
-> +	setup ns_set_v6 namespaces network xfrm vxlan || return "$ksft_skip"
-> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
-> +}
-> +
->  test_mtu_ipv4_r2() {
->  	setup ns_set_v4 namespaces network icmp_filter xfrm || return "$ksft_skip"
->  	run_cmd "${ns_a[@]}" ping -W 5 -w 4 -c 1 10.1.6.2
-
-[Severity: Low]
-Can this skip all four new cases on a kernel where the ESP offload type
-is in fact available?
-
-esp_gso_check() treats a failing modprobe -q as proof that the offload
-type is missing. However, tools/testing/selftests/net/config builds both
-implementations in:
-
-CONFIG_INET6_ESP_OFFLOAD=y
-CONFIG_INET_ESP_OFFLOAD=y
-
-In that case esp4_offload_init() and esp6_offload_init() register the
-offload types at boot and there is no module to load. modprobe only
-reports success for a built-in module when it can find it in
-/lib/modules/$(uname -r)/modules.builtin.
-
-If that file is not there, for example with CONFIG_MODULES=n or in a VM
-booted from a bare kernel image without the modules directory installed,
-modprobe fails. The same can happen with a modprobe implementation that
-does not look at modules.builtin, such as the one in BusyBox.
-
-beet_gso_ipv4, beet_gso_ipv6, vxlan_gso_ipv4 and vxlan_gso_ipv6 then
-report "not available" and return $ksft_skip, although the software ESP
-GSO path could have been tested. This does not hide a failure as a pass,
-but the coverage is lost on such setups.
-
-Could esp_gso_check() use a second check before it skips when modprobe
-fails? Looking for esp4_offload_init or another symbol of the module in
-/proc/kallsyms might be one way, but init symbols may be gone after
-boot, so is there a more reliable way to detect that the offload type is
-registered?
-
+diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
+index ec9a7cc8afc74..de146e27ba814 100644
+--- a/net/8021q/vlan.c
++++ b/net/8021q/vlan.c
+@@ -415,14 +415,17 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
+ 		}
+ 		break;
+ 
+-	case NETDEV_CHANGEMTU:
++	case NETDEV_CHANGEMTU: {
++		unsigned int max_mtu = vlan_max_mtu(dev);
++
+ 		vlan_group_for_each_dev(grp, i, vlandev) {
+-			if (vlandev->mtu <= dev->mtu)
++			if (vlandev->mtu <= max_mtu)
+ 				continue;
+ 
+ 			netdev_work_sched(vlandev, VLAN_WORK_MTU);
+ 		}
+ 		break;
++	}
+ 
+ 	case NETDEV_FEAT_CHANGE:
+ 		vlan_group_for_each_dev(grp, i, vlandev)
+diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+index 4930e6e861091..a8eae98e11078 100644
+--- a/net/8021q/vlan.h
++++ b/net/8021q/vlan.h
+@@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
+ 	return 0;
+ }
+ 
++static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
++{
++	unsigned int max_mtu = real_dev->mtu;
++
++	if (netif_reduces_vlan_mtu(real_dev))
++		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
++
++	return max_mtu;
++}
++
+ #define vlan_group_for_each_dev(grp, i, dev) \
+ 	for ((i) = 0; i < VLAN_PROTO_NUM * VLAN_N_VID; i++) \
+ 		if (((dev) = __vlan_group_get_device((grp), (i) / VLAN_N_VID, \
+@@ -126,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
+ /* netdev_work events propagated from the real device, see vlan_dev_work(). */
+ enum {
+ 	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
+-	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
++	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+ 	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
+ };
+ 
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 401ae08f16f47..768a8fe1dd19a 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
+ static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
+ {
+ 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+-	unsigned int max_mtu = real_dev->mtu;
+ 
+-	if (netif_reduces_vlan_mtu(real_dev))
+-		max_mtu -= VLAN_HLEN;
+-	if (max_mtu < new_mtu)
++	if (vlan_max_mtu(real_dev) < new_mtu)
+ 		return -ERANGE;
+ 
+ 	WRITE_ONCE(dev->mtu, new_mtu);
+@@ -1096,8 +1093,12 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+ 		}
+ 	}
+ 
+-	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+-		netif_set_mtu(vlandev, real_dev->mtu);
++	if (events & VLAN_WORK_MTU) {
++		unsigned int max_mtu = vlan_max_mtu(real_dev);
++
++		if (vlandev->mtu > max_mtu)
++			netif_set_mtu(vlandev, max_mtu);
++	}
+ 
+ 	if (events & VLAN_WORK_FEATURES)
+ 		vlan_transfer_features(real_dev, vlandev);
+diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+index 8c0c33cff4539..47fdb14fe0866 100644
+--- a/net/8021q/vlan_netlink.c
++++ b/net/8021q/vlan_netlink.c
+@@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
+ 	if (err < 0)
+ 		return err;
+ 
+-	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+-						     real_dev->mtu;
++	max_mtu = vlan_max_mtu(real_dev);
+ 	if (!tb[IFLA_MTU])
+ 		dev->mtu = max_mtu;
+ 	else if (dev->mtu > max_mtu)
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798466594.git.julius%40bairaktaris.de
+2.25.1
+
