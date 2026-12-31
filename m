@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672992;
-	b=KToFt/Lq9+4MSeb6xeo3CGnqM4Nmba7s3cyqcHY+pjBO0Nymr2KgHeE/6OVc0POe/D5a
-	 z9JEJZW+qhcCxL6/aDgx93atU8+X4SF6DybRDxJ8iD8Ad0nvFp+ANVFhJHxfwNnWNgUOI
-	 ofrk2jgUEjG4FNm/kU7zSJWno/C/NIEinMVLisiVEo4MLwdyKSw60b4cHECpeTb3in228
-	 msW1Xlo1o6YRkb49UdpCBpxQdRjMfDYlPkAGFVznNX4TO952Mqaf/mBaXMHGEd8HHjDNi
-	 78uYhc5nv1/q3yD2F/jk5k1p8P9tssUwRuJkU/x6kR4p5+1cXdk1DdrDXPLmM09gNZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-	b=ZzQaQY0jjNffoEwoTEp7A7P5k+a3gWGkThsJ+MU7UOlTkLSRlZXYugQcoxBNmCmoH4zd
-	 25ALV9n6g4+Ljx7Gk0NvHkaPNw1OJxY6acosxPOqMzMJMxekLnjJTQJRn0cZKx05yFww3
-	 Bi0TBToCQlcy8agASRRJOBrYmgZ8OCbG8mMr0wyMxYIZxFK4K4DGCwXUm/DBQ8sV/TvEf
-	 z9EcH4cBCz61HoAgfMPAiEeDjOvrpGwgsRtTtZdZ8dT44Wadoj4vNci1X+40MxGpzMLEs
-	 OLVXoHy0OyZGhP+9tv9g6y1qCZKe6meSyaHQLjINRa8yK6uED5jlWsYawWmcbEryjvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLwRRxpd;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798677354;
+	b=kPR0xX0Cg0UnJaotPCZM3frys5FK+cNXDatUvFcnrs+mF8p7WLBkakENNYIfVcnMRFuV
+	 f6KZK9RgpNPcZMsW72FXS3+oL5vyFJ1m2BjUmzYzhsJn+Z72n9aPeWaB84J6myVqxS9Vn
+	 us7i5smPs5Gomn1hkO0EnJkrHY8LFL4qPsGhbBpi+fjQcFndNRZ3B4JT0NrvJ3M4Yfq9u
+	 nMdcdnpGEWKt3yDQkK0JV9d8KG5V/TvSPfFly6DcvOH2tDZnMOdGZqbjsowALAiYcLx3K
+	 eWNM/y6EdlfU/cFiL/+fZFVugcQcKryyRXHHJpF6mxDCloaQey5SMX+PY3vVePAE3qw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798677354;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
+	b=TETd5qlzLdeDSNxdACKB3Lw7ZBpxI/Lbc0bVMOPoHLxDqJyLSCKGW+YumCBPWFTs6EOm
+	 rjy/ACLA1gIoWPV+olQz5xOW5BFMvyQLisWlJcJIbXey9m3A7K/JTlY/liyX+7VE0XB4K
+	 +fpahvsNOsAdQeaP2W1zmoHWW/gua+O8buDv3stDn2sN0EtMpvhOJ3r0QgSRufTANlKy6
+	 LkgqCGemKUyS9nju9fgN04oWXms84rZNFveZJ67AN1jXolippJx4ddEnJcsor+0t6c/3u
+	 YyWPMUOt3uqjOKxlOPrhwDr4eJlrKyCh5ikUANdFxXpqKzSI6EhkH+1EkRLnk38oQgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7TCDN4A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB29606A68D;
+	Thu, 31 Dec 2026 00:35:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7TCDN4A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798677354;
+	b=Pf0UMSY413z4UgYMB//O/MYIb+Na2//X75R1fHXiDHM0Y03aUPQrCYQ2FhV2NE8hUi60
+	 4QK+r4MbQiiKi5jz3JZaUNvfvgpHV4bb6MOu8WdUjXEZzS1RcjqWBjQAtBio/5p5REvDc
+	 lMnU5qVQs/F06618Mc11NtF2+K6bcP+mxch+TFOTJG5yM6bQtcBw+Uuu+6Ec9NT5BteS5
+	 ViLRYvrq+9RdJVMf+n0voU2DJWG6QidTSzoiModIRZTRx6C6bPXEEb1pGTvydtPrv8oTc
+	 ur935TiIoPryc9skXYDLkxBpSUPrzep4sVORQeRpw/lEu1xEqLCmAYEfElTIVYp+zug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798677354;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
+	b=tVILNVN06pVRJWxOCDF+B+l35VSCsGhsu2NJ+L+CHR+J9FovEfdPhnbxGG7cXhwYylWK
+	 br3vHlUO4nIHcAPzGNGFzAIfhA9fVsesNhjpokAnNEF0Zedmby0NZ2zBLw8x2fSBXCIsL
+	 6K1pdl71mVn+7gDNtuwKzh4dai5fyKhikrXioHm9asxrZmJvNoRMOUAts4Oc9NCOkTr7U
+	 MU64HGko4Z0HpKrjlS98O7sr1Ff4sTY/JGu48TTyYpikgi87Y5asXGjtnfPqNGBVm6ZWp
+	 gvA8eDJN9xKUthdAxEjD/jTi5/yOUdgu7hq68bBIrnyddOXa0R3kUnbmW/0zAsKs1SA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD91606A683
-	for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 23:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD91606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLwRRxpd
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f157907a7dso2780767f8f.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 30 Dec 2026 15:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798672990; x=1799277790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-        b=hLwRRxpdk3yUkCROjN06A/m+4vXdQmE4adVPymI120V+EJbCSlyEpPuX0zlhAGM918
-         2fGNi1h6tgzkC4XatQOTsWrvF4OPGK5Jta2h/tWmAq/I2uNoy0gsRrWGFbxInGYx+ieZ
-         4zC/Ge1KZwtPdo7IDz//l5eRNe6gpUEs8B1YFVdL7fIbfo/UnExtOvA+pTiYTKKth4qH
-         kdf6K/+IjhIKrI+qeXOnnAdDlK4ChmuTyodFk/PmUm6VoziWak0522oEdqdjEIzqD2Pj
-         qsIMyimoM3C6QMwFJEQnkg6eiFDTilR6iLxKGysdxosZbpnDe3Gd54ODVZWlxvWIFWnX
-         YS4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798672990; x=1799277790;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-        b=OtUxVB87+whHvAEHzMCzwYqesu5NlO1vNGw+Quv3iyZt+nQ9qVeja14QxGn8Morhl0
-         hz+vDebusCNYQZsUm5RkaKII72IAi8EjMJxMGRMpKlKryyU8KSJozXdgXbRiEfd6S31l
-         V0bpSCkS5RkGpgTqKQFzNXjzMuNoK0Eq1XeN5DD8WoQeQivrHLNGWzpFs7IzEq7uS2CX
-         md+Po1gyKMbmTiTQ86u6vKH7ki1dU0W0pCOn3QVlGcZcR/SFSzTXlmXrcRZLBWVjn0tK
-         Oht95PRGnT8gFbvKURxdFhBZaiCYEXh7JYGNckBvNhC5QCeEqyrkyNgRFGuOg7El7Bl3
-         o/Og==
-X-Forwarded-Encrypted: i=1; AL+hErGpT9Wpf9pu4NLNe/6e8uWBfFmdLPaOvLst9YEqlxUi6ioSX7ifdwd5fproj7FWCKwXbQRRTW/8SFWuk+4wUjE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJqcrcoxPiiL0QBQC5d7TK2l0TFYWhm5yUjngIbWsr9ET11LQu
-	BWjDykLB2QjDnP3OgXtZYh+mIxCqhVmm45QjTgdKrrhIesHQuK9nbO/m
-X-Gm-Gg: AZFdTZfie03U4QkW+v9MOzBJ0T8nHeW8XZCJgrTmfN8Yi0dNGBgD5UJpe2r+/wRa3FU
-	mdaF0DPFNmERloV/v/8AlNk19+e3qAgG0Q5SyTgIwA+FYJR+HEB4nsMjKom7bSSUcPHgg+74KGE
-	NfOdQWhGmRtXwZLhtV3OX/AlbYKGSGJ+BTjJ+hbk1mXbOvES0dxquOeAEjdYwqp7OfSEBaGCmAF
-	plUeqSHracx6JSOrVTs8Kgens0a8Ha+18vVEKV5hHxHkVsFnawVR0s4N0dCPzMQzyY14NkhUJQN
-	k3S6iiGmGs56l9jaPnVYD3h6ymUfYRmjczDK85D+pfjkUkhVR24mHeqoBrcy0yYRPfalTOMW7H4
-	QkZoaUD5VGCpTf9Vgrz5kHXRm7J3VhJ43p5AtgThXuTE0cKFEfsWXkDMhl/IlBfaLuUgFpNtOzV
-	wEu+nfov5+ZAnmfpDq9gDwz55hPGd5FeJ2rJ+dY9kwVJzZ//rVn0Q4tkIkxsvcautKeqDAJG3y6
-	UehZNGdIMSniuZUFWUCRxZXyU5vdeplWh5nvV3yPNLb2OsvCUTmuPg81VQ1Rapo4d9VqmZvR3A7
-	iUU+Xo1LupgBtAIw2RdJTMvCaK7glJ5kskeYToon0EGprtEQP+GYPPnOpvD0bzaAxuyN6FxZdr7
-	vAcbwr02YXm8=
-X-Received: by 2002:a05:6000:4203:b0:4f1:5165:ec09 with SMTP id ffacd0b85a97d-4f15165ef47mr33490129f8f.30.1798672990078;
-        Wed, 30 Dec 2026 15:23:10 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm7949229f8f.57.2026.12.30.15.23.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:23:09 -0800 (PST)
-Date: Wed, 30 Dec 2026 23:23:08 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>, Willy Tarreau <w@1wt.eu>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] tools/nolibc: reject base 1 in strtol()
-Message-ID: <20261230232308.54fc773a@pumpkin>
-In-Reply-To: <f19d7646-2242-44b4-ac24-38eb659dee96@message-id.t-8ch.de>
-References: <20261230135747.406694-1-danishkhateeb03@gmail.com>
-	<20261230135747.406694-3-danishkhateeb03@gmail.com>
-	<01c6f84d-4b3c-4822-ba27-86cabddf5482@message-id.t-8ch.de>
-	<20261230194131.5193ed64@pumpkin>
-	<f19d7646-2242-44b4-ac24-38eb659dee96@message-id.t-8ch.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7C9891F000DA;
+	Thu, 31 Dec 2026 00:35:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798677354;
+	bh=N04D2Cto48d1AsgjrMHUBAZiZZ8nVnst73Yzyu9iGn8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=g7TCDN4ACbCACabh9mjo10BxoErA5KRnVwnIHQ0Q3nxnQw8m8ZfIdGCOMivNdjOJ6
+	 MVvq4rxVmptWSX5PviVmJD6sXP/iDgj8KbRTZH9f55sEcdiUdKVuRzA/r+W3LK3He1
+	 XoTrjLpa7DJeZxlsM1PKzHEn5NTqi/3INXEN/+j6OFjQ9GXMmgeJtyVODnPQ4V7EvE
+	 Z22rDvEQIEkdFerymESVbSgjqPtnV+ivjzPnJBu/g4rH3tr0meQxPV0akfvVja6ArL
+	 B5S4cINVZj1vxp26r+IpbvWvDT66Ch/ZBoGFrlGO9qKreNYhnVL33HhZboo/ITF8Vb
+	 0/eyOxXnQNfDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F1EEA58CE3;
+	Thu, 31 Dec 2026 00:35:52 +0000 (UTC)
+From: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>
+Subject: [PATCH RFC 0/3] entry/sud: add direct SYSRETQ trampoline dispatch
+ mode
+Date: Thu, 31 Dec 2026 00:35:52 +0000
+Message-Id: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,127 +84,165 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGijNWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI2MD3eLSFN2SosTcgvyczLxU3VTj1ERLE2MLwxRDMyWgpoKi1LTMCrC
+ B0UpBbs5KsbW1AJkDwZNlAAAA
+To: Gabriel Krisman Bertazi <krisman@suse.de>, 
+ Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
+ Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+ Kees Cook <kees@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Elizabeth Figura <zfigura@codeweavers.com>, 
+ Paul Gofman <pgofman@codeweavers.com>, x86@kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Alexander Arnold <alexanderjarnold@icloud.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798677352; l=6461;
+ i=alexanderjarnold@icloud.com; h=from:subject:message-id;
+ bh=vUXDe55jk3pd/FZLWOAbeMFbJLk9yuqJwwZ1a9f33Ps=;
+ b=hTpIy3Z7c3Ri1NECwbmvrpnGQeDWgq/2J/bzew5iu0iC0wHsIH4JRNOTd/BGPxVBP4KtOo2T/
+ ZC+Ko7S5+g4D50tfWNpI+9+UXrnMOGCm51Z+bRfN/tfJV0YH7iNMXdc
+X-Developer-Key: i=alexanderjarnold@icloud.com; a=ed25519;
+ pk=tzFBo81ORhridbhPGaRQw86eHYpxfRuXgYGoQB1JCKQ=
+X-Endpoint-Received: by B4 Relay for alexanderjarnold@icloud.com/default
+ with auth_id=2056
+X-Original-From: Alexander Arnold <alexanderjarnold@icloud.com>
+Reply-To: alexanderjarnold@icloud.com
 
-On Wed, 30 Dec 2026 23:19:46 +0100
-Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
+This RFC series introduces a fast-return user-space trampoline mode for
+Syscall User Dispatch (SUD) on x86-64.
 
-> On 2026-12-30 19:41:31+0000, David Laight wrote:
-> > On Wed, 30 Dec 2026 16:56:47 +0100
-> > Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote: =20
-> > > On 2026-12-30 07:57:44-0600, Danish Khateeb wrote: =20
-> > > > Base 1 is invalid, but strtol() accepts it.
-> > > >=20
-> > > > Also return directly if the base is invalid. endptr is then no long=
-er
-> > > > set, which matches glibc and makes the next fix simpler.
-> > > >=20
-> > > > Suggested-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-> > > > Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> > > > ---
-> > > >=20
-> > > > Notes:
-> > > >     An LLM was used to help with this patch.
-> > > >=20
-> > > >  tools/include/nolibc/stdlib.h                | 4 ++--
-> > > >  tools/testing/selftests/nolibc/nolibc-test.c | 3 ++-
-> > > >  2 files changed, 4 insertions(+), 3 deletions(-)
-> > > >=20
-> > > > diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/s=
-tdlib.h
-> > > > index cccb8922bde7..1d5f2b000266 100644
-> > > > --- a/tools/include/nolibc/stdlib.h
-> > > > +++ b/tools/include/nolibc/stdlib.h
-> > > > @@ -446,9 +446,9 @@ uintmax_t __strtox(const char *nptr, char **end=
-ptr, int base, intmax_t lower_lim
-> > > >  	uintmax_t val =3D 0, limit, old_val;
-> > > >  	char c;
-> > > > =20
-> > > > -	if (base < 0 || base > 36) {
-> > > > +	if (base < 0 || base =3D=3D 1 || base > 36) {
-> > > >  		SET_ERRNO(EINVAL);
-> > > > -		goto out;
-> > > > +		return 0;
-> > > >  	}
-> > > > =20
-> > > >  	while (isspace(*nptr))
-> > > > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/t=
-esting/selftests/nolibc/nolibc-test.c
-> > > > index f8f1c30bf5ff..fa605a84737c 100644
-> > > > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > > > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > > @@ -658,7 +658,7 @@ enum strtox_func {
-> > > >  static __attribute__((unused))
-> > > >  int expect_strtox(int llen, enum strtox_func func, const char *inp=
-ut, int base, intmax_t expected, int expected_chars, int expected_errno)
-> > > >  {
-> > > > -	char *endptr;
-> > > > +	char *endptr =3D (char *)input;   =20
-> > >=20
-> > > This is not explained. I am also not a fan of setting this
-> > > unconditionally for all tests. It is only necessary when the base is
-> > > invalid.
-> > >=20
-> > > What about the following? In its own commit.
-> > >=20
-> > > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/tes=
-ting/selftests/nolibc/nolibc-test.c
-> > > index 1ddbe1dd0619..c5819107a055 100644
-> > > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > @@ -673,7 +673,13 @@ int expect_strtox(int llen, enum strtox_func fun=
-c, const char *input, int base,
-> > >                 return 1;
-> > >         }
-> > >         actual_errno =3D errno;
-> > > -       actual_chars =3D endptr - input;
-> > > +
-> > > +       if (actual_errno =3D=3D EINVAL) {
-> > > +               /* Unsupported base, endptr is not set. */
-> > > +               actual_chars =3D expected_chars; =20
-> >=20
-> > Would it be better to check that endptr hasn't been set?
-> > So set it so somewhere 'random' before the test and check it is unchang=
-ed. =20
->=20
-> It's not required by the standard. So the other libcs used with
-> nolibc-test might not do it and we'd need to account for this.
+Motivation
+==========
 
-Hmmm....
-I've just tried to understand the TOG version of the definition
-(https://pubs.opengroup.org/onlinepubs/9799919799/functions/strtoul.html)
-As usual it is as clear as mud.
-(The cpp version is even less useful.)
-EINVAL for an invalid base was added for issue 6, but it looks as though
-that change was agreed at about 7:30pm and the restaurant closed at 8pm
-(been there...).
+A lightweight user-space syscall thunk alternative to SIGSYS delivery
+was discussed when SUD was originally introduced, and postponed for
+later work. Today, every trapped call still delivers a SIGSYS signal,
+building a full signal frame (xsave of vector registers) and requiring
+an rt_sigreturn syscall (xrstor) to resume. Across architectures, this
+signal round-trip makes trapped syscalls roughly 100x slower than
+native Windows syscall transitions.
 
-The MSVC docs say:
-If no conversion can be performed (no valid digits were found or an invalid
-base was specified), the value of strSource is stored at the location that's
-pointed to by endptr.
-(But only mentions ERANGE, not EINVAL.)
+In discussion with Wine developers (Paul Gofman), three concrete
+upstream motivations highlight why closing this gap matters:
 
-It would definitely be safer to set *endptr to the start of the string
-when the base is invalid - since most code won't check for an error and
-may well blindly dereference it later on.
+1. Real-world Proton regressions from direct/invalid syscalls:
+   Games that issue large volumes of direct syscalls (even invalid
+   ones) suffer severe penalties under SIGSYS-based SUD. For example,
+   "The Finals" experienced a ~120 -> 70 fps drop on Proton compared
+   to only a few fps on Windows before the game reverted the behavior.
+   A general kernel trampoline handles arbitrary and invalid syscalls
+   without needing per-syscall user-space shortcuts.
 
-So unless you think the standard mandates that endptr be unchanged when
-the base is invalid I'd continue setting it to the start of the string.
+2. Exact hardware syscall stub bytes on ARM64EC (CEF / MS Edge):
+   On Wine arm64ec, ARM builds of Chromium/CEF and MS Edge currently do
+   not work without sandbox-disabling workarounds because they expect
+   exact syscall thunk bytes containing a real `svc #n` instruction.
+   Emitting real `svc #n` instructions is not performance-feasible
+   through SIGSYS today, but becomes practical with a lightweight
+   trampoline dispatch mode. This RFC implements x86-64 first while
+   keeping the UAPI and generic kernel hooks arch-agnostic so arm64
+   can adopt the same interface in a follow-up series.
 
-David
+3. Future-proofing x86-64 ntdll syscall thunks:
+   Wine's legacy non-SUD x64 syscall path skips emitting a real
+   `syscall` instruction in ntdll thunks. As software increasingly
+   validates exact syscall thunk bytes, having a low-overhead SUD
+   trampoline lets Wine emit real trap instructions consistently.
 
->=20
-> > David
-> >  =20
-> > > +       } else {
-> > > +               actual_chars =3D endptr - input;
-> > > +       }
-> > >=20
-> > >  =20
-> > > >  	int actual_errno, actual_chars;
-> > > >  	intmax_t r;   =20
-> > >=20
-> > > (...) =20
+Design Overview
+===============
+
+1. New prctl mode (PR_SYS_DISPATCH_TRAMPOLINE_ON = 3):
+   Accepts a 48-byte arch-agnostic configuration struct specifying the
+   filter flags (EXCLUSIVE or INCLUSIVE), selector pointer, per-thread
+   saved_rip/saved_rflags output slots, and user-space trampoline_rip.
+   Task state resets cleanly across fork(), clone(), and execve().
+   PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG / SET adds an extensible
+   48-byte v2 struct for CRIU checkpoint/restore while preserving the
+   existing 32-byte ABI.
+
+2. x86-64 SYSRETQ trampoline path:
+   Implemented out-of-line in arch/x86/entry/sud.c. On an intercepted
+   64-bit syscall, the kernel rolls back orig_ax to ax, writes the
+   post-syscall return RIP and saved RFLAGS into the per-thread TLS
+   control block, clears *selector = SYSCALL_DISPATCH_FILTER_ALLOW,
+   clears orig_ax to -1 so pending async signals cannot corrupt
+   trampoline_rip with -ERESTARTSYS (RIP -= 2), leaves sd->on_dispatch
+   set so syscall_exit_work() suppresses spurious unpaired
+   PTRACE_SYSCALL/audit/tracepoint exit events, and sets
+   regs->ip = regs->cx = trampoline_rip and regs->r11 = saved_rflags
+   so do_syscall_64() exits directly via hardware SYSRETQ with all
+   syscall argument registers (RAX, R10, RDX, R8, R9) and live
+   FPU/AVX/AVX-512 state intact.
+
+3. Safety fallbacks to standard SIGSYS:
+   The fast path transparently falls back to normal SIGSYS delivery
+   whenever strict architectural invariants are not met:
+   - Intel CET user shadow stacks enabled on the current task
+   - Non-64-bit CS/SS (IA32 compat), active debugger stepping
+     (TIF_SINGLESTEP / TIF_BLOCKSTEP), or TF/RF flags (does not inspect
+     bit 30 of orig_ax so foreign syscall IDs are never misclassified
+     as x32)
+   - Non-canonical user addresses under active 4-level or 5-level
+     (LA57) paging, NULL/top-guard-page straddling, or LAM tag-only NULL
+     pointers on trampoline_rip, trampoline_tls, and selector_ptr
+
+Verification & Benchmarks
+=========================
+
+- Static & compiler checks: Passes checkpatch.pl --strict with zero
+  warnings or errors; builds cleanly with W=1 on both x86_64 and
+  ARCH=i386.
+- Selftests: Adds 6 new test cases to
+  tools/testing/selftests/syscall_user_dispatch/sud_test.c covering
+  parameter validation, ptrace v2 round-trips, fork/execve resets,
+  live XMM0 preservation across trampoline return, and async
+  SA_RESTART signal delivery. All 13/13 sud_test cases pass under
+  QEMU (0 skip, 0 fail).
+- Performance (QEMU TCG, 20,000 trapped NtQueryPerformanceCounter
+  calls on patched Linux 7.4.0+): Drops per-call latency from
+  41,302.5 ns (SIGSYS + rt_sigreturn) to 1,763.4 ns -- a 95.7%
+  (23.4x) reduction, with 20,000/20,000 direct trampoline hits and
+  zero rt_sigreturn calls.
+- Reference consumer: An open-source evaluation runtime (~50 lines of
+  assembly trampoline glue) and reproducible QEMU E2E test harness are
+  available at:
+  https://github.com/m1m1k4tz/open-gaming-integrity
+
+Feedback on the arch-neutral UAPI struct layout (with an eventual arm64
+backend in mind), ptrace v2 CRIU handling, and CET/LAM edge cases is
+very welcome.
+
+Signed-off-by: Alexander Arnold <alexanderjarnold@icloud.com>
+
+---
+Alexander Arnold (3):
+      entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON core plumbing
+      x86/entry: implement SUD SYSRETQ trampoline dispatch
+      selftests/sud, docs: add PR_SYS_DISPATCH_TRAMPOLINE_ON tests and docs
+
+ .../admin-guide/syscall-user-dispatch.rst          |  50 +-
+ arch/x86/entry/Makefile                            |   4 +
+ arch/x86/entry/sud.c                               | 122 +++++
+ include/linux/syscall_user_dispatch.h              |  19 +-
+ include/linux/syscall_user_dispatch_types.h        |   4 +
+ include/uapi/linux/prctl.h                         |  12 +
+ include/uapi/linux/ptrace.h                        |  25 +
+ kernel/entry/syscall_user_dispatch.c               | 248 +++++++++-
+ .../selftests/syscall_user_dispatch/sud_test.c     | 503 +++++++++++++++++++++
+ 9 files changed, 967 insertions(+), 20 deletions(-)
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-sud-trampoline-e3ea94381d16
+
+Best regards,
+-- 
+Alexander Arnold <alexanderjarnold@icloud.com>
+
 
