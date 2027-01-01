@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835402;
-	b=ym3+i0Htqn2Ka5z9G/pt7qeCidkHHC92cOMzfNPuhVE6LaFR4RkoP1yORGmMpZVg9j5w
-	 jmnWN35iJs1qrHNFJ/G2aY+0Y/ODuYsEeS4QEFmhA+kUW5Bx5SWyPUPQKZRcdLUIbFQ7E
-	 X9ywb2ExBhR6nunIdOwWNC/1xvTFDLerCHvPb4d4FwybSbPZKYDhAwpj6UAKKnobgWVLa
-	 TkmJzxf1KF+bcoUeeOWKHcl+19lEz2DHOSg/Yde1qIIltazMPMvYlqqU1PkjrKIkN6SY4
-	 4h/+yUG12g6UdUHJtBGduZrR3ddjOEyluYM8ZZXbapRvOS4U7oJ0KlSAj69QosqZeTQ==
+	t=1798835405;
+	b=yBrJn69R7aWStDUNCXYFMBAqlU5wrOeB3MKKeClGvZSofpxwEbRb+uMzbqPEgPmEY9D7
+	 BYGXVSDBgIJlDrU9MnRI9JLg9dQU8m+Nt+KddDaeLp3HQ0HapVEKcYZHUocbejAen+4rK
+	 gmMFmMFIw46M2laDzJ+MPG7Qyi5zdH8bq8Q6mjVt8wy9HvJzJuLhe1cUGDII5A1M2ACQ6
+	 6ywYxI+OlpFuR+Bvn6BI/TkUdR7L2J6xZuR6BtGyEDmmyuvkrsfyucLI1swButvjMVrTf
+	 XdIZWCFqs5i9MT/suSm5CUAMTOY6j19DFZrZAmWexzV4AsWIXkjlFncq5xMu3jaIJtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835405;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=8M+eyTrJWuSisr0XIQv1QZKoywVO29vxzqzagCG+ycc=;
-	b=2dV+wS9uNm6h8Gkio+KjHCAttodk9nnWBsIMJ60/N8pm/Onw1ytQNYxonQdXuOyZYzn/
-	 nra0lqvLPC4kJtetbkZQFertqctp/q0ms1YtIhUTGZUdPjx8MkCS2/9X+K85agKdnd/wR
-	 ProbbTzEpWipb4eZMA0261bpi1nPApFlQYqSAo+SIhGzz53hlLftaDuxorV2hBsWx9Jb5
-	 9pqJ5g77MEfuaDMrmYumt9r/HCdcpxttdmJXdHaNEcCX0J/k33iEnwzuWQDpVbQO0I4ce
-	 NZmOkFBL61VQzSnUZWnb2H51ciFlNvqhjG72ZLUmBkL6Chh96iYGdfYDeh3ncrrTCeg==
+	bh=x9/UtxdoCmnpFLsP0awSjP0neZVJnc7fXD/FKkcUcIQ=;
+	b=MdAPWS+O0FmwYbSsbJ9P9M9Qy8Q39b65kht4Hw009c16uORy6ZWbvavOM15uL662x+7z
+	 9CUQAMaxDhSbfXxfLZOIyx+tX6WCovb9KswQR3lvZPZ5AmqAsyWFEbeJmYZTMDxeulA0h
+	 AGNeuCJ/MX+Iwdw9qMXkHRfH2m5MEXjAESiwyM0LjHk1PE2J1SgPdqzRVOVQV+dsm4ELK
+	 4hDFUL6C3Wd8bs06UYYocJazbgWkzmP3PCCDAzQbedb7j5bymWGiPWq4e6zA6elOTxys0
+	 N/TRAA36YFYHsl3j2NKdNxEFw5IVlN8OK8qg/FKpPSvHpdlIZxwheSauMUQ51hvOxZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=KIn2e5Yt;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=PA5gwGur;
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33770606A699;
-	Fri,  1 Jan 2027 20:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33770606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41EE260A2607;
+	Fri,  1 Jan 2027 20:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41EE260A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=KIn2e5Yt
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=PA5gwGur
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835399; x=1799094599;
-	bh=8M+eyTrJWuSisr0XIQv1QZKoywVO29vxzqzagCG+ycc=;
+	s=protonmail3; t=1798835402; x=1799094602;
+	bh=x9/UtxdoCmnpFLsP0awSjP0neZVJnc7fXD/FKkcUcIQ=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=KIn2e5Ytg5/TBRPjID0yQcg+Up929GB/MrxAgj30VFUnY60CzEVLo/Ay+EKLbVFJ8
-	 d+TV3SVBgZntmYVbeib1pXYUgmJGDDFszLWNTShwpIMEa+7ne3O6Ucz0z4n6+WydHl
-	 zLhNZS3TmKaEG4gV3LPKoRXF+YZ9FHbxgd74dvhin0RNrqYKB+vT7x/P9nwrDQFxG8
-	 lYM1BbmGa+d2ehqRGxXdvpGt3fZXN18hOOHwhrOplGZ5X6cLtq2lG51EyxR40PwmBG
-	 rDcxQup423gyeFJI8C6ok3uo8k+XwaIVP+KGNUBoBKugzcvNAAj76Nultm8216tYLe
-	 +k9txUe6pbSag==
-X-Pm-Submission-Id: 4k1FmK5B45z1DDLg
+	b=PA5gwGurOdOTiEdWDhY6FBV0RK+4t9NqPMtNfQniTx/2RTbE21KMJF2iuD7WLthmE
+	 3vsD2WR/L6zM97p9lkjOVsBQhHutTdmp2A+Qb3meliPpoetCGezR2+Y8oewdmr9x+y
+	 XS9cq96poQPJqpYGQWVIYP7mtESapq1fxkc93EF7DlSSVM8xsXz/1XxhI6mYdmJVsq
+	 nW/Xl70dkiPy8NE5P7hPZhkNQhqzrqTTNi/VEKnJE4Psd6aY2I3x1Aa+tYEMeTdkyl
+	 4Yi6fY+JzlyeqUMUiFkLb3T1o8Iglf8ZdtVcHQcJG9H7HMUkYvLdajjHj92JzslzE9
+	 AQ2aWqEBUu5nQ==
+X-Pm-Submission-Id: 4k1FmR502xz1DDLf
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:01 +0100
-Subject: [PATCH v3 02/12] KVM: x86/mmu: Simplify protect_clean_gpte() and
- fold it into its callers
+Date: Fri, 01 Jan 2027 21:29:03 +0100
+Subject: [PATCH v3 04/12] KVM: x86/mmu: Move TDP A/D tracking type to SPTE
+ bits 56-57
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-2-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-4-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,136 +79,83 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4294; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=oOOaHSHZlb2YoB9icK+zS5ky/BfxwSYr0lu4Xib5gyU=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyxPzx/YHraepSQFDvrCpMr8qqusmYKK1nBo
- CLrRH4OUW+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMsQAKCRBgbnKEZUxr
- gpYQD/9zReLxn0EHpljY64Pz5CATDwzb5T8gLfjkAt8SPk1S7cdmbBxmOsCOxQHvnLJfRy2ybNl
- 94uN69dYtOK+/eE5mODLoFQinYeasbaeOels3U1UT28AgGNQ0jaVs3A6rKyEfyVuW41TPHE/w7u
- bRg6sXsTAsueRxIc7nADhEcQTAVnYn+WAVKNLK81yzFjObsZQaJJHbA4mOUEpcW7Y+DIzXUTXNJ
- oATcJvyxXbwv0xYJEz6QxKZA7q2kYpugCbfyrqAjDV5OcW+lDPyyra8q8MW5/abpp36FqJCTVJZ
- BI9XO3yU0ojzM+/hIbjwH0bG9SaQtaeMzVKyKWBhAE5P0jWFcmTRQe9jftwXYJk9heZ4++vvkGX
- +Pb9UqDxzW3psQZ1vgqT1y1DJcf6WlYG4L1E6tw1hFiIwQdVsXLHaei1FED8oAltwBboTdnwmfl
- lJXCoTEhMwAju4HDultm/hiKbh6gOgG798r+UN4hoAsgQ3m9sf4bunZS5tm2Ea2ZGQA734BeBko
- ygnWLjyMfPqGpazHQNKia9uBWI1+t7U1ofoNCSh47l86MASyDpi9sNwJzSrFmO/y9enyOaxcM7F
- k8clwilx1BjQyrJ+4ZgBfS+zwqleM5vGOBw0ZinyzDS4mkR53ehjT97MY/Q2dhhM+kSUICzjljx
- TktflGE5mmkfNfA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2833; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=GfCQ/5RUJWVLpzt0KdYGRcM3ibzoCJwGZdsOF2RndpQ=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyzNHF5gzJpHHwa2/YO4HVP+4Mq61KNfrP+T
+ 5SL5Y1R4aSJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMswAKCRBgbnKEZUxr
+ grNqEACOcZHIv6rHeyyxYlDWaQFMGpdoLCzUoQk9lE4W+iRhsQFXP343pgFL4vyMMGigJBCRbbw
+ 4uJLhv3y0qhBpCEh4iMQLj2tqYjw1vz/OsquypjvBpFFhRqgpL+LAXgRCw7ZCMEmcyNrCpVYdoP
+ /Ho/pd3lAoCWe1GU4zv2qRHlptYBcdHeNwKKdvYzAxEIAjctzUTweBugFwaHudHko1mvbYal/vK
+ +WsViXOLt16i6rNypxvbLSjupLzBtxEzGqJ4Wf8MnounZc+nMF5CGCptVQkcoFNqb+u3UCkN3bD
+ uYz7JNbQEbeQENHlL3Ei2PyuYPHJTiKx14o+ljIWQTEPc2rhpYJRbr1s0Y6JqilS9yr8r5ODsVN
+ f0OCNWdK93lqVncw8LznyX6+u+8lPxhc7fD7w1j6ItgXUSEgp0wCrAGb0ALXErh1WXLNaJb8h5r
+ vcXU2CnmC9+6jS2WnQST2RdH5/IWnzyXqG9c/z1LuZ7Ozi9eQ+2K3w8DjGg0wvVK3+dlKGRFy8U
+ JMymI8jegd21BxOlhorwMVtQ6f2/5Z8v3eJArSm/y0VgTwny4PUyQTyXr5sNl5YSyuBsU7YYqBN
+ cPaMq8PR0jtf900WGKnpcfgNUdnmBJaxlsCCrdntrmH8NumzphtrDa36HEWij53gRyr/Y7okpas
+ Gj/6aahEEZa3IOA==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-FNAME(protect_clean_gpte) removes ACC_WRITE_MASK from the access of a
-leaf gPTE whose Dirty flag is clear, so that the first write to the page
-faults and KVM can set the flag.  It calculates the mask with shifts,
-which only works because PT_WRITABLE_MASK and ACC_WRITE_MASK have the
-same value.
+Bits 60 and 61 of TDP SPTEs hold the type of A/D tracking.  If bit 7 of
+the EPTP is set, the CPU uses bit 60 of an EPT leaf as the supervisor
+shadow-stack permission (SDM Vol. 3C, 31.3.3.2).  KVM needs to set that
+bit in shadow EPT SPTEs to support supervisor shadow-stack control for
+nested EPT, so it cannot hold software state.
 
-Write the condition out in FNAME(walk_addr_generic).  Move the code that
-FNAME(prefetch_gpte) and FNAME(sync_spte) have in common into
-FNAME(sp_gpte_access), which returns the access for the SPTE of a leaf
-gPTE.  Supervisor shadow-stack control for nested EPT will clear a
-second access bit in these two places.
+Move the A/D tracking type to bits 56 and 57, which are unused since
+commit be4e45f360a2 ("KVM: x86/mmu: shuffle high bits of SPTEs in
+preparation for MBEC").  The CPU ignores bit 56.  Bit 57 is "verify
+guest paging" only if the guest-paging verification VM-execution
+control is set, which KVM never does; bit 61 was in the same situation
+with the sub-page write permission control.  The existing static
+asserts against the host-writable, MMU-writable and access-tracking
+bits still hold.
 
 No functional change intended.
 
-Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
+Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/kvm/mmu/paging_tmpl.h | 47 +++++++++++++++++++-----------------------
- 1 file changed, 21 insertions(+), 26 deletions(-)
+ arch/x86/kvm/mmu/spte.h | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 939a10fc1110..f953314efc25 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -106,24 +106,6 @@ static gfn_t gpte_to_gfn_lvl(pt_element_t gpte, int lvl)
- 	return (gpte & PT_LVL_ADDR_MASK(lvl)) >> PAGE_SHIFT;
- }
+diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
+index a65bccb59c83..4d36678000f2 100644
+--- a/arch/x86/kvm/mmu/spte.h
++++ b/arch/x86/kvm/mmu/spte.h
+@@ -22,16 +22,19 @@
+  * - bits 52, 54: saved X-R bits for access tracking when EPT does not have A/D
+  * - bits 53 (EPT only): host writable
+  * - bits 55 (EPT only): MMU-writable
+- * - bits 56-59: unused
+- * - bits 60-61: type of A/D tracking
++ * - bits 56-57: type of A/D tracking
++ * - bits 58-59, 61: unused
++ * - bit 60: the EPT supervisor shadow-stack page bit when EPTP[7] is set
+  * - bits 62 (EPT only): saved XU bit for disabled AD
+  */
  
--static inline void FNAME(protect_clean_gpte)(struct kvm_pagewalk *w, unsigned *access,
--					     unsigned gpte)
--{
--	unsigned mask;
--
--	/* dirty bit is not supported, so no need to track it */
--	if (!PT_HAVE_ACCESSED_DIRTY(w))
--		return;
--
--	BUILD_BUG_ON(PT_WRITABLE_MASK != ACC_WRITE_MASK);
--
--	mask = (unsigned)~ACC_WRITE_MASK;
--	/* Allow write access to dirty gptes */
--	mask |= (gpte >> (PT_GUEST_DIRTY_SHIFT - PT_WRITABLE_SHIFT)) &
--		PT_WRITABLE_MASK;
--	*access &= mask;
--}
--
- static inline int FNAME(is_present_gpte)(struct kvm_pagewalk *w,
- 					 unsigned long pte)
- {
-@@ -207,6 +189,19 @@ static inline unsigned FNAME(gpte_access)(u64 gpte)
- 	return access;
- }
- 
-+/* Return the ACC_*_MASK flags for the SPTE of @gpte, a leaf gPTE that @sp shadows. */
-+static inline unsigned int FNAME(sp_gpte_access)(struct kvm_pagewalk *w,
-+						 struct kvm_mmu_page *sp, u64 gpte)
-+{
-+	unsigned int access = sp->role.access & FNAME(gpte_access)(gpte);
-+
-+	/* The first write to a clean gPTE must fault so that KVM sets the Dirty flag. */
-+	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
-+		access &= ~ACC_WRITE_MASK;
-+
-+	return access;
-+}
-+
- static int FNAME(update_accessed_dirty_bits)(struct kvm_vcpu *vcpu,
- 					     struct kvm_pagewalk *w,
- 					     struct guest_walker *walker,
-@@ -472,9 +467,11 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 
- 	walker->gfn = real_gpa >> PAGE_SHIFT;
- 
--	if (!write_fault)
--		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
--	else
-+	if (!write_fault) {
-+		/* The first write to a clean gPTE must fault so that KVM sets the Dirty flag. */
-+		if (have_ad && !(pte & PT_GUEST_DIRTY_MASK))
-+			walker->pte_access &= ~ACC_WRITE_MASK;
-+	} else {
- 		/*
- 		 * On a write fault, fold the dirty bit into accessed_dirty.
- 		 * For modes without A/D bits support accessed_dirty will be
-@@ -482,6 +479,7 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 		 */
- 		accessed_dirty &= pte >>
- 			(PT_GUEST_DIRTY_SHIFT - PT_GUEST_ACCESSED_SHIFT);
-+	}
- 
- 	if (unlikely(!accessed_dirty)) {
- 		ret = FNAME(update_accessed_dirty_bits)(vcpu, w, walker,
-@@ -589,8 +587,7 @@ FNAME(prefetch_gpte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
- 		return false;
- 
- 	gfn = gpte_to_gfn(gpte);
--	pte_access = sp->role.access & FNAME(gpte_access)(gpte);
--	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
-+	pte_access = FNAME(sp_gpte_access)(vcpu->arch.mmu->w, sp, gpte);
- 
- 	return kvm_mmu_prefetch_sptes(vcpu, gfn, spte, 1, pte_access);
- }
-@@ -970,9 +967,7 @@ static int FNAME(sync_spte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp, int
- 		return 1;
- 
- 	gfn = gpte_to_gfn(gpte);
--	pte_access = sp->role.access;
--	pte_access &= FNAME(gpte_access)(gpte);
--	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
-+	pte_access = FNAME(sp_gpte_access)(vcpu->arch.mmu->w, sp, gpte);
- 
- 	if (sync_mmio_spte(vcpu, &sp->spt[i], gfn, pte_access))
- 		return 0;
+ /*
+  * TDP SPTES (more specifically, EPT SPTEs) may not have A/D bits, and may also
+  * be restricted to using write-protection (for L2 when CPU dirty logging, i.e.
+- * PML, is enabled).  Use bits 60 and 61 to hold the type of A/D tracking that
+- * is must be employed for a given TDP SPTE.
++ * PML, is enabled).  Use bits 56 and 57 to hold the type of A/D tracking that
++ * must be employed for a given TDP SPTE.  Bit 57 is "verify guest paging"
++ * only if the guest-paging verification VM-execution control is set, which
++ * KVM never does.
+  *
+  * Note, the "enabled" mask must be '0', as bits 62:52 are _reserved_ for PAE
+  * paging, including NPT PAE.  This scheme works because legacy shadow paging
+@@ -39,7 +42,7 @@
+  * TDP with CPU dirty logging (PML).  If NPT ever gains PML-like support, it
+  * must be restricted to 64-bit KVM.
+  */
+-#define SPTE_TDP_AD_SHIFT		60
++#define SPTE_TDP_AD_SHIFT		56
+ #define SPTE_TDP_AD_MASK		(3ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_ENABLED		(0ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_DISABLED		(1ULL << SPTE_TDP_AD_SHIFT)
 
 -- 
 2.53.0
