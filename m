@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798788980;
-	b=dHDd0b45LoBAuftPNoHS+aUuAXli3HXCp76lu7bQPBg/5Eb4OOUT/DmvUZj/4uVXGTJq
-	 P4T8i0EJTNZz1kFU/6sRrhYqRi/iuJsYmcoi/IAUCQApCN9+/be6x+2Sls7E2UB7BfRmp
-	 BUjaLF9lXLBNmNvpbQmPhCkkjHpo2dThSq3zFRy7xQ4/jJw9PWQYrL1icKJ+/RavoD9eJ
-	 vlIRGGPtt/56ZMHc2ZKr4uljBECu8Oix0/xmgAKLpyRjWBttbJRH1N2XABGeH7P1jDEjm
-	 Btjmq3R67jpJB6Suaf3jguRMMnBl8cm+RDUx9Bj1C7M/0XRYmYyBNnCgmzMiVspXGlA==
+	t=1798796071;
+	b=RykVep56vmyIMgieSeKxj/TMLpRnIhkfvD9gTz6Fd88/O4x+U30iDVFMqtntn4PV9Cae
+	 TbSZZDJ/SXMeaYBxqlpI9YFUwQ+jpl88I+TKL83JI6Q81vWnGxyuEix+ra+5rqFFmJaNb
+	 2UCAWLtZk9vf3TBYGrzE567WklNUre6hxKFXJOlJqhXksp/0CTdgBxeuFbwdFBZnsK3r2
+	 ZNMDpj9vpr8XFFPqzQZ5AiJsEzv8TVyXk3gPzg6B3DeFmfQqYj0lBLbHIeOLyJFsKAD+s
+	 etDDxmaDqB0JvaymJCYKngbUAi5GE18yAcXFhwjS4EEFzkX0EtGHpieLNd0Ho0kRpyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798788980;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=kesPrtbd+NRucPdeCeQaJeA33uLzHZozBzLgf2+ORpM=;
-	b=Rv+HSWIg7bN2vWkiCaOSrbSFw2sYqucnUQhoU2a72Cm2RoRyzfCPbDj1OtAR/OMxKKba
-	 cMPy4hXD/Tx+CZFg+PsunPfLV3QS6AollD0155riETyzV1MlOBTbZ2KdbRl0J4bewy+pr
-	 NBpo5N90vM8fGw4efZC0nDNUIYHejbzx847wg9yjiLax52pCIV5Y38n5QyCH2KxoR/zwH
-	 Omackf6AAVSSDFwJoshdGu9DpxsK2mnDPrJqV85ktTlOf5jAKlv9hy6CiHrBgb1Yk8Glf
-	 o+pXBjUfDdR+B3/ohnerq/5n/ge3wI8CWpqBn8Q/UiwDMY704dV7bEyTHnVqwWczS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+	b=QoE8uUipRmRnctuBlR8IN2/Iky9E6A4+r3s5jVlV1GKlOCQvPVoelf02f071ov6l5EZX
+	 Xx3fyQVEAcHuwh7rQ0yj31yePzGsBqEWaPDx068cem5cveL5N6ZcJA4doWiulyRntycj/
+	 DB7xeIjUJkXHQsENtYOb+yDp0QaSme6iYG1X88GSzHTv9M5XZSjEnGW52kRJddpizqTYV
+	 KUktmrLFo0QXUYroXwwguTI9WoHqJCH8417mZ/52CYAUhcKabPRoXZ8lUlvWMeaGjxOKE
+	 IAarnUr0CR22remP9Tk9/BIDjFFz1VLv4iONeeZFmcC8GsfEsrdQ/tz+oGOvs6ecqQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+Dzm5tO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92550606A31F;
-	Fri,  1 Jan 2027 07:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA09C606A685
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 09:34:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA09C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+Dzm5tO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF251F000C4;
-	Fri,  1 Jan 2027 07:36:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798788979;
-	bh=kesPrtbd+NRucPdeCeQaJeA33uLzHZozBzLgf2+ORpM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=A+Dzm5tOemz/awk8EvhK/6BiNpKm2TmpWv6KRjVxKG321xVkdBz1WXZCzvLVj5CCX
-	 R+03EGgBKr17+dmk7cP5QRnMaSit+SUgu1oDDhTTPOBAxQQVsifaASOS7DX8PBnrSV
-	 amyX4EgHHMlpx2UuCAdpoK/7MKd/3QeVvlO6wnLoQL+5bSLmAJcK4jnjOHGEdv0LSN
-	 LZ60nMh/wuO1HK7eT5VLN2fKppPG/pl3+WA0IiZ+ocS0g3BM6LDVrYMtlXeFAeM0j4
-	 qHqWB39m7tmjuxdtGJTFlUTx2Vj+UpJispBpuAi30p+z8Lu55bWy+PDza/ZP/LOWHR
-	 jlM0SfvH/ep8Q==
-Content-Type: multipart/mixed; boundary="===============0502178023260680033=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso15977063eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 01:34:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798796070; x=1799400870; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+        b=lpKINTNGY2eemAf7Sg0bN58VE5wUSLFwpd+sQUrAs1+DT/f//X7D4EoQlq76Od2Yuw
+         ptiu12mClciIQFQ2Qf53CZKhheO14Gtl3uJJxNWiehbl2uOOsqtgKL0FAVDbkOs9KkhT
+         5YAlRJLjxBBf1QVh7J1kWDNTcnXGhfjeYweUe9Vx0b9gl2Po+HLFSWw1XwoLtJn1gDzR
+         37Pwk61ML09wDKiBkRrndngKCIoa38kDuBWjaoyc7XM2wZXrW5GnZCWb5bwyQWrHgpFK
+         UAuxVsKC5ZLf3/T8IuSJ5tsMrWFyKHEX25dPL7cyasU74Wq6xsqPz/U3dWtfLmSEh6cI
+         sLvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798796070; x=1799400870;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
+        b=AYOsuQmiM7ePXqGqS4Vnd0qHimOH4VrkloAwVPhrBeey4IXQk81tbpRKJWZGjvHehb
+         btZ4j8BreT/p8Uqhd8sdG8IZ0QsTf8puKk8NJIeVF4bvJh+jy11MBw3yXXgEK877c2Nv
+         Xf50DhpQyDKw3x9NOGcF16RZgx/PP9CBqYDReU2utF0OfKLrP4Euf3/vhNeLZLGI1tC2
+         3xY0Mr0z+X4ZTwJ2X8Lr1m69OBmJs5zdp8CdlkTtXZ/70BsINzh1PwaTaHHuE1hM8NRu
+         V8V3vIyqU0avYHQ94CUPQD3DtqKiSy91tU0UIx3hOyqeXOl8tndhWKFl0jmpI/LB57Qr
+         cw/A==
+X-Forwarded-Encrypted: i=1; AL+hErF+YvjiVmh3FvoqKDYrD/QYPUrMex3ZSLBDHeDUSfUUZ2gNoeNATnEZn1ndFKo2jjwbBn9iRwsVHcJbDAWXvCQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ0P4MMyW14ohFDyKzPQYBIE/JZULOM7XF48w87VkGhEd2ZJNs
+	lfZg+oQqFZcyygqqvZrE/GGHUA8tWEkV4BffGSc1qoT0iDgHa8NyvlHU
+X-Gm-Gg: AZFdTZfCN7B8A9V0UV++SbNbAn4W4LMxHQpjfRbH+mbZJK+icUjfQGVNj51hHZEeO58
+	mWl82iN5bOWMNtNUnPg69E5mR9dYfzetywxectfn/ekyt54F/4AveHvv5JQVI+e5KREHGjWpo3a
+	b/+UY8fVFJIx/7YjV2cPgSQVxz22ZzxHNPFbgUeacrqk2MD2OCwjm1WRNLso04QXZCc0OcxQ9+6
+	XeSsKt4+fbirWUls0TUhBNq5FDeARIk3GdaTi8fzNRt3aZwk3IGqrCh3cesF2hrj8mjP17UbNug
+	iSFatEeoUaXoDFqVXItckSFQCE8xf8EZMxHl0kBh1o3PHQr157mCPYYkF/BpM77P2URwKSUGt63
+	Hzf5W5nLyazXpJUo1pgsROHXhc9yxqwAgXOqaykO0jaIsem0kls0rN6GriedD5a6eFV8HSnU+M0
+	WNy4/MQWYRJ3n/ScK3gyXHXmrsO+xYrAZRXPwimnAMysMVBGaJD2hZogVTNJqQS5dShQHPNz+VD
+	2sVHshB9YVdTx6hfBbCGio0zYO19p77on/iz8HmFQAyLpp0RimQ4Eao2jY6IUb88FKJK78I8A5o
+	O8Vjxo+868KLg5PqKsJ3maXnn0QhwFzYyjbJmjsDuBMyOGIhLuMlkHDHqzFTjI5BQmg=
+X-Received: by 2002:a05:7300:5b83:b0:38a:55e5:5aa2 with SMTP id 5a478bee46e88-38b27893c5amr47221387eec.13.1798796069576;
+        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/5] tracing/fprobe: Support comma-separated symbol lists and :entry/:exit
+Date: Fri,  1 Jan 2027 16:34:17 +0700
+Message-Id: <20270101093422.1854878-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,64 +101,86 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <dac51786f01649b6545fa57804ac9144914ba40bbc5b9e5565577769f133659f@mail.kernel.org>
-In-Reply-To: <20270101063916.3698679-2-ewilde1311@gmail.com>
-References: <20270101063916.3698679-2-ewilde1311@gmail.com>
-Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test bpf_throw() in a subprog of an async callback
-From: bot+bpf-ci@kernel.org
-To: ewilde1311@gmail.com,bpf@vger.kernel.org
-Cc: skyman-wftw@hotmail.com,ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri,  1 Jan 2027 07:36:17 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============0502178023260680033==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Take over Seokwoo Chung's fprobe list-syntax series [1] per Masami's
+suggestion, rebased onto probes/for-next and updated to address all v6
+review comments.
 
-> selftests/bpf: Test bpf_throw() in a subprog of an async callback
+Extend the fprobe event interface to accept comma-separated symbol lists
+and wildcard patterns with ! exclusion prefix, and :entry/:exit suffixes
+as an alternative to %return. Single-symbol probes retain full backward
+compatibility with %return.
 
-TL;DR: Test nit only: the new exceptions_fail.c programs add a second timer
-map and value type; they could probably reuse the existing hmap and struct
-hmap_elem instead.
+Example usage:
+  f:mygroup/myevent vfs_read,!vfs_write,vfs_open:entry
+  f:mygroup/myexit  vfs_read,vfs_open:exit
+  f:mygroup/mywild  vfs_read*,!vfs_read
 
-> diff --git a/tools/testing/selftests/bpf/progs/exceptions_fail.c b/tools/testing/selftests/bpf/progs/exceptions_fail.c
-> --- a/tools/testing/selftests/bpf/progs/exceptions_fail.c
-> +++ b/tools/testing/selftests/bpf/progs/exceptions_fail.c
+Changes since v6:
+  - Reorder "fprobe: Support comma-separated filters in register_fprobe()"
+    to [1/5] and drop the forward-reference paragraph from its commit log.
+  - Add [2/5] loosening the README requires string in existing fprobe
+    selftests before the README update so bisect stays clean.
+  - In [3/5] (trace_fprobe.c):
+    * Place filter right before nofilter and keep struct trace_probe tp
+      as the last field of struct trace_fprobe.
+    * Remove list_mode (use filter || nofilter instead).
+    * Rename parsed_filter/parsed_nofilter to filter/nofilter.
+    * Move the $retval check back inside parse_fprobe_spec().
+    * Report NO_EVENT_NAME (instead of NO_GROUP_NAME) when event name is
+      omitted for a list or wildcard.
+    * Pass filter/nofilter ownership into alloc_trace_fprobe() without
+      extra kstrdup().
+    * Preserve full symbol string in parse_fprobe_list() (parse on a copy
+      so dynamic_events shows the full list), reject exclusion-only lists
+      and empty tokens after !, fix error offset on trailing commas, and
+      preserve BAD_ADDR_SUFFIX error reporting for invalid %/: suffixes.
+    * Remove stray trailing whitespace.
+  - In [4/5] (fprobetrace.rst):
+    * Document (SYM|PATTERN)[%return] for single target, require EVENT1
+      for multiple-function syntax, clarify EVENT1/SYM, and add PATTERN.
+  - In [5/5] (fprobe_list.tc):
+    * Add wildcard pattern with exclusion test (Test 4) and drop the
+      obsolete UNSUPPORTED note now that [2/5] fixes existing tests.
 
-[ ... ]
+Testing:
+  - Compiled kernel/trace/{fprobe,trace_fprobe,trace}.o with W=1
+    (0 warnings).
+  - Booted an x86_64 kernel with CONFIG_FPROBE_EVENTS=y and CONFIG_KASAN=y
+    in QEMU and verified all 25 test assertions (list entry/exit,
+    explicit :entry/:exit, wildcard with exclusion, legacy %return,
+    dynamic_events output, and all negative/error_log cases) pass with
+    0 KASAN splats.
 
-> @@ -447,4 +447,88 @@ int reject_subprog_throw_irq_lock(void *ctx)
->  	return 0;
->  }
->  
-> +struct async_throw_timer_elem {
-> +	struct bpf_timer t;
-> +};
-> +
-> +struct {
-> +	__uint(type, BPF_MAP_TYPE_ARRAY);
-> +	__uint(max_entries, 1);
-> +	__type(key, __u32);
-> +	__type(value, struct async_throw_timer_elem);
-> +} async_throw_timer_map SEC(".maps");
-> +
+[1] https://lore.kernel.org/all/20260205135842.20517-1-seokwoo.chung130@gmail.com/
 
-this isn't a bug, but could the new programs reuse the existing hmap and
-struct hmap_elem near the top of this file instead of adding a second
-timer map and value type?
+Cong Nguyen (1):
+  selftests/ftrace: Loosen fprobe README requires checks
 
-reject_async_callback_throw() already does bpf_map_lookup_elem(&hmap,
-&(int){0}) followed by bpf_timer_set_callback(&elem->timer, timer_cb), and
-these programs are only loaded, so the array map versus hash map
-difference does not seem to matter here.  Is there a reason they need an
-array map?
+Seokwoo Chung (Ryan) (4):
+  fprobe: Support comma-separated filters in register_fprobe()
+  tracing/fprobe: Support comma-separated symbols and :entry/:exit
+  docs: tracing/fprobe: Document list filters and :entry/:exit
+  selftests/ftrace: Add accept cases for fprobe list syntax
 
-[ ... ]
+ Documentation/trace/fprobetrace.rst           |  17 +-
+ kernel/trace/fprobe.c                         |  30 ++-
+ kernel/trace/trace.c                          |   3 +-
+ kernel/trace/trace_fprobe.c                   | 209 ++++++++++++++----
+ .../test.d/dynevent/add_remove_btfarg.tc      |   2 +-
+ .../test.d/dynevent/add_remove_fprobe.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_module.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_repeat.tc      |   2 +-
+ .../dynevent/add_remove_multiple_fprobe.tc    |   2 +-
+ .../test.d/dynevent/btf_typecast_accepted.tc  |   2 +-
+ .../test.d/dynevent/dynevent_limitations.tc   |   2 +-
+ .../ftrace/test.d/dynevent/fprobe_args_vfs.tc |   2 +-
+ .../ftrace/test.d/dynevent/fprobe_list.tc     | 116 ++++++++++
+ .../test.d/dynevent/fprobe_syntax_errors.tc   |   2 +-
+ 14 files changed, 332 insertions(+), 61 deletions(-)
+ create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
 
+-- 
+2.25.1
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/53104133549
---===============0502178023260680033==--
