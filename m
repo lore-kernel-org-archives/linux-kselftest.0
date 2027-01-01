@@ -1,170 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.17
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798778207;
-	b=O0Has6JhANRs8klfIR4+wrIZYoysT6gJp5qGW1r6RBUP+KvvZovK7NYGS5k23jjAHL8p
-	 khaCjUKNNlPlHQDnj0+H37xRkcjnkU7JY0hRA6bCZuyVLSgCirnE5Ck3JI3xzrFw2/mJL
-	 4eFUftVivY/mke4DblVClJq4kjtOu8vTQxOEBXO37wYbnMSs6U0nQ+kh9Pa5SfNtNkzO/
-	 qR0Mv1QUeXl5NScYt07s7lnYIdKjUHKLe2Zba8PnpjLSAFdVwq7MUtN4wVI74ZGKP9uqf
-	 uLqaCtsRMv/r0OrZTvXYedct1nFlmSO5Ux85m7PxoF2hv1kbpyx02acvN2jbSN932xw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798778207;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
-	b=TeKUhDC2f2yO9oYUpyXVSJJrDw0dXEFpLGEjTWAMIX00gLkNIK8IQt1i6JvaTqI+DuEV
-	 lIvoO6r33bX1v36C2WI1d9e2qJyjvX0aPD0lfkiQNOZzjlKahiinGA9pXbuBHi7WOLvXt
-	 zrYA8zaKzB70HvF3olDWoVGPKH6LB/HaOOhwySohUlX2QIA1oL5fN0nhZC2upE/JlOn3Q
-	 +i9auk7qSKDKs7TDNYH5xL7xSN1vYqgTWctfmpiLY+G2ppGfT5tMX1NvbmxiMetySeqzu
-	 jFN7439hzwlX9gFusLve1cQveAnNZFOcjQcokg7pXQjKuc3U2zJsNv2VA6Greokrvaw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.17
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010017.outbound.protection.outlook.com [52.101.69.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798779201;
+	b=O7ojBASo3s64OSra9eMnYiTC4S5tLtXlzJVGJT9eLPMcOEFhPdaXzlFc/VCFTIXFYrej
+	 RdhTeOKA3ochSisTrTGsknithwWjeGbs8avaxTtMXHJCAr32gc7tWO3lBKhXQ/m8TpV9L
+	 09I4/Vq4GXrOVmuTBymKOOg1Egej7rCP+Z4BNKTiWT6IUrz1ddVXpuu1RYLyhZut66q21
+	 OR+DoKa6xbdi+usTPvjWP7otqkY4Ese17oNx+pr/BjDjlNo0ZGgEvoyXkPhtuehkGU1sz
+	 lIf7lDoywqNI2SOKISXH66EaFBgyK3sTwBIW7iNWsxjlJ62yKIBfeBZTPUSIBvUVkSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798779201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4SdVD0qYMFLu0SWQgcAj1e91HSGFvIQF5e/qL+4SQ5I=;
+	b=p37EhmyAeOYzj34RDBEx/ctqdhbuA6Jy5XYmt/vfJnNezy3ewi06mCX6a/IdIU16IDfd
+	 DUXlaGisX7CdTJswiPK5TtLyarTPbWFyP6+ekj4v/Xw3Pst+w265/rfrEba7i0MVqp4Fm
+	 Cil8bNctCf8aPEAWrlQwOHRTbuEIoz0QbzGaMMFPT2cggCPbWXbz8NwHn6MW1o8Jhkg20
+	 YcduaV0ehelkwKe3f1NtHGZvxYTjuOnXmZBDXE23YMBHM35j7q08rCyR+1Pdxm4soP4Xt
+	 9K/wrf/REnoZVXPBoM8ISyP8ZfWWqTZhzN2qS/W8r0y2YmQoJ7xLeC0DZ9B4R0GOuVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kiC2qIuG;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF982606A31F;
-	Fri,  1 Jan 2027 04:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF982606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B28A606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 04:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B28A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RpImSVfo
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=HqrAtQSo26tNfeMSXyfSYE46BvN4KIElPz8EdMGPQuD5weIil0FJ/UIm97dUCNhYRMhKgKLoQPJtbuaKLLNUBNUubTkyDkFiD/DNv18YeDiQFf5MnwLmSByAMGE5TuRLtRQ+GbRSJ+ajYCK6L6VRbCB8zPORGIs3THkI2lssOm/pjazHgFOzgWgmxHh93gMHpQ+8dVBoAeHnBkXxM8etpVdrCGYbungPclG1IgVZC5Kf/V8IasPKPPs+YKbp/7S7H1vppraD6g4/Nk1ZU1G33uUi8b6/vY2L9vVXzX80Y13rUiCtfs4or+kpeCwOrkahZ5kwtbzfqZCdaXLvdrYxXQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=wGWS8PQPWX0XYy96En/ZZRBtuIKLVo2NNBESlAhSvlhfIY79LHthGyxMkX86PPmiBaO0DpYU3kSeh7vYuswjyqj6oSu3E/Kud6DQSEld/gq/qAdcjXZJiUXe9I6+AHtLo75wEXkMWSqD+rSxIHfwt9P5i7hWYAHVytydaPawJaPCAWiJHeo5Ou30vpxQxmY2bK7ARPcpsqhYBpo1OHQMuQI8xyoAThs61wvxsCJ6+9HTmkuCipoqzDKnluQIejyIY9RafeyW8g+Nc3Jwmt/zbq1NyY00vWURBrET4zqH792eLIjZUKnGwiO7p3kZ5l5AriIcE8voDiXQsOS0YY5EiQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=RpImSVfoXqf2juHYWLB53X4LyjucayJmlctX/Cvg9buRrqO/HWWBcI0Gxh+Er5ZDdugZZDPW/5GNNtJBGSREepwkwCsWQMYiNSpi6+jEFszMu1YeTo62BxnA3POonO6V66ap/2YudKYAcYDYWcn0u2S/Pg9HxC6mexuUFUimAnk=
-Received: from MI1PEPF00001598.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::629)
- by VI0PR08MB11019.eurprd08.prod.outlook.com (2603:10a6:800:255::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Fri, 1 Jan 2027
- 04:36:38 +0000
-Received: from MI3PEPF00008552.eurprd05.prod.outlook.com (2603:10a6:298:1::86)
- by MI1PEPF00001598.outlook.office365.com (2603:10a6:298:1::629) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.779.10 via Frontend Transport; Fri, 1 Jan 2027 04:36:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF00008552.mail.protection.outlook.com (10.167.240.6) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.804.2
- via Frontend Transport; Fri, 1 Jan 2027 04:36:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iQRuDqnjl0uQuWk0VT54mKQ1CIsF44wjFi4BB/tzWk/uF3ZLGbIEM88QmiWOsJtR+pzV2GDZ2DehS8AWFeNffN6shnhSPjJQvt6xfIX/Lny05dQcKOe33c9AS62aUTlN/OAwDMSFRJ9He26lAehnD6LiqHPQgyu5fQuUWWWJprCfbVPtGhjv6stPK7f8ZVju11c2rv1GQTkxHWadqPhjZSFddOM2utfpx0bELxufWJIKNXOB3pF+Fzs9/UR/g1Kwart72z/Qoa/S7UdpENSjP9xXX9P+MfKOWwWnLm/kRPUQYhQ58XjftJ+nQAD6HRrIsMfZTW0iZXCXlrcLrJIc9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=Gc3Bg4cePQ2958IPAQxtf4c15aEE/xN+xNZROLHuz7NiXWwYPWGcUxOtcJe/vvOlKSza1Su0usCqYd5s+sZIdBVHzNcJGyUX9sr78/VTDSo64DMbh7fSXs+UeHjCc4KmkHRgSJn2sSDAZTX8DCiHzU6lXtgD+kfkkKcNG42oq7psNO03jHJy9/x1Um0QhL06/nmxSXl/mL/2IOxONthvdUyjyRnZQmfejGksJ2v9uuVX4q6+P1z1qal/cIRRQeZY7nvw6aAg3uEc35GXOCswb5Ky4F6mGh4/7p5ulb95/o1kwwcct0i0m502y35mhtrewM0EQXdTjTHC4KYzOWe9fg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kB+KgX/jDyWEULVGQTVwFfGm15KxdbJo1n5qksuz3Tg=;
- b=RpImSVfoXqf2juHYWLB53X4LyjucayJmlctX/Cvg9buRrqO/HWWBcI0Gxh+Er5ZDdugZZDPW/5GNNtJBGSREepwkwCsWQMYiNSpi6+jEFszMu1YeTo62BxnA3POonO6V66ap/2YudKYAcYDYWcn0u2S/Pg9HxC6mexuUFUimAnk=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by DU2PR08MB9961.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 1 Jan 2027
- 04:36:01 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
- 04:36:01 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Wei Lin Chang
-	<WeiLin.Chang@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly
-	<Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
-	<Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
-	<Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kselftest@vger.kernel.org"
-	<linux-kselftest@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3
- ELRSR/EISR/MISR emulation
-Thread-Topic: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3
- ELRSR/EISR/MISR emulation
-Thread-Index: AQHdlnCa80xQ9FlLdkaPgM0LjDf8n7d3Y5+AgADB2eA=
-Date: Fri, 1 Jan 2027 04:36:00 +0000
-Message-ID:
- <AS2PR08MB978695A26029700560E2658AF72EA@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
-	<20261228020945.1175235-3-justin.he@arm.com> <87mrplfkte.wl-maz@kernel.org>
-In-Reply-To: <87mrplfkte.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|DU2PR08MB9961:EE_|MI3PEPF00008552:EE_|VI0PR08MB11019:EE_
-client-request-id: 6df2a241-9940-40e2-8017-7f6fea667e7b
-request-id: 4ffaceb9-90e7-48aa-6a88-08df67c0bcdd
-X-MS-Office365-Filtering-Correlation-Id: 8b748972-6506-4ad2-5281-08df67c0d2c8
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|261223233116899003|22082099003|18002099003|38070700021|261028144727099003|10067099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info-Original:
- yF6NTCU2fyrnuwJdSPTX2UuwDewhQUOH4dOZ6LPzPzdyg1l4nYyZCcBff4BPxI6z2xEbEna1SPbbKiYW6UfRcAuDkaO7F3kpAiNdgb1oGtFgStcDGbCeZS2Sh75kH2fNRpxySEK1NCYFzwAR0lNq8mkbFupqpl21QS1YADu39QhyDCZFfmQLTY6dlFcNGmoGjBOhfwWZfBRXuTYuZee6/VrzXypJ89/lg85bidaz3mIUGO96aHMUZ6W8++vNXmidb1w7fnIzl9Fp8z+CzpkyTUO5KjpNMT714N9wL2qcTre+B1CNRso9F1hakSUc5m22lPWk1JKQw4DsBK+0mVXdKLTnpF3RnV+BJzFRjUP4bMqDphM4g4EH3eiNwcGAq/td+/cSfBN6BRGvWSCbaoGJI5ku7YBoKXL7DLojSSa0A1jjw34TBwWy97jPMtqFOlvyxVWKdq+Q8TRfRK0PmVGpAucjOT65iBkfe6Tp0Ix+lOYrwdiVVoXIYfzVSMe/10Z43j7XzIISuZbaRHXX7uFoxFftH9tAs6Kjl9ZP0kAPXgJquLTU4VtFq2NYuUCsK+0R/fuv44fcATYtaQqjZzQo+FNMWPdpBrUOFC/UO3DqduLx63IRQGt1uoHPDZ/13i/pvSUbzosBs+iPxA1uRXwV+15FSVqjPAT9Y2BbEf13L5vtlhFVH+0ASzdQII1yfMuu0wnQnBzi8vq3DPbGc8MfhXyLVAPlc2t3kO9MbEQ2nfI=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(38070700021)(261028144727099003)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kiC2qIuG
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bc87b5e9dbso1612881a91.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 20:53:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798779200; x=1799384000; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4SdVD0qYMFLu0SWQgcAj1e91HSGFvIQF5e/qL+4SQ5I=;
+        b=kiC2qIuGwpJBT0Zo89disp2zx8C8hAJ0W17pQsxAzTk2yQaIQAbAi6VJGkofawadbL
+         Vpx639Ais5YRqK39q4VOlwuG3xM+IA8BfWp81dMcvJPvGJ0VXevV9JZj8COcEP7kzsWD
+         kyfFDtRraPMBEPE6kPG+A8ma5aFRQhHUYHiqlvjBf7ZbbYUXuS1bZI7s0mgOnK02wXPc
+         SGZQVZnZV7nGRrFM3wgPw5xkVzch1SKdFCu2suHziKtAd4IUHWnm+eLlLfz8QB6cx9bh
+         mpOV6bldiu6kAganXHwhFphiqBfL5q5eaCmx4IiaGghRE8VKUU8sMWP0oCRvliJ9DZGj
+         Bvbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798779200; x=1799384000;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4SdVD0qYMFLu0SWQgcAj1e91HSGFvIQF5e/qL+4SQ5I=;
+        b=zHQZutHtMmn77h/jOgjx/C7DSzpjI/iZnCF1ooRdeMrSCLW2ZQFhX7Qbg7ktNbKQXQ
+         1WPKgdFpl4NBdpvIHuFXoKS3sxseaQnoO6dLPD/urLRL/+SvondAP20NRwi6UbPLn9fF
+         fo+5NvWaSLt04JPr0n40VUYikmE4M5xNsFAatiD7zOqqtccKARHSIHUTwZOG84Zfzs5k
+         +cp8FkDiFyGC50RfZL6JjNEzPDnenaRtWcxNQMiy+ypGiBGjq3EptWc+TwjWgLf18NHx
+         tbi/gi715iOjNriXASy8T/pRYoeXlERAI5EVC1qcEmiHedKZw4Z8te8h/3GaGQmI7rs1
+         lzJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGH2+sHouRi+sXg2LVUSwwh9oqXwxapUF1HR9IJIQLsjot00sTi5qbN4iina/vhyIOLdNu+UY2HoOumfj/hUV0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIVbEfGWyJ39731K4DHzTRd5hf8/NcgCerSpmX3sdiO4Cena28
+	+Ohp6g3ieU39WUdWApNnY932IpCq88xkVQI1ehtpoxDIvTwm1+Zvim/n
+X-Gm-Gg: AZFdTZcp3P2E6MPYmQBzRqZb1j8Hx6HSyqRvJiYXNQ4qMdfSgnXE6i4IfJcNXa0iBKB
+	OpQJnH7bhEel+FgUsKTODsIFDx3nTXA6k1Z/oCY6LylItPSJm1MDP4088gDWC1vhQCbFwynLeY/
+	LBe2sMjTQBGitqBk0huxy8BBQ8Jq+DQQkQ8pf8mu7o7KqvTyAdkaRMMOY2keiivvy6ZaDsyvh8S
+	PMMjJnIiwg2MemwHX0ehs04ybXktHA6MxXeKzAXWb5iySfnItt4e+kC5UhwLdPrs3sMwGXQdGSP
+	fKzGPYjfWOggZEQmED2MDLUBpH+pinpbzw70MoWjfAR36LwRyzKAnuWPWGoVLnJ6ig5FLES5tNm
+	n232HE/W6WtsJwz+33xuIAPDcC4qJSCK13E8pYXzDef3P8KunD6Dh6dm43Dmscg2QEEZYBn/0Zy
+	5enfRXXrlT/SDFyUAWlayqIurhH/9UC8XOGa8OUYMuwk58kxBoREKJldOvtisE2kSlbVMUhkkz8
+	LilO83PmM+tT6qqYXpKJWR1MSbfnj5D7aj+JfUIRu+edNIxSl92BJWqt/Qqql+enw9TFQ9ltSP9
+	QsXGMaGwubK4hGx7xxErkBWbj2xZ0kQImTxKXRiZg0oMxd18qkLj3TBCKZ8D8MAUYMKFf9qLTA5
+	LLV1k33CCNMkjfuOj7UoNEd2w97JMs0kd2gEyeWJp8nRfeHYwPra1
+X-Received: by 2002:a17:90b:3c0c:b0:3bc:e3ff:46b with SMTP id 98e67ed59e1d1-3bce3ff05c9mr6347667a91.29.1798779199555;
+        Thu, 31 Dec 2026 20:53:19 -0800 (PST)
+Received: from localhost.localdomain ([61.254.9.10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm61896228a91.1.2026.12.31.20.53.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 20:53:18 -0800 (PST)
+From: "Youngung So" <hiroyn7124@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	shuah@kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Youngung So" <hiroyn7124@gmail.com>
+Subject: [PATCH] tracing: Require locator type prefixes when assigning filter types
+Date: Fri,  1 Jan 2027 13:53:05 +0900
+Message-ID: <20270101045305.48237-1-hiroyn7124@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -174,85 +100,146 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- mo9bJMoJSHah/U6467R7ehytfWeFApkCIUAfzUJbum0elDTgBkNqEMVHUoFyJ4Iy28gsSTjNRpLDbfPDNUKLbA9c4+2b0R+ZuKqUopW2hoWgjH+BGKG/NM5eW5XoywAUpUx7u34m9yu3y3PsVsf5l1xK4vfg9mP1CoT0y9TNiUIid8OdKU8aAy5NdRlNJ3tkeo7FjRy+8zMfqWbj3VWJTfH+4uxnWKSQ5+ik9gx3CthzAMvsPu98hMQeCyc9btQBRgXJeqrWWFl5Diict+W4EEs2PWRVbilDXgvpiE/uAEfobMJT0D+bbkyKd0LFujlttd6mK31qsvJLqAgB8a6tIg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR08MB9961
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	4ffaceb9-90e7-48aa-6a88-08df67c0bcdd
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|14060799003|82310400026|261223233116899003|23010399003|7416014|376014|1800799024|35042699022|36860700016|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	0fxdB9NfzjuO7AXhNlTiM3KCe6LxAM7ehf/BjTzXAxtw6ulMIDOUBhFIt8Lf7HYP/cS/W2J2HZGjo12S9jHPZz64vJ+PSWsMGR2cuDKiPPZt9OUwZbWQ3pPCReoEd6QIbT98Y5ITQMeXrPQ3ixIjz4d4YHGitK8S6o2BgEXXpLb7oDQq0W9FSU7piKk4R3+EfYDCoWJDVccsXVNh2LG3XMFHBA+6v0+rLYBl7w9l99WGm68XpinjAM0O6tQ2Dok8uBKO8ejFWCoCyYcMPTqxncR3cfr3LkoiWBVmA5tOl9SPjjAPRIjXb+tt9rgsO9avbFeW/faX4G8sSgaaIQuf/2Q4VFvpgm1s06fWTrSmGB5a1jBEDGPFfcU6nO0UCx/NCOLVxGGy/Wl7q+WLZgbfo/DTwP1sPOczg4FXZgwat4Dft4fcFS+gjGkKCEUMx7R4F7oZ4jOq03Ainizvs/eh/vTzPg/lIOBAEbk713H+p+hd1fEcqkunWB8Nk8EMSFOGQDHN9lnuK1wTcA1H3GNfGiypvCSgXNdTaaHL5haX1OjpFfwr7awC3PM8k4QBWQ9Q8Uqc9DMbOZrFhn92bMaaRq/zsGLQcy0Hybrh7S0L7WEHG8T5fxqKuJdZXG8JZBqiG0/JeSyaBcPYoSgM5S5oMv6YtOnsDxlbEA/uUALb12JmtKee0/DXtk4oqZZkBhPypPVFU3/2ruXXhdR5NQh+nw==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(14060799003)(82310400026)(261223233116899003)(23010399003)(7416014)(376014)(1800799024)(35042699022)(36860700016)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Ex0HhxOPbrBr1hLt/H05faHwEYQco8quP/c+rs/b970dpLmXTMk4SyCzSXi2PyUOgyKF4ghRnLOinxukuXK4MWyweyCX4iYpLSrdXLLtJeplKPhshSpHrysefjhGoIo0HshBoZwHcr3b6OvwU5rE4P9UlDWQt6g2CvrS8AATO3dpmNZ8h04SyoRyOtfXm3WmntPBU81Ghr9G7l3XHM0e0ukybjqtIrrWmXwg7gw6rzDZCIxfvFOpqYbpyYZu1OpAwVm6m5d4+vMKToTFkUu2foFAIOk2UVnRuys7WR1L1HowYzzVKvTeIZOSVfXd8U7oIs6Kj1X0mLdKS3PNfadX33quAhNWnatGI8Id5vHXNvGeoOqLJ8iiZUQDmLknxomDzE4nUYuh1g/QVo4EfTcOBonI0xcpYMS9qoO/3dkJv3vQrTwIHZgh0o/m5p1Cm2gc
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 04:36:37.5888
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b748972-6506-4ad2-5281-08df67c0d2c8
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR08MB11019
+Content-Transfer-Encoding: 8bit
 
-Hi Marc,
+user_events allows custom struct fields with caller-provided type names
+and sizes. Its validator setup recognizes dynamic locators only when the
+type starts with "__data_loc " or "__rel_loc ". In contrast,
+filter_assign_type() searches for those tokens anywhere in the type.
+A custom struct name containing a locator token and "char" can therefore
+be classified as a dynamic string without a corresponding validator.
+With access to user_events_data and an enabled string-filtered event,
+filter evaluation can interpret the struct data as an unchecked locator
+and read beyond the event record. This was observed with KASAN during
+strncmp() in the event filter path.
 
-> -----Original Message-----
-[...]
-> > +#include "test_util.h"
-> > +#include "ucall.h"
-> > +#include "vgic.h"
-> > +
-> > +#include <asm/sysreg.h>
-> > +#include <linux/bitfield.h>
-> > +#include <linux/bits.h>
-> > +
-> > +#define MAX_LRS			16
-> > +#define HCR_IE_MASK		GENMASK_ULL(7, 1)
->=20
-> nit: it'd be (again) far more readable to build this mask by ORing the
-> individual enable bits. Other than that:
->=20
-> Acked-by: Marc Zyngier <maz@kernel.org>
->=20
+Require the locator token and its trailing space at the start of the
+type, matching the format emitted by trace event field declarations and
+the user_events validator setup. Keep custom structs as ordinary fields
+rather than treating part of their name as a locator declaration.
 
-Thanks for the Ack and happy new year. Here is the diff on top of v3 2/2
-if you want to fold it in when applying:
+Add user_events tests for absolute and relative locator tokens, including
+embedded tokens, in custom struct names. Require string filters on those
+fields to fail with EINVAL while numeric filters remain accepted. Check
+that genuine absolute and relative dynamic string filters still work.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/=
-testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-index 47f99cd44bbf..e6f98f4d2c1b 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-@@ -12,7 +12,13 @@
- #include <linux/bits.h>
-=20
- #define MAX_LRS			16
--#define HCR_IE_MASK		GENMASK_ULL(7, 1)
-+#define HCR_IE_MASK		(ICH_HCR_EL2_UIE |		\
-+				 ICH_HCR_EL2_LRENPIE |		\
-+				 ICH_HCR_EL2_NPIE |		\
-+				 ICH_HCR_EL2_VGrp0EIE |		\
-+				 ICH_HCR_EL2_VGrp0DIE |		\
-+				 ICH_HCR_EL2_VGrp1EIE |		\
-+				 ICH_HCR_EL2_VGrp1DIE)
- #define VMCR_GROUPS		(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-=20
- #define LOW_PINTID_BASE		MIN_SPI
+Signed-off-by: Youngung So <hiroyn7124@gmail.com>
+Fixes: 9872c07b14e5 ("tracing/user_events: Set event filter_type from type")
+---
+ kernel/trace/trace_events_filter.c            |  4 +-
+ .../selftests/user_events/ftrace_test.c       | 79 +++++++++++++++++++
+ 2 files changed, 81 insertions(+), 2 deletions(-)
 
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index f76857a5a..8280291fb 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1481,14 +1481,14 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,
+ 
+ int filter_assign_type(const char *type)
+ {
+-	if (strstr(type, "__data_loc")) {
++	if (str_has_prefix(type, "__data_loc ")) {
+ 		if (strstr(type, "char"))
+ 			return FILTER_DYN_STRING;
+ 		if (strstr(type, "cpumask_t"))
+ 			return FILTER_CPUMASK;
+ 	}
+ 
+-	if (strstr(type, "__rel_loc") && strstr(type, "char"))
++	if (str_has_prefix(type, "__rel_loc ") && strstr(type, "char"))
+ 		return FILTER_RDYN_STRING;
+ 
+ 	if (strchr(type, '[') && strstr(type, "char"))
+diff --git a/tools/testing/selftests/user_events/ftrace_test.c b/tools/testing/selftests/user_events/ftrace_test.c
+index b9c75202f..31aa61372 100644
+--- a/tools/testing/selftests/user_events/ftrace_test.c
++++ b/tools/testing/selftests/user_events/ftrace_test.c
+@@ -591,6 +591,85 @@ TEST_F(user, print_fmt) {
+ 	ASSERT_EQ(0, ret);
+ }
+ 
++static int set_filter(const char *filter)
++{
++	const char *path = "/sys/kernel/tracing/events/user_events/__test_event/filter";
++	int fd, ret, saved_errno;
++
++	fd = open(path, O_WRONLY);
++	if (fd == -1)
++		return -1;
++
++	ret = write(fd, filter, strlen(filter));
++	saved_errno = errno;
++	close(fd);
++	errno = saved_errno;
++
++	return ret;
++}
++
++TEST_F(user, filter_struct_names) {
++	static const char * const names[] = {
++		"struct __data_loc_char",
++		"struct __rel_loc_char",
++		"struct prefix__data_loc_char_suffix",
++		"struct prefix__rel_loc_char_suffix",
++	};
++	struct user_reg reg = {0};
++	char command[128];
++	unsigned int i;
++
++	reg.size = sizeof(reg);
++	reg.enable_bit = 31;
++	reg.enable_addr = (__u64)(uintptr_t)&self->check;
++	reg.enable_size = sizeof(self->check);
++
++	for (i = 0; i < ARRAY_SIZE(names); i++) {
++		snprintf(command, sizeof(command), "__test_event %s data 4", names[i]);
++		reg.name_args = (__u64)(uintptr_t)command;
++		ASSERT_EQ(0, ioctl(self->data_fd, DIAG_IOCSREG, &reg));
++
++		/* A struct name must not turn the field into a string locator. */
++		ASSERT_EQ(-1, set_filter("data == \"Test\""));
++		ASSERT_EQ(EINVAL, errno);
++		ASSERT_EQ(strlen("data == 0"), set_filter("data == 0"));
++
++		close(self->data_fd);
++		self->data_fd = -1;
++		ASSERT_EQ(0, clear(&self->check));
++		self->data_fd = open(data_file, O_RDWR);
++		ASSERT_NE(-1, self->data_fd);
++	}
++}
++
++TEST_F(user, filter_dynamic_strings) {
++	static const char * const types[] = {
++		"__data_loc char[]",
++		"__rel_loc char[]",
++	};
++	struct user_reg reg = {0};
++	char command[128];
++	unsigned int i;
++
++	reg.size = sizeof(reg);
++	reg.enable_bit = 31;
++	reg.enable_addr = (__u64)(uintptr_t)&self->check;
++	reg.enable_size = sizeof(self->check);
++
++	for (i = 0; i < ARRAY_SIZE(types); i++) {
++		snprintf(command, sizeof(command), "__test_event %s data", types[i]);
++		reg.name_args = (__u64)(uintptr_t)command;
++		ASSERT_EQ(0, ioctl(self->data_fd, DIAG_IOCSREG, &reg));
++		ASSERT_EQ(strlen("data == \"Test\""), set_filter("data == \"Test\""));
++
++		close(self->data_fd);
++		self->data_fd = -1;
++		ASSERT_EQ(0, clear(&self->check));
++		self->data_fd = open(data_file, O_RDWR);
++		ASSERT_NE(-1, self->data_fd);
++	}
++}
++
+ int main(int argc, char **argv)
+ {
+ 	return test_harness_run(argc, argv);
 
-
-___=A0
-Best Regards,
-Jia He (Justin)
-
-
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
