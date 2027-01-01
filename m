@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844183;
-	b=rjUNTXma+YXzGkdxpVuBdKL1w5nzmVmFB7l97U9rVxAeuOX2GXesNFy/PuyY++jY6oY+
-	 YtfS0WMBhoUIoI4sQ08A0bGs1zckcsmi+Pl/aRCTinalA34b/fpxcnG1rz1u0O9KbohjA
-	 wgxVer8XkHylr2+wuB7ciT1WlBCLneuyeu3clL4a9ARLGeRYhDrHBzklXB+vxCPMq7DlA
-	 xM/k1qGODw86vWURuoVfu+dL0XJD5g0cGSAD6Ij5FrnDGMkRP9Tqb03sR+8krFH+7aJQ6
-	 VbOhEvwMewizf93B9XOhfhI/oLLnJkbbdtKPw97yYyr/z09Pfo4a9EjgG9GVSbJgjvw==
+	t=1798844185;
+	b=LtbqTFDL6nOFYaoM4t3+WXZ3ro9c1/5/E0u97vL4kSMxNdJb3ZNjasXAXcOOsrOwWPQA
+	 OTSjPI7T7f8cH2IU4vbwKtbMFr5biZp0q/r7+nT8YMafCPRBSRiC4vnKuyfW8+GGWprCQ
+	 nfEaKYI8S0S14U/zj1w8yGebdsnfedla+BnbxtkymGIT3k0h5kSO3DC0y5I3NCtwh5ITd
+	 VeyGAvHB9hhwt9rZzzU5mX9gdC5uvgPejbkc6TXGpOyh/S4U4MyRccyfUjdEVLN7Ve4wR
+	 nz2xK4zdYm0qyhiUX9FjaOnv0/I9ZmeEfm00irrFm9PIVzvDqJVlFl2JKwcyj2X/8mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GW9PMMxGxtZ3VLjY/4qQN89jT+hq5ym5mFmbZqoFPLY=;
-	b=SdZQrbrUWRnQU0GGnW1RiRjAfXc5NCFbmwnHTO2ysx8ygrq9zy9RvAmgSB1Nz2CYxFnR
-	 b6wgtk7Q39OTHapjJ4ijRFmfD7b/x3yWogX0Q/P6q0laaCvoecYTh91tuoxUHv+utm2S1
-	 DPi1rlxFUyCz3YCcxhmd5nrhtwynhgymqxxtNs+b4GpXe1Hi7bXp3XKjwFjmxNSMvY/3K
-	 YP6uycjWe4OyD/9sJz5/E1zOCGb6r9JDzzxwHMmqY+XoJ4kT09vtzipG6i9eaCXfiNa2r
-	 JFwkrFjHcroIzfJ5drT1XmsFZ/ePQvWvQ6HoPyEeFE0PKkIuu2wqoDS2Zjo9gxeFaOg==
+	bh=Ea8SK5jN1RmJfoVm9ymG1I5/eYrjVuqrETd1lxKukWc=;
+	b=uRqrwtfvQZhDEeOJRjy+gfyK/hFAV1ae4PK35tSoiHawA9SPGnO1+Sch8Dr7AlgS7gnR
+	 WGfGvkkJLHNk5nTHmPIEk7YMlJ4RqDCydKBw5S8bP1qxULLUVNvMuXwSQC5jtcCfS7A+k
+	 lb1A3NNg8bX7pCxcp616I/zPPtr7izVZX2GBZ9QhwYjNilxg0NOpzAlniKm9uYStkbeez
+	 i+dTQsv2Rr5dk3AFbfLQgjKNJ6kMl6TVOE9tl2KQJzb4xwFTDdCC7ZVdMQzKYnbamf1Mi
+	 MzylQL7LQpfWcJcDrczYYTsQidPCy8kJxaYEo7j8jr+3278C/InSuNYazcjZwBiKUAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=lance0.com;
 	spf=none smtp.mailfrom=lance0.com;
-	dkim=pass header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="o3s/HHbm";
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	dkim=pass header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Pnl5slSB;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDDE606A31F
-	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 22:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDDE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDEB606A683
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 22:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDEB606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lance0.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=lance0.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o3s/HHbm
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-95275a6db79so921924285a.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 14:56:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Pnl5slSB
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9525216ba0bso1103347785a.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 14:56:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lance0-com.20260707.gappssmtp.com; s=20260707; t=1798844181; x=1799448981; darn=vger.kernel.org;
+        d=lance0-com.20260707.gappssmtp.com; s=20260707; t=1798844184; x=1799448984; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GW9PMMxGxtZ3VLjY/4qQN89jT+hq5ym5mFmbZqoFPLY=;
-        b=o3s/HHbm/aIQClQcgEkua4DHwsFYkTiCIyKJlQNkkQlKlGkOX4MPod7WGgmTwg++82
-         Ho0AbVrlVOmB59HIvuz3/k55MYUSbOjTNOFc12M2NPh2cpn6qOAg1M8jYrwVxjTgEy/G
-         UOdBJ/uPkUxo2tLkfQ4reOX4dwnYnfnEy4LNGt9d14Aws1y1WmBVjpKZXr35wjHMkeF8
-         mirR7Ywmo2OyaooqhYAfkuIiCUOxWvUCAsEmaE+ZoWhHZ7hyFU6m/poVsyBxWsYJu2O6
-         rrBkqgoN9pqq/v13JNcI8MG+nrT2WkaKqOz9zJMV2pFTIcu7DUasgMRzctVX1Ps08WgW
-         OZ4g==
+        bh=Ea8SK5jN1RmJfoVm9ymG1I5/eYrjVuqrETd1lxKukWc=;
+        b=Pnl5slSBVMJFH1QbjNUZNX6lFLozz35KgxhqHm/Cfn05KZ8PtTl52dCHKP0wV46W+j
+         7gnDgLwO75Ee5gG7ryH/510TwyASdmW57z1Pm19y1NykaxDBNASeGdUB2IoKjxLYfpE1
+         dnDJrwG6ia+49UMPSJEYAs0axZtGNT7ObLuMTQ6A2fqP3LpZ4gK9gf2rt9RduJwJuBE0
+         kMzPW+91czigyyVOc0Bpceb09rqlrIXK21IbcwEqd8TIKqWRDBooI8/ePJvIuIQcuKrb
+         IdaTPUCOczx3u4vB3ZwqFqJtBlYYPdXVaC3FD8jsLVUyjbpUW9VHWyZbEGjMQ9HxQ8dQ
+         APMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844181; x=1799448981;
+        d=1e100.net; s=20260707; t=1798844184; x=1799448984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GW9PMMxGxtZ3VLjY/4qQN89jT+hq5ym5mFmbZqoFPLY=;
-        b=X56sD8fMc7O04rhArAPoLhw0F5vO5lhAifyEDIf+WH4I+nrUyaEsgR1r02FJHQaWvH
-         Vg39o1DJv8IVjLnvT8Iy/by3BDuFJ0Y3DqHSDovfDXww9hFb8pCf20/US4h4gpS+Tt8F
-         o+3XbJ5cSl9W5qdzVpp+DqcxBeH334fBDp/XZzoDiOKZUuBPy2pe24+P5hbbUDpe7qpu
-         ko8MBr/z3J0HKdyWcUUXB8oBTFLWvQC3qpAUQSfW+GQP2g1cnIJk1x8Q0pH2h1InnW7g
-         gMZe/+WHgpdlPyvo9y2X3HCz3uqxC80MUjeTufEFOA2B9BpDwjh0d3PIavXPxDJfDQA4
-         AmHg==
-X-Gm-Message-State: AB4q+uF/L4EV0flJCEFVI2bpZapj5pLJGJ5XHGi5Y8aIz3jvHm5nWdRQ
-	T5uVJ6bEjs+rgkiHtYMZyLsZ8v3av/MqKGv1GZQMZTcmesMaCh8JANJQ0hzgJ6N4o21c
-X-Gm-Gg: AZFdTZefFZBV8KuF4gNOpbtM+g1lGykkZPTKxy/Apfv6LDljz98FHibasoswTkpm9N7
-	oXKbP7SoTLkIPLv/kcVNQqIL0vKg0lvy1Vl/kZQEh98gkflyBxyKZiARFh7TC90mGgbn1xmyVGc
-	ZanQD8NKGNDMAsj3f/jdB/4HAZTVON0jrbBemlD7920XMDe4Ec0/Q1CRIF5PFhUETYl7CqtKSfi
-	BkmZRZ0eJIDUlzO7LE3HmSbE78XwAqdInYvVwC5DO3YxVsKhrQvRj0yeemve4KecvB/sy8MMm40
-	f5mVvod6lJFs76s5f0UoFNAHOiu4N5nDhGo3oRstV61F/8ZwOeDdbmxXtPASQjr94cWvcVuxQnZ
-	Gh0lZbtKNP7OKGhUGe8YDfz/y1mg3JZ9k96x9JsP25JrsRV6jiRvRCcGF+VfPhMsUQcEAvMLXvR
-	gW8XY0a/p5ujxOX88JLDfhEdN1Hcfh3LGNmaHFz1+RAoSmN2wkYgXbWVSJb8nUGvnrcL35TZEmj
-	OyaQo6TSqY8WuD8+Xip+EHJOcsdlvoEWlq4kiFNNitWXJpgyOGmrbVyaw3v9qefQrJ/Wdpbc68e
-	aGbw14UBYnmRB7taSs4ZHB01INGmK/4ljw8S5naC+WlAEDSt8FCwKRFMRzVRN/L7rqOLZdmnPwF
-	5sZXjcfNbQNJJYucnNQ==
-X-Received: by 2002:a05:620a:171e:b0:94a:d3a3:ad9e with SMTP id af79cd13be357-9562cca5910mr6162083985a.57.1798844181608;
-        Fri, 01 Jan 2027 14:56:21 -0800 (PST)
+        bh=Ea8SK5jN1RmJfoVm9ymG1I5/eYrjVuqrETd1lxKukWc=;
+        b=l5RWxmtKIfbOZLBXY1/ey0PAZEJVQA5ge48IkcoMZuBE+LiMglPPU/YHHdp9CEHSnp
+         ffyCcUY+qpaYxVdgkVn6OwoQVYgjYDQ0VPqKV6GAveZTtyDttHGecYk6Ty6GyrszREME
+         4JOnzYpHW+oAf5ef+hoE4PcvOC/0CMQVpDtxE/UgV3aNN6RdK6p7UNderEGUr1h4ViSA
+         m57MrGeNo9gCkXOaoCPjZJjKpjKnIU2tlsriDWlSDAcwubtCJC1wss+sZ9xcn2gi1njV
+         wPdB5pXwFdgFhGCOyE9jJfd60Jze8b9y0xRtNtw6fjbM+LJ3NvJX+OEYZNR4a1Am6dn1
+         /MZQ==
+X-Gm-Message-State: AB4q+uERNzx3SUoQZvU6YzGz5VxvNXQZeI57sgroPFstQSDj1nKCC18Z
+	vpzqAh28AepFTJZin/+rsaRbk+rmqJZCz6L8kW2pUnjpLLqTY9/KgYqggO0cJHHc2/yU
+X-Gm-Gg: AZFdTZegjx1WDKdA6lTB/t4TFzv//nyoSFIjRXbCHHdP6eihb4awDi6sxpsPoFORk4w
+	wLdFOBew8VTV7YjNoQG2jHRxpBrWeWDvet69VwEIt86r4EoUqvi3UR8Vwx30fZUDOoxptAec/ts
+	GwvqUrcYmo7arARBByHRraw3uygcd+VmVTrwTA+WggtrNmxiIIZmQAfIMOFCghcf5wB2x+Jk3E3
+	hXP1Ck0Z70odlRw5xN2ucf7xwt2pV6Ydy1KNCNV5AL8lA6FarFWYWFcVNplzk7AWADCCbaEL3rP
+	FQciLyMgI8e8+qV95glZ4EepW8AkNq9GxeDA08CQNBkUyF0jdKic5cXnn7x8GMH7cLdwwqfySPo
+	D9kUoljnK485+tkPc8L9kyawaMR4JEaE0JA2wa+8kcw3nEQ21SUZdya2a2ou5VK4UDJpAeAB5nT
+	E2EVVBu26pygmK3Sq06KJ/DA+wzw+4QQzsV/kK3Cj907TAsk78Iia6OJZoyIgLylhwhHcy+LwqT
+	LuCQUvgK7USzeQAO8e3Ryu7nPrgENuUQuCn5CpYXI0X4vbqMQErZtCPdq9DqXmx+dBmTfNlejwg
+	rAmAfXqausSIMFLlRrtKvH1uAqE7m6nKpxfJzhu78W7YfWRTVnIU3Y4aq8vtbu9ax9htVqM=
+X-Received: by 2002:a05:620a:1981:b0:952:d0da:3e99 with SMTP id af79cd13be357-955a2ef340bmr6518114985a.42.1798844184077;
+        Fri, 01 Jan 2027 14:56:24 -0800 (PST)
 Received: from lancebox.tail9a75c6.ts.net ([2600:4040:2078:2800:3cb4:7811:fe6a:a57b])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm2953835185a.38.2027.01.01.14.56.21
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm2953835185a.38.2027.01.01.14.56.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:56:21 -0800 (PST)
+        Fri, 01 Jan 2027 14:56:23 -0800 (PST)
 From: Lance Tuller <lance@lance0.com>
 To: netdev@vger.kernel.org
 Cc: linux-kselftest@vger.kernel.org,
@@ -92,9 +91,9 @@ Cc: linux-kselftest@vger.kernel.org,
 	shuah@kernel.org,
 	mason@kernel.org,
 	Lance Tuller <lance@lance0.com>
-Subject: [PATCH net 1/2] ipv6: mark restarted FIB dumps as interrupted
-Date: Fri,  1 Jan 2027 17:50:11 -0500
-Message-ID: <20270101225012.699827-2-lance@lance0.com>
+Subject: [PATCH net 2/2] selftests: net: check for silent omissions in IPv6 route dumps
+Date: Fri,  1 Jan 2027 17:50:12 -0500
+Message-ID: <20270101225012.699827-3-lance@lance0.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101225012.699827-1-lance@lance0.com>
 References: <20270101225012.699827-1-lance@lance0.com>
@@ -109,74 +108,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An IPv6 route dump can leave out routes that never changed and still
-report success. When a route is added between two parts of a dump,
-fib6_dump_table() starts again at the root and skips w->count nodes,
-the number already sent. If earlier nodes were deleted in the meantime,
-the skip runs past nodes that were never sent. If earlier nodes were
-added, some are sent twice. Deletions alone do not restart the walk.
+Populate an IPv6 table with blackhole routes followed by unreachable
+routes. After the first read, remove the blackhole routes and insert
+one later prefix to force a restart. Check that the dump either
+returns all untouched routes or reports NLM_F_DUMP_INTR.
 
-Commit 2bec5a369ee7 ("ipv6: fib: fix crash when changing large fib
-while dumping it") accepted that entries can be missed. It is older
-than NLM_F_DUMP_INTR, which tells user space about such dumps.
+Leave one unreachable route to exercise a restart with no more data,
+then 1024 to require further rounds of a filtered dump. Also verify
+that an unmodified table dumps completely without interruption.
 
-Set NLM_F_DUMP_INTR when the walk restarts. Use cb->answer_flags: the
-restarted part may hold only NLMSG_DONE, and rtnl_dump_all() clears
-cb->seq and cb->prev_seq before the next family. As
-ip_valid_fib_dump_req() runs again for every part, it must add its flag
-instead of overwriting the others.
+On an unpatched x86-64 guest the two cases returned 0 of 1 and 713 of
+1024 untouched routes without warning. Both pass with the fix.
 
-The walk does not change. A restart that happens to lose nothing is
-marked too. Exceptions removed while a dump is in the middle of one
-route's exceptions do not restart the walk and are still not reported.
+AI tools helped prepare and test this change.
 
-Triggered during development of a routing daemon that compares its
-routes with a kernel dump, not on a machine in real use. To reproduce,
-without kernel changes, error injection or added delays:
- - add 5000 IPv6 /64 routes to table 1000 in a new netns
- - start a strict RTM_GETROUTE dump of that table and read one part
- - delete the first 1000 routes and add one after the last
- - read the rest of the dump
-In 20 of 20 runs, 265 of the 4000 untouched routes are missing. They
-still are with this patch, but all 20 dumps now have the flag. Also
-tested with the IPv6 parts of fib_tests.sh, netlink-dumps and the dump
-tests in rtnetlink.py; the last also with KASAN and lockdep.
-
-AI tools helped find this bug and prepare and test the change.
-
-Fixes: 1c2658545816 ("ipv6: fib: fix fib dump restart")
 Signed-off-by: Lance Tuller <lance@lance0.com>
 ---
- net/ipv4/fib_frontend.c | 2 +-
- net/ipv6/ip6_fib.c      | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/rtnetlink.py | 58 +++++++++++++++++++++++-
+ 1 file changed, 57 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-index 8c123b111..096eed78a 100644
---- a/net/ipv4/fib_frontend.c
-+++ b/net/ipv4/fib_frontend.c
-@@ -1023,7 +1023,7 @@ int ip_valid_fib_dump_req(struct net *net, const struct nlmsghdr *nlh,
- 	if (filter->flags || filter->protocol || filter->rt_type ||
- 	    filter->table_id || filter->dev) {
- 		filter->filter_set = 1;
--		cb->answer_flags = NLM_F_DUMP_FILTERED;
-+		cb->answer_flags |= NLM_F_DUMP_FILTERED;
- 	}
+diff --git a/tools/testing/selftests/net/rtnetlink.py b/tools/testing/selftests/net/rtnetlink.py
+index 0228057bc..5d53f4b57 100755
+--- a/tools/testing/selftests/net/rtnetlink.py
++++ b/tools/testing/selftests/net/rtnetlink.py
+@@ -9,7 +9,7 @@ import time
+ from lib.py import bkg, ip, ksft_exit, ksft_run, ksft_eq, ksft_ge, ksft_true, KsftSkipEx
+ from lib.py import ksft_in, ksft_not_in, ksft_not_none
+ from lib.py import CmdExitFailure, NetNS, NetNSEnter, RtnlAddrFamily, RtnlRouteFamily
+-from lib.py import defer
++from lib.py import defer, ksft_variants, Netlink
  
- 	return 0;
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 7a13e813e..355b91337 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -646,7 +646,8 @@ static int fib6_dump_table(struct fib6_table *table, struct sk_buff *skb,
- 	} else {
- 		int sernum = READ_ONCE(w->root->fn_sernum);
- 		if (cb->args[5] != sernum) {
--			/* Begin at the root if the tree changed */
-+			/* Restarting by count can skip or repeat routes. */
-+			cb->answer_flags |= NLM_F_DUMP_INTR;
- 			cb->args[5] = sernum;
- 			w->state = FWS_INIT;
- 			w->node = w->root;
-
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+ IPV4_ALL_HOSTS_MULTICAST = b'\xe0\x00\x00\x01'
+ IPV4_TEST_MULTICAST = b'\xef\x01\x01\x01'
+@@ -23,7 +23,10 @@ ETH_PEER_MULTICAST = bytes.fromhex(ETH_PEER_MULTICAST_STR.replace(':', ''))
+ NLMSG_ERROR = 2
+ NLMSG_DONE = 3
+ RTM_GETADDR = 22
++RTM_GETROUTE = 26
++RTN_UNREACHABLE = 7
+ NLM_F_REQUEST = 0x1
++NLM_F_DUMP_INTR = 0x10
+ NLM_F_DUMP = 0x300
+ 
+ 
+@@ -255,6 +258,58 @@ def dump_addr6_unregister_check() -> None:
+     _addr_dump_unregister(socket.AF_INET6, addrs, "2001:db8:2::1/64 nodad")
+ 
+ 
++def _dump_route6(change: bool) -> tuple[int, bool]:
++    """Count the unreachable routes in table 100 and check for interruption."""
++    count = 0
++    flags = 0
++    with socket.socket(socket.AF_NETLINK, socket.SOCK_RAW,
++                       socket.NETLINK_ROUTE) as sock:
++        sock.setsockopt(Netlink.SOL_NETLINK, Netlink.NETLINK_GET_STRICT_CHK, 1)
++        sock.send(struct.pack("=IHHIIB3xB7x", 16 + 12, RTM_GETROUTE,
++                              NLM_F_REQUEST | NLM_F_DUMP, 1, 0, socket.AF_INET6, 100))
++        while True:
++            buf = sock.recv(65536)
++            off = 0
++            while off < len(buf):
++                length, msg_type, msg_flags = struct.unpack_from("=IHH", buf, off)
++                flags |= msg_flags
++                if msg_type in (NLMSG_DONE, NLMSG_ERROR):
++                    err = struct.unpack_from("=i", buf, off + 16)[0]
++                    if err < 0:
++                        raise OSError(-err, os.strerror(-err))
++                    return count, bool(flags & NLM_F_DUMP_INTR)
++                # rtm_type in the rtmsg following the nlmsghdr
++                if buf[off + 16 + 7] == RTN_UNREACHABLE:
++                    count += 1
++                off += (length + 3) & ~3
++
++            if change:
++                ip("-6 route flush table 100 type blackhole")
++                ip("-6 route add blackhole 2001:db8:3::1 table 100")
++                change = False
++
++
++@ksft_variants([1, 1024])
++def dump_route6_restart(stable: int) -> None:
++    """A restarted dump must not silently skip unchanged routes."""
++    with NetNS() as ns, NetNSEnter(str(ns)):
++        # The second round is already queued when the first recv() returns.
++        # Delete enough earlier prefixes to make the old position overshoot.
++        # With one remaining route the restart can produce just NLMSG_DONE;
++        # with many, the interruption must survive further filtered rounds.
++        with tempfile.NamedTemporaryFile("w", encoding="utf-8") as f:
++            for kind, subnet, size in (("blackhole", 1, 1024), ("unreachable", 2, stable)):
++                f.writelines(f"route add {kind} 2001:db8:{subnet}::{i:x}/128 table 100\n"
++                             for i in range(size))
++            f.flush()
++            ip(f"-6 -batch {f.name}")
++
++        ksft_eq(_dump_route6(False), (stable, False))
++        seen, interrupted = _dump_route6(True)
++        ksft_true(interrupted or seen == stable,
++                  f"dump returned {seen} of {stable} unchanged routes without NLM_F_DUMP_INTR")
++
++
+ def ipv4_devconf_notify() -> None:
+     """
+     Configure an interface and set ipv4-devconf values through netlink
+@@ -576,6 +631,7 @@ def ipv6_verify_inter_scope_addr_order() -> None:
+ def main() -> None:
+     ksft_run([dump_mcaddr_check, dump_mcaddr6_check, dump_mcaddr_l2_check,
+               dump_addr_unregister_check, dump_addr6_unregister_check,
++              dump_route6_restart,
+               ipv4_devconf_notify,
+               ipv6_route_del_reason_expired,
+               ipv6_route_del_reason_ra_withdrawn,
