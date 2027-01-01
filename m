@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798840096;
-	b=Id+WvckN2o8jOMpRl8U4W/jRTVEYSDCLPGB9zeiANOYDbGeqyYkNgj5UpllG9LX5SmHE
-	 xiZjPWunsZYV32087LlDFwxIWZ1ejicvacvy14vEhziln+wd+jCgduVZtIgVXC6kti3NN
-	 j4cFKta1uHpCPSTY4BdZFBFnBDiJa1fZ2tPeVjXCQ674LTmblu21LUCvdsXaaLIKuZl6x
-	 dIsx6RDemkblyxN9kzsrtJWo8i1NBUfvuWSHpMhZsskxbT6ELxweDt/nCCpOVazXL0TNx
-	 42IUbffq8hOYX7xRuxRJIsWpTIIeeqTbnAszXKtx5xX9HLIGVTvkF4MRtMBN+896qJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840096;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
-	b=yo5ffC7a2t+btCJhZGAQDkCabZ681f/pI+E0zsWtTKCrzN51hdoLVg+E1kI0G2L0fqcf
-	 PQjJYMCKcOgU/ZMk9x+FAJ4i0sCIzoUqCkw+kzXUw0mbiE0vzQlOs/Yp8cZU44YDYpENL
-	 n5zS3JTcUA3Fa2QP5WHasWiuxTijoT17O5hT6rr5bEshVWimQ0ZBZnzu1APMAhMAXaF7A
-	 Klxqdd1EWngHI2bV+OpYwEKD81cfYePG22GNEA+6RshjJnfAQSlnKzwO7gc6S2th9xsf4
-	 IiU/hcHdUq1oT1SNQOhLYV7vmIZ7GvDZFBBikB9n8RQRMkzc9qCIO+VdtANUVZdzw7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoCHoEOE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7002B606A31F;
-	Fri,  1 Jan 2027 21:48:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoCHoEOE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798840096;
-	b=Pl5FYomFEMGtAO/lzkgaFTLFucL0JhfreZypc7Yr+teM9lLcE74qD/jZ+nTgJMc5wUBf
-	 vet4ij+4UXrjzwHwp0qUno8UJQ8QiVeEaHhZdeHgKO2sSqvK8wjgEaxSMyQPWTPqYWX2n
-	 8oY82yE0BpKxu59KIFWWBi6hvqtTh5JdBdITzvea9RmEuQwt+eBZdjOZ9QwzhF+GE8u+B
-	 h/WR2pyH46scq2yikEThBGndSuP2JhxstKPDSiemGn4w7g1PzKQoI3leQGSQ1kbgL4GFR
-	 cBj6lOkxVm3ptfUxLh39OwQHc++ctzKhjrcbTvRBSuD0N0Dm0rp2pYxeuXK5k2cPB6Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798840096;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
-	b=dakpkG8XTIx990cVTiOu7hEntiXE8o3muHFP6tY4nm2DtIGHujrOg/uZ9HDf9+d41IXb
-	 GqR2orizmO7pDNqArinhpRUDVIoQxvTHKnpJHpYJ6DIHykmfLQm1sUrsf5wpS8WKB2hn4
-	 +RyM5w+nuOgTTD41IQcD0ub5Ln7RZIbnWJd9k/d3yyTEZEeqZZeFX7nSpjRhtPwp8NJFu
-	 L4WFFX3plg4zjo8v31kwmoPtydrrswaWvdruooq9lDpeqnxLJVVAXkIHQTQl3XYT7QNHW
-	 UjukU57mwSR4PGvvw9aJUaQSNMkCbEH/f5BCGlw3mqe/6EmkUXCr2YdoyFvUE8LCypQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798843829;
+	b=xn5HfQiIpz3n3oznHFnJNKdJ7RHasu9eexQe+iga3Oj1h8teiHpk/zx8r2KZzkpXO06s
+	 yTDQo1LzAXQm80xVA9HVsVFTLCIpkGsM6i/JiqL6xMa4mscsmOccdGhpxwlvJZgkKCzUw
+	 QLJ52JVk6DOPgkwyD20IvUhWoKgnqF2VPwUFe5+Cpu04DtF/QKel/xIcLF77ErZnlcSAx
+	 hIWTJ4LnfJbqi4uSL9dufha6zCtXMrRHkTMBz2B15swm2BSe0f9BjKorcuqguzYzCpSa/
+	 6OiuE95AFVJSSzhDRJkyebVoItWZRyKTwbl1uskq9vV+upaCMEp5X/GMl6ojUnmU2VA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZNrML34KuCLPBuVNAspjZuWW+GepD2nwxBnwJ7/3K1g=;
+	b=3T/sEhh5Yzds8PhIn/lhd+Md8nHnf+Hh2VvzwSrTPj0nm50TM+XFVATC8rOKN0SvMO7s
+	 UNnEzWITdn4pP9FlpvZ+BwNbsFNUSSlLBuEiouzGI+Do9kr81grL/4MqluzN+ucKvO9PM
+	 8xkoa5RwhBGTUUQVh6wLcTGqRIwW8189iIU168YwxkopodjyNlJ9vtQWUdexerwzosJ7E
+	 admKIdOFekxcs8iqEMGaqfcaZUtwskE4DvCm0MsrXF5X+19XrrzRo1PVCTbViybvZ/Nbj
+	 JFHOvh0HlLFl7xfW4UzBZgwa3CgiUspqC91cwTO9Ji15URxJDGJVgeRDeDHm1g7U3xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=lance0.com;
+	spf=none smtp.mailfrom=lance0.com;
+	dkim=pass header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O6tjpFt4;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CD981F000C4;
-	Fri,  1 Jan 2027 21:48:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798840095;
-	bh=DQ0S4L9ySP/vATnfZcqJbVhCxxWIcgVwITMa5JVndSw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BoCHoEOEvPRlI+q38N74cZ4cgp9jpIWG2wApjLEa3k+ZpReKCsTRWtisB5far7/J+
-	 7KGEJg+7ddrnSo4gfhfZ2W8twWXYd1ZbZ+NuiMc4RCN/sT6Y6xPwIMsF7VaTS8/w9M
-	 SS484qVSrxTY/O/X8FVay/2LKRydj2re8gG2VpslIv6taS9yUeB/XWXT9JRuVMVAwq
-	 ZQJzqKY5L2vWoA3cYzK22BwqLubg9dSOyIcV/PWOBZkX2qgEqoVE6ZZZ0MXx0/CP++
-	 HtHpq7e9NB7xuMKsc+9bCMle1ViFSOwpl+Tdj3+jRQ3dtD3KkNYNM1LPRGAEaYIrbQ
-	 J8QZMtl4ExY8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CB908551E6;
-	Fri,  1 Jan 2027 21:48:14 +0000 (UTC)
-From: Chenrui Zhang via B4 Relay <devnull+zzhou5797.gmail.com@kernel.org>
-Subject: [PATCH 0/2] KVM: nVMX: Expose Pause-Loop Exiting to L1 hypervisors
-Date: Fri, 01 Jan 2027 22:46:00 +0100
-Message-Id: <20270101-s2-send-v1-0-2622d92a7641@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8687E606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 22:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8687E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lance0.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=lance0.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=lance0-com.20260707.gappssmtp.com header.i=@lance0-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O6tjpFt4
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-930c0f9c1b1so1228537385a.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 14:50:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=lance0-com.20260707.gappssmtp.com; s=20260707; t=1798843827; x=1799448627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZNrML34KuCLPBuVNAspjZuWW+GepD2nwxBnwJ7/3K1g=;
+        b=O6tjpFt4L8rHRgt20DUhtAMFaYa0Em0Bp20rJqBreTY9XKwduyoHgHBxvCVIxdH8so
+         cK4UtdCa1po5a/yEGZNu26JU9ypEMe8TKC4cTWHIxlsOI6o2zIMQuCh/kzPanzo2sgIO
+         LEJo7ZTJdUK4B9WQV3p2RcKQ249CkGiQyR+e60/vbwfmRZh0OAyQHp8XwsdvM9KvXuxW
+         FZbA6GsEvLKFvEbrcKGyqWzaUOU/u33wZX/N7tQ7V22wxSRDcttgiguG0B+sgFEy1Dlz
+         7ZOLkyt1oklM92d8tpg1qdsieo3S8ziDWJksfk7s+Jp00iQv9iRvrJL7bM4S1SUk0hs1
+         isqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798843827; x=1799448627;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZNrML34KuCLPBuVNAspjZuWW+GepD2nwxBnwJ7/3K1g=;
+        b=rycqR3/6f1dmf8rHo9APqJ6v51s9nY8/KV/hkCU8MkfF47SYR19orgeyPGqBhomotu
+         boO0GcjZ01q27bzqS0i2CCHmflgTDzhadw/zt6OXL5B8vK05Z0iu2Um5Et5DQpJxc+tu
+         n0Tkrn9UQ3otAU9O9S6Re9Jx5LrjHTW7+7ock1yUywx8eBrMyAFvvKaf/R3lTdfEgMXk
+         aUWgPzFZoBicgjFn9XIyAHVBc6kc9HYDd8u1cLrJCcVW2897aKKwGzA0PecTA8wy69WA
+         2OIQ7iV9zB/7UAyTnV69vunCbvlqTq1mxdGlImBxITQk18dRquY3rAYVnJpHhGqvDLjC
+         VPqQ==
+X-Gm-Message-State: AB4q+uFrUTPhIMnwtg2K6+bv/VRDpUkJ9kwz+//hdpy30Se6NDa7Z282
+	T1Nzxu0Y0Fdq3RJge1YcVUCTqqqb0kHeYt+t6/Ll8fi/vGKaR1xwqCMn37E2xtKFrnKy
+X-Gm-Gg: AZFdTZefdYKhDJPUXXT3C36qnEGWCnt6atFHuIfbidKuSP1bMtfJmmlKbq/a1SVrtYX
+	VtmaLS3DBHcPJ+C4ccMZmk7DzC3HdKZIEi+4654xODnU6iLE19EmWFTEKk298A2ijZLEMzm+vJy
+	gny3DGmDDvAjCXwF/PVSvHNwbelFlL57Vb0XGOe2SRyIuti8JYoPlvoRerRfu/5zgHcopMaWVts
+	T0XlcWyFnNPSL1mGGiwMkafSyccJE/v1fz5R9ujUQo3oYwPvuiIXSXll6r6NgaG00w2NQL9A2mP
+	j4Na8entnKGEiNvIplYR133gbxkRQ27o9yM11hqDDsUOQeHEMXGMsFrluncp087rdT69syYqdCU
+	AQOcwBBz2VExlRG5YTtE5GbUykaK7HyB2TlBalUJvaCjF6wQbSvn0IkKT+f02jlhBfhjEJabxJv
+	CmLw+fDlMIN6ZuTX7mFI6vNdBcTMV3E5VUskAzit28XKfuxNG3/qbGVgOFh4HklEpkAmEgZcEO+
+	A1mKSwcrXFMocVqfLr4iIHFOoxCJcyQepn3zfdddzdkFNlQJLMifSzmBI7tGRz+xWPH9mtt4B9l
+	8yAZej790KMW9kw7pbM+1tZcxt0GUqaXZphu5JYZ1BoPj/IkN3Mzyq1QYU69UAKhm6w5A+YKOsb
+	gKrK8mmemb+YCfRmN
+X-Received: by 2002:a05:620a:3727:b0:964:6068:a7af with SMTP id af79cd13be357-9646068a83amr3320367885a.29.1798843827400;
+        Fri, 01 Jan 2027 14:50:27 -0800 (PST)
+Received: from lancebox.tail9a75c6.ts.net ([2600:4040:2078:2800:3cb4:7811:fe6a:a57b])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm2953835185a.38.2027.01.01.14.50.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 14:50:27 -0800 (PST)
+From: Lance Tuller <lance@lance0.com>
+To: netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	mason@kernel.org,
+	Lance Tuller <lance@lance0.com>
+Subject: [PATCH net 0/2] ipv6: report route dumps that restarted
+Date: Fri,  1 Jan 2027 17:50:10 -0500
+Message-ID: <20270101225012.699827-1-lance@lance0.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,85 +103,36 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvCVNxeRSxKB2NR0kEk4t0Vy
- y/5z7lAyDMJ1NEFng4WXlxAGkfQT8aNpNgGAyaYp4ilElRCzqouM7rKdGIL0hDq1dPA5/fUtL9
- l72bqt3cO9/0A/xpct2sAAAA=
-X-Change-ID: 20261228-s2-send-b4a39430d7e3
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Chenrui Zhang <zzhou5797@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798839960; l=2708;
- i=zzhou5797@gmail.com; h=from:subject:message-id;
- bh=bHtk+Selcwf4WBoRppZ3nLjr12gjDBh+oUw69jZACQc=;
- b=qtxm85Z9GVoJjbd6vS7Q1crEC61yAxTIadJfEm1ZSXKvuimeOPykzg94JGgLrqHLqHcaTQA8n
- PtX7ongPGe1Ci0dI4EOcWvjiXbIDeT++a6N7/gSrZrdEot56EHH5t/o
-X-Developer-Key: i=zzhou5797@gmail.com; a=ed25519;
- pk=lYObAy4s7Qrka8qQxVL+lip89k4vbt2ppKqA+L3XZYg=
-X-Endpoint-Received: by B4 Relay for zzhou5797@gmail.com/default with
- auth_id=2022
-X-Original-From: Chenrui Zhang <zzhou5797@gmail.com>
-Reply-To: zzhou5797@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Expose Pause-Loop Exiting (PLE) to L1 hypervisors when hardware PLE is
-present, so that L1 hypervisors (e.g. KVM, or any hypervisor not using
-eVMCS) can detect and yield spinning L2 vCPUs under overcommit.
+An IPv6 route dump that restarts after a table change skips by count.
+It can leave out routes that never changed, with error 0 and without
+NLM_F_DUMP_INTR. Patch 1 sets the flag, patch 2 adds a test.
 
-Patch 1 adds PLE_GAP/PLE_WINDOW to vmcs12 using existing padding (no
-layout/ABI change), gates the fields on hardware PLE, takes the PLE
-control solely from vmcs12, and keeps L0's adaptive PLE window updates
-from clobbering L1's PLE_WINDOW in vmcs02.
+This reports the problem, it does not repair the dump. While routes
+change all the time, every dump of a large table is marked: 200 of 200
+in a VM, where 111 missed routes and 186 had duplicates. iproute2 then
+prints a warning and exits with 0. FRR and BIRD ignore the flag on
+NLMSG_DONE. libnl's nl_cache_refill() retries without a limit, as it
+already does for links and addresses.
 
-Note the one user-visible change for L2 guests whose L1 does NOT enable
-PLE: vmcs02 previously inherited L0's PLE control but with PLE_GAP=0
-(KVM never initialized it for vmcs02), so L0's PLE never generated
-VM-Exits for L2.  Dropping the inherited control loses no L0 PLE exits,
-but it does change PAUSE latency on at least some CPUs.  On an
-i9-13950HX, 50M PAUSE iterations in such an L2 took ~880ms with the
-inherited control vs. ~3040ms without it (bare metal: ~3040ms), i.e.
-L2 now gets native PAUSE latency.  Patch 1's changelog has the details.
+Resuming after the last prefix sent, as IPv4 does by key, would avoid
+the loss and the flag, but is a larger change. Would you prefer that
+for net-next?
 
-Patch 2 adds vmx_nested_ple_test, covering 32-bit PLE_GAP/PLE_WINDOW
-VMWRITE/VMREAD, PLE VM-Exits from an L2 PAUSE loop, preservation of the
-fields across KVM_GET/SET_NESTED_STATE both in L1 root mode and while L2
-is active, and no PAUSE VM-Exits being reflected once L1 disables PLE.
+Patch 1 touches the same lines as David's
+https://lore.kernel.org/netdev/20261201174021.7211-6-dsahern@kernel.org/
 
-Testing (kvm-x86/next 692aec42b449, as L1 kernel in QEMU on an
-i9-13950HX host; upstream KVM doesn't expose PLE to its own L1, so the
-L0 used for the PLE runs carries an equivalent PLE patch):
-- PLE-exposing L0: vmx_nested_ple_test SKIPs on unpatched next and
-  PASSES with this series; vmx_msrs_test, vmx_apic_access_test,
-  vmx_apicv_updates_test, vmx_invalid_nested_guest_state and
-  vmx_preemption_timer_test PASS.
-- Stock L0 (no PLE): vmx_nested_ple_test SKIPs; the above existing
-  tests PASS.
-- The PAUSE latency numbers above were measured on the bare-metal host
-  with an ad-hoc test (not part of this series).
+AI tools helped prepare and test this series.
 
----
-Chenrui Zhang (2):
-      KVM: nVMX: Expose Pause-Loop Exiting to L1 hypervisors
-      KVM: selftests: Add nested VMX Pause-Loop Exiting test
+Lance Tuller (2):
+  ipv6: mark restarted FIB dumps as interrupted
+  selftests: net: check for silent omissions in IPv6 route dumps
 
- arch/x86/kvm/vmx/nested.c                          |   7 +
- arch/x86/kvm/vmx/vmcs12.c                          |   5 +
- arch/x86/kvm/vmx/vmcs12.h                          |   6 +-
- arch/x86/kvm/vmx/vmx.c                             |   2 +-
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/x86/vmx_nested_ple_test.c        | 144 +++++++++++++++++++++
- 6 files changed, 163 insertions(+), 2 deletions(-)
----
-base-commit: 692aec42b44998269c8c70b6160b127308bc9114
-change-id: 20261228-s2-send-b4a39430d7e3
-
-Best regards,
---  
-Chenrui Zhang <zzhou5797@gmail.com>
+ net/ipv4/fib_frontend.c                  |  2 +-
+ net/ipv6/ip6_fib.c                       |  3 +-
+ tools/testing/selftests/net/rtnetlink.py | 58 +++++++++++++++++++++++-
+ 3 files changed, 60 insertions(+), 3 deletions(-)
 
 
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
