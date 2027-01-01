@@ -1,87 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816872;
-	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
-	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
-	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
-	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
-	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
+	t=1798822524;
+	b=CkbArA3K2ZuKKka2XAivZHjQi/MS5q7qQYAAIDHj9V6EuDUMVTFd3mW9OYl9zDvvs/dq
+	 OPKkXHF/gv5rNWyoWXGXqQvGqVL6jZMrFtUCPMA9x5IuPP7PWrq5nEG+OLF84C2recgZR
+	 6D7F3d1JGytXsfTrA3y18QpYg0+OuH452wi3wWkwkOq4G2hmEMGDC3eWADaDgeHE5+X0p
+	 gxzbOHX/1R5Y3hXI0CpNpgGEcicqNFLSwXX2uZCheHe6dcRd/SVakzJUySB88FRkL7MAy
+	 tQiQ7IRTOBIeZFwCcQ6YffxQNEKvdmu84oda1tzds5a5hWoDAlNXJrmKpTy4/uv5SsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
-	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
-	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
-	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
-	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
-	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798822524;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JmX+TN67eQ6pRxB9nAfqGsquIHgjQdmRNUTSQpD5M8A=;
+	b=wt3UPRV722T4G6GecHUVSd7VCH2aq/rb6rRKnKqKC/eSWLrxhuUtxJHZtLpcKPZSU7Is
+	 ROywpnJb8SA4khkDuMYywHhXYv9cHGOBh7y8eXDgpMbwOZIW87mmB2aiGMX7lq4gAET4b
+	 tsWdugIo5Suib9kn+oJp2EiALAIRqr7K7b56hJcBuZ/dY+eGdnU3Zz1XuOfnkPny94vAl
+	 PMWUko1NZ0pvxIupqjulEhan3yLhCwnizKubzMv8P5hGa1SBM4Hd0E2DRsCWQLBxD4/1O
+	 EJw+iS1y+pxUvazXqakf/Yv9ZvS8g/eqUy2oGWjnDLZmetWbywgCLa3EJxgssnd6txQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=offbydefault.org;
+	spf=pass smtp.mailfrom=offbydefault.org;
+	dkim=pass header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=D2nYCOzp;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vRyS50F1;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B274B606A68F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 16:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B274B606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=offbydefault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=offbydefault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
-	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798816872;
-	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
-	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
-	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
-	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
-	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
-	 4/Rcni+K4rJkQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjeRJ-0000000GssJ-2n5G;
-	Fri, 01 Jan 2027 15:21:09 +0000
-Date: Fri, 01 Jan 2027 15:23:26 +0000
-Message-ID: <87h5fsf95d.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
-In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
-References: <20261230091347.346701-1-haseebashraf091@gmail.com>
-	<20261230091347.346701-2-haseebashraf091@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=offbydefault.org header.i=@offbydefault.org header.a=rsa-sha256 header.s=fm3 header.b=D2nYCOzp;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vRyS50F1
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 22B687A010E
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 11:55:23 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Fri, 01 Jan 2027 11:55:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	offbydefault.org; h=cc:cc:content-transfer-encoding:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1798822521; x=
+	1798908921; bh=JmX+TN67eQ6pRxB9nAfqGsquIHgjQdmRNUTSQpD5M8A=; b=D
+	2nYCOzpV5R+qbqMVGmZZCdZ7174RaCCMwF8T/Ehf5kQG+Z/bFNnlRNwHr9lGmqO+
+	KvzjmSXgTwWC1s7Ze1jbVn6gw29xqk8oEqYzAkHLDcjqTIXfPwpPifR67OAg0Yd+
+	bYnY4Edd8KdkkQMzfUSiIkthN4kOXVpgOT7Vox2Fdty62EFsmg0YxTxFlYphuxS5
+	yrGX75J36HAqUaCARrrJeorc1MVtYUG1etv+iQx5YPtgLk8645qn5KpVkFFQiNS/
+	8gQqOK5BYVtgmQ0KF+p0AFu0xCH9qYxzdK5SFDj1WOkfJK6zCML7Lvuh4c0aG82u
+	UkSEk78bLTseG1c1x86IQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798822521; x=1798908921; bh=JmX+TN67eQ6pRxB9nAfqGsquIHgjQdmRNUT
+	SQpD5M8A=; b=vRyS50F1ft5Jd/aXoOLGyIDm1CZ5xqvP2ejETJxjPF6hKdw2EiV
+	kBVteUm2nxLbNvi5gbCQxORrzojWpOYyqJWXP1SPLLqZrvekAIgrrRUIofV0nUFm
+	31/tip+nJKPneG3PXbH6g6iGdHoj6zwRSLzxkwexLvdfHsldE0cclf13Afm5/nkb
+	H4ynqU2CbLTN6NLHPxVgqonLXV+38qUV1U2fUFEiGF1QMKtE4rfHGeUyJ+dX5oje
+	VR5A8i4LObxfLjYTptZ8P0MEiiCWj7dSEakhmHXFlZxpdvCWwV6PbmxRqHviEMYV
+	fVC4v1r5tW3fmwAqT5VWRKfIBvO4GOG4uhA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=offbydefault.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798822521; d=offbydefault.org;
+	mf=PHBhdWxAb2ZmYnlkZWZhdWx0Lm9yZz4=;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:GR+/myQcddKaThXqihKkos/118TRAHVzQTV3bse3L1WusFX
+	z2NjpfCXRuaGbVtl/0PkiN94f0YuMWm1BTXMosV5s0/qXbAvYhbnuT1Ai64gOA8s
+	X6DhkG9H9ww9Wd7LllxUGG5bVgQ2QCAwKDk9nD+lz34PslbDM2uuiERH2jAJqlpP
+	3+ZK0qNPoVAOKWlBbJEN/L+HMIrRGZ0V+sygmgj/j7YelBDT8AGmccH17UE5gj2O
+	DqhkqeKBmZ8WOie5eW0RJWva2axetrXbCvbGIgL6njcC3SCuTiOazRuHuaie9M8T
+	jo/UA94t5hOyXd5qs+cI5c5IFRpdWwBCgGX5vcQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:NEtoFSNFA147H3iLzkAFktYUuzLcO8VrDZLWIZnUxZ0=:s9gOe5XA1bt1jq5n3i4PaUb/GGBiayzW732yU2w2Ghg=;
+X-ME-Sender: <xms:eNo3a_T1RGEiTyYcP4vVbp7ZQH0O_Jdkk7ODTxPDISPrqxLuP4kS2-k>
+    <xme:eNo3a8rDKqssCwCwL1Vpu2Jy1QwZDSX_dH0ZDV6zu1WOdIUXcjzRsvFlbtON-2uNr
+    vh5-HLMlQrEWyf16Lqu_Z-dQ2H54WTR4rR23s5iTxMGVBFPRYE>
+X-ME-Received: <xmr:eNo3ax30H8d9n8ikoi5wHiv4ZHetUjVXZuUt3vOweD42ss2h3yTASJMZvBDplKRMtDsz>
+X-ME-Proxy-Cause: dmFkZTFfj/mATLFYaZFHWXbopRS3+WUVYD6xrHwWS/PgFXQNbqYmkISiZfmv+Bipwcj8yg
+    LANnFjzmd5zO95VVdKrlOo9DBQu4LS0U3OXlyBDcP3/by4mxbg65pDQEk5dfnDSnQ9VPHK
+    vDdA1+69r5AKnnsIzK954FeM2QksM/l5ANsVPkmyBJ0g8Y9dTxl0tVheOkLMAY0c+6ONcf
+    eEjwaoNjz7M4ZNqsNTzB4RzUGNjXtnJekEtcUJgi9QoAMeSGe3hOEL2yZSgOPYm4BFAxE0
+    6+EsZd4/5mnU6oF7F9/qFAB9TChd74IlAum2Lumnp8CkUV9c45UMCcL7RTTFZtiSq8W4EI
+    8CdKNLsrUzfB5aMUayc7dLV5QxZZlctOS/unlnISCEx81FiLVdclHQJL4lPNy0tTDPXK04
+    Yimj1hE3UgWrv1FopO4rtDAnDjE9uvOfl4oKU36MrsNoyZvYlCDJkMk6dKxh9jteITcaU3
+    mWQ4VGCFVDgWT/HU+ONj9Rz3G+B/SoWFuYyV/AffQfs7f7VIFDrsq6BYqNZkfZ97PLY/BB
+    XxDPKtuyJvvLs+erPjC8K2w5toDeDnXHnX4E4QdHGrbz84hcMqMKMEIiegM55k1T8Xr4vZ
+    7wPduf4KVszHaD3PUtFJokdzesHrtKNXQ1U0r3W3eAq7qQpsgVwT0PsjSzcg
+X-ME-Proxy: <xmx:eNo3az5p2muXS8s2kPBFlKmLie3DLNAm02tcK4G0LOPomvjbi3Z-Bw>
+    <xmx:eNo3a9S8BbhOiuEPiam1XAwy7JMwn3WMBinO7lG7DXAYaYjj8EZa1Q>
+    <xmx:eNo3a4UbNqANkPMmwJI2WMLxSU9jaRLSKLxkxjlhhAeDkocYckYeEw>
+    <xmx:eNo3ayHM6c5EdDW27XDx6xhwe_qobWIVMCpK3qq5OT8iP1LZg8Mh-Q>
+    <xmx:edo3a9TFSlxO9LpmfjKyHJWm9i-ddi4sN__WFVgwcvlTIOHLX2bt54Dv>
+Feedback-ID: ibdbe4ae6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 1 Jan 2027 11:55:19 -0500 (EST)
+From: Paul Ammann <paul@offbydefault.org>
+To: netfilter-devel@vger.kernel.org,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <david@davidgow.net>,
+	Rae Moar <raemoar63@gmail.com>,
+	coreteam@netfilter.org,
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH nf-next] netfilter: conntrack: add KUnit tests for masked tuple matching
+Date: Fri,  1 Jan 2027 11:55:18 -0500
+Message-ID: <20270101165518.47800-1-paul@offbydefault.org>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,132 +129,252 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 09:13:44 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> 
-> kvm_counter_compute_delta() returns the time left before a guest
-> deadline in ns, and 0 means that the timer has expired:
-> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
-> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
-> 
-> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
-> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
-> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
-> the result is the remaining time modulo that period. This is only ever
-> too short, and the callers cope by checking the deadline again and
-> rearming the timer. But it is 0 when the distance is a multiple of the
-> period, and the timer is then taken for expired. With a 1GHz counter
-> and an all-ones CVAL this happens for one counter tick every 2^41
-> ticks.
-> 
-> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
-> ns, so a 0 for such a distance is a wrap. Return the longest delay
-> cyc2ns() can express instead. The timer then fires early, as it already
-> does for any other far away deadline, and the callers check again. Every
-> other result, and the fractional ns carried in ns_frac, is unchanged.
->
-> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..f18c0f1 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
->  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
->  
->  	if (now < val) {
-> +		u64 cycles = val - now;
->  		u64 ns;
->  
->  		ns = cyclecounter_cyc2ns(timecounter->cc,
-> -					 val - now,
-> +					 cycles,
->  					 timecounter->mask,
->  					 &timer_ctx->ns_frac);
-> +
-> +		/*
-> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
-> +		 * timer that is far from its deadline: it multiplies in 64
-> +		 * bits, and the product wraps for a very distant deadline.
-> +		 *
-> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
-> +		 * otherwise, so 0 here is a wrap. Return the longest delay
-> +		 * cyc2ns() can express instead. It is shorter than needed,
-> +		 * but the callers check again when it expires.
-> +		 */
-> +		if (ns == 0 && (cycles >> 32))
-> +			ns = U64_MAX >> timecounter->cc->shift;
-> +
->  		return ns;
->  	}
->  
+FTP and TFTP expectations specify the source address but leave the
+source port open. Exercise both outcomes for the same pair of tuples
+by changing only the source port mask.
 
-If 64bit arithmetic is the issue, why can't we just use 128bit? It's
-not like it is a new thing, nor that it is so costly on any
-architecture from the past 20 years. Even the VDSO uses 128bit
-arithmetic for this exact purpose...
+Check that a wildcard source still requires the destination, protocol
+and address family to match. Compare IPv4 addresses inside and outside
+a /24 to test a mask with both set and clear bits in the same word.
+Include an IPv6 pair that differs only in the last address word.
 
-My intuition is that the following hack should solve this particular
-problem more elegantly.
+Enable Netfilter and conntrack in the KUnit all_tests.config so that
+the suite runs with the other networking tests.
 
-	M.
+Signed-off-by: Paul Ammann <paul@offbydefault.org>
+---
+Tested against nf-next at 52ea7895c537 with GCC 15.2.0.
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index 93111161b7d39..82b2065110d95 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
+All 12 tests passed on arm64 under QEMU, both built into the kernel
+and as a loadable module.
+
+The full x86-64 UML KUnit run completed with 9,918 tests passed,
+55 skipped and no failures. All 12 conntrack tuple tests passed.
+
+Sparse reported no warnings for the new test file.
+
+ net/netfilter/Kconfig                         |  15 ++
+ net/netfilter/Makefile                        |   1 +
+ .../tests/nf_conntrack_tuple_kunit.c          | 158 ++++++++++++++++++
+ tools/testing/kunit/configs/all_tests.config  |   2 +
+ 4 files changed, 176 insertions(+)
+ create mode 100644 net/netfilter/tests/nf_conntrack_tuple_kunit.c
+
+diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
+index 09874c26fd13..80aeb8ba155f 100644
+--- a/net/netfilter/Kconfig
++++ b/net/netfilter/Kconfig
+@@ -108,6 +108,21 @@ config NF_LOG_SYSLOG
+ 	  by means of per-address-family sysctl tunables.
  
-+/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
-+static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
-+				     u64 cycles, u64 mask, u64 *frac)
-+{
-+	u128 ns = cycles;
+ if NF_CONNTRACK
++config NF_CONNTRACK_TUPLE_KUNIT_TEST
++	tristate "KUnit tests for conntrack tuples" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  Use the KUnit testing framework to check masked tuple matching
++	  for connection tracking expectations. The tests cover exact
++	  and wildcard source addresses and ports, and verify that the
++	  destination, protocol and address family must still match.
++	  They require no network traffic.
 +
-+	ns = (ns * cc->mult) + *frac;
-+	*frac = ns & mask;
-+	return ns >> cc->shift;
++	  See Documentation/dev-tools/kunit/ for more information.
++
++	  If unsure, say N.
++
+ config NETFILTER_CONNCOUNT
+ 	tristate
+ 
+diff --git a/net/netfilter/Makefile b/net/netfilter/Makefile
+index 6bf74d488a29..f94fac0cda98 100644
+--- a/net/netfilter/Makefile
++++ b/net/netfilter/Makefile
+@@ -32,6 +32,7 @@ obj-$(CONFIG_NETFILTER_NETLINK_HOOK) += nfnetlink_hook.o
+ 
+ # connection tracking
+ obj-$(CONFIG_NF_CONNTRACK) += nf_conntrack.o
++obj-$(CONFIG_NF_CONNTRACK_TUPLE_KUNIT_TEST) += tests/nf_conntrack_tuple_kunit.o
+ 
+ # netlink interface for nf_conntrack
+ obj-$(CONFIG_NF_CT_NETLINK) += nf_conntrack_netlink.o
+diff --git a/net/netfilter/tests/nf_conntrack_tuple_kunit.c b/net/netfilter/tests/nf_conntrack_tuple_kunit.c
+new file mode 100644
+index 000000000000..b451fcb52041
+--- /dev/null
++++ b/net/netfilter/tests/nf_conntrack_tuple_kunit.c
+@@ -0,0 +1,158 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* KUnit tests for masked conntrack tuple matching. */
++
++#include <kunit/test.h>
++#include <net/netfilter/nf_conntrack_tuple.h>
++
++static const struct nf_conntrack_tuple tuple = {
++	.src.l3num = NFPROTO_IPV4,
++	.src.u3.ip = cpu_to_be32(0xc0000201),
++	.src.u.tcp.port = cpu_to_be16(12345),
++	.dst.u3.ip = cpu_to_be32(0xc0000202),
++	.dst.u.tcp.port = cpu_to_be16(80),
++	.dst.protonum = IPPROTO_TCP,
++};
++
++static const struct nf_conntrack_tuple_mask exact = {
++	.src.u3.ip = cpu_to_be32(U32_MAX),
++	.src.u.all = cpu_to_be16(U16_MAX),
++};
++
++/* FTP and TFTP expectations leave the source port unspecified. */
++static const struct nf_conntrack_tuple_mask addr_only = {
++	.src.u3.ip = cpu_to_be32(U32_MAX),
++};
++
++static const struct nf_conntrack_tuple_mask wildcard;
++
++static const struct nf_conntrack_tuple_mask prefix24 = {
++	.src.u3.ip = cpu_to_be32(0xffffff00),
++	.src.u.all = cpu_to_be16(U16_MAX),
++};
++
++static void tuple_exact_match(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	KUNIT_EXPECT_TRUE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &exact));
 +}
 +
- static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
- 				     u64 val)
- {
- 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
- 
- 	if (now < val) {
--		u64 ns;
-+		u128 ns;
++static void tuple_src_port_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
 +
-+		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
-+					      val - now,
-+					      timecounter->mask,
-+					      &timer_ctx->ns_frac);
++	t.src.u.tcp.port = htons(12346);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &exact));
++}
++
++static void tuple_src_port_wildcard(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.src.u.tcp.port = htons(12346);
++	KUNIT_EXPECT_TRUE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &addr_only));
++}
++
++static void tuple_src_addr_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.src.u3.ip = htonl(0xc0000203);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &addr_only));
++}
++
++static void tuple_dst_addr_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.dst.u3.ip = htonl(0xc0000203);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &wildcard));
++}
++
++static void tuple_dst_port_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.dst.u.tcp.port = htons(81);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &wildcard));
++}
++
++static void tuple_protocol_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.dst.protonum = IPPROTO_UDP;
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &wildcard));
++}
++
++static void tuple_family_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	/* Keep the address bits identical to isolate the family check. */
++	t.src.l3num = NFPROTO_IPV6;
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &wildcard));
++}
++
++static void tuple_ipv6_src_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple_mask mask = exact;
++	struct nf_conntrack_tuple v6 = tuple;
++	struct nf_conntrack_tuple t;
++
++	v6.src.l3num = NFPROTO_IPV6;
++	memset(&mask.src.u3, 0xff, sizeof(mask.src.u3));
++	t = v6;
++	t.src.u3.ip6[3] = htonl(1);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &v6, &mask));
++}
++
++static void tuple_src_addr_wildcard(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.src.u3.ip = htonl(0xc0000301);
++	KUNIT_EXPECT_TRUE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &wildcard));
++}
++
++static void tuple_src_prefix_match(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.src.u3.ip = htonl(0xc00002fe);
++	KUNIT_EXPECT_TRUE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &prefix24));
++}
++
++static void tuple_src_prefix_mismatch(struct kunit *test)
++{
++	struct nf_conntrack_tuple t = tuple;
++
++	t.src.u3.ip = htonl(0xc0000301);
++	KUNIT_EXPECT_FALSE(test, nf_ct_tuple_mask_cmp(&t, &tuple, &prefix24));
++}
++
++static struct kunit_case nf_conntrack_tuple_cases[] = {
++	KUNIT_CASE(tuple_exact_match),
++	KUNIT_CASE(tuple_src_port_mismatch),
++	KUNIT_CASE(tuple_src_port_wildcard),
++	KUNIT_CASE(tuple_src_addr_mismatch),
++	KUNIT_CASE(tuple_dst_addr_mismatch),
++	KUNIT_CASE(tuple_dst_port_mismatch),
++	KUNIT_CASE(tuple_protocol_mismatch),
++	KUNIT_CASE(tuple_family_mismatch),
++	KUNIT_CASE(tuple_ipv6_src_mismatch),
++	KUNIT_CASE(tuple_src_addr_wildcard),
++	KUNIT_CASE(tuple_src_prefix_match),
++	KUNIT_CASE(tuple_src_prefix_mismatch),
++	{}
++};
++
++static struct kunit_suite nf_conntrack_tuple_suite = {
++	.name = "nf_conntrack_tuple",
++	.test_cases = nf_conntrack_tuple_cases,
++};
++
++kunit_test_suite(nf_conntrack_tuple_suite);
++
++MODULE_DESCRIPTION("KUnit tests for conntrack tuple matching");
++MODULE_LICENSE("GPL");
+diff --git a/tools/testing/kunit/configs/all_tests.config b/tools/testing/kunit/configs/all_tests.config
+index 31e930a0fb69..d17484354371 100644
+--- a/tools/testing/kunit/configs/all_tests.config
++++ b/tools/testing/kunit/configs/all_tests.config
+@@ -29,6 +29,8 @@ CONFIG_MCTP=y
+ CONFIG_MCTP_FLOWS=y
  
--		ns = cyclecounter_cyc2ns(timecounter->cc,
--					 val - now,
--					 timecounter->mask,
--					 &timer_ctx->ns_frac);
--		return ns;
-+		/* Cap the delta to the largest ns range we handle */
-+		return (u64)min_t(u128, ns, S64_MAX);
- 	}
+ CONFIG_INET=y
++CONFIG_NETFILTER=y
++CONFIG_NF_CONNTRACK=y
+ CONFIG_MPTCP=y
  
- 	return 0;
-
--- 
-Jazz isn't dead. It just smells funny.
+ CONFIG_NETDEVICES=y
