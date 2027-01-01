@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835425;
-	b=Ucet4rbj0zJafnggoocGRmta+Mk+oGN9PekVTZI5lYmi6d1UCjWAwYE1SgHbLQ6n4xPp
-	 aUUhMnTqwBCMrkyoLF7GFkeEOQDr3g220vNxmc4blVwkmRLGlS8eUv8xiKIAXpbOPN6a5
-	 lNFHo1xuiKBMCKNcqDnnVwP3rvP3I5GIHtGsvIhhMSEGG43KMDxUShW20pXmda+3qUplG
-	 6eDkti8zsvturwWlnw+gZnsc5R7yS1vhSQKWGbn1ZlHQ7H3iLFmT2329BNw//6GGMPdK9
-	 xgGFXIylGVyqCeZyH06dKQATkOLWuoGNlh/2c3AQFe0zUHd+YbuYPrmz9KlZFcUwBNw==
+	t=1798835427;
+	b=S7xU5tHyr76Pmln9/n+X8crfxyvP1J1vbpkPSKmmcn96gyI3LnYtU8jXWChz3gV3qPEW
+	 y0MXKcRaIxI4lPgHdmSXLPdEFddnSg0cgCwvyY6MfoXcFwb0W7srr0C+2TUkgqa3aaxOO
+	 nlMbc9WsYgizlPHIzG9txDrvDHyAkf2tnwwdWP+cQx4RSc00ooNpVypGvj+TY89JSk7tE
+	 6Ksst77tlzCQO4HfKOp05q9TU2QK/Bcs7MAQuR9vR+Qj9BzRbXfLzBwRFYs8FFulJ7QAZ
+	 6LvwoVogYts2HBj1c8IdXzp2mMp6c4Fuh1Lm0/70Z5upgRjSA9rQpQ2V7myPaS9wPKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835427;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
-	b=pojSwdjfFJ3qlxks9hOLiO93ZRcgZGMA76w3OF0RHP/Y8mPqFj28x5Sn50NvUML2qJB6
-	 R67kPVAbfu27PMlirgkYKv1ERhrR/WcqXxqDJ4q8XNi9VCs5H4SAy9f8Aj+7vW498YPWZ
-	 te4ZJQSOwT9Ip2+/ACXCfcD2S+m/uyl7AWpkbILgWY/OhNS0cFRqQp2OdgWJp+LzA+mc9
-	 HtO7LTLVskGHLPX7ni7eVw8dUm1EW5YJvbfVClmvPLgOpWfe/RwgB7k8V/e6FIPPSxigm
-	 H/5LZEQ10zIlw/l1hxtHELoql3o1GLVxGRqxy56IEeYBKufdW+PQrmoJGPgs7Aeib9Q==
+	bh=7GyGwB92pAnd+VOJ+QtFXnk+NsDOwBRG4XTAesTAVZk=;
+	b=w9JDDewhws5jJxeNrOjfKJuJ3PrJVxKMNSHx2qpFB3h8/9b2oC2ndiYMGlAoPw+ylOkh
+	 p6OgjHOibWPk0PtYjXJBqxUK3m9c4z9O1FaZbgQTQCtetmxnBSTC0h9D2SZXAMu52Q5OT
+	 bfYhIowdmSb8QP1IhTJqiJX63BBNkdyiizLlw9vDTvMl38iDswG8vHBvQsKHofW5mfBul
+	 snM5sAX/VWnMtIyIi7FFVnk1UAmzBhzajAWThDHWiVAd4Gvdc2kr5ROsqp9fECq154eC3
+	 Nb9ZiRar5a0tYFmFZ0EyU/FNErw8PUoUDIRPjjmkvSpa6KWn59vNNfOXXOC3mIzKKvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b="txBxMb6/";
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC374606A684;
-	Fri,  1 Jan 2027 20:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC374606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6D5606A690;
+	Fri,  1 Jan 2027 20:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6D5606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=gcdijaun
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=txBxMb6/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835421; x=1799094621;
-	bh=dmhy/KjCbcDmMDS6/N++XYG3pzuY8YT3ENFG2GfURsk=;
+	s=protonmail3; t=1798835424; x=1799094624;
+	bh=7GyGwB92pAnd+VOJ+QtFXnk+NsDOwBRG4XTAesTAVZk=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=gcdijaunV63CvQgpFseER7Fiz4h/t63LSB8YA6hhTtSvikKvrCZJDEt383/lHRuXr
-	 Tmn3hHVSPeCQM3AEztInRtIquujvb3eQIPifTxakwchnKH7fuEL0XhIIqpahvEtDVv
-	 7ykxinn3iCLVwflF7kW12PW5g/bw3smj+ulnAeXG2s9xOsHRJPJuu5BrAbXpHbRfe+
-	 OQOwUsw2bgrTTgqhGSbrGPyj17HZM2eqInYHFbKQtbR0DzzYwvwPfm4HdMR1btcjpA
-	 AF4b7hpkmNtPPhC1UhObpyoXrX602MO9nk96lZKKaodxcPgfIxdRI+qAWqqb1aLOVS
-	 LsexPZsJ2hQOg==
-X-Pm-Submission-Id: 4k1Fmn03W3z1DDLP
+	b=txBxMb6/Tsab0M0zqyZdpBYPHiUJAb8apGVa5W+w1yVFebvgqmHITCUpUZHr7Bo84
+	 nLuN9KRdkkr6w5giQLzeWu9F3Y2C1RdP2L22xibBSPR4fXAduq8PphanEcelh9zCcz
+	 n+s9FAsVWMxTvedi0suq7BxLcUXp4px840FpnzNb9/sdnKtWy48Jsd59k+CZ6jFY3w
+	 ed00LNzBGZDKWTLCCezvhpNbs14RA4s0KJMakj+PRWzrNFO//Zidq8MG963rTChmEU
+	 riwjv6mwyZrlwWzpLdzOEjrEnT80IB7V1sigCyWrh9+EpARRHmzXfcZ97OKQgQLkzG
+	 ES0pIrJfPzp6g==
+X-Pm-Submission-Id: 4k1Fms0LZyz1DDLg
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:08 +0100
-Subject: [PATCH v3 09/12] KVM: selftests: Add helpers for nested EPT
- shadow-stack and MBEC tests
+Date: Fri, 01 Jan 2027 21:29:09 +0100
+Subject: [PATCH v3 10/12] KVM: selftests: Add nested EPT supervisor
+ shadow-stack test
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-9-ec62e7267cd1@reusswig.codes>
+Message-Id: <20270101-nested-sss-v3-10-ec62e7267cd1@reusswig.codes>
 References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -79,170 +79,806 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nathan Sawyer <nathan@nathan2.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5757; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=Rk08c5LWllzjQEvqk0bj4g1zq2722Q95uOFe5ARjZrY=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy5QZZ2kwLdbXnvh5PALGmKvLuOk5fnZp3VQ
- cNSGTiE3iqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMuQAKCRBgbnKEZUxr
- gtg8D/4ldVxWm94BFJKBktOTzJOnU6SnuyXUMeHbRW1nDI+qxQh2eKHEax7aLnki7VPthMqVmxJ
- LGKxaLh+iO1IMNUj/J0yFFpxz8JVvukGCgsK6skklra5O3TBa+6cDvMdXNrx1qkwihIoXUJ3VdM
- PMWVVwaQ/P0Dn3/PcD7NJ+NKI1KgqpnVrdsPzn8BE/vHAKlcrJ4J47Rlg6X7mFxJickUCL/mMji
- B2fPAMXGETI9nKDi6d3ojKx17rDvngF0a4Z+EmdpwK2VAAhyRcFFqqyguQhApSkAv3bMgrCEeAG
- 9tkVuwYgAcNESLNTjQWi0P98TMrXWSIU/lA7FXjqla5wC03Jon3VPR3nPo3XCSL30drBPRzkdL1
- C2uzzYgZytMZDo4fQfRJpPRZDGU6r/mRXqiNJQ60wyN20WYezXXYIPyeQvvg/0M3c2CqeMSt0rj
- dltuUuA0a1ptdG1ZV5LAgtR5yJiRr4K4STUFcdZ1iuqo8x/jwt4qKSZrUZq7Rs/H80pgzvb84nF
- Mx+c9JLmm9FzlxTK/LoEu6xXRVbnYN0xwtMau0Wmzy5+qGlQvjCFzGq3Pz67R/OEmh2m7j8Rldy
- doVoBZJhj81FyPERC52FBwSozapPHOPCszdfp4NrqmlPdVp/tMFCM+gvlGq+0IRPr5PiXtmRDHU
- HaUOXfAifZIgQOg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=26181;
+ i=dennis@reusswig.codes; h=from:subject:message-id;
+ bh=z9RygJ7V7iMMVJnGx8dbF5Xst/fPNrIsbc4tbXbHhtw=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy73EjD6QQoSInw0PPZO6m8vzexwZilask0h
+ LTRuCWtmG+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMuwAKCRBgbnKEZUxr
+ gih3D/9AzVW/rgTa7pDTrZKqJcXKNiPw8m1Ctw5RimWZI+P3aF3O4j8PgUh9ljInZrwdW4AWs60
+ +14P4+WrvBHecOyIZMobbJs9wgVvhQd8wHxBHLvkrPEThWxfI4r8RlSW6FukOd2OJE5ytf0Yju+
+ DJLoW1N7r6nS3mq1+VrZ6JXtXNxWrGKAXjLJm+3JQvxJPa9femEzJKuA5IDV9PtSKCNuz4y6h2M
+ 5UuiuKey0mUBvogtt2Ddxth0xOz9Nkbl/lur09pNVfwYcoOQi5aYIQDBIwXCYphrycSCRP7Ir94
+ RwyhqkG50p9qvT9nadUsfI63gJgLNfAHK4CFBxy6csiFiZjfThx9sbpo6jnaVNBKgkd/Iu9pVQQ
+ DQMnDQXEMkw4XUIzZTI/LBM6y76seo1ygABMRwGLt4qNczgUwkviGwGZjuN07SMsYjxcNkGGRI5
+ WT83Qb7O1UfVR1PtV1cHg8NXXkQaJUbNBA3lbBz+3qOAIyCFp3z0h0+qJovhBZyOhiRraG/b926
+ hZB2Ax3/m0KAFcVLPBcJ29WYuk+KMprzCLfa7MrN2dV8F1smmtYpYIb2MRw5jhUVkAO1ZiQwwXy
+ 77D48apUyBjI3TV/l4JoDOPbuQ0eoPrZfHZFV60LTYlJ6mi+JrQrmxn0Ir8n8wHi1nMYzutwYkb
+ ANCo66yOSxC3c7g==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Add __tdp_get_pte() and __vm_get_pte() to look up the EPT entry of an
-L2 GPA and the page-table entry of a GVA at a given level, declare
-__tdp_map() to map with huge pages, and add the VMX definitions the
-following tests use: the CET VMCS fields and VM-entry and VM-exit
-controls, mode-based execute control, the EPT capabilities for advanced
-VM-exit information and supervisor shadow-stack control, X86_CR4_CET
-and the EPT violation exit qualification bits for user execute,
-shadow-stack access and supervisor shadow-stack page.
+L1 runs L2 with supervisor shadow stacks.  L2 does a CALL and RET whose
+shadow-stack push and pop hit a page whose L1 EPT permissions vary per
+case, with and without EPTP bit 7.  Check that the accesses succeed or
+cause EPT violations as the SDM defines, and that the violations reach
+L1 with exit qualification bits 13 and 14 set as expected.
+
+In one case L2 only does a RET, which reads the shadow stack.  KVM faults
+the page in as if L2 wrote to it, but the EPT violation that L1 gets must
+still say that L2 read it.
+
+More cases check the shadow page tables:
+
+- L1 maps one 2M region at two L2 addresses that differ only in bit
+  60; shadow-stack accesses through the one without bit 60 must fault
+  after the other one was used.
+- L1 clears bit 60 in a 2M leaf that L2 has used; the next
+  shadow-stack access must fault.
+- KVM maps a 2M page of L1 that has bit 60 with one huge SPTE and splits
+  it into 4K SPTEs once dirty logging is enabled.  L2 must keep its
+  shadow-stack access after the split, and the kernel must not WARN.
+  The case is skipped if the host provides no huge page, if KVM does not
+  split huge pages, or if the kernel is already tainted by a WARN.
+- A shadow-stack read (RET) from a page that the host never wrote must
+  complete instead of faulting forever.  KVM maps such a page
+  read-only, and the read needs bit 60, which KVM grants only with
+  write access.  The same read without EPTP bit 7, and a CPL 3 read
+  with EPTP bit 7 through a leaf without bit 60, need only read access
+  and must complete as well.
+- Shadow-stack writes show up in the dirty log, also after it was
+  fetched and cleared.
 
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- tools/testing/selftests/kvm/include/x86/processor.h |  7 +++++++
- tools/testing/selftests/kvm/include/x86/vmx.h       | 11 +++++++++++
- tools/testing/selftests/kvm/lib/x86/processor.c     | 14 +++++++++++---
- 3 files changed, 29 insertions(+), 3 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/x86/vmx_nested_sss_test.c        | 727 +++++++++++++++++++++
+ 2 files changed, 728 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/include/x86/processor.h b/tools/testing/selftests/kvm/include/x86/processor.h
-index 8b3a2f12698a..897cf7351819 100644
---- a/tools/testing/selftests/kvm/include/x86/processor.h
-+++ b/tools/testing/selftests/kvm/include/x86/processor.h
-@@ -93,6 +93,7 @@ const char *ex_str(int vector);
- #define X86_CR4_SMEP		(1ul << 20)
- #define X86_CR4_SMAP		(1ul << 21)
- #define X86_CR4_PKE		(1ul << 22)
-+#define X86_CR4_CET		(1ul << 23)
- #define X86_CR4_LASS		(1ul << 27)
- 
- struct xstate_header {
-@@ -1639,10 +1640,13 @@ void virt_map_level(struct kvm_vm *vm, gva_t gva, gpa_t gpa,
- 
- void vm_enable_tdp(struct kvm_vm *vm);
- bool kvm_cpu_has_tdp(void);
-+void __tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size, int level);
- void tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size);
- void tdp_identity_map_default_memslots(struct kvm_vm *vm);
- void tdp_identity_map_1g(struct kvm_vm *vm,  u64 addr, u64 size);
- u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level);
-+u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level);
- 
- /*
-  * Basic CPU control in CR0
-@@ -1687,8 +1691,11 @@ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
- #define EPT_VIOLATION_PROT_READ		BIT(3)
- #define EPT_VIOLATION_PROT_WRITE	BIT(4)
- #define EPT_VIOLATION_PROT_EXEC		BIT(5)
-+#define EPT_VIOLATION_PROT_USER_EXEC	BIT(6)
- #define EPT_VIOLATION_GVA_IS_VALID	BIT(7)
- #define EPT_VIOLATION_GVA_TRANSLATED	BIT(8)
-+#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
-+#define EPT_VIOLATION_SSS_PAGE		BIT(14)
- 
- bool sys_clocksource_is_based_on_tsc(void);
- 
-diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
-index 8fd97434eee5..cdedee8aa37a 100644
---- a/tools/testing/selftests/kvm/include/x86/vmx.h
-+++ b/tools/testing/selftests/kvm/include/x86/vmx.h
-@@ -61,6 +61,7 @@
- #define SECONDARY_EXEC_ENABLE_PML		0x00020000
- #define SECONDARY_EPT_VE			0x00040000
- #define SECONDARY_ENABLE_XSAV_RESTORE		0x00100000
-+#define SECONDARY_EXEC_MODE_BASED_EPT_EXEC	0x00400000
- #define SECONDARY_EXEC_TSC_SCALING		0x02000000
- 
- #define PIN_BASED_EXT_INTR_MASK			0x00000001
-@@ -80,6 +81,7 @@
- #define VM_EXIT_SAVE_IA32_EFER			0x00100000
- #define VM_EXIT_LOAD_IA32_EFER			0x00200000
- #define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER	0x00400000
-+#define VM_EXIT_LOAD_CET_STATE			0x10000000
- 
- #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
- 
-@@ -90,6 +92,7 @@
- #define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL	0x00002000
- #define VM_ENTRY_LOAD_IA32_PAT			0x00004000
- #define VM_ENTRY_LOAD_IA32_EFER			0x00008000
-+#define VM_ENTRY_LOAD_CET_STATE			0x00100000
- 
- #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
- 
-@@ -98,6 +101,8 @@
- 
- #define VMX_EPT_VPID_CAP_1G_PAGES		0x00020000
- #define VMX_EPT_VPID_CAP_AD_BITS		0x00200000
-+#define VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO	0x00400000
-+#define VMX_EPT_VPID_CAP_SSS			0x00800000
- 
- #define EXIT_REASON_FAILED_VMENTRY	0x80000000
- 
-@@ -270,6 +275,9 @@ enum vmcs_field {
- 	GUEST_PENDING_DBG_EXCEPTIONS	= 0x00006822,
- 	GUEST_SYSENTER_ESP		= 0x00006824,
- 	GUEST_SYSENTER_EIP		= 0x00006826,
-+	GUEST_S_CET			= 0x00006828,
-+	GUEST_SSP			= 0x0000682a,
-+	GUEST_INTR_SSP_TABLE		= 0x0000682c,
- 	HOST_CR0			= 0x00006c00,
- 	HOST_CR3			= 0x00006c02,
- 	HOST_CR4			= 0x00006c04,
-@@ -282,6 +290,9 @@ enum vmcs_field {
- 	HOST_IA32_SYSENTER_EIP		= 0x00006c12,
- 	HOST_RSP			= 0x00006c14,
- 	HOST_RIP			= 0x00006c16,
-+	HOST_S_CET			= 0x00006c18,
-+	HOST_SSP			= 0x00006c1a,
-+	HOST_INTR_SSP_TABLE		= 0x00006c1c,
- };
- 
- struct vmx_msr_entry {
-diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
-index ee8a1715d844..1f136c137eba 100644
---- a/tools/testing/selftests/kvm/lib/x86/processor.c
-+++ b/tools/testing/selftests/kvm/lib/x86/processor.c
-@@ -389,13 +389,16 @@ static u64 *__vm_get_page_table_entry(struct kvm_vm *vm,
- 	return virt_get_pte(vm, mmu, pte, gva, PG_LEVEL_4K);
- }
- 
--u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
-+u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level)
- {
--	int level = PG_LEVEL_4K;
--
- 	return __vm_get_page_table_entry(vm, &vm->stage2_mmu, l2_gpa, &level);
- }
- 
-+u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 68da5c6cdc43..250a1042e757 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -148,6 +148,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_exception_with_invalid_guest_state
+ TEST_GEN_PROGS_x86 += x86/vmx_msrs_test
+ TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
+ TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
++TEST_GEN_PROGS_x86 += x86/vmx_nested_sss_test
+ TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
+ TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
+ TEST_GEN_PROGS_x86 += x86/xapic_ipi_test
+diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c
+new file mode 100644
+index 000000000000..7e0422420383
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c
+@@ -0,0 +1,727 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Nested EPT supervisor shadow-stack control (EPTP bit 7, EPT bit 60).
++ *
++ * L1 runs L2 with supervisor shadow stacks enabled; L2 does a CALL/RET whose
++ * shadow-stack push and pop hit a page whose L1 EPT permissions vary per test.
++ * With EPTP bit 7 set, supervisor shadow-stack accesses are allowed iff every
++ * EPT entry is readable, every non-leaf entry is writable and the leaf sets
++ * bit 60; the write bit of the leaf does not matter.  Without EPTP bit 7 they
++ * follow the normal read and write rules.  Denied accesses must reach L1 as EPT
++ * violations with exit qualification bit 13 (shadow-stack access) and, with
++ * EPTP bit 7, bit 14 (bit 60 of the leaf).
++ *
++ * More cases check KVM's shadow page tables:
++ *  - L1 maps one 2M region at two L2 addresses, with and without bit 60.
++ *    Shadow-stack accesses through the mapping without bit 60 must fault even
++ *    after the other mapping was used, i.e. KVM must not share the 4K shadow
++ *    pages of the two huge pages.
++ *  - L1 clears bit 60 in a 2M leaf that L2 has used for shadow-stack
++ *    accesses.  After an ordinary access to the region, shadow-stack accesses
++ *    must fault, i.e. KVM must not reuse the old 4K shadow pages.
++ *  - A shadow-stack read (RET) from a page that the host has never written
++ *    must complete; it finds a zero entry and causes a #CP in L2.  KVM maps
++ *    a never-written page read-only (the host's zero page), so this checks
++ *    that a read that needs bit 60 is faulted in like a write.  The same
++ *    read without EPTP bit 7, and a user-mode read with EPTP bit 7 and a leaf
++ *    without bit 60, need only read access and must complete as well.
++ *  - Shadow-stack writes show up in the dirty log, also after the dirty log
++ *    was fetched and cleared, i.e. KVM write-protects bit 60 for dirty
++ *    logging and marks the page dirty when it grants bit 60 again.
++ */
++#include <signal.h>
++
++#include "test_util.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "vmx.h"
++
++/* The single-page cases: L2's shadow stack at SS_GVA, mapped to SS_L2_GPA. */
++#define SS_GVA 0x30000000ULL
++/* Alone in its 2M region, so the test can change the EPT PDE above it. */
++#define SS_L2_GPA 0x80000000ULL
++
++/* L1 memory that only L2 uses, in its own memslot that the host never touches. */
++#define L2_ONLY_SLOT 10
++#define L2_ONLY_GPA 0x40000000ULL
++#define SIZE_2M (2ULL << 20)
++
++/*
++ * The 2M cases (alias, revoke) use their own VMs and L2 layout: two L2
++ * mappings of the same 2M region, with and without bit 60.
++ */
++#define HUGE_SSS_L2_GPA 0x80000000ULL
++#define HUGE_NO_SSS_L2_GPA 0x80200000ULL
++#define SS_OFFSET 0x10000ULL
++#define READ_OFFSET 0x20000ULL
++#define SS_SSS_GVA 0x30000000ULL
++#define SS_NO_SSS_GVA 0x30001000ULL
++#define READ_GVA 0x30002000ULL
++/* L1's view of its own EPT page that holds a 2M leaf. */
++#define EPT_PAGE_GVA 0x30004000ULL
++
++#define CP_VECTOR 21
++
++#define EPT_SSS_PAGE BIT_ULL(60)
++#define VMX_EPTP_SSS BIT_ULL(7)
++
++/* Paging attributes of L2's linear address, not under test. */
++#define QUAL_IGNORE (BIT_ULL(9) | BIT_ULL(10) | BIT_ULL(11))
++
++#define QUAL_SS_READ (EPT_VIOLATION_ACC_READ | EPT_VIOLATION_GVA_IS_VALID | \
++		      EPT_VIOLATION_GVA_TRANSLATED | EPT_VIOLATION_SHADOW_STACK)
++#define QUAL_SS_WRITE (EPT_VIOLATION_ACC_WRITE | EPT_VIOLATION_GVA_IS_VALID | \
++		       EPT_VIOLATION_GVA_TRANSLATED | EPT_VIOLATION_SHADOW_STACK)
++
++struct sss_test {
++	const char *name;
++	bool eptp_sss;
++	bool leaf_writable;
++	bool leaf_sss;
++	bool pde_writable;
++	/* L2 only does a RET, which reads the shadow stack. */
++	bool ret_only;
++	/* 0 if L2 must reach its VMCALL. */
++	u64 qual;
++	u64 qual_ignore;
++};
++
++static const struct sss_test tests[] = {
++	{
++		.name = "SSS page, leaf read-only",
++		.eptp_sss = true, .leaf_writable = false, .leaf_sss = true,
++		.pde_writable = true,
++	},
++	{
++		.name = "not an SSS page, leaf read-only",
++		.eptp_sss = true, .leaf_writable = false, .leaf_sss = false,
++		.pde_writable = true,
++		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC,
++	},
++	{
++		.name = "not an SSS page, leaf writable",
++		.eptp_sss = true, .leaf_writable = true, .leaf_sss = false,
++		.pde_writable = true,
++		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ |
++			EPT_VIOLATION_PROT_WRITE | EPT_VIOLATION_PROT_EXEC,
++	},
++	{
++		.name = "not an SSS page, shadow-stack read",
++		.eptp_sss = true, .leaf_writable = true, .leaf_sss = false,
++		.pde_writable = true, .ret_only = true,
++		.qual = QUAL_SS_READ | EPT_VIOLATION_PROT_READ |
++			EPT_VIOLATION_PROT_WRITE | EPT_VIOLATION_PROT_EXEC,
++	},
++	{
++		.name = "SSS page, non-leaf read-only",
++		.eptp_sss = true, .leaf_writable = false, .leaf_sss = true,
++		.pde_writable = false,
++		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC |
++			EPT_VIOLATION_SSS_PAGE,
++	},
++	{
++		.name = "no EPTP bit 7, leaf read-only",
++		.eptp_sss = false, .leaf_writable = false, .leaf_sss = true,
++		.pde_writable = true,
++		.qual = QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ | EPT_VIOLATION_PROT_EXEC,
++		/* Bit 14 is undefined without EPTP bit 7. */
++		.qual_ignore = EPT_VIOLATION_SSS_PAGE,
++	},
++	{
++		.name = "no EPTP bit 7, leaf writable",
++		.eptp_sss = false, .leaf_writable = true, .leaf_sss = true,
++		.pde_writable = true,
++	},
++};
++
++static void l2_guest_code(void)
 +{
-+	return __tdp_get_pte(vm, l2_gpa, PG_LEVEL_4K);
++	/* The CALL pushes to and the RET pops from the shadow stack. */
++	asm volatile("call 1f\n\t"
++		     "jmp 2f\n\t"
++		     "1: ret\n\t"
++		     "2:" ::: "memory");
++	vmcall();
 +}
 +
- u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
- {
- 	int level = PG_LEVEL_4K;
-@@ -403,6 +406,11 @@ u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
- 	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
- }
- 
-+u64 *__vm_get_pte(struct kvm_vm *vm, gva_t gva, int level)
++static void l2_read(void)
 +{
-+	return __vm_get_page_table_entry(vm, &vm->mmu, gva, &level);
++	READ_ONCE(*(u64 *)READ_GVA);
++	vmcall();
 +}
 +
- void virt_arch_dump(FILE *stream, struct kvm_vm *vm, u8 indent)
- {
- 	struct kvm_mmu *mmu = &vm->mmu;
++/*
++ * A RET without a CALL reads 0 from the shadow stack, which causes a #CP.  It has
++ * its own page so that the CPL 3 case can map only that page as user-mode code.
++ */
++void l2_ret_only(void);
++asm(".pushsection .text\n"
++	".balign 4096\n"
++	"l2_ret_only:\n"
++	"\tpush $1\n"
++	"\tret\n"
++	"\tud2\n"
++	".balign 4096\n"
++	".popsection\n");
++
++static void l1_enable_l2_cet(bool eptp_sss, u64 ssp)
++{
++	if (eptp_sss)
++		vmwrite(EPT_POINTER, vmread(EPT_POINTER) | VMX_EPTP_SSS);
++
++	/* CR4.CET requires CR0.WP. */
++	vmwrite(GUEST_CR0, vmread(GUEST_CR0) | X86_CR0_WP);
++	vmwrite(GUEST_CR4, vmread(GUEST_CR4) | X86_CR4_CET);
++	vmwrite(GUEST_S_CET, CET_SHSTK_EN);
++	vmwrite(GUEST_SSP, ssp);
++	vmwrite(GUEST_INTR_SSP_TABLE, 0);
++	vmwrite(VM_ENTRY_CONTROLS, vmread(VM_ENTRY_CONTROLS) | VM_ENTRY_LOAD_CET_STATE);
++	vmwrite(HOST_S_CET, 0);
++	vmwrite(HOST_SSP, 0);
++	vmwrite(HOST_INTR_SSP_TABLE, 0);
++	vmwrite(VM_EXIT_CONTROLS, vmread(VM_EXIT_CONTROLS) | VM_EXIT_LOAD_CET_STATE);
++}
++
++static void l1_assert_vmcall(void)
++{
++	__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_VMCALL,
++		       "Expected VMCALL, got exit reason 0x%lx, qualification 0x%lx",
++		       vmread(VM_EXIT_REASON), vmread(EXIT_QUALIFICATION));
++}
++
++static void l1_assert_ept_violation(u64 gpa, u64 qual, u64 qual_ignore)
++{
++	u64 actual;
++
++	__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_EPT_VIOLATION,
++		       "Expected EPT violation, got exit reason 0x%lx",
++		       vmread(VM_EXIT_REASON));
++	__GUEST_ASSERT(vmread(GUEST_PHYSICAL_ADDRESS) == gpa,
++		       "Expected GPA 0x%lx, got 0x%lx", gpa,
++		       vmread(GUEST_PHYSICAL_ADDRESS));
++
++	actual = vmread(EXIT_QUALIFICATION) & ~(QUAL_IGNORE | qual_ignore);
++	__GUEST_ASSERT(actual == qual, "Expected qualification 0x%lx, got 0x%lx",
++		       qual, actual);
++}
++
++static void l1_guest_code(struct vmx_pages *vmx, u64 eptp_sss, u64 qual,
++			  u64 qual_ignore, u64 ret_only)
++{
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, ret_only ? l2_ret_only : l2_guest_code);
++	l1_enable_l2_cet(eptp_sss, SS_GVA + PAGE_SIZE - (ret_only ? 8 : 0));
++
++	vmlaunch();
++
++	if (!qual) {
++		l1_assert_vmcall();
++		GUEST_DONE();
++	}
++
++	/* The CALL pushes to the last entry of the page, and the RET alone reads it. */
++	l1_assert_ept_violation(SS_L2_GPA + PAGE_SIZE - 8, qual, qual_ignore);
++	GUEST_DONE();
++}
++
++static void l1_alias_code(struct vmx_pages *vmx)
++{
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, l2_guest_code);
++	l1_enable_l2_cet(true, SS_SSS_GVA + PAGE_SIZE);
++
++	/* Shadow-stack accesses through the mapping with bit 60 succeed. */
++	vmlaunch();
++	l1_assert_vmcall();
++
++	/* An ordinary read of another page through the mapping without bit 60. */
++	vmwrite(GUEST_RIP, (u64)l2_read);
++	vmresume();
++	l1_assert_vmcall();
++
++	/* Shadow-stack accesses to the first page through that mapping fault. */
++	vmwrite(GUEST_SSP, SS_NO_SSS_GVA + PAGE_SIZE);
++	vmwrite(GUEST_RIP, (u64)l2_guest_code);
++	vmresume();
++	l1_assert_ept_violation(HUGE_NO_SSS_L2_GPA + SS_OFFSET + PAGE_SIZE - 8,
++				QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ |
++				EPT_VIOLATION_PROT_EXEC,
++				EPT_VIOLATION_PROT_USER_EXEC);
++	GUEST_DONE();
++}
++
++static void l1_invept_single_context(u64 eptp)
++{
++	struct {
++		u64 eptp;
++		u64 reserved;
++	} desc = { eptp, 0 };
++
++	asm volatile("invept %0, %1" : : "m"(desc), "r"(1UL) : "memory");
++}
++
++static void l1_revoke_code(struct vmx_pages *vmx, u64 *leaf)
++{
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, l2_guest_code);
++	l1_enable_l2_cet(true, SS_SSS_GVA + PAGE_SIZE);
++
++	/* Shadow-stack accesses through the 2M leaf with bit 60 succeed. */
++	vmlaunch();
++	l1_assert_vmcall();
++
++	/* Take the supervisor shadow-stack permission back. */
++	*leaf &= ~EPT_SSS_PAGE;
++	l1_invept_single_context(vmread(EPT_POINTER));
++
++	/* An ordinary read of another page of the region. */
++	vmwrite(GUEST_RIP, (u64)l2_read);
++	vmresume();
++	l1_assert_vmcall();
++
++	/* Shadow-stack accesses to the first page now fault. */
++	vmwrite(GUEST_SSP, SS_SSS_GVA + PAGE_SIZE);
++	vmwrite(GUEST_RIP, (u64)l2_guest_code);
++	vmresume();
++	l1_assert_ept_violation(HUGE_SSS_L2_GPA + SS_OFFSET + PAGE_SIZE - 8,
++				QUAL_SS_WRITE | EPT_VIOLATION_PROT_READ |
++				EPT_VIOLATION_PROT_EXEC,
++				EPT_VIOLATION_PROT_USER_EXEC);
++	GUEST_DONE();
++}
++
++/* Run L2 at CPL 3 with user shadow stacks; @rsp is a user-mode data stack. */
++static void l1_enter_l2_at_cpl3(u64 rsp)
++{
++	wrmsr(MSR_IA32_U_CET, CET_SHSTK_EN);
++	vmwrite(GUEST_CS_SELECTOR, vmread(GUEST_CS_SELECTOR) | 3);
++	vmwrite(GUEST_CS_AR_BYTES, vmread(GUEST_CS_AR_BYTES) | (3 << 5));
++	vmwrite(GUEST_SS_SELECTOR, vmread(GUEST_SS_SELECTOR) | 3);
++	vmwrite(GUEST_SS_AR_BYTES, vmread(GUEST_SS_AR_BYTES) | (3 << 5));
++	vmwrite(GUEST_RSP, rsp);
++}
++
++static void l1_zero_page_code(struct vmx_pages *vmx, u64 eptp_sss, u64 user_rsp)
++{
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, l2_ret_only);
++	l1_enable_l2_cet(eptp_sss, SS_GVA + PAGE_SIZE - 8);
++	if (user_rsp)
++		l1_enter_l2_at_cpl3(user_rsp);
++	vmwrite(EXCEPTION_BITMAP, BIT(CP_VECTOR));
++
++	vmlaunch();
++
++	__GUEST_ASSERT(vmread(VM_EXIT_REASON) == EXIT_REASON_EXCEPTION_NMI &&
++		       (vmread(VM_EXIT_INTR_INFO) & 0xff) == CP_VECTOR,
++		       "Expected #CP, got exit reason 0x%lx, interruption info 0x%lx, qualification 0x%lx",
++		       vmread(VM_EXIT_REASON), vmread(VM_EXIT_INTR_INFO),
++		       vmread(EXIT_QUALIFICATION));
++	GUEST_DONE();
++}
++
++/*
++ * L2 uses its shadow stack, which ends at @ssp, once before and once after the
++ * sync.  The host can change dirty logging in between.
++ */
++static void l1_two_runs_code(struct vmx_pages *vmx, u64 ssp)
++{
++	prepare_for_vmx_operation(vmx);
++	load_vmcs(vmx);
++	prepare_vmcs(vmx, l2_guest_code);
++	l1_enable_l2_cet(true, ssp);
++
++	vmlaunch();
++	l1_assert_vmcall();
++	GUEST_SYNC(1);
++
++	vmwrite(GUEST_SSP, ssp);
++	vmwrite(GUEST_RIP, (u64)l2_guest_code);
++	vmresume();
++	l1_assert_vmcall();
++	GUEST_DONE();
++}
++
++static void run_l1_to_sync(struct kvm_vcpu *vcpu)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
++}
++
++/* Map @gva to @l2_gpa in L2's page tables as a supervisor shadow-stack page. */
++static void map_ss_page(struct kvm_vm *vm, u64 gva, u64 l2_gpa)
++{
++	u64 *pte;
++
++	virt_pg_map(vm, gva, l2_gpa);
++	pte = vm_get_pte(vm, gva);
++	*pte &= ~(PTE_WRITABLE_MASK(&vm->mmu) | PTE_USER_MASK(&vm->mmu));
++	*pte |= PTE_DIRTY_MASK(&vm->mmu);
++}
++
++static void run_l1(struct kvm_vcpu *vcpu)
++{
++	struct ucall uc;
++
++	vcpu_run(vcpu);
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
++
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_DONE:
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++	default:
++		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
++	}
++}
++
++static void run_test(const struct sss_test *t)
++{
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	gpa_t ss_gpa;
++	u64 *pte;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_guest_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	ss_gpa = vm_phy_page_alloc(vm, MEM_REGION_DATA);
++	map_ss_page(vm, SS_GVA, SS_L2_GPA);
++
++	tdp_identity_map_default_memslots(vm);
++	tdp_map(vm, SS_L2_GPA, ss_gpa, PAGE_SIZE);
++
++	pte = tdp_get_pte(vm, SS_L2_GPA);
++	if (!t->leaf_writable)
++		*pte &= ~PTE_WRITABLE_MASK(ept);
++	if (t->leaf_sss)
++		*pte |= EPT_SSS_PAGE;
++
++	if (!t->pde_writable) {
++		pte = __tdp_get_pte(vm, SS_L2_GPA, PG_LEVEL_2M);
++		*pte &= ~PTE_WRITABLE_MASK(ept);
++	}
++
++	vcpu_args_set(vcpu, 5, vmx_gva, (u64)t->eptp_sss, t->qual, t->qual_ignore,
++		      (u64)t->ret_only);
++	run_l1(vcpu);
++
++	kvm_vm_free(vm);
++}
++
++static void test_huge_page_alias(void)
++{
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	u64 *pte;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_alias_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	/* 4K host pages, so that KVM shadows the 2M EPT leaves with 4K pages. */
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, L2_ONLY_GPA,
++				    L2_ONLY_SLOT, SIZE_2M / PAGE_SIZE, 0);
++
++	map_ss_page(vm, SS_SSS_GVA, HUGE_SSS_L2_GPA + SS_OFFSET);
++	map_ss_page(vm, SS_NO_SSS_GVA, HUGE_NO_SSS_L2_GPA + SS_OFFSET);
++	virt_pg_map(vm, READ_GVA, HUGE_NO_SSS_L2_GPA + READ_OFFSET);
++
++	tdp_identity_map_default_memslots(vm);
++	__tdp_map(vm, HUGE_SSS_L2_GPA, L2_ONLY_GPA, SIZE_2M, PG_LEVEL_2M);
++	__tdp_map(vm, HUGE_NO_SSS_L2_GPA, L2_ONLY_GPA, SIZE_2M, PG_LEVEL_2M);
++
++	/* Both leaves read-only and dirty; they differ only in bit 60. */
++	pte = __tdp_get_pte(vm, HUGE_SSS_L2_GPA, PG_LEVEL_2M);
++	*pte &= ~PTE_WRITABLE_MASK(ept);
++	*pte |= PTE_DIRTY_MASK(ept) | EPT_SSS_PAGE;
++	pte = __tdp_get_pte(vm, HUGE_NO_SSS_L2_GPA, PG_LEVEL_2M);
++	*pte &= ~PTE_WRITABLE_MASK(ept);
++	*pte |= PTE_DIRTY_MASK(ept);
++
++	vcpu_args_set(vcpu, 1, vmx_gva);
++	run_l1(vcpu);
++
++	kvm_vm_free(vm);
++}
++
++static void test_huge_page_revoke(void)
++{
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	gpa_t leaf_gpa;
++	u64 *pte;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_revoke_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	/* 4K host pages, so that KVM shadows the 2M EPT leaf with 4K pages. */
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, L2_ONLY_GPA,
++				    L2_ONLY_SLOT, SIZE_2M / PAGE_SIZE, 0);
++
++	map_ss_page(vm, SS_SSS_GVA, HUGE_SSS_L2_GPA + SS_OFFSET);
++	virt_pg_map(vm, READ_GVA, HUGE_SSS_L2_GPA + READ_OFFSET);
++
++	tdp_identity_map_default_memslots(vm);
++	__tdp_map(vm, HUGE_SSS_L2_GPA, L2_ONLY_GPA, SIZE_2M, PG_LEVEL_2M);
++
++	pte = __tdp_get_pte(vm, HUGE_SSS_L2_GPA, PG_LEVEL_2M);
++	*pte &= ~PTE_WRITABLE_MASK(ept);
++	*pte |= PTE_DIRTY_MASK(ept) | EPT_SSS_PAGE;
++
++	/* Let L1 change the leaf itself. */
++	leaf_gpa = addr_hva2gpa(vm, pte);
++	virt_pg_map(vm, EPT_PAGE_GVA, leaf_gpa & ~(PAGE_SIZE - 1));
++
++	vcpu_args_set(vcpu, 2, vmx_gva, EPT_PAGE_GVA + (leaf_gpa & (PAGE_SIZE - 1)));
++	run_l1(vcpu);
++
++	kvm_vm_free(vm);
++}
++
++#define TAINT_WARN_BIT 9
++
++static unsigned long kernel_taint(void)
++{
++	unsigned long taint;
++	FILE *f = fopen("/proc/sys/kernel/tainted", "r");
++
++	TEST_ASSERT(f && fscanf(f, "%lu", &taint) == 1, "Cannot read the kernel taint");
++	fclose(f);
++	return taint;
++}
++
++/*
++ * KVM can map a 2M L1 page with one huge SPTE.  Dirty logging needs 4K SPTEs, so
++ * KVM splits it once logging is enabled.  Check that L2 can still use its shadow
++ * stack after that and that the kernel did not WARN.  Return the reason if this
++ * cannot be tested, or NULL.
++ */
++static const char *test_huge_page_split(void)
++{
++	const char *skip = NULL;
++	u64 pages_4k;
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	u64 *pte;
++
++	if (!get_kvm_param_bool("tdp_mmu") || !get_kvm_param_bool("eager_page_split"))
++		return "KVM splits huge pages only with tdp_mmu=1 and eager_page_split=1";
++
++	/* Only the first WARN of the kernel changes the taint. */
++	if (kernel_taint() & BIT(TAINT_WARN_BIT))
++		return "the kernel is already tainted by a WARN";
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_two_runs_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, L2_ONLY_GPA,
++				    L2_ONLY_SLOT, SIZE_2M / PAGE_SIZE, 0);
++	map_ss_page(vm, SS_SSS_GVA, HUGE_SSS_L2_GPA + SS_OFFSET);
++
++	tdp_identity_map_default_memslots(vm);
++	__tdp_map(vm, HUGE_SSS_L2_GPA, L2_ONLY_GPA, SIZE_2M, PG_LEVEL_2M);
++	pte = __tdp_get_pte(vm, HUGE_SSS_L2_GPA, PG_LEVEL_2M);
++	*pte &= ~PTE_WRITABLE_MASK(ept);
++	*pte |= PTE_DIRTY_MASK(ept) | EPT_SSS_PAGE;
++
++	vcpu_args_set(vcpu, 2, vmx_gva, SS_SSS_GVA + PAGE_SIZE);
++	run_l1_to_sync(vcpu);
++
++	if (!vm_get_stat(vm, pages_2m)) {
++		skip = "the host did not provide a huge page";
++		goto out;
++	}
++
++	pages_4k = vm_get_stat(vm, pages_4k);
++	vm_mem_region_set_flags(vm, L2_ONLY_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++	TEST_ASSERT(vm_get_stat(vm, pages_4k) >= pages_4k + SIZE_2M / PAGE_SIZE,
++		    "KVM removed the huge SPTE instead of splitting it");
++
++	run_l1(vcpu);
++	TEST_ASSERT(!(kernel_taint() & BIT(TAINT_WARN_BIT)),
++		    "Splitting the huge shadow SPTE caused a kernel WARN");
++out:
++	kvm_vm_free(vm);
++	return skip;
++}
++
++static void sigalrm_handler(int sig)
++{
++	TEST_FAIL("L2's shadow-stack read did not complete, KVM keeps faulting it in");
++}
++
++/* A user-mode linear address needs U/S set at every level of L2's paging. */
++static void make_user(struct kvm_vm *vm, gva_t gva)
++{
++	int level;
++
++	for (level = PG_LEVEL_4K; level <= vm->mmu.pgtable_levels; level++)
++		*__vm_get_pte(vm, gva, level) |= PTE_USER_MASK(&vm->mmu);
++}
++
++/*
++ * @eptp_sss: run L2 with EPTP bit 7.  The L1 EPT leaf sets bit 60 and is
++ * read-only in the supervisor case with EPTP bit 7, is writable without
++ * EPTP bit 7, and has neither in the user case.
++ * @user: run the RET at CPL 3 on a user shadow stack.
++ */
++static void test_shadow_stack_read_zero_page(bool eptp_sss, bool user)
++{
++	gva_t vmx_gva, user_stack = 0;
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	u64 *pte;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_zero_page_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	/* Never written, so a read fault maps the host's zero page. */
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, L2_ONLY_GPA,
++				    L2_ONLY_SLOT, 1, 0);
++	map_ss_page(vm, SS_GVA, SS_L2_GPA);
++	if (user) {
++		user_stack = vm_alloc_page(vm);
++		make_user(vm, SS_GVA);
++		make_user(vm, user_stack);
++		make_user(vm, (gva_t)l2_ret_only);
++	}
++
++	tdp_identity_map_default_memslots(vm);
++	tdp_map(vm, SS_L2_GPA, L2_ONLY_GPA, PAGE_SIZE);
++	pte = tdp_get_pte(vm, SS_L2_GPA);
++	*pte |= PTE_DIRTY_MASK(ept);
++	if (eptp_sss)
++		*pte &= ~PTE_WRITABLE_MASK(ept);
++	if (eptp_sss && !user)
++		*pte |= EPT_SSS_PAGE;
++
++	vcpu_args_set(vcpu, 3, vmx_gva, (u64)eptp_sss,
++		      user ? user_stack + PAGE_SIZE : 0);
++	signal(SIGALRM, sigalrm_handler);
++	alarm(10);
++	run_l1(vcpu);
++	alarm(0);
++
++	kvm_vm_free(vm);
++}
++
++static bool ss_page_dirty(struct kvm_vm *vm)
++{
++	unsigned long bitmap = 0;
++
++	kvm_vm_get_dirty_log(vm, L2_ONLY_SLOT, &bitmap);
++	return bitmap & 1;
++}
++
++static void test_shadow_stack_dirty_log(void)
++{
++	struct kvm_mmu *ept;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	gva_t vmx_gva;
++	u64 *pte;
++
++	vm = vm_create_with_one_vcpu(&vcpu, l1_two_runs_code);
++	vm_enable_tdp(vm);
++	vcpu_alloc_vmx(vm, &vmx_gva);
++	ept = &vm->stage2_mmu;
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, L2_ONLY_GPA,
++				    L2_ONLY_SLOT, 1, KVM_MEM_LOG_DIRTY_PAGES);
++	map_ss_page(vm, SS_GVA, SS_L2_GPA);
++
++	tdp_identity_map_default_memslots(vm);
++	tdp_map(vm, SS_L2_GPA, L2_ONLY_GPA, PAGE_SIZE);
++	pte = tdp_get_pte(vm, SS_L2_GPA);
++	*pte &= ~PTE_WRITABLE_MASK(ept);
++	*pte |= PTE_DIRTY_MASK(ept) | EPT_SSS_PAGE;
++
++	vcpu_args_set(vcpu, 2, vmx_gva, SS_GVA + PAGE_SIZE);
++	run_l1_to_sync(vcpu);
++
++	TEST_ASSERT(ss_page_dirty(vm), "First shadow-stack write is not in the dirty log");
++	TEST_ASSERT(!ss_page_dirty(vm), "Dirty log was not cleared");
++
++	run_l1(vcpu);
++	TEST_ASSERT(ss_page_dirty(vm),
++		    "Shadow-stack write after clearing the dirty log is not in the dirty log");
++
++	kvm_vm_free(vm);
++}
++
++int main(int argc, char *argv[])
++{
++	const char *split_name = "splitting a huge shadow SPTE with bit 60 for dirty logging";
++	const char *skip;
++	int i;
++
++	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
++	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SHSTK));
++	TEST_REQUIRE(kvm_cpu_has_ept());
++	TEST_REQUIRE(kvm_get_feature_msr(MSR_IA32_VMX_EPT_VPID_CAP) &
++		     VMX_EPT_VPID_CAP_SSS);
++
++	ksft_print_header();
++	ksft_set_plan(ARRAY_SIZE(tests) + 7);
++
++	for (i = 0; i < ARRAY_SIZE(tests); i++) {
++		run_test(&tests[i]);
++		ksft_test_result_pass("%s\n", tests[i].name);
++	}
++
++	test_huge_page_alias();
++	ksft_test_result_pass("2M leaves with and without bit 60 do not share shadow pages\n");
++
++	test_huge_page_revoke();
++	ksft_test_result_pass("clearing bit 60 in a used 2M leaf takes effect\n");
++
++	skip = test_huge_page_split();
++	if (skip)
++		ksft_test_result_skip("%s: %s\n", split_name, skip);
++	else
++		ksft_test_result_pass("%s\n", split_name);
++
++	test_shadow_stack_read_zero_page(true, false);
++	ksft_test_result_pass("shadow-stack read from a never-written page completes\n");
++
++	test_shadow_stack_read_zero_page(false, false);
++	ksft_test_result_pass("same without EPTP bit 7\n");
++
++	test_shadow_stack_read_zero_page(true, true);
++	ksft_test_result_pass("same at CPL 3, leaf without bit 60\n");
++
++	test_shadow_stack_dirty_log();
++	ksft_test_result_pass("shadow-stack writes show up in the dirty log\n");
++
++	ksft_finished();
++}
 
 -- 
 2.53.0
