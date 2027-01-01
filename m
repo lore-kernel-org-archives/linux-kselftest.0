@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770441;
-	b=4k25T6RoPfbx95iV3LWkLYuorBn3Lerxc9cW/wq1tJ7CAeOcTnalHr7KfibgDYJ3POdB
-	 MuqdnHL3gpCkRod5SH9BBsFF2GvBucaKofuvXAE0x/b24POOFS9nDIdyOMEEIB19q4NT1
-	 6brNtGzzbzBDqlAZjcnDJDjZG/qBOdfhISoStIPM9fU9ZdF5WXu+1QNhlD/MAgOLMe/BX
-	 Ak+haS1H0/x619l9eBeVZymrdxumysyGxXG9kYKWluQiY7DOzZLE9GS3chWVqYTTjBZ4J
-	 NUJAHVmm5P0W8f43hXo/NWFKWJqoTlDEyCu9dWbyr0C/tsH88GhC/l/W+YOOx7vYIKQ==
+	t=1798770491;
+	b=lOyAIQ+sglPweEZvTmL1RAHmzQH73uD0AWv53bxVLHdCfHEom+In3e6dBM+Xr5fJP9br
+	 VYyabUJBfPGxd1R0pMt/uoY9je34rQZrytLruoeeFfdQgTnRmQuoyOIwhXWxoSYbH09QQ
+	 DWO4a5GnTwI2ewJRMv7Sg2K0HV8mJkF5yHkvcSZpOEo/CCSDDA45B/R28ZBdWQ43jPdyi
+	 D1iNmpCoaXsfTFXeqa++aE4zMRae0M502fKIuZo/A8sozSqQDckdlocAK2OIMhB3Xdh+Y
+	 cOJ4234tLkI2gZx6MT+xbV7+NSVYX5ug3BzUD1GO7/PwkNNm8yDkkkNaM8mlht5WxUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770491;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-Authenticated-Id;
-	bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=;
-	b=Ddh/z9BGdPHW242xXIM3GEKxQCio92kefQhMPch72yyXb0wutA+J2xro3TAyfgGmpGQu
-	 IDsVzciDu7gI+w6czgNLDCxkQSEWQjEumO1b7oP2War+KUJet6qFL80CJj7MGjrI2zgYR
-	 q8qLmhZd1sJBd9/T1TTthpKXCUQh39qv3ixP+ATWAub/Luc1WxFm7T00Kn75PYaUoBJD6
-	 R0/ZHZwKeLNokj3ETcT0beHeHcsvajCVY2UZ7uWgd1uRffQbQzfaJQGr3MpPhfgXNkoze
-	 OeTGHa/ymS1PGEpMy6d458zFQ29cmiXV9EPwM7d7jAoYi14RoB1Uz77uB+r6VawTtJA==
+	bh=QB5KiwDNNkn5Qgz730ux5l5XgDtMYqyxVUqiIaZr/mM=;
+	b=0G3TdbSSRzmh43CyzrydsQYEKmxTlni3my1AbOhB6ODvzBkUQW2OrXZd1dC4scYTl5Sz
+	 XIKAUEG+7HnsEjTjdgZWXI1KyAdOOfx1lL2261oPSqNrUIO1f+I7+yDW6IrntDNE5Rgam
+	 w740NvKtE/KOn2749cp41eokXOZZwrsAOLuTNUx8o1pM8+4MUHckss0qjRwzE0ZAqri2O
+	 hhDCYmSMXltpPbXOOmvnX+mpdjv5HpVlejLFO6GYKrfF9y1Lp83qHRC91B5fNgDBQhVlG
+	 RZl3b0ITEljaI95iNVa6tYSNeVD2my098S+VBb5YDA53RHbw0QmJJHoqZxRE/8U+UBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke;
-	arc=none smtp.remote-ip=136.175.108.39
-Received: from mail-108-mta39.mxroute.com (mail-108-mta39.mxroute.com [136.175.108.39])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=MCdVNHX9;
+	arc=none smtp.remote-ip=136.175.108.128
+Received: from mail-108-mta128.mxroute.com (mail-108-mta128.mxroute.com [136.175.108.128])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3276F606A31F
-	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 02:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3276F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1850B606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 02:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1850B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=MCdVNHX9
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta39.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cf129df5000b42b.01f
+ by mail-108-mta128.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cf13568d000b42b.01e
  for <linux-kselftest@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 02:27:13 +0000
-X-Zone-Loop: 4d10747f939da326941c10158934391f1feace853eca
-Received: by filter007.mxroute.com (Postfix) id 4k0nl23KSWzWZgj;
-	Fri, 01 Jan 2027 02:27:10 +0000 (UTC)
+ Fri, 01 Jan 2027 02:28:00 +0000
+X-Zone-Loop: 8f9acfbfc10197677fe389043c3608fcee48c8f615fc
+Received: by filter007.mxroute.com (Postfix) id 4k0nlz5fb1zWZgt;
+	Fri, 01 Jan 2027 02:27:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
 	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
 	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=; b=U9jts8
-	kerZIGNj246UpXbJF3qz7e2+z6zkqwConHm/6LRHxm0WfivReP1EQ4Q4oaD2oJlhM1siZ0FXviF9Z
-	IMbYRIqbjSmQu3mNoB16RxafeCSxkXx5xppaOyRCkLCBSgbIog9fBpWekQqcoh6uys52d2eOXZpg+
-	XovClmCDyb00/oFJdnYE+GCu8+PPQsrMS/t6t0s1dxCSbrJdNV/E3YV1jXxrUfRoZh30FSix5vd6C
-	UQEK9RP/1ugzBgv17/uw+EnBcbWrRxkpKap6zNZU6ydk5ynI4xjnSL50rLTGJBKNYHLeIxFt/oNyn
-	Gz9SIjLjId8IpKtB3voWjlWz1mXg==;
+	:Resent-Message-ID; bh=QB5KiwDNNkn5Qgz730ux5l5XgDtMYqyxVUqiIaZr/mM=; b=MCdVNH
+	X9X9Ub9Fa2p3lgglZA1cz6rZ38iEegrWvBKuBLLSJL5//UKojQW2+MKzd9TImTFQEbGjWkrIDLEK/
+	N/JZrtY9C8d4VO+4YyfVJoR5lGQ2bqEQ+WfDJ45yBiIUkGB5v6eRPVle8g1k4cTRNrMgmMRXi/NN0
+	OsEZ1qNGdRLa6KdPOZt7fEPojXsWroMJNxv4Rkq83gcGrVZrYBoDdqD4rq7hEsVpiYKBiBjWnxc1k
+	3TSJpP8VLp78ClQR7F7ooWT2E1qP6P1AWXc8hcsctdFlpnidjD9jJFbC4n/2DihwWE3IkECtM2GW+
+	zDUlIyyTY/4QnNib9hQpGcsSgZyg==;
 Received: from submission.mxroute.com
 	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <valentin@devling.xyz>)
-	id 1xjSMG-00000000934-2NyV;
-	Fri, 01 Jan 2027 03:27:08 +0100
+	id 1xjSN3-00000000AQC-3LT0;
+	Fri, 01 Jan 2027 03:27:57 +0100
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org,
@@ -90,14 +90,13 @@ Cc: netdev@vger.kernel.org,
 	Emil Tsalapatis <emil@etsalapatis.com>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Slawomir Stepien <sst@poczta.fm>
-Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes the header length
-Date: Fri,  1 Jan 2027 03:26:37 +0100
-Message-ID: <20270101022639.2678081-1-valentin@devling.xyz>
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net 2/4] selftests: net: udpgro: do not attach an XDP program
+Date: Fri,  1 Jan 2027 03:27:43 +0100
+Message-ID: <20270101022745.2684701-1-valentin@devling.xyz>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179871381972.2435140.1568587232622044105@kernel.org>
-References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-2-valentin@devling.xyz> <179871381972.2435140.1568587232622044105@kernel.org>
+In-Reply-To: <179871382184.2435140.926432096527393434@kernel.org>
+References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-3-valentin@devling.xyz> <179871382184.2435140.926432096527393434@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,28 +109,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Authenticated-Id: valentin@devling.xyz
 
-On Thu, 31 Dec 2026 10:43:39 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is the net movement of xdp->data enough to detect a removed outer header in
-> veth_xdp_rcv_skb() (drivers/net/veth.c)?
+On Thu, 31 Dec 2026 10:43:41 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Should udpgro_bench.sh get the same conversion?
 
 Hi all,
 
-No. I'd mentioned same-length replacements but missed copying the
-inner packet over the outer header and trimming the tail. Thanks!
+Yes, I'd do that separately. -G only sets UDP_GRO on the socket.
+udpgro_bench.sh has no tc rewrite or tunnel packet counts.
 
-In v2 I reset CHECKSUM_UNNECESSARY on every XDP_PASS on the skb
-path and clear CHECKSUM_COMPLETE as promised [1]. A KUnit stub
-checked both with unchanged packets, in-place edits and tail trims.
+> This isn't a bug in the code, but could the message say that this patch
+> restores lost test coverage?
 
-> Could the changelog mention this cost and the missing opt-out, given that the
-> Fixes: tag makes a backport likely?
+Yes, thanks! I'll add that and the Fixes tag [1]. When I traced
+udpgro_frglist.sh, neither TCP nor UDP hit skb_gro_receive_list()
+until I enabled GRO. In udpgro_fwd.sh, "UDP fwd perf" now takes
+__netif_rx() instead of veth's NAPI poll.
 
-Yes. Even popping a VLAN tag can cost another checksum calculation.
-XDP has no opt-out. I'll add both points.
+Both scripts check ethtool settings and passed with KASAN.
+udpgro_frglist.sh catches sender failures too.
 
-Slawomir's v11 patch 4/6 [2] fixes the page_pool issue.
+Neither checks for merges. I'd try DNAT in "UDP GRO fwd perf"
+to avoid matching the local socket. In udpgro_frglist.sh the tc
+rewrite breaks completed checksums. I'd use checksum-neutral
+addresses there and check tc and receiver failures separately.
 
-[1] https://lore.kernel.org/netdev/20261229190551.1142264-1-valentin@devling.xyz/
-[2] https://lore.kernel.org/netdev/20261229094117.425334-5-sst@poczta.fm/
+[1] https://lore.kernel.org/bpf/20261230013203.40668-1-valentin@devling.xyz/
 
 Valentin
