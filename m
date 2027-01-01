@@ -1,116 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754848;
-	b=zgxaJ7nWXaFkMqJsjlDmIr6nbR/jaUH4/U+91Dr3IIZpn74fOPZ/Xv0EN4tYpnrNpYwx
-	 unLtqclrhvngtsTC3PXQIty/mKdcawArflUdJ/qVNxoQ/Ldy+Lh2ymE619rSqmBdH/4JC
-	 arUVbLA8iN0yQg3M29rw/b9GaWi/sPgULiVoyh1REH/5ZAVOKeyNYOqctwVC0dvHmc7Aa
-	 fCGbw0vCNcCQUpvfda1EidjVFWALupMXRWh1iL0SAnmy5mU4rMh1J1GATxWXVY/TxiFwq
-	 GbghzLLd8muwtXVHMIxnSwlBBcp7mRSbtEKrfQ8RTdvAN6mwxdR3Pfk4Tc7OSw6D+NA==
+	t=1798764191;
+	b=1oJ+64zJMZSuYVOBRJsA/eqFGZGPgaECN2TwAdSvSnMq3C4k0+OFQyuEYJ6s3jzQGEj5
+	 UcyyhkheLeA7jkdNY1NmoL0+XTfROp8i94Pvlx6Y+NxriB4C8mcv/HCnPyuGdDGBfggHR
+	 FzanhMyadZiPWGJZTFN2QuYU91NNJmRt0z/C07eb3TSBn8NtGDeyPqQhvHxi5mU14P8oh
+	 O5mxZLIkjOnsUwUgEzswGEK/gxRNfhxIyuKvwDkQBZAtU7nz6D5gHlqTmb4Te5nL/E15u
+	 l2ZPyhGC48StYynyjqIq0w1wsVDmHx/d1gzb8TfRZOx8u4PqycUafTFmk0cMMPEBbUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754848;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d/2qSiRVxPPAaZWpL4rqI4vyt+rE4K72ltfsV8w045U=;
-	b=ei6yPcq4SU5ht+LiIdOhXYvqJ1JB1SO13iXUBXJAgYu9gVrIa//KIQmvsysleV4eLQKg
-	 m2wqYJzLxvKYC4OpNXlNaKOo7KOLZceMF86QK1WVHZOSr4UhkU3JM1yVC85s36ZmkBDsK
-	 ZtXRDu9bz9QXPVSJSha6EnKz33clIWTXIuT45+bWgIntt+dv4vsK32fTns0R9Mu33wpRp
-	 sPX9Mg0l5g2HdX2q9zXJCXgv0e27d3+qT4CeOB5QPTkNjYpVt+/TBgO5wM+KNUQS0BVDk
-	 DEBwpO2tIG26VU2VMYwsxTGDgPCdPqbfptdkzq7CYyW9RvBeTf3c6TTSIdRvvh0t+DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764191;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QEzBxoNLDGY1YxWcYynYQkQE6sm/TF+5XcoTt3ZQG+A=;
+	b=WoO93WiFrRsDjVme5r7EcDaR2G6eb9ub1emThNXG/SGevYFYcIWWWdja00O/fQZytgW5
+	 r+wICPq5XycR/I0tgGkmPZW5pSlQ5y9Ga/yd1Q/Wcjd8tG8JSfmvST5kht96o04O/Na9h
+	 Qp7u+F1/GA0DzY8wTh2J7QI/7kNKpWd8+m0ulzgGmgVlrjEJOcq0U8p4hmX7x3J/xez5b
+	 mZmpwqOn29+iVyh46WsQmiAVxOaFr3i/NTLO8oEZ8RSvsfUTa1/VrIwJ4V6uPlHhLetPi
+	 PXdSA/raQKeMou2Aq04g18MU3pFdxKIEh2OW+8Y0+VCBJUqrdyO3xKsFyGu6S7r3qrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GEfc4PoP;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kt9xHQv+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EF5606A31F
-	for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 22:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EF5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84555606A31F;
+	Fri,  1 Jan 2027 00:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GEfc4PoP
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so3798101a91.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 14:07:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798754846; x=1799359646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d/2qSiRVxPPAaZWpL4rqI4vyt+rE4K72ltfsV8w045U=;
-        b=GEfc4PoPv7lX2wsRB4h2m/DJ9KSFCtJhAqigRgz6/02Dk6rFOlCLQvqZ3bWieMdslO
-         M0M4thvA3AFAB3wIW4YqcfsBY8eB3h2+rcrpvGx0vsDZPpISEl6O2Id3RYaEvOm9et0a
-         D6vmBBfzNabUIyoQ4Lhx1N/m+M/r86e7U5gW/VFHKFEJH6eMyrunVrhK2o7vJYgB3fM8
-         DXV6EHC+5pgW4DGhwtGR+bBWjeHWCCZvbnZE9VLzZAQte1KvnT8c7ZO7pxyxudPUrTBR
-         Azo3qTSV4LDSCgbicFtN7F+eoLxYysFAK9h6svQqLNZS97HAGTCZLy+hB0kDEyBYXPBz
-         UdCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798754846; x=1799359646;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d/2qSiRVxPPAaZWpL4rqI4vyt+rE4K72ltfsV8w045U=;
-        b=bPucxjyT5iV/byk+psZqsV4fS7bh+dc9hsxizijVajn7dqZg7LRBwUyEKdnjnorPMk
-         c1+aoOoHHqbf6y2LsnIHaeJjK8pH2dqZyYGA5O5kkj1UVugfM3FuxwucGkpLtGIj5xy1
-         iJOJBdvLJbXdTyoTvwwv89a8qZ7fhR4vVWE/aikdR9OLBDgsWjDCJrnxfSjGpi+rXe06
-         8fDnRTv6dxIWrdjgUeXWn0bDIx98Z5cmfv7hOPWat6lP31t4BudeaC5GtoxD+S7Y+FMS
-         bHt3OSvcutmQqWdr8tXTLqNMmnmKc9bATbFktCaTTiJtvMxcfEqb7kgXxx2qZkVebYsK
-         FDFA==
-X-Forwarded-Encrypted: i=1; AL+hErHrB9pyyMZOXJnxpqY/tCNaMxQP0SQ671UjcZ9el7wUYJPEzcekg0sZhuNibRBMAUEbFqt+FtDUmynSlH+aa/o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm3J9oHEmszmBMR75VJZVkGGd8MkneLHxt0zy6ClamRkOQ5MbX
-	RYAqMOCRGTmZpEFZGUhPetm2OdfE/QHZ+ad1mK1m+5W78vJWDRjricbMZZ8oNWkdSBv9A0BAtCw
-	ZiX7PFY8/Xxjjt+fE5gvhQHLVquewTb1gJSrm
-X-Gm-Gg: AZFdTZc66Gh++wa1bUi2qpNh4N3Ltp5cr/LF3svFtd8HMjOkDmKpVM/hYezR4MNPnuo
-	erUBZ2YoujrxgnGnAytjQKFwU2QVtVYhsdcOa3LMSmaK6M4IVoY3J8WM+8S9iu1gDIsd68Y5d34
-	f4oCc6yyn6olOW0RjXPSgQZrBVhkSc39xusR/x87E2F8wki5uIvxMsEipxQ9YR5PzjqnvTez0SJ
-	fNsPHhZU59mBgCkM6FKWb90o6sjwDQ7MgRu9O+ytXppI5iLNZo/DBV+ZbTKzxfB+Pqn/pCaXDMa
-	Dwk3oXlQfPyGSaTRFjiKp2T/YJmX05D94bpKAj3kJdW6KHzlD7lfASCLWa1O+ZkUaOIcritnutk
-	ixFUow9pg17Msj9l24/ydh/aynMxQZ0K7jiQwFEA5k8K04g==
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id 98e67ed59e1d1-3bbbbbd0e86mr24835528a91.67.1798754846329;
-        Thu, 31 Dec 2026 14:07:26 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8beb564sm27165681a91.2.2026.12.31.14.07.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:07:26 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [10.17.2.234])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 7CD7E40115;
-	Thu, 31 Dec 2026 15:07:25 -0700 (MST)
-Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 797D3DC08EA; Thu, 31 Dec 2026 15:07:25 -0700 (MST)
-From: Rishikesh Jethwani <rjethwani@purestorage.com>
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Joe Damato <joe@dama.to>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	Shuah Khan <shuah@kernel.org>
-Subject: [PATCH net v6 10/10] selftests: net: test RX-only TLS offload across a link flap
-Date: Thu, 31 Dec 2026 15:03:47 -0700
-Message-ID: <20261231220634.2990932-11-rjethwani@purestorage.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261231220634.2990932-1-rjethwani@purestorage.com>
-References: <20261231220634.2990932-1-rjethwani@purestorage.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kt9xHQv+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 463601F000C4;
+	Fri,  1 Jan 2027 00:43:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798764191;
+	bh=QEzBxoNLDGY1YxWcYynYQkQE6sm/TF+5XcoTt3ZQG+A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kt9xHQv+uH1TVLAfQFH7gTcWaPvYpznwqCbTI3gGqF4O18eAmf1JyAfmG5CYEDd3L
+	 qa1qAZ9nZi1I4pIEUiH6DUJYG+/1RhRkrrrJAKJa9S536Rnegy2LgmIFTN1UeGRGEf
+	 aSUyq+AmlkQUhhyrteAo3diT/t8UYso6uTwF+sBWc7GdQZhkbOqwYEYhB4sLDEZ9qR
+	 5ilPyLx+26LFGmG/pad5C/WZRp6Q2dnXqfFLzwibJf7TbskZAucSwNcvcWEcoQXjss
+	 FfuyZ6XcBpnwv85MRWCAuRgvUgFm6Af4fZdl35+kGA4Md2G++MRrwbD7UgFh+HoJRX
+	 DmMuyDVX74DCg==
+Subject: Re: [PATCH net v11 1/6] xdp: run generic XDP on frags with a copy of
+ the rxq info
+From: netdev-bot+sashiko@kernel.org
+To: sst@poczta.fm
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, jiayuan.chen@linux.dev, phx0fer@gmail.com,
+ maciej.fijalkowski@intel.com, tianyi@cloudflare.com, mfleming@cloudflare.com,
+ tavip@google.com, toke@redhat.com, aleksander.lobakin@intel.com,
+ lorenzo@kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+ ihor.solodrai@linux.dev, andrew+netdev@lunn.ch, willemb@google.com,
+ horms@kernel.org, andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, memxor@gmail.com,
+ emil@etsalapatis.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Date: Fri, 01 Jan 2027 00:43:08 +0000
+Message-ID: <179876418884.2435140.1138674415881218309@kernel.org>
+In-Reply-To: <20261229094117.425334-2-sst@poczta.fm>
+References: <20261229094117.425334-2-sst@poczta.fm>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,275 +71,218 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Losing RX offload must not block writes on sockets without hardware
-TX. Bounce the idle NIC midway through an echo and check that the
-client can still send plaintext or software-encrypted TLS records.
-Without commit f9114ce75b59 ("net/tls: don't use the TX software
-fallback for RX-only sockets"), device-down installs the TX fallback
-on these sockets, so TCP rejects their writes after the flap.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-For plaintext, -X installs only TLS_RX on the client and TLS_TX on
-the server. For software kTLS, disable TX offload on the client and
-verify that it installed no hardware TX context.
+Critical: 0 · High: 0 (3) · Medium: 1 · Low: 0
 
-Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
----
- .../testing/selftests/drivers/net/README.rst  |  6 +-
- .../selftests/drivers/net/hw/tls_hw_offload.c | 20 ++++-
- .../drivers/net/hw/tls_hw_offload.py          | 81 ++++++++++++++-----
- 3 files changed, 82 insertions(+), 25 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/testing/selftests/drivers/net/README.rst b/tools/testing/selftests/drivers/net/README.rst
-index cbecaeb5402c..8363ecddedb8 100644
---- a/tools/testing/selftests/drivers/net/README.rst
-+++ b/tools/testing/selftests/drivers/net/README.rst
-@@ -82,9 +82,9 @@ a second unusable while waiting for DAD to finish.
- Dedicated NETIF
- ~~~~~~~~~~~~~~~
- 
--The TLS bond and ipvlan reroute tests require a dedicated ``NETIF``.
--Do not stack other devices on ``NETIF``, even in another network
--namespace: the tests can only check their own.
-+The TLS bond, RX-only link flap and ipvlan reroute tests require a
-+dedicated ``NETIF``. Do not stack other devices on ``NETIF``, even in
-+another network namespace: the tests can only check their own.
- 
- The bond and ipvlan tests require an on-link peer. The bond tests move
- the configured ``LOCAL_V4`` and ``LOCAL_V6`` addresses to a temporary
-diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-index a8802750c096..0417e4e86bd3 100644
---- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-+++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-@@ -92,6 +92,7 @@ static int verbose;
- static int pause_mid;
- static int cap_rto;
- static int send_race;
-+static int plain_tx;
- 
- #define RACE_PLAIN_LEN		(1 << 20)
- #define RACE_TLS_LEN		16384
-@@ -346,7 +347,7 @@ static int client_connect_tls(void)
- 	if (setup_tls_ulp(csk) < 0)
- 		goto err;
- 
--	if (install_tls_key(csk, TLS_TX, cipher_type) < 0 ||
-+	if ((!plain_tx && install_tls_key(csk, TLS_TX, cipher_type) < 0) ||
- 	    install_tls_key(csk, TLS_RX, cipher_type) < 0)
- 		goto err;
- 
-@@ -568,7 +569,7 @@ static int server_accept_tls(int *lsk_out)
- 		goto err;
- 
- 	if (install_tls_key(csk, TLS_TX, cipher_type) < 0 ||
--	    install_tls_key(csk, TLS_RX, cipher_type) < 0)
-+	    (!plain_tx && install_tls_key(csk, TLS_RX, cipher_type) < 0))
- 		goto err;
- 
- 	set_io_timeouts(csk);
-@@ -611,7 +612,8 @@ static int do_server(void)
- 
- 	/* Echo everything back; the client verifies each echo. */
- 	while (1) {
--		record_type = 0;
-+		/* Plain TCP has no record type cmsg. */
-+		record_type = plain_tx ? TLS_RECORD_TYPE_DATA : 0;
- 		n = recv_tls_message(csk, buf, buf_size, &record_type);
- 		if (n == 0) {
- 			printf("Connection closed by client\n");
-@@ -1279,6 +1281,8 @@ static void print_usage(const char *prog)
- 	printf("  -L            Install TLS_TX while a send() is blocked;\n"
- 	       "                exit %d if that could not be set up\n",
- 	       RACE_EXIT_PRECOND);
-+	printf("  -X            The client sends plaintext: it installs only\n"
-+	       "                TLS_RX and the server only TLS_TX\n");
- 	printf("  -V            Verbose: log every iteration\n");
- 	printf("  -h            Show this help message\n");
- 	printf("\nExample:\n");
-@@ -1316,7 +1320,7 @@ int main(int argc, char *argv[])
- 	is_server = !strcmp(argv[1], "server");
- 
- 	optind = 2; /* skip subcommand */
--	while ((opt = getopt(argc, argv, "s:p:b:r:c:v:n:t:T:LPRV46h")) != -1) {
-+	while ((opt = getopt(argc, argv, "s:p:b:r:c:v:n:t:T:LPRVX46h")) != -1) {
- 		switch (opt) {
- 		case 's':
- 			server_ip = optarg;
-@@ -1393,6 +1397,9 @@ int main(int argc, char *argv[])
- 					  &num_iterations) < 0)
- 				return 1;
- 			break;
-+		case 'X':
-+			plain_tx = 1;
-+			break;
- 		case 'h':
- 			print_usage(argv[0]);
- 			return 0;
-@@ -1423,6 +1430,11 @@ int main(int argc, char *argv[])
- 		return 1;
- 	}
- 
-+	if (plain_tx && (test_record_type || send_race)) {
-+		printf("ERROR: -X cannot be combined with -t or -L\n");
-+		return 1;
-+	}
-+
- 	if (test_record_type && random_size_max) {
- 		printf("ERROR: -t cannot be combined with -r\n");
- 		return 1;
-diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-index e966aa99b6d5..eddf08c003a7 100755
---- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-+++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-@@ -215,17 +215,12 @@ def check_path(before, after, direction, role, require_hw):
-                         f"(Device={dev}, Sw={sw})")
- 
- 
--def verify_tls_counters(stats_before, stats_after, is_dut, hw_directions=()):
--    """Verify TLS counters on one side of the connection.
--
--    is_dut: True for the local DUT.
--    hw_directions: DUT directions with enabled HW offload; other directions
--           may use SW kTLS but still undergo activity and error checks.
--    """
-+def verify_tls_counters(stats_before, stats_after, is_dut, hw_directions=(),
-+                        directions=('Tx', 'Rx')):
-+    """Check active kTLS directions, requiring hardware only on the DUT."""
-     role = 'DUT' if is_dut else 'Peer'
- 
--    # Echo mode drives both directions on both sides.
--    for direction in ('Tx', 'Rx'):
-+    for direction in directions:
-         check_path(stats_before, stats_after, direction, role,
-                    require_hw=is_dut and direction in hw_directions)
- 
-@@ -236,7 +231,7 @@ def verify_tls_counters(stats_before, stats_after, is_dut, hw_directions=()):
- def run_tls_test(cfg, cipher="128", tls_version="1.2",
-                  buffer_size=None, random_max=None, ipver="4",
-                  record_type=None, pause=None, cap_rto=False,
--                 num_iterations=None):
-+                 num_iterations=None, dut_tx="hw"):
-     """Run the TLS offload test.
- 
-     The DUT runs the TLS client and the remote runs the echo server.
-@@ -250,11 +245,8 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
-            return a background task to reap. Call require_rto_cap()
-            before requesting cap_rto.
- 
--    The DUT (local) is the kernel under test; the remote is just a traffic
--    source/sink and may run any kernel without HW offload. Both sides run
--    kTLS because TLS is pairwise, but verify_tls_counters() requires HW
--    offload only in enabled DUT directions. The peer and the DUT's other
--    direction may use SW kTLS.
-+    dut_tx: 'hw' uses the enabled offloads. For 'sw', the caller must
-+            disable TX offload. With 'plain', only the reply uses TLS.
-     """
-     require_tls_setup(cfg)
- 
-@@ -263,6 +255,8 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
-     # Echo exercises both directions, allowing SW in a direction without
-     # HW support.
-     hw_directions = tuple(d for d in ('Tx', 'Rx') if d in cfg.tls_hw_directions)
-+    if dut_tx != "hw":
-+        hw_directions = tuple(d for d in hw_directions if d != 'Tx')
- 
-     if record_type and 'Tx' not in hw_directions:
-         raise KsftSkipEx("Record-type regression requires DUT TLS TX offload")
-@@ -281,6 +275,8 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
-         server_parts.append(f"-b {send_size}")
-     if record_type:
-         server_parts.append(f"-t {record_type}")
-+    if dut_tx == "plain":
-+        server_parts.append("-X")
-     server_cmd = " ".join(server_parts)
- 
-     client_parts = [f"{cfg.bin_local} client -s {cfg.remote_addr_v[ipver]}",
-@@ -297,6 +293,8 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
-         client_parts += ["-P", io_opt]
-     if cap_rto:
-         client_parts.append("-R")
-+    if dut_tx == "plain":
-+        client_parts.append("-X")
-     client_cmd = " ".join(client_parts)
- 
-     stats_before_local = read_tls_stats()
-@@ -339,10 +337,17 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
-     stats_after_remote = read_tls_stats(host=cfg.remote)
-     nic_after = nic_paused if pause else read_nic_stats(cfg)
- 
-+    plain = dut_tx == "plain"
-     verify_tls_counters(stats_before_local, stats_after_local, is_dut=True,
--                        hw_directions=hw_directions)
-+                        hw_directions=hw_directions,
-+                        directions=('Rx',) if plain else ('Tx', 'Rx'))
-+    if dut_tx == "sw":
-+        dev = stat_diff(stats_before_local, stats_after_local, 'TlsTxDevice')
-+        ksft_eq(dev, 0, comment=f"DUT Tx: HW offload engaged ({dev}) "
-+                                "although it was turned off")
-     check_hw_crypto(cfg, nic_before, nic_after, hw_directions)
--    verify_tls_counters(stats_before_remote, stats_after_remote, is_dut=False)
-+    verify_tls_counters(stats_before_remote, stats_after_remote, is_dut=False,
-+                        directions=('Tx',) if plain else ('Tx', 'Rx'))
- 
- 
- # The cipher/version matrix runs over IPv4; the socket setup is the only
-@@ -992,6 +997,45 @@ def test_tls_offload_upper_reroute(cfg):
-                     f"({sent} bytes)")
- 
- 
-+def bounce_port(cfg, addrs):
-+    """Bounce the idle NIC and restore addresses lost on link-down."""
-+    def bounce(_cfg, _port):
-+        ip(f"link set dev {cfg.ifname} down")
-+        restore_port(cfg, addrs, None)
-+        # Share one deadline: the server's I/O timeout allows only one.
-+        end = time.monotonic() + BOND_READY_DEADLINE_S
-+
-+        def left():
-+            return max(end - time.monotonic(), 0)
-+
-+        wait_carrier(cfg.ifname, deadline=left())
-+        wait_usable(cfg.ifname, addrs, deadline=left())
-+        wait_reachable(cfg.ifname, cfg.remote_addr_v["4"],
-+                       src=cfg.addr_v["4"], deadline=left())
-+    return bounce
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant("plain_tx", "plain"),
-+    KsftNamedVariant("sw_tx", "sw"),
-+])
-+@ksft_disruptive
-+def test_tls_offload_rx_only_bounce(cfg, dut_tx):
-+    """Losing RX offload must not block plaintext or software kTLS TX."""
-+    require_tls_setup(cfg)
-+    if 'Rx' not in cfg.tls_hw_directions:
-+        raise KsftSkipEx("RX-only bounce requires DUT TLS RX offload")
-+    cfg.require_ipver("4")
-+    addrs = declared_addrs(cfg)
-+    require_dedicated_port(cfg, addrs)
-+    retry = defer(restore_port, cfg, addrs, None)
-+    defer(restore_port, cfg, addrs, retry)
-+    if dut_tx == "sw" and 'Tx' in cfg.tls_hw_directions:
-+        ethtool(f"-K {cfg.ifname} tls-hw-tx-offload off")
-+        defer(ethtool, f"-K {cfg.ifname} tls-hw-tx-offload on")
-+    run_tls_test(cfg, pause=bounce_port(cfg, addrs), dut_tx=dut_tx)
-+
-+
- def main() -> None:
-     """Set up the DUT/peer environment and run the offload test suites."""
-     with NetDrvEpEnv(__file__) as cfg:
-@@ -1003,7 +1047,8 @@ def main() -> None:
-         ksft_run([test_tls_offload, test_tls_offload_sizes,
-                   test_tls_offload_record_type,
-                   test_tls_offload_tx_send_race,
--                  test_tls_offload_upper_reroute, test_tls_offload_bond,
-+                  test_tls_offload_upper_reroute,
-+                  test_tls_offload_rx_only_bounce, test_tls_offload_bond,
-                   test_tls_offload_bond_bounce], args=(cfg, ))
-     ksft_exit()
- 
+New issues:
+- [Medium] The VETH_XFAIL table in
+  tools/testing/selftests/drivers/net/xsk.py still says that veth and…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but at this commit
+  veth's native XDP path has the same mem type mismatch.
+- [High] This problem wasn't introduced by this patch, but the new on-
+  stack rxq copy in bpf_prog_run_generic_xdp() overrides only mem.type…
+- [High] This problem wasn't introduced by this patch, but
+  bpf_prog_run_generic_xdp() in net/core/dev.c sets the wrong skb tail…
+
+--
+
+xdp: run generic XDP on frags with a copy of the rxq info
+
+Generic XDP copies a non-linear skb into page_pool memory, but ran the program
+with an rxq info whose mem type is MEM_TYPE_PAGE_SHARED, so frags released by
+bpf_xdp_adjust_tail() were freed with page_frag_free(). This patch runs the
+program on such skbs with an on-stack copy of the rxq info set to
+MEM_TYPE_PAGE_POOL. xdp->rxq is pointed back to the device rxq info after the
+program ran.
+
+Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index c28fc8e415edb..bd48bd9f36822 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+
+[ ... ]
+
+> @@ -5734,6 +5735,13 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+>  	if (skb_is_nonlinear(skb)) {
+>  		skb_shinfo(skb)->xdp_frags_size = skb->data_len;
+>  		xdp_buff_set_frags_flag(xdp);
+> +		/*
+> +		 * The frags came from skb_pp_cow_data(). xdp_rxq is shared
+> +		 * with other CPUs and with BPF_PROG_TEST_RUN, so use a copy.
+> +		 */
+> +		rxq = rxqueue->xdp_rxq;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the copy in
+bpf_prog_run_generic_xdp() pick up a stale frag_size here? Only mem.type is
+overridden, so frag_size still comes from dev->_rx[i].xdp_rxq.
+
+At this commit, an XDP BPF_PROG_TEST_RUN writes to the shared rxq info of lo's
+queue 0 and never restores it:
+
+net/bpf/test_run.c:bpf_prog_test_run_xdp() {
+	...
+	rxqueue->xdp_rxq.frag_size = PAGE_SIZE;
+	xdp_init_buff(&xdp, rxqueue->xdp_rxq.frag_size, &rxqueue->xdp_rxq);
+	...
+}
+
+If a frags-capable generic XDP program on lo then calls bpf_xdp_adjust_tail()
+with a positive offset, the check in bpf_xdp_frags_increase_tail() passes:
+
+net/core/filter.c:bpf_xdp_frags_increase_tail() {
+	...
+	if (!rxq->frag_size || rxq->frag_size > xdp->frame_sz)
+		return -EOPNOTSUPP;
+
+	tailroom = rxq->frag_size - skb_frag_size(frag) -
+		   skb_frag_off(frag) % rxq->frag_size;
+	...
+	memset(skb_frag_address(frag) + skb_frag_size(frag), 0, offset);
+	...
+}
+
+The tailroom reaches the end of the page, but a small last frag from
+skb_pp_cow_data() can be a sub-page page_pool fragment.
+
+Can the memset() and the enlarged frag then overlap memory that belongs to
+other skbs?
+
+This appears to be resolved by the next patch in this series, "bpf: test_run:
+Set frag_size on a copy of the rxq info".
+
+> +		rxq.mem.type = MEM_TYPE_PAGE_POOL;
+
+[Severity: Medium]
+Should the VETH_XFAIL table in tools/testing/selftests/drivers/net/xsk.py be
+updated along with this? It still describes the generic XDP behaviour that
+this line changes:
+
+    # bpf_xdp_adjust_tail() frees a frag that it trims off as the memory type
+    # of the XDP RX queue, which veth and generic XDP leave at
+    # MEM_TYPE_PAGE_SHARED for frames they copy into page_pool pages, so
+    # page_frag_free() frees a page that its pool still owns. The endpoints
+    # pass regardless, so running the case would only harm the kernel.
+    (None, "XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF"): "trimmed frags leak",
+
+When xsk.py runs over veth, _setup_veth() falls back to the (None, name) key
+and raises KsftXfailEx, so the case is reported as an expected failure in both
+skb and drv mode without being run.
+
+No later patch in the series touches xsk.py, although the later veth patches
+fix native mode as well.
+
+Could the entry and its comment be removed once both paths are fixed, or be
+narrowed to "drv" in this patch and dropped in the veth patch?
+
+[Severity: High]
+This is a pre-existing issue, but does veth's native XDP path have the same
+mem type mismatch at this commit?
+
+veth_convert_skb_to_xdp_buff() in drivers/net/veth.c copies a non-linear skb
+into rq->page_pool, then uses an rxq info that veth_enable_xdp_range()
+registered as MEM_TYPE_PAGE_SHARED:
+
+drivers/net/veth.c:veth_convert_skb_to_xdp_buff() {
+	...
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+			goto drop;
+	...
+	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
+	...
+}
+
+If a frags-capable program attached natively to veth releases a whole frag
+with bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), can the page_pool page be
+freed through the page allocator instead of going back to its pool?
+
+veth_xdp_rcv_skb()
+  bpf_prog_run_xdp()
+    bpf_xdp_adjust_tail()
+      xdp_buff_shrink_data()
+        __xdp_return() with MEM_TYPE_PAGE_SHARED
+          page_frag_free()
+
+veth_xdp_rcv_one() has a related problem. It applies the mem type of the frame
+only after the program ran, and only for XDP_TX and XDP_REDIRECT:
+
+	act = bpf_prog_run_xdp(xdp_prog, xdp);
+	...
+	case XDP_TX:
+		orig_frame = *frame;
+		xdp->rxq->mem.type = frame->mem_type;
+
+Both appear to be resolved later in this series by "veth: use the frame mem
+type when running XDP on an xdp_frame" and "veth: use the page_pool mem type
+when running XDP on an skb".
+
+> +		xdp->rxq = &rxq;
+>  	} else {
+>  		xdp_buff_clear_frags_flag(xdp);
+>  	}
+> @@ -5746,6 +5754,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+>  	orig_eth_type = eth->h_proto;
+>  
+>  	act = bpf_prog_run_xdp(xdp_prog, xdp);
+> +	xdp->rxq = &rxqueue->xdp_rxq;
+>  
+>  	/* check if bpf_xdp_adjust_head was used */
+>  	off = xdp->data - orig_data;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but is the skb tail set correctly
+just below this hunk in bpf_prog_run_generic_xdp() when the program moves
+data_end?
+
+	/* check if bpf_xdp_adjust_tail was used */
+	off = xdp->data_end - orig_data_end;
+	if (off != 0) {
+		skb_set_tail_pointer(skb, xdp->data_end - xdp->data);
+		skb->len += off; /* positive on grow, negative on shrink */
+	}
+
+xdp->data starts at the MAC header, because the buffer was prepared with
+mac_len taken off the headroom:
+
+	xdp_prepare_buff(xdp, hard_start, skb_headroom(skb) - mac_len,
+			 skb_headlen(skb) + mac_len, true);
+
+skb_set_tail_pointer() adds the offset to skb->data, which is mac_len bytes
+past the MAC header. Doesn't that leave skb->tail 14 bytes beyond the real end
+of the data, while skb->len is adjusted correctly?
+
+As an example, take a generic XDP program that strips a trailer from a linear
+TCP segment, fixes up the IP length and checksums, and returns XDP_PASS.
+skb_try_coalesce() can then append the next segment at the wrong place:
+
+net/core/skbuff.c:skb_try_coalesce() {
+	...
+	if (len <= skb_tailroom(to) && skb_frags_readable(from)) {
+		if (len) {
+			if (unlikely(skb_copy_bits(from, 0,
+						   skb_tail_pointer(to),
+						   len))) {
+	...
+}
+
+Would the socket then read 14 stale bytes in the middle of the stream and lose
+the last 14 bytes of the appended segment?
+
+Should the offset be xdp->data_end - xdp->data - mac_len instead? The code is
+unchanged at the end of the series.
+
 -- 
-2.50.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229094117.425334-1-sst%40poczta.fm
