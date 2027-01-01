@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798765209;
-	b=xK15sIbfDv2T9NDa/niFkeVodKQF13cXQM0WjF4R9HmdYdrJo+cgRo20W8vc0zAEVdZu
-	 4kSvYhWthddNyWJ2lln+mUXT66u91bh7ZoseDdwEsEiyThbRc7hJ8jXyjzHE7PQg89VSl
-	 BHK1SDShYiZfcjSjiQ/nybwMxYkJWIYJ+Ynvae9Uv1l2maNSeSbeJE5DxVmP8TU7XKnw5
-	 QX2C9Gg7355ZNqqlS9HWqBS/e6i2FUoQG30vr8QTVV0jlM952EGwyNWu4pyJo8eWokH3x
-	 H5f+mTv/O0T8Fpjg/AerY6o1j8tUwyfziIAC1+2xVet9EtuGODtNYv829pX6s1L7A6A==
+	t=1798770441;
+	b=4k25T6RoPfbx95iV3LWkLYuorBn3Lerxc9cW/wq1tJ7CAeOcTnalHr7KfibgDYJ3POdB
+	 MuqdnHL3gpCkRod5SH9BBsFF2GvBucaKofuvXAE0x/b24POOFS9nDIdyOMEEIB19q4NT1
+	 6brNtGzzbzBDqlAZjcnDJDjZG/qBOdfhISoStIPM9fU9ZdF5WXu+1QNhlD/MAgOLMe/BX
+	 Ak+haS1H0/x619l9eBeVZymrdxumysyGxXG9kYKWluQiY7DOzZLE9GS3chWVqYTTjBZ4J
+	 NUJAHVmm5P0W8f43hXo/NWFKWJqoTlDEyCu9dWbyr0C/tsH88GhC/l/W+YOOx7vYIKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798765209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=w2Gj0Cxbybr+3zTxH7cUXf0oXxfpWHumTu7tzToEvQk=;
-	b=EGPyWGkNhpqQq4jZVwCHXqLNTAXPgGKA+hAJde52VuQoQmFgja1H238bFquksff6Moqj
-	 ntmtZ76jbCBTaUezp7TR+XCEobDU2H5ODhOjKyLdB2QwLmkP+oF+4tdKQcvdzfEiXGLzS
-	 i/pJHmZ4pMWN3VjSE7x6gzIkpdUkXwBDUesqhFCOJs21So+2XRDD2Jaca42Tl0OLuN5yU
-	 uznAMwEaoWpQ4uxDcNRwOk5BWaVDhP8Cg7PKz7bjgtrJVy2xRW3k2qr1Zrmar6k/njTqa
-	 ce9wsewTT0avq1mJp2Ip+0cdREB8+r8hMjzHw50goHfymMJ9xCiK+zw1pifc70c2PNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770441;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=;
+	b=Ddh/z9BGdPHW242xXIM3GEKxQCio92kefQhMPch72yyXb0wutA+J2xro3TAyfgGmpGQu
+	 IDsVzciDu7gI+w6czgNLDCxkQSEWQjEumO1b7oP2War+KUJet6qFL80CJj7MGjrI2zgYR
+	 q8qLmhZd1sJBd9/T1TTthpKXCUQh39qv3ixP+ATWAub/Luc1WxFm7T00Kn75PYaUoBJD6
+	 R0/ZHZwKeLNokj3ETcT0beHeHcsvajCVY2UZ7uWgd1uRffQbQzfaJQGr3MpPhfgXNkoze
+	 OeTGHa/ymS1PGEpMy6d458zFQ29cmiXV9EPwM7d7jAoYi14RoB1Uz77uB+r6VawTtJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFRTo4X0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=devling.xyz;
+	spf=pass smtp.mailfrom=devling.xyz;
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke;
+	arc=none smtp.remote-ip=136.175.108.39
+Received: from mail-108-mta39.mxroute.com (mail-108-mta39.mxroute.com [136.175.108.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAD8606A31F;
-	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3276F606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 02:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3276F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFRTo4X0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433DD1F000D0;
-	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798765209;
-	bh=w2Gj0Cxbybr+3zTxH7cUXf0oXxfpWHumTu7tzToEvQk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=WFRTo4X0XaqJwlTBKMSwOu9pe/cF5uRmf+s13VYbqUxB3VtwdQjmI+6NsJOyC8VH8
-	 6BzK2Dfz/71MIn6ni+X/Nlzx03QZxI0KOahAyUTW5ZPCuJs5dN4MkuzAZ+6QSG33/q
-	 DDxazd5T59hCZXc3oz3VGbBy6O3bMn55CU1WO/rNhqpblUe51uPjLiHNnxYRm2agvY
-	 STDjGmpJGipQ4fcMKONbrpJWtQnPzCqlk/cE48/oHnhsCSIZnv659fI+AO0JlFTQxa
-	 n1OuGi8vfBUlqgRhrUikYq1whEuJup9brH3L06n8xBI9hile0FIXY4FTFX6TvAbp5c
-	 lVxbJHWln/zjA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CE05380820F;
-	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=U9jts8ke
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta39.mxroute.com (ZoneMTA) with ESMTPSA id 1a2cf129df5000b42b.01f
+ for <linux-kselftest@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 01 Jan 2027 02:27:13 +0000
+X-Zone-Loop: 4d10747f939da326941c10158934391f1feace853eca
+Received: by filter007.mxroute.com (Postfix) id 4k0nl23KSWzWZgj;
+	Fri, 01 Jan 2027 02:27:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=YUIczIv3L0EKFOb9pUk9aLI8bdGAbuY7qFVySgO87Ug=; b=U9jts8
+	kerZIGNj246UpXbJF3qz7e2+z6zkqwConHm/6LRHxm0WfivReP1EQ4Q4oaD2oJlhM1siZ0FXviF9Z
+	IMbYRIqbjSmQu3mNoB16RxafeCSxkXx5xppaOyRCkLCBSgbIog9fBpWekQqcoh6uys52d2eOXZpg+
+	XovClmCDyb00/oFJdnYE+GCu8+PPQsrMS/t6t0s1dxCSbrJdNV/E3YV1jXxrUfRoZh30FSix5vd6C
+	UQEK9RP/1ugzBgv17/uw+EnBcbWrRxkpKap6zNZU6ydk5ynI4xjnSL50rLTGJBKNYHLeIxFt/oNyn
+	Gz9SIjLjId8IpKtB3voWjlWz1mXg==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <valentin@devling.xyz>)
+	id 1xjSMG-00000000934-2NyV;
+	Fri, 01 Jan 2027 03:27:08 +0100
+From: Valentin D'Emmanuele <valentin@devling.xyz>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>
+Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes the header length
+Date: Fri,  1 Jan 2027 03:26:37 +0100
+Message-ID: <20270101022639.2678081-1-valentin@devling.xyz>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179871381972.2435140.1568587232622044105@kernel.org>
+References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-2-valentin@devling.xyz> <179871381972.2435140.1568587232622044105@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,46 +108,30 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 net] selftests: virtio_net: fail on MAC assignment type
- read errors
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179876520778.114942.14318900889898750611.git-patchwork-notify@kernel.org>
-Date: Fri, 01 Jan 2027 01:00:07 +0000
-References: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
-In-Reply-To: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
-To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- jiri@resnulli.us, petrm@nvidia.com, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, linux-kselftest@vger.kernel.org
+X-Authenticated-Id: valentin@devling.xyz
 
-Hello:
+On Thu, 31 Dec 2026 10:43:39 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Is the net movement of xdp->data enough to detect a removed outer header in
+> veth_xdp_rcv_skb() (drivers/net/veth.c)?
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Hi all,
 
-On Sun, 27 Dec 2026 21:38:28 -0800 you wrote:
-> When VIRTIO_NET_F_MAC is filtered out, virtio_net generates a random
-> MAC address. The filtered check in f_mac_test() treats any nonzero
-> exit status from grep as success, so a failure to read
-> addr_assign_type passes the check.
-> 
-> Require a whole-line match for NET_ADDR_RANDOM (1) or NET_ADDR_SET
-> (3) and use check_err() to fail on a mismatch or read error.
-> Userspace can replace the random MAC between rebind and the check,
-> as systemd-udevd can do with MACAddressPolicy=persistent.
-> 
-> [...]
+No. I'd mentioned same-length replacements but missed copying the
+inner packet over the outer header and trimming the tail. Thanks!
 
-Here is the summary with links:
-  - [v2,net] selftests: virtio_net: fail on MAC assignment type read errors
-    https://git.kernel.org/netdev/net-next/c/5bfc6aa65567
+In v2 I reset CHECKSUM_UNNECESSARY on every XDP_PASS on the skb
+path and clear CHECKSUM_COMPLETE as promised [1]. A KUnit stub
+checked both with unchanged packets, in-place edits and tail trims.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> Could the changelog mention this cost and the missing opt-out, given that the
+> Fixes: tag makes a backport likely?
 
+Yes. Even popping a VLAN tag can cost another checksum calculation.
+XDP has no opt-out. I'll add both points.
 
+Slawomir's v11 patch 4/6 [2] fixes the page_pool issue.
+
+[1] https://lore.kernel.org/netdev/20261229190551.1142264-1-valentin@devling.xyz/
+[2] https://lore.kernel.org/netdev/20261229094117.425334-5-sst@poczta.fm/
+
+Valentin
