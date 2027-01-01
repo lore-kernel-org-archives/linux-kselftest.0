@@ -1,106 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798785575;
-	b=N/T7kGDdKDpzV9vmRGqFj0y1XafFHG+xW1s0A55l3y31+iwBg+gaFSVlVN5UqOrJEYKY
-	 dLUYMRO6KYgXbWRY/+bKcyG/S1nLCis+RUK4In0A0ucQLvNVWB3X5nmg3tROQwMjmjnqQ
-	 O69mUJ6OUrd+51rG03S8IqnGk+cX7WQXnV+AWWbNFyy8+5catinPOflNK/kHu4iNzDXIg
-	 sCDn+FdemC6TQ0fUzjUGknuNsepIZUwOzJ1EWPGUujby0J5hm0kKK3xOkcELu7Uhnf5hl
-	 G6+G930OPYJrEwCBeqLzmu8m5k0S0vq9J0HH234yTSIgLwuAaCsx3ft3mtXN4wxvrpA==
+	t=1798788214;
+	b=Gu8hs1wYAGUDCS3S+Z2SrzTJWgPiXf+TNJIkLr/Lxh+La/OgB40j+TBBM1YAmTYgOXjO
+	 vQAD5Q8epujzTHjSj/5yEc7WVZXtHhiHQOI0HEuMjhxCY9HEiQRKoWq5KLvd1gLIrp2ZY
+	 ryLtkx+xvrzRP70+8bgahp3GbgHsIsbZGPsC/j30+JIS7KEBFFiDXc+D3xOLPuhRlX9sl
+	 gdBabmty/JM9j9mvU9ufHOHn+XjcUyyjEvbBzlxOBPUoo6IXee2UNdbyv6IWONX4VZLFT
+	 e53ZYIOTAv9iGAUhWUS8G9zBq4jrILXtVGzkskXsmPXG2+UHc/9EKalchmW6w8huy9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798785575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798788214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XEMfcnBy6db7Bgc33ymnV0SHTqloNB8b2gjcWz5P6dU=;
-	b=3BrE5R/QUfoVREoK+bQ7LKcfgkvuAA20qHEauGoeWZOVtL4CMdftrMpJFCbiIAIz0V80
-	 DcoZcPqgNfxWu/u8pgZnwBKSHVFohnBt6fuJnp2DqCAckfmf46GpOk/uEypzr2yE+CSn7
-	 BiiRIidfgr6lRmeQJfKrV8L22CgtAvr/yjcJQn7ZrXtjuLOWCBn8Y1P4n4l2usJsArJPl
-	 Kk4Ylt7UFMLKZPmBNvGkWJCDaBR6YK+2D2QXrrM4r3KQ04dDIwFJSaoDPSrsU996mQMuw
-	 cQBsy8lc3UtHFJ0+/8a2sXesq/uplZ3owaeHv7X5v2/Rm+j3QLzeJ/PoQ6+GMtcZNZw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vdaAkoYqMha5bPCqNpBAq56cge7QAnplSLHL70/20ak=;
+	b=4PiffhlzJPjWp2lELI4tNtl2eK78zBhaoEj6M5USGoMyU1O3LJMK1mJd5cQSMp1PoZl2
+	 ZmeNi9UzRh8AOadFTdboFun0cHIJ7LNp7jUsVWpzlNjnLgAOsGCjx1mh8P4uZzSyc7RQ0
+	 ZM9xL57zyZ5Rwjgwob409gqkMJ6oxqsVZVE9kzHZhOZbXZMy/77t24ncUXJ+eGlHukQHd
+	 RbOJ8MvK/qNq7fWng0Ho3CVEf0zIWRV5K2nsRbZkxUr/Ayt4YIV4xyxECVuroJehlCAYW
+	 SN0UkdfD2lueaDel4y7Y9sXBodKWjzQuaG5B7GToTP2LWIWII9NJLrw073X9d5f8wkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eofQiCEJ;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds2yQAXI;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB30606A31F
-	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 06:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB30606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77300606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 07:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77300606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eofQiCEJ
-Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3bd05d202b8so860759a91.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 22:39:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds2yQAXI
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1ded16011so4393236a12.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 23:23:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798785574; x=1799390374; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XEMfcnBy6db7Bgc33ymnV0SHTqloNB8b2gjcWz5P6dU=;
-        b=eofQiCEJHGygRYhj3cdiS543CwlYAInt8NTHnS45OlY4+K4z5zoU0IXSQ5+QWCe9nR
-         2Hc/Fpz8MqipId1dn7MQN3j/MsTMNbnGCxe2yKx0rePDLX0PvUs1+bnzSLGzyYxxd7fK
-         E023SyEECSfOdUNdg+d1t/pP8oKeHPy4e+Msn68c8IW3s6HjYfr8t+pY5yzvV1EDs1B9
-         MyXTLvAoW4VkMJiOR8SXx3dG8hgwjcjMtv5Rtqbd+fAyVx6P43e1XC2am1JvBFY0WofK
-         quq+2mYvYWnSdGjSTIcAvVlqHZfqFhWu3XpSBr21igJiYwTrCj98IqDf8G3WDxp18iyX
-         9v1Q==
+        d=gmail.com; s=20260707; t=1798788214; x=1799393014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vdaAkoYqMha5bPCqNpBAq56cge7QAnplSLHL70/20ak=;
+        b=ds2yQAXIXksSAjd633rB8+AjBqSZZKzIkQLw3Eh+Kge2ldxUY/JWzwhx9TVb23gS+2
+         l+zJ3FOr6BAAfgkeSp+MxwrGPjCZm8JH3zmh/VUHu5CwRDv5C4Qbk5HXllugeezf6i8q
+         Pqg84rRnefAXSTY+f4SZL5PQzQXHk2aA0tdTk2FeOhNHkpBy7g3yCtP+kHjIDWp4XXEy
+         FuhpIj/8D9WpYYKdpB66TVq7nHX1z03G2e/mdJt6B3c0XMZvM7c+GKMvJsAJykLl0zAM
+         i1ESGjNzCBqx2DdUgPRKvaI9ua0Drqg/RE3deLB82WM60zQ1RQGwFwaBdX5/lpYf+5+G
+         N+PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798785574; x=1799390374;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XEMfcnBy6db7Bgc33ymnV0SHTqloNB8b2gjcWz5P6dU=;
-        b=i9e8qABy3wFMC3z4RTsumPqs1ZUCNnqeWwdnqN/u6WVP6WCCkD70hTZat4oGvMSbRV
-         n0pszwYtnMTrHnbXp7id+X8Lbo8LxjLEV6dmsnQ/RaVOCvY8AovCVUtM5c/tfgLM7OTV
-         LddC9q+d/NxUea1h1qFnKoAGETFQ3Ou3H1oNBiNze+bCCGad2lJlXcTWyyvOL4PA2Zrt
-         s32laN/KOdFVtbqvTuCrfcp2gPQFYSFMU+hCNawHT6tuHztjCJnpNrMM1NF7gxDqfY+2
-         Xhp/bGDjjnxbN8Xh/VIgiqnZGle+G2TpFqGlouL0slco3ZX7mZpFF8d4jmXcvLjHVPhU
-         t3rg==
-X-Forwarded-Encrypted: i=1; AL+hErHQRKanzcq1TzbCFzmb0V09uxbfodinlgF3pci0ANEma1KBCWkLnI+TNcCshoWG3L7wWbdBARzFLToVQke2JME=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJY8VM72ez8rdDnsCgLY4+CftcolRqFlXtnIbWrtBD0NsWLAho
-	p3i0BuBXb+QJ+D2/aRuaCPIVfRIJOKUENvD6YyzFQDsD0rti4nn8srO2
-X-Gm-Gg: AZFdTZexbJZ0D+C1FKuiZCbXuquqcHsp3iWXYAhK+N9zQRF87iFsn8CEieUFbOlAiVj
-	qr0EJ2G5t5nivgfhFxsN+5S7l4D5OoYApSX59Co1zoZqBWhb0eLcxALU/ucQsCIbccMNtpKp306
-	JXlL/GbVtrm88NBz4H9Eqz7kMJu5ht3LWhheeKqUvGtmuYccJcISKqhJGyCFIgzPY3VHpUqkup3
-	n5pzPy5Njug+05ins6aRp0khi46+zLxtXtjl2/naSyR2VQkV8asyfSMO7md4leCbhK+f7QCY8ff
-	WBD3VYvFHHCBpvs/peMTebobWoTHapNNP5ugxcfLIBibXVeARk3vMVlecP+sIAWx/tJARyawB6E
-	D5iNYyzK6yMlA5FxS/6DtNYTCJrlBo7//fT1HWPH9wM4T7k+pdDah0fiHOrruvDmWkWSchlyAp0
-	oKFgjkMRxIbKnSAuPDow+lps3/CkMBEFTPb++PcPRkxqnojryenYRpUGGA/1zP/1G6kjDrDYM6q
-	Ci/2cnnexgw3dgLrHryqejtRpjeSOAyaSF40DwbxsBcTucNwxmbPqCXGT6LO74QwWAYctGmOjQt
-	aVbMby0tKGvv7j1hcr/mHbUhj6uJKZ2gvXbddeZvv5av1Lkle906WBE3zjE=
-X-Received: by 2002:a17:90b:2644:b0:3b8:b73b:7333 with SMTP id 98e67ed59e1d1-3bbbb8de833mr24913897a91.54.1798785574174;
-        Thu, 31 Dec 2026 22:39:34 -0800 (PST)
-Received: from VM-0-12-ubuntu.. ([111.231.166.127])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm37585983a91.0.2026.12.31.22.39.27
+        d=1e100.net; s=20260707; t=1798788214; x=1799393014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vdaAkoYqMha5bPCqNpBAq56cge7QAnplSLHL70/20ak=;
+        b=RFD/HKD3cMkyCyvTar05oC0FKFhCMtX95nP6P+UrnRrENj2QCX5jm1nhFI/vpiclDN
+         bSGYna0+dgIn2Lt8e9SO5zAX2HSUfiOdfp9h0PzUZRgdx4sTR/og+/UU7qBkEhWHdE33
+         0DeJODQHRuxna7QXLj69Op96+8p7w01KFt6gQhYFPTDMiBQAtLJAb9amPZofvI1ULEu+
+         Ds+/Wr20SMK328SkMt8a0TAGM074M70On2xMz+ey28hAA+fs0Kr/NOJo4nLwcneGxIKC
+         8ZDBRSdwjacLk5H3rbvOXcPGJm9FyQlI5bQqwzfi9ReMTBlhLRM6vMJ1pZGgLEdzfUiN
+         409Q==
+X-Forwarded-Encrypted: i=1; AL+hErEpLGrlcb3T++QT8ayNmThBlcYFb5eKFf1BWrmcykzMrjy5quU213qH3WS7HNxUfHHs+Y0naMR5GqmDDq7Mlcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyPom+wrVO8J1Y2be8U2804wn5HJaGCtWzlxue5tCET1JITdkK
+	J9xOopBE43AtCoRPb8jFQ8jB8hTKj6UQ/67etF5VZjhC2Uqv7U/9BIXt
+X-Gm-Gg: AZFdTZcD2nT5YlnF6sulsC2MMZ+DXBru0MmLex9rMChP6012mUI0pWPWDTgQm3R2zcU
+	d1AJnL4AN4OXS+fAIkXPSEoLFiCl92++3hZxDJNW/nyqnxLRXN+092dGiAL2yvggdJ2ss87zk1y
+	9XeEYFSlrFYgF1y1sAJ5uNUJZsb5FXTs//7WWtJc/qOcgqzNmbkNZ0IPEIsXiGDOtU7caE4RWlo
+	g+DxtJ66S6RDs675pw+anEmXtW1O9LlFqYO9f/68I6rGzmXejykYOHVM1hD6LDOlWfLxLgWGPT2
+	OQPcIqLBqIUy3gepzdhxwzf/CmTbAZBpcXhDGCVLOmdM3H0F6m4LAR64Rcl6wff3sPIm/rMoRk0
+	JYAEa2zb6b8B4PeOzCMKJ7S2jq6JW/AdprHCSHC5SFZozqiHr7T2Gk/DSegc8adWaVx2QXlBQaE
+	bu5cCJSt/sJ+VevhYN9+AnF+X7HfDcuq1vCiaBElLpYgZRy1WAhFyNqbQdwy1P579RShH8WkfPU
+	H2tFgW5/Tr+gBVQF8Fuv1GrQZ/BD3La37XHmorULkFeKoVBA9OGzU4CFxETv7XqlftOSoxCxMfm
+	8wHMTvJ65nlLCgtEKdWtRVvKaKsoLpMZSLSsLW4vjOdDCfr/7ZnM84R+VoxDWw==
+X-Received: by 2002:a17:90b:2645:b0:3bb:9fc6:2ea with SMTP id 98e67ed59e1d1-3bbbb49a685mr22788525a91.46.1798788213670;
+        Thu, 31 Dec 2026 23:23:33 -0800 (PST)
+Received: from ntust.ntust.edu.tw ([150.107.57.68])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm52187373a91.13.2026.12.31.23.23.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:39:33 -0800 (PST)
-From: JT Wang <ewilde1311@gmail.com>
-To: bpf@vger.kernel.org
-Cc: JT Wang <skyman-wftw@hotmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
+        Thu, 31 Dec 2026 23:23:33 -0800 (PST)
+From: Kun-Yao Lin <alan.lin8901@gmail.com>
+To: brauner@kernel.org,
+	viro@zeniv.linux.org.uk,
+	shuah@kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Test bpf_throw() in a subprog of an async callback
-Date: Fri,  1 Jan 2027 14:39:15 +0800
-Message-ID: <20270101063916.3698679-2-ewilde1311@gmail.com>
+Cc: jack@suse.cz,
+	leitao@debian.org,
+	Kun-Yao Lin <alan.lin8901@gmail.com>
+Subject: [PATCH 0/2] selftests/pipe: test anonymous pipe semantics and packet delivery
+Date: Fri,  1 Jan 2027 15:23:26 +0800
+Message-ID: <20270101072328.1230348-1-alan.lin8901@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270101063916.3698679-1-ewilde1311@gmail.com>
-References: <20270101063916.3698679-1-ewilde1311@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,118 +101,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: JT Wang <skyman-wftw@hotmail.com>
+Add 14 tests for anonymous pipes alongside pipe_bench and the watch
+queue tests. The series is based on vfs.all at 66b5b31c09ea. It leaves
+concurrent byte-stream integrity testing to pipe_integrity.c in
+Christian Brauner's pipe locking RFC.
 
-A bpf_timer callback of a cgroup_skb/egress program calls a static
-subprog that throws 99, which is not a valid return value of the
-program. Accept it, also when a recursive subprog makes the call. Reject
-it when the main program calls the same subprog.
+Patch 1 covers endpoint flags, EOF and EPIPE wakeups, RWF_NOWAIT,
+ring resizing and packet boundaries. Unlike epoll66, the EPOLLET test
+puts a thread to sleep in epoll_wait() before the second write to a
+pipe that still has unread data.
 
-Without the previous patch the first two are rejected:
+Patch 2 checks that four concurrent readers receive each O_DIRECT
+packet intact and exactly once. Each reader asks for one byte more
+than a page so that a read crossing a packet boundary is detectable.
 
-  At program exit the register R1 has smin=99 smax=99 should have been in [0, 3]
+All 14 pipe_test cases passed as root and uid 65534 on UML and
+four-vCPU x86-64 QEMU. The same binary also passed on UML running
+the RFC kernel at 1bda3c86d0. On the host, GCC and Clang builds each
+passed 50 runs plus 10 pinned to one CPU. QEMU fault injection caught
+missed wakeups, incorrect buffer offsets and lost packet boundaries.
 
-This patch and its commit message were prepared and tested with AI
-assistance; I reviewed the code change, commit message, and test results.
+An AI coding assistant helped draft and review these tests; all cases
+were reviewed and verified by me.
 
-Signed-off-by: JT Wang <skyman-wftw@hotmail.com>
----
- .../selftests/bpf/progs/exceptions_fail.c     | 84 +++++++++++++++++++
- 1 file changed, 84 insertions(+)
+Kun-Yao Lin (2):
+  selftests/pipe: add anonymous pipe correctness tests
+  selftests/pipe: test concurrent multi-page O_DIRECT packet delivery
 
-diff --git a/tools/testing/selftests/bpf/progs/exceptions_fail.c b/tools/testing/selftests/bpf/progs/exceptions_fail.c
-index 9481ee977..53086d0e7 100644
---- a/tools/testing/selftests/bpf/progs/exceptions_fail.c
-+++ b/tools/testing/selftests/bpf/progs/exceptions_fail.c
-@@ -447,4 +447,88 @@ int reject_subprog_throw_irq_lock(void *ctx)
- 	return 0;
- }
- 
-+struct async_throw_timer_elem {
-+	struct bpf_timer t;
-+};
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, struct async_throw_timer_elem);
-+} async_throw_timer_map SEC(".maps");
-+
-+int async_throw_sink;
-+
-+static __noinline int throw_99(int x)
-+{
-+	if (x > 5)
-+		bpf_throw(99);
-+	async_throw_sink += x;
-+	return x;
-+}
-+
-+static __noinline int throw_99_recursive(int n)
-+{
-+	int r;
-+
-+	if (n <= 0)
-+		return 0;
-+	throw_99(n);
-+	r = throw_99_recursive(n - 1);
-+	barrier_var(r);
-+	async_throw_sink += r;
-+	return r ^ n;
-+}
-+
-+static int throw_99_timer_cb(void *map, int *key, struct bpf_timer *timer)
-+{
-+	throw_99(bpf_get_prandom_u32());
-+	return 0;
-+}
-+
-+static int throw_99_recursive_timer_cb(void *map, int *key, struct bpf_timer *timer)
-+{
-+	throw_99_recursive(bpf_get_prandom_u32());
-+	return 0;
-+}
-+
-+SEC("?cgroup_skb/egress")
-+__success
-+int async_cb_subprog_throw(struct __sk_buff *skb)
-+{
-+	struct async_throw_timer_elem *v;
-+
-+	v = bpf_map_lookup_elem(&async_throw_timer_map, &(__u32){0});
-+	if (v)
-+		bpf_timer_set_callback(&v->t, throw_99_timer_cb);
-+	return 1;
-+}
-+
-+SEC("?cgroup_skb/egress")
-+__success
-+int async_cb_recursive_subprog_throw(struct __sk_buff *skb)
-+{
-+	struct async_throw_timer_elem *v;
-+
-+	v = bpf_map_lookup_elem(&async_throw_timer_map, &(__u32){0});
-+	if (v)
-+		bpf_timer_set_callback(&v->t, throw_99_recursive_timer_cb);
-+	return 1;
-+}
-+
-+/* the value is checked when the main program calls the same subprog */
-+SEC("?cgroup_skb/egress")
-+__failure __msg("At program exit the register R1 has smin=99 smax=99 should have been in [0, 3]")
-+int reject_async_cb_and_main_subprog_throw(struct __sk_buff *skb)
-+{
-+	struct async_throw_timer_elem *v;
-+
-+	v = bpf_map_lookup_elem(&async_throw_timer_map, &(__u32){0});
-+	if (v)
-+		bpf_timer_set_callback(&v->t, throw_99_timer_cb);
-+	throw_99(bpf_get_prandom_u32());
-+	return 1;
-+}
-+
- char _license[] SEC("license") = "GPL";
+ tools/testing/selftests/pipe/.gitignore  |    1 +
+ tools/testing/selftests/pipe/Makefile    |    2 +-
+ tools/testing/selftests/pipe/config      |    3 +
+ tools/testing/selftests/pipe/pipe_test.c | 1081 ++++++++++++++++++++++
+ 4 files changed, 1086 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/pipe/pipe_test.c
+
+
+base-commit: 66b5b31c09ea1810da2b587e542bbc679879d03b
 -- 
-2.53.0
+2.43.0
 
