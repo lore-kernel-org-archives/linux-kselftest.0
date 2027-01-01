@@ -1,107 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782968;
-	b=dRxO67gVMRgYWAu4CZIyTHyfqVwdr2umDOP9YsByfm68ijwrlquhxw3oK41sxvnuyCdV
-	 x2Kv5W3jxz9ZA4YukDHcId9FhVaN/9+vnGNB/DdwP4OqdVzQf6Pwcb8nWSb0nJzSquMA+
-	 G3AwISrsMZbvcjV4Xw3xkNlCPuUp8j368vfi8i6SYNXtvP4CbR4lqd5Zkq5iZ4z41VzHl
-	 aq0tT5C5QrtvZ2BDmZJVSpbCwRryAnGFq6xwnp2BWCnjzjXIScuIg5DQLLniCJUYe2jLC
-	 k3h3lJ/SU0iwvD8T+Gtp6EsX5HdhzW3OlsmbO1WpUQQvkRioom2ShK5RonwlKp0XEEw==
+	t=1798783148;
+	b=0eBYyVtPXOQesVAsu16Zx2HFagIJ8cMSZ9car/GTBD9Ueq3Mll3wCR3Fj1qcjcPlUmAe
+	 C/yARCzSgQIcFGL8D8Ag5Oyni0VcGGkxwKPS2Fv3uX02M4xT1DJpVm+jYN5BjsAS0tFtF
+	 m/7P9tdx7f7GhWrubNu/DHXzPOLwrrUau7+Nf8h9JmdJB2eCXc016GSgSWzL11yB7lm/y
+	 5/ZNgy6qIusg0xDSa/xtPrwOmRdCHGFu3Ua2v+dLTRj/dvq4YWIBla5XLi7py0vhdjCQk
+	 WJO2LMD53CTV9jL80lV613WGTevM4afZEHPjNkZD+xF2XRsZcOHLhm627iEeiiGq8Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798783148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=aFBE7sbIbLvw/gD6VN1HTd7IkI57DewpDEdgKM0hpG4=;
-	b=zrN7xn/dvM5OkwqktlfpeGn8oKgTbCcRu0ww2corx/k+mK50B/gjjGHRYW1RK78Owiak
-	 8hOYTXufevMeg+jzFqGnQghOKOiorGS0mj/LfggmaJMVOxOuVWCs2QIeMQMXkyA1z5ukW
-	 T97zSQf5n9BwGLKoirHeL0z4fw6t8iaqVdTwpi7iS0AzB+KFhVa8Zu7QzqXUkw+rBiXCn
-	 HlgPKWzwHzD2n3/eBkqBwh0SXPghG3LZoWIIITh0rrLvd7t01BXX04zPGYAxUFI6GpI9w
-	 JzpkUl8Q90YCV3P6yU9ao8rljnWryExyeuI54CllRG6Hq2e2Pgmh9nsbcHU3xBPk2xw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p0i4kkJhIKMaiFIbHemYpzFyKOreyyi8BJfLqCTDvrQ=;
+	b=DGfTrGIk8lUF3hHX1ZoRpyaObFztnFilhTKrF+lR2PMOXLqQPx7KhTpxjbCPsFUmZEBP
+	 Odb9ulqIRSIKntogGs15CW/HBvU5PhBP1v6wJCQ0hUsdKjUlLOdxipSOmuq8MJbK5uF2F
+	 DrfUN9Aasg0dvQBtvIaXACqzro1FU2Lq5Bef8jk1NTPF+OUoGvT75NH8nldjVQu5MSyqp
+	 1MypONP4dnXId2zEjrezUtRf2o9yLFmO8HKmY2JFVGoymI6pgwvXC9PTXuuAFum1Z26QK
+	 Ez4QLDGcomUbOX0YDjmR16gYsGZEptGhxJWs5RTB62Bq6LxAw95n9gzrJXdtnkpBhAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rAAnRY1k;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWXm4gEE;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEE1606A689
-	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 05:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEE1606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2A1606A31F
+	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 05:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rAAnRY1k
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so55014765e9.3
-        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 21:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWXm4gEE
+Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bb8e6d04f8so2705478a91.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 31 Dec 2026 21:59:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798782966; x=1799387766; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=aFBE7sbIbLvw/gD6VN1HTd7IkI57DewpDEdgKM0hpG4=;
-        b=rAAnRY1k77/WIEIXny665+9J67HeyiJRzqQLLu3vCZHRAinISSXNX2/xS3kTSIiV9W
-         yJkCSekWf/GPfNRtmafwBMP36mUeRM7GgRUDzn6IGDgkRurGP6qp2goqgcULO1V5eBax
-         bRNvM0SyLlsX2PqkplcmLebnKC7kgAtgQu1Nk=
+        d=gmail.com; s=20260707; t=1798783148; x=1799387948; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p0i4kkJhIKMaiFIbHemYpzFyKOreyyi8BJfLqCTDvrQ=;
+        b=lWXm4gEESasiJJujp4HJ8JKw4DwFuBG/mSDD/VdIAx2zPcd0nuEspVASHCf+/ZPhpm
+         3SxhmyvLJ39qkzooolT2fldqfRAw39N1eyovXySFXU+7kulTSUNuNkE4h+xzPhhv2P/5
+         4PQptwACjHjs2M4ONXGHLtP4gspUMn1osBEytmqe3sU06krYH+RT9PJPuQedr5dYWAsb
+         dee84bM5Q4r7V3RpsSPizKXJoXC6roxy5Xwxv0b37hAoliw91aaPGJJn/UGgjxelqSx0
+         y673qlO68VGRYw59B63CdhLc/hJnRR4DK2kwQYZddAodFOGYdptTK4IHUWVkmcLZIY8b
+         ZGYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798782966; x=1799387766;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aFBE7sbIbLvw/gD6VN1HTd7IkI57DewpDEdgKM0hpG4=;
-        b=bvE2n3uAXt/ErRpSzePdrpftrMFPIAY7VDirgGJS8yz6IusOwe4xnBwtc3NXEI8mRa
-         TwAMo6eVbDpBMpOL6VEhet2qDRrM9cbn45SCo3fcabqFs9Evs9TOLOzgv33JN1z89ToK
-         Ox0+IdJcr8ah4ErqAZdQavqxg+VP/k4+J9dR1Z6hK6+CO8EDLpo6wMBP+jNvf4h1NCgg
-         m/YPNuyPazpavSlq+vsIerYx1fPF6KFZR0sq30O6DWPdrwh7PCe80zuP5Fk35DIPn/Ft
-         RN0nA8uQK3sAqhKm4jOBhinEHWReSRagBlt1AvYpdLLGx4n9CgS31srS0Twgf1EvnoLM
-         Du2g==
-X-Forwarded-Encrypted: i=1; AL+hErFp6JCY8XOBhARO5iSWWJbY+18bSMChugLfYTM0cRhNrSGL3wH6Nt76SPa8xR8m4CTzGnB8AaJbGiqCii/DWdM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEG2Pe+hnEuTatFe6kQxobDoDr+EdIf+FYMmZUj957sgVYJJIir
-	H/kdcOjKwRWgw9e9PEclqa0t0FMbpm865P1B2gJvltlHCdzRQHtY6yDOquZ6tD+sivA=
-X-Gm-Gg: AZFdTZdQj2nTBQxB4cN9SHHZ24X7L7L3bACWAk9g4hxsJkc+/UZcOkU1sRm5EVpYjQc
-	objTfZL9A8HUXFWfZWgZ7igT/HwuOfDZPkX7qzGvXm8Kv49IsDxpnlmPJmNxIumd+GxUZiCku28
-	DZHwnLTyfQ1a6KPCrsKD1jimkRqHM94BNx34KlVleDplO4oxmzKzXLc+kgD4dvksVM1LWlaWYrk
-	DDov0g+r69Ajxzo3zm7glKU1S3jSWBbxkInQYZGppKDc8RYRhIoSTFoi3cY5J/Lq6D0DEDQLnYF
-	udzSC5Dv0K3HIM2IkgZ/GiJ1di2ryzUOPO123uwWJvc7n/ZhFErpOP9FDbgvW1omQ5VKmZncKUy
-	w++GCZZ3BkJMjnAL8CrkYW2oSGhY4WpIny60ai6Ul5aCUzZGu2QWY6goAnYb4yfqF7C0Em0rYS6
-	OWE6O827SRCMlEGQ2oZ1FwIdouC6KtEwT5h1dFnUELaDz7rlRqGSpSDO+LshbQjr+N7RbPtAkpS
-	UsySwb/FnaAw/mmNRsE8+sbIo9bmOV4zfTOFPMko+iQiY5nlF6xf1wE6onVviIAEkx58XuRYNAr
-	B8dyeTRSUjduymBNMf7VF5BwQJvFv+O6KcbkxAHFHeReCo3bjanfV90jCjrk0+wy7WeZsufc6YP
-	9RiwGP3tmIUMdRxd9grguUD4YeqsaimZkhW1OmTdRZOFm+vXeW+b7Oz/9X1OxFbGYRYCYMH7J8t
-	6bqo1qGecuwhbUX5AZBwycIZmA/q2f3ZVbJHL82xSBOm8FpXZ3ej7lZH6JJce5rSEtNe2UR6YMN
-	JLLKiiaQrg=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:be32:98a2 with SMTP id 5b1f17b1804b1-4bdcf8924f0mr476461475e9.11.1798782966627;
-        Thu, 31 Dec 2026 21:56:06 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::c00])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm736501655e9.2.2026.12.31.21.55.57
+        d=1e100.net; s=20260707; t=1798783148; x=1799387948;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p0i4kkJhIKMaiFIbHemYpzFyKOreyyi8BJfLqCTDvrQ=;
+        b=KUq2NpAJDsoHG0anGUjsnkxTdg+1PYi/EMGr6D1vCIp7pFa8aMywIjbAgdg4iRSEMQ
+         BBohdizlKaYL7cvj8fPjz4UNsAO49BHpCGEaEu/f7bx5UFkjeHH//RO1OOsvOHXsRHV2
+         T9n8nHRiEEM/U5a1QuZEA7blK7Hk3sPlb5am4p/VbA+l4Z7cPERuXbUGF+HqNW/p5vJP
+         /4dzOpczp5d4zPq3YjdEhVAAVNoOclrdR1h9xqW62MOF/GKpKNvCt5H6JlWAivQHxMc2
+         Md6mGI2TzIXKcGYt2EnoslyaZuiUAbKq8bZHKP0rGhyFzzzmw5jBh1OHZfTul5VnaRtD
+         JAsA==
+X-Forwarded-Encrypted: i=1; AL+hErGtTKxMcTciFjoPyzpFDCsX/CxK/COkOljfyXdB+qSRLqaOs3+jqi8jZmlBQ7Qk5Sk2gUE0yCk0Z1lFLYuG1ZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNRyWzPjZwRZ0t4Y/n7s3AGQaeAfAIOp33tlodwsKMG7A047eq
+	ZbzyrDZhD8Z24GpDqY7fdpR95pMOhm96jn6LtJlKq60g6NHFXAMXQlee
+X-Gm-Gg: AZFdTZeDaxQEErJGmvJoyb6hTVvn4qJ6NaeIzkjIMfhKtkXcVGwEuVyAsGda30ocf3/
+	XXbWYrXzqLEgMpJ5hX9deQLXD8M4u+Jsym4nHxaCTcUI9pl28EiEawzVhTe1C88efI8ctMNhOpv
+	ztvfhCiqT2OIVAsBLFWxCofMVN5C1zUFhsCLTZ9PWfFK9bdTtRM6Zz6SV2ajE3HstsR6dBarEb4
+	2GZtayd529r/Ctyzwyv4yaTrwYajuMekzT//C2Ssnfm/jvJeEi3YMEC9Xxi7k5I80Ls2BkiRUvf
+	dslVwq0CbE05r4zSII8qTTwn81zp82kvX+6KhH/PBsCWdRO7EEHWAa/5iCj2IgGXPs6xZBcR6MG
+	sppqYF52YgxhMWwRoEwEuzA4PtR9qrvaxFaXSvP0Xx8bBxuTshuAOlE9dKCPzHslyaN88OQsD2t
+	B39TYyuiOPoa9pFR27gQysueUgu5CbK6Xru825hC3zFqf+5moxogjVWDuYk8cgR1rvX4hSu+sDX
+	FkhOxtF1e9sJz6tt7I3AWFa7DponbIKLjJrAVIctaKTUaF9/fZoFWKTfW2SXoGWqRkDlzIUzF3C
+	lvZGqUJg7khySm6QJazFjvThUaWh+9wpEuQkK3fMIh4r3ZoCd9dr82xn/0A=
+X-Received: by 2002:a17:90b:568e:b0:3bb:fd09:9f30 with SMTP id 98e67ed59e1d1-3bbfd09a3ffmr17411474a91.44.1798783147761;
+        Thu, 31 Dec 2026 21:59:07 -0800 (PST)
+Received: from VM-0-12-ubuntu.. ([111.231.166.127])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb508ed91sm10393684a91.3.2026.12.31.21.59.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:56:06 -0800 (PST)
-Date: Fri, 1 Jan 2027 05:55:54 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Mukesh Pilaniya <mpilaniy@redhat.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
-	liveupdate@lists.linux.dev, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/8] kho: expose handover status in sysfs
-Message-ID: <azc_6tdYxOyTBCbz@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
- <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
- <6b646775-df2f-47ec-88cf-3531236fb8cb@redhat.com>
+        Thu, 31 Dec 2026 21:59:07 -0800 (PST)
+From: JT Wang <ewilde1311@gmail.com>
+To: bpf@vger.kernel.org
+Cc: JT Wang <skyman-wftw@hotmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf 1/2] bpf: Accept bpf_throw() in a subprog of an async callback
+Date: Fri,  1 Jan 2027 13:58:57 +0800
+Message-ID: <20270101055858.3684963-1-ewilde1311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,22 +107,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6b646775-df2f-47ec-88cf-3531236fb8cb@redhat.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Transfer-Encoding: 8bit
 
-Hi Mukesh,
+From: JT Wang <skyman-wftw@hotmail.com>
 
-Mukesh Pilaniya writes:
->__malformed__, so a truncated reg or a kexec from an older kernel that
->used linux,kho-scratch leaves the handover silently as none
+check_unwound_value() doesn't check the thrown value in an async
+callback. It looks at frame[0]->in_async_callback_fn for that.
 
-Agreed on the malformed case, I'll fix that in v5. A kexec from v7.3 should
-already read "failed" with v4 though, since it does pass linux,kho-fdt, no?
+A static subprog that is verified on its own doesn't have the frames of
+its caller, so the flag is not seen. If a bpf_timer callback of a
+cgroup_skb/egress program calls a subprog that throws 99, a valid
+program is rejected:
 
-(I also just replied to Pasha about this in some more detail.)
+  At program exit the register R1 has smin=99 smax=99 should have been in [0, 3]
 
-Thanks for reviewing the series, and happy new year!
+The same bpf_throw() in the callback itself is accepted.
 
-Chris
+Keep non-recursive static subprogs that are marked might_throw in the
+frames of their caller when that is an async callback.
+
+Leave recursive subprogs as they are, they would run out of frames. They
+and their callees can still lose the async callback. So can a subprog
+that only throws through callx, as might_throw can be missing there.
+
+This patch and its commit message were prepared and tested with AI
+assistance; I reviewed the code change, commit message, and test results.
+
+Fixes: 8fd58560b71e ("bpf: Verify static subprogs on their own")
+Signed-off-by: JT Wang <skyman-wftw@hotmail.com>
+---
+ kernel/bpf/verifier.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 03817f2f7..6e52a39ee 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -12222,6 +12222,12 @@ static bool func_is_on_its_own(struct bpf_verifier_env *env, struct bpf_verifier
+ 	/* what must not be done in that callback is refused by looking at the frames */
+ 	if (in_rbtree_lock_required_cb(env))
+ 		return false;
++	/*
++	 * Keep the frame of the async callback visible to check_unwound_value(). Recursive
++	 * subprogs would run out of frames.
++	 */
++	if (sub->might_throw && !sub->recursive && state->frame[0]->in_async_callback_fn)
++		return false;
+ 	for (i = BPF_REG_1; i <= BPF_REG_5; i++) {
+ 		if (!(live & BIT(i)))
+ 			continue;
+-- 
+2.53.0
+
