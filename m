@@ -1,65 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815292;
-	b=lkdKRH/Enrp8FeSfAWSTTgxH67qyASjqa7MBJWJGwm/jktrCud99USzUeLTLtXZO7EvA
-	 0bqDstRIp4IXGx8JgLbjew/8ksgyp5F3dhFxNgeivqYEQoRMF1VGPsX5zGsLcJMBKwaUK
-	 OHT0BLz/eyu7EP9uuj82itOYuvy4tXrP5kwADzWlgb90JcJ1hSSpCUp8Fdq/qAYETm/PF
-	 3AkmuseKlYQD9HYpTm5T7bhkAZ1WOjn1dQ5gqfDau+1gaSYzP9Cblt0dhfe0ls3v7Eop7
-	 TRu+mt4KxK0r1GbmYPs61v3E+GTWAQ9LRxFBcNiF5BwrrC+iDz3fTD7/ma1dcAPy8Cg==
+	t=1798816872;
+	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
+	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
+	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
+	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
+	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815292;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LPy9s9m5IhJKhSqySF/UFDPlOZmQuxu4J7Zvfue6JY8=;
-	b=BW+4+cjrbCwv6MWWBgLj0dw4MBo0/USSsb03fD5J5ULX6GjxO9GyF2YHjix7OILOl3ml
-	 HLrQjo2AS6u+c/7yEz6hMXGUTITE1mRMFpEKX/yL45nSdTi1W8C0kZW7cDoqkQ1Uneshf
-	 0QcddEbtCxFAVPO5sL0Mjej5nLsIv5MadmyKJU0NuYE/9RYF53LdJSztFD1GruSvxyP3/
-	 C1wrZvawpNuAuIf5y9VYfCaFkzg/4bKCyqcQvFxHXpqbwCBFVpqGr1mb3ClWEXpdzwusO
-	 MnsRx3zfr3mFzhuyAujtjdCDKPdC755aXixDddmR62Cqr9IIrppWp2HKPgP47dK7TnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
+	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
+	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
+	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
+	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XPEE9sk6;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFB43606A31F;
-	Fri,  1 Jan 2027 14:54:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB43606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XPEE9sk6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=XPEE9sk6+zSkWTKh/cD5NV07eRI1Nno8Achiwx1dZAzbuTLhSdMiqkVx2In66ojNBAn0Zo2Bor7i2
-	 vrHXGKxAFb2LdTixjg9Zs5KPcEfRVTbr+eSxCytSorANvyXnWCv1L1kQqKP5g5RE2CDYmBZgB0Nzb8
-	 TzwsaQAYWelj4KCM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b37be36811-3c696;
-	Fri, 01 Jan 2027 22:54:46 +0800 (CST)
-X-RM-TRANSID:2ee46b37be36811-3c696
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.60] (unknown[112.23.106.205])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b37be34548-108e6;
-	Fri, 01 Jan 2027 22:54:46 +0800 (CST)
-X-RM-TRANSID:2ee96b37be34548-108e6
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: Tianyi Chen <hi@tychen.cc>
-Cc: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, yana06070@163.com
-Subject: Re: [PATCH bpf-next 0/3] bpftool: Insert TCX programs before or after a given program
-In-Reply-To: <179865921387.221884.17026784073691919368@tychen.cc>
-References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com> <179865921387.221884.17026784073691919368@tychen.cc>
-Date: Fri, 01 Jan 2027 22:54:45 +0800
-Message-ID: <20270101145445.03a4e2dd84e22c77.tianyi@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798816872;
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
+	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
+	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
+	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
+	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
+	 4/Rcni+K4rJkQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjeRJ-0000000GssJ-2n5G;
+	Fri, 01 Jan 2027 15:21:09 +0000
+Date: Fri, 01 Jan 2027 15:23:26 +0000
+Message-ID: <87h5fsf95d.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
+In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
+References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+	<20261230091347.346701-2-haseebashraf091@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,29 +90,132 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi Tianyi,
-
-Thanks for the Tested-by and for checking the link case.
-
-> Both fixed here. Turns out "" also works as "dev" though:
+On Wed, 30 Dec 2026 09:13:44 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() returns the time left before a guest
+> deadline in ns, and 0 means that the timer has expired:
+> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
+> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
+> 
+> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
+> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
+> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
+> the result is the remaining time modulo that period. This is only ever
+> too short, and the callers cope by checking the deadline again and
+> rearming the timer. But it is 0 when the distance is a multiple of the
+> period, and the timer is then taken for expired. With a 1GHz counter
+> and an all-ones CVAL this happens for one counter tick every 2^41
+> ticks.
+> 
+> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
+> ns, so a 0 for such a distance is a wrap. Return the longest delay
+> cyc2ns() can express instead. The timer then fires early, as it already
+> does for any other far away deadline, and the callers check again. Every
+> other result, and the fractional ns carried in ns_frac, is unchanged.
 >
->   bpftool net attach tcx_ingress id "$p" "" lo prepend
+> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..f18c0f1 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+>  	if (now < val) {
+> +		u64 cycles = val - now;
+>  		u64 ns;
+>  
+>  		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> +					 cycles,
+>  					 timecounter->mask,
+>  					 &timer_ctx->ns_frac);
+> +
+> +		/*
+> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
+> +		 * timer that is far from its deadline: it multiplies in 64
+> +		 * bits, and the product wraps for a very distant deadline.
+> +		 *
+> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
+> +		 * otherwise, so 0 here is a wrap. Return the longest delay
+> +		 * cyc2ns() can express instead. It is shorter than needed,
+> +		 * but the callers check again when it expires.
+> +		 */
+> +		if (ns == 0 && (cycles >> 32))
+> +			ns = U64_MAX >> timecounter->cc->shift;
+> +
+>  		return ns;
+>  	}
+>  
 
-I missed that one. In v2 [1], net_parse_dev() rejects the empty string.
-I reran your command and checked that the program order and chain
-revision stayed the same. I added the case to the TCX selftest.
+If 64bit arithmetic is the issue, why can't we just use 128bit? It's
+not like it is a new thing, nor that it is so costly on any
+architecture from the past 20 years. Even the VDSO uses 128bit
+arithmetic for this exact purpose...
 
-> I tried Sashiko's suggestion to handle this in is_prefix().
-> That caught this one too, without breaking "pre" or "over".
+My intuition is that the following hack should solve this particular
+problem more elegantly.
 
-I tried that too, but it made "prog tracelog ''" abort in a JSON
-batch. I kept the checks in net.c. "pre" and "over" still work.
+	M.
 
-[1] https://patchwork.kernel.org/project/netdevbpf/cover/20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com/
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index 93111161b7d39..82b2065110d95 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
++static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
++				     u64 cycles, u64 mask, u64 *frac)
++{
++	u128 ns = cycles;
++
++	ns = (ns * cc->mult) + *frac;
++	*frac = ns & mask;
++	return ns >> cc->shift;
++}
++
+ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+ 				     u64 val)
+ {
+ 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+ 
+ 	if (now < val) {
+-		u64 ns;
++		u128 ns;
++
++		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
++					      val - now,
++					      timecounter->mask,
++					      &timer_ctx->ns_frac);
+ 
+-		ns = cyclecounter_cyc2ns(timecounter->cc,
+-					 val - now,
+-					 timecounter->mask,
+-					 &timer_ctx->ns_frac);
+-		return ns;
++		/* Cap the delta to the largest ns range we handle */
++		return (u64)min_t(u128, ns, S64_MAX);
+ 	}
+ 
+ 	return 0;
 
-Thanks,
-Xia
-
-
+-- 
+Jazz isn't dead. It just smells funny.
