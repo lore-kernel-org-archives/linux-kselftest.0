@@ -1,108 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798864782;
-	b=DQjsMM1miZLdB65Pik6Vms7ZLpkAOmRt5SWPWvdTighO3cDXmAnPpAmSxgJ1TQ8pkQyF
-	 8w7go5XvVzTIBhZ1tPB9Db7zKuD03Fz0bSKDo1X/sWAYc6nJbRg5z6Akalu3Ydm+jrd3T
-	 xxhBSEWXPxtyq7WjTdAEOlQtT7bPRpH2Fpmsjuayy7BZDu9qhxz7b1ueXZR/6zPCCkYEZ
-	 dAMTvh0RpiP0uMvdMk+AgvaaFa1FLB5Hf/Oy2M3FimlbKr5PJFe8UfmXNII//QF4sqoTb
-	 doxXR2nEi2lb046IsPZTlv8V2hXN1jdlmNG42nWJIz3JeiF2zzZuNGrnNSI9TuxRX1g==
+	t=1798871477;
+	b=CIKDsY0/vpLekOnz1Avw2kjMB6tdgpBOrc0rem/5ag9/GwhcMBAulqLVLvzZBNEsl9a8
+	 DQ89FjvyKK8utH7A7vJudrK4IhjtuEWygHfGuDkIbkxROLl3O8cWVfA6N9iVkzC90fNVF
+	 ck4f4yYDe/UZLyETdCfMTg7yJz1Bs9GC2hNhaSAdzDO3t9kcUj8bREC5nG8Eec4OyeBq4
+	 BNw9Oe4h2/FHttTtzhrN2Q1uBi3X82gdIHgvRkJyWD9faIx2JMvAIq3oCuMEdbcSVkj17
+	 IUQKLvhIF9XT7CvMqbk22vKh21mY07BTI5f8R34xaq6QkDUOtaZ+JUiutdIV6LhClJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-	b=4uaEVybyY3il9n9RWhzdfTeq1ZWMeiLa33z+stgJibqBbPpcApWM+1BnyNTWuoM+FYs3
-	 ggXYREGBpC4vamfV3mrNqQ0uuJio1/qE2RfndTOlq63sNwGe4gsRBAirHoCn2vtG/2RGk
-	 wqOvsdoe4kjl8ugCuWv2+HdV1f7LPQI4igyRLvze4CKngprsBh9SM/aHo8Ip8sK9xEprn
-	 6yvRxM+HjGu2g3n3F7wq+a1owGMQxvuQu6lPhQxaleAGVWb4EHj1od7vmUBLxoTd625sz
-	 ewxDGj0KialI6W9fp6+0XQFit3ritEPQRslt8xZWny/ks87WVeZjGCknUvWCOzIsUyw==
+	bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
+	b=d+CI0YiwwYOL7ZAGeAQtrDhZ+EK608pVuC/diPmEkuAsBg11I4zcXdHr7/YpnVzqID5e
+	 vNQeZuQjg0knMAIluKm29JrKupeXzvbuXN7kV4PLRwMDqnuSnPuolblvJ7z/5FR1kjGcU
+	 cm1TA/iII99s2S04KabEVER44vzMQdB50Gm8d9SaZGwdpTM/jCcZwDTeawmFPniXqRGcq
+	 PZuwv8eSCLJUmgdIqxpifA1Qd6tmncId1S8L8XNQKhQgyaeOn0egomy2evpoy1V31fMfv
+	 SSpQMhU2/in80XBD64/9H2pdaVtqVDW5Dmb+m0FlIV8d93iMAUdOmXf64ntLJZjX+Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnZH5+Ed;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iREd7rCP;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC77B606A31F
-	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 04:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC77B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA68B606A685
+	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 06:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA68B606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnZH5+Ed
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38aa42d64daso15479868eec.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 20:39:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iREd7rCP
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so75535885e9.2
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 22:31:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798864781; x=1799469581; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798871475; x=1799476275; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-        b=SnZH5+EdO9fNK+uxO34oxLvlVcZkcXPLPN3P0/2Gi+xUBYsxV+6O23OnC6ruQ0iEIc
-         yzKYYYvrelB9N0R0LWM5szTu1ZWQZYjKEdoh2NmPVS4iudm1K73EQQa5VeuPHCNdF3yT
-         wL2UoP7NoXFNq6KN2LY5PNbjoz70howKEN04OsV6ECiyoKyUDNmR46/cgOEVpUD9WhHG
-         jquITU7KxbvtZY1vvE2+phmiTUh5/SB0ZcvgC+rSErBZQHlRgQAwDFdcMpBPksBN/VSK
-         Z106T224K7f8vZs88tOvVVWutL7QXmWBykYHde4hZZuQmo8QnVtFqXrgU27PlRHkKsAA
-         aptQ==
+        bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
+        b=iREd7rCPjJcQx4zS8b39KZp5kOF90JB0OpDJ42R8qwQQtqWoz5Q9l+SDuOD0LPYypS
+         vtJpNnJ/s4FEwTQugOPnuIyDfcsDWs9Ta52B0ZHaX2AjqHRRdKlDZlt0Xh88wKOR857J
+         C+wHQWSaKJeLKnI0G9JbaO+t0pQO2OaZsK7O0pdfw1or8bLkHXS5oXtNadBY/L1sWzMB
+         Rlk1zf7DYs/pDqThiPPSJE4NU0dGkZOnaQz2jWs99kPcvU7ZLN5Tz/sDMirRuf+arAQR
+         mMbbtfOw7aqbO5cqVoDZJngl6CorjpRHtzcCCTpdSktaHfR/MfRfInqchhDRSPHDiCeP
+         wLmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798864781; x=1799469581;
+        d=1e100.net; s=20260707; t=1798871475; x=1799476275;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-        b=ZTPSUeJqWkOUALIICWWUVFhKMO9UaQbJig/TP9m3Rd8Dpi6iLJ1/C9ULZuxIXbKGOj
-         ummGO4bW4iNPZV3KTTv+4QxmsMiyywpxoOYPgVYkxgVdFbmaQCvud4g7/Hs9/1GyZWzZ
-         XcW3w66qWgQA+WdcGuAvQl7+m18vqJ57CKLSJLgSOHIrkQzx6cza1aTtBJqtkcouVc60
-         S/6mwZFg/0vNRPgt3TaREbyJwwCjWuzLc537yLUhz82EcZCKf/tv6cBN9iOEoBt+3wmY
-         oTzSWQ0URY5b+3N1Lvvdv3+FW3npxxnOp1ZslJuGhG7TLTMwnbXBwYmMLTMiVKKu3jyo
-         qTGg==
-X-Forwarded-Encrypted: i=1; AL+hErF99rF5k0vaSRS9HWngYs8phSqwZZxmNcWIRk6k54icdyFq6TNaOE5GsFbTsRpppGSZRFTEjxN0XlYfaK4VGyQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXJiinlNDDQC7F8CbRuqdi5W096IJSHTvXwtM8jjqXDrcw6/Ha
-	UyuHi0E/OPoPpzOpwDpHQy/kgPLxhrDOrSFEmo0Ue+phtrjArXtocWSW
-X-Gm-Gg: AZFdTZf90Xh5EJ5kddxRA1kSCUXQh0oqMu8ApacPTIK5U5QX2d42cP4xnpfCDqprgre
-	76LJ8boYbx3ju3w21E0kUYUFXDoPyVjfgq1QDI2lGLkiXE5NjUDwfHQTKK89GWYhQT1FiNLZQh8
-	nzc+aPYAcewayAFHj9OUeEiwa5jzy0gt555jHYLabPO2r+VcByurtB0w9pITWS6lVaHizC74DAC
-	6cVwN9IeWwxIWBSPPmQ7KH25G0uEDxObB0byDbsj/HHLbx2VgmQJ8aF7nm4Wz5h95b67E4YEARC
-	RXsQ7jZJiLVuuxp239I2iQJa/uLmw4zxFFZWTQzUx9XzMoFh2C5OnS5a8B6razVv5Md6O70tHEu
-	b3NA6+do7mMBDhhTuQ43kT5ZfWdLrEfRO7ve5ay3BoAtUzMc1HyT8K6bWdQ4vBcvaiSZrEe8UQj
-	AVoofNvg9OU7Twl/wemvT+GLx/26lAFTdAZ90qeJMvn2uqOc+0k0ydfzxu39/KSElcOvpOqp5bT
-	GJYhQMdBDvTNTBrpSDi/V1wj1ojWfhGOfBYrcUwBZFsG4JvTELML7Dfvyt+BUIsQP7U8ALv9eXE
-	KjlunnnJqQM02BJ7sOjeabLPYB1bGEUZ0SL3b71U1HQRuI24/gyyqGwZFTIJS36C8WsttwOxYJQ
-	bzhYPDrRuA7FyRWp8Czro+51YEBg=
-X-Received: by 2002:a05:693c:37cb:b0:38d:6a0e:32d4 with SMTP id 5a478bee46e88-38d6a0e3492mr18294371eec.31.1798864780882;
-        Fri, 01 Jan 2027 20:39:40 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm67648468eec.18.2027.01.01.20.39.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 20:39:40 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: John Fastabend <john.fastabend@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
+        bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
+        b=CWvHhuiDCTX23c4vlvBklGc4F2upxZcBRdsEB0gTzMW9XR4m5tY8C/2ibKsg0HDFkX
+         nrWZYo0+nTc0SWKUIm4mwx/L3oznvuVyb4+p0+2X0KTBKs5RGmgk9QgwLuMz+x0d7CNN
+         WCF4bY3u9OSIL+SqHr12wDzx5+8kVHYYt6POuTkmpAZ0CRRvPt6Eys1InJpHt7gonZiM
+         J7GKNVApyyshPFpuH7rqsOhit4+DMW4S3jzNyotVINb090DevYYlTpFjGctway5UIjJ3
+         Yublv0f6u49Dn/dxgDNT9wKXuDqtRHI+AL6a5QkqUC+64/5FOyytrHhUVZz5J3z32VDD
+         74bQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhoTlNjYIfdDD32r4+HPNiqCVfIGEhQyQTWIHdVmPCHOz0XLyMhPPABwsJli/ZzRRGY4lAhumnVTYraynWTZs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpUy8zmJ58qe5xUU96wBq5MvOxUrBqDO8J5xyh6JaJFtSA8zVj
+	LK5eUtyrMZTB9u5qqcMALGFHaCDGjf/YkxPM6tclUO4mHsYZQjc+xO7w
+X-Gm-Gg: AZFdTZdMFPy7pcuhm5c8W8gxU22rv8C/tT2pwQlBO9j2sC/gfbThgdh2Wk+Ec2Hl2hc
+	R0UfTo3J8JQwY9zRthNocmKjm/fKNih89oNWaAaURMNcJ1Xk3apzS0ViEJ+HZNQznBbJujHEVGK
+	ppj+WSPaZ8YJmzzMAos5oJ/nji+m5TsSiW/12PCKs9+vfHJht5XRjI+T32ZZPn/Wuah4MW7iIlq
+	n75clcawBzyauerkImNkKXlxbf25X9H0TjX7SwG1q5Cg5I1s0hhZW8AT1zrn1gR4R392yMUxQaF
+	DHqrcj/FsgVPw4+7F+nS7MX1ZuBAtk2hRhnSkhsx78FsVfIh6XDt6qVuPVzkGBsS3LX0vA+JMLY
+	Q1AiIAZ//m3KAXUaBsWBUPNwujoZDI5CGARia8xUqMSis9v64IGf2j2WJqMmznPlACbiNlxAXLJ
+	jBGL5k2+7kuZmgUsJwaY4fRdSZr1ESqX29/mJFe6xYTQZVoWb/xqM4PYlV7XieUbSB0awOo73ml
+	esI0GHLUFBKMuOjMZ45qrhO6npMmsJRcZwkL9p8o45qb2F4W3pv2Hak7Ib16q6BRlbUI27KzuJU
+	nw+TTv7BMYXY8BXilPcNit9hyKj4cuSWuPi9MI59qp+2cjuQ+RXfDWDZ/aQVije0EoLscvgYu8r
+	9qXrPkJsc5gGJ2A==
+X-Received: by 2002:a05:600c:8b85:b0:4bf:320e:f87 with SMTP id 5b1f17b1804b1-4bf320e1018mr320424285e9.11.1798871474823;
+        Fri, 01 Jan 2027 22:31:14 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm772090545e9.5.2027.01.01.22.31.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 22:31:14 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: sashiko-bot@kernel.org,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseebashraf091@gmail.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 2/2] selftests/bpf: Test buffer types passed to bpf_dynptr_slice(_rdwr)()
-Date: Sat,  2 Jan 2027 12:39:18 +0800
-Message-Id: <20270102043918.65126-3-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
-In-Reply-To: <20270102043918.65126-1-fanjingbo1@gmail.com>
-References: <20270102043918.65126-1-fanjingbo1@gmail.com>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	haseeb.ashraf@siemens.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 2/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Sat,  2 Jan 2027 11:31:05 +0500
+Message-ID: <20270102063105.319632-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-292613@kernel.org>
+References: <sashiko-outbox-292613@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -114,252 +124,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add load-time verifier selftests in progs/dynptr_fail.c covering
-fallback buffer validation for bpf_dynptr_slice() and
-bpf_dynptr_slice_rdwr():
+The repeated offset read, the trap comment and Kconfig wording and the
+addition wrap will be fixed in v4. On the other three:
 
-- Reject ringbuf reservations passed to bpf_dynptr_slice(),
-  bpf_dynptr_slice_rdwr(), and file dynptr slices.
-- Reject data slices from a ringbuf dynptr or another skb dynptr whose
-  lifetime does not match the target dynptr.
-- Reject bpf_obj_new() allocations passed as a slice buffer.
-- Accept map values, chained slices of the same dynptr, and direct
-  packet pointers for packet dynptrs.
+> Does CNTHCTL_EL2.EL1TVT trap an EL0 vtimer access ahead of EL1?
 
-Compiled dynptr_fail.bpf.o with clang -Wall -Werror
--Wno-compare-distinct-pointer-types and ran all 126 dynptr_fail
-subtests via test_loader.c in QEMU on bpf/bpf (204d9a62039b): before
-patch 1, all 6 new negative tests unexpectedly load (120/126 pass);
-after patch 1, all 126/126 pass.
+No, with HCR_EL2.TGE == 0, as for KVM guests. Arm ARM DDI 0487 N.a,
+CNTV_CTL_EL0 (D24.10.25), MRS access, PDF page 11692:
 
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
- .../testing/selftests/bpf/progs/dynptr_fail.c | 205 ++++++++++++++++++
- 1 file changed, 205 insertions(+)
+  elsif EffectivelyAtEL0NotInHost() then
+      if CNTKCTL_EL1().EL0VTEN == '0' then
+          AArch64_SystemAccessTraptoEL1orEL2(0x18);
+      elsif EL2Enabled() && IsFeatureImplemented(FEAT_ECV) &&
+            CNTHCTL_EL2().EL1TVT == '1' then      (wrapped here)
+          AArch64_SystemAccessTrap(EL2, 0x18);
 
-diff --git a/tools/testing/selftests/bpf/progs/dynptr_fail.c b/tools/testing/selftests/bpf/progs/dynptr_fail.c
-index 186be986d..1f85eed07 100644
---- a/tools/testing/selftests/bpf/progs/dynptr_fail.c
-+++ b/tools/testing/selftests/bpf/progs/dynptr_fail.c
-@@ -7,6 +7,7 @@
- #include <linux/bpf.h>
- #include <bpf/bpf_helpers.h>
- #include <bpf/bpf_tracing.h>
-+#include <bpf/bpf_core_read.h>
- #include <linux/if_ether.h>
- #include "bpf_misc.h"
- #include "bpf_kfuncs.h"
-@@ -1559,6 +1560,210 @@ int slice_buf_dynptr_arg(struct __sk_buff *skb)
- 	return slice_buf_global(&ptr);
- }
- 
-+struct slice_buf_obj {
-+	__u64 data;
-+};
-+
-+int bpf_dynptr_file_discard(struct bpf_dynptr *ptr) __weak __ksym;
-+void *bpf_obj_new_impl(__u64 local_type_id, void *meta) __weak __ksym;
-+void bpf_obj_drop_impl(void *kptr, void *meta) __weak __ksym;
-+
-+/* A ringbuf reservation cannot be passed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int slice_buf_ringbuf(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		val = *p;
-+	bpf_ringbuf_discard(rb, 0);
-+	return SK_PASS;
-+}
-+
-+SEC("?tc")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int slice_buf_ringbuf_rdwr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		*p = 1;
-+	bpf_ringbuf_discard(rb, 0);
-+	return SK_PASS;
-+}
-+
-+/* A data slice from a ringbuf dynptr cannot be used as a slice buffer for another dynptr */
-+SEC("?tc")
-+__failure __msg("R3 lifetime does not match dynptr for slice buffer")
-+int slice_buf_ringbuf_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr skb_ptr, rb_ptr;
-+	__u64 *rb_data, *p;
-+
-+	if (bpf_ringbuf_reserve_dynptr(&ringbuf, sizeof(*rb_data), 0, &rb_ptr)) {
-+		bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+		return SK_DROP;
-+	}
-+
-+	rb_data = bpf_dynptr_data(&rb_ptr, 0, sizeof(*rb_data));
-+	if (!rb_data) {
-+		bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+		return SK_DROP;
-+	}
-+
-+	bpf_dynptr_from_skb(skb, 0, &skb_ptr);
-+	p = bpf_dynptr_slice_rdwr(&skb_ptr, 0, rb_data, sizeof(*rb_data));
-+	if (p)
-+		*p = 1;
-+	bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+	return SK_PASS;
-+}
-+
-+/* A slice from one skb dynptr cannot be used as the buffer for a different skb dynptr */
-+SEC("?tc")
-+__failure __msg("R3 lifetime does not match dynptr for slice buffer")
-+int slice_buf_other_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr1, ptr2;
-+	__u64 buf = 0, *s1, *s2;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr1);
-+	bpf_dynptr_from_skb(skb, 0, &ptr2);
-+
-+	s1 = bpf_dynptr_slice_rdwr(&ptr1, 0, &buf, sizeof(buf));
-+	if (!s1)
-+		return SK_DROP;
-+
-+	s2 = bpf_dynptr_slice_rdwr(&ptr2, 0, s1, sizeof(buf));
-+	if (!s2)
-+		return SK_DROP;
-+
-+	*s2 = 1;
-+	return SK_PASS;
-+}
-+
-+/* A bpf_obj_new() allocation cannot be passed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__failure __msg("R3 type=ptr_ is not allowed as dynptr slice buffer")
-+int slice_buf_alloc_obj(struct __sk_buff *skb)
-+{
-+	struct slice_buf_obj *obj;
-+	struct bpf_dynptr ptr;
-+	__u64 *p;
-+
-+	obj = bpf_obj_new_impl(bpf_core_type_id_local(struct slice_buf_obj), NULL);
-+	if (!obj)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, obj, sizeof(*obj));
-+	if (p)
-+		*p = 1;
-+	bpf_obj_drop_impl(obj, NULL);
-+	return SK_PASS;
-+}
-+
-+/* A file dynptr slice also rejects ringbuf memory as its fallback buffer */
-+SEC("?lsm.s/file_open")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int BPF_PROG(slice_buf_file_ringbuf, struct file *file)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return 0;
-+
-+	bpf_dynptr_from_file(file, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		val = *p;
-+	bpf_ringbuf_discard(rb, 0);
-+	bpf_dynptr_file_discard(&ptr);
-+	return 0;
-+}
-+
-+/* A map value is allowed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__success
-+int slice_buf_map_value(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u32 key = 0;
-+	__u64 *map_val, *p;
-+
-+	map_val = bpf_map_lookup_elem(&array_map4, &key);
-+	if (!map_val)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, map_val, sizeof(*map_val));
-+	if (!p)
-+		return SK_DROP;
-+
-+	*p = 1;
-+	return SK_PASS;
-+}
-+
-+/* Chaining slices of the same dynptr is allowed */
-+SEC("?tc")
-+__success
-+int slice_buf_same_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 buf = 0, *s1, *s2;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	s1 = bpf_dynptr_slice_rdwr(&ptr, 0, &buf, sizeof(buf));
-+	if (!s1)
-+		return SK_DROP;
-+
-+	s2 = bpf_dynptr_slice_rdwr(&ptr, 0, s1, sizeof(buf));
-+	if (!s2)
-+		return SK_DROP;
-+
-+	*s2 = 1;
-+	return SK_PASS;
-+}
-+
-+/* A direct packet pointer is allowed as a slice buffer for a packet dynptr */
-+SEC("?tc")
-+__success
-+int slice_buf_pkt(struct __sk_buff *skb)
-+{
-+	void *data = (void *)(long)skb->data;
-+	void *data_end = (void *)(long)skb->data_end;
-+	struct bpf_dynptr ptr;
-+	__u64 *p;
-+
-+	if (data + sizeof(*p) > data_end)
-+		return SK_PASS;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, data, sizeof(*p));
-+	if (!p)
-+		return SK_DROP;
-+
-+	val = *p;
-+	return SK_PASS;
-+}
-+
- /* Read-only skb data slice is invalidated on write to skb metadata */
- SEC("?tc")
- __failure __msg("invalid mem access 'scalar'")
--- 
-2.53.0
+CNTV_CVAL_EL0 (page 11696) and CNTV_TVAL_EL0 (page 11700) check them in
+the same order, and the EL1TVT description says the registers are
+trapped to EL2 "unless they are trapped by CNTKCTL_EL1.EL0VTEN"
+(CNTHCTL_EL2, D24.10.2, pages 11584 and 11592). The trap helper sends
+the EL0 trap to EL1, or to EL2 only if HCR_EL2.TGE is 1 (page 16414).
+The exception priorities agree (D1.4.5.6, rule RZFGJP): a configurable
+trap routed to EL1 (or to EL2 when HCR_EL2.TGE is 1) is priority 22
+(page 7400), and a CNTHCTL_EL2 trap to EL2 is priority 26 (page 7401,
+"CNTHCTL_EL2: Any setting").
 
+> Does CNTHCTL_EL2.EL1TVT trap unhandled AArch32 CNTV_* on AC04?
+
+The architecture does trap them (D24.10.2, page 11584): "In AArch32
+state, MRC and MCR accesses to the following registers are trapped to
+EL2 ...: CNTV_CTL, CNTV_CVAL, CNTV_TVAL". But the capability only
+matches AmpereOne (MIDR_AMPERE1A r0p0). On that CPU (MIDR_EL1
+0xc00fac40) ID_AA64PFR0_EL1 reads 0x0001000000110011, so EL0 and EL1
+are both 0b0001: "EL0 can be executed in AArch64 state only" (D24.2.94,
+page 9536). There are no AArch32 guests or compat tasks on these CPUs
+whose accesses could be trapped.
+
+> Are EL1TVT/EL1TVCT RES0 or inactive with HCR_EL2.E2H == 0 or
+> ID_AA64MMFR0_EL1.ECV == 0?
+
+Both fields are defined in both layouts of CNTHCTL_EL2, the E2H1
+variant (page 11581) and the E2H0 variant (page 11589): "EL1TVT, bit
+[13] When FEAT_ECV is implemented: ..." and "EL1TVCT, bit [14] When
+FEAT_ECV is implemented: ..." (pages 11583 to 11584 and 11591 to
+11592). So nVHE (E2H == 0) is covered. They do need FEAT_ECV, which
+AmpereOne implements, and the control "applies regardless of the value
+of the CNTHCTL_EL2.ECV bit" (page 11584).
