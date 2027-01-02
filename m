@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798882243;
-	b=qB5D60sL9yH+XIxtApz8S/4kGU28Fu/LjBpuiSjwVt6RqlsVDz+D0O0y0Mbb8CdlgZb2
-	 KqzqyAILRSMZOvHV7IP3QVhhPzQjsfDiqYjP3nd+SYnpjzysFFPJC5NEErIQPY50SMRUB
-	 2m5xZh+zi7bOhKuWb4lg9Tf7E84qAyIu/QagLjS9tlfueiufgoMgJ0BAZb8KX3kQo8KLY
-	 wpUyiL/zw+zxrwH1W8cxkAuELpSlRVjey5RXcciuQv9WtNXMOtsFIg3pYVJBzwLTQF/g4
-	 90Xi+01JPAROloPci+utbhHmQ/gqkS6yYI9lm71SMKaw0+vSDsd10Dp9JTr8m4/z8Rg==
+	t=1798883479;
+	b=qwFtyL72N0vcqlRselweTbBY8voY+6BMEYfoLsNn+zURivPRlrj2kfIYR0qKhEFw7RF7
+	 u1NGMKju6m/pzcCLQqiDaSgVWqG+MLVgxlQg+1DgNg+op4BZ84ZdfwM+XCNRxIv+cloX9
+	 D8HSOrIHl9JLKgBKnWrLECWI9/gIz4fJeRnUrEYBt3qSavgYJ/36Eg4q9zIgGTfadBePj
+	 ZoDMVmaSNBquin/6GKYjUvDpMuZ+B2vS/q3dRYoYOkyXVG8/aB9uU4/Bi1Snw7a5Db9hO
+	 y4xThjXwSe26s4RBJiGBaioxjQ+HKCg/e7P1pUlwxDE8COscCRXKhaMM3ERa6DHveyw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883479;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
-	b=UoagqDNPEzP0oTbkhxuFg2JA7BtM7GM9mqcXa2v1Fp3NsJKL27kFT3ju6NY/8TDODQFF
-	 HT8mA3JIFCmNIIfrh1Gmn1/NR2SpTaN/KouuZ5yF+WkfPOs82pXJCCC4oNjfXseoLIHwH
-	 2WSiRMWF4DumvI1RInUWmMRxxcJDbhAEKFBVJvt1rwGtUDnw4G5EHA9rz194lB+dAfaHx
-	 tucqwFm8vE1HcVvxQwUeoYpWJjugV/SNnUe0qO6kmwinPh9lZhgr0Srr9Ess7f074Pp8V
-	 gL2A1GI+c/f0QEX/W7KetpUqT3sRM1lDcr//lvnmACP4UtuS0x2EYpgeLNwFO21JuIw==
+	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
+	b=KjWPVxhDNG/ovVtp6EQKu8bn2vR8G2ksrRBzE2hh8aAs+IrfDHp4GhmZmNbbAk+tA7Ft
+	 UqNq6uANW0KEDPz8VhpgwEDgaFLqOPSUZYcCEMoP8tS/gZBftiRgUed0dcd4AxlKEC2gX
+	 1jtYUOllHSD18bikIcwB8ClYwk1g/oeZUF1qiUyQx8NBYAHhomEqI8ivayayPMiL0GUlI
+	 Rj/7HgZuIYBvMIzl/d7ZWhDC6KJjqm58nGQnH/Swmv/1JrTmEqOlN/M2+2t3pFWuAp5Lv
+	 AfJ6o8xnE7osk3bnhcPCfxAtRkjyzLdD/ZO1Unz4YwsB5X+d89g0gBRLcUoIc/n90YA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6Ps3V9M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rnr01SiC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCC7606A31F;
-	Sat,  2 Jan 2027 09:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33863606A31F
+	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6Ps3V9M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rnr01SiC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798882243;
-	b=dCNEdz2Qt2NZKdr9sYCULhC/HwfmFDjlMzB1vir5ey1EH4DA60W1p4AZXfjEUiHj+EEO
-	 DTT5jKpYAzjtiNJJTjBv5rC5LJ3uj8kaJYMbhf7RJS6DoKZIZh5CN3NV2jHiUHl6s5kND
-	 hQIjlEfGVfd1wdbWnp1Jih1ReLy7u0Hn6PPfG64BM202mhA9aQB3LVOPtLXnxLgY6sqRX
-	 bE0pUb/9UvI7BMoVyR0jsevDk7UJElkQRJ46XhZJTsnMSIJ0tu+DXOqFitXbh1X+boZrc
-	 OepB9vpJO90KzhJM716cIx/QR9EBLyNpm60ggEKljCS4p+cu3WNnnnYbtt0BZL1SPEw==
+	t=1798883478;
+	b=izpA1pRAEIFTCQJ95LIV5N1741x2xhogQmccRwCvBfCxa6ULJzdP0xqbxiX1Cc8fYcDZ
+	 lBIMbWDkSqo7jUJ7XzDlvZNTwQLk67+MYQcsx6PhcZ4ewQNPV/ABbmh/BeUXVgtsBMefU
+	 tHgyUcKXchkKJA51v/hkUWksEQJkIq4kLPqJJHC/R8gDENnvMyKmXh3OOCSKQsORaQ+qu
+	 eiPMa1Ubd2zZna3gKgCPBCWUeD5n4l+MLAQIKOqjhk1mMdosa5Bue/S3MPC7PrYmYGwns
+	 8DRyv06yHBsVNlo3DXVQDSNTu00sScv+zxfJO5IYJqqypfwYcZVDVtRiLKDyp2NFDEw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798882243;
+	c=relaxed/relaxed; t=1798883478;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
-	b=HpGHXeZ98yZCbLsIrThR8YdEaNomyfVun7BEjn6TJazSFye2xcdL/soMGpPEgHSw0OuH
-	 HhRXbhbPj32It3LRiyh3RtDQ/rLbbnm1wF7UvS428IoA5zT2TMQtAcHK/QkanYoEA7jCO
-	 aZcG3Kq5EKWd9r0dGDHXVhNvxo+Hh0F8L/Yp63p7uCXioOr7TUDQt4OyB+GDvUZAyOLrB
-	 SsgO356dc4XLdCo7u30lT3FLGSbriYT6wbL9cBVxyjVURPo3gwBuPh8wm5UyR4Ul3aUro
-	 a5upMYUFlz5tWpUSvOaJGYlWZqR23pRAmY4mSUmS0bzqml2B6XKjKlVIVOuSQd0LF+g==
+	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
+	b=xm21DycxV50kPRLpV1n2swrOEXwS57PL+kf0cFJ+beYTPtkne3sBwTzqQXdQKjJ2CtNi
+	 Ihg2NfxSwQsZ3VDxDzKMkkebuK0whz3LvywhYclKXEkl58rlnOCYxDpa71nZtuKNbzE3d
+	 8lAkKeJs1+3b0bqqrL4VVD6R6Sr0sRYOM4hERx9hYbQBqcPem1LtBQ9ZqnkiR6CliiU1Y
+	 tJDNBRpYli6OZHHyB9OZQdQVyGfqkcgMTEE61V7YKeuaAYTLAr0QrKrxGYbcHtDk+C5rT
+	 OK/zZdO+hkIQ0O7jCEbT4qHz2nrCztopQYtwBCm83IdaIHh8jJxAAFCBFefEaje2QwA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B8A1B1F000C4;
-	Sat,  2 Jan 2027 09:30:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CE061F000C4;
+	Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798882243;
-	bh=BPI9si9tFL13fMQgI6DtR2WzkIvis0QNpCXrVd+Pjj0=;
+	s=k20260515; t=1798883478;
+	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f6Ps3V9MQRm+bQ7dmoYa4mmPLq2AXf63AOCwXgJzutJkrc9XZVKt+FYmIxdBGo66M
-	 GdCrMO5qyKT8qTguF5JAS1siW1kpD0G1E/Ipc/NzMi45tRRFlQb14qVOnOu6AAlSw9
-	 gKSrQVWEphizGS9d+Ik4zoZZ7PjZj08igV9OyERmi1juG9BbIk6HNNYqJxAp2KcN8N
-	 dSxKO9/CoL73xVFIgThvQkxLqEn+OhjgW/xvi4TQZUQ727oPEsvCjm+hbzerEdTwI0
-	 fZVjcYZOo2vFCS1WI0IyKeGBNmyhh4lYzCJUWNwihKqggYAuH/Q22AHt6wPZGDXcQS
-	 bl+3k3XMfbU7Q==
+	b=Rnr01SiCG5y9eMhsvvVYkf/G762hd9T/DfWMVh0pNkWoqg5+z+HsCIs1iTAoQDeIA
+	 cXd7susXsdfFgw4prasVgLQrZ6+Xtwnj6J1sVyAY2xdywLe6VxoXgWnzt/6V9exLuV
+	 j4tZ7hW0ZV4nKm9p+sU6/JNrqPdExOfn7oDM4VbeIgm9JIhUaMJTrQWMRXdhH63OXP
+	 tmVABJtXmAgJEp941LW+JXcrrs1sv8tLUlKvLWYkXkkaeqw5otN70jy4L/hYwUEB+z
+	 7Sj/Ucupgll7d9zE0+/pRW8C/sFI3EB1Y1KXzzbHWUu7+bZzTDFBhRh1gnOTI9K4Sa
+	 Zky9/ptPxCEkw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 19E8B5950D;
-	Sat,  2 Jan 2027 09:30:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B34F859515;
+	Sat,  2 Jan 2027 09:51:17 +0000 (UTC)
 From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 04:30:05 -0500
-Subject: [PATCH] selftests/proc: test EOF, pread(), and write() on
- /proc/self/wchan
+Date: Sat, 02 Jan 2027 04:51:14 -0500
+Subject: [PATCH] selftests/mm: gup_longterm: fix VMA leak and mkstemp()
+ error path
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,20 +84,25 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-selftests-proc-wchan-v1-1-d23a0151859b@mailum.com>
-X-B4-Tracking: v=1; b=H4sIAJzDOGsC/x2MwQqDQAwFf0VybiAGpNRfEQ+Lvm0DZZWNaEH23
- 117HJiZkxzZ4NQ3J2Xs5rakCu2joekT0htsc2VS0ae0ouz4xg2+Oa95mfi4LYZ2KkG6V4igmq4
- Z0X7/7TCWcgHOob3GZgAAAA==
-X-Change-ID: 20270102-selftests-proc-wchan-e2520a059afe
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Joseph Morse <still_@mailum.com>
+Message-Id: <20270102-cat5-gup-longterm-l1-v1-1-9a1a2eb96ea8@mailum.com>
+X-B4-Tracking: v=1; b=H4sIAJLIOGsC/x3MTQqAIBBA4avErBvQAennKtEibbKBstCKILp70
+ vJbvPdA4iicoC0eiHxJki1k6LIANw/BM8qYDaSoUloRuuEw6M8dly34g+OKi0ZNtTPGuMZagpz
+ ukSe5/23Xv+8HcDVuemYAAAA=
+X-Change-ID: 20270102-cat5-gup-longterm-l1-128c555c9bb2
+To: David Hildenbrand <david@kernel.org>, 
+ John Hubbard <jhubbard@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+ Joseph Morse <still_@mailum.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798882241; l=1500;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883477; l=1585;
  i=still_@mailum.com; h=from:subject:message-id;
- bh=RSvwOgYMYjMelyiDGWMVAgjM+YNwftaJCQ366RDIjnw=;
- b=h0sXs//XarWJkVlGHRNiM4ewnOqz8yBXEirQvJ4B10gLy9bN52QkQai2ULLYuu+mFxdgYHXSr
- c6O0jnFJ5iNA1WKnk5bNTHJ3qlJoMCdEfoTs5hvZ0Bxzhq+DXYCO6oQ
+ bh=Vx8etHmLkZI4U/giyfxRoQpgzyAl3EFVgfL6kg9STh4=;
+ b=nkGIotv1Wy3GRCCzImN+vxjEHEp5L6HnXvhC5TgNvp57jujfylbuFvxsMI7U3rmIIrPLAIsO3
+ tQSWUeRpbGOCuvXCHvme3q0C5rfs2RrEexpNLG4Z5TNQJwPYWhfJU8g
 X-Developer-Key: i=still_@mailum.com; a=ed25519;
  pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
 X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
@@ -108,50 +113,45 @@ Content-Transfer-Encoding: 7bit
 
 From: Joseph Morse <still_@mailum.com>
 
-Make proc-self-wchan check that reading past the first byte hits EOF,
-pread() works at offsets 0 and 1, and writing to the read-only fd fails
-instead of stopping after a single read().
+Break out of TEST_TYPE_IOURING instead of jumping straight to report
+when skipping an unknown filesystem so mem gets unmapped, and skip
+unlink() if mkstemp() fails to create the temporary file.
 
 Signed-off-by: Joseph Morse <still_@mailum.com>
 ---
- tools/testing/selftests/proc/proc-self-wchan.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ tools/testing/selftests/mm/gup_longterm.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/proc/proc-self-wchan.c b/tools/testing/selftests/proc/proc-self-wchan.c
-index b467b98a457d4809095eb0b8c967d24bc80b0538..ceeb45fd4c1730421c4465babd39f0e2be841bfa 100644
---- a/tools/testing/selftests/proc/proc-self-wchan.c
-+++ b/tools/testing/selftests/proc/proc-self-wchan.c
-@@ -13,6 +13,7 @@
-  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-  */
-+#define _XOPEN_SOURCE 500
- #include <sys/types.h>
- #include <sys/stat.h>
- #include <fcntl.h>
-@@ -36,5 +37,18 @@ int main(void)
- 		return 1;
- 	if (buf[0] != '0')
- 		return 1;
-+	if (read(fd, buf, sizeof(buf)) != 0)
-+		return 1;
-+
-+	if (pread(fd, buf, sizeof(buf), 1) != 0)
-+		return 1;
-+	buf[0] = '\0';
-+	if (pread(fd, buf, sizeof(buf), 0) != 1 || buf[0] != '0')
-+		return 1;
-+
-+	if (write(fd, "0", 1) != -1 || errno != EBADF)
-+		return 1;
-+
-+	close(fd);
- 	return 0;
- }
+diff --git a/tools/testing/selftests/mm/gup_longterm.c b/tools/testing/selftests/mm/gup_longterm.c
+index c9d8b44912638834e70cfaa0e4d46a4648701268..ec9e5e00c5382a9d9bcea1909f17db2fb13a13b1 100644
+--- a/tools/testing/selftests/mm/gup_longterm.c
++++ b/tools/testing/selftests/mm/gup_longterm.c
+@@ -235,7 +235,7 @@ static void do_test(int fd, size_t size, enum test_type type, bool shared)
+ 		if (shared && fs_is_unknown(fs_type)) {
+ 			ksft_print_msg("Unknown filesystem\n");
+ 			result = KSFT_SKIP;
+-			goto report;
++			break;
+ 		}
+ 		should_work = !shared ||
+ 			      fs_supports_writable_longterm_pinning(fs_type);
+@@ -348,10 +348,9 @@ static void run_with_local_tmpfile(test_fn fn, const char *desc)
+ 	log_test_start("%s ... with local tmpfile", desc);
+ 
+ 	fd = mkstemp(filename);
+-	if (fd < 0)
++	if (fd < 0) {
+ 		ksft_print_msg("mkstemp() failed (%s)\n", strerror(errno));
+-
+-	if (unlink(filename)) {
++	} else if (unlink(filename)) {
+ 		ksft_print_msg("unlink() failed (%s)\n", strerror(errno));
+ 		close(fd);
+ 		fd = -1;
 
 ---
 base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-selftests-proc-wchan-e2520a059afe
+change-id: 20270102-cat5-gup-longterm-l1-128c555c9bb2
 
 Abra cadabra,
 -- 
