@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798854921;
-	b=PbR6zSw6DlnzrBluBPiTew9oFfRevl4TjCyMdG2GQJp7MXMUOPluv7u7/xNd8P9scinY
-	 ZIJMnrVI8IuSDmjxrjd3x94TLdzoxZLBPaeeI0rzUCDRV6wWrGS+by8q4wuvoqSPukaUw
-	 xTLxGCzRlnFIdyTkXH8/u7aTsNpbIxwYoOL4etYwgcPfJ3Go25E5ksd8PeHDVnO+PfVpb
-	 qre+2ivpc8Lz7qpi4r9bdz7JHsMuPIxQHaKk+zEwCrsJ5vKhuwGQ+pSQbr68OJP8gx0by
-	 CKWSbA/5V5yQkiEOUbRgYHXUgf7IS1wTd/EEOJcGrr/yBwhnPnpK2qe+V5twpwxbKmw==
+	t=1798854925;
+	b=HJHLz8JprcGbBDpp2gio7245dkAbmf4nZTYdKs3HIrQPC6ZKagl7y5HPGgqPTdaJBYs1
+	 SoT5Sbhha7/+lh0GCIjQ/Qqr9FP//3zqNf6mCAEF1ExMXgeV+PMx8zWtNDQKaUnh4fu05
+	 aN8k20jvQEMYJUjTNjya2o1z7GKV+3SqofPCzaA8RuDEDo6O57SUmZppBppjVyJUEoxO5
+	 po/PFamM7fAeyd3doQchV+r4t7lecsb5VEgcFolX6s5vbHCnSEAFc6PnWl3i+Iaqn82n0
+	 Vm1VXkTS4GZlgBdv3OdBIANqquY8yT14mtIFsBn9vXW0T8Yub7gsgUQJPwPcSiTzoOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798854921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798854925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Foo+Qg4lihEMf/lKmDruFz8zCwBsYV4hQsENo/q63UE=;
-	b=lbuRj3GUvfA4WIoZRh4+6/t2b9WEO5Tw5ncBftbFVxbFE9d7Ft/32CK5El+Fy4zr3sjZ
-	 D1VLpn6rPZ9elZFJlzDOIzWjomfc5IB4xLnjVUpCbsrx+FfvJVQpSqrMUwvYfdJ28kN4j
-	 PnlBhRxMiG7mYPCNMfB0UjWPU3dQqFzpviWqWBZu3T9EYNTqu0P7bXoXGT5dF3GqmcQ+4
-	 FkmfxKTuiM2NyLks9LQX0w2UGRaSqoo57H+lulHTVYLkr9F9s8/qkQ6L4vMULzlTG5flO
-	 OyzQ+CJiXWAwrIsdqxVYMiRMVLqsPV8YkB+fBnAMY9u1O91d0X16K7cjZ+DTbkI3z2A==
+	bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
+	b=5uC2QuvXrnl50lgU1HAR2JfyRJ9wr9E+T1e4hPY2r8ZlCv1/rl5DUarAqreKCc783yKX
+	 A16mAOHvbxX5YAoUyNRBuPnEn/f01UHJGv1VOYxK0jTJHscxFEPtSS9IUQTLkKDqjTYlI
+	 2a7dhn1QLxy2kD/f9ocAx0RELFfLBGwwj1v5C9nBEIOv3TjXCVIWVHH6otWXbapaoJY3m
+	 otLW0LVAbMSBQQopduz3A7zZ7BXKsreBuJgowsGQiLDbM5fqWMQBb5PILxQwDcuYkc+En
+	 gYs8iWbYewRi8cr9DDt4U8Yj6Hujvx5fySMg2lBiRNsCnrP5pINP1LX/6NBUjauJnOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04avgCao;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqAICe24;
 	arc=none smtp.remote-ip=74.125.227.137
 Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DEE606A683
-	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 01:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50DEE606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DAF606A31F
+	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 01:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DAF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04avgCao
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f72401e697so38545575ad.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 17:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqAICe24
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f5333128f7so27312705ad.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 17:55:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798854920; x=1799459720; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798854924; x=1799459724; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Foo+Qg4lihEMf/lKmDruFz8zCwBsYV4hQsENo/q63UE=;
-        b=04avgCaoVwRJqzK8JkqWK+/ehX2Ma3IyT1XpCWddiYvXI1Eu0yxaOgb8xVBZm24mdB
-         0i42LaePGvXaVU2J2PadSBuNP2cu/Uhp1TsdrOknC01ZhxTDbxSCfm1d/vhznF4xOhzo
-         5fib1xPhyevlLAeBrZN3Ndfox6WxqUQlXHJ5KRNgMrnEzsZlMBQBvZdzrwBFMfqDogP6
-         m6LDghINdmFyuMYAYxOyshUpV3zl00vvDTjN6L99kwEsCsk7nEgpXDrvaEROsETVB3A3
-         tUBQbbbTSCHTaQKzw9EdkSVbFPzyTOndV8ZKtC2BtE1KPRXKIR4YLMBtmJiAnQyFObMx
-         NOfQ==
+        bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
+        b=AqAICe24rjGmCd+GO3b9JIZEpMcke9tYwP8hlIrNETWmWyDEjvonC9rpZGCeY/FZjM
+         KXpdIYPe8KQm2+tYArUCSsuqsjRmEhdJpluHk5xxQBApipAMNOQL9+FbqN0h1yhd1QBi
+         bf8XKI7pGgKHa/WUbNlAuTyFU0LDrA4T6wKo+XofGlpgF2LpE2CWD2cQGEu63LhSpKiI
+         5NiqesdKmnby+aoL/UoGf9ejnv/Vpn+jCgkk0TN7GIDbw0YxyO6ka8dq64MOb5JrjFsd
+         g2Ry4XMnsfZOql7JIGXOE4UgQoSL+WnpG+VzgXeJcgQ3MYuuoWoj/xq39xW2BoSJWPzG
+         oGdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798854920; x=1799459720;
+        d=1e100.net; s=20260707; t=1798854924; x=1799459724;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Foo+Qg4lihEMf/lKmDruFz8zCwBsYV4hQsENo/q63UE=;
-        b=Vh9OxdluM5aR7RXnoLfUSOPvrkLKVeDYLQQ3gEps3qfS3UUtlEGShM5jD/3B2LXKu5
-         jCoVt+GcYG/ce1GIZgwGIx0lKzDtg+icMcAxvOe4OHHoRQy1PvqnVM02IyJ0qKfI7bDT
-         BwgjCSij9VRDS43cyp6CXJc+oXPHymnJ/KHWFR/aEThv6o4NjWsYPwT5OvL3xmlP0zZk
-         SxwTYqrnux3FZBnzt9wpegc43tsH/SqKgaqQf+Q7iN5ZkLu/+eLO5FnI0hAZE06zmWFv
-         7BffVvTXnkQHFu41T3mxhgy7A2LdY2J1hl21EmydYeZwFalGbdwzMD4UrbIBi2pgDo10
-         C6aQ==
-X-Forwarded-Encrypted: i=1; AL+hErFE+jtxIIeKUJNHDBllAVGdknnDPsiOZIjQLiVPY7D5SlnoxlAHchDwTq+WTztBUdNw92t2BugrLmFYfNw1VBE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+HB8VGuUCIYB8P9CFMAX5sHtqbNKTUELrORfHiFiVPUP6O0JJ
-	5ATiYdmBLDWjMy3OZ7i0enpgmHA17EoZI8o4222ijwECxoWduD/wYx4L
-X-Gm-Gg: AZFdTZfnIJvOQydIpFxKUw4TAb5fomdeI/gMOUBHjzUtJZbSXLzomZIxSXSG+j+IZ16
-	WnftELKsRwXVFCNXqPDfgJIMw+ktgZW3F5oGoNpCSPlQO5jfBGAA9itxLjgr8h3v12GKJ4H4Zc1
-	ZqEntwP1IAShAdghBnmaGusLTSa+/3K3cU9OboKXRu4DA/K+0mLbnungiynGql2hyX4OTjXmLU9
-	WLC4bzaGMT5pBscyVN+XK2SjLkKVnK7EWcIVpbAAIa7bASHj2BQzhbKVLbeJZe1uski1vHa8TFe
-	uAuSUSj1AamA7CtSPM47nuMiVR10yLRngOT8IFQnCEOl1eiJXEfGOhsJHWXyNqMSodWj86eeFGL
-	rBSL3xaYwVMNPE4QHj2iqh8Yhv6FTYKaTlpbBpv8vfZIiiBy7cTMcmmYIasF3zE1J06lLHN7dBx
-	DCUzMFruJRGEtLESM2479/8bJdiND5Gbdac5AyAarzc/Oggp+rRAiaP1nAppIfSXuwt2CkAKxrl
-	qYsQ0Rpm7RmRmWhUr57Js66PX0IYj5I7CfF0FD8EqNYboTvjvAqp/qViHGc+QKk9eIJ8yLlRKSz
-	bqlP1FQzNsuLwUbjYwOb9vVj0ftGUJIeaz1/pMJEnbW+5Djnfx2Tr5zlrHQ=
-X-Received: by 2002:a17:902:cf42:b0:2f5:7ba1:2b15 with SMTP id d9443c01a7336-2f772386f2bmr276772735ad.56.1798854919661;
-        Fri, 01 Jan 2027 17:55:19 -0800 (PST)
+        bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
+        b=1hFOqZ+WSQXaccdLzN9DAWvPfhsz3Ez+vlOef323+2znmDjbaGoIkH0BMghgHZI6kd
+         DdyCJtlZn9qbzz/lXSen1VKeOIvvMEHJAB+H51fk7xsxjQu3Oci83cpp40+dJ1Dm5Oag
+         H6+a7toLqiycAANl7vtbi9/M2fTU00V5Fd96P56NSe9sbEAp+UFvJTOsYk5tZU1+Hac0
+         JgZCCLJjRL2I6rjYWjEYvSKHhVhzE5DfxOfJch+xDHlqH73SCcBhiRkM6VexfswlD2ty
+         LYk2CHc5Ll5I6ytZi4J/ZIVPUfvOtMueMaUnkMs27V/JHO27+/2tdBWOsmMasEy73bCK
+         mPKw==
+X-Forwarded-Encrypted: i=1; AL+hErHIMMAiBvun18UTjtmTB+csic7GnVMSmz+xBZX+lFZ6GOaFIfuR/CQf8Y11RN7sNXvxfXK4um2bWkYU0V9TYr0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy7kMi5VabewZLUcs3+lq/iE0yxSmzyVkWS8BRXwm+nk82FJnq
+	qkhY5KoKEIwgSs3MG8lCiMBsavMYBChG2M3zR9ONYT8oTQhELpNLDZ1r
+X-Gm-Gg: AZFdTZcwvE1gB30UUIFlbOojuKY0JU7Elcw5PEu/C3tZZaowWB/l1qh/agO6R+WM4xs
+	uAH+rN/L+L2qDN06tJLFIfRySx02OiM6CrRcf0MFmwud4Ibckd1SLlUtWfRtPZfSsTtk+1TRWQk
+	uu8fvdssKqbjuRyjEm7aiWGfwS03EYyrZkTvivqxx+hX1p+3/wdWn6+yt9+1n2pVaA59/AVzgCJ
+	xKktJr/7BUjra0oT3gb/ocILAWLT1uiBe/NCJxZoCC44QKnnOUxjECSVULTTTP1zSZgeGlJ2MNp
+	I2Kz9qdn2aeA3IAfjPXTyni8CcAcaa+dxpDV9D1DrEmQTz8irzbDXOZT2rWLhB8HsfmqPpnNaeK
+	DyIIeSQqERY9IKt6z8h0VA1Vcf5NfIGAV8QKYv8I4SL+x2DakPAylP2LBZtXc/42pLdvCK4FB9T
+	5iEvtgw7L6JoC6Ueg1taQRs07doFTlkS62Grd/LdBTXqZWX+dWc/CuIw6NK0N1Qt0EWw6K7JKzc
+	+wrXu/GjJ1yXlJ+VAYFycrm3E/KLobW0WToOtYr8COImZw7vCUwjyBx4Vh6+nytV7jFt5RwqPSL
+	8kcpuJpGuimLNiZoQLpxMP91CHlDY4szu+5+s2m8AQKOFj2nxT2exh2ieWQ=
+X-Received: by 2002:a17:903:244f:b0:2ef:dd60:39c0 with SMTP id d9443c01a7336-2f7722e8943mr267817925ad.9.1798854924281;
+        Fri, 01 Jan 2027 17:55:24 -0800 (PST)
 Received: from VM-0-12-ubuntu.. ([111.231.166.127])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm256215765ad.29.2027.01.01.17.55.14
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm256215765ad.29.2027.01.01.17.55.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 17:55:19 -0800 (PST)
+        Fri, 01 Jan 2027 17:55:23 -0800 (PST)
 From: JT Wang <ewilde1311@gmail.com>
 To: bpf@vger.kernel.org
 Cc: skyman-wftw@hotmail.com,
@@ -95,9 +95,9 @@ Cc: skyman-wftw@hotmail.com,
 	john.fastabend@gmail.com,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf 1/3] bpf: Keep the proof that a loop ends in later passes
-Date: Sat,  2 Jan 2027 09:54:59 +0800
-Message-ID: <20270102015502.4111122-2-ewilde1311@gmail.com>
+Subject: [PATCH bpf 2/3] bpf: Scale the budget that removes a raised bound
+Date: Sat,  2 Jan 2027 09:55:00 +0800
+Message-ID: <20270102015502.4111122-3-ewilde1311@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102015502.4111122-1-ewilde1311@gmail.com>
 References: <20270102015502.4111122-1-ewilde1311@gmail.com>
@@ -114,43 +114,27 @@ Content-Transfer-Encoding: 8bit
 
 From: JT Wang <skyman-wftw@hotmail.com>
 
-A pass without errors can raise a requirement, e.g. the size of the
-context. The verifier then partitions more and runs another pass. That
-pass can lower the requirement and lose the trip count of a loop,
-because flow_prune_peeled() prunes a peeled trip for the price of
-may_goto. This is not an error, so the later pass is the result.
+When a join raises a program requirement, e.g. the size of the context,
+the verifier saves the successful pass and tries a finer partition. It
+allows BPF_MIN_BUDGET for these retries, regardless of program size. If
+that is too little for another pass, the verifier keeps the raised bound:
 
-  first pass    loop has a trip count     requires 208 bytes
-  next passes   loop gets may_goto        requires 104 bytes
+  (off, len) = (0, 64) or (56, 8)     requires 64 bytes
+  the same after 20k other insns      requires 120 bytes
 
-The loop ends, but the program is cancelled if it runs for longer than
-about 250 ms. A syscall program returns -ECANCELED in the middle of its
-work. On v7.4 it runs to its end.
+The program loads, but a test run with a context of 64 bytes fails with
+-EINVAL. The same test run succeeds on v7.4.
 
-A pass without errors is a complete proof. If a loop needs no may_goto in
-it, each entry to the loop takes a limited number of trips. That is true
-for the program, and a later pass doesn't have to show it again. Mark
-such loops, and don't add may_goto to them later.
+Use bpf_precision_first_budget() when an imprecise state may have raised
+a requirement. This is the larger of BPF_MIN_BUDGET and twice the
+recorded pass cost. The limit on the total cost stays.
 
-This is safe for these reasons:
+Keep the smaller budget for barriers and lost fastcall patterns. When I
+increased it for all pessimized insns, some programs took 2.3 to 3.7
+times as long to load without CAP_PERFMON, with no change in JITed size.
 
-- The pass shows it without the other loops. If one entry could take
-  trips forever, its path would be pruned to an earlier trip again and
-  again. Each time flow_check_trip_counts() looks at the trip index, and
-  its upper bound is never below the real number of trips. So at some
-  point the loop would need may_goto. An inner loop that doesn't end is
-  not marked and gets its own may_goto.
-
-- may_goto of another loop doesn't change that. It ends the frame since
-  commit 45b176498507 ("bpf: Let a may_goto that the verifier adds go to
-  its landing pad only"). The code after the loop doesn't run with a
-  state that the first pass didn't see.
-
-- The trip index can start again only in a loop that needs may_goto or
-  is rt_bounded. Neither is marked.
-
-If the first pass without errors already adds may_goto to a loop, this
-patch doesn't change that.
+A test program with 900k insns and a raised bound loads in 2.03 s
+instead of 1.77 s.
 
 This patch and its commit message were prepared and tested with AI
 assistance; I reviewed the code change, commit message, and test results.
@@ -158,88 +142,59 @@ assistance; I reviewed the code change, commit message, and test results.
 Fixes: 09c84023b0b4 ("bpf: Verify in passes")
 Signed-off-by: JT Wang <skyman-wftw@hotmail.com>
 ---
- include/linux/bpf_verifier.h |  2 ++
- kernel/bpf/flow.c            | 22 +++++++++++++++++++++-
- kernel/bpf/verifier.c        |  5 ++++-
- 3 files changed, 27 insertions(+), 2 deletions(-)
+ include/linux/bpf_verifier.h |  1 +
+ kernel/bpf/verifier.c        | 11 ++++++++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 7a59e737e0c0..b28bc97aa317 100644
+index b28bc97aa317..4a15d3568874 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -1241,6 +1241,7 @@ struct bpf_loop {
- 	/* to peel all trips, estimated from a partition that was over its budget */
- 	u64 full_peel_cost;
- 	u16 tried;		/* bits of PARTITION_*, with this budget */
-+	bool proven_to_end;	/* see bpf_flow_note_proven_loops() */
- 	bool partitioned;	/* the last partition was for this loop */
- 	bool peeled_joined;	/* at the start of a peeled trip, against the join rule */
- 	bool changed;		/* see flow_forget_loop() */
-@@ -2456,6 +2457,7 @@ int bpf_flow_deliver(struct bpf_verifier_env *env, struct bpf_verifier_state *st
- 		     int insn_idx, int prev_insn_idx, bool again);
- int bpf_flow_next(struct bpf_verifier_env *env, int *prev_insn_idx, u64 *log_pos, u64 *diag_pos);
- void bpf_flow_needs_guard(struct bpf_verifier_env *env, struct bpf_loop *loop);
-+void bpf_flow_note_proven_loops(struct bpf_verifier_env *env);
- int bpf_flow_call(struct bpf_verifier_env *env, struct bpf_verifier_state *caller,
- 		  struct bpf_verifier_state *entry, int subprog, int call_idx);
- int bpf_flow_exit(struct bpf_verifier_env *env, struct bpf_verifier_state *st, int exit_idx);
-diff --git a/kernel/bpf/flow.c b/kernel/bpf/flow.c
-index 4ccd5386805c..1d2bc6097dd1 100644
---- a/kernel/bpf/flow.c
-+++ b/kernel/bpf/flow.c
-@@ -360,7 +360,7 @@ bool bpf_flow_loops_lost_bound(struct bpf_verifier_env *env)
-  */
- void bpf_flow_needs_guard(struct bpf_verifier_env *env, struct bpf_loop *loop)
- {
--	if (loop->rt_bounded)
-+	if (loop->rt_bounded || loop->proven_to_end)
- 		return;
- 	loop->no_first_trips_guess = true;
- 	if (!loop->this_pass.needs_guard && (env->log.level & BPF_LOG_LEVEL2))
-@@ -369,6 +369,26 @@ void bpf_flow_needs_guard(struct bpf_verifier_env *env, struct bpf_loop *loop)
- 	env->guards_late |= loop->this_pass.no_guard_edges;
- }
- 
-+/*
-+ * The pass has no error. If a loop needs no may_goto, each entry to it takes a limited number of
-+ * trips. That is true for the program, so the loop needs no may_goto in a later pass that can't
-+ * show it, see bpf_partition_for_pessimized().
-+ * What stops a loop with 'rt_bounded' is checked in each pass.
-+ */
-+void bpf_flow_note_proven_loops(struct bpf_verifier_env *env)
-+{
-+	struct bpf_loop *loop;
-+	int h;
-+
-+	bpf_for_each_pass_insn(env, h) {
-+		loop = env->insn_aux_data[h].loop;
-+		if (loop && loop->header == h && loop->kind == BPF_LOOP_JUMPS &&
-+		    env->insn_aux_data[h].seen && !loop->rt_bounded &&
-+		    !loop->this_pass.needs_guard)
-+			loop->proven_to_end = true;
-+	}
-+}
-+
- /* This pass peels more trips. What the last pass found about @loop can be wrong. */
- static void flow_forget_loop(struct bpf_verifier_env *env, struct bpf_loop *loop)
- {
+@@ -1965,6 +1965,7 @@ struct bpf_verifier_env {
+ 	int err;			/* the first error */
+ 	u32 err_insn;
+ 	bool pessimized;		/* see bpf_partition_for_pessimized() */
++	bool raises_bound;		/* an imprecise state may have raised a requirement */
+ 	bool imprecise;			/* a state before the first error is imprecise */
+ 	bool over_limit;		/* see bpf_check_limits() */
+ 	bool too_deep;			/* see failing_path_trip() */
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab4..4bbc1219ad54 100644
+index 4bbc1219ad54..fe01d0ac47af 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -25498,8 +25498,11 @@ static int do_check_all(struct bpf_verifier_env *env)
+@@ -23297,8 +23297,10 @@ static int do_check_block(struct bpf_verifier_env *env, int prev_insn_idx)
+ 		new_requirements = get_prog_requirements(env);
+ 		/* a join adds values only to a range */
+ 		if ((ranges || stack_args || again) &&
+-		    memcmp(&prog_requirements, &new_requirements, sizeof(new_requirements)))
++		    memcmp(&prog_requirements, &new_requirements, sizeof(new_requirements))) {
+ 			note_pessimized_insn(env, prev_insn_idx);
++			env->raises_bound |= env->imprecise;
++		}
+ 		/* a call or an exit gave the state to the flow, the error is from there */
+ 		if (err < 0 && !state->frame[0])
+ 			return err;
+@@ -25440,7 +25442,7 @@ static int do_check_all(struct bpf_verifier_env *env)
+ 	struct bpf_snapshot *initial, *good_pass = NULL;
+ 	int ret, more, path_err = 0, err = 0;
+ 	bool guess = false, real;
+-	u64 max_cost = 0, load_max_cost = env->max_cost;
++	u64 max_cost = 0, load_max_cost = env->max_cost, budget;
+ 
+ 	initial = save_snapshot(env, NULL);
+ 	if (!initial || bpf_precision_init(env)) {
+@@ -25496,7 +25498,10 @@ static int do_check_all(struct bpf_verifier_env *env)
+ 				break;
+ 			max_cost = good_pass ? max_cost : env->max_cost;
  			if (!replayed && !env->for_log && bpf_partition_for_pessimized(env) > 0) {
- 				env->max_cost = min(env->max_cost, env->cost + BPF_MIN_BUDGET);
+-				env->max_cost = min(env->max_cost, env->cost + BPF_MIN_BUDGET);
++				/* A raised bound can keep a program from attaching or running. */
++				budget = env->raises_bound ? bpf_precision_first_budget(env) :
++							     BPF_MIN_BUDGET;
++				env->max_cost = min(env->max_cost, env->cost + budget);
  				good_pass = save_snapshot(env, good_pass);
--				if (good_pass)
-+				if (good_pass) {
-+					if (!offload)
-+						bpf_flow_note_proven_loops(env);
- 					continue;
-+				}
- 			}
- 			if (!offload || replay) {
- 				err = 0;
+ 				if (good_pass) {
+ 					if (!offload)
 -- 
 2.53.0
 
