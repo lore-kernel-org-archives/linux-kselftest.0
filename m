@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798883479;
-	b=qwFtyL72N0vcqlRselweTbBY8voY+6BMEYfoLsNn+zURivPRlrj2kfIYR0qKhEFw7RF7
-	 u1NGMKju6m/pzcCLQqiDaSgVWqG+MLVgxlQg+1DgNg+op4BZ84ZdfwM+XCNRxIv+cloX9
-	 D8HSOrIHl9JLKgBKnWrLECWI9/gIz4fJeRnUrEYBt3qSavgYJ/36Eg4q9zIgGTfadBePj
-	 ZoDMVmaSNBquin/6GKYjUvDpMuZ+B2vS/q3dRYoYOkyXVG8/aB9uU4/Bi1Snw7a5Db9hO
-	 y4xThjXwSe26s4RBJiGBaioxjQ+HKCg/e7P1pUlwxDE8COscCRXKhaMM3ERa6DHveyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883479;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	b=KjWPVxhDNG/ovVtp6EQKu8bn2vR8G2ksrRBzE2hh8aAs+IrfDHp4GhmZmNbbAk+tA7Ft
-	 UqNq6uANW0KEDPz8VhpgwEDgaFLqOPSUZYcCEMoP8tS/gZBftiRgUed0dcd4AxlKEC2gX
-	 1jtYUOllHSD18bikIcwB8ClYwk1g/oeZUF1qiUyQx8NBYAHhomEqI8ivayayPMiL0GUlI
-	 Rj/7HgZuIYBvMIzl/d7ZWhDC6KJjqm58nGQnH/Swmv/1JrTmEqOlN/M2+2t3pFWuAp5Lv
-	 AfJ6o8xnE7osk3bnhcPCfxAtRkjyzLdD/ZO1Unz4YwsB5X+d89g0gBRLcUoIc/n90YA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rnr01SiC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33863606A31F
-	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rnr01SiC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883478;
-	b=izpA1pRAEIFTCQJ95LIV5N1741x2xhogQmccRwCvBfCxa6ULJzdP0xqbxiX1Cc8fYcDZ
-	 lBIMbWDkSqo7jUJ7XzDlvZNTwQLk67+MYQcsx6PhcZ4ewQNPV/ABbmh/BeUXVgtsBMefU
-	 tHgyUcKXchkKJA51v/hkUWksEQJkIq4kLPqJJHC/R8gDENnvMyKmXh3OOCSKQsORaQ+qu
-	 eiPMa1Ubd2zZna3gKgCPBCWUeD5n4l+MLAQIKOqjhk1mMdosa5Bue/S3MPC7PrYmYGwns
-	 8DRyv06yHBsVNlo3DXVQDSNTu00sScv+zxfJO5IYJqqypfwYcZVDVtRiLKDyp2NFDEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883478;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	b=xm21DycxV50kPRLpV1n2swrOEXwS57PL+kf0cFJ+beYTPtkne3sBwTzqQXdQKjJ2CtNi
-	 Ihg2NfxSwQsZ3VDxDzKMkkebuK0whz3LvywhYclKXEkl58rlnOCYxDpa71nZtuKNbzE3d
-	 8lAkKeJs1+3b0bqqrL4VVD6R6Sr0sRYOM4hERx9hYbQBqcPem1LtBQ9ZqnkiR6CliiU1Y
-	 tJDNBRpYli6OZHHyB9OZQdQVyGfqkcgMTEE61V7YKeuaAYTLAr0QrKrxGYbcHtDk+C5rT
-	 OK/zZdO+hkIQ0O7jCEbT4qHz2nrCztopQYtwBCm83IdaIHh8jJxAAFCBFefEaje2QwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798884012;
+	b=c7/gai8uwOoKcFH7IrKMf0TBK+JfzlHigT1z8XFGCTHXxRKfa0xOuimXbcd5LF1lzAd7
+	 ExbVPl8E4fhPFiuilGbHcg4mNo7l8i+Yz8f8+jlful8RZLByxOVlUa9eHVUTxNru6K2pX
+	 DvFhPZaWubyIhFFHWgFjUeMbcyD6LHhw3fvafOi/0hQXtSPux/GhIPuxS/qk4ACF7M7Ru
+	 DZzMLVcvInKjR1LDcal76jG5jnDBLbTbEPP9BkLyAnu7HEh9l9fE0KwSKuUhgPyfwGpMu
+	 2k7/bF8KBuvQo0gLvcpMbWYz75NmvVv4zigvgvKTourmmYajthYG4jDXloOO2PKDY3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID;
+	bh=NmBjOi2OdfD8XVGP2KTZOZsK0o/I8qCqftxmLtR0SB8=;
+	b=eij8cLhVsfmfAJ9yErqSbMzYiq6oNkdayuWIXgaZWkW9U8tfPu+bbaFNzK6WmtIW7h7B
+	 60JjYnL+xa7zM/eB1O5FAXRbFqdWP7vR63crvby4AcXOoT2sm9xCt0E/GiRTmc34uWUtT
+	 YsVOCIfs44SxwsAfiNfUt57Vp1R4oXZxc3QUGU8QCbBVJzdTRZV1wDTBeT55E6qbRcRy4
+	 4fQgKoQb0M+GIw3sJHmkK8nq4/vRyOHUgn5KrF9unNryNp+rK9DxY7ErGzVpqANWPUf65
+	 jxMDeKpYkUhhl4TqFU/Sn1n/qISOj2WSPnhvlSbIc7LMpE6mVptWX2NWxMb5Z0JRbqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2VDcYKM;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CE061F000C4;
-	Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883478;
-	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Rnr01SiCG5y9eMhsvvVYkf/G762hd9T/DfWMVh0pNkWoqg5+z+HsCIs1iTAoQDeIA
-	 cXd7susXsdfFgw4prasVgLQrZ6+Xtwnj6J1sVyAY2xdywLe6VxoXgWnzt/6V9exLuV
-	 j4tZ7hW0ZV4nKm9p+sU6/JNrqPdExOfn7oDM4VbeIgm9JIhUaMJTrQWMRXdhH63OXP
-	 tmVABJtXmAgJEp941LW+JXcrrs1sv8tLUlKvLWYkXkkaeqw5otN70jy4L/hYwUEB+z
-	 7Sj/Ucupgll7d9zE0+/pRW8C/sFI3EB1Y1KXzzbHWUu7+bZzTDFBhRh1gnOTI9K4Sa
-	 Zky9/ptPxCEkw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B34F859515;
-	Sat,  2 Jan 2027 09:51:17 +0000 (UTC)
-From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 04:51:14 -0500
-Subject: [PATCH] selftests/mm: gup_longterm: fix VMA leak and mkstemp()
- error path
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46BE606A68E
+	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 10:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46BE606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2VDcYKM
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so64044945e9.2
+        for <linux-kselftest@vger.kernel.org>; Sat, 02 Jan 2027 02:00:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798884010; x=1799488810; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NmBjOi2OdfD8XVGP2KTZOZsK0o/I8qCqftxmLtR0SB8=;
+        b=Z2VDcYKMwSK8f67bqbtN1ZaH7xULtSLMRaWKPs30qz/vlfcL5pB+CREZxxUEph21uH
+         c1GXTwtmF06l9D0kyC3AlbcCSqgJEYg8HngxOHHTE3ilr47PWNsqg/tGlmmOKD35X4s8
+         iCGP/Z6DWKXojKSC0Yqwvje54TYWQdqWFym/yAqBMCaGJDLdUjgfXQ64mUxF+OSVPhad
+         mfmm+fGItsXidroRkFigLSUN+IjdwLgUm19T9+iTUcHcZ6ibDe2IJPWkx0VjjXRkBs9y
+         0I4h1D/t7PRqAu0YG8gkFfKro5LuWYdSAnhppkDKYLh3xAky10zN1Kod7n1nTTpuL9jM
+         hK1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798884010; x=1799488810;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NmBjOi2OdfD8XVGP2KTZOZsK0o/I8qCqftxmLtR0SB8=;
+        b=jyZ2VfV+3VxsPcyx8lYHlEwg2gbjrfKm9UvnGbeCqterc09TZkjLw/rWH818jWoVnr
+         fKjEzqOgX3Hvk1G30TQOxihBG8EDR+vj0jlBtcDSqwuqvFHY0OStjHhIIc+9IT4dwFvQ
+         /d+1S3uxdoKpnR5i/dKTuCK1zAmSpO6yZyvYvhjTrYbCMj3faGg9BEjE2bE31fIZtY/y
+         QQAdnOzOSZIgdiZsbn/0xJP3iFXw2NfvZIiuGr39GRC9IIqT2Xzzql1Mf85R+1KCjY2E
+         SXVxvJp9PusXTLvb8BgUsuKRJ0Qm3wdg51UBG6nyDiwHKEClZx0YF4CNq9tLc0uhG8cC
+         ON/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGM26C5cST3pMdjkyccXTOn7bGN7VqWP2AU5Dx36Ptslb5D10v98R+/aMO5dNHkUIX5GUpKHbNjn57gNudaOpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbSmmff4aQGrvN+ZCW/UgGUEdtFyrjeloQG8z6iDbUnhAltVIo
+	KXZT+xxBBDKG/JIY1ZRbXN2GUkHLWaNXiEw7lQzx3LVN48KrXLSXIDrJ
+X-Gm-Gg: AZFdTZdRsTX+18C6s0bUSNm9k6HUYSSqKgKKF9lbwr4z7rgFWXAhnOF2EgSuBLF8Ihx
+	VG6OmjYCM3cMoR2PokbNAc74qUChMDQmutYmSfxo5WDr8Iy68gBYl0wv7vy6uYfJC9luk0RvEqf
+	1IoxcNToobTzHyj/OJdsz7BTvr4X+bzLSBa3Pu9PDVydUur46qraKegFevjhRs8pMUVmnTiHwxQ
+	TuDr/V7KtJkVRiJO188qI8lZafxU+6qO2fyVo8MEPlVjMEfotxnWaYX0J4orYAHLMS5KVJn/nsk
+	Lw19NxE6I8Z9akOs7NuCjX4uazEWf/O8sfMR1G9N6ynObaFXg5i/wegHTuGYQOCG+K6g8bF9r+O
+	+2xyR+TOCf2cbNmKNRWjQAvy++12Hdo8poxYum5OVDnm+zWcw9kz1OpHBj2MEm7XiqvAGN9qvIm
+	+81ICJ7P/W0XkVv/RvnJiATmDK57UCLVvy74VflFKqNhXt/tcOyIyfkbN5C40MvJW2B6t0wr9bG
+	GnOxXhzTW5bWTXSvTWPlYqDQF9TCVLKUMAvy0+B/bgal0qc7lY+0uTpy2X0pX2dGQc7eRu9Ld9F
+	hTscR5wRYROh/5W8tmICY0tfxVsLnbTbOScruoHU3hUDbCtQ0BbeQVIspCw1y8LkEe+f16oTfLG
+	va+hO5m127CMSHW6aC4QFg5+vY+RXDbHNm0gZ8QiDVILzgFtFfs7tYtI4Ae/FeCbI8KENA7e+2i
+	xFdstxJMnUbAOfXmC9u8A/9wXYflrnQWyvXUTlM6eb3h9MH1NpEAxIdRQtLlC82H68aW7uBb8Ur
+	yJ+CQEKpV0=
+X-Received: by 2002:a05:600c:354c:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bdcf8cf479mr597661035e9.19.1798884009690;
+        Sat, 02 Jan 2027 02:00:09 -0800 (PST)
+Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm738673645e9.0.2027.01.02.02.00.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 02:00:09 -0800 (PST)
+From: Gleb Pesin <dormancygrace@gmail.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netfilter-devel@vger.kernel.org,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Eric Woudstra <ericwouds@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH nf-next v12 2/3] netfilter: flowtable: tear down direct xmit flows when the fdb
+ entry moves
+In-Reply-To: <20261219112730.2589380-3-julius@bairaktaris.de>
+References:
+ <20261219112730.2589380-1-julius@bairaktaris.de> <20261219112730.2589380-3-julius@bairaktaris.de>
+Date: Sat, 02 Jan 2027 10:00:06 -0000
+Message-ID: <179888400620.1755449.10832139705729911704@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,79 +115,54 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-cat5-gup-longterm-l1-v1-1-9a1a2eb96ea8@mailum.com>
-X-B4-Tracking: v=1; b=H4sIAJLIOGsC/x3MTQqAIBBA4avErBvQAennKtEibbKBstCKILp70
- vJbvPdA4iicoC0eiHxJki1k6LIANw/BM8qYDaSoUloRuuEw6M8dly34g+OKi0ZNtTPGuMZagpz
- ukSe5/23Xv+8HcDVuemYAAAA=
-X-Change-ID: 20270102-cat5-gup-longterm-l1-128c555c9bb2
-To: David Hildenbrand <david@kernel.org>, 
- John Hubbard <jhubbard@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- Joseph Morse <still_@mailum.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883477; l=1585;
- i=still_@mailum.com; h=from:subject:message-id;
- bh=Vx8etHmLkZI4U/giyfxRoQpgzyAl3EFVgfL6kg9STh4=;
- b=nkGIotv1Wy3GRCCzImN+vxjEHEp5L6HnXvhC5TgNvp57jujfylbuFvxsMI7U3rmIIrPLAIsO3
- tQSWUeRpbGOCuvXCHvme3q0C5rfs2RrEexpNLG4Z5TNQJwPYWhfJU8g
-X-Developer-Key: i=still_@mailum.com; a=ed25519;
- pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
-X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
- auth_id=2077
-X-Original-From: Joseph Morse <still_@mailum.com>
-Reply-To: still_@mailum.com
-Content-Transfer-Encoding: 7bit
 
-From: Joseph Morse <still_@mailum.com>
+On Sat, Dec 19, 2026, Julius Bairaktaris wrote:
+> A direct xmit flow that reaches a bridge port keeps sending to that port
+> when the host moves to another port of the bridge, and packets from the
+> other side keep the flow from timing out.
 
-Break out of TEST_TYPE_IOURING instead of jumping straight to report
-when skipping an unknown filesystem so mem gets unmapped, and skip
-unlink() if mkstemp() fails to create the temporary file.
+I ran into this on a WE826-T2 router (MT7620) and tested the series
+there, with the software flowtable and with hardware offload.
 
-Signed-off-by: Joseph Morse <still_@mailum.com>
----
- tools/testing/selftests/mm/gup_longterm.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+The kernel is 52ea7895c537 (mainline, 7.5 merge window), not the nf-next
+base you used. On top of it are out-of-tree MT7620 Ethernet, switch and
+PPE drivers, a few debug prints in nf_flow_table, Pablo's v15 3/4 and
+this series. I had to merge the context of v15 3/4 in
+nf_flow_queue_xmit4() and nf_flow_queue_xmit6() by hand.
 
-diff --git a/tools/testing/selftests/mm/gup_longterm.c b/tools/testing/selftests/mm/gup_longterm.c
-index c9d8b44912638834e70cfaa0e4d46a4648701268..ec9e5e00c5382a9d9bcea1909f17db2fb13a13b1 100644
---- a/tools/testing/selftests/mm/gup_longterm.c
-+++ b/tools/testing/selftests/mm/gup_longterm.c
-@@ -235,7 +235,7 @@ static void do_test(int fd, size_t size, enum test_type type, bool shared)
- 		if (shared && fs_is_unknown(fs_type)) {
- 			ksft_print_msg("Unknown filesystem\n");
- 			result = KSFT_SKIP;
--			goto report;
-+			break;
- 		}
- 		should_work = !shared ||
- 			      fs_supports_writable_longterm_pinning(fs_type);
-@@ -348,10 +348,9 @@ static void run_with_local_tmpfile(test_fn fn, const char *desc)
- 	log_test_start("%s ... with local tmpfile", desc);
- 
- 	fd = mkstemp(filename);
--	if (fd < 0)
-+	if (fd < 0) {
- 		ksft_print_msg("mkstemp() failed (%s)\n", strerror(errno));
--
--	if (unlink(filename)) {
-+	} else if (unlink(filename)) {
- 		ksft_print_msg("unlink() failed (%s)\n", strerror(errno));
- 		close(fd);
- 		fd = -1;
+Setup: lan1 and lan2 in one bridge without VLANs, the router address on
+the bridge, a flowtable on lan1, lan2 and the WAN port. A station sends
+and receives a routed IPv4 UDP flow, 100 packets per second each way.
+It leaves lan1, appears on lan2 with the same MAC and IP address, and
+goes on with the same ports for 40 seconds. lan1 keeps its link.
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-cat5-gup-longterm-l1-128c555c9bb2
+Packets from the WAN side that the station gets on lan2 in these 40
+seconds, out of about 4000 sent, the same in both runs of each case:
 
-Abra cadabra,
--- 
-Joseph Morse <still_@mailum.com>
+                        without         with
+  hardware offload      0               4000
+  software flowtable    0               4000
+  no flowtable          4000            4001
 
+"without" is the same tree without v15 3/4 and without this series.
 
+With hardware offload the PPE entry towards the station points to lan1
+before the move and to lan2 four seconds after the station is back. The
+entry for lan1 is gone by then.
+
+I cannot say how fast the flow is torn down. My setup needs 2.3 to 3.2
+seconds to move the station, and the traffic was already back when it
+sent its first UDP packet from lan2.
+
+kmemleak found nothing. The log has two warnings, in
+mtk_flow_offload_replace() and at kernel/softirq.c:453. I saw both on
+this board before I applied the series.
+
+Not tested: IPv6, TCP and NAT during the move, VLANs, two bridges, a
+port that stops forwarding (patch 1 was applied, but nothing here
+exercises it), and the selftest from patch 3.
+
+The tests were scripted and run with the help of an AI assistant
+(Claude); I reviewed the results.
+
+Tested-by: Gleb Pesin <dormancygrace@gmail.com> # MT7620, software and PPE flowtable, IPv4 UDP
