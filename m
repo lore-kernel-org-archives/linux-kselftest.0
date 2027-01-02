@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798845313;
-	b=Rt825v+3JxAg6q0hsCLDCfuqkI+lOfFkrULysWUdTWm9nwNkcC3nXIyavuH+YI+GrMH6
-	 v1a0XkKmT61Z7qKxm85srAxtcVj71mQhL0iQcWOinnkNKTVxIoZfwvy6zJKZcTQHG0log
-	 qea8mf44ISowOLuIKOnySiGBmri0jGqhNG97HBFG2AqH9Hkls2Wy4qi7d8W4oCkCzEv5p
-	 uOVuVatsBUa4auDnuUjJgpWRna6pU9Nocm30k0iHPqzkmVdiGmRv/gyyTRo4IWaWLqvSt
-	 cuKgWaimHQ3YhSSRQyvaPDmFrILoSw1UgKvkYaKwzlEZFHOPDzfCMlMeH6EL+ZSh1zw==
+	t=1798849991;
+	b=FHOIN24IE2lnAbcNY5Pp4UOxgaiJE7cRMGxxeWP1c54CiC0YUkV7M5GvTbUkNgyrSnOf
+	 /zdw3WKpdod6NdQItPGp0/iEz/Xt53Cgyjfo4feqQQecmIutqMdA3lEQBSzyWOwP5rVaq
+	 9cegS3RwopBoUZ0dycaBKn8NuLn2Df4Hi6zgYpx0C/BdE3jlzdFm82b7ROkGWfytVbmdE
+	 GqT6btVrnHhEyxkA3GAnaGdlQ/yuXVmXnZpxWgF6af74k5DOqboXLk2dz+8wMvdLH1gV4
+	 nEgW8qg8jn5sX/omMbEsx67WXF2acJKpcstjX48rSDaS84ykN2HapLpUPtzZg5E8a/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798845313;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=LalxOaovsPk9DwoADtvGlMXXqUAcaazGTvr+c7cEXZA=;
-	b=l7hqBSguMkZDfSdrQ6H39WEDThOMImIkghsI8Hg2fRgeZNWAHlAhQfpEFQmmkJvynI20
-	 WK7WBv+x1ZJY0mp3QaCNAhGbVmMGRnXqVTFt521hf5xLJAnbdII4TadLrYz55o4Ac0s+R
-	 jEjjp9TCY633IvaetHdwHZhCr9G/PXA/eaBPsG2yfCI3/rnZ9yVtyfruRupPkpBwGQRjI
-	 PJsGVrSFmrghfvxRbE9WVS3Hu1zkcJtf4tAndwcQrl8Ka0xnAZofJzEAw3+ohV7iEuV/q
-	 blXHXPT7ag1+fAohKUPRLpzY7j9yejTOoZ/VhUFy6W40KM0yED3P4Xm1Rl6nj/qvFAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798849991;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	b=E5MArXErzWdkVqbnbXWhRIcclOOizQ5tWingkAA7G4JWy4qWOiHRoKChqnNCN1UktJQj
+	 12Eu8gNcmpVPmmH9cVT2TsfNAEjGvYkC5MuBBi/Jrw7InEg1E7e2MDIkrjV52DxMNK37r
+	 t/hf+peBS7+v3V4EU48XjejMkwN91+nUvX4s+UuBOjnIkZ3z8mgnS+wRiUMGcv/UVISeZ
+	 TCtXGA/fAUnUsTso0NnRxe/ZVtUF3ykkAGSZHQtiMW0KmFPQDa1a1aRdFAYyb3K/ikmFp
+	 rSUK5EH/1pafnXxWZRmpE41yHk5XaS+KZ325bxqbXvDYdeessjPXzK3jzlU7iw2ZgOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zM5SVByV;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=none header.from=okhsunrog.dev;
+	spf=pass smtp.mailfrom=okhsunrog.dev;
+	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ;
+	arc=none smtp.remote-ip=51.250.124.101
+Received: from forward105a.mail.yandex.net (forward105a.mail.yandex.net [51.250.124.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6739D606A31F
-	for <linux-kselftest@vger.kernel.org>; Fri,  1 Jan 2027 23:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6739D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B6C606A31F;
+	Sat,  2 Jan 2027 00:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B6C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zM5SVByV
-Received: from smtpout-01.galae.net (unknown [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id F1251C6344B;
-	Fri,  1 Jan 2027 23:05:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EFCE9608D0;
-	Fri,  1 Jan 2027 23:05:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7C7C81155006D;
-	Sat, 02 Jan 2027 00:05:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798844710; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=LalxOaovsPk9DwoADtvGlMXXqUAcaazGTvr+c7cEXZA=;
-	b=zM5SVByVTlxOJSx870fHW+ngrjMyOv3tul4RbGccNQ7J0UQ2ktfV/B5R9bPHG2Y0YtnM26
-	yo4uDcEWOjZKxnhLUCTsOra6ytNGN5RThPItw7ORsmG++EfXitghfThWcerCiqiE0nRQWx
-	JYnukg78Xh1DTnFeQub3mBYWK5u6YUU8+z9BlILqd1+Q3cbzp6E148r3QblTuMSutz0V7i
-	d2P0KW0/QMUd93jdF4GBqXdkrdAxkTM6t+uCVsEO/u+rtZ4y8sW0/lThB80ZEHK1Djd33x
-	uesYZkvs/6h+xzkVbEwd8d6i9b2eIre0OXE/XO4Mpss7JyjgO79227K2mx+WdQ==
-Date: Sat, 2 Jan 2027 00:05:09 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Shuah Khan <shuah@kernel.org>, Wake Liu <wakel@google.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] selftests: rtc: Support harness test filtering and
- arguments
-Message-ID: <179884453889.3048436.1858475945202313003.b4-ty@b4>
-References: <20261110105158.975652-1-wakel@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ
+Received: from mail-nwsmtp-smtp-production-main-68 (mail-nwsmtp-smtp-production-main-68.yp-c.yandex.net)
+	by forward105a.mail.yandex.net (postfix) with ESMTPS id 7E7FC147E57;
+	Sat, 02 Jan 2027 03:33:00 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-68 with ESMTPSA id wWAhU5TR8W20-aEu3mbSB;
+	Sat, 02 Jan 2027 03:32:59 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
+	s=mail; t=1798849979;
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=JYOmb+CQoYDVGefCUyKBCeP/tTMhO6VY2A/kjH2w0p17o+PfkC+LdLTggSe24HaRf
+	 ptce1FYaa4vEXj4+jCrBbZIbzJNfuGFJW28NZfwCIbdfP5CgUvuKX1B70tIJT8l+Yc
+	 6BClX0XVC1yUdJ6RjME3v+a+VtdTJeTzQ9ecdKns=
+Authentication-Results: mail-nwsmtp-smtp-production-main-68; dkim=pass header.i=@okhsunrog.dev
+From: Danila Gornushko <me@okhsunrog.dev>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Danila Gornushko <me@okhsunrog.dev>
+Subject: [PATCH nf-next v2 0/2] netfilter: ipv4: preserve the socket UID on reroute
+Date: Sat,  2 Jan 2027 03:32:55 +0300
+Message-ID: <20270102003257.1267715-1-me@okhsunrog.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,33 +70,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261110105158.975652-1-wakel@google.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Tue, 10 Nov 2026 10:51:58 +0000, Wake Liu wrote:
-> rtctest implements its own main() function with a rigid switch (argc)
-> check that only accepts an optional single argument for the RTC device
-> node path. This prevents kselftest_harness standard arguments from
-> working properly:
-> 
-> 1. Passing filter options like -t <name> or -T <name> triggers a usage
->    error because argc is greater than 2.
-> 2. Passing -l or -h causes rtctest to treat "-l" or "-h" as the device
->    node path and fail with access() errors before ever reaching the
->    harness argument checker.
-> 
-> [...]
+Hi,
 
-Applied, thanks!
+I noticed that an Android app excluded from a VPN could still send
+IPv4 packets into the tunnel after an OUTPUT rule changed the packet
+mark. Tracing showed that ip_route_me_harder() received a socket with
+the app's UID, but the subsequent route lookup used UID 0.
 
-[1/1] selftests: rtc: Support harness test filtering and arguments
-      https://git.kernel.org/abelloni/c/05b26dd3dd0e
+This also reproduces without Android or a VPN. With a separate route
+for UID 0, changing the mark alone moves a non-root socket's packets
+onto that route even though no routing rule matches the mark.
 
-Best regards,
+Patch 1 initializes flowi4_uid with sock_net_uid(net, sk), as IPv6
+already does. Patch 2 adds an nftables regression test that also checks
+that a root socket still takes the UID 0 route.
+
+I tested x86_64 kernels in QEMU with an Alpine 3.22 initramfs: the
+reproducer and selftest fail before patch 1 and pass after it.
+
+I used OpenAI Codex to help trace the failure, develop the reproducer,
+fix and selftest, and draft the submission.
+
+Changes in v2:
+- rebase onto nf-next
+- selftest: skip when required tools or kernel features are unavailable
+- selftest: enable CONFIG_IP_ADVANCED_ROUTER and CONFIG_IP_MULTIPLE_TABLES
+  in the selftest config fragment
+- selftest: verify setpriv can switch to UID 1000 and pass --no-new-privs
+- selftest: drop ping -4 for GNU inetutils compatibility
+
+Thanks,
+Danila
+
+Danila Gornushko (2):
+  netfilter: ipv4: preserve socket UID in ip_route_me_harder()
+  selftests: netfilter: add IPv4 route UID selftest
+
+ net/ipv4/netfilter.c                          |   1 +
+ .../testing/selftests/net/netfilter/Makefile  |   1 +
+ tools/testing/selftests/net/netfilter/config  |   2 +
+ .../selftests/net/netfilter/nft_route_uid.sh  | 126 ++++++++++++++++++
+ 4 files changed, 130 insertions(+)
+ create mode 100755 tools/testing/selftests/net/netfilter/nft_route_uid.sh
 
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.56.1
