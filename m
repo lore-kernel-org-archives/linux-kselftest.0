@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798854925;
-	b=HJHLz8JprcGbBDpp2gio7245dkAbmf4nZTYdKs3HIrQPC6ZKagl7y5HPGgqPTdaJBYs1
-	 SoT5Sbhha7/+lh0GCIjQ/Qqr9FP//3zqNf6mCAEF1ExMXgeV+PMx8zWtNDQKaUnh4fu05
-	 aN8k20jvQEMYJUjTNjya2o1z7GKV+3SqofPCzaA8RuDEDo6O57SUmZppBppjVyJUEoxO5
-	 po/PFamM7fAeyd3doQchV+r4t7lecsb5VEgcFolX6s5vbHCnSEAFc6PnWl3i+Iaqn82n0
-	 Vm1VXkTS4GZlgBdv3OdBIANqquY8yT14mtIFsBn9vXW0T8Yub7gsgUQJPwPcSiTzoOw==
+	t=1798854931;
+	b=5aWHAFKg2bmCdGTxepLxjc3jkraqEMJK2RDJ5OPllUxaKBybAUNfdFdRGVIl2lfmJtDh
+	 kKDKwrF+qMMa1dW3xn1IRHjrdNxlWqJJ/vH/O5Kno50K9sBFwQ/oejHV1CVQc5rCBM6YF
+	 F/Xb+spMPLVQtKnIbYbI/MMf/1AbJebWIdHrX6eX/ap2I1lBLRyXlBjWsuP4DFv7oyiS+
+	 f2Fb1UompRjwxj8odOQSn9QFvaV8baopIERFrzE/ytuws/XeTMOW4m4BILcBZqG+SXteO
+	 pbnsOAfRWRqKPOu7gNN2SkQ6oHUtHReUSAez+0P8j/P1Jl71h9bN8oO7PlFsaFwmTsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798854925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798854931;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
-	b=5uC2QuvXrnl50lgU1HAR2JfyRJ9wr9E+T1e4hPY2r8ZlCv1/rl5DUarAqreKCc783yKX
-	 A16mAOHvbxX5YAoUyNRBuPnEn/f01UHJGv1VOYxK0jTJHscxFEPtSS9IUQTLkKDqjTYlI
-	 2a7dhn1QLxy2kD/f9ocAx0RELFfLBGwwj1v5C9nBEIOv3TjXCVIWVHH6otWXbapaoJY3m
-	 otLW0LVAbMSBQQopduz3A7zZ7BXKsreBuJgowsGQiLDbM5fqWMQBb5PILxQwDcuYkc+En
-	 gYs8iWbYewRi8cr9DDt4U8Yj6Hujvx5fySMg2lBiRNsCnrP5pINP1LX/6NBUjauJnOw==
+	bh=gk6V2mLZcaIt+3j5qRFhB6TachnD8guD8w92sGpyMMY=;
+	b=fYoyFc51SXCESYlBm+YdPvSXNYH64AW3fNDkvyRW6FOdj6Ldf2vAvfCwmytX1cKFkPB+
+	 QyThiW7P2eilTndI6MgEcx3AY8cSzqG5QMmxGhAFARWJ6JmlOzIirdJogggaA9gGk7H2k
+	 7wJugg20rG9RODcrSBeRxv1dxb9eg19We5urU3A4BngSFE8UUnOk0b9/QwtZ1ljWMHPLC
+	 iBrtZEh1UInTzyClzaeLZEROZ6u0DEFHKmQ+0yh8KebTb1zCAPZR9XL3hT25uzXgaIj2z
+	 WnCt9AoH9ugCN4/bfKa5EUoObVGZFXhcJJVc+9IHmfzKdrc+Fej/MObD9K7HETRNqyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqAICe24;
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV1ulhW1;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DAF606A31F
-	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 01:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DAF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D9E606A683
+	for <linux-kselftest@vger.kernel.org>; Sat,  2 Jan 2027 01:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D9E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqAICe24
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f5333128f7so27312705ad.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 17:55:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV1ulhW1
+Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f547eb30e1so34164275ad.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 01 Jan 2027 17:55:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798854924; x=1799459724; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798854930; x=1799459730; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
-        b=AqAICe24rjGmCd+GO3b9JIZEpMcke9tYwP8hlIrNETWmWyDEjvonC9rpZGCeY/FZjM
-         KXpdIYPe8KQm2+tYArUCSsuqsjRmEhdJpluHk5xxQBApipAMNOQL9+FbqN0h1yhd1QBi
-         bf8XKI7pGgKHa/WUbNlAuTyFU0LDrA4T6wKo+XofGlpgF2LpE2CWD2cQGEu63LhSpKiI
-         5NiqesdKmnby+aoL/UoGf9ejnv/Vpn+jCgkk0TN7GIDbw0YxyO6ka8dq64MOb5JrjFsd
-         g2Ry4XMnsfZOql7JIGXOE4UgQoSL+WnpG+VzgXeJcgQ3MYuuoWoj/xq39xW2BoSJWPzG
-         oGdg==
+        bh=gk6V2mLZcaIt+3j5qRFhB6TachnD8guD8w92sGpyMMY=;
+        b=QV1ulhW1cH/iZP4tuypNgrUTgJY0OFB+z5ZgKU627ItuVQutlL1g3yCiQjOMwhrXt9
+         IKgABEmOONsczuB4gtGXzcEvzveQPPV42Zj3/K649QfXwkZxlawPxwjjJegrb6l5HIQi
+         BLUGYiMykgs6ZT5Gi4y/o5D6+m9yWIG8HapWxOdxZMUWeqlc1Cn372sl+0nWWypUeQxV
+         X+WN+yqFMHjdUyqqYJFVX9eCczPp7WbER+ReG/m0yBcmatmV2hC6MPpT/z45o2ccSe/N
+         COEDOGzsiNvRZg6tq4hr2th9Agco8HdVmeom9zxgAmohOdMbcOdhBHbW7Iow86nJmgBJ
+         fW6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798854924; x=1799459724;
+        d=1e100.net; s=20260707; t=1798854930; x=1799459730;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0L3veOHld7govcjFl0DLR29tBXUyYrXQVNOlvPt+yao=;
-        b=1hFOqZ+WSQXaccdLzN9DAWvPfhsz3Ez+vlOef323+2znmDjbaGoIkH0BMghgHZI6kd
-         DdyCJtlZn9qbzz/lXSen1VKeOIvvMEHJAB+H51fk7xsxjQu3Oci83cpp40+dJ1Dm5Oag
-         H6+a7toLqiycAANl7vtbi9/M2fTU00V5Fd96P56NSe9sbEAp+UFvJTOsYk5tZU1+Hac0
-         JgZCCLJjRL2I6rjYWjEYvSKHhVhzE5DfxOfJch+xDHlqH73SCcBhiRkM6VexfswlD2ty
-         LYk2CHc5Ll5I6ytZi4J/ZIVPUfvOtMueMaUnkMs27V/JHO27+/2tdBWOsmMasEy73bCK
-         mPKw==
-X-Forwarded-Encrypted: i=1; AL+hErHIMMAiBvun18UTjtmTB+csic7GnVMSmz+xBZX+lFZ6GOaFIfuR/CQf8Y11RN7sNXvxfXK4um2bWkYU0V9TYr0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy7kMi5VabewZLUcs3+lq/iE0yxSmzyVkWS8BRXwm+nk82FJnq
-	qkhY5KoKEIwgSs3MG8lCiMBsavMYBChG2M3zR9ONYT8oTQhELpNLDZ1r
-X-Gm-Gg: AZFdTZcwvE1gB30UUIFlbOojuKY0JU7Elcw5PEu/C3tZZaowWB/l1qh/agO6R+WM4xs
-	uAH+rN/L+L2qDN06tJLFIfRySx02OiM6CrRcf0MFmwud4Ibckd1SLlUtWfRtPZfSsTtk+1TRWQk
-	uu8fvdssKqbjuRyjEm7aiWGfwS03EYyrZkTvivqxx+hX1p+3/wdWn6+yt9+1n2pVaA59/AVzgCJ
-	xKktJr/7BUjra0oT3gb/ocILAWLT1uiBe/NCJxZoCC44QKnnOUxjECSVULTTTP1zSZgeGlJ2MNp
-	I2Kz9qdn2aeA3IAfjPXTyni8CcAcaa+dxpDV9D1DrEmQTz8irzbDXOZT2rWLhB8HsfmqPpnNaeK
-	DyIIeSQqERY9IKt6z8h0VA1Vcf5NfIGAV8QKYv8I4SL+x2DakPAylP2LBZtXc/42pLdvCK4FB9T
-	5iEvtgw7L6JoC6Ueg1taQRs07doFTlkS62Grd/LdBTXqZWX+dWc/CuIw6NK0N1Qt0EWw6K7JKzc
-	+wrXu/GjJ1yXlJ+VAYFycrm3E/KLobW0WToOtYr8COImZw7vCUwjyBx4Vh6+nytV7jFt5RwqPSL
-	8kcpuJpGuimLNiZoQLpxMP91CHlDY4szu+5+s2m8AQKOFj2nxT2exh2ieWQ=
-X-Received: by 2002:a17:903:244f:b0:2ef:dd60:39c0 with SMTP id d9443c01a7336-2f7722e8943mr267817925ad.9.1798854924281;
-        Fri, 01 Jan 2027 17:55:24 -0800 (PST)
+        bh=gk6V2mLZcaIt+3j5qRFhB6TachnD8guD8w92sGpyMMY=;
+        b=s5mdkuG37m4VmrFYPIk96/6wxoVpGunkDxPaCwXhp6mHJbrG+2obbAnPNuQYOFAQm3
+         qD79qkoVhynRcRN338OuArRTdGGaBWX4ad2SOGYZW4hkj3/ifH3UsjHBk1l4qkFpj5DK
+         rPaaBRIZis2H4vbbtGrldl/abItsqyWX0N8B8SZXAHvn/jp2XkIEu9bnRxrCIqQRPuJy
+         18PZ3l3cW3cqvFtIXXk1sIEkw9ljgHvzshJ6osK3Ffb0PpIHRVXE6AVDXpRB4C/YICaf
+         PHxG6hmljsL7cUPMkPzHHIe5Djklm9OWTnwVxdeaq5JQb0uPqtFFWjqn6u/jb0ui6q9x
+         /frw==
+X-Forwarded-Encrypted: i=1; AL+hErFWID1OQb0Mf3FNMnQvtoCMar6cfsbhUf8Ht9IH8EaXTfjcQALDpFHpmtdFD/l6CEI6P8Zm8XdrzD6//uPfTpU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGotoPLw7idfwzBWIs+p04AroxKCZFFpLcwxdyvUYuv6KixL3kL
+	3LJsuV+fW+F2vNN368i7Tj/56NqVQAPv48j/NbHodE/MeCIOqBkLietu
+X-Gm-Gg: AZFdTZcBQwNokRf5uK/ASsqH+FPGUo+T2s8p34GliawLdSyqT5gpCycMDx1XWndtKke
+	T+E6otvd2fogrNYRYJGLA/qDoHPQeQZCVONz7xNHc9ytCxzwbhgWVbs00d5Cl6g741LlCuWh28x
+	gYXWoJbFbKE3bHtW2jhyNJaacIvYqjtjh4t0xZQ0joX92ivqpjL/4OhmmI4cf2RbADSB+zFzGXa
+	U8DxqpxAe3I6MGKl6cSTRVUu3kYBWpsGPw72ttQQL6Z8vJ6SG5yu5D1rPnINSI7/NQqO2TICc/O
+	NwBrCv6hQENARM49bhgl8ggmSu30VDrFNzPcWoXZavj+Gwa6TRYqGjOSY6GEuBp8FNqPD3m9sOC
+	hdTFLxlL38OLIwLv1Dtu359fhOVRiCtuXtF0TNfOsIxYQQqugUd5m2bWV9HSz7dpPaZB2FjHkC1
+	rSKVC0vED1IaCe/cI2yZjZfMdoNEsyPqfO5GmHKqpuUgGnDRp7DaJOG+hx7kj3/w4zvxf535zvU
+	xjVRiaeQ5D6NqWt6P3GSvmph122NcmKEW/Bf5Sev6Jdm6oKHts0l6vBEEgfkIvsYxc36J4rk5vT
+	i0nPXPGH7SbbKpI2pmNj97f04UdYJfm91ElSAYhfL+nb8cnypkjUwF8IapQ=
+X-Received: by 2002:a17:903:986:b0:2e8:93b1:49cc with SMTP id d9443c01a7336-2f772325d6fmr274605755ad.35.1798854930448;
+        Fri, 01 Jan 2027 17:55:30 -0800 (PST)
 Received: from VM-0-12-ubuntu.. ([111.231.166.127])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm256215765ad.29.2027.01.01.17.55.20
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72a544826sm256215765ad.29.2027.01.01.17.55.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 17:55:23 -0800 (PST)
+        Fri, 01 Jan 2027 17:55:28 -0800 (PST)
 From: JT Wang <ewilde1311@gmail.com>
 To: bpf@vger.kernel.org
 Cc: skyman-wftw@hotmail.com,
@@ -95,9 +95,9 @@ Cc: skyman-wftw@hotmail.com,
 	john.fastabend@gmail.com,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf 2/3] bpf: Scale the budget that removes a raised bound
-Date: Sat,  2 Jan 2027 09:55:00 +0800
-Message-ID: <20270102015502.4111122-3-ewilde1311@gmail.com>
+Subject: [PATCH bpf 3/3] selftests/bpf: Test retries that remove a raised bound
+Date: Sat,  2 Jan 2027 09:55:01 +0800
+Message-ID: <20270102015502.4111122-4-ewilde1311@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102015502.4111122-1-ewilde1311@gmail.com>
 References: <20270102015502.4111122-1-ewilde1311@gmail.com>
@@ -114,87 +114,184 @@ Content-Transfer-Encoding: 8bit
 
 From: JT Wang <skyman-wftw@hotmail.com>
 
-When a join raises a program requirement, e.g. the size of the context,
-the verifier saves the successful pass and tries a finer partition. It
-allows BPF_MIN_BUDGET for these retries, regardless of program size. If
-that is too little for another pass, the verifier keeps the raised bound:
+Test a loop in which two offsets change together, so that a join raises
+the size of the context. The first pass without errors has a trip count
+for the loop, and the loop must not get may_goto in a later pass. The
+same loop without a bound must still get may_goto.
 
-  (off, len) = (0, 64) or (56, 8)     requires 64 bytes
-  the same after 20k other insns      requires 120 bytes
-
-The program loads, but a test run with a context of 64 bytes fails with
--EINVAL. The same test run succeeds on v7.4.
-
-Use bpf_precision_first_budget() when an imprecise state may have raised
-a requirement. This is the larger of BPF_MIN_BUDGET and twice the
-recorded pass cost. The limit on the total cost stays.
-
-Keep the smaller budget for barriers and lost fastcall patterns. When I
-increased it for all pessimized insns, some programs took 2.3 to 3.7
-times as long to load without CAP_PERFMON, with no change in JITed size.
-
-A test program with 900k insns and a raised bound loads in 2.03 s
-instead of 1.77 s.
+Also test the size of the context of a large syscall program. Both paths
+require 64 bytes, (off, len) is (0, 64) or (56, 8). Without the previous
+patch a test run with 64 bytes fails with -EINVAL. Check that 64 bytes
+are enough and that 56 bytes are rejected.
 
 This patch and its commit message were prepared and tested with AI
 assistance; I reviewed the code change, commit message, and test results.
 
-Fixes: 09c84023b0b4 ("bpf: Verify in passes")
 Signed-off-by: JT Wang <skyman-wftw@hotmail.com>
 ---
- include/linux/bpf_verifier.h |  1 +
- kernel/bpf/verifier.c        | 11 ++++++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ .../selftests/bpf/prog_tests/syscall.c        | 23 ++++++
+ tools/testing/selftests/bpf/progs/syscall.c   | 26 +++++++
+ .../selftests/bpf/progs/verifier_passes.c     | 75 +++++++++++++++++++
+ 3 files changed, 124 insertions(+)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index b28bc97aa317..4a15d3568874 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1965,6 +1965,7 @@ struct bpf_verifier_env {
- 	int err;			/* the first error */
- 	u32 err_insn;
- 	bool pessimized;		/* see bpf_partition_for_pessimized() */
-+	bool raises_bound;		/* an imprecise state may have raised a requirement */
- 	bool imprecise;			/* a state before the first error is imprecise */
- 	bool over_limit;		/* see bpf_check_limits() */
- 	bool too_deep;			/* see failing_path_trip() */
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 4bbc1219ad54..fe01d0ac47af 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -23297,8 +23297,10 @@ static int do_check_block(struct bpf_verifier_env *env, int prev_insn_idx)
- 		new_requirements = get_prog_requirements(env);
- 		/* a join adds values only to a range */
- 		if ((ranges || stack_args || again) &&
--		    memcmp(&prog_requirements, &new_requirements, sizeof(new_requirements)))
-+		    memcmp(&prog_requirements, &new_requirements, sizeof(new_requirements))) {
- 			note_pessimized_insn(env, prev_insn_idx);
-+			env->raises_bound |= env->imprecise;
-+		}
- 		/* a call or an exit gave the state to the flow, the error is from there */
- 		if (err < 0 && !state->frame[0])
- 			return err;
-@@ -25440,7 +25442,7 @@ static int do_check_all(struct bpf_verifier_env *env)
- 	struct bpf_snapshot *initial, *good_pass = NULL;
- 	int ret, more, path_err = 0, err = 0;
- 	bool guess = false, real;
--	u64 max_cost = 0, load_max_cost = env->max_cost;
-+	u64 max_cost = 0, load_max_cost = env->max_cost, budget;
+diff --git a/tools/testing/selftests/bpf/prog_tests/syscall.c b/tools/testing/selftests/bpf/prog_tests/syscall.c
+index 0be8301c0ffd..ff1dabc50d74 100644
+--- a/tools/testing/selftests/bpf/prog_tests/syscall.c
++++ b/tools/testing/selftests/bpf/prog_tests/syscall.c
+@@ -72,10 +72,33 @@ static void test_syscall_update_outer_map(void)
+ 	syscall__destroy(skel);
+ }
  
- 	initial = save_snapshot(env, NULL);
- 	if (!initial || bpf_precision_init(env)) {
-@@ -25496,7 +25498,10 @@ static int do_check_all(struct bpf_verifier_env *env)
- 				break;
- 			max_cost = good_pass ? max_cost : env->max_cost;
- 			if (!replayed && !env->for_log && bpf_partition_for_pessimized(env) > 0) {
--				env->max_cost = min(env->max_cost, env->cost + BPF_MIN_BUDGET);
-+				/* A raised bound can keep a program from attaching or running. */
-+				budget = env->raises_bound ? bpf_precision_first_budget(env) :
-+							     BPF_MIN_BUDGET;
-+				env->max_cost = min(env->max_cost, env->cost + budget);
- 				good_pass = save_snapshot(env, good_pass);
- 				if (good_pass) {
- 					if (!offload)
++static void test_syscall_ctx_size_large_prog(void)
++{
++	char ctx[64] = {};
++	LIBBPF_OPTS(bpf_test_run_opts, opts,
++		.ctx_in = ctx,
++		.ctx_size_in = sizeof(ctx),
++	);
++	struct syscall *skel;
++	int prog_fd;
++
++	skel = syscall__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_load"))
++		return;
++
++	prog_fd = bpf_program__fd(skel->progs.ctx_size_large_prog);
++	ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &opts), "64 bytes");
++	opts.ctx_size_in = sizeof(ctx) - 8;
++	ASSERT_EQ(bpf_prog_test_run_opts(prog_fd, &opts), -EINVAL, "56 bytes");
++	syscall__destroy(skel);
++}
++
+ void test_syscall(void)
+ {
+ 	if (test__start_subtest("load_prog"))
+ 		test_syscall_load_prog();
+ 	if (test__start_subtest("update_outer_map"))
+ 		test_syscall_update_outer_map();
++	if (test__start_subtest("ctx_size_large_prog"))
++		test_syscall_ctx_size_large_prog();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/syscall.c b/tools/testing/selftests/bpf/progs/syscall.c
+index b698cc62a371..cfca3332182c 100644
+--- a/tools/testing/selftests/bpf/progs/syscall.c
++++ b/tools/testing/selftests/bpf/progs/syscall.c
+@@ -206,3 +206,29 @@ int update_outer_map(void *ctx)
+ 		bpf_sys_close(outer_fd);
+ 	return ret;
+ }
++
++/*
++ * Both paths require 64 bytes of context: (off, len) is (0, 64) or (56, 8). Joining the two
++ * ranges raises the bound to 120 bytes. The padding makes one pass cost more than BPF_MIN_BUDGET.
++ */
++SEC("syscall")
++__naked int ctx_size_large_prog(void)
++{
++	asm volatile (
++	"r6 = r1;"
++	".rept 20000;"
++	"r0 = 0;"
++	".endr;"
++	"call %[bpf_get_prandom_u32];"
++	"r1 = 0;"
++	"r2 = 64;"
++	"if r0 s> 0 goto 1f;"
++	"r1 = 56;"
++	"r2 = 8;"
++"1:	r1 += r6;"
++	"r3 = 0;"
++	"call %[bpf_probe_read_kernel];"
++	"r0 = 0;"
++	"exit;"
++	:: __imm(bpf_get_prandom_u32), __imm(bpf_probe_read_kernel) : __clobber_all);
++}
+diff --git a/tools/testing/selftests/bpf/progs/verifier_passes.c b/tools/testing/selftests/bpf/progs/verifier_passes.c
+index bd3c40e8657c..b89b79a4e77e 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_passes.c
++++ b/tools/testing/selftests/bpf/progs/verifier_passes.c
+@@ -3293,6 +3293,81 @@ __naked void join_raises_ctx_size(void)
+ 	:: __imm(bpf_get_prandom_u32), __imm(bpf_probe_read_kernel) : __clobber_all);
+ }
+ 
++/*
++ * r8 + r9 is at most 100, a join raises it to 200. The pass that keeps them apart prunes a trip,
++ * and has no trip count. But the pass before has one.
++ */
++SEC("syscall")
++__description("pessimized: a loop that is proven to end gets no may_goto later")
++__success __log_level(2)
++__msg("has trip count") __msg("pass 1") __not_msg("has no trip count")
++__naked void retry_keeps_trip_count(void)
++{
++	asm volatile (
++	"r6 = r1;"
++	"call %[bpf_get_prandom_u32];"
++	"r7 = r0;"
++	"r7 &= 255;"
++	"r8 = 0;"
++	"r9 = 100;"
++"1:	if r7 == 0 goto 9f;"
++	"r7 -= 1;"
++	"r1 = r6;"
++	"r1 += r8;"
++	"r1 += r9;"
++	"r2 = 1;"
++	"r3 = 0;"
++	"call %[bpf_probe_read_kernel];"
++	"if r8 == 0 goto 2f;"
++	"if r8 == 100 goto 3f;"
++	"r8 = 0;"
++	"r9 = 100;"
++	"goto 1b;"
++"2:	r8 = 100;"
++	"r9 = 0;"
++	"goto 1b;"
++"3:	r8 = 30;"
++	"r9 = 30;"
++	"goto 1b;"
++"9:	r0 = 0;"
++	"exit;"
++	:: __imm(bpf_get_prandom_u32), __imm(bpf_probe_read_kernel) : __clobber_all);
++}
++
++/* The same, but no pass can show that the loop ends */
++SEC("syscall")
++__description("pessimized: a loop that is not proven to end gets may_goto")
++__success __log_level(2) __msg("has no trip count")
++__naked void retry_keeps_may_goto(void)
++{
++	asm volatile (
++	"r6 = r1;"
++	"r8 = 0;"
++	"r9 = 100;"
++"1:	call %[bpf_get_prandom_u32];"
++	"if r0 == 0 goto 9f;"
++	"r1 = r6;"
++	"r1 += r8;"
++	"r1 += r9;"
++	"r2 = 1;"
++	"r3 = 0;"
++	"call %[bpf_probe_read_kernel];"
++	"if r8 == 0 goto 2f;"
++	"if r8 == 100 goto 3f;"
++	"r8 = 0;"
++	"r9 = 100;"
++	"goto 1b;"
++"2:	r8 = 100;"
++	"r9 = 0;"
++	"goto 1b;"
++"3:	r8 = 30;"
++	"r9 = 30;"
++	"goto 1b;"
++"9:	r0 = 0;"
++	"exit;"
++	:: __imm(bpf_get_prandom_u32), __imm(bpf_probe_read_kernel) : __clobber_all);
++}
++
+ SEC("raw_tp")
+ __description("pessimized: a join does not change a constant offset")
+ __success __log_level(2) __not_msg("pass 1")
 -- 
 2.53.0
 
